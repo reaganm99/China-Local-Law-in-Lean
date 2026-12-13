@@ -1,5 +1,6 @@
 import LocalLaw.«黑龙江省».«七台河市».«七台河市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«黑龙江省».«七台河市».«七台河市倭肯河流域水环境保护条例»
+import LocalLaw.«黑龙江省».«七台河市».«七台河市医疗废物管理若干规定»
 import LocalLaw.«黑龙江省».«七台河市».«七台河市城市公园条例»
 import LocalLaw.«黑龙江省».«七台河市».«七台河市城市绿化条例»
 import LocalLaw.«黑龙江省».«七台河市».«七台河市建筑垃圾管理条例»
@@ -38,6 +39,8 @@ import LocalLaw.«黑龙江省».«七台河市».«条文补录14401»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录14801»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录14802»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1501»
+import LocalLaw.«黑龙江省».«七台河市».«条文补录15301»
+import LocalLaw.«黑龙江省».«七台河市».«条文补录15601»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1601»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1701»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1801»
@@ -98,6 +101,7 @@ import LocalLaw.«黑龙江省».«七台河市».«行为规范001»
 import LocalLaw.«黑龙江省».«伊春市».«伊春市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«黑龙江省».«伊春市».«伊春市城乡规划条例»
 import LocalLaw.«黑龙江省».«伊春市».«伊春市城市绿化条例»
+import LocalLaw.«黑龙江省».«伊春市».«伊春市废弃食用菌包污染环境防治条例»
 import LocalLaw.«黑龙江省».«伊春市».«伊春市文明行为促进条例»
 import LocalLaw.«黑龙江省».«伊春市».«伊春市红松保护条例»
 import LocalLaw.«黑龙江省».«伊春市».«伊春市餐厨废弃物管理条例»
@@ -124,6 +128,7 @@ import LocalLaw.«黑龙江省».«伊春市».«条文补录14201»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录14401»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录14801»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录1501»
+import LocalLaw.«黑龙江省».«伊春市».«条文补录15601»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录1601»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录1701»
 import LocalLaw.«黑龙江省».«伊春市».«条文补录1801»
@@ -213,6 +218,10 @@ import LocalLaw.«黑龙江省».«佳木斯市».«条文补录14202»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录14801»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录14802»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1501»
+import LocalLaw.«黑龙江省».«佳木斯市».«条文补录15301»
+import LocalLaw.«黑龙江省».«佳木斯市».«条文补录15401»
+import LocalLaw.«黑龙江省».«佳木斯市».«条文补录15501»
+import LocalLaw.«黑龙江省».«佳木斯市».«条文补录15601»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1601»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1701»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录1801»
@@ -277,6 +286,7 @@ import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市人民代表大�
 import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市住宅物业管理条例»
 import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市文明行为促进条例»
 import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市煤矸石污染环境防治和综合利用条例»
+import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市赫哲族鱼皮技艺保护条例»
 import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市餐厨垃圾管理条例»
 import LocalLaw.«黑龙江省».«双鸭山市».«数值规则»
 import LocalLaw.«黑龙江省».«双鸭山市».«施行日期»
@@ -303,6 +313,9 @@ import LocalLaw.«黑龙江省».«双鸭山市».«条文补录14201»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录14801»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录14802»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1501»
+import LocalLaw.«黑龙江省».«双鸭山市».«条文补录15301»
+import LocalLaw.«黑龙江省».«双鸭山市».«条文补录15401»
+import LocalLaw.«黑龙江省».«双鸭山市».«条文补录15501»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1601»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1701»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录1801»
@@ -422,7 +435,14 @@ import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录14810»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录14901»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录14941»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录14971»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录15001»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录15002»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录15003»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1501»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录15301»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录15401»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录15501»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录15601»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1601»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1701»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录1801»
@@ -509,6 +529,7 @@ import LocalLaw.«黑龙江省».«大庆市».«大庆市文明行为促进条�
 import LocalLaw.«黑龙江省».«大庆市».«大庆市机动车停车场管理条例»
 import LocalLaw.«黑龙江省».«大庆市».«大庆市查处道路非法客运条例»
 import LocalLaw.«黑龙江省».«大庆市».«大庆市残疾人社会保障条例»
+import LocalLaw.«黑龙江省».«大庆市».«大庆市海绵城市建设管理条例»
 import LocalLaw.«黑龙江省».«大庆市».«大庆市物业服务和管理条例»
 import LocalLaw.«黑龙江省».«大庆市».«大庆市露天市场管理条例»
 import LocalLaw.«黑龙江省».«大庆市».«数值规则»
@@ -540,6 +561,10 @@ import LocalLaw.«黑龙江省».«大庆市».«条文补录14801»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录14802»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录14803»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1501»
+import LocalLaw.«黑龙江省».«大庆市».«条文补录15301»
+import LocalLaw.«黑龙江省».«大庆市».«条文补录15401»
+import LocalLaw.«黑龙江省».«大庆市».«条文补录15501»
+import LocalLaw.«黑龙江省».«大庆市».«条文补录15601»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1601»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1701»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1801»
@@ -722,7 +747,18 @@ import LocalLaw.«黑龙江省».«本级».«条文补录14866»
 import LocalLaw.«黑龙江省».«本级».«条文补录14901»
 import LocalLaw.«黑龙江省».«本级».«条文补录14941»
 import LocalLaw.«黑龙江省».«本级».«条文补录14971»
+import LocalLaw.«黑龙江省».«本级».«条文补录15001»
+import LocalLaw.«黑龙江省».«本级».«条文补录15002»
+import LocalLaw.«黑龙江省».«本级».«条文补录15003»
+import LocalLaw.«黑龙江省».«本级».«条文补录15004»
+import LocalLaw.«黑龙江省».«本级».«条文补录15005»
 import LocalLaw.«黑龙江省».«本级».«条文补录1501»
+import LocalLaw.«黑龙江省».«本级».«条文补录15201»
+import LocalLaw.«黑龙江省».«本级».«条文补录15301»
+import LocalLaw.«黑龙江省».«本级».«条文补录15302»
+import LocalLaw.«黑龙江省».«本级».«条文补录15401»
+import LocalLaw.«黑龙江省».«本级».«条文补录15501»
+import LocalLaw.«黑龙江省».«本级».«条文补录15601»
 import LocalLaw.«黑龙江省».«本级».«条文补录1601»
 import LocalLaw.«黑龙江省».«本级».«条文补录1701»
 import LocalLaw.«黑龙江省».«本级».«条文补录1801»
@@ -871,6 +907,9 @@ import LocalLaw.«黑龙江省».«牡丹江市».«条文补录14201»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录14202»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录14401»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1501»
+import LocalLaw.«黑龙江省».«牡丹江市».«条文补录15301»
+import LocalLaw.«黑龙江省».«牡丹江市».«条文补录15401»
+import LocalLaw.«黑龙江省».«牡丹江市».«条文补录15601»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1601»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1701»
 import LocalLaw.«黑龙江省».«牡丹江市».«条文补录1801»
@@ -935,6 +974,7 @@ import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市人民代表大�
 import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市人民代表大会议事规则»
 import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市住宅物业管理条例»
 import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市城市绿化条例»
+import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市废弃食用菌菌包污染防治和综合利用条例»
 import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市文明行为促进条例»
 import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市红色文化遗存保护利用条例»
 import LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市餐厨废弃物管理条例»
@@ -966,6 +1006,9 @@ import LocalLaw.«黑龙江省».«绥化市».«条文补录14202»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录14203»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录14801»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录1501»
+import LocalLaw.«黑龙江省».«绥化市».«条文补录15301»
+import LocalLaw.«黑龙江省».«绥化市».«条文补录15401»
+import LocalLaw.«黑龙江省».«绥化市».«条文补录15501»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录1601»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录1701»
 import LocalLaw.«黑龙江省».«绥化市».«条文补录1801»
@@ -1038,6 +1081,7 @@ import LocalLaw.«黑龙江省».«绥化市».«绥化市城市公园条例»
 import LocalLaw.«黑龙江省».«绥化市».«绥化市城市市容和环境卫生管理条例»
 import LocalLaw.«黑龙江省».«绥化市».«绥化市安肇新河流域水污染防治条例»
 import LocalLaw.«黑龙江省».«绥化市».«绥化市机动车停车管理条例»
+import LocalLaw.«黑龙江省».«绥化市».«绥化市规模以下畜禽养殖污染防治条例»
 import LocalLaw.«黑龙江省».«绥化市».«绥化市餐厨废弃物管理条例»
 import LocalLaw.«黑龙江省».«绥化市».«行为规范001»
 import LocalLaw.«黑龙江省».«鸡西市».«数值规则»
@@ -1058,6 +1102,10 @@ import LocalLaw.«黑龙江省».«鸡西市».«条文补录13701»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1401»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录14201»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1501»
+import LocalLaw.«黑龙江省».«鸡西市».«条文补录15301»
+import LocalLaw.«黑龙江省».«鸡西市».«条文补录15401»
+import LocalLaw.«黑龙江省».«鸡西市».«条文补录15501»
+import LocalLaw.«黑龙江省».«鸡西市».«条文补录15601»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1601»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1701»
 import LocalLaw.«黑龙江省».«鸡西市».«条文补录1801»
@@ -1119,11 +1167,13 @@ import LocalLaw.«黑龙江省».«鸡西市».«条文补录9901»
 import LocalLaw.«黑龙江省».«鸡西市».«行为规范001»
 import LocalLaw.«黑龙江省».«鸡西市».«鸡西市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«黑龙江省».«鸡西市».«鸡西市养犬管理条例»
+import LocalLaw.«黑龙江省».«鸡西市».«鸡西市城市二次供水管理条例»
 import LocalLaw.«黑龙江省».«鸡西市».«鸡西市城市公园管理条例»
 import LocalLaw.«黑龙江省».«鸡西市».«鸡西市城市市容和环境卫生管理条例»
 import LocalLaw.«黑龙江省».«鸡西市».«鸡西市文明祭祀条例»
 import LocalLaw.«黑龙江省».«鸡西市».«鸡西市文明行为促进条例»
 import LocalLaw.«黑龙江省».«鸡西市».«鸡西市煤矸石污染环境防治和综合利用条例»
+import LocalLaw.«黑龙江省».«鸡西市».«鸡西市防御雷电灾害管理条例»
 import LocalLaw.«黑龙江省».«鹤岗市».«数值规则»
 import LocalLaw.«黑龙江省».«鹤岗市».«施行日期»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录001»
@@ -1155,6 +1205,8 @@ import LocalLaw.«黑龙江省».«鹤岗市».«条文补录14203»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录14901»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录14941»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1501»
+import LocalLaw.«黑龙江省».«鹤岗市».«条文补录15301»
+import LocalLaw.«黑龙江省».«鹤岗市».«条文补录15501»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1601»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1701»
 import LocalLaw.«黑龙江省».«鹤岗市».«条文补录1801»
@@ -1216,6 +1268,7 @@ import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市嘟噜河湿地保护�
 import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市城乡规划条例»
 import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市城市供热用热管理规定»
 import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市城市公共厕所管理办法»
+import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市居民住宅区消防安全管理条例»
 import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市文明祭祀条例»
 import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市河道管理条例»
 import LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市饮用水水源保护条例»
@@ -1248,6 +1301,9 @@ import LocalLaw.«黑龙江省».«黑河市».«条文补录14204»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录14801»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录14901»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录1501»
+import LocalLaw.«黑龙江省».«黑河市».«条文补录15201»
+import LocalLaw.«黑龙江省».«黑河市».«条文补录15301»
+import LocalLaw.«黑龙江省».«黑河市».«条文补录15601»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录1601»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录1701»
 import LocalLaw.«黑龙江省».«黑河市».«条文补录1801»
@@ -1314,6 +1370,7 @@ import LocalLaw.«黑龙江省».«黑河市».«黑河市城市供热用热办�
 import LocalLaw.«黑龙江省».«黑河市».«黑河市寒区试车产业服务条例»
 import LocalLaw.«黑龙江省».«黑河市».«黑河市市容和环境卫生管理条例»
 import LocalLaw.«黑龙江省».«黑河市».«黑河市文明行为促进条例»
+import LocalLaw.«黑龙江省».«黑河市».«黑河市网格化管理服务条例»
 import LocalLaw.«黑龙江省».«黑河市».«黑河市饮用水水源保护条例»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«数值规则»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«施行日期»
@@ -1357,7 +1414,11 @@ import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录14804»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录14805»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录14806»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录14807»
+import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录15001»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1501»
+import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录15301»
+import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录15401»
+import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录15501»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1601»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1701»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1801»

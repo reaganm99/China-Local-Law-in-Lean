@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **12 件**。其中 12 件合计 **368 条**，0 件条数待核。已开始 12 件，含 314 条规则和 12 条施行日。
+候选 **12 件**。其中 12 件合计 **368 条**，0 件条数待核。已开始 12 件，含 331 条规则和 12 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,320 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [吐鲁番市城镇居民住宅小区电动车停放充电消防安全管理规定](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8e1df196031)
+
+索引公布日 2025-10-23，施行日 2025-12-01。
+
+> 第二条　本规定所称电动车，主要包括电动自行车、电动摩托车、电动三轮车、低速电动四轮车。
+
+[第 2 条 · 主要列举的电动车种类 · 查看 Lean 形式化](吐鲁番市城镇居民住宅小区电动车停放充电消防安全管理规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主要列举的电动车种类。电动自行车、电动摩托车、电动三轮车及低速电动四轮车为主要列举种类 -/
+inductive VehicleKind where
+  | electricBicycle | electricMotorcycle | electricTricycle | lowSpeedElectricFourWheeler | other
+def explicitlyListedVehicle : VehicleKind → Bool
+  | .electricBicycle | .electricMotorcycle | .electricTricycle | .lowSpeedElectricFourWheeler => true
+  | .other => false
+
+theorem listedThreeAndFourWheelVehicles : explicitlyListedVehicle .electricTricycle = true ∧ explicitlyListedVehicle .lowSpeedElectricFourWheeler = true := by decide
+
+example : explicitlyListedVehicle .electricBicycle = true := by decide
+example : explicitlyListedVehicle .other = false := by decide
+```
+
+</details>
+
+### [吐鲁番市大风灾害防御条例](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd402a71007ed)
+
+索引公布日 2023-11-28，施行日 2024-01-01。
+
+> 第三条　大风灾害防御工作实行党委领导、政府主导、部门联动、社会参与的原则，坚持以防为主，防抗救相结合，及时预警，及时响应，及时处置。
+
+[第 3 条 · 组织原则中的部门与社会参与 · 查看 Lean 形式化](吐鲁番市大风灾害防御条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织原则中的部门与社会参与。大风灾害防御实行部门联动和社会参与 -/
+def windParticipation (departmentCoordination socialParticipation : Bool) : Bool :=
+  departmentCoordination && socialParticipation
+
+theorem windParticipationSatisfied : windParticipation true true = true := rfl
+
+example : windParticipation true true = true := by decide
+example : windParticipation true false = false := by decide
+```
+
+</details>
+
+> 第十条　市、区（县）人民政府、有关部门应当根据大风天气预报和预警信号，做出启动相应级别应急响应的决定，依法采取应急处置措施。
+
+[第 10 条 · 响应启动决定的依据 · 查看 Lean 形式化](吐鲁番市大风灾害防御条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 响应启动决定的依据。相关政府和部门依据大风天气预报和预警信号作出相应级别响应启动决定 -/
+def windDecisionInputs (usesForecast usesWarningSignal : Bool) : Bool :=
+  usesForecast && usesWarningSignal
+
+theorem windDecisionInputsSatisfied : windDecisionInputs true true = true := rfl
+
+example : windDecisionInputs true true = true := by decide
+example : windDecisionInputs true false = false := by decide
+```
+
+</details>
+
+> 第十一条　大风灾害应急响应启动后，重点区域应当采取下列措施，防止发生火灾事故：
+> （一）禁止室外使用明火、室内使用柴火灶；
+> （二）村庄、农舍、设施农业大棚储备消防用水；
+> （三）住宅小区和楼栋、设施农业大棚的消防通道保持畅通；
+> （四）乡（镇）、村（社区）消防队做好灭火救援准备；
+> （五）全方位、全天候开展巡查，禁止焚烧秸秆、杂草、垃圾、枯枝落叶等；
+> （六）法律、法规、规章规定的其他应急处置措施。
+
+[第 11 条 · 消防通道保持畅通的适用条件 · 查看 Lean 形式化](吐鲁番市大风灾害防御条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 消防通道保持畅通的适用条件。大风灾害应急响应启动且属于重点区域时，住宅小区和楼栋、设施农业大棚的消防通道须保持畅通 -/
+def emergencyAccessDuty (responseStarted keyArea : Bool) : Bool :=
+  responseStarted && keyArea
+
+theorem noResponseNoEmergencyAccessDuty (keyArea : Bool) : emergencyAccessDuty false keyArea = false := rfl
+
+example : emergencyAccessDuty true true = true := by decide
+example : emergencyAccessDuty false true = false := by decide
+```
+
+</details>
+
+### [吐鲁番市林木保护管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0de1547a64fa)
+
+索引公布日 2017-06-12，施行日 2017-09-01。
+
+> 第三条　本条例所称的林木资源是指铁路、公路、渠道两旁营造的林木，单位、城镇街区、村庄、学校、园区、部队营区、庭院、居民小区绿化林木，农田防护林以及农田外围荒漠灌木林和针阔叶林，古树名木等林木。
+
+[第 3 条 · 明确列举的林木资源 · 查看 Lean 形式化](吐鲁番市林木保护管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 明确列举的林木资源。铁路、公路、渠道两旁营造的林木和农田防护林均属列举范围 -/
+inductive ForestExample where
+  | railwayPlanting | roadPlanting | canalPlanting | farmlandShelterbelt | unclassified
+def isListedForestExample : ForestExample → Bool
+  | .railwayPlanting | .roadPlanting | .canalPlanting | .farmlandShelterbelt => true
+  | .unclassified => false
+
+theorem listedCanalAndShelterbelt : isListedForestExample .canalPlanting = true ∧ isListedForestExample .farmlandShelterbelt = true := by decide
+
+example : isListedForestExample .railwayPlanting = true := by decide
+example : isListedForestExample .unclassified = false := by decide
+```
+
+</details>
+
+> 第七条　区（县）人民政府组织有关部门组建护林队伍，负责所管辖区域内林木资源的日常管理、林业政策[法律法规](http://www.110.com/fagui/)的宣传等工作。
+
+[第 7 条 · 护林队伍的组建及职责 · 查看 Lean 形式化](吐鲁番市林木保护管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 护林队伍的组建及职责。区县人民政府组织有关部门组建护林队伍，承担辖区内林木资源日常管理 -/
+def forestPatrolArrangement (districtOrCountyOrganizes teamHandlesLocalDailyManagement : Bool) : Bool :=
+  districtOrCountyOrganizes && teamHandlesLocalDailyManagement
+
+theorem forestPatrolArrangementSatisfied : forestPatrolArrangement true true = true := rfl
+
+example : forestPatrolArrangement true true = true := by decide
+example : forestPatrolArrangement true false = false := by decide
+```
+
+</details>
+
+> 第十二条　市、区（县）、乡（镇）人民政府应做好林木火灾的预防工作，建立护林防火组织，配齐防火设施，落实防火责任制。
+
+[第 12 条 · 组织和责任制 · 查看 Lean 形式化](吐鲁番市林木保护管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织和责任制。市、区县、乡镇人民政府应建立护林防火组织并落实防火责任制 -/
+def forestFireAdministration (organizationEstablished responsibilitySystemImplemented : Bool) : Bool :=
+  organizationEstablished && responsibilitySystemImplemented
+
+theorem forestFireAdministrationSatisfied : forestFireAdministration true true = true := rfl
+
+example : forestFireAdministration true true = true := by decide
+example : forestFireAdministration true false = false := by decide
+```
+
+</details>
+
+> 第十六条　林木病虫害防治实行谁管理谁防治，发生林木病虫害时，管护人员应当及时向当地林业主管部门报告，林业主管部门接到报告后应当及时组织除治，控制和防止林木病虫害扩散和蔓延。
+
+[第 16 条 · 病虫害情况报告程序 · 查看 Lean 形式化](吐鲁番市林木保护管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 病虫害情况报告程序。发生林木病虫害时，管护人员应及时向当地林业主管部门报告 -/
+def forestPestReportingMet (pestsObserved timelyLocalForestryReport : Bool) : Bool :=
+  !pestsObserved || timelyLocalForestryReport
+
+theorem timelyReportMeetsDuty (outbreak : Bool) : forestPestReportingMet outbreak true = true := by cases outbreak <;> rfl
+
+example : forestPestReportingMet true true = true := by decide
+example : forestPestReportingMet true false = false := by decide
+```
+
+</details>
+
+> 第十七条　苗木调运严格按照《中华人民共和国植物检疫条例》等有关法律法规执行，落实检疫要求书和检疫登记备案等制度，实行产地检疫、调运检疫、复检和检疫动态监管，防止林木病虫害的传播。
+
+[第 17 条 · 苗木调运检疫文书制度 · 查看 Lean 形式化](吐鲁番市林木保护管理条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 苗木调运检疫文书制度。苗木调运应落实检疫要求书及检疫登记备案制度 -/
+def seedlingDocumentation (requirementsDocumentImplemented quarantineRegistrationImplemented : Bool) : Bool :=
+  requirementsDocumentImplemented && quarantineRegistrationImplemented
+
+theorem seedlingDocumentationSatisfied : seedlingDocumentation true true = true := rfl
+
+example : seedlingDocumentation true true = true := by decide
+example : seedlingDocumentation true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　违反本条例第十六条规定，隐瞒或者虚报林木病虫害情况、发生林木病虫害不除治或者除治不力，造成林木病虫害蔓延成灾的，责令限期除治、赔偿损失，可以并处一百元至二千元的罚款。构成犯罪的，依法追究刑事责任。
+
+[第 22 条 · 可并处的罚款幅度 · 查看 Lean 形式化](吐鲁番市林木保护管理条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 可并处的罚款幅度。所列违法行为造成病虫害蔓延成灾时可并处一百元至二千元罚款 -/
+def forestPestFineInRange (yuan : Nat) : Bool :=
+  decide (100 ≤ yuan ∧ yuan ≤ 2000)
+
+theorem forestPestFineEndpoints : forestPestFineInRange 100 = true ∧ forestPestFineInRange 2000 = true := by decide
+
+example : forestPestFineInRange 1000 = true := by decide
+example : forestPestFineInRange 2001 = false := by decide
+```
+
+</details>
+
+> 第二十八条　当事人对行政处罚决定不服的，可依法申请复议或者向人民法院提起行政诉讼。
+
+[第 28 条 · 行政处罚争议救济 · 查看 Lean 形式化](吐鲁番市林木保护管理条例.lean#L92)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚争议救济。当事人不服行政处罚决定时，可依法申请复议或向人民法院提起行政诉讼 -/
+inductive PenaltyChallenge where
+  | reconsideration | administrativeSuit | other
+def authorizedPenaltyChallenge (disputesDecision meetsLegalConditions : Bool) : PenaltyChallenge → Bool
+  | .reconsideration | .administrativeSuit => disputesDecision && meetsLegalConditions
+  | .other => false
+
+theorem bothPenaltyChallengeRoutes : authorizedPenaltyChallenge true true .reconsideration = true ∧ authorizedPenaltyChallenge true true .administrativeSuit = true := by decide
+
+example : authorizedPenaltyChallenge true true .administrativeSuit = true := by decide
+example : authorizedPenaltyChallenge true false .reconsideration = false := by decide
+```
+
+</details>
+
+### [吐鲁番市艾丁湖湿地保护条例](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc3187084ab8)
+
+索引公布日 2024-07-31，施行日 2024-10-01。
+
+> 第一条　为了加强艾丁湖湿地的保护，维护湿地生态功能及生物多样性，保障生态安全，促进生态文明建设和经济社会高质量发展，根据《中华人民共和国湿地保护法》《新疆维吾尔自治区湿地保护条例》等法律、法规，结合实际，制定本条例。
+
+[第 1 条 · 立法依据 · 查看 Lean 形式化](吐鲁番市艾丁湖湿地保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法依据。制定条例的依据列举国家湿地保护法和自治区湿地保护条例 -/
+inductive WetlandBasis where
+  | nationalWetlandLaw | regionalWetlandRegulation | other
+  deriving DecidableEq
+def isNamedWetlandBasis (basis : WetlandBasis) : Bool :=
+  decide (basis = .nationalWetlandLaw ∨ basis = .regionalWetlandRegulation)
+
+theorem namedWetlandBases : isNamedWetlandBasis .nationalWetlandLaw = true ∧ isNamedWetlandBasis .regionalWetlandRegulation = true := by decide
+
+example : isNamedWetlandBasis .regionalWetlandRegulation = true := by decide
+example : isNamedWetlandBasis .other = false := by decide
+```
+
+</details>
+
+> 第十五条　高昌区人民政府林业和草原主管部门应当会同农业农村等有关部门，在艾丁湖湿地周边采取季节牧业和分区轮牧、更新种草、封育改良、停止新垦、防治鼠害等措施，防止草场退化；建立沙生植被保护区、有计划地更新沙生植物，防止沙生植被破坏，恢复湿地生态功能；加强对外来物种的监测管理，采取措施预防和遏制外来有害物种的危害。
+
+[第 15 条 · 草场保护的部门分工 · 查看 Lean 形式化](吐鲁番市艾丁湖湿地保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 草场保护的部门分工。高昌区人民政府林业和草原主管部门会同农业农村等有关部门开展湿地周边草场保护 -/
+def grazingCoordination (gaoChangForestryLeads agriculturalDepartmentParticipates : Bool) : Bool :=
+  gaoChangForestryLeads && agriculturalDepartmentParticipates
+
+theorem grazingCoordinationSatisfied : grazingCoordination true true = true := rfl
+
+example : grazingCoordination true true = true := by decide
+example : grazingCoordination true false = false := by decide
+```
+
+</details>
+
+> 第十六条　高昌区人民政府林业和草原主管部门应当加强艾丁湖湿地野生植物病虫害的监测、防治，维护、改善野生植物种群和分布区系；建立健全野生动物救护机制，对受伤、患病或者被困的野生动物采取紧急救护措施。
+
+[第 16 条 · 野生动物救护机制的建立 · 查看 Lean 形式化](吐鲁番市艾丁湖湿地保护条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 野生动物救护机制的建立。高昌区人民政府林业和草原主管部门负责建立健全野生动物救护机制 -/
+def rescueMechanismArrangement (gaoChangForestryResponsible mechanismEstablished : Bool) : Bool :=
+  gaoChangForestryResponsible && mechanismEstablished
+
+theorem rescueMechanismArrangementSatisfied : rescueMechanismArrangement true true = true := rfl
+
+example : rescueMechanismArrangement true true = true := by decide
+example : rescueMechanismArrangement true false = false := by decide
+```
+
+</details>
+
 ### [吐鲁番市百里风区公路极端天气防范应对规定](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ab8e813ca4c64)
 
 索引公布日 2025-10-23。
@@ -75,14 +389,14 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [吐鲁番市制定地方性法规条例](原文/吐鲁番市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192aebce7660c8a) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 9 条 · 并列两项任务](条文补录1101.lean#L13) · [第 10 条 · 义务](行为规范001.lean#L26) · [第 11 条 · 协调关系核对](条文补录2701.lean#L12) · [第 14 条 · 直接负责事项](条文补录801.lean#L11) · [第 15 条 · 行使条件与依据](条文补录2101.lean#L51) · [第 16 条 · 可选行为记录](条文补录9901.lean#L69) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 21 条 · 义务和选项分句分别核对](条文补录10301.lean#L28) · [第 22 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 24 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 25 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 27 条 · 过半数](条文补录101.lean#L92) · [第 28 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 29 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 30 条 · 分句条件义务](条文补录601.lean#L14) · [第 31 条 · 制定编制主体](条文补录2201.lean#L90) · [第 32 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 34 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 35 条 · 条件义务](条文补录401.lean#L80) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 39 条 · 决定审批主体](条文补录2201.lean#L103) · [第 40 条 · 可选申请及提议](条文补录3101.lean#L54) · [第 41 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 42 条 · 听取职责核对](条文补录2801.lean#L39) · [43](吐鲁番市制定地方性法规条例.lean#L13) · [第 44 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 45 条 · 可选决策程序](条文补录3101.lean#L82) · [第 46 条 · 交付表决与表决记录](条文补录11601.lean#L30) · [第 47 条 · 并列行为核对](条文补录2301.lean#L26) · [第 49 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 50 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 51 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 52 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 54 条 · 会同办理许可核对](条文补录4401.lean#L12) · [第 55 条 · 明示前提的承办核对](条文补录10601.lean#L46) · [第 56 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 57 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 58 条 · 议程前撤回权核对](条文补录3901.lean#L57) · [第 59 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 60 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 62 条 · 日数余量](条文补录001.lean#L14) · [第 63 条 · 条件许可行为](条文补录901.lean#L51) · [第 64 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 65 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 66 条 · 条件义务](条文补录401.lean#L93) · [第 67 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 68 条 · 施行日](条文补录14201.lean#L31) |
+| [吐鲁番市城镇居民住宅小区电动车停放充电消防安全管理规定](原文/吐鲁番市城镇居民住宅小区电动车停放充电消防安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8e1df196031) | 11 | [第 1 条 · 地域和事项](条文补录301.lean#L38) · [2](吐鲁番市城镇居民住宅小区电动车停放充电消防安全管理规定.lean#L11) · [第 3 条 · 直接负责事项](条文补录801.lean#L56) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 5 条 · 义务](行为规范001.lean#L67) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 7 条 · 分项义务](条文补录301.lean#L54) · [第 8 条 · 义务](行为规范001.lean#L71) · [第 9 条 · 罚款区间](数值规则.lean#L24) · [第 10 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [第 11 条 · 施行日](条文补录001.lean#L68) |
+| [吐鲁番市大风灾害防御条例](原文/吐鲁番市大风灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd402a71007ed) | 17 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [3](吐鲁番市大风灾害防御条例.lean#L11) · [第 4 条 · 并列两项任务](条文补录1101.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 并列行为核对](条文补录2301.lean#L54) · [第 7 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 8 条 · 加强工作](条文补录1701.lean#L64) · [第 9 条 · 分句条件义务](条文补录601.lean#L53) · [10](吐鲁番市大风灾害防御条例.lean#L24) · [11](吐鲁番市大风灾害防御条例.lean#L37) · [第 12 条 · 组织协调职责核对](条文补录2801.lean#L65) · [第 13 条 · 分句条件义务](条文补录601.lean#L66) · [第 14 条 · 阶段义务](条文补录501.lean#L15) · [第 15 条 · 事后履责分支核对](条文补录3701.lean#L26) · [第 16 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 17 条 · 施行日](条文补录001.lean#L81) |
+| [吐鲁番市林木保护管理条例](原文/吐鲁番市林木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0de1547a64fa) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [3](吐鲁番市林木保护管理条例.lean#L11) · [第 4 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 职责分工事项](条文补录801.lean#L131) · [7](吐鲁番市林木保护管理条例.lean#L27) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [12](吐鲁番市林木保护管理条例.lean#L40) · [第 13 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 14 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 15 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [16](吐鲁番市林木保护管理条例.lean#L53) · [17](吐鲁番市林木保护管理条例.lean#L66) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 19 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 20 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L52) · [22](吐鲁番市林木保护管理条例.lean#L79) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 24 条 · 倍数罚款](条文补录101.lean#L105) · [第 25 条 · 责令事项及前提核对](条文补录14802.lean#L29) · [第 26 条 · 明示承办与办理环节](条文补录14801.lean#L10) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L78) · [28](吐鲁番市林木保护管理条例.lean#L92) · [第 29 条 · 施行日](条文补录001.lean#L175) |
+| [吐鲁番市艾丁湖湿地保护条例](原文/吐鲁番市艾丁湖湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc3187084ab8) | 21 | [1](吐鲁番市艾丁湖湿地保护条例.lean#L11) · [第 2 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 3 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 加强工作](条文补录1701.lean#L77) · [第 7 条 · 公示公开要求](条文补录2401.lean#L50) · [第 8 条 · 义务](行为规范001.lean#L123) · [第 9 条 · 义务](行为规范001.lean#L127) · [第 10 条 · 义务](行为规范001.lean#L131) · [第 11 条 · 禁止行为](条文补录001.lean#L204) · [第 12 条 · 义务](行为规范001.lean#L135) · [第 13 条 · 推进职责核对](条文补录2801.lean#L91) · [第 14 条 · 层级履行核对](条文补录4701.lean#L28) · [15](吐鲁番市艾丁湖湿地保护条例.lean#L27) · [16](吐鲁番市艾丁湖湿地保护条例.lean#L40) · [第 17 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 18 条 · 义务](行为规范001.lean#L139) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 20 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [第 21 条 · 施行日](条文补录001.lean#L224) |
 | [吐鲁番市人民代表大会议事规则](原文/吐鲁番市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c5ae0189bacd0867119d) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 3 条 · 授权范围和办理记录](条文补录10901.lean#L12) · [第 4 条 · 决定审批主体](条文补录2201.lean#L12) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 比例下限](条文补录101.lean#L13) · [第 7 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 9 条 · 事前履责分支核对](条文补录3701.lean#L12) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 11 条 · 组织职责核对](条文补录2801.lean#L13) · [第 12 条 · 过半数](条文补录101.lean#L26) · [第 13 条 · 按项核对审议与决定事项](条文补录9301.lean#L29) · [第 14 条 · 过半数](条文补录101.lean#L39) · [第 15 条 · 报告报送要求](条文补录2401.lean#L11) · [第 16 条 · 决定审批主体](条文补录2201.lean#L25) · [第 17 条 · 可选行为记录](条文补录9901.lean#L12) · [第 18 条 · 条件义务](条文补录401.lean#L15) · [第 19 条 · 条件义务](条文补录401.lean#L28) · [第 20 条 · 条件许可行为](条文补录901.lean#L12) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 22 条 · 决定审批主体](条文补录2201.lean#L38) · [第 23 条 · 办理程度核对](条文补录2501.lean#L13) · [第 25 条 · 条件许可行为](条文补录901.lean#L25) · [第 26 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 27 条 · 决定审批主体](条文补录2201.lean#L51) · [第 28 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 29 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 31 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 32 条 · 并列行为核对](条文补录2301.lean#L12) · [第 33 条 · 数量上限](条文补录101.lean#L54) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 35 条 · 邀请职责核对](条文补录2801.lean#L26) · [第 36 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 38 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 39 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 40 条 · 数量下限](条文补录101.lean#L65) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 43 条 · 组织实施主体](条文补录2201.lean#L64) · [第 44 条 · 决定审批主体](条文补录2201.lean#L77) · [第 45 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 46 条 · 登记备案要求](条文补录2401.lean#L24) · [第 47 条 · 条件义务](条文补录401.lean#L41) · [第 48 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 50 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 51 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 52 条 · 条件义务](条文补录401.lean#L54) · [第 53 条 · 可选行为记录](条文补录9901.lean#L31) · [第 54 条 · 主体许可行为](条文补录901.lean#L38) · [第 55 条 · 条件义务](条文补录401.lean#L67) · [第 56 条 · 义务](行为规范001.lean#L12) · [第 58 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 59 条 · 可选行为记录](条文补录9901.lean#L50) · [第 60 条 · 过半数](条文补录101.lean#L77) · [第 61 条 · 行使条件与完整事项](条文补录2101.lean#L38) · [第 62 条 · 施行日](条文补录14201.lean#L14) |
 | [吐鲁番市地下水资源保护条例](原文/吐鲁番市地下水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c0fb653018c13f478c40e50) | 23 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 8 条 · 行使条件与完整事项](条文补录2101.lean#L103) · [第 9 条 · 组织活动](条文补录1701.lean#L12) · [第 10 条 · 开展活动](条文补录1701.lean#L25) · [第 11 条 · 义务](行为规范001.lean#L33) · [第 12 条 · 义务](行为规范001.lean#L37) · [第 14 条 · 报告报送要求](条文补录2401.lean#L37) · [第 15 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 16 条 · 并列行为核对](条文补录2301.lean#L40) · [第 18 条 · 分句条件义务](条文补录601.lean#L27) · [第 19 条 · 鼓励职责核对](条文补录2801.lean#L52) · [第 20 条 · 条件义务](条文补录401.lean#L106) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 22 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 23 条 · 施行日](条文补录001.lean#L29) |
-| [吐鲁番市城乡环境卫生管理条例](原文/吐鲁番市城乡环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e009d41420062) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 组织开展活动](条文补录1701.lean#L51) · [第 7 条 · 普遍义务](条文补录701.lean#L14) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 10 条 · 决定审批主体](条文补录2201.lean#L116) · [第 11 条 · 清单义务适用](条文补录2001.lean#L13) · [第 12 条 · 义务与禁止](条文补录601.lean#L40) · [第 13 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 14 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 18 条 · 禁止](行为规范001.lean#L44) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L48) · [第 21 条 · 义务](行为规范001.lean#L52) · [第 22 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 23 条 · 义务](行为规范001.lean#L56) · [第 24 条 · 明示途径核对](条文补录2701.lean#L38) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 26 条 · 分项禁止](条文补录301.lean#L14) · [第 27 条 · 义务](行为规范001.lean#L60) · [第 28 条 · 罚款区间](条文补录001.lean#L42) · [第 29 条 · 罚款区间](数值规则.lean#L11) · [第 30 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 31 条 · 施行日](条文补录001.lean#L55) |
-| [吐鲁番市城镇居民住宅小区电动车停放充电消防安全管理规定](原文/吐鲁番市城镇居民住宅小区电动车停放充电消防安全管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c996b019ab8e1df196031) | 11 | [第 1 条 · 地域和事项](条文补录301.lean#L38) · [第 3 条 · 直接负责事项](条文补录801.lean#L56) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 5 条 · 义务](行为规范001.lean#L67) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 7 条 · 分项义务](条文补录301.lean#L54) · [第 8 条 · 义务](行为规范001.lean#L71) · [第 9 条 · 罚款区间](数值规则.lean#L24) · [第 10 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [第 11 条 · 施行日](条文补录001.lean#L68) |
-| [吐鲁番市大风灾害防御条例](原文/吐鲁番市大风灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cd402a71007ed) | 17 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 4 条 · 并列两项任务](条文补录1101.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 并列行为核对](条文补录2301.lean#L54) · [第 7 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 8 条 · 加强工作](条文补录1701.lean#L64) · [第 9 条 · 分句条件义务](条文补录601.lean#L53) · [第 12 条 · 组织协调职责核对](条文补录2801.lean#L65) · [第 13 条 · 分句条件义务](条文补录601.lean#L66) · [第 14 条 · 阶段义务](条文补录501.lean#L15) · [第 15 条 · 事后履责分支核对](条文补录3701.lean#L26) · [第 16 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 17 条 · 施行日](条文补录001.lean#L81) |
+| [吐鲁番市城乡环境卫生管理条例](原文/吐鲁番市城乡环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e009d41420062) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 组织开展活动](条文补录1701.lean#L51) · [第 7 条 · 普遍义务](条文补录701.lean#L14) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 9 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 10 条 · 决定审批主体](条文补录2201.lean#L116) · [第 11 条 · 清单义务适用](条文补录2001.lean#L13) · [第 12 条 · 义务与禁止](条文补录601.lean#L40) · [第 13 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 14 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 18 条 · 禁止](行为规范001.lean#L44) · [第 19 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L48) · [第 21 条 · 义务](行为规范001.lean#L52) · [第 22 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 23 条 · 义务](行为规范001.lean#L56) · [第 24 条 · 明示途径核对](条文补录2701.lean#L38) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 26 条 · 分项禁止](条文补录301.lean#L14) · [第 27 条 · 义务](行为规范001.lean#L60) · [第 28 条 · 罚款区间](条文补录001.lean#L42) · [第 29 条 · 罚款区间](数值规则.lean#L11) · [第 30 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 31 条 · 施行日](条文补录001.lean#L55) |
 | [吐鲁番市婚丧事宜移风易俗规定](原文/吐鲁番市婚丧事宜移风易俗规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101940234d57b0edf) | 12 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L75) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 并列两项任务](条文补录1101.lean#L39) · [第 6 条 · 明示途径核对](条文补录2701.lean#L51) · [第 7 条 · 鼓励事项](条文补录1501.lean#L26) · [第 8 条 · 义务](行为规范001.lean#L78) · [第 9 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 10 条 · 并列两项任务](条文补录1101.lean#L52) · [第 11 条 · 义务](行为规范001.lean#L82) · [第 12 条 · 施行日](条文补录001.lean#L94) |
-| [吐鲁番市文明行为促进条例](原文/吐鲁番市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081713927d10171b59069f7152d) | 43 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L91) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L89) · [第 10 条 · 按项核对政策支持](条文补录9301.lean#L46) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 14 条 · 规定要求核对](条文补录1401.lean#L26) · [第 15 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 17 条 · 义务](行为规范001.lean#L93) · [第 18 条 · 义务](行为规范001.lean#L97) · [第 19 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 20 条 · 层级履行核对](条文补录4701.lean#L13) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 26 条 · 结合特定情况办理](条文补录1801.lean#L25) · [第 27 条 · 义务](行为规范001.lean#L101) · [第 28 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 32 条 · 并列主体的权利行使](条文补录14803.lean#L11) · [第 33 条 · 罚款区间](条文补录001.lean#L107) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 35 条 · 罚款区间](条文补录001.lean#L120) · [第 36 条 · 罚款区间](数值规则.lean#L37) · [第 37 条 · 罚款区间](条文补录001.lean#L133) · [第 38 条 · 任一情形](条文补录001.lean#L146) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 41 条 · 处罚条件及认定核对](条文补录14802.lean#L11) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 43 条 · 施行日](条文补录001.lean#L162) |
-| [吐鲁番市林木保护管理条例](原文/吐鲁番市林木保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0de1547a64fa) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 4 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 职责分工事项](条文补录801.lean#L131) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 11 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 13 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 14 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 15 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 19 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 20 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 24 条 · 倍数罚款](条文补录101.lean#L105) · [第 25 条 · 责令事项及前提核对](条文补录14802.lean#L29) · [第 26 条 · 明示承办与办理环节](条文补录14801.lean#L10) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 29 条 · 施行日](条文补录001.lean#L175) |
-| [吐鲁番市百里风区公路极端天气防范应对规定](原文/吐鲁番市百里风区公路极端天气防范应对规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ab8e813ca4c64) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 4 条 · 义务](行为规范001.lean#L108) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 6 条 · 明确事项核对](条文补录3001.lean#L51) · [第 10 条 · 任一情形](条文补录001.lean#L188) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 12 条 · 义务](行为规范001.lean#L112) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 14 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 16 条 · 并列三项任务](条文补录1101.lean#L65) · [第 17 条 · 义务](行为规范001.lean#L116) · [第 18 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [19](施行日期.lean#L1) |
-| [吐鲁番市艾丁湖湿地保护条例](原文/吐鲁番市艾丁湖湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191bc3187084ab8) | 21 | [第 2 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 3 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 加强工作](条文补录1701.lean#L77) · [第 7 条 · 公示公开要求](条文补录2401.lean#L50) · [第 8 条 · 义务](行为规范001.lean#L123) · [第 9 条 · 义务](行为规范001.lean#L127) · [第 10 条 · 义务](行为规范001.lean#L131) · [第 11 条 · 禁止行为](条文补录001.lean#L204) · [第 12 条 · 义务](行为规范001.lean#L135) · [第 13 条 · 推进职责核对](条文补录2801.lean#L91) · [第 14 条 · 层级履行核对](条文补录4701.lean#L28) · [第 17 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 18 条 · 义务](行为规范001.lean#L139) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 20 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [第 21 条 · 施行日](条文补录001.lean#L224) |
+| [吐鲁番市文明行为促进条例](原文/吐鲁番市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081713927d10171b59069f7152d) | 43 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L91) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 8 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L89) · [第 10 条 · 按项核对政策支持](条文补录9301.lean#L46) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 14 条 · 规定要求核对](条文补录1401.lean#L26) · [第 15 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 17 条 · 义务](行为规范001.lean#L93) · [第 18 条 · 义务](行为规范001.lean#L97) · [第 19 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 20 条 · 层级履行核对](条文补录4701.lean#L13) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 26 条 · 结合特定情况办理](条文补录1801.lean#L25) · [第 27 条 · 义务](行为规范001.lean#L101) · [第 28 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 32 条 · 并列主体的权利行使](条文补录14803.lean#L11) · [第 33 条 · 罚款区间](条文补录001.lean#L107) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 35 条 · 罚款区间](条文补录001.lean#L120) · [第 36 条 · 罚款区间](数值规则.lean#L37) · [第 37 条 · 罚款区间](条文补录001.lean#L133) · [第 38 条 · 任一情形](条文补录001.lean#L146) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 41 条 · 处罚条件及认定核对](条文补录14802.lean#L11) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 43 条 · 施行日](条文补录001.lean#L162) |
+| [吐鲁番市百里风区公路极端天气防范应对规定](原文/吐鲁番市百里风区公路极端天气防范应对规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819a7c97b2019ab8e813ca4c64) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 4 条 · 义务](行为规范001.lean#L108) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 6 条 · 明确事项核对](条文补录3001.lean#L51) · [第 9 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 10 条 · 任一情形](条文补录001.lean#L188) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 12 条 · 义务](行为规范001.lean#L112) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 14 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 16 条 · 并列三项任务](条文补录1101.lean#L65) · [第 17 条 · 义务](行为规范001.lean#L116) · [第 18 条 · 转引依据与办理记录](条文补录13501.lean#L42) · [19](施行日期.lean#L1) |
 | [吐鲁番市葡萄干质量管理条例](原文/吐鲁番市葡萄干质量管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197ceefa3264774) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L107) · [第 3 条 · 地域和事项](条文补录301.lean#L123) · [第 4 条 · 职责分工事项](条文补录801.lean#L161) · [第 5 条 · 义务](行为规范001.lean#L19) · [第 6 条 · 制度建设动作核对](条文补录7201.lean#L41) · [第 7 条 · 并列三项任务](条文补录1101.lean#L78) · [第 8 条 · 并列两项任务](条文补录1101.lean#L91) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 11 条 · 数量下限](条文补录101.lean#L120) · [第 12 条 · 并列两项任务](条文补录1101.lean#L104) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 15 条 · 数量下限](条文补录101.lean#L136) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 17 条 · 鼓励事项](条文补录1501.lean#L68) · [第 18 条 · 数量下限](条文补录101.lean#L153) · [第 19 条 · 分句条件义务](条文补录601.lean#L79) · [第 20 条 · 分项义务](条文补录301.lean#L139) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 23 条 · 加强工作](条文补录1701.lean#L90) · [第 24 条 · 完整前件与应办分支](条文补录13201.lean#L11) · [第 25 条 · 并列四项任务](条文补录1101.lean#L117) · [第 26 条 · 并列义务](条文补录401.lean#L119) · [第 27 条 · 条件义务](条文补录401.lean#L132) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 29 条 · 同版引条前件](条文补录10201.lean#L12) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 32 条 · 施行日](条文补录14201.lean#L48) |

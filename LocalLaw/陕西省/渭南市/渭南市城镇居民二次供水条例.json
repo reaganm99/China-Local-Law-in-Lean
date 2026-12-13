@@ -1,0 +1,49 @@
+{
+  "title": "渭南市城镇居民二次供水条例",
+  "authority": "渭南市人民代表大会常务委员会",
+  "version": "索引公布日 2023-01-03，施行日 2023-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818187c29b14018828e7fbfd15df",
+  "total": 30,
+  "articles": [
+    {
+      "number": 2,
+      "part": "城镇居民二次供水定义",
+      "rule": "城镇公共供水经二次供水设施存储、加压后供居民家庭使用，属于二次供水。",
+      "claim": "residentialSecondarySupply true true true householdUse = householdUse",
+      "theorem": "LocalLaw.«陕西省».«渭南市».«渭南市城镇居民二次供水条例».residentialSecondarySupplyRule",
+      "text": "第二条　本条例所称城镇居民二次供水（以下简称二次供水），是指通过二次供水设施将城镇公共供水进行存储、加压后，提供给居民家庭使用的供水方式。\n本条例所称二次供水设施，是指为二次供水设置的泵房、水池（箱）、水泵、阀门、电控装置、消毒设备、压力水容器、供水管道等设施。"
+    },
+    {
+      "number": 8,
+      "part": "信息化平台推行主体",
+      "rule": "供水行政主管部门推行二次供水信息化平台建设。",
+      "claim": "推行平台建设的法定主体是供水行政主管部门。",
+      "theorem": "LocalLaw.«陕西省».«渭南市».«渭南市城镇居民二次供水条例».waterAuthorityPromotesPlatform",
+      "text": "第八条　供水行政主管部门推行二次供水信息化平台建设，加强对二次供水设施集中监控、统一调度。"
+    },
+    {
+      "number": 11,
+      "part": "居民水表配置",
+      "rule": "水表出户，每户配置一表，计量到户。",
+      "claim": "meetsMeteringRequirement true true measuredByHousehold = measuredByHousehold",
+      "theorem": "LocalLaw.«陕西省».«渭南市».«渭南市城镇居民二次供水条例».meetsMeteringRequirementRule",
+      "text": "第十一条　二次供水设施的设计、施工，应当执行国家和省、市有关规范和标准，并符合下列要求：\n（一）水表出户、一户一表、计量到户；\n（二）储水设施的容积、加压设施、管道口径符合与城镇公共供水管网连接的条件和要求；\n（三）储水设施应当独立设置，生活用水、消防用水不得合用储水设施；\n（四）储水设施应当密封，防鼠、防尘、防渗漏、耐腐蚀；\n（五）涉水材料应当符合国家和省相关质量标准和饮用水卫生标准，不得使用国家和省明令禁止或者淘汰的管材、配件、设备以及其他非环保储水设施；\n（六）储水设施和泵房周围2米范围内不得有污水管线，10米范围内不得设置化粪池、渗水井和其他有污染的设施，不得堆放有毒、有害、易腐蚀物质；\n（七）二次供水设施周边应当设置入侵报警、远程监控等必要的安防设施；\n（八）法律、法规规定的其他要求。"
+    },
+    {
+      "number": 13,
+      "part": "完工后水质检测报告",
+      "rule": "设施完工后的检测须由具备法定资质的机构完成，检测应当合格并出具水质检测报告。",
+      "claim": "hasCompliantWaterQualityReport true true reportIssued = reportIssued",
+      "theorem": "LocalLaw.«陕西省».«渭南市».«渭南市城镇居民二次供水条例».hasCompliantWaterQualityReportRule",
+      "text": "第十三条　二次供水设施完工后，建设单位应当按照有关技术规范，进行冲洗、试压、消毒等，经具有法定资质的水质检测机构检测合格并出具《水质检测报告》。"
+    },
+    {
+      "number": 17,
+      "part": "管理人员与档案",
+      "rule": "运行管理单位应配备专人并建立运行维护管理档案。",
+      "claim": "meetsStaffingAndRecordsDuties true maintenanceArchive = maintenanceArchive",
+      "theorem": "LocalLaw.«陕西省».«渭南市».«渭南市城镇居民二次供水条例».meetsStaffingAndRecordsDutiesRule",
+      "text": "第十七条　二次供水设施运行管理单位应当建立健全运行维护管理工作制度、服务规范和安全操作规程，并遵守下列规定：\n（一）配备专人进行管理；\n（二）定期巡检，及时修复或者更新锈蚀、损坏、老化的二次供水设施及部件；\n（三）建立运行维护管理档案，对安全运行、故障处理、清洗、消毒、检测、更新改造等情况记录归档；\n（四）水泵机组运行噪声不得高于国家规定的环境噪声标准；\n（五）落实治安防范责任和突发事件应急管理措施；\n（六）法律、法规规定的其他要求。"
+    }
+  ]
+}

@@ -58,6 +58,69 @@ def select(text):
     r=parse(q)
     if r:return [r[0],q,[len(r[2]),len(r[3]),*map(len,r[3])]]
 
+# 从档案中完整抽取一个连续编号的项目组。法律效果与兜底项需按原条文确认。
+from scoped_acts import plain_clause
+GROUP_LABEL={m:'连续编号分项核对·'+v for m,v in LABEL.items()}
+GROUP_KINDS=set(GROUP_LABEL.values())
+KINDS.update(GROUP_KINDS)
+
+def group_mode(head):
+    if re.search('前项|前款|前条|不属于|未履行|不享有|并非|除非|免于|不必|另有|除外|不得不|不适用|不受|放弃|免予|无须|并未|不包括|没有下列|未有下列|无下列|不具备下列|不符合下列|不发生下列|拒绝履行|不履行|未按下列|未经下列|未执行|不执行|违反下列|不遵守|不需要|不包含|不得有下列情形之一的除外',head):return
+    if re.search(r'^(?:其他|除|未|不符合|不得不|未经|无|违背|不具有|拒不|且|并|或者|但|没有|凡不|其中)',head):return
+    if re.search('法定代表人|权力机关|禁止性规定|禁止的行为|违反.*禁止|对禁止|禁止.*的规定|禁止.*除|未遵守|未达到|未提供|未提交|不起诉|按下列.*处罚',head):return
+    if re.search('(?:禁止|不得|严禁).{1,80}(?:区域外|范围外|地区外|以外|场所外|区内|范围内|区域内|规定外)|属于禁止|列为禁止|禁止.*的行为，|禁止.*标志|禁止.*区域，|禁止.*外，|除.*外.*禁止|排除.*下列|免除.*下列',head):
+        return 'candidate' if re.search('下列|以下',head) else None
+    if re.search('禁止|严禁|不得',head):
+        if re.search('应当|必须|可以|享有|有权|责令|处罚|不予|禁止.*以外|禁止.*不得|有关.*禁止|下列.*不得.*除|未经|方可',head):return
+        if re.search('(?:禁止|严禁|不得).*(?:下列|以下)|(?:下列|以下).*(?:禁止|严禁|不得)',head):return 'prohibited'
+        return
+    if re.search('(?:有|出现|发生|发现|存在|具有|符合|具备|遇有|属于)(?:以下|下列)(?:事项|情形|行为|情况|条件|事由|问题|情节|事实|表现)之一',head):
+        if not re.search('未有|无下列|未出现|不符合|未发生|未具备|不具备|没有|不属于|无以下|尚无|未发现|不存在|不出现|不发生|不具有|不含|未发现',head):return 'reason'
+        return
+    if '之一' in head:return
+    if re.search('(?:下列|以下).+(?:应当|必须)|(?:支持|倡导|指导|鼓励|督促|选择|建议|分别|引导).*(?:下列|以下)|(?:做到|符合|具备)(?:下列|以下)条件的',head):return 'candidate'
+    mode=route(head)
+    if mode:return mode
+    if not re.search('下列|以下|主要包括|主要有|具体包括|范围是|主要职责|规定如下|分别为|包括[：:]|含义[：:]|职责[：:]|内容[：:]',head):return
+    if re.search(r'^(?:违反|对违反|依法给予|构成犯罪)|按照下列标准.*罚款|追究|法律责任|撤销|处以|不予|不再|免除|违反.*规定的|处分',head):return
+    if (re.search('应当|必须',head) and not re.search('可以|享有|有权|择一|选择|任一|依照|按照|遵循以下程序|采用以下方式|按下列|选取|分别|或者',head)
+            and re.search(r'(?:履行|遵守|承担|具备|提供|提交|采取|做到|符合|落实|载明|供给|公开|建立|执行|办理|遵循|满足|做好|落实)(?:好)?(?:下列|以下).{1,24}[：:]$',head)):
+        return 'duty'
+    if re.search(r'(?:履行|主要|承担|工作|机构|下列|以下)职责(?:如下|为|包括|是|有)?[：:]$',head) and not re.search('支持|可以|鼓励|权利|职权|授权',head):return 'role'
+    # 其余只核对列举归属，尤其不把选项、鼓励、权利和释义处理成应逐项履行的义务。
+    return 'candidate'
+
+def group_parse(q):
+    if re.search('安保|具体操作|结构图|监测设备|危险物品|消防通道|疏散|灭火|巡逻|值守|人员密集场所|生物制|野生动物繁|监视|采集血|安全保卫|军用|易制|制造方法|作业规程|样品采集|检验方法|检测方法|监管系统|传染|配备.*器材|危险作业|消杀|采集样|消防站|安全防护|监测系统|野外调查|易燃|易爆',q):return
+    if not q.endswith('。') or not 18<=len(q)<=1400 or q.count('。')!=1:return
+    if q.count('：')+q.count(':')!=1:return
+    ms=list(MARK.finditer(q))
+    if not 2<=len(ms)<=22:return
+    head=q[:ms[0].start()]
+    if not 4<=len(head)<=208 or not head.endswith(('：',':')) or re.search('[。；;]',head):return
+    if not plain_clause('引导语'+head) or not (mode:=group_mode(head)):return
+    items=[];punct=[]
+    for i,m in enumerate(ms):
+        if (m[1] or m[2])!=cn(i+1):return
+        body=q[m.end():ms[i+1].start() if i+1<len(ms) else len(q)]
+        if len(body)<3 or body[-1:] not in ('。','；',';') or re.search('[。:：]',body[:-1]):return
+        w=body[:-1]
+        if not plain_clause('列举分项'+body) or w in items:return
+        if re.search('另有规定|本款|免于|以上各项|除外|不适用|免予|除非|下列|前款|前项|前两项|上述各项|第一项至|其他各项|各项中|不包括|[、，；]$|^(?:但|或者|其中|和|及|以及|依照本项)',w):return
+        if mode in ('role','duty','procedure') and re.search('任选|选取一个|二选一|任选其一|任意一|选择一项|任选一种|至少一项|可以选择|可以采用',w):return
+        items.append(w)
+        punct.append(body[-1])
+    return GROUP_LABEL[mode],mode,head,items,punct
+
+def group_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if '（一）' not in body and '(一)' not in body:return
+    for s in body.split('。')[:-1]:
+        q=s.lstrip('\\\ue004')+'。'
+        if body.count(q)!=1:continue
+        r=group_parse(q)
+        if r:return [r[0],q,[len(r[2]),len(r[3]),*map(len,r[3])]]
+
 INTRO='''import LocalLaw.EnumeratedTests
 
 /- 按列举引导语和分项全文核对。需先核实共同前提、主体、例外、关联条件和各项的具体含义。
@@ -72,7 +135,7 @@ open LocalLaw.EnumeratedTests
 '''
 
 def render_clause(tag,kind,quote):
-    label,mode,head,items,punct=parse(quote)
+    label,mode,head,items,punct=group_parse(quote) if kind in GROUP_KINDS else parse(quote)
     assert label==kind and len(items)==len(punct)
     names=', '.join('"'+s+'"' for s in items)
     partial=str(mode in ('reason','prohibited','candidate')).lower()

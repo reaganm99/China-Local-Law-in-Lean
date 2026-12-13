@@ -2,7 +2,7 @@
 
 [返回宁夏回族自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 13 件合计 **467 条**，1 件条数待核。已开始 13 件，含 404 条规则和 13 条施行日。
+候选 **14 件**。其中 13 件合计 **467 条**，1 件条数待核。已开始 13 件，含 434 条规则和 13 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -43,6 +43,422 @@ example : remaining true false false 29 = none := by decide
 
 </details>
 
+### [石嘴山市停车管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b30d47cc763fd)
+
+索引公布日 2025-11-24，施行日 2026-01-01。
+
+> 第二条　本市行政区域内停车设施的规划、建设、使用以及停车管理与服务活动适用本条例。
+> 法律、法规对公共交通、道路客货运输、危险化学品运输等专用车辆的停车管理另有规定的，从其规定。
+
+[第 2 条 · 属地适用及专用车辆例外 · 查看 Lean 形式化](石嘴山市停车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 属地适用及专用车辆例外。本市停车设施和管理服务活动适用条例，另有专用车辆规定时从其规定。 -/
+def parkingScopeRule (inCity activity specialRules : Bool) : Bool := inCity && activity && !specialRules
+theorem parkingScope (l a : Bool) : parkingScopeRule l a true = false := by simp [parkingScopeRule]
+example : parkingScopeRule true true false = true := by decide
+example : parkingScopeRule true true true = false := by decide
+```
+
+</details>
+
+> 第十七条　住宅小区现有停车泊位不能满足业主停车需求的，在不影响道路通行、消防安全、应急救援且不侵占绿地的前提下，按照物业管理相关法律法规的规定，经业主共同决定，可以统筹利用共有的道路、场地设置停车泊位。
+
+[第 17 条 · 共有场地停车泊位决定程序 · 查看 Lean 形式化](石嘴山市停车管理条例.lean#L22)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 共有场地停车泊位决定程序。泊位不足、满足法定前提且经业主共同决定时，可以使用共有道路场地增设。 -/
+def sharedParkingRule (shortage statutoryConditions ownersDecision : Bool) : Bool := shortage && statutoryConditions && ownersDecision
+theorem sharedParking (s c : Bool) : sharedParkingRule s c false = false := by simp [sharedParkingRule]
+example : sharedParkingRule true true true = true := by decide
+example : sharedParkingRule true true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　国家机关、社会团体以及其他公益、公用企业事业单位面向社会公众开放的停车设施不得收费，确需收费的，报经所在地人民政府批准同意后，实行政府定价管理。
+
+[第 32 条 · 公益单位公众停车收费审批 · 查看 Lean 形式化](石嘴山市停车管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公益单位公众停车收费审批。确需收费且获所在地人民政府批准时实行政府定价。 -/
+def publicParkingPriceRule (necessary governmentApproved : Bool) : Bool := necessary && governmentApproved
+theorem publicParkingPrice (n : Bool) : publicParkingPriceRule n false = false := by simp [publicParkingPriceRule]
+example : publicParkingPriceRule true true = true := by decide
+example : publicParkingPriceRule true false = false := by decide
+```
+
+</details>
+
+> 第三十七条　违反本条例规定，机动车驾驶人停车或者临时停车，妨碍其他车辆、行人通行的，由公安机关交通管理部门责令其立即驶离；拒不驶离或者机动车驾驶人不在现场的，可以将其车辆拖离停放地，并及时告知当事人停放地点，处一百元罚款。
+
+[第 37 条 · 妨碍通行停车的驶离命令 · 查看 Lean 形式化](石嘴山市停车管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 妨碍通行停车的驶离命令。停车或者临时停车妨碍其他车辆或行人通行时，责令立即驶离。 -/
+def leaveImmediatelyRule (parked temporaryParked obstructs : Bool) : Bool := (parked || temporaryParked) && obstructs
+theorem leaveImmediately (p t : Bool) : leaveImmediatelyRule p t false = false := by simp [leaveImmediatelyRule]
+example : leaveImmediatelyRule false true true = true := by decide
+example : leaveImmediatelyRule true false false = false := by decide
+```
+
+</details>
+
+### [石嘴山市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff808081736ba74201742a28a1b573be)
+
+索引公布日 2020-08-03，施行日 2020-10-01。
+
+> 第二条　本市行政区域内养犬、犬只经营以及相关管理活动，适用本条例。
+> 军用、警用、救援、导盲等特种犬只和特定用途犬只的管理不适用本条例。
+
+[第 2 条 · 地域及活动范围 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域及活动范围。本市养犬、犬只经营及相关管理适用条例，特种和特定用途犬只管理除外。 -/
+def dogScopeRule (inCity coveredActivity exemptUse : Bool) : Bool := inCity && coveredActivity && !exemptUse
+theorem dogScope (l a : Bool) : dogScopeRule l a true = false := by simp [dogScopeRule]
+example : dogScopeRule true true false = true := by decide
+example : dogScopeRule true true true = false := by decide
+```
+
+</details>
+
+> 第三条　养犬管理遵循政府监管、养犬人自律、基层组织参与、社会公众监督相结合的原则。
+
+[第 3 条 · 管理原则 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L22)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。检验政府监管、养犬人自律、基层参与及公众监督四要素。 -/
+def dogGovernanceRule (government owner community publicOversight : Bool) : Bool := government && owner && community && publicOversight
+theorem dogGovernance (g o c : Bool) : dogGovernanceRule g o c false = false := by simp [dogGovernanceRule]
+example : dogGovernanceRule true true true true = true := by decide
+example : dogGovernanceRule true true true false = false := by decide
+```
+
+</details>
+
+> 第四条　市、县（区）人民政府应当建立由公安、城市管理、农业农村、市场监管、卫生健康、司法行政、综合执法监督等部门组成的养犬管理工作协调机制，组织协调本辖区内的养犬管理工作。
+> 公安机关是养犬管理工作的主管部门，负责养犬登记，处置狂犬，查处因犬只伤人、犬吠扰民等违法行为。
+> 城市管理部门负责流动售犬，违规携犬外出、进入公共场所等影响市容环境卫生行为，处置流浪犬。
+> 农业农村部门负责犬类免疫管理、疫病防治及犬类易传染性疾病预防知识的宣传。
+> 市场监督管理部门负责犬类经营活动的监督管理。
+> 卫生健康部门负责规范医疗机构狂犬病门诊建设，人用狂犬病疫苗接种及犬伤患者诊治，人患狂犬病疫情的监测，狂犬病应急处置防治知识宣传。
+> 其他相关部门依照各自职责做好养犬管理工作。
+> 乡镇人民政府、街道办事处应当按照职责配合做好养犬管理工作，开展依法养犬、文明养犬、狂犬病防治知识的宣传教育。
+
+[第 4 条 · 经营活动的监督管理分工 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营活动的监督管理分工。犬只经营监督交由市场监督管理部门。 -/
+def marketDivisionRule (commercialActivity registrationOnly : Bool) : Bool := commercialActivity && !registrationOnly
+theorem marketDivision (c : Bool) : marketDivisionRule c true = false := by simp [marketDivisionRule]
+example : marketDivisionRule true false = true := by decide
+example : marketDivisionRule true true = false := by decide
+```
+
+</details>
+
+> 第六条　任何单位和个人有权对违法养犬行为进行劝阻,对举报、投诉，相关管理部门应当及时处理，并为举报（投诉）人保密。
+
+[第 6 条 · 投诉及举报处理 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投诉及举报处理。有关部门对投诉和举报均负及时处理及保密义务。 -/
+def confidentialHandlingRule (complaint report : Bool) : Bool := complaint || report
+theorem confidentialHandling : confidentialHandlingRule true false = true := by simp [confidentialHandlingRule]
+example : confidentialHandlingRule false true = true := by decide
+example : confidentialHandlingRule false false = false := by decide
+```
+
+</details>
+
+> 第七条　实行犬只狂犬病强制免疫制度。养犬人应当在犬只犬龄满三个月或者免疫间隔期届满前，在农业农村部门指定的免疫点为犬只接种狂犬病疫苗，取得免疫证明。
+> 禁止转让、伪造或者变造犬只狂犬病免疫证明。\
+
+[第 7 条 · 免疫证明的文件管理 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 免疫证明的文件管理。免疫证明不得转让、伪造或变造。 -/
+def certificateMisuseRule (transferred forged altered : Bool) : Bool := transferred || forged || altered
+theorem certificateMisuse (f a : Bool) : certificateMisuseRule true f a = true := by simp [certificateMisuseRule]
+example : certificateMisuseRule false false true = true := by decide
+example : certificateMisuseRule false false false = false := by decide
+```
+
+</details>
+
+> 第十条　单位和个人不得饲养烈性犬或者其他禁养犬，治安重点保护单位除外。
+> 烈性犬和其他禁养犬的名录，由公安机关会同农业农村部门确定，向社会公布。
+
+[第 10 条 · 禁养犬名录制定程序 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁养犬名录制定程序。名录由公安机关会同农业农村部门确定并向社会公布。 -/
+def restrictedListRule (police agriculture published : Bool) : Bool := police && agriculture && published
+theorem restrictedList (p a : Bool) : restrictedListRule p a false = false := by simp [restrictedListRule]
+example : restrictedListRule true true true = true := by decide
+example : restrictedListRule true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　养犬人应当承担犬只狂犬病免疫接种、电子标识植入、无害化处理等相关服务费用。
+> 3.  养犬行为规范
+
+[第 16 条 · 养犬服务费用承担 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L81)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养犬服务费用承担。相关服务费用由养犬人承担。 -/
+def ownerServiceFeeRule (isOwner coveredFee : Bool) : Bool := isOwner && coveredFee
+theorem ownerServiceFee (f : Bool) : ownerServiceFeeRule false f = false := by simp [ownerServiceFeeRule]
+example : ownerServiceFeeRule true true = true := by decide
+example : ownerServiceFeeRule false true = false := by decide
+```
+
+</details>
+
+> 第二十一条　犬只死亡的，养犬人应当按照动物防疫相关规定无害化处置犬只尸体。
+> 4.  犬只收容与领养
+
+[第 21 条 · 犬只死亡后的主体责任 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L92)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 犬只死亡后的主体责任。犬只死亡时由养犬人依相关规定承担处置义务。 -/
+def deadDogDutyRule (isOwner dogDied : Bool) : Bool := isOwner && dogDied
+theorem deadDogDuty (o : Bool) : deadDogDutyRule o false = false := by simp [deadDogDutyRule]
+example : deadDogDutyRule true true = true := by decide
+example : deadDogDutyRule false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　从事犬只养殖、交易、服务等相关经营活动的，应当符合法律法规规定的动物防疫条件，依法取得经营许可；如实记录犬只的品种、数量和流向，采取措施防止犬只扰民、保护环境卫生，接受有关部门的监督检查。
+
+[第 24 条 · 经营记录 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营记录。经营活动应如实记录品种、数量及流向。 -/
+def dogTradeRecordsRule (breed count destination : Bool) : Bool := breed && count && destination
+theorem dogTradeRecords (b c : Bool) : dogTradeRecordsRule b c false = false := by simp [dogTradeRecordsRule]
+example : dogTradeRecordsRule true true true = true := by decide
+example : dogTradeRecordsRule true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　违反本条例规定，有下列行为之一的，由城市管理部门给予警告，并可处五十元罚款。
+> （一）在住宅小区公共区域养犬、设置犬舍的；
+> （二）携带犬只出户未拴束牵领，或者牵引带超过一点五米的；
+> （三）携带犬只出入住宅楼道或者乘坐电梯，不主动避让他人、不采取安全措施防止犬只伤人的；
+> （四）未及时清理犬只粪便的；
+> （五）携带犬只进入禁止的公共场所的；
+> （六）携带犬只乘坐公共交通工具的。
+
+[第 28 条 · 城市管理机关给予警告的两项情形 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L113)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市管理机关给予警告的两项情形。未及时清理犬只粪便或携犬乘坐公共交通工具时给予警告。 -/
+def dogWarningRule (wasteUncollected publicTransport : Bool) : Bool := wasteUncollected || publicTransport
+theorem dogWarning : dogWarningRule false true = true := by simp [dogWarningRule]
+example : dogWarningRule true false = true := by decide
+example : dogWarningRule false false = false := by decide
+```
+
+</details>
+
+> 第三十二条　违反本条例规定，一年内累计受到两次以上行政处罚的，由公安机关没收犬只，注销养犬登记，五年内不予办理养犬登记。
+
+[第 32 条 · 重复处罚后的登记处理 · 查看 Lean 形式化](石嘴山市养犬管理条例.lean#L129)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重复处罚后的登记处理。以一年内违反本条例受行政处罚的次数和经核实的限制期已过整年数为输入。两次以上触发注销登记及五年内不予登记，未判断没收行为。 -/
+def repeatDogSanctionsRule (annualCount : Nat) : Bool := decide (2 ≤ annualCount)
+
+def dogReRegistrationBlocked (annualCount yearsElapsed : Nat) : Bool :=
+  repeatDogSanctionsRule annualCount && decide (yearsElapsed < 5)
+
+theorem repeatDogSanctions : repeatDogSanctionsRule 2 = true := rfl
+example : dogReRegistrationBlocked 2 4 = true := rfl
+example : dogReRegistrationBlocked 2 5 = false := rfl
+example : dogReRegistrationBlocked 1 0 = false := rfl
+```
+
+</details>
+
+### [石嘴山市工业固体废物污染环境防治条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037f9f88326a1)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第二条　本条例适用于本市行政区域内工业固体废物污染环境的防治及其监督管理。
+> 放射性工业固体废物、工业危险废物污染环境的防治不适用本条例。
+> 法律、法规对工业固体废物污染环境的防治另有规定的，从其规定。
+
+[第 2 条 · 适用及例外 · 查看 Lean 形式化](石嘴山市工业固体废物污染环境防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用及例外。本市工业固体废物污染防治及监督管理适用条例，排除所列两类废物及另有法律法规规定的情形。 -/
+def industrialWasteScopeRule (inCity covered excluded superseded : Bool) : Bool := inCity && covered && !excluded && !superseded
+theorem industrialWasteScope (l c e : Bool) : industrialWasteScopeRule l c e true = false := by simp [industrialWasteScopeRule]
+example : industrialWasteScopeRule true true false false = true := by decide
+example : industrialWasteScopeRule true true true false = false := by decide
+```
+
+</details>
+
+> 第五条　产生、收集、贮存、运输、利用、处置工业固体废物的单位和个人，应当采取措施防止或者减少工业固体废物对环境的污染，对所造成的环境污染和生态损害依法承担责任。
+
+[第 5 条 · 污染和生态损害责任 · 查看 Lean 形式化](石嘴山市工业固体废物污染环境防治条例.lean#L23)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 污染和生态损害责任。有关单位和个人对造成的环境污染或生态损害依法承担责任。 -/
+def wasteLiabilityRule (coveredActor pollution ecologicalDamage : Bool) : Bool := coveredActor && (pollution || ecologicalDamage)
+theorem wasteLiability : wasteLiabilityRule true false true = true := by simp [wasteLiabilityRule]
+example : wasteLiabilityRule true true false = true := by decide
+example : wasteLiabilityRule true false false = false := by decide
+```
+
+</details>
+
+> 第十八条　产生、收集、贮存、运输、利用、处置工业固体废物的单位应当将工业固体废物突发环境事件的防范措施纳入应急预案，开展应急演练，提升应急处置能力。
+
+[第 18 条 · 应急预案及演练义务 · 查看 Lean 形式化](石嘴山市工业固体废物污染环境防治条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 应急预案及演练义务。所列单位应将突发环境事件防范措施纳入预案并开展演练。 -/
+def wasteEmergencyPlanRule (preventionInPlan drillsHeld : Bool) : Bool := preventionInPlan && drillsHeld
+theorem wasteEmergencyPlan (p : Bool) : wasteEmergencyPlanRule p false = false := by simp [wasteEmergencyPlanRule]
+example : wasteEmergencyPlanRule true true = true := by decide
+example : wasteEmergencyPlanRule true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　在工业固体废物污染防治监督管理中，滥用职权、玩忽职守、徇私舞弊的，依法给予处分，构成犯罪的，依法追究刑事责任。
+
+[第 32 条 · 监督管理人员处分 · 查看 Lean 形式化](石嘴山市工业固体废物污染环境防治条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督管理人员处分。在监督管理中滥用职权、玩忽职守或徇私舞弊，依法给予处分。 -/
+def wasteOfficialDisciplineRule (abuse negligence favoritism : Bool) : Bool := abuse || negligence || favoritism
+theorem wasteOfficialDiscipline : wasteOfficialDisciplineRule false true false = true := by simp [wasteOfficialDisciplineRule]
+example : wasteOfficialDisciplineRule true false false = true := by decide
+example : wasteOfficialDisciplineRule false false false = false := by decide
+```
+
+</details>
+
+### [石嘴山市湿地保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f093101940725430e25f3)
+
+索引公布日 2024-11-29，施行日 2025-01-01。
+
+> 第一条　为了加强湿地保护，维护湿地生态功能及生物多样性，促进湿地资源可持续利用，根据《中华人民共和国湿地保护法》等法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](石嘴山市湿地保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。以条例列举的三个目的检验完整性。 -/
+def wetlandPurposesRule (protection ecology sustainable : Bool) : Bool := protection && ecology && sustainable
+theorem wetlandPurposes (p e : Bool) : wetlandPurposesRule p e false = false := by simp [wetlandPurposesRule]
+example : wetlandPurposesRule true true true = true := by decide
+example : wetlandPurposesRule true true false = false := by decide
+```
+
+</details>
+
+> 第十四条　市、县（区）人民政府对破碎化严重或者功能退化的自然湿地进行综合整治和修复，经科学论证，对具备恢复条件的湿地，因地制宜采取措施恢复湿地生态功能。
+
+[第 14 条 · 自然湿地修复程序 · 查看 Lean 形式化](石嘴山市湿地保护条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自然湿地修复程序。科学论证确认具备恢复条件后，对严重破碎化或功能退化的自然湿地采取恢复措施。 -/
+def wetlandRestorationRule (fragmented degraded assessed recoverable : Bool) : Bool := (fragmented || degraded) && assessed && recoverable
+theorem wetlandRestoration : wetlandRestorationRule false false true true = false := by simp [wetlandRestorationRule]
+example : wetlandRestorationRule true false true true = true := by decide
+example : wetlandRestorationRule true false false true = false := by decide
+```
+
+</details>
+
+> 第十五条　湿地修复应当按照批准的湿地保护规划、湿地修复方案实施，符合国家和自治区有关湿地保护的标准和技术规范，维持湿地区域生物多样性及湿地生态系统结构与功能的完整性，不得破坏或者影响野生动物栖息环境、破坏自然景观和地质遗址等。
+
+[第 15 条 · 修复方案审批 · 查看 Lean 形式化](石嘴山市湿地保护条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 修复方案审批。湿地修复须按批准的规划和修复方案实施。 -/
+def approvedRestorationRule (plan proposal : Bool) : Bool := plan && proposal
+theorem approvedRestoration (p : Bool) : approvedRestorationRule p false = false := by simp [approvedRestorationRule]
+example : approvedRestorationRule true true = true := by decide
+example : approvedRestorationRule true false = false := by decide
+```
+
+</details>
+
 ### [石嘴山市文明祭祀条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a036de4f85256b)
 
 索引公布日 2026-08-04。
@@ -74,17 +490,17 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [石嘴山市人民代表大会及其常务委员会立法程序规定](原文/石嘴山市人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197af7ea57f75cf) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 6 条 · 主体许可行为](条文补录901.lean#L12) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 9 条 · 一致关系核对](条文补录2701.lean#L12) · [第 10 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L15) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 16 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 19 条 · 条件义务](条文补录401.lean#L28) · [第 20 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 24 条 · 派员职责核对](条文补录2801.lean#L26) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 29 条 · 过半数](条文补录101.lean#L13) · [第 30 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 32 条 · 派员职责核对](条文补录2801.lean#L39) · [第 33 条 · 公示公开要求](条文补录2401.lean#L11) · [34](石嘴山市人民代表大会及其常务委员会立法程序规定.lean#L13) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 38 条 · 可选决策程序](条文补录3101.lean#L96) · [第 39 条 · 可选决策程序](条文补录3101.lean#L110) · [第 40 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 日数余量](条文补录001.lean#L14) · [第 42 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 43 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 44 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 45 条 · 日数余量](条文补录001.lean#L27) · [第 46 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 47 条 · 义务](行为规范001.lean#L16) · [第 48 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 49 条 · 日数余量](条文补录001.lean#L42) · [第 50 条 · 主体许可行为](条文补录901.lean#L25) · [第 52 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 53 条 · 义务](行为规范001.lean#L20) · [第 54 条 · 条件义务](条文补录401.lean#L41) · [第 55 条 · 加强工作](条文补录1701.lean#L12) · [第 56 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 57 条 · 及时办理](条文补录1201.lean#L13) · [第 58 条 · 施行日](条文补录14201.lean#L14) |
-| [石嘴山市停车管理条例](原文/石嘴山市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b30d47cc763fd) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 并列三项任务](条文补录1101.lean#L13) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L27) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L31) · [第 11 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 条件义务](条文补录401.lean#L54) · [第 13 条 · 条件义务](条文补录401.lean#L67) · [第 14 条 · 鼓励事项](条文补录1501.lean#L26) · [第 15 条 · 数量上限](条文补录101.lean#L39) · [第 16 条 · 条件下的义务与禁止](条文补录601.lean#L14) · [第 18 条 · 明示主体的整句选择办理](条文补录14901.lean#L11) · [第 19 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 20 条 · 义务](行为规范001.lean#L39) · [第 21 条 · 义务](行为规范001.lean#L43) · [第 22 条 · 标准规范核对](条文补录1401.lean#L13) · [第 23 条 · 提前量](条文补录101.lean#L53) · [第 24 条 · 分项义务](条文补录301.lean#L14) · [第 25 条 · 分项义务](条文补录301.lean#L37) · [第 26 条 · 分项义务](条文补录301.lean#L59) · [第 27 条 · 禁止](行为规范001.lean#L47) · [第 28 条 · 条件禁止](条文补录401.lean#L80) · [第 29 条 · 分项禁止](条文补录301.lean#L79) · [第 30 条 · 办理程度核对](条文补录2501.lean#L13) · [第 31 条 · 列举情形之一](条文补录301.lean#L100) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 34 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 35 条 · 责令改正事项核对](条文补录14803.lean#L11) · [第 36 条 · 罚款区间](数值规则.lean#L11) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 39 条 · 施行日](条文补录001.lean#L56) |
-| [石嘴山市养犬管理条例](原文/石嘴山市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201742a28a1b573be) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 5 条 · 配合职责核对](条文补录2801.lean#L52) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 9 条 · 适用语境与禁止行为](条文补录13801.lean#L28) · [第 11 条 · 全部条件](条文补录001.lean#L69) · [第 12 条 · 全部条件](条文补录001.lean#L86) · [第 13 条 · 任一情形](条文补录001.lean#L104) · [第 14 条 · 条件义务](条文补录401.lean#L93) · [第 15 条 · 义务](行为规范001.lean#L54) · [第 17 条 · 禁止行为](条文补录001.lean#L121) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 19 条 · 分句条件义务](条文补录601.lean#L40) · [第 20 条 · 立即办理](条文补录1201.lean#L26) · [第 22 条 · 义务](行为规范001.lean#L58) · [第 23 条 · 鼓励事项](条文补录1501.lean#L40) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 27 条 · 罚款区间](条文补录001.lean#L138) · [第 29 条 · 罚款区间](条文补录001.lean#L158) · [第 30 条 · 罚款区间](数值规则.lean#L24) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 33 条 · 完整前件与适用依据分支](条文补录14801.lean#L11) · [第 34 条 · 施行日](条文补录001.lean#L171) |
-| [石嘴山市城市公园管理条例](原文/石嘴山市城市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70184a92ae7753e08) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 机构身份与职责记录](条文补录14805.lean#L10) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 鼓励事项](条文补录1501.lean#L54) · [第 7 条 · 主体权利行使](条文补录901.lean#L38) · [第 8 条 · 会同办理](条文补录1201.lean#L39) · [第 9 条 · 规划方案核对](条文补录1401.lean#L26) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 11 条 · 编制文件](条文补录1601.lean#L12) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 13 条 · 规定要求核对](条文补录1401.lean#L39) · [第 14 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 15 条 · 禁止](行为规范001.lean#L65) · [第 16 条 · 义务](行为规范001.lean#L69) · [第 18 条 · 清单义务适用](条文补录2001.lean#L13) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 20 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 21 条 · 及时办理](条文补录1201.lean#L52) · [第 22 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 23 条 · 并列义务](条文补录401.lean#L106) · [第 24 条 · 规定要求核对](条文补录1401.lean#L52) · [第 25 条 · 分项禁止](条文补录301.lean#L120) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 27 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 28 条 · 罚款区间](数值规则.lean#L39) · [第 29 条 · 罚款区间](条文补录001.lean#L184) · [第 30 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 31 条 · 施行日](条文补录001.lean#L198) |
+| [石嘴山市人民代表大会及其常务委员会立法程序规定](原文/石嘴山市人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197af7ea57f75cf) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 6 条 · 主体许可行为](条文补录901.lean#L12) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 9 条 · 一致关系核对](条文补录2701.lean#L12) · [第 10 条 · 按项核对办理规定](条文补录9301.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 13 条 · 条件义务](条文补录401.lean#L15) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 16 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 19 条 · 条件义务](条文补录401.lean#L28) · [第 20 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 24 条 · 派员职责核对](条文补录2801.lean#L26) · [第 25 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 29 条 · 过半数](条文补录101.lean#L13) · [第 30 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 32 条 · 派员职责核对](条文补录2801.lean#L39) · [第 33 条 · 公示公开要求](条文补录2401.lean#L11) · [34](石嘴山市人民代表大会及其常务委员会立法程序规定.lean#L13) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 38 条 · 可选决策程序](条文补录3101.lean#L96) · [第 39 条 · 可选决策程序](条文补录3101.lean#L110) · [第 40 条 · 过半数](条文补录101.lean#L26) · [第 41 条 · 日数余量](条文补录001.lean#L14) · [第 42 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 43 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 44 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 45 条 · 日数余量](条文补录001.lean#L27) · [第 46 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 47 条 · 义务](行为规范001.lean#L16) · [第 48 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 49 条 · 日数余量](条文补录001.lean#L42) · [第 50 条 · 主体许可行为](条文补录901.lean#L25) · [第 51 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 52 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 53 条 · 义务](行为规范001.lean#L20) · [第 54 条 · 条件义务](条文补录401.lean#L41) · [第 55 条 · 加强工作](条文补录1701.lean#L12) · [第 56 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 57 条 · 及时办理](条文补录1201.lean#L13) · [第 58 条 · 施行日](条文补录14201.lean#L14) |
+| [石嘴山市停车管理条例](原文/石嘴山市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b30d47cc763fd) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](石嘴山市停车管理条例.lean#L11) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 并列三项任务](条文补录1101.lean#L13) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L27) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L31) · [第 11 条 · 义务](行为规范001.lean#L35) · [第 12 条 · 条件义务](条文补录401.lean#L54) · [第 13 条 · 条件义务](条文补录401.lean#L67) · [第 14 条 · 鼓励事项](条文补录1501.lean#L26) · [第 15 条 · 数量上限](条文补录101.lean#L39) · [第 16 条 · 条件下的义务与禁止](条文补录601.lean#L14) · [17](石嘴山市停车管理条例.lean#L22) · [第 18 条 · 明示主体的整句选择办理](条文补录14901.lean#L11) · [第 19 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 20 条 · 义务](行为规范001.lean#L39) · [第 21 条 · 义务](行为规范001.lean#L43) · [第 22 条 · 标准规范核对](条文补录1401.lean#L13) · [第 23 条 · 提前量](条文补录101.lean#L53) · [第 24 条 · 分项义务](条文补录301.lean#L14) · [第 25 条 · 分项义务](条文补录301.lean#L37) · [第 26 条 · 分项义务](条文补录301.lean#L59) · [第 27 条 · 禁止](行为规范001.lean#L47) · [第 28 条 · 条件禁止](条文补录401.lean#L80) · [第 29 条 · 分项禁止](条文补录301.lean#L79) · [第 30 条 · 办理程度核对](条文补录2501.lean#L13) · [第 31 条 · 列举情形之一](条文补录301.lean#L100) · [32](石嘴山市停车管理条例.lean#L32) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 34 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 35 条 · 责令改正事项核对](条文补录14803.lean#L11) · [第 36 条 · 罚款区间](数值规则.lean#L11) · [37](石嘴山市停车管理条例.lean#L42) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 39 条 · 施行日](条文补录001.lean#L56) |
+| [石嘴山市养犬管理条例](原文/石嘴山市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201742a28a1b573be) | 34 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [2](石嘴山市养犬管理条例.lean#L11) · [3](石嘴山市养犬管理条例.lean#L22) · [4](石嘴山市养犬管理条例.lean#L32) · [第 5 条 · 配合职责核对](条文补录2801.lean#L52) · [6](石嘴山市养犬管理条例.lean#L49) · [7](石嘴山市养犬管理条例.lean#L59) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 9 条 · 适用语境与禁止行为](条文补录13801.lean#L28) · [10](石嘴山市养犬管理条例.lean#L70) · [第 11 条 · 全部条件](条文补录001.lean#L69) · [第 12 条 · 全部条件](条文补录001.lean#L86) · [第 13 条 · 任一情形](条文补录001.lean#L104) · [第 14 条 · 条件义务](条文补录401.lean#L93) · [第 15 条 · 义务](行为规范001.lean#L54) · [16](石嘴山市养犬管理条例.lean#L81) · [第 17 条 · 禁止行为](条文补录001.lean#L121) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 19 条 · 分句条件义务](条文补录601.lean#L40) · [第 20 条 · 立即办理](条文补录1201.lean#L26) · [21](石嘴山市养犬管理条例.lean#L92) · [第 22 条 · 义务](行为规范001.lean#L58) · [第 23 条 · 鼓励事项](条文补录1501.lean#L40) · [24](石嘴山市养犬管理条例.lean#L103) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 27 条 · 罚款区间](条文补录001.lean#L138) · [28](石嘴山市养犬管理条例.lean#L113) · [第 29 条 · 罚款区间](条文补录001.lean#L158) · [第 30 条 · 罚款区间](数值规则.lean#L24) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L26) · [32](石嘴山市养犬管理条例.lean#L129) · [第 33 条 · 完整前件与适用依据分支](条文补录14801.lean#L11) · [第 34 条 · 施行日](条文补录001.lean#L171) |
+| [石嘴山市工业固体废物污染环境防治条例](原文/石嘴山市工业固体废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037f9f88326a1) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [2](石嘴山市工业固体废物污染环境防治条例.lean#L11) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [5](石嘴山市工业固体废物污染环境防治条例.lean#L23) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 8 条 · 并列四项任务](条文补录1101.lean#L65) · [第 9 条 · 分句条件义务](条文补录601.lean#L92) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 11 条 · 并列三项任务](条文补录1101.lean#L78) · [第 12 条 · 如实提供](条文补录1201.lean#L91) · [第 13 条 · 义务](行为规范001.lean#L90) · [第 14 条 · 义务](行为规范001.lean#L94) · [第 15 条 · 义务](行为规范001.lean#L98) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L102) · [18](石嘴山市工业固体废物污染环境防治条例.lean#L33) · [第 19 条 · 加强工作](条文补录1701.lean#L38) · [第 20 条 · 鼓励事项](条文补录1501.lean#L82) · [第 21 条 · 义务](行为规范001.lean#L106) · [第 22 条 · 鼓励事项](条文补录1501.lean#L96) · [第 23 条 · 擅自行为限制](条文补录1301.lean#L78) · [第 24 条 · 义务](行为规范001.lean#L110) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 26 条 · 及时办理](条文补录1201.lean#L104) · [第 27 条 · 条件许可行为](条文补录901.lean#L51) · [第 28 条 · 义务](行为规范001.lean#L114) · [第 29 条 · 法律法规转致](条文补录1001.lean#L78) · [第 30 条 · 罚款区间](数值规则.lean#L84) · [第 31 条 · 罚款区间](条文补录001.lean#L307) · [32](石嘴山市工业固体废物污染环境防治条例.lean#L43) · [第 33 条 · 施行日](条文补录14201.lean#L59) |
+| [石嘴山市湿地保护条例](原文/石嘴山市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101940725430e25f3) | 20 | [1](石嘴山市湿地保护条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L263) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 鼓励事项](条文补录1501.lean#L138) · [第 6 条 · 条件义务](条文补录401.lean#L158) · [第 7 条 · 分项义务](条文补录301.lean#L279) · [第 8 条 · 普遍禁止](条文补录701.lean#L40) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 10 条 · 数量上限](条文补录101.lean#L90) · [第 11 条 · 并列两项任务](条文补录1101.lean#L104) · [第 12 条 · 禁止行为](条文补录001.lean#L495) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [14](石嘴山市湿地保护条例.lean#L21) · [15](石嘴山市湿地保护条例.lean#L31) · [第 16 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 17 条 · 罚款区间](数值规则.lean#L123) · [第 18 条 · 赔偿和致损归属核对](条文补录13701.lean#L11) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 20 条 · 施行日](条文补录001.lean#L514) |
+| [石嘴山市城市公园管理条例](原文/石嘴山市城市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70184a92ae7753e08) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 机构身份与职责记录](条文补录14805.lean#L10) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 6 条 · 鼓励事项](条文补录1501.lean#L54) · [第 7 条 · 主体权利行使](条文补录901.lean#L38) · [第 8 条 · 会同办理](条文补录1201.lean#L39) · [第 9 条 · 规划方案核对](条文补录1401.lean#L26) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 11 条 · 编制文件](条文补录1601.lean#L12) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 13 条 · 规定要求核对](条文补录1401.lean#L39) · [第 14 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 15 条 · 禁止](行为规范001.lean#L65) · [第 16 条 · 义务](行为规范001.lean#L69) · [第 17 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L12) · [第 18 条 · 清单义务适用](条文补录2001.lean#L13) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 20 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 21 条 · 及时办理](条文补录1201.lean#L52) · [第 22 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 23 条 · 并列义务](条文补录401.lean#L106) · [第 24 条 · 规定要求核对](条文补录1401.lean#L52) · [第 25 条 · 分项禁止](条文补录301.lean#L120) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 27 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 28 条 · 罚款区间](数值规则.lean#L39) · [第 29 条 · 罚款区间](条文补录001.lean#L184) · [第 30 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 31 条 · 施行日](条文补录001.lean#L198) |
 | [石嘴山市城市餐厨垃圾管理条例](原文/石嘴山市城市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd016652e4379402de) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L144) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14804.lean#L12) · [第 4 条 · 并列两项任务](条文补录1101.lean#L26) · [第 6 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 7 条 · 分项义务](条文补录301.lean#L160) · [第 8 条 · 清单义务适用](条文补录2001.lean#L27) · [第 9 条 · 分项义务](条文补录301.lean#L183) · [第 10 条 · 清单义务适用](条文补录2001.lean#L41) · [第 12 条 · 制定编制主体](条文补录2201.lean#L12) · [第 13 条 · 禁止行为](条文补录001.lean#L211) · [第 14 条 · 直接负责事项](条文补录801.lean#L11) · [第 15 条 · 提前量](条文补录101.lean#L66) · [第 16 条 · 条件义务](条文补录401.lean#L119) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 19 条 · 会同办理](条文补录1201.lean#L65) · [第 20 条 · 义务](行为规范001.lean#L76) · [第 21 条 · 责令改正主体](条文补录2201.lean#L25) · [第 22 条 · 罚款区间](数值规则.lean#L52) · [第 23 条 · 罚款区间](条文补录001.lean#L229) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 26 条 · 施行日](条文补录14201.lean#L31) |
 | [石嘴山市工业企业大气污染防治条例](原文/石嘴山市工业企业大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037f8425e2687) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L207) · [第 4 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 5 条 · 分句条件义务](条文补录601.lean#L53) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 7 条 · 直接负责事项](条文补录801.lean#L26) · [第 8 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 10 条 · 义务](行为规范001.lean#L83) · [第 11 条 · 如实提供](条文补录1201.lean#L78) · [第 12 条 · 加强工作](条文补录1701.lean#L25) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 14 条 · 规定要求核对](条文补录1401.lean#L65) · [第 15 条 · 并列三项任务](条文补录1101.lean#L39) · [第 16 条 · 并列两项任务](条文补录1101.lean#L52) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 18 条 · 明示途径核对](条文补录2701.lean#L51) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 20 条 · 分句条件义务](条文补录601.lean#L66) · [第 21 条 · 分句条件义务](条文补录601.lean#L79) · [第 22 条 · 编制文件](条文补录1601.lean#L51) · [第 23 条 · 罚款区间](条文补录001.lean#L248) · [第 24 条 · 罚款区间](条文补录001.lean#L262) · [第 25 条 · 罚款区间](条文补录001.lean#L275) · [第 26 条 · 罚款区间](条文补录001.lean#L291) · [第 27 条 · 罚款区间](数值规则.lean#L70) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 29 条 · 法律法规转致](条文补录1001.lean#L65) · [第 30 条 · 施行日](条文补录14201.lean#L45) |
-| [石嘴山市工业固体废物污染环境防治条例](原文/石嘴山市工业固体废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037f9f88326a1) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 8 条 · 并列四项任务](条文补录1101.lean#L65) · [第 9 条 · 分句条件义务](条文补录601.lean#L92) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 11 条 · 并列三项任务](条文补录1101.lean#L78) · [第 12 条 · 如实提供](条文补录1201.lean#L91) · [第 13 条 · 义务](行为规范001.lean#L90) · [第 14 条 · 义务](行为规范001.lean#L94) · [第 15 条 · 义务](行为规范001.lean#L98) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L102) · [第 19 条 · 加强工作](条文补录1701.lean#L38) · [第 20 条 · 鼓励事项](条文补录1501.lean#L82) · [第 21 条 · 义务](行为规范001.lean#L106) · [第 22 条 · 鼓励事项](条文补录1501.lean#L96) · [第 23 条 · 擅自行为限制](条文补录1301.lean#L78) · [第 24 条 · 义务](行为规范001.lean#L110) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 26 条 · 及时办理](条文补录1201.lean#L104) · [第 27 条 · 条件许可行为](条文补录901.lean#L51) · [第 28 条 · 义务](行为规范001.lean#L114) · [第 29 条 · 法律法规转致](条文补录1001.lean#L78) · [第 30 条 · 罚款区间](数值规则.lean#L84) · [第 31 条 · 罚款区间](条文补录001.lean#L307) · [第 33 条 · 施行日](条文补录14201.lean#L59) |
-| [石嘴山市工业遗产保护与利用条例](原文/石嘴山市工业遗产保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b41ef79cc7e13) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 加强工作](条文补录1701.lean#L51) · [第 7 条 · 主体权利行使](条文补录901.lean#L64) · [第 8 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 9 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L121) · [第 11 条 · 列举条件择一核对](条文补录4201.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L125) · [第 14 条 · 可选办理事项与权限核对](条文补录9801.lean#L12) · [第 15 条 · 日数余量](条文补录001.lean#L320) · [第 16 条 · 义务](行为规范001.lean#L129) · [第 17 条 · 公告发布主体](条文补录2201.lean#L38) · [第 18 条 · 日数余量](条文补录001.lean#L336) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 21 条 · 禁止行为](条文补录001.lean#L352) · [第 22 条 · 阶段义务](条文补录501.lean#L28) · [第 23 条 · 结合关系核对](条文补录2701.lean#L64) · [第 24 条 · 政策表述与方式](条文补录1901.lean#L27) · [第 25 条 · 鼓励事项](条文补录1501.lean#L110) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 28 条 · 义务](行为规范001.lean#L133) · [第 29 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 30 条 · 罚款区间](条文补录001.lean#L370) · [第 31 条 · 罚款区间](条文补录001.lean#L383) · [第 32 条 · 罚款区间](数值规则.lean#L97) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 34 条 · 施行日](条文补录001.lean#L396) |
-| [石嘴山市市容和环境卫生管理条例](原文/石嘴山市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a037f98abf3059) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 8 条 · 并列义务](条文补录401.lean#L132) · [第 9 条 · 鼓励事项](条文补录1501.lean#L124) · [第 10 条 · 社会公开](条文补录1201.lean#L117) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 13 条 · 分项义务](条文补录301.lean#L224) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 16 条 · 义务](行为规范001.lean#L140) · [第 17 条 · 义务](行为规范001.lean#L144) · [第 18 条 · 禁止行为](条文补录001.lean#L409) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 20 条 · 普遍禁止](条文补录701.lean#L14) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 22 条 · 协调关系核对](条文补录2701.lean#L77) · [第 23 条 · 数量上限](条文补录101.lean#L78) · [第 24 条 · 及时办理](条文补录1201.lean#L130) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 28 条 · 禁止行为](条文补录001.lean#L425) · [第 29 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 32 条 · 任一情形](条文补录001.lean#L441) · [第 33 条 · 条件义务](条文补录401.lean#L145) · [第 35 条 · 办理管理主体](条文补录2201.lean#L51) · [第 36 条 · 义务](行为规范001.lean#L148) · [第 37 条 · 义务](行为规范001.lean#L152) · [第 38 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 39 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 42 条 · 工作日数余量](条文补录001.lean#L460) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 44 条 · 禁止行为](条文补录001.lean#L474) · [第 45 条 · 法律法规转致](条文补录1001.lean#L104) · [第 46 条 · 限期指令核对](条文补录2601.lean#L12) · [第 47 条 · 责令事项核对](条文补录2601.lean#L26) · [第 48 条 · 罚款区间](数值规则.lean#L110) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 52 条 · 可选参照与事项核对](条文补录8501.lean#L25) · [第 53 条 · 施行日](条文补录14201.lean#L73) |
+| [石嘴山市工业遗产保护与利用条例](原文/石嘴山市工业遗产保护与利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b41ef79cc7e13) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 加强工作](条文补录1701.lean#L51) · [第 7 条 · 主体权利行使](条文补录901.lean#L64) · [第 8 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 9 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L121) · [第 11 条 · 列举条件择一核对](条文补录4201.lean#L11) · [第 12 条 · 义务](行为规范001.lean#L125) · [第 14 条 · 可选办理事项与权限核对](条文补录9801.lean#L12) · [第 15 条 · 日数余量](条文补录001.lean#L320) · [第 16 条 · 义务](行为规范001.lean#L129) · [第 17 条 · 公告发布主体](条文补录2201.lean#L38) · [第 18 条 · 日数余量](条文补录001.lean#L336) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 21 条 · 禁止行为](条文补录001.lean#L352) · [第 22 条 · 阶段义务](条文补录501.lean#L28) · [第 23 条 · 结合关系核对](条文补录2701.lean#L64) · [第 24 条 · 政策表述与方式](条文补录1901.lean#L27) · [第 25 条 · 鼓励事项](条文补录1501.lean#L110) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 28 条 · 义务](行为规范001.lean#L133) · [第 29 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 30 条 · 罚款区间](条文补录001.lean#L370) · [第 31 条 · 罚款区间](条文补录001.lean#L383) · [第 32 条 · 罚款区间](数值规则.lean#L97) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 34 条 · 施行日](条文补录001.lean#L396) |
+| [石嘴山市市容和环境卫生管理条例](原文/石嘴山市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a037f98abf3059) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 8 条 · 并列义务](条文补录401.lean#L132) · [第 9 条 · 鼓励事项](条文补录1501.lean#L124) · [第 10 条 · 社会公开](条文补录1201.lean#L117) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 13 条 · 分项义务](条文补录301.lean#L224) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 16 条 · 义务](行为规范001.lean#L140) · [第 17 条 · 义务](行为规范001.lean#L144) · [第 18 条 · 禁止行为](条文补录001.lean#L409) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 20 条 · 普遍禁止](条文补录701.lean#L14) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 22 条 · 协调关系核对](条文补录2701.lean#L77) · [第 23 条 · 数量上限](条文补录101.lean#L78) · [第 24 条 · 及时办理](条文补录1201.lean#L130) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 28 条 · 禁止行为](条文补录001.lean#L425) · [第 29 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 31 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 32 条 · 任一情形](条文补录001.lean#L441) · [第 33 条 · 条件义务](条文补录401.lean#L145) · [第 35 条 · 办理管理主体](条文补录2201.lean#L51) · [第 36 条 · 义务](行为规范001.lean#L148) · [第 37 条 · 义务](行为规范001.lean#L152) · [第 38 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 39 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 42 条 · 工作日数余量](条文补录001.lean#L460) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 44 条 · 禁止行为](条文补录001.lean#L474) · [第 45 条 · 法律法规转致](条文补录1001.lean#L104) · [第 46 条 · 限期指令核对](条文补录2601.lean#L12) · [第 47 条 · 责令事项核对](条文补录2601.lean#L26) · [第 48 条 · 罚款区间](数值规则.lean#L110) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 52 条 · 可选参照与事项核对](条文补录8501.lean#L25) · [第 53 条 · 施行日](条文补录14201.lean#L73) |
 | [石嘴山市文明祭祀条例](原文/石嘴山市文明祭祀条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a036de4f85256b) | 11 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 4 条 · 并列三项任务](条文补录1101.lean#L91) · [第 5 条 · 村居委员会职责](条文补录701.lean#L27) · [第 6 条 · 加强工作](条文补录1701.lean#L64) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 8 条 · 分项禁止](条文补录301.lean#L243) · [第 9 条 · 规定要求核对](条文补录1401.lean#L78) · [第 10 条 · 法律法规转致](条文补录1001.lean#L143) · [11](施行日期.lean#L1) |
-| [石嘴山市湿地保护条例](原文/石嘴山市湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101940725430e25f3) | 20 | [第 2 条 · 地域和事项](条文补录301.lean#L263) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 鼓励事项](条文补录1501.lean#L138) · [第 6 条 · 条件义务](条文补录401.lean#L158) · [第 7 条 · 分项义务](条文补录301.lean#L279) · [第 8 条 · 普遍禁止](条文补录701.lean#L40) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 10 条 · 数量上限](条文补录101.lean#L90) · [第 11 条 · 并列两项任务](条文补录1101.lean#L104) · [第 12 条 · 禁止行为](条文补录001.lean#L495) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 16 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 17 条 · 罚款区间](数值规则.lean#L123) · [第 18 条 · 赔偿和致损归属核对](条文补录13701.lean#L11) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 20 条 · 施行日](条文补录001.lean#L514) |
-| [石嘴山市物业管理条例](原文/石嘴山市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c6e90508f4827) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L301) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 鼓励事项](条文补录1501.lean#L152) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 7 条 · 义务](行为规范001.lean#L159) · [第 8 条 · 及时办理](条文补录1201.lean#L143) · [第 10 条 · 并列行动分别核对](条文补录6001.lean#L40) · [第 11 条 · 规定要求核对](条文补录1401.lean#L91) · [第 12 条 · 阶段义务](条文补录501.lean#L41) · [第 13 条 · 登记备案要求](条文补录2401.lean#L24) · [第 14 条 · 数量上限](条文补录101.lean#L103) · [第 15 条 · 日数余量](条文补录001.lean#L527) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 19 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 20 条 · 分项义务](条文补录301.lean#L319) · [第 21 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 22 条 · 业主参与及分类表决](条文补录201.lean#L31) · [第 23 条 · 日数余量](条文补录001.lean#L541) · [第 24 条 · 阶段义务](条文补录501.lean#L54) · [第 25 条 · 期限余量](数值规则.lean#L138) · [第 26 条 · 清单职责适用](条文补录2001.lean#L55) · [第 28 条 · 主体许可行为](条文补录901.lean#L77) · [第 29 条 · 分项义务](条文补录301.lean#L344) · [第 30 条 · 日数余量](条文补录001.lean#L555) · [第 31 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 33 条 · 日数余量](条文补录001.lean#L570) · [第 34 条 · 周期办理](条文补录1201.lean#L156) · [第 35 条 · 分项禁止](条文补录301.lean#L368) · [第 36 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 37 条 · 分句条件义务](条文补录601.lean#L131) · [第 39 条 · 条件义务](条文补录401.lean#L171) · [第 40 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 41 条 · 公示公开要求](条文补录2401.lean#L37) · [第 42 条 · 义务](行为规范001.lean#L163) · [第 43 条 · 可选行为记录](条文补录9901.lean#L12) · [第 45 条 · 日数余量](条文补录001.lean#L589) · [第 46 条 · 阶段义务](条文补录501.lean#L67) · [第 47 条 · 决定审批主体](条文补录2201.lean#L64) · [第 49 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 50 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 51 条 · 条件许可行为](条文补录901.lean#L90) · [第 52 条 · 条件义务](条文补录401.lean#L184) · [第 53 条 · 可选办理方式](条文补录3101.lean#L124) · [第 54 条 · 义务](行为规范001.lean#L167) · [第 55 条 · 周期办理](条文补录1201.lean#L169) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 57 条 · 罚款区间](条文补录001.lean#L606) · [第 58 条 · 罚款区间](条文补录001.lean#L622) · [第 60 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 62 条 · 施行日](条文补录001.lean#L638) |
-| [石嘴山市饮用水水源保护条例](原文/石嘴山市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037f8f138268e) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L393) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 4 条 · 并列三项任务](条文补录1101.lean#L117) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L27) · [第 6 条 · 适用语境与行使权利](条文补录13801.lean#L62) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 8 条 · 制定编制主体](条文补录2201.lean#L77) · [第 9 条 · 义务](行为规范001.lean#L174) · [第 10 条 · 义务与禁止](条文补录601.lean#L144) · [第 11 条 · 必经手续要求](条文补录3501.lean#L27) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 13 条 · 禁止行为](条文补录001.lean#L651) · [第 14 条 · 禁止行为](条文补录001.lean#L671) · [第 15 条 · 禁止行为](条文补录001.lean#L694) · [第 16 条 · 义务和禁令分句分别核对](条文补录10301.lean#L28) · [第 17 条 · 条件义务](条文补录401.lean#L197) · [第 18 条 · 层级履行核对](条文补录4701.lean#L13) · [第 19 条 · 条件义务](条文补录401.lean#L210) · [第 20 条 · 并列四项任务](条文补录1101.lean#L130) · [第 21 条 · 分项义务](条文补录301.lean#L409) · [第 22 条 · 分项义务](条文补录301.lean#L429) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 24 条 · 加强工作](条文补录1701.lean#L77) · [第 25 条 · 组织活动](条文补录1701.lean#L90) · [第 26 条 · 并列三项任务](条文补录1101.lean#L143) · [第 28 条 · 分项义务](条文补录301.lean#L449) · [第 30 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 31 条 · 罚款区间](数值规则.lean#L152) · [第 32 条 · 罚款区间](条文补录001.lean#L712) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 34 条 · 罚款区间](条文补录001.lean#L725) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 36 条 · 施行日](条文补录14201.lean#L87) |
+| [石嘴山市物业管理条例](原文/石嘴山市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c635ffe017c6e90508f4827) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L301) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 鼓励事项](条文补录1501.lean#L152) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 7 条 · 义务](行为规范001.lean#L159) · [第 8 条 · 及时办理](条文补录1201.lean#L143) · [第 10 条 · 并列行动分别核对](条文补录6001.lean#L40) · [第 11 条 · 规定要求核对](条文补录1401.lean#L91) · [第 12 条 · 阶段义务](条文补录501.lean#L41) · [第 13 条 · 登记备案要求](条文补录2401.lean#L24) · [第 14 条 · 数量上限](条文补录101.lean#L103) · [第 15 条 · 日数余量](条文补录001.lean#L527) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 19 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 20 条 · 分项义务](条文补录301.lean#L319) · [第 21 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 22 条 · 业主参与及分类表决](条文补录201.lean#L31) · [第 23 条 · 日数余量](条文补录001.lean#L541) · [第 24 条 · 阶段义务](条文补录501.lean#L54) · [第 25 条 · 期限余量](数值规则.lean#L138) · [第 26 条 · 清单职责适用](条文补录2001.lean#L55) · [第 28 条 · 主体许可行为](条文补录901.lean#L77) · [第 29 条 · 分项义务](条文补录301.lean#L344) · [第 30 条 · 日数余量](条文补录001.lean#L555) · [第 31 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 32 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 33 条 · 日数余量](条文补录001.lean#L570) · [第 34 条 · 周期办理](条文补录1201.lean#L156) · [第 35 条 · 分项禁止](条文补录301.lean#L368) · [第 36 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 37 条 · 分句条件义务](条文补录601.lean#L131) · [第 39 条 · 条件义务](条文补录401.lean#L171) · [第 40 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 41 条 · 公示公开要求](条文补录2401.lean#L37) · [第 42 条 · 义务](行为规范001.lean#L163) · [第 43 条 · 可选行为记录](条文补录9901.lean#L12) · [第 44 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 45 条 · 日数余量](条文补录001.lean#L589) · [第 46 条 · 阶段义务](条文补录501.lean#L67) · [第 47 条 · 决定审批主体](条文补录2201.lean#L64) · [第 49 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 50 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 51 条 · 条件许可行为](条文补录901.lean#L90) · [第 52 条 · 条件义务](条文补录401.lean#L184) · [第 53 条 · 可选办理方式](条文补录3101.lean#L124) · [第 54 条 · 义务](行为规范001.lean#L167) · [第 55 条 · 周期办理](条文补录1201.lean#L169) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 57 条 · 罚款区间](条文补录001.lean#L606) · [第 58 条 · 罚款区间](条文补录001.lean#L622) · [第 60 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 62 条 · 施行日](条文补录001.lean#L638) |
+| [石嘴山市饮用水水源保护条例](原文/石嘴山市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a037f8f138268e) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L393) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 4 条 · 并列三项任务](条文补录1101.lean#L117) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L27) · [第 6 条 · 适用语境与行使权利](条文补录13801.lean#L62) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 8 条 · 制定编制主体](条文补录2201.lean#L77) · [第 9 条 · 义务](行为规范001.lean#L174) · [第 10 条 · 义务与禁止](条文补录601.lean#L144) · [第 11 条 · 必经手续要求](条文补录3501.lean#L27) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 13 条 · 禁止行为](条文补录001.lean#L651) · [第 14 条 · 禁止行为](条文补录001.lean#L671) · [第 15 条 · 禁止行为](条文补录001.lean#L694) · [第 16 条 · 义务和禁令分句分别核对](条文补录10301.lean#L28) · [第 17 条 · 条件义务](条文补录401.lean#L197) · [第 18 条 · 层级履行核对](条文补录4701.lean#L13) · [第 19 条 · 条件义务](条文补录401.lean#L210) · [第 20 条 · 并列四项任务](条文补录1101.lean#L130) · [第 21 条 · 分项义务](条文补录301.lean#L409) · [第 22 条 · 分项义务](条文补录301.lean#L429) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 24 条 · 加强工作](条文补录1701.lean#L77) · [第 25 条 · 组织活动](条文补录1701.lean#L90) · [第 26 条 · 并列三项任务](条文补录1101.lean#L143) · [第 28 条 · 分项义务](条文补录301.lean#L449) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 30 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 31 条 · 罚款区间](数值规则.lean#L152) · [第 32 条 · 罚款区间](条文补录001.lean#L712) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 34 条 · 罚款区间](条文补录001.lean#L725) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 36 条 · 施行日](条文补录14201.lean#L87) |
 | [石嘴山市文明行为促进条例](原文/石嘴山市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f36d221556462) | 待核 | — |

@@ -54,6 +54,39 @@ def select(text):
         q=s+'。'
         r=parse(q)
         if r and x.count(q)==1:return [r[0],q,list(map(len,r[2:]))]
+# 只处理有独立条件和明确后件的分句，保留原文的句号或分号。
+BRANCH_LABEL={mode:'明示条件分句·'+label for mode,label in LABEL.items()}
+BRANCH_KINDS=set(BRANCH_LABEL.values())
+KINDS.update(BRANCH_KINDS)
+def response_parse(q):
+    from scoped_acts import plain_clause
+    if not plain_clause(q) or q[-1] not in '。；' or BAD.search(q) or q.count('的，')!=1:return
+    left,_,right=q[:-1].partition('的，')
+    left+='的'
+    if not 4<=len(left)<=233 or not 3<=len(right)<=211 or not balanced(left) or not balanced(right):return
+    if re.search('刑事|犯罪|拘留|强制隔离|查缉|技术防范|行为人死亡|避免|逃避|其他违法行为的|处理方法|防治技术|不再|酌情|制裁|场所设置|违反前|尚不构成|并无|警械|防暴|治疗方案|有害物种|繁殖|消杀|制造工艺|危险作业|防治方法',q):return
+    if re.search('^(?:应当|可以|除|但是|给予|由|依照前|按照前)|是否|责令.{0,15}并处|决定是否|从重|未构成|免除|不负|其余|给予处分|行政处罚的决定|对.*处罚.*不服',left):return
+    if re.search('^并|^或者|^且|^其余|^再|^同时|逾期|拒不|不履行|未按|不改正|不执行|不服|未改|再次|不符合|尚不|造成损失的|构成|不接受|未取得|情节|经责令|经.*仍|不依法|不承担|不予|不罚|未能|免于|未在|不按照|违法行为的|有.*行为的|前项|不一致|尚未|依照前|未履行|不及时|其后|发生.*后|不赔偿|未缴纳',right):return
+    if not re.search(r'违反|违法|非法|未依|未按|未在|未履行|逾期|不依法|不按|不符合|未取得|不履行|不遵守|拒不|不配合|拒绝|伪造|违规|'
+                     r'乱收费|超标|侵害|不执行|滥用|玩忽|徇私|失职|渎职|侵占|骗取|冒领|损坏|损失|造成|损害|过错|擅自|不改正|不缴纳|'
+                     r'妨碍|违纪|超越|不办理|收取.*费用|没有.*依据|妨害|未办理|未提供|越权|隐瞒|弄虚作假|破坏|欺诈|涂改|超出|违反.*规定|'
+                     r'谋取|出具虚假|不合格|无正当理由|挪用|截留|情节严重|侵权|触犯|处置不当|骗取|玩忽职守|擅改|没有履行|未执行',left):return
+    if re.search('罚款|处以|处罚|给予警告|没收|处警告|吊销|予以警告|处以警告',right) and not re.search('机关.*处理.*结果|撤销.*处罚|取消.*处罚|申请|提起|对.*不服|减免|办理.*罚款|行使.*处罚权',right):
+        mode='refer' if REFERENCE.match(right) and not re.search('罚款|警告|吊销|没收|责令',right) else 'impose'
+    elif re.search('给予.{0,32}处分|依法处分|行政处分|政务处分|纪律处分|予以处分',right):mode='discipline'
+    elif re.search('赔偿|赔付',right) and re.search('损失|损坏|侵权|造成|影响|损害|侵害',left):mode='compensate'
+    elif re.search('追究.{0,22}责任|承担.{0,16}责任',right):mode='liability'
+    elif re.search('责令.{0,43}(?:停止|改正|改进|整改|纠正|退还|拆除|消除|补办|限期|恢复|返还|缴纳|退回|补交|关闭|退赔|更正|撤销|补缴|履行|清除|清理|改建|补偿|办理|退出|暂停|退回|重新|补发|撤除|退缴)',right):mode='rectify'
+    elif re.search('依照|按照|适用|依据|根据|参照|从其规定',right) and re.search('规定.*处理|规定.*执行|从其规定|依照.*处理|规定办理|依照.*执行',right):mode='refer'
+    else:return
+    return BRANCH_LABEL[mode],mode,left,right,''
+
+def response_select(text):
+    from scoped_acts import lead_pieces
+    for q in lead_pieces(text):
+        r=response_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ConsequenceChecks
 
 /- 只核实地方条文首个分支的办理记录。分号以后的其他分支留原文供另查。
@@ -66,8 +99,8 @@ open LocalLaw.ConsequenceChecks
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,left,right,tail=parse(quote)
-    assert typ==kind and quote==left+'，'+right+('；'+tail if tail else '')+'。'
+    typ,mode,left,right,tail=response_parse(quote) if kind in BRANCH_KINDS else parse(quote)
+    assert typ==kind and quote==left+'，'+right+('；'+tail if tail else '')+quote[-1] and quote[-1] in '。；'
     rest=', '.join('.pending' if mode in modes else '.documented' for modes in (('refer',),('compensate',),('discipline','impose','liability')))
     return f'''def check_{tag} : Rule :=
   ⟨"{left}", "{right}", .{mode}⟩

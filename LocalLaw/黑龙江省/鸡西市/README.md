@@ -2,7 +2,7 @@
 
 [返回黑龙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **9 件**。其中 9 件合计 **297 条**，0 件条数待核。已开始 9 件，含 262 条规则和 9 条施行日。
+候选 **9 件**。其中 9 件合计 **297 条**，0 件条数待核。已开始 9 件，含 277 条规则和 9 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -155,6 +155,128 @@ theorem boundary : ¬ started 20240930 ∧ started 20241001 := by
 
 example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
   reached_later ha hab
+```
+
+</details>
+
+### [鸡西市城市二次供水管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0060b330485b)
+
+索引公布日 2025-10-09，施行日 2025-12-01。
+
+> 第十条　城市新建、改建、扩建工程项目需要增加城市公共供水，并需要接入已有城市二次供水泵站的，按照建筑面积和实际用水量合理确定城市二次供水泵站改扩建工程量。
+
+[第 10 条 · 已有泵站的改扩建工程量 · 查看 Lean 形式化](鸡西市城市二次供水管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已有泵站的改扩建工程量。新改扩建项目同时需要增加公共供水和接入已有泵站时，以建筑面积和实际用水量合理确定工程量 -/
+def pumpExpansionAssessment (newOrAlteredOrExpanded additionalSupply existingStationConnection : Bool)
+    (buildingArea actualWaterUse : Nat) : Option (Nat × Nat) :=
+  if newOrAlteredOrExpanded && additionalSupply && existingStationConnection
+  then some (buildingArea, actualWaterUse)
+  else none
+theorem existingConnectionRequired (area water : Nat) :
+    pumpExpansionAssessment true true false area water = none := by rfl
+example : pumpExpansionAssessment true true true 800 30 = some (800, 30) := by decide
+example : pumpExpansionAssessment true false true 800 30 = none := by decide
+```
+
+</details>
+
+> 第十三条　城市二次供水工程设计和施工应当符合国家和地方二次供水设施卫生标准、二次供水工程技术规程，并符合下列规定：
+> （一）应当独立设置、封闭管理，不得与消防、非饮用水等设施混用；
+> （二）应当设置防倒流污染、饮用水消毒等安全供水设施；
+> （三）储水设施符合内壁光洁、不渗漏、加盖加锁、防冻保暖、防潮防涝等要求；
+> （四）法律、法规规定的其他要求。
+
+[第 13 条 · 一般合规与设施分设要求 · 查看 Lean 形式化](鸡西市城市二次供水管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般合规与设施分设要求。工程设计和施工应符合相应标准规程，设施独立设置、封闭管理且不得混用 -/
+def secondarySupplySeparation (standards followedTechnicalRules independent closed shared otherLegalRequirements : Bool) :
+    Bool :=
+  standards && followedTechnicalRules && independent && closed && !shared && otherLegalRequirements
+theorem sharedFacilitiesFail (standards rules independent closed other : Bool) :
+    secondarySupplySeparation standards rules independent closed true other = false := by
+  simp [secondarySupplySeparation]
+example : secondarySupplySeparation true true true true false true = true := by decide
+example : secondarySupplySeparation true true false true false true = false := by decide
+```
+
+</details>
+
+> 第十八条　城市二次供水运行管理单位应当严格执行安全操作、卫生管理、治安保卫、优质服务等有关法规、标准规范和安全规程，并遵守下列规定：
+> （一）配备专（兼）职卫生管理人员，加强日常管理，提供优质服务；
+> （二）避开用水高峰期蓄水；
+> （三）对城市二次供水设施实施封闭式管理；
+> （四）落实人防技防措施，制定突发事件应急处置预案并定期组织演练；
+> （五）按规定定期对水池（箱）等各类储水设备进行清洗消毒；
+> （六）建立城市二次供水设施运行维护管理档案和卫生管理档案，对运行情况、故障处理、清洗消毒、检验检测、更新改造等逐一记录归档备案；
+> （七）直接从事供、管水人员应当经过卫生知识培训及体检合格后方可上岗工作，并每年进行一次健康检查；
+> （八）及时修复、更新锈蚀、损坏、老化的二次供水设施及部件；
+> （九）凡患有可能影响生活饮用水卫生的疾病的人员和病原携带者，不得直接从事城市二次供水相关工作；
+> （十）法律、法规规定的其他要求。
+
+[第 18 条 · 日常管理、档案及人员管理要件 · 查看 Lean 形式化](鸡西市城市二次供水管理条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 日常管理、档案及人员管理要件。落实人员配备、服务、蓄水时段、管理、演练、档案、上岗和设施更新要求 -/
+inductive SupplyRecord where
+  | operation | faults | scheduledSanitation | inspection | renovation
+deriving DecidableEq
+def requiredSupplyRecords (operationsArchive hygieneArchive : Bool) (filed : List SupplyRecord) : Bool :=
+  operationsArchive && hygieneArchive &&
+    ([.operation, .faults, .scheduledSanitation, .inspection, .renovation] : List SupplyRecord).all
+      (fun entry => filed.contains entry)
+def routineSupplyManagement (hygieneStaff dailyManagement qualityService filledOffPeak
+    closedManagement contingencyPlan periodicDrills repairedOrRenewed : Bool) : Bool :=
+  hygieneStaff && dailyManagement && qualityService && filledOffPeak && closedManagement &&
+    contingencyPlan && periodicDrills && repairedOrRenewed
+def directSupplyWork (hygieneTraining medicallyCleared annualCheck excludedByHealthRule : Bool) : Bool :=
+  hygieneTraining && medicallyCleared && annualCheck && !excludedByHealthRule
+theorem directWorkRequiresMedicalClearance (training annual excluded : Bool) :
+    directSupplyWork training false annual excluded = false := by
+  simp [directSupplyWork]
+example : directSupplyWork true true true false = true := by decide
+example : directSupplyWork true true false false = false := by decide
+example : requiredSupplyRecords true true [.operation, .faults, .scheduledSanitation, .inspection] = false := by decide
+```
+
+</details>
+
+> 第二十八条　本条例相关用语的含义如下：
+> （一）城市供水单位是指采取由水源集中取水，经统一净化处理和消毒后，由输水管网送至用户的供水方式的单位。其职责是向用户供应符合国家相关标准的生活、生产用水。
+> （二）城市二次供水运行管理单位是指城市供水单位、二次供水设施产权单位、二次供水设施使用单位、物业及其他对城市二次供水设施进行维修维护的运行管理单位。
+
+[第 28 条 · 单位分类与供水职责 · 查看 Lean 形式化](鸡西市城市二次供水管理条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位分类与供水职责。界定城市供水单位和二次供水运行管理单位，前者须供应符合国家相关标准的生活、生产用水 -/
+inductive SupplyOperatorKind where
+  | citySupplier | facilityOwner | facilityUser | propertyService | other
+def municipalSupplyModel (centralIntake uniformTreatment distributedThroughNetwork : Bool) : Bool :=
+  centralIntake && uniformTreatment && distributedThroughNetwork
+def municipalSupplyDuty (lifeWaterMeetsStandard productionWaterMeetsStandard : Bool) : Bool :=
+  lifeWaterMeetsStandard && productionWaterMeetsStandard
+def secondarySupplyOperator (kind : SupplyOperatorKind) (operatesAndMaintains : Bool) : Bool :=
+  match kind with
+  | .citySupplier | .facilityOwner | .facilityUser | .propertyService => true
+  | .other => operatesAndMaintains
+theorem maintenanceOperatorIncluded : secondarySupplyOperator .other true = true := by rfl
+example : secondarySupplyOperator .facilityOwner true = true := by decide
+example : secondarySupplyOperator .other false = false := by decide
+example : municipalSupplyDuty true false = false := by decide
 ```
 
 </details>
@@ -410,6 +532,156 @@ example : disciplineTriggered false true .directlyResponsibleSupervisor = false 
 
 </details>
 
+### [鸡西市防御雷电灾害管理条例](https://flk.npc.gov.cn/detail?id=ff8081817d0ea263017d225125c01bef)
+
+索引公布日 2021-11-01，施行日 2022-01-01。
+
+> 第三条　防御雷电灾害工作，实行安全第一、预防为主、防治结合、政府主导、部门联动、多方参与的原则。
+
+[第 3 条 · 工作原则 · 查看 Lean 形式化](鸡西市防御雷电灾害管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工作原则。六项原则并列 -/
+def preventionPrinciples (safetyFirst preventionFirst combined governmentLead coordination participation : Bool) : Bool :=
+  safetyFirst && preventionFirst && combined && governmentLead && coordination && participation
+theorem coordinationRequired (s p c g d m : Bool)
+    (h : preventionPrinciples s p c g d m = true) : d = true := by
+  cases d <;> simp_all [preventionPrinciples]
+example : preventionPrinciples true true true true true true = true := by decide
+example : preventionPrinciples true true true true false true = false := by decide
+```
+
+</details>
+
+> 第十条　市、县（市）气象主管机构依法负责下列工程、场所雷电防护装置的设计审核和竣工验收：
+> （一）油库、气库、弹药库、化学品仓库和烟花爆竹、石化等易燃易爆建设工程和场所；
+> （二）雷电易发区内的矿区、旅游景点或者投入使用的建
+> （构）筑物、设施等需要单独安装雷电防护装置的场所；
+> （三）雷电风险高且没有防雷标准规范、需要进行特殊论 证的大型项目。
+> 雷电防护装置未经设计审核或者设计审核不合格的，不得施工；未经竣工验收或者竣工验收不合格的，不得交付使用。
+> 房屋建筑工程和市政基础设施工程雷电防护装置的设计审核、竣工验收由住建部门监管。公路、水路、铁路、民航、水利、电力、核电、通信等专业建设工程的防雷管理，由各专业部门负责。
+
+[第 10 条 · 主管分工与程序前置 · 查看 Lean 形式化](鸡西市防御雷电灾害管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主管分工与程序前置。按项目分类分工，分阶段要求通过审核和验收 -/
+inductive ProjectClass where
+  | listedHazardousSite | separatelyProtectedLightningProneSite | unusualLargeHighRiskProject
+  | buildingOrMunicipalInfrastructure | specializedEngineering
+deriving DecidableEq
+inductive ResponsibleOffice where
+  | meteorology | housingConstruction | specialist
+deriving DecidableEq
+def responsibleOffice : ProjectClass → ResponsibleOffice
+  | .listedHazardousSite | .separatelyProtectedLightningProneSite | .unusualLargeHighRiskProject => .meteorology
+  | .buildingOrMunicipalInfrastructure => .housingConstruction
+  | .specializedEngineering => .specialist
+inductive ReviewOutcome where
+  | pending | failed | passed
+deriving DecidableEq
+def meteorologicalPrerequisites (category : ProjectClass) (design completion : ReviewOutcome)
+    (construction delivery : Bool) : Prop :=
+  responsibleOffice category = .meteorology →
+    (construction = true → design = .passed) ∧ (delivery = true → completion = .passed)
+theorem reviewDoesNotReplaceAcceptance (category : ProjectClass) (h : responsibleOffice category = .meteorology) :
+    ¬ meteorologicalPrerequisites category .passed .pending true true := by
+  intro compliant
+  cases (compliant h).2 rfl
+example : meteorologicalPrerequisites .listedHazardousSite .passed .passed true true :=
+  fun _ => ⟨fun _ => rfl, fun _ => rfl⟩
+example : ¬ meteorologicalPrerequisites .unusualLargeHighRiskProject .passed .failed true true := by
+  intro compliant
+  cases (compliant rfl).2 rfl
+```
+
+</details>
+
+> 第十四条　任何单位违反本条例规定，受到行政处罚的，相关信息按照规定纳入公共信用信息系统，根据国家有关规定向社会公布。
+
+[第 14 条 · 行政处罚信息 · 查看 Lean 形式化](鸡西市防御雷电灾害管理条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚信息。单位因违反本条例受行政处罚时按规定纳入信用系统，依国家有关规定公开 -/
+def creditObligations (unitViolated adminPenalty inclusionRule nationalPublicationRule : Bool) :
+    Bool × Bool :=
+  let trigger := unitViolated && adminPenalty
+  (trigger && inclusionRule, trigger && nationalPublicationRule)
+theorem publicityRequiresNationalRule (violation penalty inclusion : Bool) :
+    (creditObligations violation penalty inclusion false).2 = false := by
+  simp [creditObligations]
+example : creditObligations true true true true = (true, true) := by decide
+example : creditObligations true false true true = (false, false) := by decide
+```
+
+</details>
+
+> 第十五条　违反本条例规定，有下列情形之一的，由气象主管机构责令改正，国家、省有关法律、法规和规章规定给予行政处罚的，按照有关规定予以处罚；给他人造成损失的，依法承担赔偿责任：
+> （一）擅自向社会发布雷电灾害预报预警信息的；
+> （二）应当安装雷电防护装置而拒不安装的；
+> （三）依法应由气象主管机构负责设计审核的雷电防护装
+> 置未经设计审核或者设计审核不合格施工的；
+> （四）依法应由气象主管机构负责竣工验收的雷电防护装
+> 置未经竣工验收或者竣工验收不合格交付使用的；
+> （五）使用不符合要求的雷电防护装置或者产品的；
+> （六）未按照要求对雷电防护装置进行检测或者经检测不 合格又拒不整改的；
+> （七）在雷电防护装置检测活动中弄虚作假的。
+
+[第 15 条 · 责令改正、处罚与赔偿 · 查看 Lean 形式化](鸡西市防御雷电灾害管理条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责令改正、处罚与赔偿。任一列举情形触发气象主管机构责令改正，处罚另依国家或省规定，造成他人损失时依法赔偿 -/
+def enforcementTrigger (unauthorizedWarning refusedInstallation unreviewedConstruction
+    unacceptedDelivery noncompliantProduct missedTestOrRefusedRemedy falseTesting : Bool) : Bool :=
+  unauthorizedWarning || refusedInstallation || unreviewedConstruction || unacceptedDelivery ||
+    noncompliantProduct || missedTestOrRefusedRemedy || falseTesting
+def enforcementConsequences (listedViolation penaltyProvided othersLoss : Bool) : Bool × Bool × Bool :=
+  (listedViolation, listedViolation && penaltyProvided, listedViolation && othersLoss)
+theorem correctionIndependentOfPenalty (loss : Bool) :
+    enforcementConsequences true false loss = (true, false, loss) := by
+  simp [enforcementConsequences]
+example : enforcementConsequences (enforcementTrigger false false false false false false true)
+    true true = (true, true, true) := by decide
+example : enforcementConsequences (enforcementTrigger false false false false false false false)
+    true true = (false, false, false) := by decide
+```
+
+</details>
+
+> 第十七条　本条例中下列用语的含义：
+> （一）雷电灾害是指由于直击雷、雷电感应、雷电波侵入、雷击电磁脉冲等造成的人员伤亡、财产损失。
+> （二）雷电防护装置是指接闪器、引下线、接地装置、电涌保护器及其连接导体等构成的，用以防御雷电灾害的设施或者系统。
+
+[第 17 条 · 用语定义的因果和用途要件 · 查看 Lean 形式化](鸡西市防御雷电灾害管理条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用语定义的因果和用途要件。雷电造成伤亡或财产损失构成雷电灾害，符合装置构成的设施或系统还须有防御用途 -/
+def lightningDisaster (lightningCause casualties propertyLoss : Bool) : Bool :=
+  lightningCause && (casualties || propertyLoss)
+def lightningProtectionSystem (facilityOrSystem specifiedComponents protectivePurpose : Bool) : Bool :=
+  facilityOrSystem && specifiedComponents && protectivePurpose
+theorem propertyLossSuffices : lightningDisaster true false true = true := by decide
+example : lightningProtectionSystem true true true = true := by decide
+example : lightningProtectionSystem true true false = false := by decide
+example : lightningDisaster false true true = false := by decide
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -417,11 +689,11 @@ example : disciplineTriggered false true .directlyResponsibleSupervisor = false 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [鸡西市人民代表大会及其常务委员会立法条例](原文/鸡西市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196a3543bac279e) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 5 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 6 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [7](鸡西市人民代表大会及其常务委员会立法条例.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 11 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 13 条 · 并列行为核对](条文补录2301.lean#L12) · [第 14 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 15 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 17 条 · 及时办理](条文补录1201.lean#L13) · [第 18 条 · 任一情形](条文补录001.lean#L14) · [第 19 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 22 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 23 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 25 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 26 条 · 派员职责核对](条文补录2801.lean#L13) · [第 27 条 · 决定审批主体](条文补录2201.lean#L12) · [第 28 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 29 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 31 条 · 过半数](条文补录101.lean#L13) · [第 32 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 33 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [第 34 条 · 决定审批主体](条文补录2201.lean#L25) · [第 35 条 · 可选申请及提议](条文补录3101.lean#L54) · [第 36 条 · 向字限定与同案行为核对](条文补录8101.lean#L41) · [第 37 条 · 义务](行为规范001.lean#L16) · [第 38 条 · 并列行为核对](条文补录2301.lean#L26) · [第 39 条 · 可选申请及提议](条文补录3101.lean#L68) · [第 40 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 41 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 42 条 · 阶段义务](条文补录501.lean#L15) · [第 43 条 · 派员职责核对](条文补录2801.lean#L26) · [第 44 条 · 条件许可行为](条文补录901.lean#L12) · [第 45 条 · 分句条件义务](条文补录601.lean#L40) · [第 46 条 · 数量下限](条文补录101.lean#L27) · [第 47 条 · 条件义务](条文补录401.lean#L15) · [第 48 条 · 过半数](条文补录101.lean#L39) · [第 49 条 · 可选决策程序](条文补录3101.lean#L82) · [第 50 条 · 分项义务](条文补录301.lean#L14) · [第 51 条 · 阶段义务](条文补录501.lean#L28) · [第 52 条 · 登记备案要求](条文补录2401.lean#L11) · [第 53 条 · 及时办理](条文补录1201.lean#L26) · [第 54 条 · 分句条件义务](条文补录601.lean#L53) · [第 55 条 · 直接负责事项](条文补录801.lean#L11) · [第 56 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 57 条 · 可选行为记录](条文补录9901.lean#L12) · [第 58 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 59 条 · 及时办理](条文补录1201.lean#L39) · [第 60 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 61 条 · 条件许可行为](条文补录901.lean#L25) · [第 62 条 · 决定审批主体](条文补录2201.lean#L38) · [第 63 条 · 过半数](条文补录101.lean#L56) · [第 64 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 66 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [67](鸡西市人民代表大会及其常务委员会立法条例.lean#L37) · [第 68 条 · 报告报送要求](条文补录2401.lean#L24) · [第 69 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 70 条 · 期限余量](数值规则.lean#L11) · [第 71 条 · 施行日](条文补录14201.lean#L14) |
-| [鸡西市养犬管理条例](原文/鸡西市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d6169401920e29cb39191d) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [2](鸡西市养犬管理条例.lean#L11) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 7 条 · 明示途径核对](条文补录2701.lean#L12) · [第 9 条 · 工作日数余量](条文补录001.lean#L33) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 12 条 · 日数余量](条文补录001.lean#L46) · [第 13 条 · 全部条件](条文补录001.lean#L61) · [第 14 条 · 全部条件](条文补录001.lean#L78) · [第 15 条 · 工作日数余量](条文补录001.lean#L99) · [第 16 条 · 日数余量](条文补录001.lean#L112) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 18 条 · 义务](行为规范001.lean#L23) · [第 19 条 · 分句条件义务](条文补录601.lean#L66) · [第 20 条 · 分项义务](条文补录301.lean#L35) · [第 21 条 · 分项义务](条文补录301.lean#L56) · [第 23 条 · 分项义务](条文补录301.lean#L79) · [第 24 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 立即办理](条文补录1201.lean#L52) · [27](鸡西市养犬管理条例.lean#L32) · [第 28 条 · 工作日数余量](条文补录001.lean#L129) · [第 29 条 · 罚款区间](条文补录001.lean#L144) · [第 30 条 · 罚款区间](条文补录001.lean#L167) · [第 32 条 · 罚款区间](条文补录001.lean#L184) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 36 条 · 另有规定援引核对](条文补录8001.lean#L11) · [37](施行日期.lean#L1) |
-| [鸡西市城市公园管理条例](原文/鸡西市城市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e885374016e91e2060570d5) | 36 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 公告发布主体](条文补录2201.lean#L51) · [第 4 条 · 职责分工事项](条文补录801.lean#L41) · [第 5 条 · 并列义务](条文补录401.lean#L80) · [第 6 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L37) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 10 条 · 条件义务](条文补录401.lean#L93) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 12 条 · 分项义务](条文补录301.lean#L102) · [13](鸡西市城市公园管理条例.lean#L11) · [第 14 条 · 加强工作](条文补录1701.lean#L25) · [第 15 条 · 义务](行为规范001.lean#L41) · [第 16 条 · 义务](行为规范001.lean#L45) · [第 17 条 · 义务](行为规范001.lean#L49) · [第 18 条 · 义务](行为规范001.lean#L53) · [第 19 条 · 义务](行为规范001.lean#L57) · [第 20 条 · 规定要求核对](条文补录1401.lean#L13) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 22 条 · 义务](行为规范001.lean#L61) · [23](鸡西市城市公园管理条例.lean#L26) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 25 条 · 分项禁止](条文补录301.lean#L123) · [第 26 条 · 义务](行为规范001.lean#L65) · [第 28 条 · 义务](行为规范001.lean#L69) · [第 29 条 · 立即办理](条文补录1201.lean#L78) · [第 30 条 · 条件义务](条文补录401.lean#L106) · [第 31 条 · 责令事项核对](条文补录2601.lean#L12) · [第 33 条 · 罚款区间](数值规则.lean#L39) · [第 34 条 · 罚款区间](条文补录001.lean#L245) · [第 35 条 · 履职行为行政处分核对](条文补录3401.lean#L12) · [第 36 条 · 施行日](条文补录001.lean#L259) |
+| [鸡西市养犬管理条例](原文/鸡西市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818191d6169401920e29cb39191d) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [2](鸡西市养犬管理条例.lean#L11) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 7 条 · 明示途径核对](条文补录2701.lean#L12) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 9 条 · 工作日数余量](条文补录001.lean#L33) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 12 条 · 日数余量](条文补录001.lean#L46) · [第 13 条 · 全部条件](条文补录001.lean#L61) · [第 14 条 · 全部条件](条文补录001.lean#L78) · [第 15 条 · 工作日数余量](条文补录001.lean#L99) · [第 16 条 · 日数余量](条文补录001.lean#L112) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 18 条 · 义务](行为规范001.lean#L23) · [第 19 条 · 分句条件义务](条文补录601.lean#L66) · [第 20 条 · 分项义务](条文补录301.lean#L35) · [第 21 条 · 分项义务](条文补录301.lean#L56) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 23 条 · 分项义务](条文补录301.lean#L79) · [第 24 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 25 条 · 条件义务](条文补录401.lean#L28) · [第 26 条 · 立即办理](条文补录1201.lean#L52) · [27](鸡西市养犬管理条例.lean#L32) · [第 28 条 · 工作日数余量](条文补录001.lean#L129) · [第 29 条 · 罚款区间](条文补录001.lean#L144) · [第 30 条 · 罚款区间](条文补录001.lean#L167) · [第 32 条 · 罚款区间](条文补录001.lean#L184) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 36 条 · 另有规定援引核对](条文补录8001.lean#L11) · [37](施行日期.lean#L1) |
+| [鸡西市城市二次供水管理条例](原文/鸡西市城市二次供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0060b330485b) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 统筹职责核对](条文补录2801.lean#L39) · [第 7 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 9 条 · 制度建设动作核对](条文补录7201.lean#L11) · [10](鸡西市城市二次供水管理条例.lean#L11) · [第 11 条 · 阶段义务](条文补录501.lean#L41) · [第 12 条 · 条件义务](条文补录401.lean#L41) · [13](鸡西市城市二次供水管理条例.lean#L26) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 16 条 · 条件义务](条文补录401.lean#L54) · [第 17 条 · 社会公开](条文补录1201.lean#L65) · [18](鸡西市城市二次供水管理条例.lean#L44) · [第 19 条 · 义务](行为规范001.lean#L30) · [第 20 条 · 条件义务](条文补录401.lean#L67) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 22 条 · 禁止行为与对象同案核对](条文补录7601.lean#L76) · [第 23 条 · 罚款区间](条文补录001.lean#L197) · [第 24 条 · 罚款区间](条文补录001.lean#L210) · [第 25 条 · 任一情形](条文补录001.lean#L230) · [第 26 条 · 罚款区间](数值规则.lean#L26) · [第 27 条 · 依法办理主体核对](条文补录5501.lean#L12) · [28](鸡西市城市二次供水管理条例.lean#L79) · [第 29 条 · 施行日](条文补录14201.lean#L28) |
+| [鸡西市城市公园管理条例](原文/鸡西市城市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816e885374016e91e2060570d5) | 36 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 公告发布主体](条文补录2201.lean#L51) · [第 4 条 · 职责分工事项](条文补录801.lean#L41) · [第 5 条 · 并列义务](条文补录401.lean#L80) · [第 6 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L37) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 10 条 · 条件义务](条文补录401.lean#L93) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 12 条 · 分项义务](条文补录301.lean#L102) · [13](鸡西市城市公园管理条例.lean#L11) · [第 14 条 · 加强工作](条文补录1701.lean#L25) · [第 15 条 · 义务](行为规范001.lean#L41) · [第 16 条 · 义务](行为规范001.lean#L45) · [第 17 条 · 义务](行为规范001.lean#L49) · [第 18 条 · 义务](行为规范001.lean#L53) · [第 19 条 · 义务](行为规范001.lean#L57) · [第 20 条 · 规定要求核对](条文补录1401.lean#L13) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 22 条 · 义务](行为规范001.lean#L61) · [23](鸡西市城市公园管理条例.lean#L26) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 25 条 · 分项禁止](条文补录301.lean#L123) · [第 26 条 · 义务](行为规范001.lean#L65) · [第 28 条 · 义务](行为规范001.lean#L69) · [第 29 条 · 立即办理](条文补录1201.lean#L78) · [第 30 条 · 条件义务](条文补录401.lean#L106) · [第 31 条 · 责令事项核对](条文补录2601.lean#L12) · [第 32 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 33 条 · 罚款区间](数值规则.lean#L39) · [第 34 条 · 罚款区间](条文补录001.lean#L245) · [第 35 条 · 履职行为行政处分核对](条文补录3401.lean#L12) · [第 36 条 · 施行日](条文补录001.lean#L259) |
 | [鸡西市城市市容和环境卫生管理条例](原文/鸡西市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0063c2e450c1) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 7 条 · 加强工作](条文补录1701.lean#L51) · [第 8 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 11 条 · 主体许可行为](条文补录901.lean#L38) · [12](鸡西市城市市容和环境卫生管理条例.lean#L11) · [第 13 条 · 标准规范核对](条文补录1401.lean#L26) · [第 14 条 · 分项义务](条文补录301.lean#L154) · [第 15 条 · 条件义务](条文补录401.lean#L119) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 17 条 · 分项义务](条文补录301.lean#L174) · [第 18 条 · 并列义务](条文补录401.lean#L132) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 20 条 · 并列行为核对](条文补录2301.lean#L40) · [第 21 条 · 禁止](行为规范001.lean#L76) · [第 22 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 24 条 · 条件义务](条文补录401.lean#L145) · [第 25 条 · 分项禁止](条文补录301.lean#L194) · [第 26 条 · 并列三项任务](条文补录1101.lean#L13) · [第 27 条 · 禁止行为](条文补录001.lean#L272) · [第 28 条 · 并列主体禁令核对](条文补录5401.lean#L25) · [第 29 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 30 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [31](鸡西市城市市容和环境卫生管理条例.lean#L30) · [第 32 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 33 条 · 条件义务](条文补录401.lean#L158) · [第 34 条 · 数量下限](条文补录101.lean#L69) · [第 35 条 · 批准或同意等前提](条文补录501.lean#L54) · [第 36 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 37 条 · 及时办理](条文补录1201.lean#L117) · [第 38 条 · 并列义务](条文补录401.lean#L171) · [第 39 条 · 分项义务](条文补录301.lean#L215) · [第 40 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 41 条 · 罚款区间](条文补录001.lean#L292) · [第 42 条 · 罚款区间](数值规则.lean#L52) · [第 43 条 · 法律法规转致](条文补录1001.lean#L39) · [第 44 条 · 施行日](条文补录14201.lean#L42) |
 | [鸡西市文明祭祀条例](原文/鸡西市文明祭祀条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a143a0c8531379) | 16 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L71) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 7 条 · 加强工作](条文补录1701.lean#L64) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L78) · [9](鸡西市文明祭祀条例.lean#L11) · [第 10 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 11 条 · 罚款区间](数值规则.lean#L67) · [第 13 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 15 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 16 条 · 施行日](条文补录14201.lean#L56) |
-| [鸡西市文明行为促进条例](原文/鸡西市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d501894cb8728877cc) | 17 | [第 2 条 · 地域和事项](条文补录301.lean#L234) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 7 条 · 义务](行为规范001.lean#L83) · [第 8 条 · 主体权利行使](条文补录901.lean#L51) · [11](鸡西市文明行为促进条例.lean#L11) · [第 13 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 17 条 · 施行日](条文补录001.lean#L309) |
+| [鸡西市文明行为促进条例](原文/鸡西市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d501894cb8728877cc) | 17 | [第 2 条 · 地域和事项](条文补录301.lean#L234) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 6 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 7 条 · 义务](行为规范001.lean#L83) · [第 8 条 · 主体权利行使](条文补录901.lean#L51) · [11](鸡西市文明行为促进条例.lean#L11) · [第 13 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 17 条 · 施行日](条文补录001.lean#L309) |
 | [鸡西市煤矸石污染环境防治和综合利用条例](原文/鸡西市煤矸石污染环境防治和综合利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a143a189386ab8) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 6 条 · 分项义务](条文补录301.lean#L251) · [7](鸡西市煤矸石污染环境防治和综合利用条例.lean#L11) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 9 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 10 条 · 义务](行为规范001.lean#L90) · [第 11 条 · 义务](行为规范001.lean#L94) · [第 12 条 · 数量上限](条文补录101.lean#L83) · [第 13 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 14 条 · 如实提供](条文补录1201.lean#L130) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 17 条 · 义务](行为规范001.lean#L98) · [第 18 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 19 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 20 条 · 义务](行为规范001.lean#L102) · [第 21 条 · 支持事项](条文补录1501.lean#L12) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 23 条 · 鼓励事项](条文补录1501.lean#L26) · [第 24 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 25 条 · 罚款区间](条文补录001.lean#L322) · [第 26 条 · 罚款区间](数值规则.lean#L81) · [27](鸡西市煤矸石污染环境防治和综合利用条例.lean#L43) · [第 28 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 29 条 · 施行日](条文补录14201.lean#L70) |
-| [鸡西市城市二次供水管理条例](原文/鸡西市城市二次供水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0060b330485b) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 统筹职责核对](条文补录2801.lean#L39) · [第 7 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 9 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 11 条 · 阶段义务](条文补录501.lean#L41) · [第 12 条 · 条件义务](条文补录401.lean#L41) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 16 条 · 条件义务](条文补录401.lean#L54) · [第 17 条 · 社会公开](条文补录1201.lean#L65) · [第 19 条 · 义务](行为规范001.lean#L30) · [第 20 条 · 条件义务](条文补录401.lean#L67) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 22 条 · 禁止行为与对象同案核对](条文补录7601.lean#L76) · [第 23 条 · 罚款区间](条文补录001.lean#L197) · [第 24 条 · 罚款区间](条文补录001.lean#L210) · [第 25 条 · 任一情形](条文补录001.lean#L230) · [第 26 条 · 罚款区间](数值规则.lean#L26) · [第 27 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 29 条 · 施行日](条文补录14201.lean#L28) |
-| [鸡西市防御雷电灾害管理条例](原文/鸡西市防御雷电灾害管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d0ea263017d225125c01bef) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L269) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 鼓励事项](条文补录1501.lean#L40) · [第 7 条 · 并列义务](条文补录401.lean#L184) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 9 条 · 规定要求核对](条文补录1401.lean#L39) · [第 11 条 · 义务](行为规范001.lean#L109) · [第 12 条 · 逐年办理](条文补录1201.lean#L143) · [第 13 条 · 阶段义务](条文补录501.lean#L67) · [第 16 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 18 条 · 施行日](条文补录001.lean#L341) |
+| [鸡西市防御雷电灾害管理条例](原文/鸡西市防御雷电灾害管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d0ea263017d225125c01bef) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L269) · [3](鸡西市防御雷电灾害管理条例.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 鼓励事项](条文补录1501.lean#L40) · [第 7 条 · 并列义务](条文补录401.lean#L184) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 9 条 · 规定要求核对](条文补录1401.lean#L39) · [10](鸡西市防御雷电灾害管理条例.lean#L24) · [第 11 条 · 义务](行为规范001.lean#L109) · [第 12 条 · 逐年办理](条文补录1201.lean#L143) · [第 13 条 · 阶段义务](条文补录501.lean#L67) · [14](鸡西市防御雷电灾害管理条例.lean#L63) · [15](鸡西市防御雷电灾害管理条例.lean#L78) · [第 16 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [17](鸡西市防御雷电灾害管理条例.lean#L106) · [第 18 条 · 施行日](条文补录001.lean#L341) |

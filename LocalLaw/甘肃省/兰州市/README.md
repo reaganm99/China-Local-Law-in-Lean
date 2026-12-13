@@ -2,7 +2,7 @@
 
 [返回甘肃省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **44 件**。其中 44 件合计 **2,033 条**，0 件条数待核。已开始 44 件，含 1727 条规则和 42 条施行日。
+候选 **44 件**。其中 44 件合计 **2,033 条**，0 件条数待核。已开始 44 件，含 1834 条规则和 42 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,495 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [兰州市中小学生人身伤害事故预防与处理条例](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de4f5888614b1)
+
+索引公布日 2021-12-02，施行日 2021-12-02。
+
+> 第一条　为了预防和处理中小学生人身伤害事故，保护学生和学校的合法权益，维护正常的教育教学秩序，根据《中华人民共和国教育法》、《中华人民共和国未成年人保护法》、《中华人民共和国侵权责任法》等有关法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。保护学生与学校合法权益，维护正常教育教学秩序。 -/
+def protectivePurposeApplies (studentRights schoolRights teachingOrder : Bool) : Bool :=
+  studentRights && schoolRights && teachingOrder
+theorem protectivePurposeTrigger (studentRights schoolRights teachingOrder : Bool) :
+    protectivePurposeApplies studentRights schoolRights teachingOrder = true ↔ (studentRights = true) ∧ (schoolRights = true) ∧ (teachingOrder = true) := by
+  cases studentRights <;> cases schoolRights <;> cases teachingOrder <;> decide
+example : protectivePurposeApplies true true true = true := by decide
+example : protectivePurposeApplies true false true = false := by decide
+```
+
+</details>
+
+> 第二条　在本市行政区域内中小学校（以下简称学校）教育教学活动期间，在校学生人身伤害事故（以下简称事故）的预防与处理适用本条例。
+
+[第 2 条 · 条例适用范围 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条例适用范围。本市中小学校在校学生于教育教学期间发生人身伤害事故时，适用事故预防与处理规定。 -/
+def ordinanceScopeApplies (localSchool enrolledStudent teachingPeriod injury : Bool) : Bool :=
+  localSchool && enrolledStudent && teachingPeriod && injury
+theorem ordinanceScopeTrigger (localSchool enrolledStudent teachingPeriod injury : Bool) :
+    ordinanceScopeApplies localSchool enrolledStudent teachingPeriod injury = true ↔ (localSchool = true) ∧ (enrolledStudent = true) ∧ (teachingPeriod = true) ∧ (injury = true) := by
+  cases localSchool <;> cases enrolledStudent <;> cases teachingPeriod <;> cases injury <;> decide
+example : ordinanceScopeApplies true true true true = true := by decide
+example : ordinanceScopeApplies true true false true = false := by decide
+```
+
+</details>
+
+> 第四条　保障学生人身安全、预防事故的发生是各级人民政府及其有关部门、学校举办者、学校、学生及其监护人和社会的共同责任。
+
+[第 4 条 · 共同责任主体 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 共同责任主体。政府及相关部门、举办者、学校、学生、监护人及社会均为责任主体。 -/
+def sharedDutyApplies (government schoolSponsor school student guardian society : Bool) : Bool :=
+  government || schoolSponsor || school || student || guardian || society
+theorem sharedDutyTrigger (government schoolSponsor school student guardian society : Bool) :
+    sharedDutyApplies government schoolSponsor school student guardian society = true ↔ (government = true) ∨ (schoolSponsor = true) ∨ (school = true) ∨ (student = true) ∨ (guardian = true) ∨ (society = true) := by
+  cases government <;> cases schoolSponsor <;> cases school <;> cases student <;> cases guardian <;> cases society <;> decide
+example : sharedDutyApplies false false false false true false = true := by decide
+example : sharedDutyApplies false false false false false false = false := by decide
+```
+
+</details>
+
+> 第十二条　生态环境行政主管部门应当加强对学校及其周边环境的监督管理，防止废气、废水、废渣、粉尘、放射性物质以及噪声、振动和电磁波辐射等污染源对学校、学生造成污染。依法监督学校处置实验室过期、废弃危险化学品。
+
+[第 12 条 · 第一句污染源监管 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一句污染源监管。本校或周边的污染源纳入生态环境行政主管部门的防污染监督管理。 -/
+def environmentalOversightApplies (schoolArea pollutionSource : Bool) : Bool :=
+  schoolArea && pollutionSource
+theorem environmentalOversightTrigger (schoolArea pollutionSource : Bool) :
+    environmentalOversightApplies schoolArea pollutionSource = true ↔ (schoolArea = true) ∧ (pollutionSource = true) := by
+  cases schoolArea <;> cases pollutionSource <;> decide
+example : environmentalOversightApplies true true = true := by decide
+example : environmentalOversightApplies false true = false := by decide
+```
+
+</details>
+
+> 第十三条　应急管理、住房和城乡建设、文化旅游、交通、水务、自然资源、城市管理、市场监管等行政主管部门，应当依照法定职责，加强对学校及其周边地区建设和生产经营活动的监督管理，及时制止并依法查处下列影响学生人身安全的行为：
+> （一）进行易燃、易爆、有毒危险品项目建设或者建设、生产、经营有毒、有害物质等危及学校和学生安全的；
+> （二）对学校消防安全责任制度落实不到位，未按规定配备消防安全设施、器材，存在火灾隐患的；
+> （三）违法依傍学校围墙搭建建（构）筑物或临近校园高空抛物的；
+> （四）在校园周边二百米范围内设立歌舞厅、电子游戏室以及提供互联网上网服务的营业性场所，或者经营危害未成年人身心健康的图书、报刊、音像制品、电子出版物行为的；
+> （五）在校门前及其两侧五十米范围内堆放杂物、摆摊设点、设置垃圾转运站的，在一百米范围内设置经营性占道棚亭等不符合学生安全通行条件的；
+> （六）学校及其周边存在地质灾害、洪涝灾害等影响学校安全的隐患，不采取工程治理或者搬迁避让等措施的；
+> （七）法律、法规规定的其他危及学校和学生安全的行为。
+
+[第 13 条 · 第五项校门摆摊 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五项校门摆摊。学校校门前及两侧五十米范围内摆摊，主管部门应及时制止并依法查处。 -/
+def stallEnforcementApplies (schoolGate withinFifty streetStall : Bool) : Bool :=
+  schoolGate && withinFifty && streetStall
+theorem stallEnforcementTrigger (schoolGate withinFifty streetStall : Bool) :
+    stallEnforcementApplies schoolGate withinFifty streetStall = true ↔ (schoolGate = true) ∧ (withinFifty = true) ∧ (streetStall = true) := by
+  cases schoolGate <;> cases withinFifty <;> cases streetStall <;> decide
+example : stallEnforcementApplies true true true = true := by decide
+example : stallEnforcementApplies true false true = false := by decide
+```
+
+</details>
+
+> 第十四条　校园周边的水域管理者，应当按照规定做好水域安全防护设施的建设和管理，危险区域应当在边界设置明显警示标识。
+
+[第 14 条 · 危险水域标识 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 危险水域标识。校周边水域的危险区域应在边界设置明显警示标识。 -/
+def waterWarningApplies (nearCampus dangerousArea : Bool) : Bool :=
+  nearCampus && dangerousArea
+theorem waterWarningTrigger (nearCampus dangerousArea : Bool) :
+    waterWarningApplies nearCampus dangerousArea = true ↔ (nearCampus = true) ∧ (dangerousArea = true) := by
+  cases nearCampus <;> cases dangerousArea <;> decide
+example : waterWarningApplies true true = true := by decide
+example : waterWarningApplies true false = false := by decide
+```
+
+</details>
+
+> 第十五条　学校应当建立健全下列安全管理制度：
+> （一）建立以校长为第一责任人的学生安全管理责任制，明确专门机构和人员具体负责安全管理工作；
+> （二）建立门卫管理、校园巡查等内部安全保卫制度，安排专人担任门卫和其他保卫工作，加强进入学校区域来访人员和车辆的登记和管理，负责校园内安全值勤，防范和制止校园欺凌、校园暴力等违法行为；
+> （三）建立校内安全隐患排查、治理和报告制度，发现安全隐患及时进行处理。完善校内校舍排查、水电气设备安全管理、安全事项报告、校园周边隐患排查治理和上报制度；
+> （四）落实消防安全制度和消防工作责任制，加强消防设施和器材的日常维护，设置消防安全标志，保障疏散通道、安全出口和消防车通道畅通；
+> （五）建立学校卫生防疫和学生食堂安全管理制度，健全饮用水定期检测、学校食堂物资索证、登记制度以及饭菜留验制度，保证食品安全；
+> （六）建立实验室安全管理制度，加强实验室易燃易爆、有毒有害等危险物品的购买、保管、使用、登记、注销等环节的管理，规范实验操作流程，定期对实验室的安全防范措施进行检查，定期对过期、废弃危险化学品进行清理，依法规范销毁；
+> （七）建立学生大型活动、综合实践安全管理制度和学生请销假制度，对学生请销假进行登记；
+> （八）建立住宿学生安全管理制度和安全保护措施，设专人负责管理住宿学生的生活和安全保护工作，对违反校规擅自在校外住宿的学生，应当告知其监护人；
+> （九）制定突发事件应急预案，发生自然灾害、事故灾难、公共卫生事件、社会安全事件等突发事件时，及时启动应急预案，采取防护、抢险、救助等措施，保护学生的人身安全；
+> （十）建立安全工作台账，完善学校安全档案管理制度。
+
+[第 15 条 · 第八项住宿告知 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L96)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第八项住宿告知。住宿学生违反校规擅自在校外住宿的，学校应告知监护人。 -/
+def guardianLodgingNoticeApplies (boardingStudent unauthorizedOffCampus : Bool) : Bool :=
+  boardingStudent && unauthorizedOffCampus
+theorem guardianLodgingNoticeTrigger (boardingStudent unauthorizedOffCampus : Bool) :
+    guardianLodgingNoticeApplies boardingStudent unauthorizedOffCampus = true ↔ (boardingStudent = true) ∧ (unauthorizedOffCampus = true) := by
+  cases boardingStudent <;> cases unauthorizedOffCampus <;> decide
+example : guardianLodgingNoticeApplies true true = true := by decide
+example : guardianLodgingNoticeApplies true false = false := by decide
+```
+
+</details>
+
+> 第十六条　学校应当将学生安全纳入日常管理和教育教学活动，根据不同年龄学生的认知能力、心理和生理特点，开展下列安全教育：
+> （一）开设安全教育课程，开展有关法律、法规的宣传教育，增强学生安全防范和依法维权的意识；
+> （二）开展交通安全教育，帮助学生掌握基本的交通规则和行为规范；
+> （三）开展消防安全教育，帮助学生掌握基本的消防安全知识，增强防火意识和逃生自救能力；
+> （四）开展防溺水教育，帮助学生掌握防溺水安全知识；
+> （五）开展心理、生理健康知识，传染病预防知识，防性侵、防拐卖知识和毒品危害知识教育，帮助学生提高心理素质，掌握卫生保健知识，提高自我保护能力；
+> （六）开展网络安全教育，增强学生抵制网络不良信息诱惑的能力；
+> （七）开展食品安全教育，普及食品安全知识，增强学生食品安全意识和自我保护能力；
+> （八）开展地震等自然灾害突发事件的应急演练，提高学生避险、逃生、自救和互救能力。
+
+[第 16 条 · 第二项交通安全教育 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L119)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项交通安全教育。学校对学生开展交通安全教育，帮助掌握基本规则和行为规范。 -/
+def trafficEducationApplies (school pupils : Bool) : Bool :=
+  school && pupils
+theorem trafficEducationTrigger (school pupils : Bool) :
+    trafficEducationApplies school pupils = true ↔ (school = true) ∧ (pupils = true) := by
+  cases school <;> cases pupils <;> decide
+example : trafficEducationApplies true true = true := by decide
+example : trafficEducationApplies false true = false := by decide
+```
+
+</details>
+
+> 第十七条　学校在教育教学期间，应当落实以下安全管理和事故预防措施：
+> （一）提供符合国家和本省规定的安全、卫生标准的校舍、场地以及其他教育教学和生活设施设备。保证使用中的教育教学和生活设施符合安全标准；
+> （二）配备消防设施设备，保持安全通道的畅通；
+> （三）对校园内存在的易燃易爆及有毒物品和实验室危险化学药品依法管理；
+> （四）组织学生参加与其生理、心理特点相适应的劳动、实习、考察、社会实践和其他集体活动，应当采取必要的安全措施；
+> （五）对已知患有不适宜从事教育教学及辅助工作疾病的教职员工，不得安排其担任相应的工作；
+> （六）对已知有特异体质或者疾病不适宜参加某种教育教学活动的学生，给予必要的照顾，对在校期间突发疾病的学生及时组织实施救助；
+> （七）发现或者知道学生有未到校、擅自离校等与学生人身安全直接相关的情形时，及时告知其监护人，并采取相应措施；
+> （八）在教学楼进行教学活动时，应当合理安排学生疏散时间和楼道上下顺序，同时安排人员巡查，防止拥挤踩踏；在易发生拥挤的通道、场所，应当采取必要的防护措施，并设置明显的警示标志。
+
+[第 17 条 · 第七项告知 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L140)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第七项告知。教育教学期间，学校发现或知道学生未到校或擅自离校的，应及时通知其监护人。 -/
+def absenceNoticeApplies (duringTeaching knownToSchool absent unauthorizedDeparture : Bool) : Bool :=
+  duringTeaching && knownToSchool && (absent || unauthorizedDeparture)
+theorem absenceNoticeTrigger (duringTeaching knownToSchool absent unauthorizedDeparture : Bool) :
+    absenceNoticeApplies duringTeaching knownToSchool absent unauthorizedDeparture = true ↔ (duringTeaching = true) ∧ (knownToSchool = true) ∧ ((absent = true) ∨ (unauthorizedDeparture = true)) := by
+  cases duringTeaching <;> cases knownToSchool <;> cases absent <;> cases unauthorizedDeparture <;> decide
+example : absenceNoticeApplies true true false true = true := by decide
+example : absenceNoticeApplies true false false true = false := by decide
+```
+
+</details>
+
+> 第二十条　学生应当遵守法律法规、规章和学校的管理制度，服从学校的安全教育和管理，不得进行赌博、吸毒、酗酒、寻衅滋事、打架斗殴、相互欺凌、抢夺同学财物、污辱诽谤同学、故意伤害同学身体、携带危险物品进入校园等可能危及自身或者他人安全的活动。
+
+[第 20 条 · 前句校规遵守 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L161)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 前句校规遵守。学生须遵守学校的管理制度。 -/
+def schoolRulesDutyApplies (student schoolManagementRule : Bool) : Bool :=
+  student && schoolManagementRule
+theorem schoolRulesDutyTrigger (student schoolManagementRule : Bool) :
+    schoolRulesDutyApplies student schoolManagementRule = true ↔ (student = true) ∧ (schoolManagementRule = true) := by
+  cases student <;> cases schoolManagementRule <;> decide
+example : schoolRulesDutyApplies true true = true := by decide
+example : schoolRulesDutyApplies true false = false := by decide
+```
+
+</details>
+
+> 第三十一条　公安机关对事故处理中的下列行为应当依法予以查处：
+> （一）寻衅滋事、侮辱、威胁、恐吓、故意伤害当事人、教职工、学生或者非法限制教职工、学生人身自由的；
+> （二）毁灭证据、破坏现场、隐瞒真相、阻扰事故调查处理的；
+> （三）围堵学校或者进入学校拉条幅、设灵堂、焚香烧纸、摆花圈、散发传单、喧闹、张贴大字报等聚众闹事的；
+> （四）侵占、破坏学校房屋、设施、设备的；
+> （五）携带易燃易爆危险物品和管制器具进入学校的；
+> （六）制造谣言或者散布网络谣言等其他扰乱学校正常秩序的；
+> （七）其他干扰学校正常教育教学工作的。
+
+[第 31 条 · 第二项证据或真相 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L174)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项证据或真相。事故处理中的毁灭证据或隐瞒真相行为，应由公安机关依法查处。 -/
+def obstructionEnforcementApplies (incidentHandling evidenceDestroyed truthConcealed : Bool) : Bool :=
+  incidentHandling && (evidenceDestroyed || truthConcealed)
+theorem obstructionEnforcementTrigger (incidentHandling evidenceDestroyed truthConcealed : Bool) :
+    obstructionEnforcementApplies incidentHandling evidenceDestroyed truthConcealed = true ↔ (incidentHandling = true) ∧ ((evidenceDestroyed = true) ∨ (truthConcealed = true)) := by
+  cases incidentHandling <;> cases evidenceDestroyed <;> cases truthConcealed <;> decide
+example : obstructionEnforcementApplies true false true = true := by decide
+example : obstructionEnforcementApplies false true true = false := by decide
+```
+
+</details>
+
+> 第三十三条　因下列情形之一造成的事故，学校应当依法承担相应的责任：
+> （一）学校的校舍、场地、其他公共设施，以及学校提供给学生使用的学具、教育教学和生活设施、设备不符合国家规定的标准或者安全要求的；
+> （二）学校的安全保卫、消防、设施设备管理等安全管理制度有明显疏漏，或者管理混乱，存在安全隐患，而未及时采取措施的；
+> （三）学校向学生提供的食品、饮用水、药品等不符合国家或者行业的有关标准、要求的；
+> （四）学校组织学生参加教育教学活动或者校外活动，未对学生进行相应的安全教育，未采取必要的安全措施的；
+> （五）学校知道教师或者其他工作人员患有不适宜担任教育教学工作的疾病，但未采取必要措施的；
+> （六）学校违反有关规定，组织或者安排未成年学生从事不适宜未成年人参加的劳动、体育运动或者其他活动的；
+> （七）学生有特异体质或者特定疾病，不宜参加某种教育教学活动，学校知道但未予以必要的注意的；
+> （八）学生在校期间突发疾病或者受到伤害，学校发现但未根据实际情况及时采取相应措施，导致不良后果加重的；
+> （九）学校教师或者其他工作人员体罚或者变相体罚学生，或者在履行职责过程中违反工作要求、操作规程、职业道德或者其他有关规定的；
+> （十）学校教师或者其他工作人员在负有组织、管理学生的职责期间，发现学生行为具有危险性，但未进行必要的管理、告诫或者制止的；
+> （十一）对学生擅自离校等与学生人身安全直接相关的信息，学校发现或者知道，但未及时告知学生的监护人，导致学生因脱离监护人的保护而发生伤害的；
+> （十二）学校有未依法履行职责的其他情形的。
+
+[第 33 条 · 第一项设施责任 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L194)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项设施责任。学校设施不符合规定标准或安全要求且造成事故的，学校依法承担相应责任。 -/
+def facilityLiabilityApplies (schoolFacilities noncompliant causedInjury : Bool) : Bool :=
+  schoolFacilities && noncompliant && causedInjury
+theorem facilityLiabilityTrigger (schoolFacilities noncompliant causedInjury : Bool) :
+    facilityLiabilityApplies schoolFacilities noncompliant causedInjury = true ↔ (schoolFacilities = true) ∧ (noncompliant = true) ∧ (causedInjury = true) := by
+  cases schoolFacilities <;> cases noncompliant <;> cases causedInjury <;> decide
+example : facilityLiabilityApplies true true true = true := by decide
+example : facilityLiabilityApplies true true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　因下列情形之一造成的事故，学校已履行了教育和管理职责，行为并无不当的，不承担法律责任：
+> （一）地震、雷击、洪水等不可抗力的自然因素造成的；
+> （二）来自学校外部的突发性、偶发性侵害造成的；
+> （三）学生有特异体质、特定疾病或者异常心理状态，学校不知道或者难以知道的；
+> （四）非因学校教职工职务行为过错导致学生自杀、自伤的；
+> （五）法律、法规规定学校不应当承担责任的其他情形。
+
+[第 34 条 · 第一项不可抗力 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L219)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项不可抗力。不可抗力造成事故且学校已履行教育管理职责、行为无不当的，学校不承担法律责任。 -/
+def forceMajeureExemptionApplies (forceMajeure causedIncident dutiesFulfilled properConduct : Bool) : Bool :=
+  forceMajeure && causedIncident && dutiesFulfilled && properConduct
+theorem forceMajeureExemptionTrigger (forceMajeure causedIncident dutiesFulfilled properConduct : Bool) :
+    forceMajeureExemptionApplies forceMajeure causedIncident dutiesFulfilled properConduct = true ↔ (forceMajeure = true) ∧ (causedIncident = true) ∧ (dutiesFulfilled = true) ∧ (properConduct = true) := by
+  cases forceMajeure <;> cases causedIncident <;> cases dutiesFulfilled <;> cases properConduct <;> decide
+example : forceMajeureExemptionApplies true true true true = true := by decide
+example : forceMajeureExemptionApplies true true false true = false := by decide
+```
+
+</details>
+
+> 第三十五条　下列情形下发生的事故，学校已履行了教育和管理职责，行为并无不当的，不承担事故责任；事故责任应当按有关法律法规或者其他有关规定认定：
+> （一）在学生自行上学、放学、返校、离校途中发生的；
+> （二）在学生自行外出或者擅自离校期间发生的；
+> （三）在放学后、节假日或者假期等学校工作时间以外，学生自行滞留学校或者自行到校发生的；
+> （四）其他在学校管理职责范围外发生的。
+
+[第 35 条 · 第一项自行往返 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L237)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项自行往返。学生自行往返途中发生事故，学校已经尽责且行为无不当的，学校不承担事故责任。 -/
+def commuteExemptionApplies (incident independentCommute dutiesFulfilled properConduct : Bool) : Bool :=
+  incident && independentCommute && dutiesFulfilled && properConduct
+theorem commuteExemptionTrigger (incident independentCommute dutiesFulfilled properConduct : Bool) :
+    commuteExemptionApplies incident independentCommute dutiesFulfilled properConduct = true ↔ (incident = true) ∧ (independentCommute = true) ∧ (dutiesFulfilled = true) ∧ (properConduct = true) := by
+  cases incident <;> cases independentCommute <;> cases dutiesFulfilled <;> cases properConduct <;> decide
+example : commuteExemptionApplies true true true true = true := by decide
+example : commuteExemptionApplies true true true false = false := by decide
+```
+
+</details>
+
+> 第三十六条　因学校教师或者其他工作人员与其职务无关的个人行为，或者因学生、教师及其他个人故意实施的违法犯罪行为，造成学生人身伤害的，由致害人依法承担相应的责任。
+
+[第 36 条 · 与职务无关个人行为 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L254)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 与职务无关个人行为。学校工作人员与职务无关的个人行为造成学生人身伤害，由致害人依法承担相应责任。 -/
+def individualLiabilityApplies (schoolStaff personalConduct unrelatedToDuties causedStudentInjury : Bool) : Bool :=
+  schoolStaff && personalConduct && unrelatedToDuties && causedStudentInjury
+theorem individualLiabilityTrigger (schoolStaff personalConduct unrelatedToDuties causedStudentInjury : Bool) :
+    individualLiabilityApplies schoolStaff personalConduct unrelatedToDuties causedStudentInjury = true ↔ (schoolStaff = true) ∧ (personalConduct = true) ∧ (unrelatedToDuties = true) ∧ (causedStudentInjury = true) := by
+  cases schoolStaff <;> cases personalConduct <;> cases unrelatedToDuties <;> cases causedStudentInjury <;> decide
+example : individualLiabilityApplies true true true true = true := by decide
+example : individualLiabilityApplies true true false true = false := by decide
+```
+
+</details>
+
+> 第三十九条　对受伤害学生的伤残程度存在争议的，学校或者学生监护人可以委托具有相应鉴定资格的鉴定机构或其他有权鉴定的机构，依据国家规定的人体伤残标准进行鉴定。
+
+[第 39 条 · 委托主体和机构资格 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L267)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 委托主体和机构资格。对伤残程度有争议时，学校或监护人可委托有权鉴定机构进行鉴定。 -/
+def assessmentCommissionApplies (degreeDisputed schoolOrGuardian qualifiedBody : Bool) : Bool :=
+  degreeDisputed && schoolOrGuardian && qualifiedBody
+theorem assessmentCommissionTrigger (degreeDisputed schoolOrGuardian qualifiedBody : Bool) :
+    assessmentCommissionApplies degreeDisputed schoolOrGuardian qualifiedBody = true ↔ (degreeDisputed = true) ∧ (schoolOrGuardian = true) ∧ (qualifiedBody = true) := by
+  cases degreeDisputed <;> cases schoolOrGuardian <;> cases qualifiedBody <;> decide
+example : assessmentCommissionApplies true true true = true := by decide
+example : assessmentCommissionApplies true true false = false := by decide
+```
+
+</details>
+
+> 第四十条　学校对事故负有责任的，根据责任大小，按照法定标准予以经济赔偿。
+
+[第 40 条 · 经济赔偿条件 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L280)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经济赔偿条件。学校对事故负有责任时，依责任大小按法定标准经济赔偿。 -/
+def economicCompensationApplies (school accidentLiability : Bool) : Bool :=
+  school && accidentLiability
+theorem economicCompensationTrigger (school accidentLiability : Bool) :
+    economicCompensationApplies school accidentLiability = true ↔ (school = true) ∧ (accidentLiability = true) := by
+  cases school <;> cases accidentLiability <;> decide
+example : economicCompensationApplies true true = true := by decide
+example : economicCompensationApplies true false = false := by decide
+```
+
+</details>
+
+> 第四十三条　根据双方达成的协议、调解协议或者人民法院生效判决，应当由学校负担的赔偿金，学校应当承担，积极履行赔偿义务。
+
+[第 43 条 · 赔偿履行 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L293)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 赔偿履行。协议、调解协议或生效裁判确定应由学校承担的赔偿金，由学校履行。 -/
+def awardPerformanceApplies (agreement mediationAgreement effectiveJudgment schoolOwes : Bool) : Bool :=
+  (agreement || mediationAgreement || effectiveJudgment) && schoolOwes
+theorem awardPerformanceTrigger (agreement mediationAgreement effectiveJudgment schoolOwes : Bool) :
+    awardPerformanceApplies agreement mediationAgreement effectiveJudgment schoolOwes = true ↔ ((agreement = true) ∨ (mediationAgreement = true) ∨ (effectiveJudgment = true)) ∧ (schoolOwes = true) := by
+  cases agreement <;> cases mediationAgreement <;> cases effectiveJudgment <;> cases schoolOwes <;> decide
+example : awardPerformanceApplies false false true true = true := by decide
+example : awardPerformanceApplies false false true false = false := by decide
+```
+
+</details>
+
+> 第四十六条　学生相互之间的行为导致发生事故且学生对事故负有责任的，学校可以按照学籍管理的规定给予处分；情节严重的，移交有关司法部门依法处理。
+
+[第 46 条 · 校纪处分 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L306)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 校纪处分。学生相互之间的行为引发事故且学生负有责任，学校可依学籍管理规定处分。 -/
+def studentDisciplineApplies (interstudentConduct causedIncident studentLiable : Bool) : Bool :=
+  interstudentConduct && causedIncident && studentLiable
+theorem studentDisciplineTrigger (interstudentConduct causedIncident studentLiable : Bool) :
+    studentDisciplineApplies interstudentConduct causedIncident studentLiable = true ↔ (interstudentConduct = true) ∧ (causedIncident = true) ∧ (studentLiable = true) := by
+  cases interstudentConduct <;> cases causedIncident <;> cases studentLiable <;> decide
+example : studentDisciplineApplies true true true = true := by decide
+example : studentDisciplineApplies true true false = false := by decide
+```
+
+</details>
+
+> 第四十九条　本条例下列用语的含义为:
+> （一）人身伤害，指死亡或者肢体残疾、组织器官功能障碍及其他影响人身健康的损伤；
+> （二）教育教学活动期间，是指在校内教育教学活动期间和寄宿制学校学生住宿期间，以及学校组织安排的社会实践、校外活动期间；
+> （三）中小学校，是指本市行政区域内经依法批准设立的公办和民办全日制小学、初级中学、普通高级中学、各类中等职业学校;
+> （四）重大事故，是指发生学生死亡一人以上，或者重伤两人以上，以及三人以上集体性受伤害事件。
+
+[第 49 条 · 第二项期间定义 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L319)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项期间定义。校内教学、寄宿学生住宿及学校安排的社会实践和校外活动期间均计入。 -/
+def teachingPeriodDefinitionApplies (onCampusTeaching boardingStay arrangedOffCampus : Bool) : Bool :=
+  onCampusTeaching || boardingStay || arrangedOffCampus
+theorem teachingPeriodDefinitionTrigger (onCampusTeaching boardingStay arrangedOffCampus : Bool) :
+    teachingPeriodDefinitionApplies onCampusTeaching boardingStay arrangedOffCampus = true ↔ (onCampusTeaching = true) ∨ (boardingStay = true) ∨ (arrangedOffCampus = true) := by
+  cases onCampusTeaching <;> cases boardingStay <;> cases arrangedOffCampus <;> decide
+example : teachingPeriodDefinitionApplies false true false = true := by decide
+example : teachingPeriodDefinitionApplies false false false = false := by decide
+```
+
+</details>
+
+> 第五十条　幼儿园的幼儿、其他校外教育机构中的中小学生人身伤害事故预防与处理，参照本条例执行。
+
+[第 50 条 · 参照执行 · 查看 Lean 形式化](兰州市中小学生人身伤害事故预防与处理条例.lean#L336)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 参照执行。幼儿园幼儿或其他校外教育机构的中小学生的人身伤害事故预防与处理参照本条例。 -/
+def analogousApplicationApplies (kindergartenChild externalPrimarySecondaryStudent injuryIncident : Bool) : Bool :=
+  (kindergartenChild || externalPrimarySecondaryStudent) && injuryIncident
+theorem analogousApplicationTrigger (kindergartenChild externalPrimarySecondaryStudent injuryIncident : Bool) :
+    analogousApplicationApplies kindergartenChild externalPrimarySecondaryStudent injuryIncident = true ↔ ((kindergartenChild = true) ∨ (externalPrimarySecondaryStudent = true)) ∧ (injuryIncident = true) := by
+  cases kindergartenChild <;> cases externalPrimarySecondaryStudent <;> cases injuryIncident <;> decide
+example : analogousApplicationApplies true false true = true := by decide
+example : analogousApplicationApplies false false true = false := by decide
+```
+
+</details>
 
 ### [兰州市保护城市重点公共绿地的规定](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f67c22d8d)
 
@@ -63,6 +552,653 @@ theorem remediationRequiredBeforeWork (applied approved restoration : Bool) :
 
 example : meetsPublicWorksPrerequisites true true true true = true := by decide
 example : meetsPublicWorksPrerequisites true true false true = false := by decide
+```
+
+</details>
+
+### [兰州市城市公共汽车客运管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829541e6c29)
+
+索引公布日 2017-08-07，施行日 2017-11-01。
+
+> 第一条　为了促进畅交通、治污染和公共汽车（含以电力、天然气以及其他燃料为动力的公共电车、公共燃气车等，以下统称为"公共汽车"）客运事业的发展，规范公共汽车客运活动，保障运营安全，提高服务质量，维护公共汽车客运当事人的合法权益，根据有关法律、法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](兰州市城市公共汽车客运管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。发展公交客运、提高服务质量并维护客运当事人合法权益。 -/
+def transportPurposeApplies (serviceGrowth serviceQuality lawfulInterests : Bool) : Bool :=
+  serviceGrowth && serviceQuality && lawfulInterests
+theorem transportPurposeTrigger (serviceGrowth serviceQuality lawfulInterests : Bool) :
+    transportPurposeApplies serviceGrowth serviceQuality lawfulInterests = true ↔ (serviceGrowth = true) ∧ (serviceQuality = true) ∧ (lawfulInterests = true) := by
+  cases serviceGrowth <;> cases serviceQuality <;> cases lawfulInterests <;> decide
+example : transportPurposeApplies true true true = true := by decide
+example : transportPurposeApplies true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　公共汽车客运实行特许经营。特许经营权应当通过招投标的方式取得；以招投标方式无法确定的，由道路运输管理机构从已取得运营权的运营企业中择优选择。
+
+[第 23 条 · 招投标落空时的选择 · 查看 Lean 形式化](兰州市城市公共汽车客运管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 招投标落空时的选择。招投标无法确定时，道路运输管理机构在已取得运营权的运营企业中择优选择。 -/
+def alternativeSelectionApplies (tenderUnable existingOperator meritSelection : Bool) : Bool :=
+  tenderUnable && existingOperator && meritSelection
+theorem alternativeSelectionTrigger (tenderUnable existingOperator meritSelection : Bool) :
+    alternativeSelectionApplies tenderUnable existingOperator meritSelection = true ↔ (tenderUnable = true) ∧ (existingOperator = true) ∧ (meritSelection = true) := by
+  cases tenderUnable <;> cases existingOperator <;> cases meritSelection <;> decide
+example : alternativeSelectionApplies true true true = true := by decide
+example : alternativeSelectionApplies true false true = false := by decide
+```
+
+</details>
+
+> 第二十八条　从事公共汽车客运经营的车辆，应符合国家、行业标准和下列规定：
+> （一）车辆性能符合国家规定的安全技术标准，污染物排放符合相关标准；
+> （二）车辆整洁、设施完好；
+> （三）配置智能车载一体化终端、救生锤、灭火器等运营设备和安全设备；
+> （四）安装具有车辆行驶轨迹记录功能的车载设备、接入具备车辆数据传输、处理和管理的智能化系统平台；
+> （五）设置老、弱、病、残、孕和怀抱婴幼儿的乘客专用座位；
+> （六）在规定位置张贴线路走向示意图、运营收费标准、禁烟标志、乘坐规则和投诉联系方式；
+> （七）车载电子刷卡机或者投币箱等收费设施的价格设置正确，使用功能正常；
+> （八）法律、法规规定的其他条件。
+
+[第 28 条 · 第六项张贴信息 · 查看 Lean 形式化](兰州市城市公共汽车客运管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第六项张贴信息。运营车辆在规定位置应张贴路线示意、收费标准、禁烟标志、乘坐规则和投诉联系方式。 -/
+def vehiclePostingApplies (route fare noSmoking rules complaints : Bool) : Bool :=
+  route && fare && noSmoking && rules && complaints
+theorem vehiclePostingTrigger (route fare noSmoking rules complaints : Bool) :
+    vehiclePostingApplies route fare noSmoking rules complaints = true ↔ (route = true) ∧ (fare = true) ∧ (noSmoking = true) ∧ (rules = true) ∧ (complaints = true) := by
+  cases route <;> cases fare <;> cases noSmoking <;> cases rules <;> cases complaints <;> decide
+example : vehiclePostingApplies true true true true true = true := by decide
+example : vehiclePostingApplies true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　乘客应当遵守下列规定：
+> （一）听从驾驶员、乘务员的指引，排队等车，按序乘车，前门上车，后门下车，按规定支付乘车费；
+> （二）不得携带易燃、易爆、剧毒、管制刀具等危险品及易污染车厢环境的物品乘车，应当配合驾驶员、乘务员做好安检工作；
+> （三）不得有强行上下车、抢夺方向盘、殴打驾驶员等严重影响运营安全及妨碍车辆行驶、停靠的危险行为；
+> （四）不得携带重量、体积、占地面积超过乘坐规则规定的物品上车；
+> （五）不得在车内吸烟、随地吐痰或者向车内外扔纸屑、果皮等垃圾；
+> （六）除导盲犬等残障人士的扶助犬外，不得携带其他宠物乘车；
+> （七）不得冒用、串用他人所持有的优惠票卡；
+> （八）不得有损坏车内设施或者在车内躺卧、蹬踏座位、将身体任何部位伸出窗外等行为；
+> （九）不得在车内从事营销、行乞、卖艺及散发宣传品等活动；
+> （十）学龄前儿童以及醉酒者、精神病患者，应当有他人陪同乘车。
+> 乘客违反本条前款规定，经劝阻拒不改正的，驾驶员、乘务员可以拒绝为其提供运营服务，并可以向相关部门报告。相关部门接到报告后，应当及时处理。对未按照规定支付乘车费的，驾驶员、乘务员应当要求其补交乘车费。
+
+[第 34 条 · 第二款补交车费 · 查看 Lean 形式化](兰州市城市公共汽车客运管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款补交车费。乘客未按规定支付乘车费的，驾驶员、乘务员应要求其补交。 -/
+def unpaidFareRequestApplies (passenger fareUnpaid : Bool) : Bool :=
+  passenger && fareUnpaid
+theorem unpaidFareRequestTrigger (passenger fareUnpaid : Bool) :
+    unpaidFareRequestApplies passenger fareUnpaid = true ↔ (passenger = true) ∧ (fareUnpaid = true) := by
+  cases passenger <;> cases fareUnpaid <;> decide
+example : unpaidFareRequestApplies true true = true := by decide
+example : unpaidFareRequestApplies true false = false := by decide
+```
+
+</details>
+
+> 第四十七条　违反本条例规定，乘客有下列行为之一的，由公安机关依法处罚；构成犯罪的，依法追究刑事责任：
+> （一）携带易燃、易爆、剧毒等危险品乘车的；
+> （二）强行上下车、抢夺方向盘、殴打驾驶员的；
+> （三）故意损坏车内设施的。
+
+[第 47 条 · 第三项设施损坏 · 查看 Lean 形式化](兰州市城市公共汽车客运管理条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项设施损坏。乘客故意损坏车内设施的，由公安机关依法处罚。 -/
+def facilityDamagePenaltyApplies (passenger intentional facilityDamage : Bool) : Bool :=
+  passenger && intentional && facilityDamage
+theorem facilityDamagePenaltyTrigger (passenger intentional facilityDamage : Bool) :
+    facilityDamagePenaltyApplies passenger intentional facilityDamage = true ↔ (passenger = true) ∧ (intentional = true) ∧ (facilityDamage = true) := by
+  cases passenger <;> cases intentional <;> cases facilityDamage <;> decide
+example : facilityDamagePenaltyApplies true true true = true := by decide
+example : facilityDamagePenaltyApplies true false true = false := by decide
+```
+
+</details>
+
+### [兰州市河道管理条例](https://flk.npc.gov.cn/detail?id=ff808181907351a50190bfd4d5f1340c)
+
+索引公布日 2024-06-21，施行日 2024-08-01。
+
+> 第一条　为了加强河道管理，保障防洪安全，保护和改善河道生态环境，发挥河道综合功能，促进黄河流域高质量发展，根据《中华人民共和国水法》《中华人民共和国黄河保护法》《中华人民共和国防洪法》《中华人民共和国河道管理条例》《甘肃省河道管理条例》等法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](兰州市河道管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。加强河道管理，保护和改善河道生态环境，促进黄河流域高质量发展。 -/
+def riverPurposeApplies (riverManagement ecology basinDevelopment : Bool) : Bool :=
+  riverManagement && ecology && basinDevelopment
+theorem riverPurposeTrigger (riverManagement ecology basinDevelopment : Bool) :
+    riverPurposeApplies riverManagement ecology basinDevelopment = true ↔ (riverManagement = true) ∧ (ecology = true) ∧ (basinDevelopment = true) := by
+  cases riverManagement <;> cases ecology <;> cases basinDevelopment <;> decide
+example : riverPurposeApplies true true true = true := by decide
+example : riverPurposeApplies true false true = false := by decide
+```
+
+</details>
+
+> 第十六条　有堤防的河道，其管理范围为两岸堤防之间的水域、沙洲、滩地（包括可耕地）、行洪区和两岸堤防及护堤地。无堤防的河道，其管理范围根据历史最高洪水位或者设计洪水位确定。
+> 市、县（区）人民政府按照本省河湖及水利工程土地划界的有关标准依法划定本行政区域内河道的具体管理范围，向社会公告并设立标志。
+> 市、县（区）人民政府水行政主管部门根据堤防的重要程度、堤基土质条件等，经本级人民政府批准，可以在河道管理范围的相连地域划定本行政区域的堤防安全保护区，由本级人民政府向社会公告并设立标志。
+> 在堤防安全保护区内，禁止进行打井、钻探、爆破、挖筑鱼塘、采石、取土等危害堤防安全的活动。
+
+[第 16 条 · 第二款河道划界公告 · 查看 Lean 形式化](兰州市河道管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款河道划界公告。市县区政府依法划定行政区域河道的具体管理范围后，应公告并设立标志。 -/
+def boundaryPublicationApplies (localGovernment lawfulDelineation : Bool) : Bool :=
+  localGovernment && lawfulDelineation
+theorem boundaryPublicationTrigger (localGovernment lawfulDelineation : Bool) :
+    boundaryPublicationApplies localGovernment lawfulDelineation = true ↔ (localGovernment = true) ∧ (lawfulDelineation = true) := by
+  cases localGovernment <;> cases lawfulDelineation <;> decide
+example : boundaryPublicationApplies true true = true := by decide
+example : boundaryPublicationApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　市、县（区）人民政府及其相关部门应当做好河道内的生物物种、植被恢复，珍稀野生动物栖息地修复和历史文化遗址、遗产的保护工作。
+
+[第 22 条 · 河道内文化遗产 · 查看 Lean 形式化](兰州市河道管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 河道内文化遗产。市县区政府及有关部门应做好河道内历史文化遗址和遗产的保护。 -/
+def heritageProtectionApplies (localGovernmentOrDepartment riverArea culturalSiteOrHeritage : Bool) : Bool :=
+  localGovernmentOrDepartment && riverArea && culturalSiteOrHeritage
+theorem heritageProtectionTrigger (localGovernmentOrDepartment riverArea culturalSiteOrHeritage : Bool) :
+    heritageProtectionApplies localGovernmentOrDepartment riverArea culturalSiteOrHeritage = true ↔ (localGovernmentOrDepartment = true) ∧ (riverArea = true) ∧ (culturalSiteOrHeritage = true) := by
+  cases localGovernmentOrDepartment <;> cases riverArea <;> cases culturalSiteOrHeritage <;> decide
+example : heritageProtectionApplies true true true = true := by decide
+example : heritageProtectionApplies true false true = false := by decide
+```
+
+</details>
+
+> 第二十七条　河道因修堤筑坝、防汛抢险、涵闸建设、河道整治、防洪道路等工程占地以及取土的，应当按照节约用地的原则，由当地人民政府调剂解决。需办理土地征收征用手续的，依法办理并给予补偿。
+> 河道修堤筑坝取土，应当限定在堤防安全保护区以外。
+
+[第 27 条 · 征收征用补偿 · 查看 Lean 形式化](兰州市河道管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 征收征用补偿。河道工程用地需办理征收征用手续时，应依法办理并给予补偿。 -/
+def landCompensationApplies (riverProject acquisitionRequired : Bool) : Bool :=
+  riverProject && acquisitionRequired
+theorem landCompensationTrigger (riverProject acquisitionRequired : Bool) :
+    landCompensationApplies riverProject acquisitionRequired = true ↔ (riverProject = true) ∧ (acquisitionRequired = true) := by
+  cases riverProject <;> cases acquisitionRequired <;> decide
+example : landCompensationApplies true true = true := by decide
+example : landCompensationApplies true false = false := by decide
+```
+
+</details>
+
+> 第三十条　市人民政府水行政主管部门负责本市行政区域内除湟水（含大通河）外的黄河一级支流河道管理范围内的小型建设项目，以及其他河道管理范围内的建设项目的审查。
+
+[第 30 条 · 市水行政主管部门审查 · 查看 Lean 形式化](兰州市河道管理条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市水行政主管部门审查。市管范围内其他河道项目，或非湟水及大通河的黄河一级支流管理范围内小型项目，归市水行政主管部门审查。 -/
+def cityProjectReviewApplies (withinCity otherRiverProject firstTierSmallProject excludedRiver : Bool) : Bool :=
+  withinCity && (otherRiverProject || (firstTierSmallProject && !excludedRiver))
+theorem cityProjectReviewTrigger (withinCity otherRiverProject firstTierSmallProject excludedRiver : Bool) :
+    cityProjectReviewApplies withinCity otherRiverProject firstTierSmallProject excludedRiver = true ↔ (withinCity = true) ∧ ((otherRiverProject = true) ∨ ((firstTierSmallProject = true) ∧ (excludedRiver = false))) := by
+  cases withinCity <;> cases otherRiverProject <;> cases firstTierSmallProject <;> cases excludedRiver <;> decide
+example : cityProjectReviewApplies true false true false = true := by decide
+example : cityProjectReviewApplies true false true true = false := by decide
+```
+
+</details>
+
+### [兰州市烟花爆竹安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4f368613616)
+
+索引公布日 2021-12-02，施行日 2021-12-02。
+
+> 第一条　为了加强烟花爆竹安全管理，改善大气环境质量，保障公共安全和人身、财产安全，根据国家相关法律法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。改善大气环境质量，保障公共安全和人身、财产安全。 -/
+def ordinancePurposeApplies (environmentQuality publicSafety personalPropertySafety : Bool) : Bool :=
+  environmentQuality && publicSafety && personalPropertySafety
+theorem ordinancePurposeTrigger (environmentQuality publicSafety personalPropertySafety : Bool) :
+    ordinancePurposeApplies environmentQuality publicSafety personalPropertySafety = true ↔ (environmentQuality = true) ∧ (publicSafety = true) ∧ (personalPropertySafety = true) := by
+  cases environmentQuality <;> cases publicSafety <;> cases personalPropertySafety <;> decide
+example : ordinancePurposeApplies true true true = true := by decide
+example : ordinancePurposeApplies true false true = false := by decide
+```
+
+</details>
+
+> 第三条　本市烟花爆竹安全管理坚持教育引导、严格管控、综合治理的原则。
+
+[第 3 条 · 管理原则 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。烟花爆竹安全管理坚持教育引导、严格管控及综合治理。 -/
+def managementPrinciplesApplies (education strictManagement comprehensiveGovernance : Bool) : Bool :=
+  education && strictManagement && comprehensiveGovernance
+theorem managementPrinciplesTrigger (education strictManagement comprehensiveGovernance : Bool) :
+    managementPrinciplesApplies education strictManagement comprehensiveGovernance = true ↔ (education = true) ∧ (strictManagement = true) ∧ (comprehensiveGovernance = true) := by
+  cases education <;> cases strictManagement <;> cases comprehensiveGovernance <;> decide
+example : managementPrinciplesApplies true true true = true := by decide
+example : managementPrinciplesApplies true true false = false := by decide
+```
+
+</details>
+
+> 第五条　机关、团体、企事业单位和社会组织，社区居民委员会、村民委员会、业主委员会和物业管理企业，应当协助做好本单位或者本区域燃放烟花爆竹的安全管理工作，宣传、教育和引导公民依法、文明、安全燃放烟花爆竹。
+
+[第 5 条 · 部分协助主体 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部分协助主体。居委会、业委会、物业管理企业均有协助安全管理和宣传教育职责。 -/
+def communityAssistanceApplies (communityCommittee ownersCommittee propertyCompany : Bool) : Bool :=
+  communityCommittee || ownersCommittee || propertyCompany
+theorem communityAssistanceTrigger (communityCommittee ownersCommittee propertyCompany : Bool) :
+    communityAssistanceApplies communityCommittee ownersCommittee propertyCompany = true ↔ (communityCommittee = true) ∨ (ownersCommittee = true) ∨ (propertyCompany = true) := by
+  cases communityCommittee <;> cases ownersCommittee <;> cases propertyCompany <;> decide
+example : communityAssistanceApplies false true false = true := by decide
+example : communityAssistanceApplies false false false = false := by decide
+```
+
+</details>
+
+> 第九条　本市允许经营、燃放的烟花爆竹品种和规格由市应急管理部门会同生态环境、公安、市场监管部门确定，并向社会公布产品目录。
+> 禁止经营、储存、运输、燃放未列入前款目录的烟花爆竹产品。
+> 违法生产、经营、储存、运输、燃放烟花爆竹的有关信息，纳入本市公共信用信息服务系统。
+
+[第 9 条 · 目录发布 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 目录发布。市应急管理部门会同有关部门确定产品目录并向社会公布。 -/
+def catalogPublicationApplies (cityEmergencyDepartment jointlyDetermined : Bool) : Bool :=
+  cityEmergencyDepartment && jointlyDetermined
+theorem catalogPublicationTrigger (cityEmergencyDepartment jointlyDetermined : Bool) :
+    catalogPublicationApplies cityEmergencyDepartment jointlyDetermined = true ↔ (cityEmergencyDepartment = true) ∧ (jointlyDetermined = true) := by
+  cases cityEmergencyDepartment <;> cases jointlyDetermined <;> decide
+example : catalogPublicationApplies true true = true := by decide
+example : catalogPublicationApplies true false = false := by decide
+```
+
+</details>
+
+> 第十二条　本市城关区、七里河区、西固区、安宁区每年农历腊月二十三至正月十五经过批准可以设置烟花爆竹临时零售点，其他时间禁止销售烟花爆竹。
+> 榆中县和平镇、皋兰县忠和镇、九和镇，永登县树屏镇区域内靠近城区和在主要交通沿线的村不得设置烟花爆竹长期零售点，设置临时零售点执行前款规定，具体范围由市人民政府确定并公布。
+
+[第 12 条 · 第二款范围公布 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款范围公布。市政府应公布其确定的有关具体村庄范围。 -/
+def scopeAnnouncementApplies (municipalGovernment relevantVillageScopeDetermined : Bool) : Bool :=
+  municipalGovernment && relevantVillageScopeDetermined
+theorem scopeAnnouncementTrigger (municipalGovernment relevantVillageScopeDetermined : Bool) :
+    scopeAnnouncementApplies municipalGovernment relevantVillageScopeDetermined = true ↔ (municipalGovernment = true) ∧ (relevantVillageScopeDetermined = true) := by
+  cases municipalGovernment <;> cases relevantVillageScopeDetermined <;> decide
+example : scopeAnnouncementApplies true true = true := by decide
+example : scopeAnnouncementApplies true false = false := by decide
+```
+
+</details>
+
+> 第十三条　任何单位和个人未经许可，不得从事烟花爆竹批发和零售活动。
+> 烟花爆竹经营者应当遵守安全管理规定，在销售场所明显位置悬挂经营许可证，并按照规定的范围、时间和地点销售烟花爆竹。采购、销售的烟花爆竹应当符合国家的安全质量标准和本市规定的品种、规格。
+> 不得向未成年人或者精神异常、行为异常人员销售烟花爆竹。
+
+[第 13 条 · 许可证展示 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 许可证展示。经营者应在销售场所明显位置悬挂经营许可证。 -/
+def licenseDisplayApplies (licensedOperator salesPremises : Bool) : Bool :=
+  licensedOperator && salesPremises
+theorem licenseDisplayTrigger (licensedOperator salesPremises : Bool) :
+    licenseDisplayApplies licensedOperator salesPremises = true ↔ (licensedOperator = true) ∧ (salesPremises = true) := by
+  cases licensedOperator <;> cases salesPremises <;> decide
+example : licenseDisplayApplies true true = true := by decide
+example : licenseDisplayApplies true false = false := by decide
+```
+
+</details>
+
+> 第十五条　烟花爆竹零售点的设置应当符合国家和本市有关规定，实行专店或者专柜销售，由专人负责安全管理。
+> 烟花爆竹零售场所应当配备必要的安全防护措施，其中长期零售场所应当安装视频监控，并定期保存监控数据。
+> 禁止将烟花爆竹零售点与居住场所设置在同一建筑物内。
+
+[第 15 条 · 末款零售场所限制 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 末款零售场所限制。禁止烟花爆竹零售点与居住场所位于同一建筑。 -/
+def residentialCoLocationBanApplies (retailOutlet residence sameBuilding : Bool) : Bool :=
+  retailOutlet && residence && sameBuilding
+theorem residentialCoLocationBanTrigger (retailOutlet residence sameBuilding : Bool) :
+    residentialCoLocationBanApplies retailOutlet residence sameBuilding = true ↔ (retailOutlet = true) ∧ (residence = true) ∧ (sameBuilding = true) := by
+  cases retailOutlet <;> cases residence <;> cases sameBuilding <;> decide
+example : residentialCoLocationBanApplies true true true = true := by decide
+example : residentialCoLocationBanApplies true true false = false := by decide
+```
+
+</details>
+
+> 第十六条　烟花爆竹的批发企业、零售经营者和燃放作业单位应当如实记录烟花爆竹经营、燃放情况，鼓励采取信息化手段记录烟花爆竹流向信息。
+> 本市可以根据公共安全需要，对个人多次购买或者大批量购买烟花爆竹的实行实名制登记等安全管控措施。
+
+[第 16 条 · 第一款如实记录 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L109)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款如实记录。批发企业、零售经营者和燃放作业单位应如实记录其经营或作业情况。 -/
+def recordDutyApplies (wholesaler retailer authorizedOrganizer : Bool) : Bool :=
+  wholesaler || retailer || authorizedOrganizer
+theorem recordDutyTrigger (wholesaler retailer authorizedOrganizer : Bool) :
+    recordDutyApplies wholesaler retailer authorizedOrganizer = true ↔ (wholesaler = true) ∨ (retailer = true) ∨ (authorizedOrganizer = true) := by
+  cases wholesaler <;> cases retailer <;> cases authorizedOrganizer <;> decide
+example : recordDutyApplies false true false = true := by decide
+example : recordDutyApplies false false false = false := by decide
+```
+
+</details>
+
+> 第十七条　禁止携带烟花爆竹搭乘车、船、飞机等公共交通工具。
+> 禁止托运、邮寄、快递烟花爆竹或者在托运、邮寄的行李、包裹和邮件中夹带烟花爆竹。
+
+[第 17 条 · 首款公共交通 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L123)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 首款公共交通。禁止携带烟花爆竹乘坐公共交通工具。 -/
+def publicCarriageBanApplies (fireworks publicTransport : Bool) : Bool :=
+  fireworks && publicTransport
+theorem publicCarriageBanTrigger (fireworks publicTransport : Bool) :
+    publicCarriageBanApplies fireworks publicTransport = true ↔ (fireworks = true) ∧ (publicTransport = true) := by
+  cases fireworks <;> cases publicTransport <;> decide
+example : publicCarriageBanApplies true true = true := by decide
+example : publicCarriageBanApplies true false = false := by decide
+```
+
+</details>
+
+> 第十八条　除准许经营烟花爆竹的批发企业、零售经营者和燃放作业单位外，禁止其他单位和个人以经营为目的储存烟花爆竹；禁止烟花爆竹零售经营者在经营场所以外储存烟花爆竹。
+
+[第 18 条 · 经营目的储存禁令 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L137)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营目的储存禁令。获得条例所列准许的主体以外，不得以经营为目的储存烟花爆竹。 -/
+def commercialStorageBanApplies (commercialPurpose fireworksStorage authorizedEntity : Bool) : Bool :=
+  commercialPurpose && fireworksStorage && !authorizedEntity
+theorem commercialStorageBanTrigger (commercialPurpose fireworksStorage authorizedEntity : Bool) :
+    commercialStorageBanApplies commercialPurpose fireworksStorage authorizedEntity = true ↔ (commercialPurpose = true) ∧ (fireworksStorage = true) ∧ (authorizedEntity = false) := by
+  cases commercialPurpose <;> cases fireworksStorage <;> cases authorizedEntity <;> decide
+example : commercialStorageBanApplies true true false = true := by decide
+example : commercialStorageBanApplies true true true = false := by decide
+```
+
+</details>
+
+> 第二十条　在本市限制燃放烟花爆竹区域内，农历腊月二十三、除夕、正月初一、初二、初三、初四、初五、十五共计八天，每天从上午七时至晚上二十四时的时间段内可以燃放烟花爆竹，除夕当天可以延长到正月初一的凌晨二时，其余时间禁止燃放烟花爆竹。
+
+[第 20 条 · 法定时段外禁令 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L150)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法定时段外禁令。限制燃放区域内，法定允许时段外禁止燃放。 -/
+def periodRestrictionApplies (restrictionArea statutoryPeriod : Bool) : Bool :=
+  restrictionArea && !statutoryPeriod
+theorem periodRestrictionTrigger (restrictionArea statutoryPeriod : Bool) :
+    periodRestrictionApplies restrictionArea statutoryPeriod = true ↔ (restrictionArea = true) ∧ (statutoryPeriod = false) := by
+  cases restrictionArea <;> cases statutoryPeriod <;> decide
+example : periodRestrictionApplies true false = true := by decide
+example : periodRestrictionApplies true true = false := by decide
+```
+
+</details>
+
+> 第二十一条　需要对限制燃放烟花爆竹的区域和时间临时调整的，城关区、七里河区、西固区、安宁区由市人民政府决定并向社会公告，红古区、榆中县、永登县、皋兰县由县（区）人民政府决定并向社会公告，兰州新区、兰州高新技术开发区由各自的管委会决定并向社会公告。
+
+[第 21 条 · 市政府决定与公告 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L163)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市政府决定与公告。城关区、七里河区、西固区、安宁区临时调整的，由市人民政府决定并向社会公告。 -/
+def municipalNoticeApplies (temporaryAdjustment groupedUrbanDistrict : Bool) : Bool :=
+  temporaryAdjustment && groupedUrbanDistrict
+theorem municipalNoticeTrigger (temporaryAdjustment groupedUrbanDistrict : Bool) :
+    municipalNoticeApplies temporaryAdjustment groupedUrbanDistrict = true ↔ (temporaryAdjustment = true) ∧ (groupedUrbanDistrict = true) := by
+  cases temporaryAdjustment <;> cases groupedUrbanDistrict <;> decide
+example : municipalNoticeApplies true true = true := by decide
+example : municipalNoticeApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　禁止在下列场所燃放烟花爆竹：
+> （一）国家机关、风景名胜区、文物保护场所；
+> （二）车站、码头、飞机场等交通枢纽，轨道交通设施以及铁路线路安全保护区内；
+> （三）加油（气）站、液化气供应站（点）、油库、仓库、输油（气）管道等禁火区或者其他生产、经营、储存易燃、易爆危险物品的场所安全保护区内；
+> （四）输变电设施安全保护区内；
+> （五）图书馆、档案馆、医疗机构、幼儿园、中小学校、养老机构、疗养院；
+> （六）商场、集贸市场、公共文化设施等人员密集场所;
+> （七）公园、林地、绿地、苗圃等重点防火区范围内；
+> （八）南北两山绿化区范围内；
+> （九）立交桥、过街天桥、隧道、地下人行通道；
+> （十）市、县（区）人民政府规定的禁止燃放烟花爆竹的其他场所。
+> 前款规定单位、场所的所有权人或者管理人，应当配合乡镇人民政府和街道办事处负责做好禁止燃放烟花爆竹的工作，并设置禁止燃放烟花爆竹的警示标识。
+
+[第 22 条 · 第二款警示标识 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L176)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款警示标识。规定禁放场所的所有权人或管理人应设置禁放警示标识。 -/
+def siteSignDutyApplies (prohibitedSite ownerOrManager : Bool) : Bool :=
+  prohibitedSite && ownerOrManager
+theorem siteSignDutyTrigger (prohibitedSite ownerOrManager : Bool) :
+    siteSignDutyApplies prohibitedSite ownerOrManager = true ↔ (prohibitedSite = true) ∧ (ownerOrManager = true) := by
+  cases prohibitedSite <;> cases ownerOrManager <;> decide
+example : siteSignDutyApplies true true = true := by decide
+example : siteSignDutyApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　举办焰火晚会以及其他大型焰火燃放活动的，主办单位应当按照危险等级，实行分级管理，依法向市或者区、县公安部门提出申请，取得《焰火燃放许可证》，应当制定安全管理应急预案，并由符合行业标准规定条件的燃放作业单位燃放。
+
+[第 23 条 · 主办单位行政许可 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L200)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主办单位行政许可。焰火晚会或大型焰火燃放活动的主办单位应依法提出申请取得许可证。 -/
+def permitRequirementApplies (eventOrganizer largeFireworksEvent : Bool) : Bool :=
+  eventOrganizer && largeFireworksEvent
+theorem permitRequirementTrigger (eventOrganizer largeFireworksEvent : Bool) :
+    permitRequirementApplies eventOrganizer largeFireworksEvent = true ↔ (eventOrganizer = true) ∧ (largeFireworksEvent = true) := by
+  cases eventOrganizer <;> cases largeFireworksEvent <;> decide
+example : permitRequirementApplies true true = true := by decide
+example : permitRequirementApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　重污染天气期间，本市一律禁止燃放烟花爆竹。
+
+[第 25 条 · 重污染天气禁令 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L213)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重污染天气禁令。本市重污染天气期间一律禁止燃放烟花爆竹。 -/
+def pollutionPeriodBanApplies (withinCity heavyPollutionWeather : Bool) : Bool :=
+  withinCity && heavyPollutionWeather
+theorem pollutionPeriodBanTrigger (withinCity heavyPollutionWeather : Bool) :
+    pollutionPeriodBanApplies withinCity heavyPollutionWeather = true ↔ (withinCity = true) ∧ (heavyPollutionWeather = true) := by
+  cases withinCity <;> cases heavyPollutionWeather <;> decide
+example : pollutionPeriodBanApplies true true = true := by decide
+example : pollutionPeriodBanApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　在本市允许燃放烟花爆竹的时间段，物业服务企业可以在本服务区域内按规定设置燃放烟花爆竹的集中燃放点，并做好燃放安全提醒和相关防范工作。
+> 物业服务组织对于管理区域或者责任范围内违法燃放烟花爆竹的行为，应当当场予以劝阻，劝阻无效的，应当及时向公安部门报告。
+
+[第 27 条 · 第二款报告 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L226)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款报告。物业服务组织对管理范围内违法活动劝阻无效的，应及时向公安部门报告。 -/
+def propertyReportApplies (propertyService inManagedArea illegalActivity persuasionFailed : Bool) : Bool :=
+  propertyService && inManagedArea && illegalActivity && persuasionFailed
+theorem propertyReportTrigger (propertyService inManagedArea illegalActivity persuasionFailed : Bool) :
+    propertyReportApplies propertyService inManagedArea illegalActivity persuasionFailed = true ↔ (propertyService = true) ∧ (inManagedArea = true) ∧ (illegalActivity = true) ∧ (persuasionFailed = true) := by
+  cases propertyService <;> cases inManagedArea <;> cases illegalActivity <;> cases persuasionFailed <;> decide
+example : propertyReportApplies true true true true = true := by decide
+example : propertyReportApplies true true true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　在本市限制燃放烟花爆竹的区域内，举办开工、开业、汽车销售、奠基、婚庆、殡葬等事务的，不得燃放烟花爆竹。
+> 承办宴席服务的饭店、酒店、宾馆等经营者，应当提前向宴席举办方告知禁放烟花爆竹的规定。
+> 饭店、酒店、宾馆经营者对在其市容卫生责任区域内违法燃放烟花爆竹的行为应当予以劝阻，劝阻无效的，应当及时向公安部门报告。
+
+[第 28 条 · 第二款宴席告知 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L240)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款宴席告知。承办宴席的经营者应提前向举办方告知禁放规定。 -/
+def banNoticeApplies (banquetBusiness banquetOrganizer : Bool) : Bool :=
+  banquetBusiness && banquetOrganizer
+theorem banNoticeTrigger (banquetBusiness banquetOrganizer : Bool) :
+    banNoticeApplies banquetBusiness banquetOrganizer = true ↔ (banquetBusiness = true) ∧ (banquetOrganizer = true) := by
+  cases banquetBusiness <;> cases banquetOrganizer <;> decide
+example : banNoticeApplies true true = true := by decide
+example : banNoticeApplies true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　对没收的非法烟花爆竹以及经营单位弃置的废旧烟花爆竹，由公安部门就地封存并组织销毁、处置。
+
+[第 29 条 · 处置主管机关 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L255)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处置主管机关。没收的非法烟花爆竹及经营单位弃置的废旧烟花爆竹，由公安部门负责处置。 -/
+def policeJurisdictionApplies (confiscatedIllegal abandonedByOperator : Bool) : Bool :=
+  confiscatedIllegal || abandonedByOperator
+theorem policeJurisdictionTrigger (confiscatedIllegal abandonedByOperator : Bool) :
+    policeJurisdictionApplies confiscatedIllegal abandonedByOperator = true ↔ (confiscatedIllegal = true) ∨ (abandonedByOperator = true) := by
+  cases confiscatedIllegal <;> cases abandonedByOperator <;> decide
+example : policeJurisdictionApplies false true = true := by decide
+example : policeJurisdictionApplies false false = false := by decide
+```
+
+</details>
+
+> 第三十六条　行政管理部门、乡镇人民政府和街道办事处的工作人员违反本条例，有下列情形之一的，由其所在单位或者上级主管部门或者监察机关责令改正;依法对直接负责的主管人员和其他直接责任人员给予处分；构成犯罪的，依法追究刑事责任：
+> （一）不履行烟花爆竹安全管理职责的；
+> （二）对不符合法定条件的烟花爆竹生产、经营、运输、燃放申请予以许可的;
+> （三）对违反燃放烟花爆竹管理的行为不依法查处的;
+> （四）对举报人的举报不受理、不及时调查处理的;
+> （五）有徇私枉法、以权谋私、索贿受贿等行为的；
+> （六）有其他违法行政行为的。
+
+[第 36 条 · 第四项责令改正 · 查看 Lean 形式化](兰州市烟花爆竹安全管理条例.lean#L268)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项责令改正。相关机关工作人员不受理举报或未及时调查处理的，由有权机关责令改正。 -/
+def reportNeglectCorrectionApplies (coveredOfficial reportMade refusedAcceptance delayedInvestigation : Bool) : Bool :=
+  coveredOfficial && reportMade && (refusedAcceptance || delayedInvestigation)
+theorem reportNeglectCorrectionTrigger (coveredOfficial reportMade refusedAcceptance delayedInvestigation : Bool) :
+    reportNeglectCorrectionApplies coveredOfficial reportMade refusedAcceptance delayedInvestigation = true ↔ (coveredOfficial = true) ∧ (reportMade = true) ∧ ((refusedAcceptance = true) ∨ (delayedInvestigation = true)) := by
+  cases coveredOfficial <;> cases reportMade <;> cases refusedAcceptance <;> cases delayedInvestigation <;> decide
+example : reportNeglectCorrectionApplies true true false true = true := by decide
+example : reportNeglectCorrectionApplies true true false false = false := by decide
 ```
 
 </details>
@@ -150,47 +1286,47 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [兰州市保护城市重点公共绿地的规定](原文/兰州市保护城市重点公共绿地的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f67c22d8d) | 11 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [2](兰州市保护城市重点公共绿地的规定.lean#L11) · [第 3 条 · 加强工作](条文补录1701.lean#L77) · [第 4 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [5](兰州市保护城市重点公共绿地的规定.lean#L32) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 10 条 · 可选参照与事项核对](条文补录8501.lean#L25) · [第 11 条 · 施行日](条文补录14201.lean#L42) |
+| [兰州市中小学生人身伤害事故预防与处理条例](原文/兰州市中小学生人身伤害事故预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de4f5888614b1) | 51 | [1](兰州市中小学生人身伤害事故预防与处理条例.lean#L11) · [2](兰州市中小学生人身伤害事故预防与处理条例.lean#L24) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [4](兰州市中小学生人身伤害事故预防与处理条例.lean#L37) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 6 条 · 配合职责核对](条文补录2801.lean#L13) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 9 条 · 分项义务](条文补录301.lean#L14) · [第 10 条 · 分项义务](条文补录301.lean#L38) · [第 11 条 · 义务](行为规范001.lean#L95) · [12](兰州市中小学生人身伤害事故预防与处理条例.lean#L50) · [13](兰州市中小学生人身伤害事故预防与处理条例.lean#L63) · [14](兰州市中小学生人身伤害事故预防与处理条例.lean#L83) · [15](兰州市中小学生人身伤害事故预防与处理条例.lean#L96) · [16](兰州市中小学生人身伤害事故预防与处理条例.lean#L119) · [17](兰州市中小学生人身伤害事故预防与处理条例.lean#L140) · [第 18 条 · 分项义务](条文补录301.lean#L59) · [第 19 条 · 并列三项任务](条文补录1101.lean#L13) · [20](兰州市中小学生人身伤害事故预防与处理条例.lean#L161) · [第 21 条 · 并列行为核对](条文补录2301.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L99) · [第 23 条 · 立即办理](条文补录1201.lean#L13) · [第 24 条 · 报告报送要求](条文补录2401.lean#L11) · [第 25 条 · 期限余量](数值规则.lean#L11) · [第 26 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 27 条 · 逐项可选行为核对](条文补录7901.lean#L12) · [第 28 条 · 县级以上职责](条文补录701.lean#L14) · [第 29 条 · 办理程度核对](条文补录2501.lean#L13) · [第 30 条 · 适用语境与选择办理](条文补录13801.lean#L28) · [31](兰州市中小学生人身伤害事故预防与处理条例.lean#L174) · [第 32 条 · 报告报送要求](条文补录2401.lean#L24) · [33](兰州市中小学生人身伤害事故预防与处理条例.lean#L194) · [34](兰州市中小学生人身伤害事故预防与处理条例.lean#L219) · [35](兰州市中小学生人身伤害事故预防与处理条例.lean#L237) · [36](兰州市中小学生人身伤害事故预防与处理条例.lean#L254) · [第 37 条 · 任一情形](条文补录001.lean#L14) · [第 38 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [39](兰州市中小学生人身伤害事故预防与处理条例.lean#L267) · [40](兰州市中小学生人身伤害事故预防与处理条例.lean#L280) · [第 41 条 · 事后授权分支核对](条文补录3701.lean#L12) · [第 42 条 · 依法办理主体核对](条文补录5501.lean#L12) · [43](兰州市中小学生人身伤害事故预防与处理条例.lean#L293) · [第 44 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 45 条 · 分句条件义务](条文补录601.lean#L14) · [46](兰州市中小学生人身伤害事故预防与处理条例.lean#L306) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L26) · [49](兰州市中小学生人身伤害事故预防与处理条例.lean#L319) · [50](兰州市中小学生人身伤害事故预防与处理条例.lean#L336) · [第 51 条 · 施行日](条文补录14401.lean#L14) |
+| [兰州市保护城市重点公共绿地的规定](原文/兰州市保护城市重点公共绿地的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286f67c22d8d) | 11 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [2](兰州市保护城市重点公共绿地的规定.lean#L11) · [第 3 条 · 加强工作](条文补录1701.lean#L77) · [第 4 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [5](兰州市保护城市重点公共绿地的规定.lean#L32) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 9 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 10 条 · 可选参照与事项核对](条文补录8501.lean#L25) · [第 11 条 · 施行日](条文补录14201.lean#L42) |
+| [兰州市城市公共汽车客运管理条例](原文/兰州市城市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829541e6c29) | 51 | [1](兰州市城市公共汽车客运管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L372) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 机构身份与职责记录](条文补录14808.lean#L10) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 8 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 9 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 10 条 · 公示公开要求](条文补录2401.lean#L76) · [第 11 条 · 义务限定核对·用途限定](条文补录10001.lean#L33) · [第 12 条 · 条件下的义务与禁止](条文补录601.lean#L118) · [第 13 条 · 分句条件义务](条文补录601.lean#L131) · [第 14 条 · 义务](行为规范001.lean#L262) · [第 15 条 · 条件义务](条文补录401.lean#L275) · [第 16 条 · 数量上限](条文补录101.lean#L203) · [第 17 条 · 并列行为核对](条文补录2301.lean#L96) · [第 18 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 19 条 · 禁止行为与对象同案核对](条文补录7601.lean#L76) · [第 20 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L50) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 22 条 · 全部条件](条文补录001.lean#L783) · [23](兰州市城市公共汽车客运管理条例.lean#L24) · [第 24 条 · 数量上限](条文补录101.lean#L218) · [第 25 条 · 日数余量](条文补录001.lean#L803) · [第 26 条 · 擅自行为限制](条文补录1301.lean#L130) · [第 27 条 · 数量上限](条文补录101.lean#L231) · [28](兰州市城市公共汽车客运管理条例.lean#L37) · [第 29 条 · 分项义务](条文补录301.lean#L388) · [第 30 条 · 提前量](条文补录101.lean#L242) · [第 31 条 · 任一情形](条文补录001.lean#L817) · [第 32 条 · 分项义务](条文补录301.lean#L411) · [第 33 条 · 义务](行为规范001.lean#L266) · [34](兰州市城市公共汽车客运管理条例.lean#L58) · [第 35 条 · 并列两项任务](条文补录1101.lean#L130) · [第 36 条 · 健全或完善事项](条文补录1601.lean#L259) · [第 37 条 · 并列两项任务](条文补录1101.lean#L143) · [第 38 条 · 会同办理](条文补录1201.lean#L247) · [第 39 条 · 并列两项任务](条文补录1101.lean#L156) · [第 40 条 · 加强工作](条文补录1701.lean#L116) · [第 41 条 · 期限余量](数值规则.lean#L130) · [第 42 条 · 任一情形](条文补录001.lean#L834) · [第 43 条 · 任一情形](条文补录001.lean#L852) · [第 44 条 · 罚款区间](条文补录001.lean#L869) · [第 45 条 · 任一情形](条文补录001.lean#L886) · [第 46 条 · 任一情形](条文补录001.lean#L903) · [47](兰州市城市公共汽车客运管理条例.lean#L82) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 49 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 50 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 51 条 · 施行日](条文补录14201.lean#L163) |
+| [兰州市河道管理条例](原文/兰州市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a50190bfd4d5f1340c) | 41 | [1](兰州市河道管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L797) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 7 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 8 条 · 会同职责核对](条文补录2801.lean#L312) · [第 9 条 · 鼓励事项](条文补录1501.lean#L208) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L519) · [第 11 条 · 并列主体义务核对](条文补录14810.lean#L25) · [第 12 条 · 规划方案核对](条文补录1401.lean#L221) · [第 13 条 · 同案两步履行核对](条文补录6001.lean#L70) · [第 14 条 · 明确事项核对](条文补录3001.lean#L64) · [第 15 条 · 条件义务](条文补录401.lean#L548) · [16](兰州市河道管理条例.lean#L24) · [第 17 条 · 条件义务](条文补录401.lean#L561) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L532) · [第 19 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L27) · [第 20 条 · 规定要求核对](条文补录1401.lean#L234) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L110) · [22](兰州市河道管理条例.lean#L40) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 25 条 · 规定要求核对](条文补录1401.lean#L247) · [第 26 条 · 单类引用要求核对](条文补录5201.lean#L57) · [27](兰州市河道管理条例.lean#L53) · [第 28 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 29 条 · 阶段义务](条文补录501.lean#L145) · [30](兰州市河道管理条例.lean#L67) · [第 31 条 · 义务事项明示除外核对](条文补录8601.lean#L29) · [第 32 条 · 分项禁止](条文补录301.lean#L815) · [第 33 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 35 条 · 并列主体的禁止行为](条文补录14809.lean#L26) · [第 36 条 · 分项义务](条文补录301.lean#L840) · [第 37 条 · 编制文件](条文补录1601.lean#L545) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L116) · [第 40 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 41 条 · 施行日](条文补录001.lean#L1570) |
+| [兰州市烟花爆竹安全管理条例](原文/兰州市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4f368613616) | 38 | [1](兰州市烟花爆竹安全管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L863) · [3](兰州市烟花爆竹安全管理条例.lean#L24) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L248) · [5](兰州市烟花爆竹安全管理条例.lean#L37) · [第 6 条 · 条件下的两项禁止](条文补录601.lean#L248) · [第 7 条 · 并列义务](条文补录401.lean#L574) · [第 8 条 · 数量上限](条文补录101.lean#L377) · [9](兰州市烟花爆竹安全管理条例.lean#L50) · [第 10 条 · 禁止行为](条文补录001.lean#L1583) · [第 11 条 · 直接负责事项](条文补录801.lean#L236) · [12](兰州市烟花爆竹安全管理条例.lean#L65) · [13](兰州市烟花爆竹安全管理条例.lean#L79) · [第 14 条 · 条件下的义务与禁止](条文补录601.lean#L261) · [15](兰州市烟花爆竹安全管理条例.lean#L94) · [16](兰州市烟花爆竹安全管理条例.lean#L109) · [17](兰州市烟花爆竹安全管理条例.lean#L123) · [18](兰州市烟花爆竹安全管理条例.lean#L137) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [20](兰州市烟花爆竹安全管理条例.lean#L150) · [21](兰州市烟花爆竹安全管理条例.lean#L163) · [22](兰州市烟花爆竹安全管理条例.lean#L176) · [23](兰州市烟花爆竹安全管理条例.lean#L200) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L274) · [25](兰州市烟花爆竹安全管理条例.lean#L213) · [第 26 条 · 适用语境与履行义务](条文补录13801.lean#L266) · [27](兰州市烟花爆竹安全管理条例.lean#L226) · [28](兰州市烟花爆竹安全管理条例.lean#L240) · [29](兰州市烟花爆竹安全管理条例.lean#L255) · [第 30 条 · 罚款区间](条文补录001.lean#L1600) · [第 31 条 · 罚款区间](条文补录001.lean#L1617) · [第 32 条 · 罚款区间](条文补录001.lean#L1636) · [第 33 条 · 罚款区间](条文补录001.lean#L1649) · [第 34 条 · 罚款区间](条文补录001.lean#L1666) · [第 35 条 · 罚款区间](数值规则.lean#L277) · [36](兰州市烟花爆竹安全管理条例.lean#L268) · [第 37 条 · 法律法规转致](条文补录1001.lean#L442) · [第 38 条 · 施行日](条文补录14401.lean#L28) |
 | [兰州牛肉拉面产业促进条例](原文/兰州牛肉拉面产业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a1a9be2700573a) | 46 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L138) · [第 2 条 · 地域和事项](条文补录301.lean#L1222) · [第 3 条 · 并列原则核对](条文补录1401.lean#L390) · [第 4 条 · 加强工作](条文补录1701.lean#L415) · [第 5 条 · 直接负责事项](条文补录801.lean#L386) · [第 6 条 · 义务](行为规范001.lean#L812) · [第 7 条 · 义务](行为规范001.lean#L816) · [第 8 条 · 义务](行为规范001.lean#L820) · [第 9 条 · 加强工作](条文补录1701.lean#L428) · [第 10 条 · 并列义务](条文补录401.lean#L782) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L857) · [第 12 条 · 层级履行核对](条文补录4701.lean#L463) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L334) · [第 14 条 · 并列四项任务](条文补录1101.lean#L845) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L433) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 18 条 · 并列三项任务](条文补录1101.lean#L858) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L461) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L475) · [第 21 条 · 健全或完善事项](条文补录1601.lean#L870) · [第 22 条 · 义务](行为规范001.lean#L824) · [23](兰州牛肉拉面产业促进条例.lean#L16) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L368) · [第 25 条 · 并列两项任务](条文补录1101.lean#L871) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L883) · [第 27 条 · 并列三项任务](条文补录1101.lean#L884) · [第 28 条 · 并列两项任务](条文补录1101.lean#L897) · [第 29 条 · 并列三项任务](条文补录1101.lean#L910) · [第 30 条 · 并列四项任务](条文补录1101.lean#L923) · [第 31 条 · 并列三项任务](条文补录1101.lean#L936) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L489) · [第 33 条 · 行动合法性核对](条文补录2501.lean#L273) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 35 条 · 层级履行核对](条文补录4701.lean#L478) · [第 36 条 · 鼓励支持职责核对](条文补录2801.lean#L455) · [第 37 条 · 会同办理](条文补录1201.lean#L741) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 39 条 · 并列两项任务](条文补录1101.lean#L949) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L531) · [第 41 条 · 加强工作](条文补录1701.lean#L441) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 43 条 · 处理依据转引核对](条文补录13701.lean#L191) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 45 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 46 条 · 施行日](条文补录001.lean#L2456) |
-| [兰州市中小学生人身伤害事故预防与处理条例](原文/兰州市中小学生人身伤害事故预防与处理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de4f5888614b1) | 51 | [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 6 条 · 配合职责核对](条文补录2801.lean#L13) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 9 条 · 分项义务](条文补录301.lean#L14) · [第 10 条 · 分项义务](条文补录301.lean#L38) · [第 11 条 · 义务](行为规范001.lean#L95) · [第 18 条 · 分项义务](条文补录301.lean#L59) · [第 19 条 · 并列三项任务](条文补录1101.lean#L13) · [第 21 条 · 并列行为核对](条文补录2301.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L99) · [第 23 条 · 立即办理](条文补录1201.lean#L13) · [第 24 条 · 报告报送要求](条文补录2401.lean#L11) · [第 25 条 · 期限余量](数值规则.lean#L11) · [第 26 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 27 条 · 逐项可选行为核对](条文补录7901.lean#L12) · [第 28 条 · 县级以上职责](条文补录701.lean#L14) · [第 29 条 · 办理程度核对](条文补录2501.lean#L13) · [第 30 条 · 适用语境与选择办理](条文补录13801.lean#L28) · [第 32 条 · 报告报送要求](条文补录2401.lean#L24) · [第 37 条 · 任一情形](条文补录001.lean#L14) · [第 38 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 41 条 · 事后授权分支核对](条文补录3701.lean#L12) · [第 42 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 44 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 45 条 · 分句条件义务](条文补录601.lean#L14) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 51 条 · 施行日](条文补录14401.lean#L14) |
 | [兰州市什川古梨树保护条例](原文/兰州市什川古梨树保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d0c98f0018d114f6dfb147a) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 7 条 · 分项义务](条文补录301.lean#L79) · [第 8 条 · 加强工作](条文补录1701.lean#L25) · [第 9 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 10 条 · 并列主体义务核对](条文补录14810.lean#L11) · [第 11 条 · 主体许可行为](条文补录901.lean#L12) · [第 12 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 13 条 · 义务](行为规范001.lean#L106) · [第 14 条 · 条件义务](条文补录401.lean#L15) · [第 15 条 · 普遍禁止](条文补录701.lean#L27) · [第 16 条 · 义务](行为规范001.lean#L110) · [第 17 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 18 条 · 及时办理](条文补录1201.lean#L26) · [第 19 条 · 及时办理](条文补录1201.lean#L39) · [第 20 条 · 禁止行为](条文补录001.lean#L32) · [第 21 条 · 工作日数余量](条文补录001.lean#L52) · [第 22 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 24 条 · 并列两项任务](条文补录1101.lean#L26) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 26 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 27 条 · 罚款区间](条文补录001.lean#L67) · [第 28 条 · 罚款区间](条文补录001.lean#L80) · [第 29 条 · 罚款区间](条文补录001.lean#L93) · [第 30 条 · 罚款区间](条文补录001.lean#L106) · [第 31 条 · 罚款区间](数值规则.lean#L24) · [第 32 条 · 罚款区间](条文补录001.lean#L119) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 34 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 35 条 · 施行日](条文补录14201.lean#L14) |
-| [兰州市供水条例](原文/兰州市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e4a49b1e51b2) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L104) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 会同办理](条文补录1201.lean#L52) · [第 7 条 · 加强工作](条文补录1701.lean#L38) · [第 8 条 · 并列两项任务](条文补录1101.lean#L39) · [第 9 条 · 组织开展活动](条文补录1701.lean#L51) · [第 10 条 · 期限余量](数值规则.lean#L37) · [第 11 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 12 条 · 并列行为核对](条文补录2301.lean#L26) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 明确事项核对](条文补录3001.lean#L12) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 16 条 · 条件义务](条文补录401.lean#L28) · [第 17 条 · 必经手续要求](条文补录3501.lean#L13) · [第 19 条 · 加强工作](条文补录1701.lean#L64) · [第 20 条 · 义务](行为规范001.lean#L117) · [第 21 条 · 标准规范核对](条文补录1401.lean#L39) · [第 22 条 · 义务](行为规范001.lean#L121) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 26 条 · 禁止](行为规范001.lean#L125) · [第 27 条 · 及时办理](条文补录1201.lean#L65) · [第 28 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 29 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 30 条 · 普遍禁止](条文补录701.lean#L53) · [第 31 条 · 工作日数余量](条文补录001.lean#L132) · [第 32 条 · 义务](行为规范001.lean#L129) · [第 33 条 · 义务](行为规范001.lean#L133) · [第 34 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 35 条 · 义务](行为规范001.lean#L137) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 37 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 41 条 · 行动优先性核对](条文补录2501.lean#L26) · [第 42 条 · 提前量](条文补录101.lean#L13) · [第 43 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 44 条 · 条件义务](条文补录401.lean#L41) · [第 45 条 · 立即办理](条文补录1201.lean#L78) · [第 46 条 · 工作日数余量](条文补录001.lean#L146) · [第 47 条 · 条件义务](条文补录401.lean#L54) · [第 48 条 · 义务](行为规范001.lean#L141) · [第 49 条 · 工作日数余量](条文补录001.lean#L159) · [第 50 条 · 义务](行为规范001.lean#L145) · [第 52 条 · 提前量](条文补录101.lean#L26) · [第 53 条 · 法律法规转致](条文补录1001.lean#L52) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 55 条 · 罚款区间](条文补录001.lean#L175) · [第 56 条 · 任一情形](条文补录001.lean#L188) · [第 57 条 · 任一情形](条文补录001.lean#L204) · [第 58 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 59 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 60 条 · 施行日](条文补录001.lean#L219) |
-| [兰州市供热用热条例](原文/兰州市供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2ae250179d608d85e2d00) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L120) · [第 3 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 8 条 · 会同办理](条文补录1201.lean#L91) · [第 9 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 10 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 11 条 · 及时办理](条文补录1201.lean#L104) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 14 条 · 规定要求核对](条文补录1401.lean#L52) · [第 15 条 · 标准规范核对](条文补录1401.lean#L65) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 17 条 · 日数余量](条文补录001.lean#L232) · [第 18 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 19 条 · 清单义务适用](条文补录2001.lean#L27) · [第 20 条 · 阶段义务](条文补录501.lean#L28) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 22 条 · 日数余量](条文补录001.lean#L245) · [第 23 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 24 条 · 义务](行为规范001.lean#L152) · [第 25 条 · 义务](行为规范001.lean#L156) · [第 26 条 · 并列义务](条文补录401.lean#L67) · [第 27 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 28 条 · 义务](行为规范001.lean#L160) · [第 29 条 · 条件义务](条文补录401.lean#L80) · [第 30 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L30) · [第 31 条 · 义务](行为规范001.lean#L164) · [第 32 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 34 条 · 逐年办理](条文补录1201.lean#L117) · [第 35 条 · 义务](行为规范001.lean#L168) · [第 36 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 37 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 38 条 · 并列两项任务](条文补录1101.lean#L52) · [第 40 条 · 罚款区间](条文补录001.lean#L259) · [第 41 条 · 罚款区间](条文补录001.lean#L273) · [第 42 条 · 罚款区间](条文补录001.lean#L286) · [第 43 条 · 罚款区间](条文补录001.lean#L299) · [第 44 条 · 罚款区间](条文补录001.lean#L312) · [第 45 条 · 罚款区间](条文补录001.lean#L325) · [第 46 条 · 罚款区间](条文补录001.lean#L338) · [第 47 条 · 罚款区间](条文补录001.lean#L351) · [第 48 条 · 罚款区间](条文补录001.lean#L364) · [第 49 条 · 罚款区间](条文补录001.lean#L377) · [第 50 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 51 条 · 罚款区间](数值规则.lean#L51) · [第 52 条 · 罚款区间](条文补录001.lean#L390) · [第 53 条 · 处分对象及认定核对](条文补录14804.lean#L11) · [第 54 条 · 施行日](条文补录14201.lean#L28) |
+| [兰州市供水条例](原文/兰州市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b140187e4a49b1e51b2) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L104) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 会同办理](条文补录1201.lean#L52) · [第 7 条 · 加强工作](条文补录1701.lean#L38) · [第 8 条 · 并列两项任务](条文补录1101.lean#L39) · [第 9 条 · 组织开展活动](条文补录1701.lean#L51) · [第 10 条 · 期限余量](数值规则.lean#L37) · [第 11 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 12 条 · 并列行为核对](条文补录2301.lean#L26) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 明确事项核对](条文补录3001.lean#L12) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 16 条 · 条件义务](条文补录401.lean#L28) · [第 17 条 · 必经手续要求](条文补录3501.lean#L13) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 19 条 · 加强工作](条文补录1701.lean#L64) · [第 20 条 · 义务](行为规范001.lean#L117) · [第 21 条 · 标准规范核对](条文补录1401.lean#L39) · [第 22 条 · 义务](行为规范001.lean#L121) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 26 条 · 禁止](行为规范001.lean#L125) · [第 27 条 · 及时办理](条文补录1201.lean#L65) · [第 28 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 29 条 · 批准或同意等前提](条文补录501.lean#L15) · [第 30 条 · 普遍禁止](条文补录701.lean#L53) · [第 31 条 · 工作日数余量](条文补录001.lean#L132) · [第 32 条 · 义务](行为规范001.lean#L129) · [第 33 条 · 义务](行为规范001.lean#L133) · [第 34 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 35 条 · 义务](行为规范001.lean#L137) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 37 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 39 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 41 条 · 行动优先性核对](条文补录2501.lean#L26) · [第 42 条 · 提前量](条文补录101.lean#L13) · [第 43 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 44 条 · 条件义务](条文补录401.lean#L41) · [第 45 条 · 立即办理](条文补录1201.lean#L78) · [第 46 条 · 工作日数余量](条文补录001.lean#L146) · [第 47 条 · 条件义务](条文补录401.lean#L54) · [第 48 条 · 义务](行为规范001.lean#L141) · [第 49 条 · 工作日数余量](条文补录001.lean#L159) · [第 50 条 · 义务](行为规范001.lean#L145) · [第 52 条 · 提前量](条文补录101.lean#L26) · [第 53 条 · 法律法规转致](条文补录1001.lean#L52) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 55 条 · 罚款区间](条文补录001.lean#L175) · [第 56 条 · 任一情形](条文补录001.lean#L188) · [第 57 条 · 任一情形](条文补录001.lean#L204) · [第 58 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 59 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 60 条 · 施行日](条文补录001.lean#L219) |
+| [兰州市供热用热条例](原文/兰州市供热用热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2ae250179d608d85e2d00) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L120) · [第 3 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 8 条 · 会同办理](条文补录1201.lean#L91) · [第 9 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 10 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 11 条 · 及时办理](条文补录1201.lean#L104) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 14 条 · 规定要求核对](条文补录1401.lean#L52) · [第 15 条 · 标准规范核对](条文补录1401.lean#L65) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 17 条 · 日数余量](条文补录001.lean#L232) · [第 18 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 19 条 · 清单义务适用](条文补录2001.lean#L27) · [第 20 条 · 阶段义务](条文补录501.lean#L28) · [第 21 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 22 条 · 日数余量](条文补录001.lean#L245) · [第 23 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 24 条 · 义务](行为规范001.lean#L152) · [第 25 条 · 义务](行为规范001.lean#L156) · [第 26 条 · 并列义务](条文补录401.lean#L67) · [第 27 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 28 条 · 义务](行为规范001.lean#L160) · [第 29 条 · 条件义务](条文补录401.lean#L80) · [第 30 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L30) · [第 31 条 · 义务](行为规范001.lean#L164) · [第 32 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 34 条 · 逐年办理](条文补录1201.lean#L117) · [第 35 条 · 义务](行为规范001.lean#L168) · [第 36 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 37 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 38 条 · 并列两项任务](条文补录1101.lean#L52) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 40 条 · 罚款区间](条文补录001.lean#L259) · [第 41 条 · 罚款区间](条文补录001.lean#L273) · [第 42 条 · 罚款区间](条文补录001.lean#L286) · [第 43 条 · 罚款区间](条文补录001.lean#L299) · [第 44 条 · 罚款区间](条文补录001.lean#L312) · [第 45 条 · 罚款区间](条文补录001.lean#L325) · [第 46 条 · 罚款区间](条文补录001.lean#L338) · [第 47 条 · 罚款区间](条文补录001.lean#L351) · [第 48 条 · 罚款区间](条文补录001.lean#L364) · [第 49 条 · 罚款区间](条文补录001.lean#L377) · [第 50 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 51 条 · 罚款区间](数值规则.lean#L51) · [第 52 条 · 罚款区间](条文补录001.lean#L390) · [第 53 条 · 处分对象及认定核对](条文补录14804.lean#L11) · [第 54 条 · 施行日](条文补录14201.lean#L28) |
 | [兰州市保障重点工程建设若干规定](原文/兰州市保障重点工程建设若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ed16e62cd7) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L136) · [第 3 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 会同分工核对](条文补录4401.lean#L28) · [第 6 条 · 禁止行为](条文补录001.lean#L403) · [第 7 条 · 规划方案核对](条文补录1401.lean#L78) · [第 8 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 9 条 · 公示公开要求](条文补录2401.lean#L37) · [第 10 条 · 会同职责核对](条文补录2801.lean#L39) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 12 条 · 义务](行为规范001.lean#L175) · [第 13 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 15 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 19 条 · 履职行为行政处分核对](条文补录3401.lean#L12) · [第 20 条 · 办理管理主体](条文补录2201.lean#L12) · [第 21 条 · 施行日](条文补录14201.lean#L59) |
 | [兰州市全民义务植树办法](原文/兰州市全民义务植树办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d0c9751018d11426b170f60) | 20 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 并列原则分项复核](条文补录5901.lean#L26) · [第 3 条 · 制定文件](条文补录1601.lean#L116) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 9 条 · 同一记录可选事项核对](条文补录6701.lean#L27) · [第 10 条 · 办理管理主体](条文补录2201.lean#L25) · [第 11 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 12 条 · 所列节点之后的承办核对](条文补录10601.lean#L29) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 14 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 15 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 18 条 · 年满周岁](条文补录101.lean#L37) · [第 19 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 20 条 · 施行日](条文补录14201.lean#L73) |
-| [兰州市公共场所控制吸烟条例](原文/兰州市公共场所控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4ea110935b0) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 4 条 · 加强工作](条文补录1701.lean#L90) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 8 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 10 条 · 决定审批主体](条文补录2201.lean#L38) · [第 11 条 · 分项义务](条文补录301.lean#L152) · [第 12 条 · 层级权限核对](条文补录4701.lean#L13) · [第 14 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 17 条 · 鼓励事项](条文补录1501.lean#L12) · [第 18 条 · 办理程度核对](条文补录2501.lean#L78) · [第 19 条 · 组织开展活动](条文补录1701.lean#L103) · [第 21 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 22 条 · 责令事项核对](条文补录2601.lean#L12) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 24 条 · 罚款区间](数值规则.lean#L64) · [第 25 条 · 罚款区间](条文补录001.lean#L422) · [第 26 条 · 罚款区间](条文补录001.lean#L435) · [第 27 条 · 罚款区间](条文补录001.lean#L449) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 29 条 · 施行日](条文补录14201.lean#L90) |
+| [兰州市公共场所控制吸烟条例](原文/兰州市公共场所控制吸烟条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4ea110935b0) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 4 条 · 加强工作](条文补录1701.lean#L90) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 8 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 10 条 · 决定审批主体](条文补录2201.lean#L38) · [第 11 条 · 分项义务](条文补录301.lean#L152) · [第 12 条 · 层级权限核对](条文补录4701.lean#L13) · [第 14 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 17 条 · 鼓励事项](条文补录1501.lean#L12) · [第 18 条 · 办理程度核对](条文补录2501.lean#L78) · [第 19 条 · 组织开展活动](条文补录1701.lean#L103) · [第 21 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 22 条 · 责令事项核对](条文补录2601.lean#L12) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 24 条 · 罚款区间](数值规则.lean#L64) · [第 25 条 · 罚款区间](条文补录001.lean#L422) · [第 26 条 · 罚款区间](条文补录001.lean#L435) · [第 27 条 · 罚款区间](条文补录001.lean#L449) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 29 条 · 施行日](条文补录14201.lean#L90) |
 | [兰州市养犬管理条例](原文/兰州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612805195646c1) | 53 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 5 条 · 并列行为核对](条文补录2301.lean#L40) · [第 6 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 10 条 · 工作日数余量](条文补录001.lean#L462) · [第 11 条 · 分项义务](条文补录301.lean#L171) · [第 12 条 · 逐项分工核对](条文补录4301.lean#L12) · [第 13 条 · 分项义务](条文补录301.lean#L193) · [第 14 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 16 条 · 及时办理](条文补录1201.lean#L130) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 20 条 · 日数余量](条文补录001.lean#L476) · [第 21 条 · 分项义务](条文补录301.lean#L214) · [第 22 条 · 分项义务](条文补录301.lean#L232) · [第 23 条 · 工作日数余量](条文补录001.lean#L489) · [第 24 条 · 制度运行与推行核对](条文补录14806.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L182) · [第 26 条 · 期限余量](数值规则.lean#L77) · [第 27 条 · 日数余量](条文补录001.lean#L505) · [第 28 条 · 日数余量](条文补录001.lean#L518) · [第 30 条 · 分项义务](条文补录301.lean#L252) · [第 31 条 · 禁令和义务分句分别核对](条文补录10301.lean#L12) · [第 33 条 · 立即办理](条文补录1201.lean#L143) · [第 36 条 · 义务](行为规范001.lean#L186) · [第 37 条 · 正向行为及其限定核对](条文补录14811.lean#L12) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 42 条 · 日数余量](条文补录001.lean#L532) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 44 条 · 义务](行为规范001.lean#L190) · [第 47 条 · 罚款上限](条文补录101.lean#L48) · [第 48 条 · 罚款区间](条文补录001.lean#L546) · [第 49 条 · 罚款区间](条文补录001.lean#L569) · [第 50 条 · 法律法规转致](条文补录1001.lean#L130) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 53 条 · 施行日](条文补录14201.lean#L104) |
-| [兰州市养老服务条例](原文/兰州市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818197f7595f01981b6db5a6734c) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L275) · [第 3 条 · 适应关系核对](条文补录2701.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 6 条 · 村居委员会职责](条文补录701.lean#L79) · [第 7 条 · 并列两项任务](条文补录1101.lean#L65) · [第 8 条 · 义务](行为规范001.lean#L197) · [第 9 条 · 并列两项任务](条文补录1101.lean#L78) · [第 10 条 · 办理程度核对](条文补录2501.lean#L104) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 12 条 · 分句条件义务](条文补录601.lean#L27) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 14 条 · 分句条件义务](条文补录601.lean#L40) · [第 15 条 · 条件义务](条文补录401.lean#L93) · [第 17 条 · 条件许可行为](条文补录901.lean#L25) · [第 18 条 · 并列三项任务](条文补录1101.lean#L91) · [第 19 条 · 各级职责](条文补录701.lean#L92) · [第 20 条 · 按项核对可选方式](条文补录9301.lean#L46) · [第 21 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 22 条 · 办理程度核对](条文补录2501.lean#L117) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 24 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 25 条 · 期限余量](数值规则.lean#L90) · [第 26 条 · 义务](行为规范001.lean#L201) · [第 27 条 · 义务](行为规范001.lean#L205) · [第 28 条 · 义务](行为规范001.lean#L209) · [第 29 条 · 义务](行为规范001.lean#L213) · [第 31 条 · 并列两项任务](条文补录1101.lean#L104) · [第 32 条 · 义务](行为规范001.lean#L217) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L155) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 36 条 · 主体许可行为](条文补录901.lean#L38) · [第 37 条 · 鼓励事项](条文补录1501.lean#L40) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 41 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 42 条 · 鼓励事项](条文补录1501.lean#L54) · [第 43 条 · 义务](行为规范001.lean#L221) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 45 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 46 条 · 比例下限](条文补录101.lean#L59) · [第 47 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 48 条 · 鼓励事项](条文补录1501.lean#L82) · [第 49 条 · 村居委员会职责](条文补录701.lean#L105) · [第 50 条 · 条件义务](条文补录401.lean#L106) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 52 条 · 许可条件与方式](条文补录2101.lean#L12) · [第 53 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 54 条 · 可选办理方式](条文补录3101.lean#L26) · [第 56 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 57 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 58 条 · 公示公开要求](条文补录2401.lean#L50) · [第 59 条 · 禁止行为](条文补录001.lean#L588) · [第 60 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 61 条 · 并列三项任务](条文补录1101.lean#L117) · [第 62 条 · 义务](行为规范001.lean#L225) · [第 63 条 · 制定文件](条文补录1601.lean#L207) · [第 64 条 · 会同办理](条文补录1201.lean#L156) · [第 65 条 · 工作日数余量](条文补录001.lean#L605) · [第 66 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 68 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 69 条 · 施行日](条文补录001.lean#L618) |
-| [兰州市南北两山绿化管理条例](原文/兰州市南北两山绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0a1801e061d) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 决定审批主体](条文补录2201.lean#L51) · [第 3 条 · 层级履行核对](条文补录4701.lean#L28) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 两项明确义务](条文补录601.lean#L66) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 表彰奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 义务](行为规范001.lean#L232) · [第 10 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 11 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 13 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 14 条 · 所列场合的承办核对](条文补录10601.lean#L80) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 16 条 · 周期办理](条文补录1201.lean#L169) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 18 条 · 条件义务](条文补录401.lean#L119) · [第 19 条 · 决定审批主体](条文补录2201.lean#L64) · [第 20 条 · 明列事项的承办核对](条文补录10601.lean#L97) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 24 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 25 条 · 数量上限](条文补录101.lean#L75) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 31 条 · 规划方案核对](条文补录1401.lean#L91) · [第 32 条 · 禁止行为](条文补录001.lean#L631) · [第 34 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 35 条 · 罚款区间](条文补录001.lean#L654) · [第 36 条 · 罚款区间](条文补录001.lean#L667) · [第 37 条 · 罚款区间](数值规则.lean#L104) · [第 38 条 · 倍数罚款](条文补录101.lean#L86) · [第 39 条 · 倍数罚款](条文补录101.lean#L100) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 41 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 43 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 46 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 47 条 · 施行日](条文补录14201.lean#L118) |
-| [兰州市地方立法条例](原文/兰州市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601945e87427846ef) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 分项义务](条文补录301.lean#L291) · [第 4 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 办理管理主体](条文补录2201.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L23) · [第 12 条 · 可选申请及提议](条文补录3101.lean#L40) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L41) · [第 15 条 · 制定编制主体](条文补录2201.lean#L90) · [第 16 条 · 公示公开要求](条文补录2401.lean#L63) · [第 17 条 · 主体许可行为](条文补录901.lean#L51) · [第 18 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 19 条 · 邀请职责核对](条文补录2801.lean#L91) · [第 20 条 · 前件与履行记录](条文补录10701.lean#L102) · [第 21 条 · 义务](行为规范001.lean#L27) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 25 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 26 条 · 条件许可行为](条文补录901.lean#L64) · [第 27 条 · 条件义务](条文补录401.lean#L132) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 31 条 · 主体许可行为](条文补录901.lean#L77) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 34 条 · 议程及表决前阶段核对](条文补录5101.lean#L26) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 36 条 · 过半数](条文补录101.lean#L114) · [第 38 条 · 邀请职责核对](条文补录2801.lean#L104) · [第 39 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 40 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 41 条 · 派员职责核对](条文补录2801.lean#L117) · [第 42 条 · 办理程度核对](条文补录2501.lean#L143) · [第 43 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 44 条 · 阶段义务](条文补录501.lean#L54) · [第 45 条 · 阶段义务](条文补录501.lean#L67) · [第 46 条 · 听取职责核对](条文补录2801.lean#L130) · [第 47 条 · 数量下限](条文补录101.lean#L127) · [第 48 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 49 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 50 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 51 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 52 条 · 条件义务](条文补录401.lean#L145) · [第 53 条 · 过半数](条文补录101.lean#L139) · [第 54 条 · 可选决策程序](条文补录3101.lean#L82) · [第 55 条 · 可选办理方式](条文补录3101.lean#L96) · [第 56 条 · 明列事项的承办核对](条文补录10601.lean#L114) · [第 57 条 · 公告发布主体](条文补录2201.lean#L103) · [第 58 条 · 义务](行为规范001.lean#L31) · [第 59 条 · 制定编制主体](条文补录2201.lean#L116) · [第 61 条 · 主体许可行为](条文补录901.lean#L90) · [第 62 条 · 直接负责事项](条文补录801.lean#L56) · [第 63 条 · 条件义务](条文补录401.lean#L158) · [第 64 条 · 并列行为核对](条文补录2301.lean#L54) · [第 65 条 · 条件义务](条文补录401.lean#L171) · [第 66 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 67 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 68 条 · 施行日](条文补录14201.lean#L132) |
+| [兰州市养老服务条例](原文/兰州市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818197f7595f01981b6db5a6734c) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L275) · [第 3 条 · 适应关系核对](条文补录2701.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 6 条 · 村居委员会职责](条文补录701.lean#L79) · [第 7 条 · 并列两项任务](条文补录1101.lean#L65) · [第 8 条 · 义务](行为规范001.lean#L197) · [第 9 条 · 并列两项任务](条文补录1101.lean#L78) · [第 10 条 · 办理程度核对](条文补录2501.lean#L104) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 12 条 · 分句条件义务](条文补录601.lean#L27) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 14 条 · 分句条件义务](条文补录601.lean#L40) · [第 15 条 · 条件义务](条文补录401.lean#L93) · [第 17 条 · 条件许可行为](条文补录901.lean#L25) · [第 18 条 · 并列三项任务](条文补录1101.lean#L91) · [第 19 条 · 各级职责](条文补录701.lean#L92) · [第 20 条 · 按项核对可选方式](条文补录9301.lean#L46) · [第 21 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 22 条 · 办理程度核对](条文补录2501.lean#L117) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 24 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 25 条 · 期限余量](数值规则.lean#L90) · [第 26 条 · 义务](行为规范001.lean#L201) · [第 27 条 · 义务](行为规范001.lean#L205) · [第 28 条 · 义务](行为规范001.lean#L209) · [第 29 条 · 义务](行为规范001.lean#L213) · [第 31 条 · 并列两项任务](条文补录1101.lean#L104) · [第 32 条 · 义务](行为规范001.lean#L217) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L155) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 36 条 · 主体许可行为](条文补录901.lean#L38) · [第 37 条 · 鼓励事项](条文补录1501.lean#L40) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 41 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 42 条 · 鼓励事项](条文补录1501.lean#L54) · [第 43 条 · 义务](行为规范001.lean#L221) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 45 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 46 条 · 比例下限](条文补录101.lean#L59) · [第 47 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 48 条 · 鼓励事项](条文补录1501.lean#L82) · [第 49 条 · 村居委员会职责](条文补录701.lean#L105) · [第 50 条 · 条件义务](条文补录401.lean#L106) · [第 51 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 52 条 · 许可条件与方式](条文补录2101.lean#L12) · [第 53 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 54 条 · 可选办理方式](条文补录3101.lean#L26) · [第 55 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 56 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 57 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 58 条 · 公示公开要求](条文补录2401.lean#L50) · [第 59 条 · 禁止行为](条文补录001.lean#L588) · [第 60 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 61 条 · 并列三项任务](条文补录1101.lean#L117) · [第 62 条 · 义务](行为规范001.lean#L225) · [第 63 条 · 制定文件](条文补录1601.lean#L207) · [第 64 条 · 会同办理](条文补录1201.lean#L156) · [第 65 条 · 工作日数余量](条文补录001.lean#L605) · [第 66 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 68 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 69 条 · 施行日](条文补录001.lean#L618) |
+| [兰州市南北两山绿化管理条例](原文/兰州市南北两山绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0a1801e061d) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 决定审批主体](条文补录2201.lean#L51) · [第 3 条 · 层级履行核对](条文补录4701.lean#L28) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 两项明确义务](条文补录601.lean#L66) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 表彰奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 义务](行为规范001.lean#L232) · [第 10 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 11 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 13 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 14 条 · 所列场合的承办核对](条文补录10601.lean#L80) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 16 条 · 周期办理](条文补录1201.lean#L169) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 18 条 · 条件义务](条文补录401.lean#L119) · [第 19 条 · 决定审批主体](条文补录2201.lean#L64) · [第 20 条 · 明列事项的承办核对](条文补录10601.lean#L97) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 24 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 25 条 · 数量上限](条文补录101.lean#L75) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 31 条 · 规划方案核对](条文补录1401.lean#L91) · [第 32 条 · 禁止行为](条文补录001.lean#L631) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 34 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 35 条 · 罚款区间](条文补录001.lean#L654) · [第 36 条 · 罚款区间](条文补录001.lean#L667) · [第 37 条 · 罚款区间](数值规则.lean#L104) · [第 38 条 · 倍数罚款](条文补录101.lean#L86) · [第 39 条 · 倍数罚款](条文补录101.lean#L100) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 41 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 43 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 46 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 47 条 · 施行日](条文补录14201.lean#L118) |
+| [兰州市地方立法条例](原文/兰州市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601945e87427846ef) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 分项义务](条文补录301.lean#L291) · [第 4 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 6 条 · 前件合读与选择办理](条文补录15301.lean#L101) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 办理管理主体](条文补录2201.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L23) · [第 12 条 · 可选申请及提议](条文补录3101.lean#L40) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 14 条 · 阶段义务](条文补录501.lean#L41) · [第 15 条 · 制定编制主体](条文补录2201.lean#L90) · [第 16 条 · 公示公开要求](条文补录2401.lean#L63) · [第 17 条 · 主体许可行为](条文补录901.lean#L51) · [第 18 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 19 条 · 邀请职责核对](条文补录2801.lean#L91) · [第 20 条 · 前件与履行记录](条文补录10701.lean#L102) · [第 21 条 · 义务](行为规范001.lean#L27) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 25 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 26 条 · 条件许可行为](条文补录901.lean#L64) · [第 27 条 · 条件义务](条文补录401.lean#L132) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 29 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 31 条 · 主体许可行为](条文补录901.lean#L77) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 34 条 · 议程及表决前阶段核对](条文补录5101.lean#L26) · [第 35 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 36 条 · 过半数](条文补录101.lean#L114) · [第 38 条 · 邀请职责核对](条文补录2801.lean#L104) · [第 39 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 40 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 41 条 · 派员职责核对](条文补录2801.lean#L117) · [第 42 条 · 办理程度核对](条文补录2501.lean#L143) · [第 43 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 44 条 · 阶段义务](条文补录501.lean#L54) · [第 45 条 · 阶段义务](条文补录501.lean#L67) · [第 46 条 · 听取职责核对](条文补录2801.lean#L130) · [第 47 条 · 数量下限](条文补录101.lean#L127) · [第 48 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 49 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 50 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 51 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 52 条 · 条件义务](条文补录401.lean#L145) · [第 53 条 · 过半数](条文补录101.lean#L139) · [第 54 条 · 可选决策程序](条文补录3101.lean#L82) · [第 55 条 · 可选办理方式](条文补录3101.lean#L96) · [第 56 条 · 明列事项的承办核对](条文补录10601.lean#L114) · [第 57 条 · 公告发布主体](条文补录2201.lean#L103) · [第 58 条 · 义务](行为规范001.lean#L31) · [第 59 条 · 制定编制主体](条文补录2201.lean#L116) · [第 61 条 · 主体许可行为](条文补录901.lean#L90) · [第 62 条 · 直接负责事项](条文补录801.lean#L56) · [第 63 条 · 条件义务](条文补录401.lean#L158) · [第 64 条 · 并列行为核对](条文补录2301.lean#L54) · [第 65 条 · 条件义务](条文补录401.lean#L171) · [第 66 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 67 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 68 条 · 施行日](条文补录14201.lean#L132) |
 | [兰州市城乡规划条例](原文/兰州市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4e5dd2d356d) | 80 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L313) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 9 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 10 条 · 义务](行为规范001.lean#L239) · [第 11 条 · 普遍义务](条文补录701.lean#L118) · [第 12 条 · 组织实施主体](条文补录2201.lean#L129) · [第 13 条 · 分句条件义务](条文补录601.lean#L79) · [第 14 条 · 会同分工核对](条文补录4401.lean#L44) · [第 15 条 · 制定编制主体](条文补录2201.lean#L142) · [第 16 条 · 主体许可行为](条文补录901.lean#L103) · [第 17 条 · 义务](行为规范001.lean#L243) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 19 条 · 条件义务](条文补录401.lean#L184) · [第 20 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 21 条 · 数量下限](条文补录101.lean#L152) · [第 22 条 · 日数余量](条文补录001.lean#L680) · [第 23 条 · 日数余量](条文补录001.lean#L695) · [第 24 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 25 条 · 列举情形之一](条文补录301.lean#L329) · [第 26 条 · 条件义务](条文补录401.lean#L197) · [第 27 条 · 并列行为核对](条文补录2301.lean#L68) · [第 28 条 · 周期办理](条文补录1201.lean#L182) · [第 29 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 31 条 · 擅自行为限制](条文补录1301.lean#L91) · [第 32 条 · 同句分段核对义务与义务](条文补录13001.lean#L30) · [第 33 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 34 条 · 阶段义务](条文补录501.lean#L80) · [第 35 条 · 条件义务](条文补录401.lean#L210) · [第 36 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 38 条 · 征求职责核对](条文补录2801.lean#L143) · [第 39 条 · 条件义务](条文补录401.lean#L223) · [第 40 条 · 期限余量](数值规则.lean#L117) · [第 41 条 · 擅自行为限制](条文补录1301.lean#L117) · [第 42 条 · 日数余量](条文补录001.lean#L709) · [第 43 条 · 条件许可行为](条文补录901.lean#L116) · [第 44 条 · 日数余量](条文补录001.lean#L723) · [第 45 条 · 如实提供](条文补录1201.lean#L195) · [第 46 条 · 义务](行为规范001.lean#L247) · [第 47 条 · 分句条件义务](条文补录601.lean#L92) · [第 48 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 49 条 · 任一情形](条文补录001.lean#L737) · [第 50 条 · 数量上限](条文补录101.lean#L164) · [第 51 条 · 依指定依据办理](条文补录1201.lean#L208) · [第 52 条 · 条件许可行为](条文补录901.lean#L129) · [第 53 条 · 条件义务](条文补录401.lean#L236) · [第 54 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 55 条 · 条件禁止](条文补录401.lean#L249) · [第 56 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 58 条 · 义务](行为规范001.lean#L251) · [第 59 条 · 办理程度核对](条文补录2501.lean#L156) · [第 60 条 · 并列行为核对](条文补录2301.lean#L82) · [第 61 条 · 义务](行为规范001.lean#L255) · [第 62 条 · 并列义务](条文补录401.lean#L262) · [第 63 条 · 义务与禁止](条文补录601.lean#L105) · [第 64 条 · 及时办理](条文补录1201.lean#L221) · [第 65 条 · 工作日数余量](条文补录001.lean#L756) · [第 66 条 · 列举情形之一](条文补录301.lean#L349) · [第 67 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 68 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 69 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 70 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 71 条 · 依法履行事项核对](条文补录5501.lean#L40) · [第 72 条 · 数量下限](条文补录101.lean#L177) · [第 73 条 · 及时办理](条文补录1201.lean#L234) · [第 76 条 · 罚款区间](条文补录001.lean#L770) · [第 77 条 · 倍数罚款](条文补录101.lean#L188) · [第 78 条 · 法律法规转致](条文补录1001.lean#L195) · [第 80 条 · 施行日](条文补录14201.lean#L149) |
-| [兰州市城市公共汽车客运管理条例](原文/兰州市城市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612829541e6c29) | 51 | [第 2 条 · 地域和事项](条文补录301.lean#L372) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 机构身份与职责记录](条文补录14808.lean#L10) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 8 条 · 当时履责分支核对](条文补录3701.lean#L68) · [第 9 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 10 条 · 公示公开要求](条文补录2401.lean#L76) · [第 11 条 · 义务限定核对·用途限定](条文补录10001.lean#L33) · [第 12 条 · 条件下的义务与禁止](条文补录601.lean#L118) · [第 13 条 · 分句条件义务](条文补录601.lean#L131) · [第 14 条 · 义务](行为规范001.lean#L262) · [第 15 条 · 条件义务](条文补录401.lean#L275) · [第 16 条 · 数量上限](条文补录101.lean#L203) · [第 17 条 · 并列行为核对](条文补录2301.lean#L96) · [第 18 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 19 条 · 禁止行为与对象同案核对](条文补录7601.lean#L76) · [第 20 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L50) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 22 条 · 全部条件](条文补录001.lean#L783) · [第 24 条 · 数量上限](条文补录101.lean#L218) · [第 25 条 · 日数余量](条文补录001.lean#L803) · [第 26 条 · 擅自行为限制](条文补录1301.lean#L130) · [第 27 条 · 数量上限](条文补录101.lean#L231) · [第 29 条 · 分项义务](条文补录301.lean#L388) · [第 30 条 · 提前量](条文补录101.lean#L242) · [第 31 条 · 任一情形](条文补录001.lean#L817) · [第 32 条 · 分项义务](条文补录301.lean#L411) · [第 33 条 · 义务](行为规范001.lean#L266) · [第 35 条 · 并列两项任务](条文补录1101.lean#L130) · [第 36 条 · 健全或完善事项](条文补录1601.lean#L259) · [第 37 条 · 并列两项任务](条文补录1101.lean#L143) · [第 38 条 · 会同办理](条文补录1201.lean#L247) · [第 39 条 · 并列两项任务](条文补录1101.lean#L156) · [第 40 条 · 加强工作](条文补录1701.lean#L116) · [第 41 条 · 期限余量](数值规则.lean#L130) · [第 42 条 · 任一情形](条文补录001.lean#L834) · [第 43 条 · 任一情形](条文补录001.lean#L852) · [第 44 条 · 罚款区间](条文补录001.lean#L869) · [第 45 条 · 任一情形](条文补录001.lean#L886) · [第 46 条 · 任一情形](条文补录001.lean#L903) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 49 条 · 处罚转致核对](条文补录3301.lean#L54) · [第 50 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 51 条 · 施行日](条文补录14201.lean#L163) |
-| [兰州市城市园林绿化管理办法](原文/兰州市城市园林绿化管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179d602722a3176) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 加强工作](条文补录1701.lean#L129) · [第 6 条 · 指定主体实际经办的核对](条文补录14807.lean#L10) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 8 条 · 义务](行为规范001.lean#L273) · [第 9 条 · 阶段义务](条文补录501.lean#L93) · [第 10 条 · 明确事项核对](条文补录3001.lean#L51) · [第 11 条 · 并列行为核对](条文补录2301.lean#L110) · [第 12 条 · 完整前件与应办分支](条文补录14803.lean#L11) · [第 15 条 · 擅自行为禁止核对](条文补录6901.lean#L25) · [第 16 条 · 并列行为核对](条文补录2301.lean#L124) · [第 17 条 · 条件义务](条文补录401.lean#L288) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 20 条 · 擅自行为禁止核对](条文补录6901.lean#L40) · [第 23 条 · 罚款区间](数值规则.lean#L144) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 25 条 · 义务](行为规范001.lean#L277) · [第 27 条 · 施行日](条文补录14201.lean#L177) |
-| [兰州市城市安全发展条例](原文/兰州市城市安全发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c296200187e487ef954961) | 74 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L433) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 义务](行为规范001.lean#L284) · [第 10 条 · 办理程度核对](条文补录2501.lean#L169) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 12 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 13 条 · 并列两项任务](条文补录1101.lean#L169) · [第 14 条 · 层级履行核对](条文补录4701.lean#L43) · [第 16 条 · 并列行为核对](条文补录2301.lean#L138) · [第 17 条 · 义务](行为规范001.lean#L288) · [第 18 条 · 并列两项任务](条文补录1101.lean#L182) · [第 20 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 21 条 · 并列两项任务](条文补录1101.lean#L195) · [第 22 条 · 并列三项任务](条文补录1101.lean#L208) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 24 条 · 层级履行核对](条文补录4701.lean#L58) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 26 条 · 并列三项任务](条文补录1101.lean#L221) · [第 27 条 · 并列四项任务](条文补录1101.lean#L234) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 29 条 · 并列两项任务](条文补录1101.lean#L247) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 31 条 · 层级履行核对](条文补录4701.lean#L73) · [第 33 条 · 及时办理](条文补录1201.lean#L260) · [第 34 条 · 义务](行为规范001.lean#L292) · [第 35 条 · 义务](行为规范001.lean#L296) · [第 36 条 · 并列三项任务](条文补录1101.lean#L260) · [第 37 条 · 义务](行为规范001.lean#L300) · [第 38 条 · 并列两项任务](条文补录1101.lean#L273) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 40 条 · 建立与健全事项](条文补录1601.lean#L337) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 43 条 · 层级履行核对](条文补录4701.lean#L88) · [第 44 条 · 并列义务](条文补录401.lean#L301) · [第 45 条 · 阶段义务](条文补录501.lean#L106) · [第 47 条 · 义务](行为规范001.lean#L304) · [第 48 条 · 并列两项任务](条文补录1101.lean#L286) · [第 49 条 · 统筹职责核对](条文补录2801.lean#L156) · [第 51 条 · 层级履行核对](条文补录4701.lean#L103) · [第 52 条 · 适用语境与履行义务](条文补录13801.lean#L96) · [第 53 条 · 并列两项任务](条文补录1101.lean#L299) · [第 54 条 · 义务](行为规范001.lean#L308) · [第 55 条 · 各级职责](条文补录701.lean#L144) · [第 56 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 57 条 · 健全或完善事项](条文补录1601.lean#L350) · [第 58 条 · 并列三项任务](条文补录1101.lean#L312) · [第 59 条 · 鼓励事项](条文补录1501.lean#L96) · [第 60 条 · 并列两项任务](条文补录1101.lean#L325) · [第 61 条 · 并列义务](条文补录401.lean#L314) · [第 63 条 · 义务](行为规范001.lean#L312) · [第 64 条 · 并列三项任务](条文补录1101.lean#L338) · [第 65 条 · 并列两项任务](条文补录1101.lean#L351) · [第 66 条 · 督促职责核对](条文补录2801.lean#L169) · [第 67 条 · 纳入或列入事项](条文补录1601.lean#L363) · [第 68 条 · 并列两项任务](条文补录1101.lean#L364) · [第 69 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 70 条 · 并列四项任务](条文补录1101.lean#L377) · [第 71 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 72 条 · 法律法规转致](条文补录1001.lean#L234) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 74 条 · 施行日](条文补录001.lean#L924) |
-| [兰州市城市市容和环境卫生管理办法](原文/兰州市城市市容和环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a03db89bd6499b) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 各级职责](条文补录701.lean#L157) · [第 6 条 · 表彰奖励适用对象核对](条文补录4801.lean#L42) · [第 7 条 · 标准规范核对](条文补录1401.lean#L117) · [第 8 条 · 清单禁止适用](条文补录2001.lean#L41) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 11 条 · 并列时效核对](条文补录2301.lean#L152) · [第 12 条 · 明列事项的承办核对](条文补录10601.lean#L131) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 14 条 · 及时办理](条文补录1201.lean#L273) · [第 15 条 · 禁止](行为规范001.lean#L319) · [第 16 条 · 办理管理主体](条文补录2201.lean#L155) · [第 17 条 · 直接负责事项](条文补录801.lean#L116) · [第 18 条 · 条件义务](条文补录401.lean#L327) · [第 19 条 · 禁止行为](条文补录001.lean#L937) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 21 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 23 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 24 条 · 层级履行核对](条文补录4701.lean#L118) · [第 25 条 · 义务](行为规范001.lean#L323) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 27 条 · 条件义务](条文补录401.lean#L340) · [第 28 条 · 禁止](行为规范001.lean#L327) · [第 29 条 · 罚款区间](条文补录001.lean#L957) · [第 30 条 · 罚款区间](条文补录001.lean#L970) · [第 31 条 · 罚款区间](数值规则.lean#L165) · [第 32 条 · 罚款区间](条文补录001.lean#L983) · [第 33 条 · 罚款区间](条文补录001.lean#L996) · [第 34 条 · 罚款区间](条文补录001.lean#L1009) · [第 35 条 · 罚款区间](条文补录001.lean#L1022) · [第 36 条 · 罚款区间](条文补录001.lean#L1035) · [第 37 条 · 罚款区间](条文补录001.lean#L1049) · [第 38 条 · 责令事项及前提核对](条文补录13701.lean#L47) · [第 39 条 · 条件许可行为](条文补录901.lean#L142) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L273) |
+| [兰州市城市园林绿化管理办法](原文/兰州市城市园林绿化管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179d602722a3176) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 加强工作](条文补录1701.lean#L129) · [第 6 条 · 指定主体实际经办的核对](条文补录14807.lean#L10) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 8 条 · 义务](行为规范001.lean#L273) · [第 9 条 · 阶段义务](条文补录501.lean#L93) · [第 10 条 · 明确事项核对](条文补录3001.lean#L51) · [第 11 条 · 并列行为核对](条文补录2301.lean#L110) · [第 12 条 · 完整前件与应办分支](条文补录14803.lean#L11) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 15 条 · 擅自行为禁止核对](条文补录6901.lean#L25) · [第 16 条 · 并列行为核对](条文补录2301.lean#L124) · [第 17 条 · 条件义务](条文补录401.lean#L288) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 20 条 · 擅自行为禁止核对](条文补录6901.lean#L40) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 23 条 · 罚款区间](数值规则.lean#L144) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 25 条 · 义务](行为规范001.lean#L277) · [第 27 条 · 施行日](条文补录14201.lean#L177) |
+| [兰州市城市安全发展条例](原文/兰州市城市安全发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c296200187e487ef954961) | 74 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L433) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 义务](行为规范001.lean#L284) · [第 10 条 · 办理程度核对](条文补录2501.lean#L169) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 12 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 13 条 · 并列两项任务](条文补录1101.lean#L169) · [第 14 条 · 层级履行核对](条文补录4701.lean#L43) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 16 条 · 并列行为核对](条文补录2301.lean#L138) · [第 17 条 · 义务](行为规范001.lean#L288) · [第 18 条 · 并列两项任务](条文补录1101.lean#L182) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 20 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 21 条 · 并列两项任务](条文补录1101.lean#L195) · [第 22 条 · 并列三项任务](条文补录1101.lean#L208) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 24 条 · 层级履行核对](条文补录4701.lean#L58) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L285) · [第 26 条 · 并列三项任务](条文补录1101.lean#L221) · [第 27 条 · 并列四项任务](条文补录1101.lean#L234) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 29 条 · 并列两项任务](条文补录1101.lean#L247) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 31 条 · 层级履行核对](条文补录4701.lean#L73) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 33 条 · 及时办理](条文补录1201.lean#L260) · [第 34 条 · 义务](行为规范001.lean#L292) · [第 35 条 · 义务](行为规范001.lean#L296) · [第 36 条 · 并列三项任务](条文补录1101.lean#L260) · [第 37 条 · 义务](行为规范001.lean#L300) · [第 38 条 · 并列两项任务](条文补录1101.lean#L273) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 40 条 · 建立与健全事项](条文补录1601.lean#L337) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 43 条 · 层级履行核对](条文补录4701.lean#L88) · [第 44 条 · 并列义务](条文补录401.lean#L301) · [第 45 条 · 阶段义务](条文补录501.lean#L106) · [第 47 条 · 义务](行为规范001.lean#L304) · [第 48 条 · 并列两项任务](条文补录1101.lean#L286) · [第 49 条 · 统筹职责核对](条文补录2801.lean#L156) · [第 50 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 51 条 · 层级履行核对](条文补录4701.lean#L103) · [第 52 条 · 适用语境与履行义务](条文补录13801.lean#L96) · [第 53 条 · 并列两项任务](条文补录1101.lean#L299) · [第 54 条 · 义务](行为规范001.lean#L308) · [第 55 条 · 各级职责](条文补录701.lean#L144) · [第 56 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 57 条 · 健全或完善事项](条文补录1601.lean#L350) · [第 58 条 · 并列三项任务](条文补录1101.lean#L312) · [第 59 条 · 鼓励事项](条文补录1501.lean#L96) · [第 60 条 · 并列两项任务](条文补录1101.lean#L325) · [第 61 条 · 并列义务](条文补录401.lean#L314) · [第 63 条 · 义务](行为规范001.lean#L312) · [第 64 条 · 并列三项任务](条文补录1101.lean#L338) · [第 65 条 · 并列两项任务](条文补录1101.lean#L351) · [第 66 条 · 督促职责核对](条文补录2801.lean#L169) · [第 67 条 · 纳入或列入事项](条文补录1601.lean#L363) · [第 68 条 · 并列两项任务](条文补录1101.lean#L364) · [第 69 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 70 条 · 并列四项任务](条文补录1101.lean#L377) · [第 71 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 72 条 · 法律法规转致](条文补录1001.lean#L234) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 74 条 · 施行日](条文补录001.lean#L924) |
+| [兰州市城市市容和环境卫生管理办法](原文/兰州市城市市容和环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a03db89bd6499b) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 各级职责](条文补录701.lean#L157) · [第 6 条 · 表彰奖励适用对象核对](条文补录4801.lean#L42) · [第 7 条 · 标准规范核对](条文补录1401.lean#L117) · [第 8 条 · 清单禁止适用](条文补录2001.lean#L41) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 11 条 · 并列时效核对](条文补录2301.lean#L152) · [第 12 条 · 明列事项的承办核对](条文补录10601.lean#L131) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 14 条 · 及时办理](条文补录1201.lean#L273) · [第 15 条 · 禁止](行为规范001.lean#L319) · [第 16 条 · 办理管理主体](条文补录2201.lean#L155) · [第 17 条 · 直接负责事项](条文补录801.lean#L116) · [第 18 条 · 条件义务](条文补录401.lean#L327) · [第 19 条 · 禁止行为](条文补录001.lean#L937) · [第 20 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 21 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 22 条 · 前件合读与禁止行为](条文补录15301.lean#L191) · [第 23 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 24 条 · 层级履行核对](条文补录4701.lean#L118) · [第 25 条 · 义务](行为规范001.lean#L323) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 27 条 · 条件义务](条文补录401.lean#L340) · [第 28 条 · 禁止](行为规范001.lean#L327) · [第 29 条 · 罚款区间](条文补录001.lean#L957) · [第 30 条 · 罚款区间](条文补录001.lean#L970) · [第 31 条 · 罚款区间](数值规则.lean#L165) · [第 32 条 · 罚款区间](条文补录001.lean#L983) · [第 33 条 · 罚款区间](条文补录001.lean#L996) · [第 34 条 · 罚款区间](条文补录001.lean#L1009) · [第 35 条 · 罚款区间](条文补录001.lean#L1022) · [第 36 条 · 罚款区间](条文补录001.lean#L1035) · [第 37 条 · 罚款区间](条文补录001.lean#L1049) · [第 38 条 · 责令事项及前提核对](条文补录13701.lean#L47) · [第 39 条 · 条件许可行为](条文补录901.lean#L142) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L273) |
 | [兰州市城市节约用水管理办法](原文/兰州市城市节约用水管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d0c93b6018d1135451b19a0) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 加强工作](条文补录1701.lean#L142) · [第 5 条 · 分工和明示地域核对](条文补录6801.lean#L55) · [第 6 条 · 义务](行为规范001.lean#L334) · [第 7 条 · 义务](行为规范001.lean#L338) · [第 8 条 · 义务](行为规范001.lean#L342) · [第 9 条 · 义务](行为规范001.lean#L346) · [第 10 条 · 义务接收对象核对](条文补录2901.lean#L54) · [第 11 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 13 条 · 及时办理](条文补录1201.lean#L299) · [第 14 条 · 及时办理](条文补录1201.lean#L312) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 16 条 · 条件义务](条文补录401.lean#L353) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 18 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 19 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 20 条 · 倍数罚款](条文补录101.lean#L253) · [第 21 条 · 罚款区间](数值规则.lean#L178) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 23 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 24 条 · 施行日](条文补录14201.lean#L194) |
 | [兰州市大气污染防治条例](原文/兰州市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a03dbcef3c49a3) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 4 条 · 层级职责核对](条文补录4701.lean#L133) · [第 5 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 6 条 · 逐年办理](条文补录1201.lean#L325) · [第 7 条 · 并列五项任务](条文补录1101.lean#L390) · [第 8 条 · 层级履行核对](条文补录4701.lean#L148) · [第 9 条 · 并列公开核对](条文补录2301.lean#L166) · [第 10 条 · 公示公开要求](条文补录2401.lean#L89) · [第 11 条 · 义务](行为规范001.lean#L353) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L389) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L338) · [第 14 条 · 分句条件义务](条文补录601.lean#L170) · [第 15 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 16 条 · 标准规范核对](条文补录1401.lean#L143) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 19 条 · 并列行为核对](条文补录2301.lean#L180) · [第 20 条 · 公示公开要求](条文补录2401.lean#L102) · [第 21 条 · 义务](行为规范001.lean#L357) · [第 22 条 · 如实提供](条文补录1201.lean#L364) · [第 23 条 · 适用语境与选择办理](条文补录13801.lean#L147) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 25 条 · 并列义务](条文补录401.lean#L366) · [第 26 条 · 条件禁止](条文补录401.lean#L379) · [第 27 条 · 组织职责核对](条文补录2801.lean#L182) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 30 条 · 层级履行核对](条文补录4701.lean#L163) · [第 31 条 · 义务](行为规范001.lean#L361) · [第 32 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 33 条 · 标准规范核对](条文补录1401.lean#L156) · [第 34 条 · 标准规范核对](条文补录1401.lean#L169) · [第 35 条 · 标准规范核对](条文补录1401.lean#L182) · [第 36 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 37 条 · 条件义务](条文补录401.lean#L392) · [第 38 条 · 义务](行为规范001.lean#L365) · [第 39 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 40 条 · 明示途径核对](条文补录2701.lean#L103) · [第 41 条 · 条件义务](条文补录401.lean#L405) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 43 条 · 及时办理](条文补录1201.lean#L377) · [第 44 条 · 组织活动](条文补录1701.lean#L155) · [第 45 条 · 建立与健全事项](条文补录1601.lean#L415) · [第 46 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 47 条 · 义务](行为规范001.lean#L369) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 50 条 · 加强工作](条文补录1701.lean#L168) · [第 51 条 · 义务](行为规范001.lean#L373) · [第 52 条 · 义务](行为规范001.lean#L377) · [第 53 条 · 并列义务](条文补录401.lean#L418) · [第 55 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L428) · [第 57 条 · 登记备案要求](条文补录2401.lean#L115) · [第 58 条 · 会同办理](条文补录1201.lean#L390) · [第 59 条 · 普遍禁止](条文补录701.lean#L170) · [第 60 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 61 条 · 明示途径核对](条文补录2701.lean#L129) · [第 62 条 · 并列义务](条文补录401.lean#L431) · [第 63 条 · 罚款区间](条文补录001.lean#L1062) · [第 64 条 · 罚款区间](条文补录001.lean#L1076) · [第 65 条 · 罚款区间](数值规则.lean#L194) · [第 66 条 · 罚款区间](条文补录001.lean#L1091) · [第 67 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 69 条 · 施行日](条文补录14201.lean#L211) |
 | [兰州市客运出租汽车管理条例](原文/兰州市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196c25920da4c34) | 64 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L449) · [第 3 条 · 并列原则核对](条文补录1401.lean#L195) · [第 4 条 · 义务](行为规范001.lean#L384) · [第 5 条 · 职责分工事项](条文补录801.lean#L131) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 7 条 · 鼓励事项](条文补录1501.lean#L124) · [第 8 条 · 层级履行核对](条文补录4701.lean#L178) · [第 9 条 · 数量上限](条文补录101.lean#L267) · [第 10 条 · 逐项履行和适用性核对](条文补录7901.lean#L68) · [第 11 条 · 期限余量](数值规则.lean#L207) · [第 12 条 · 分项义务](条文补录301.lean#L466) · [第 13 条 · 禁止](行为规范001.lean#L388) · [第 14 条 · 条件义务](条文补录401.lean#L444) · [第 15 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 16 条 · 列举情形之一](条文补录301.lean#L488) · [第 17 条 · 分项义务](条文补录301.lean#L510) · [第 18 条 · 日数余量](条文补录001.lean#L1105) · [第 19 条 · 分项义务](条文补录301.lean#L533) · [第 20 条 · 分句条件义务](条文补录601.lean#L183) · [第 21 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 22 条 · 列举情形之一](条文补录301.lean#L554) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 24 条 · 全部条件](条文补录001.lean#L1119) · [第 25 条 · 日数余量](条文补录001.lean#L1136) · [第 26 条 · 分句条件义务](条文补录601.lean#L196) · [第 27 条 · 日数余量](条文补录001.lean#L1150) · [第 28 条 · 工作日数余量](条文补录001.lean#L1164) · [第 29 条 · 分项义务](条文补录301.lean#L575) · [第 30 条 · 另有约定例外核对](条文补录8001.lean#L71) · [第 32 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 33 条 · 分项义务](条文补录301.lean#L606) · [第 34 条 · 分项义务](条文补录301.lean#L625) · [第 35 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 36 条 · 任一情形](条文补录001.lean#L1192) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 38 条 · 可选办理方式](条文补录3101.lean#L110) · [第 39 条 · 数量下限](条文补录101.lean#L280) · [第 40 条 · 分项义务](条文补录301.lean#L644) · [第 41 条 · 义务](行为规范001.lean#L392) · [第 42 条 · 义务](行为规范001.lean#L396) · [第 43 条 · 义务](行为规范001.lean#L400) · [第 44 条 · 义务](行为规范001.lean#L404) · [第 45 条 · 周期办理](条文补录1201.lean#L403) · [第 46 条 · 工作日数余量](条文补录001.lean#L1209) · [第 47 条 · 义务](行为规范001.lean#L408) · [第 48 条 · 加强工作](条文补录1701.lean#L181) · [第 49 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 50 条 · 同一记录办理事项核对](条文补录14801.lean#L11) · [第 51 条 · 条件义务](条文补录401.lean#L457) · [第 52 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 53 条 · 罚款区间](条文补录001.lean#L1228) · [第 54 条 · 限期指令核对](条文补录2601.lean#L26) · [第 55 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 56 条 · 罚款区间](条文补录001.lean#L1242) · [第 57 条 · 任一情形](条文补录001.lean#L1259) · [第 58 条 · 任一情形](条文补录001.lean#L1277) · [第 59 条 · 罚款区间](条文补录001.lean#L1292) · [第 60 条 · 任一情形](条文补录001.lean#L1309) · [第 61 条 · 罚款区间](条文补录001.lean#L1330) · [第 62 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 63 条 · 分项释义同一对象核对](条文补录9201.lean#L26) · [第 64 条 · 施行日](条文补录14201.lean#L225) |
-| [兰州市市政设施管理条例](原文/兰州市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018d0ade770f69e8) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L26) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 7 条 · 鼓励事项](条文补录1501.lean#L138) · [第 8 条 · 统筹推进职责核对](条文补录2801.lean#L208) · [第 9 条 · 推进职责核对](条文补录2801.lean#L221) · [第 10 条 · 义务](行为规范001.lean#L415) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 16 条 · 阶段义务](条文补录501.lean#L119) · [第 17 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 18 条 · 义务](行为规范001.lean#L419) · [第 19 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 20 条 · 适用语境与选择办理](条文补录13801.lean#L164) · [第 21 条 · 鼓励事项](条文补录1501.lean#L152) · [第 22 条 · 义务](行为规范001.lean#L423) · [第 23 条 · 义务](行为规范001.lean#L427) · [第 24 条 · 义务](行为规范001.lean#L431) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 26 条 · 分句条件义务](条文补录601.lean#L209) · [第 28 条 · 立即办理](条文补录1201.lean#L416) · [第 29 条 · 条件义务](条文补录401.lean#L470) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 31 条 · 适用语境与选择办理](条文补录13801.lean#L181) · [第 32 条 · 分句条件义务](条文补录601.lean#L222) · [第 33 条 · 提前量](条文补录101.lean#L300) · [第 34 条 · 禁止行为](条文补录001.lean#L1348) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 38 条 · 禁止行为](条文补录001.lean#L1366) · [第 39 条 · 两项禁止](条文补录601.lean#L235) · [第 40 条 · 并列行为核对](条文补录2301.lean#L194) · [第 41 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 43 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 44 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 46 条 · 规划方案核对](条文补录1401.lean#L208) · [第 47 条 · 办理程度核对](条文补录2501.lean#L182) · [第 48 条 · 条件义务](条文补录401.lean#L483) · [第 49 条 · 清单禁止适用](条文补录2001.lean#L55) · [第 50 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 52 条 · 罚款区间](条文补录001.lean#L1385) · [第 53 条 · 罚款区间](条文补录001.lean#L1398) · [第 54 条 · 罚款区间](数值规则.lean#L221) · [第 55 条 · 罚款区间](条文补录001.lean#L1411) · [第 56 条 · 罚款区间](条文补录001.lean#L1424) · [第 57 条 · 罚款区间](条文补录001.lean#L1437) · [第 58 条 · 施行日](条文补录14201.lean#L239) |
+| [兰州市市政设施管理条例](原文/兰州市市政设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018d0ade770f69e8) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L26) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 6 条 · 机构身份与职责记录](条文补录15001.lean#L10) · [第 7 条 · 鼓励事项](条文补录1501.lean#L138) · [第 8 条 · 统筹推进职责核对](条文补录2801.lean#L208) · [第 9 条 · 推进职责核对](条文补录2801.lean#L221) · [第 10 条 · 义务](行为规范001.lean#L415) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 16 条 · 阶段义务](条文补录501.lean#L119) · [第 17 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 18 条 · 义务](行为规范001.lean#L419) · [第 19 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 20 条 · 适用语境与选择办理](条文补录13801.lean#L164) · [第 21 条 · 鼓励事项](条文补录1501.lean#L152) · [第 22 条 · 义务](行为规范001.lean#L423) · [第 23 条 · 义务](行为规范001.lean#L427) · [第 24 条 · 义务](行为规范001.lean#L431) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 26 条 · 分句条件义务](条文补录601.lean#L209) · [第 28 条 · 立即办理](条文补录1201.lean#L416) · [第 29 条 · 条件义务](条文补录401.lean#L470) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 31 条 · 适用语境与选择办理](条文补录13801.lean#L181) · [第 32 条 · 分句条件义务](条文补录601.lean#L222) · [第 33 条 · 提前量](条文补录101.lean#L300) · [第 34 条 · 禁止行为](条文补录001.lean#L1348) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 38 条 · 禁止行为](条文补录001.lean#L1366) · [第 39 条 · 两项禁止](条文补录601.lean#L235) · [第 40 条 · 并列行为核对](条文补录2301.lean#L194) · [第 41 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 43 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 44 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 46 条 · 规划方案核对](条文补录1401.lean#L208) · [第 47 条 · 办理程度核对](条文补录2501.lean#L182) · [第 48 条 · 条件义务](条文补录401.lean#L483) · [第 49 条 · 清单禁止适用](条文补录2001.lean#L55) · [第 50 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 52 条 · 罚款区间](条文补录001.lean#L1385) · [第 53 条 · 罚款区间](条文补录001.lean#L1398) · [第 54 条 · 罚款区间](数值规则.lean#L221) · [第 55 条 · 罚款区间](条文补录001.lean#L1411) · [第 56 条 · 罚款区间](条文补录001.lean#L1424) · [第 57 条 · 罚款区间](条文补录001.lean#L1437) · [第 58 条 · 施行日](条文补录14201.lean#L239) |
 | [兰州市文明城市建设促进条例](原文/兰州市文明城市建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40199287d786275eb) | 55 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L667) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L183) · [第 6 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L175) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 9 条 · 并列三项任务](条文补录1101.lean#L403) · [第 10 条 · 并列两项任务](条文补录1101.lean#L416) · [第 11 条 · 层级履行核对](条文补录4701.lean#L193) · [第 12 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [第 13 条 · 并列四项任务](条文补录1101.lean#L429) · [第 14 条 · 健全或完善事项](条文补录1601.lean#L441) · [第 15 条 · 并列六项任务](条文补录1101.lean#L442) · [第 16 条 · 并列四项任务](条文补录1101.lean#L455) · [第 18 条 · 并列两项任务](条文补录1101.lean#L468) · [第 19 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 20 条 · 并列两项任务](条文补录1101.lean#L481) · [第 21 条 · 并列三项任务](条文补录1101.lean#L494) · [第 22 条 · 加强工作](条文补录1701.lean#L194) · [第 23 条 · 加强工作](条文补录1701.lean#L207) · [第 25 条 · 推进职责核对](条文补录2801.lean#L234) · [第 26 条 · 开展活动](条文补录1701.lean#L220) · [第 27 条 · 开展活动](条文补录1701.lean#L233) · [第 28 条 · 并列三项任务](条文补录1101.lean#L507) · [第 29 条 · 推进职责核对](条文补录2801.lean#L247) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 36 条 · 条件许可行为](条文补录901.lean#L155) · [第 37 条 · 鼓励与支持事项](条文补录1501.lean#L166) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 41 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 43 条 · 建立与健全事项](条文补录1601.lean#L454) · [第 44 条 · 纳入或列入事项](条文补录1601.lean#L467) · [第 45 条 · 开展活动](条文补录1701.lean#L246) · [第 46 条 · 并列行动分别核对](条文补录6001.lean#L55) · [第 47 条 · 开展活动](条文补录1701.lean#L259) · [第 48 条 · 建立与健全事项](条文补录1601.lean#L480) · [第 49 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 50 条 · 加强工作力度核对](条文补录2801.lean#L260) · [第 51 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 52 条 · 主体权利行使](条文补录901.lean#L168) · [第 53 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 54 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 55 条 · 施行日](条文补录001.lean#L1450) |
 | [兰州市无公害蔬菜管理条例](原文/兰州市无公害蔬菜管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2ae250179d5fcbc0b2c99) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L683) · [第 3 条 · 直接负责事项](条文补录801.lean#L146) · [第 4 条 · 并列三项任务](条文补录1101.lean#L520) · [第 5 条 · 并列两项任务](条文补录1101.lean#L533) · [第 6 条 · 并列三项任务](条文补录1101.lean#L546) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L193) · [第 8 条 · 表彰奖励适用对象核对](条文补录4801.lean#L57) · [第 9 条 · 并列主体的权利行使](条文补录14809.lean#L11) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 11 条 · 明列事项的承办核对](条文补录10601.lean#L148) · [第 12 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 13 条 · 会同分工核对](条文补录4401.lean#L60) · [第 14 条 · 加强工作](条文补录1701.lean#L272) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 16 条 · 并列两项任务](条文补录1101.lean#L559) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 18 条 · 适用语境与履行义务](条文补录13801.lean#L215) · [第 20 条 · 直接负责事项](条文补录801.lean#L161) · [第 21 条 · 公告发布主体](条文补录2201.lean#L168) · [第 22 条 · 条件许可行为](条文补录901.lean#L181) · [第 23 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 24 条 · 办理程度核对](条文补录2501.lean#L195) · [第 25 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L211) · [第 28 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 29 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 31 条 · 责令事项及前提核对](条文补录13701.lean#L101) · [第 32 条 · 责令事项及前提核对](条文补录13701.lean#L119) · [第 33 条 · 罚款上限](条文补录101.lean#L311) · [第 34 条 · 罚款上限](条文补录101.lean#L322) · [第 35 条 · 罚款区间](数值规则.lean#L234) · [第 36 条 · 罚款区间](条文补录001.lean#L1463) · [第 37 条 · 罚款区间](条文补录001.lean#L1476) · [第 38 条 · 罚款区间](条文补录001.lean#L1489) · [第 39 条 · 罚款上限](条文补录101.lean#L333) · [第 40 条 · 处罚条件及认定核对](条文补录13701.lean#L137) · [第 41 条 · 司法机关追究分支](条文补录1001.lean#L351) · [第 43 条 · 施行日](条文补录14201.lean#L253) |
-| [兰州市机动车排气污染防治条例](原文/兰州市机动车排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a03dbb30df764d) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 并列两项任务](条文补录1101.lean#L572) · [第 5 条 · 义务](行为规范001.lean#L38) · [第 6 条 · 并列两项任务](条文补录1101.lean#L585) · [第 7 条 · 层级履行核对](条文补录4701.lean#L208) · [第 8 条 · 行动优先性核对](条文补录2501.lean#L208) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L180) · [第 10 条 · 制定文件](条文补录1601.lean#L493) · [第 11 条 · 义务](行为规范001.lean#L42) · [第 13 条 · 及时办理](条文补录1201.lean#L442) · [第 14 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 15 条 · 普遍禁止](条文补录701.lean#L196) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 19 条 · 条件禁止](条文补录401.lean#L496) · [第 20 条 · 分项义务](条文补录301.lean#L699) · [第 21 条 · 清单禁止适用](条文补录2001.lean#L69) · [第 22 条 · 主体许可行为](条文补录901.lean#L194) · [第 23 条 · 会同办理](条文补录1201.lean#L455) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 25 条 · 分项义务](条文补录301.lean#L718) · [第 26 条 · 义务](行为规范001.lean#L46) · [第 27 条 · 义务](行为规范001.lean#L50) · [第 28 条 · 分项义务](条文补录301.lean#L737) · [第 29 条 · 分项义务](条文补录301.lean#L757) · [第 31 条 · 权利和义务分句分别核对](条文补录10301.lean#L60) · [第 32 条 · 已有规定转致核对](条文补录3301.lean#L68) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 34 条 · 施行日](条文补录14201.lean#L267) |
-| [兰州市殡葬管理办法](原文/兰州市殡葬管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285a3e3d19a1) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 4 条 · 加强工作](条文补录1701.lean#L285) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L273) · [第 6 条 · 职责分工事项](条文补录801.lean#L176) · [第 7 条 · 义务](行为规范001.lean#L438) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 9 条 · 条件义务](条文补录401.lean#L509) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L232) · [第 13 条 · 数量上限](条文补录101.lean#L344) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L229) · [第 17 条 · 明示同意或批准门槛核对](条文补录6901.lean#L55) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 20 条 · 禁止行为](条文补录001.lean#L1502) · [第 21 条 · 决定审批主体](条文补录2201.lean#L181) · [第 22 条 · 禁止行为](条文补录001.lean#L1520) · [第 24 条 · 办理程度核对](条文补录2501.lean#L221) · [第 25 条 · 义务](行为规范001.lean#L442) · [第 26 条 · 倍数罚款](条文补录101.lean#L356) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 29 条 · 施行日](条文补录14201.lean#L281) |
-| [兰州市气象灾害防御条例](原文/兰州市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017456b29ba010bf) | 52 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L779) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 加强工作](条文补录1701.lean#L298) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 7 条 · 协助职责核对](条文补录2801.lean#L286) · [第 8 条 · 义务](行为规范001.lean#L449) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 11 条 · 并列两项任务](条文补录1101.lean#L598) · [第 12 条 · 清单义务适用](条文补录2001.lean#L83) · [第 13 条 · 清单义务适用](条文补录2001.lean#L97) · [第 14 条 · 条件义务](条文补录401.lean#L522) · [第 15 条 · 并列义务](条文补录401.lean#L535) · [第 16 条 · 普遍禁止](条文补录701.lean#L222) · [第 17 条 · 义务](行为规范001.lean#L453) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 19 条 · 并列四项任务](条文补录1101.lean#L611) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 22 条 · 组织职责核对](条文补录2801.lean#L299) · [第 23 条 · 阶段义务](条文补录501.lean#L132) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L506) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 27 条 · 层级履行核对](条文补录4701.lean#L223) · [第 28 条 · 义务](行为规范001.lean#L457) · [第 29 条 · 开展活动](条文补录1701.lean#L311) · [第 30 条 · 并列行为核对](条文补录2301.lean#L208) · [第 31 条 · 义务](行为规范001.lean#L461) · [第 32 条 · 义务](行为规范001.lean#L465) · [第 33 条 · 义务](行为规范001.lean#L469) · [第 35 条 · 义务](行为规范001.lean#L473) · [第 36 条 · 义务](行为规范001.lean#L477) · [第 37 条 · 任一情形](条文补录001.lean#L1539) · [第 38 条 · 加强工作](条文补录1701.lean#L324) · [第 40 条 · 禁止行为与对象同案核对](条文补录7601.lean#L172) · [第 42 条 · 义务](行为规范001.lean#L481) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 44 条 · 鼓励事项](条文补录1501.lean#L194) · [第 45 条 · 义务](行为规范001.lean#L485) · [第 47 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 48 条 · 法律法规转致](条文补录1001.lean#L403) · [第 49 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 51 条 · 罚款区间](数值规则.lean#L247) · [第 52 条 · 施行日](条文补录001.lean#L1557) |
-| [兰州市河道管理条例](原文/兰州市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a50190bfd4d5f1340c) | 41 | [第 2 条 · 地域和事项](条文补录301.lean#L797) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 7 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 8 条 · 会同职责核对](条文补录2801.lean#L312) · [第 9 条 · 鼓励事项](条文补录1501.lean#L208) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L519) · [第 11 条 · 并列主体义务核对](条文补录14810.lean#L25) · [第 12 条 · 规划方案核对](条文补录1401.lean#L221) · [第 13 条 · 同案两步履行核对](条文补录6001.lean#L70) · [第 14 条 · 明确事项核对](条文补录3001.lean#L64) · [第 15 条 · 条件义务](条文补录401.lean#L548) · [第 17 条 · 条件义务](条文补录401.lean#L561) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L532) · [第 19 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L27) · [第 20 条 · 规定要求核对](条文补录1401.lean#L234) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 25 条 · 规定要求核对](条文补录1401.lean#L247) · [第 26 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 28 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 29 条 · 阶段义务](条文补录501.lean#L145) · [第 31 条 · 义务事项明示除外核对](条文补录8601.lean#L29) · [第 32 条 · 分项禁止](条文补录301.lean#L815) · [第 33 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 35 条 · 并列主体的禁止行为](条文补录14809.lean#L26) · [第 36 条 · 分项义务](条文补录301.lean#L840) · [第 37 条 · 编制文件](条文补录1601.lean#L545) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L116) · [第 40 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 41 条 · 施行日](条文补录001.lean#L1570) |
+| [兰州市机动车排气污染防治条例](原文/兰州市机动车排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a03dbb30df764d) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 并列两项任务](条文补录1101.lean#L572) · [第 5 条 · 义务](行为规范001.lean#L38) · [第 6 条 · 并列两项任务](条文补录1101.lean#L585) · [第 7 条 · 层级履行核对](条文补录4701.lean#L208) · [第 8 条 · 行动优先性核对](条文补录2501.lean#L208) · [第 9 条 · 鼓励与支持事项](条文补录1501.lean#L180) · [第 10 条 · 制定文件](条文补录1601.lean#L493) · [第 11 条 · 义务](行为规范001.lean#L42) · [第 13 条 · 及时办理](条文补录1201.lean#L442) · [第 14 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 15 条 · 普遍禁止](条文补录701.lean#L196) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 19 条 · 条件禁止](条文补录401.lean#L496) · [第 20 条 · 分项义务](条文补录301.lean#L699) · [第 21 条 · 清单禁止适用](条文补录2001.lean#L69) · [第 22 条 · 主体许可行为](条文补录901.lean#L194) · [第 23 条 · 会同办理](条文补录1201.lean#L455) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 25 条 · 分项义务](条文补录301.lean#L718) · [第 26 条 · 义务](行为规范001.lean#L46) · [第 27 条 · 义务](行为规范001.lean#L50) · [第 28 条 · 分项义务](条文补录301.lean#L737) · [第 29 条 · 分项义务](条文补录301.lean#L757) · [第 30 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L80) · [第 31 条 · 权利和义务分句分别核对](条文补录10301.lean#L60) · [第 32 条 · 已有规定转致核对](条文补录3301.lean#L68) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 34 条 · 施行日](条文补录14201.lean#L267) |
+| [兰州市殡葬管理办法](原文/兰州市殡葬管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285a3e3d19a1) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L27) · [第 4 条 · 加强工作](条文补录1701.lean#L285) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L273) · [第 6 条 · 职责分工事项](条文补录801.lean#L176) · [第 7 条 · 义务](行为规范001.lean#L438) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 9 条 · 条件义务](条文补录401.lean#L509) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L232) · [第 13 条 · 数量上限](条文补录101.lean#L344) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L229) · [第 17 条 · 明示同意或批准门槛核对](条文补录6901.lean#L55) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 20 条 · 禁止行为](条文补录001.lean#L1502) · [第 21 条 · 决定审批主体](条文补录2201.lean#L181) · [第 22 条 · 禁止行为](条文补录001.lean#L1520) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 24 条 · 办理程度核对](条文补录2501.lean#L221) · [第 25 条 · 义务](行为规范001.lean#L442) · [第 26 条 · 倍数罚款](条文补录101.lean#L356) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 29 条 · 施行日](条文补录14201.lean#L281) |
+| [兰州市气象灾害防御条例](原文/兰州市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017456b29ba010bf) | 52 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L779) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 加强工作](条文补录1701.lean#L298) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 7 条 · 协助职责核对](条文补录2801.lean#L286) · [第 8 条 · 义务](行为规范001.lean#L449) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 11 条 · 并列两项任务](条文补录1101.lean#L598) · [第 12 条 · 清单义务适用](条文补录2001.lean#L83) · [第 13 条 · 清单义务适用](条文补录2001.lean#L97) · [第 14 条 · 条件义务](条文补录401.lean#L522) · [第 15 条 · 并列义务](条文补录401.lean#L535) · [第 16 条 · 普遍禁止](条文补录701.lean#L222) · [第 17 条 · 义务](行为规范001.lean#L453) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 19 条 · 并列四项任务](条文补录1101.lean#L611) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 22 条 · 组织职责核对](条文补录2801.lean#L299) · [第 23 条 · 阶段义务](条文补录501.lean#L132) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L506) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 27 条 · 层级履行核对](条文补录4701.lean#L223) · [第 28 条 · 义务](行为规范001.lean#L457) · [第 29 条 · 开展活动](条文补录1701.lean#L311) · [第 30 条 · 并列行为核对](条文补录2301.lean#L208) · [第 31 条 · 义务](行为规范001.lean#L461) · [第 32 条 · 义务](行为规范001.lean#L465) · [第 33 条 · 义务](行为规范001.lean#L469) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 35 条 · 义务](行为规范001.lean#L473) · [第 36 条 · 义务](行为规范001.lean#L477) · [第 37 条 · 任一情形](条文补录001.lean#L1539) · [第 38 条 · 加强工作](条文补录1701.lean#L324) · [第 40 条 · 禁止行为与对象同案核对](条文补录7601.lean#L172) · [第 42 条 · 义务](行为规范001.lean#L481) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 44 条 · 鼓励事项](条文补录1501.lean#L194) · [第 45 条 · 义务](行为规范001.lean#L485) · [第 47 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 48 条 · 法律法规转致](条文补录1001.lean#L403) · [第 49 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 51 条 · 罚款区间](数值规则.lean#L247) · [第 52 条 · 施行日](条文补录001.lean#L1557) |
 | [兰州市清真食品管理办法](原文/兰州市清真食品管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f86dc93908) | 15 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 3 条 · 职责分工事项](条文补录801.lean#L221) · [第 4 条 · 义务和义务分句分别核对](条文补录10301.lean#L76) · [第 5 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 7 条 · 义务](行为规范001.lean#L492) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 9 条 · 适用语境与禁止行为](条文补录13801.lean#L249) · [第 10 条 · 罚款区间](数值规则.lean#L260) · [第 12 条 · 义务](行为规范001.lean#L496) · [第 14 条 · 办理管理主体](条文补录2201.lean#L194) |
-| [兰州市烟花爆竹安全管理条例](原文/兰州市烟花爆竹安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4f368613616) | 38 | [第 2 条 · 地域和事项](条文补录301.lean#L863) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L248) · [第 6 条 · 条件下的两项禁止](条文补录601.lean#L248) · [第 7 条 · 并列义务](条文补录401.lean#L574) · [第 8 条 · 数量上限](条文补录101.lean#L377) · [第 10 条 · 禁止行为](条文补录001.lean#L1583) · [第 11 条 · 直接负责事项](条文补录801.lean#L236) · [第 14 条 · 条件下的义务与禁止](条文补录601.lean#L261) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 26 条 · 适用语境与履行义务](条文补录13801.lean#L266) · [第 30 条 · 罚款区间](条文补录001.lean#L1600) · [第 31 条 · 罚款区间](条文补录001.lean#L1617) · [第 32 条 · 罚款区间](条文补录001.lean#L1636) · [第 33 条 · 罚款区间](条文补录001.lean#L1649) · [第 34 条 · 罚款区间](条文补录001.lean#L1666) · [第 35 条 · 罚款区间](数值规则.lean#L277) · [第 37 条 · 法律法规转致](条文补录1001.lean#L442) · [第 38 条 · 施行日](条文补录14401.lean#L28) |
-| [兰州市燃气管理条例](原文/兰州市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dc7e8dd41333b) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L879) · [第 3 条 · 并列原则核对](条文补录1401.lean#L260) · [第 4 条 · 并列义务](条文补录401.lean#L587) · [第 5 条 · 职责分工事项](条文补录801.lean#L251) · [第 6 条 · 并列两项任务](条文补录1101.lean#L624) · [第 7 条 · 主体权利行使](条文补录901.lean#L207) · [第 8 条 · 义务](行为规范001.lean#L503) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 11 条 · 分句条件义务](条文补录601.lean#L287) · [第 12 条 · 阶段义务](条文补录501.lean#L158) · [第 13 条 · 并列行为核对](条文补录2301.lean#L222) · [第 14 条 · 期限余量](数值规则.lean#L290) · [第 15 条 · 义务](行为规范001.lean#L507) · [第 16 条 · 分项义务](条文补录301.lean#L895) · [第 17 条 · 分项义务](条文补录301.lean#L918) · [第 18 条 · 义务](行为规范001.lean#L511) · [第 19 条 · 提前量](条文补录101.lean#L389) · [第 20 条 · 义务](行为规范001.lean#L515) · [第 21 条 · 义务](行为规范001.lean#L519) · [第 22 条 · 禁止行为](条文补录001.lean#L1679) · [第 23 条 · 并列义务](条文补录401.lean#L600) · [第 24 条 · 工作日数余量](条文补录001.lean#L1701) · [第 25 条 · 标准规范核对](条文补录1401.lean#L273) · [第 26 条 · 并列公开核对](条文补录2301.lean#L236) · [第 27 条 · 制定文件](条文补录1601.lean#L558) · [第 28 条 · 及时办理](条文补录1201.lean#L468) · [第 29 条 · 义务](行为规范001.lean#L523) · [第 30 条 · 逐项履行和适用性核对](条文补录7901.lean#L86) · [第 31 条 · 分项禁止](条文补录301.lean#L939) · [第 32 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 33 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 34 条 · 义务](行为规范001.lean#L527) · [第 35 条 · 制定文件](条文补录1601.lean#L571) · [第 37 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 38 条 · 罚款区间](条文补录001.lean#L1716) · [第 39 条 · 罚款区间](条文补录001.lean#L1731) · [第 40 条 · 罚款区间](条文补录001.lean#L1751) · [第 41 条 · 罚款区间](条文补录001.lean#L1772) · [第 42 条 · 罚款上限](条文补录101.lean#L401) · [第 43 条 · 罚款区间](条文补录001.lean#L1785) · [第 44 条 · 罚款区间](条文补录001.lean#L1803) · [第 45 条 · 罚款区间](条文补录001.lean#L1817) · [第 46 条 · 罚款区间](条文补录001.lean#L1830) · [第 47 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 48 条 · 分项释义同一对象核对](条文补录9201.lean#L41) · [第 49 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 50 条 · 施行日](条文补录14201.lean#L295) |
-| [兰州市爱国卫生条例](原文/兰州市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4d346e33515) | 50 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域和事项](条文补录301.lean#L962) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 5 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 6 条 · 层级履行核对](条文补录4701.lean#L238) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L247) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L481) · [第 10 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 14 条 · 并列五项任务](条文补录1101.lean#L637) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 17 条 · 义务](行为规范001.lean#L534) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [第 19 条 · 加强工作](条文补录1701.lean#L337) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 21 条 · 规定要求核对](条文补录1401.lean#L286) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 23 条 · 结合特定情况办理](条文补录1801.lean#L155) · [第 24 条 · 义务](行为规范001.lean#L538) · [第 25 条 · 办理程度核对](条文补录2501.lean#L234) · [第 26 条 · 层级履行核对](条文补录4701.lean#L253) · [第 27 条 · 层级履行核对](条文补录4701.lean#L268) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L597) · [第 30 条 · 并列三项任务](条文补录1101.lean#L650) · [第 31 条 · 明示途径核对](条文补录2701.lean#L194) · [第 33 条 · 义务](行为规范001.lean#L542) · [第 34 条 · 义务](行为规范001.lean#L546) · [第 35 条 · 根据实际情况办理](条文补录1801.lean#L168) · [第 36 条 · 周期办理](条文补录1201.lean#L494) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L610) · [第 39 条 · 义务](行为规范001.lean#L550) · [第 42 条 · 期限余量](数值规则.lean#L303) · [第 45 条 · 义务](行为规范001.lean#L554) · [第 46 条 · 周期办理](条文补录1201.lean#L507) · [第 47 条 · 法律法规转致](条文补录1001.lean#L455) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 50 条 · 施行日](条文补录14201.lean#L312) |
+| [兰州市燃气管理条例](原文/兰州市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dc7e8dd41333b) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L879) · [第 3 条 · 并列原则核对](条文补录1401.lean#L260) · [第 4 条 · 并列义务](条文补录401.lean#L587) · [第 5 条 · 职责分工事项](条文补录801.lean#L251) · [第 6 条 · 并列两项任务](条文补录1101.lean#L624) · [第 7 条 · 主体权利行使](条文补录901.lean#L207) · [第 8 条 · 义务](行为规范001.lean#L503) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 11 条 · 分句条件义务](条文补录601.lean#L287) · [第 12 条 · 阶段义务](条文补录501.lean#L158) · [第 13 条 · 并列行为核对](条文补录2301.lean#L222) · [第 14 条 · 期限余量](数值规则.lean#L290) · [第 15 条 · 义务](行为规范001.lean#L507) · [第 16 条 · 分项义务](条文补录301.lean#L895) · [第 17 条 · 分项义务](条文补录301.lean#L918) · [第 18 条 · 义务](行为规范001.lean#L511) · [第 19 条 · 提前量](条文补录101.lean#L389) · [第 20 条 · 义务](行为规范001.lean#L515) · [第 21 条 · 义务](行为规范001.lean#L519) · [第 22 条 · 禁止行为](条文补录001.lean#L1679) · [第 23 条 · 并列义务](条文补录401.lean#L600) · [第 24 条 · 工作日数余量](条文补录001.lean#L1701) · [第 25 条 · 标准规范核对](条文补录1401.lean#L273) · [第 26 条 · 并列公开核对](条文补录2301.lean#L236) · [第 27 条 · 制定文件](条文补录1601.lean#L558) · [第 28 条 · 及时办理](条文补录1201.lean#L468) · [第 29 条 · 义务](行为规范001.lean#L523) · [第 30 条 · 逐项履行和适用性核对](条文补录7901.lean#L86) · [第 31 条 · 分项禁止](条文补录301.lean#L939) · [第 32 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 33 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 34 条 · 义务](行为规范001.lean#L527) · [第 35 条 · 制定文件](条文补录1601.lean#L571) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 37 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 38 条 · 罚款区间](条文补录001.lean#L1716) · [第 39 条 · 罚款区间](条文补录001.lean#L1731) · [第 40 条 · 罚款区间](条文补录001.lean#L1751) · [第 41 条 · 罚款区间](条文补录001.lean#L1772) · [第 42 条 · 罚款上限](条文补录101.lean#L401) · [第 43 条 · 罚款区间](条文补录001.lean#L1785) · [第 44 条 · 罚款区间](条文补录001.lean#L1803) · [第 45 条 · 罚款区间](条文补录001.lean#L1817) · [第 46 条 · 罚款区间](条文补录001.lean#L1830) · [第 47 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 48 条 · 分项释义同一对象核对](条文补录9201.lean#L41) · [第 49 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 50 条 · 施行日](条文补录14201.lean#L295) |
+| [兰州市爱国卫生条例](原文/兰州市爱国卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017de4d346e33515) | 50 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域和事项](条文补录301.lean#L962) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 5 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 6 条 · 层级履行核对](条文补录4701.lean#L238) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L247) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L481) · [第 10 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L584) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 14 条 · 并列五项任务](条文补录1101.lean#L637) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 17 条 · 义务](行为规范001.lean#L534) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [第 19 条 · 加强工作](条文补录1701.lean#L337) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 21 条 · 规定要求核对](条文补录1401.lean#L286) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 23 条 · 结合特定情况办理](条文补录1801.lean#L155) · [第 24 条 · 义务](行为规范001.lean#L538) · [第 25 条 · 办理程度核对](条文补录2501.lean#L234) · [第 26 条 · 层级履行核对](条文补录4701.lean#L253) · [第 27 条 · 层级履行核对](条文补录4701.lean#L268) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L597) · [第 30 条 · 并列三项任务](条文补录1101.lean#L650) · [第 31 条 · 明示途径核对](条文补录2701.lean#L194) · [第 33 条 · 义务](行为规范001.lean#L542) · [第 34 条 · 义务](行为规范001.lean#L546) · [第 35 条 · 根据实际情况办理](条文补录1801.lean#L168) · [第 36 条 · 周期办理](条文补录1201.lean#L494) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L610) · [第 38 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 39 条 · 义务](行为规范001.lean#L550) · [第 42 条 · 期限余量](数值规则.lean#L303) · [第 45 条 · 义务](行为规范001.lean#L554) · [第 46 条 · 周期办理](条文补录1201.lean#L507) · [第 47 条 · 法律法规转致](条文补录1001.lean#L455) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 50 条 · 施行日](条文补录14201.lean#L312) |
 | [兰州市物业管理条例](原文/兰州市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176e00b24870cb1) | 84 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L979) · [第 3 条 · 并列原则核对](条文补录1401.lean#L299) · [第 4 条 · 加强工作](条文补录1701.lean#L350) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 6 条 · 直接负责事项](条文补录801.lean#L266) · [第 7 条 · 机构身份与职责记录](条文补录14808.lean#L28) · [第 8 条 · 配合职责核对](条文补录2801.lean#L325) · [第 9 条 · 义务](行为规范001.lean#L561) · [第 12 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 13 条 · 日数余量](条文补录001.lean#L1850) · [第 14 条 · 日数余量](条文补录001.lean#L1872) · [第 15 条 · 清单义务适用](条文补录2001.lean#L111) · [第 16 条 · 业主参与及四分之三同意](条文补录201.lean#L13) · [第 17 条 · 日数余量](条文补录001.lean#L1885) · [第 18 条 · 分句条件义务](条文补录601.lean#L300) · [第 19 条 · 任一情形](条文补录001.lean#L1902) · [第 20 条 · 两项措施逐项核对](条文补录10401.lean#L50) · [第 21 条 · 逐年办理](条文补录1201.lean#L520) · [第 22 条 · 日数余量](条文补录001.lean#L1921) · [第 23 条 · 义务](行为规范001.lean#L565) · [第 24 条 · 数量下限](条文补录101.lean#L421) · [第 25 条 · 主体许可行为](条文补录901.lean#L220) · [第 26 条 · 条件义务](条文补录401.lean#L613) · [第 27 条 · 日数余量](条文补录001.lean#L1938) · [第 28 条 · 分项禁止](条文补录301.lean#L996) · [第 29 条 · 任一情形](条文补录001.lean#L1951) · [第 30 条 · 阶段义务](条文补录501.lean#L171) · [第 31 条 · 日数余量](条文补录001.lean#L1968) · [第 32 条 · 日数余量](条文补录001.lean#L1987) · [第 33 条 · 条件禁止](条文补录401.lean#L626) · [第 34 条 · 期限余量](数值规则.lean#L317) · [第 35 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 36 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 37 条 · 义务](行为规范001.lean#L569) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 39 条 · 义务](行为规范001.lean#L573) · [第 40 条 · 清单义务适用](条文补录2001.lean#L125) · [第 41 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 42 条 · 日数余量](条文补录001.lean#L2001) · [第 43 条 · 协助职责核对](条文补录2801.lean#L338) · [第 44 条 · 适用语境与履行义务](条文补录13801.lean#L283) · [第 45 条 · 日数余量](条文补录001.lean#L2015) · [第 47 条 · 日数余量](条文补录001.lean#L2030) · [第 48 条 · 逐项禁令核对](条文补录4301.lean#L60) · [第 49 条 · 制定编制主体](条文补录2201.lean#L207) · [第 50 条 · 分句条件义务](条文补录601.lean#L313) · [第 51 条 · 条件下的义务与禁止](条文补录601.lean#L326) · [第 52 条 · 数量上限](条文补录101.lean#L442) · [第 53 条 · 条件义务](条文补录401.lean#L639) · [第 54 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 55 条 · 分项禁止](条文补录301.lean#L1021) · [第 56 条 · 义务](行为规范001.lean#L577) · [第 57 条 · 并列义务](条文补录401.lean#L652) · [第 58 条 · 义务](行为规范001.lean#L581) · [第 59 条 · 义务](行为规范001.lean#L585) · [第 60 条 · 分句条件义务](条文补录601.lean#L339) · [第 61 条 · 遵照依据核对](条文补录2701.lean#L207) · [第 62 条 · 分项禁止](条文补录301.lean#L1048) · [第 63 条 · 义务限定核对·处置对象](条文补录10001.lean#L75) · [第 64 条 · 主语或事项与履行记录](条文补录10701.lean#L265) · [第 65 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 66 条 · 阶段义务](条文补录501.lean#L184) · [第 67 条 · 阶段义务](条文补录501.lean#L197) · [第 68 条 · 两项禁止](条文补录601.lean#L352) · [第 69 条 · 条件义务](条文补录401.lean#L665) · [第 70 条 · 办理管理主体](条文补录2201.lean#L220) · [第 71 条 · 阶段义务](条文补录501.lean#L210) · [第 72 条 · 并列时效核对](条文补录2301.lean#L250) · [第 73 条 · 法律法规转致](条文补录1001.lean#L481) · [第 74 条 · 罚款区间](条文补录001.lean#L2053) · [第 75 条 · 罚款区间](条文补录001.lean#L2066) · [第 76 条 · 同版引条前件](条文补录10201.lean#L12) · [第 77 条 · 责令事项及前提核对](条文补录13701.lean#L155) · [第 78 条 · 阶段义务](条文补录501.lean#L223) · [第 79 条 · 罚款区间](条文补录001.lean#L2080) · [第 80 条 · 刑事责任分支](条文补录1001.lean#L494) · [第 81 条 · 本法规术语与完整定义的双向比对](条文补录14805.lean#L12) · [第 82 条 · 过半数](条文补录101.lean#L464) · [第 83 条 · 明示前提的承办核对](条文补录10601.lean#L165) · [第 84 条 · 施行日](条文补录14201.lean#L326) |
-| [兰州市田字型基层治理促进条例](原文/兰州市田字型基层治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f25ea93e86082) | 38 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L65) · [第 2 条 · 地域和事项](条文补录301.lean#L1080) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L96) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L101) · [第 5 条 · 职责分工事项](条文补录801.lean#L281) · [第 7 条 · 可选办理方式](条文补录3101.lean#L124) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L351) · [第 11 条 · 义务](行为规范001.lean#L592) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L300) · [第 14 条 · 健全或完善事项](条文补录1601.lean#L623) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 16 条 · 义务](行为规范001.lean#L596) · [第 17 条 · 义务](行为规范001.lean#L600) · [第 18 条 · 可选行为记录](条文补录9901.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L604) · [第 20 条 · 村居委员会职责](条文补录701.lean#L261) · [第 21 条 · 并列四项任务](条文补录1101.lean#L663) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L283) · [第 23 条 · 鼓励事项](条文补录1501.lean#L222) · [第 24 条 · 分句条件义务](条文补录601.lean#L365) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L636) · [第 28 条 · 引导职责核对](条文补录2801.lean#L364) · [第 29 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 30 条 · 并列两项任务](条文补录1101.lean#L676) · [第 31 条 · 纳入或列入事项](条文补录1601.lean#L649) · [第 32 条 · 加强工作力度核对](条文补录2801.lean#L377) · [第 33 条 · 并列三项任务](条文补录1101.lean#L689) · [第 34 条 · 并列三项任务](条文补录1101.lean#L702) · [第 37 条 · 义务](行为规范001.lean#L608) · [第 38 条 · 施行日](条文补录001.lean#L2094) |
-| [兰州市科学技术进步条例](原文/兰州市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de4ee7702145e) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L1098) · [第 3 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 层级履行核对](条文补录4701.lean#L283) · [第 7 条 · 并列两项任务](条文补录1101.lean#L715) · [第 8 条 · 层级履行核对](条文补录4701.lean#L298) · [第 9 条 · 鼓励事项](条文补录1501.lean#L250) · [第 10 条 · 并列三项任务](条文补录1101.lean#L728) · [第 11 条 · 义务](行为规范001.lean#L615) · [第 12 条 · 层级履行核对](条文补录4701.lean#L313) · [第 13 条 · 层级履行核对](条文补录4701.lean#L328) · [第 14 条 · 并列两项任务](条文补录1101.lean#L741) · [第 15 条 · 并列三项任务](条文补录1101.lean#L754) · [第 16 条 · 并列两项任务](条文补录1101.lean#L767) · [第 17 条 · 鼓励支持职责核对](条文补录2801.lean#L390) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 21 条 · 层级履行核对](条文补录4701.lean#L343) · [第 22 条 · 并列行为核对](条文补录2301.lean#L264) · [第 23 条 · 期限余量](数值规则.lean#L330) · [第 24 条 · 义务](行为规范001.lean#L619) · [第 25 条 · 实际情况和需要核对](条文补录7401.lean#L86) · [第 26 条 · 鼓励事项](条文补录1501.lean#L264) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 29 条 · 免费办理](条文补录1201.lean#L533) · [第 30 条 · 并列三项任务](条文补录1101.lean#L780) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 33 条 · 鼓励事项](条文补录1501.lean#L278) · [第 34 条 · 比例要求的包含式下限](条文补录11701.lean#L11) · [第 35 条 · 鼓励事项](条文补录1501.lean#L292) · [第 36 条 · 义务](行为规范001.lean#L623) · [第 37 条 · 并列义务](条文补录401.lean#L678) · [第 38 条 · 义务](行为规范001.lean#L627) · [第 40 条 · 纳入或列入事项](条文补录1601.lean#L675) · [第 42 条 · 层级履行核对](条文补录4701.lean#L358) · [第 43 条 · 两项措施逐项核对](条文补录10401.lean#L107) · [第 44 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 45 条 · 义务](行为规范001.lean#L631) · [第 47 条 · 建立与健全事项](条文补录1601.lean#L688) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 49 条 · 责令改正事项核对](条文补录8901.lean#L11) · [第 50 条 · 完整前件与应办分支](条文补录13201.lean#L28) · [第 51 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 52 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 54 条 · 义务](行为规范001.lean#L635) · [第 55 条 · 施行日](条文补录14201.lean#L340) |
+| [兰州市田字型基层治理促进条例](原文/兰州市田字型基层治理促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f25ea93e86082) | 38 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L65) · [第 2 条 · 地域和事项](条文补录301.lean#L1080) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L96) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L101) · [第 5 条 · 职责分工事项](条文补录801.lean#L281) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 7 条 · 可选办理方式](条文补录3101.lean#L124) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L351) · [第 11 条 · 义务](行为规范001.lean#L592) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L300) · [第 14 条 · 健全或完善事项](条文补录1601.lean#L623) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 16 条 · 义务](行为规范001.lean#L596) · [第 17 条 · 义务](行为规范001.lean#L600) · [第 18 条 · 可选行为记录](条文补录9901.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L604) · [第 20 条 · 村居委员会职责](条文补录701.lean#L261) · [第 21 条 · 并列四项任务](条文补录1101.lean#L663) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L283) · [第 23 条 · 鼓励事项](条文补录1501.lean#L222) · [第 24 条 · 分句条件义务](条文补录601.lean#L365) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 27 条 · 纳入或列入事项](条文补录1601.lean#L636) · [第 28 条 · 引导职责核对](条文补录2801.lean#L364) · [第 29 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 30 条 · 并列两项任务](条文补录1101.lean#L676) · [第 31 条 · 纳入或列入事项](条文补录1601.lean#L649) · [第 32 条 · 加强工作力度核对](条文补录2801.lean#L377) · [第 33 条 · 并列三项任务](条文补录1101.lean#L689) · [第 34 条 · 并列三项任务](条文补录1101.lean#L702) · [第 35 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 36 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 37 条 · 义务](行为规范001.lean#L608) · [第 38 条 · 施行日](条文补录001.lean#L2094) |
+| [兰州市科学技术进步条例](原文/兰州市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017de4ee7702145e) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L1098) · [第 3 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 层级履行核对](条文补录4701.lean#L283) · [第 7 条 · 并列两项任务](条文补录1101.lean#L715) · [第 8 条 · 层级履行核对](条文补录4701.lean#L298) · [第 9 条 · 鼓励事项](条文补录1501.lean#L250) · [第 10 条 · 并列三项任务](条文补录1101.lean#L728) · [第 11 条 · 义务](行为规范001.lean#L615) · [第 12 条 · 层级履行核对](条文补录4701.lean#L313) · [第 13 条 · 层级履行核对](条文补录4701.lean#L328) · [第 14 条 · 并列两项任务](条文补录1101.lean#L741) · [第 15 条 · 并列三项任务](条文补录1101.lean#L754) · [第 16 条 · 并列两项任务](条文补录1101.lean#L767) · [第 17 条 · 鼓励支持职责核对](条文补录2801.lean#L390) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 21 条 · 层级履行核对](条文补录4701.lean#L343) · [第 22 条 · 并列行为核对](条文补录2301.lean#L264) · [第 23 条 · 期限余量](数值规则.lean#L330) · [第 24 条 · 义务](行为规范001.lean#L619) · [第 25 条 · 实际情况和需要核对](条文补录7401.lean#L86) · [第 26 条 · 鼓励事项](条文补录1501.lean#L264) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 29 条 · 免费办理](条文补录1201.lean#L533) · [第 30 条 · 并列三项任务](条文补录1101.lean#L780) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L662) · [第 32 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 33 条 · 鼓励事项](条文补录1501.lean#L278) · [第 34 条 · 比例要求的包含式下限](条文补录11701.lean#L11) · [第 35 条 · 鼓励事项](条文补录1501.lean#L292) · [第 36 条 · 义务](行为规范001.lean#L623) · [第 37 条 · 并列义务](条文补录401.lean#L678) · [第 38 条 · 义务](行为规范001.lean#L627) · [第 39 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 40 条 · 纳入或列入事项](条文补录1601.lean#L675) · [第 42 条 · 层级履行核对](条文补录4701.lean#L358) · [第 43 条 · 两项措施逐项核对](条文补录10401.lean#L107) · [第 44 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 45 条 · 义务](行为规范001.lean#L631) · [第 46 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 47 条 · 建立与健全事项](条文补录1601.lean#L688) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 49 条 · 责令改正事项核对](条文补录8901.lean#L11) · [第 50 条 · 完整前件与应办分支](条文补录13201.lean#L28) · [第 51 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 52 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 54 条 · 义务](行为规范001.lean#L635) · [第 55 条 · 施行日](条文补录14201.lean#L340) |
 | [兰州市航道管理条例](原文/兰州市航道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d0c93b6018d113af81b19f8) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L701) · [第 5 条 · 直接负责事项](条文补录801.lean#L326) · [第 6 条 · 及时办理](条文补录1201.lean#L546) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L79) · [第 9 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 11 条 · 并列依据核对](条文补录2301.lean#L278) · [第 12 条 · 规定要求核对](条文补录1401.lean#L312) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 15 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 16 条 · 决定审批主体](条文补录2201.lean#L233) · [第 17 条 · 义务](行为规范001.lean#L642) · [第 18 条 · 及时办理](条文补录1201.lean#L559) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 20 条 · 禁止行为](条文补录001.lean#L2107) · [第 21 条 · 条件下的两项禁止](条文补录601.lean#L378) · [第 22 条 · 条件义务](条文补录401.lean#L691) · [第 23 条 · 并列行为核对](条文补录2301.lean#L292) · [第 24 条 · 及时办理](条文补录1201.lean#L572) · [第 25 条 · 阶段义务](条文补录501.lean#L236) · [第 26 条 · 分句条件义务](条文补录601.lean#L391) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 29 条 · 另有规定援引核对](条文补录8001.lean#L146) · [第 31 条 · 施行日](条文补录14201.lean#L354) |
-| [兰州市药品和医疗器械流通监督管理条例](原文/兰州市药品和医疗器械流通监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280b78d44c58) | 64 | [第 2 条 · 地域和事项](条文补录301.lean#L1114) · [第 3 条 · 建立与健全事项](条文补录1601.lean#L714) · [第 4 条 · 职责分工事项](条文补录801.lean#L341) · [第 5 条 · 并列三项任务](条文补录1101.lean#L793) · [第 8 条 · 义务](行为规范001.lean#L649) · [第 9 条 · 义务](行为规范001.lean#L653) · [第 12 条 · 数量下限](条文补录101.lean#L477) · [第 13 条 · 数量下限](条文补录101.lean#L488) · [第 14 条 · 数量下限](条文补录101.lean#L501) · [第 15 条 · 周期办理](条文补录1201.lean#L585) · [第 17 条 · 条件义务](条文补录401.lean#L704) · [第 18 条 · 义务](行为规范001.lean#L657) · [第 20 条 · 数量下限](条文补录101.lean#L512) · [第 21 条 · 数量下限](条文补录101.lean#L524) · [第 22 条 · 分句条件禁止](条文补录601.lean#L404) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L417) · [第 25 条 · 禁止](行为规范001.lean#L661) · [第 26 条 · 禁止](行为规范001.lean#L665) · [第 30 条 · 义务](行为规范001.lean#L669) · [第 31 条 · 义务](行为规范001.lean#L673) · [第 34 条 · 周期办理](条文补录1201.lean#L598) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L727) · [第 38 条 · 适用语境与禁止行为](条文补录13801.lean#L317) · [第 39 条 · 及时办理](条文补录1201.lean#L611) · [第 40 条 · 立即办理](条文补录1201.lean#L624) · [第 41 条 · 义务](行为规范001.lean#L677) · [第 42 条 · 数量下限](条文补录101.lean#L535) · [第 44 条 · 罚款区间](条文补录001.lean#L2127) · [第 45 条 · 罚款区间](条文补录001.lean#L2140) · [第 46 条 · 罚款区间](条文补录001.lean#L2153) · [第 50 条 · 倍数罚款](条文补录101.lean#L547) · [第 51 条 · 罚款区间](数值规则.lean#L344) · [第 53 条 · 倍数罚款](条文补录101.lean#L561) · [第 54 条 · 罚款上限](条文补录101.lean#L575) · [第 55 条 · 倍数罚款](条文补录101.lean#L586) · [第 64 条 · 施行日](条文补录14401.lean#L42) |
-| [兰州市轨道交通条例](原文/兰州市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180adcc8a0180b5cd9ce51c70) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L1130) · [第 3 条 · 并列原则核对](条文补录1401.lean#L325) · [第 4 条 · 义务](行为规范001.lean#L684) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L740) · [第 7 条 · 主体权利行使](条文补录901.lean#L233) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L753) · [第 10 条 · 数量下限](条文补录101.lean#L600) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L334) · [第 12 条 · 禁止行为与对象同案核对](条文补录7601.lean#L204) · [第 13 条 · 可选行为记录](条文补录9901.lean#L31) · [第 14 条 · 办理程度核对](条文补录2501.lean#L247) · [第 15 条 · 标准规范核对](条文补录1401.lean#L338) · [第 16 条 · 与字限定与同案行为核对](条文补录14802.lean#L11) · [第 17 条 · 统筹职责核对](条文补录2801.lean#L403) · [第 18 条 · 条件义务](条文补录401.lean#L717) · [第 19 条 · 分句条件义务](条文补录601.lean#L430) · [第 20 条 · 组织实施主体](条文补录2201.lean#L246) · [第 21 条 · 阶段义务](条文补录501.lean#L249) · [第 22 条 · 数量下限](条文补录101.lean#L616) · [第 23 条 · 义务](行为规范001.lean#L688) · [第 24 条 · 制度运行与推行核对](条文补录7201.lean#L116) · [第 25 条 · 另有规定例外核对](条文补录8001.lean#L161) · [第 26 条 · 工作日数余量](条文补录001.lean#L2166) · [第 27 条 · 分句条件义务](条文补录601.lean#L443) · [第 28 条 · 义务](行为规范001.lean#L692) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 30 条 · 义务](行为规范001.lean#L696) · [第 31 条 · 清单义务适用](条文补录2001.lean#L139) · [第 32 条 · 周期办理](条文补录1201.lean#L637) · [第 33 条 · 协调关系核对](条文补录2701.lean#L220) · [第 34 条 · 配合职责核对](条文补录2801.lean#L416) · [第 36 条 · 条件义务](条文补录401.lean#L730) · [第 38 条 · 期限余量](数值规则.lean#L357) · [第 41 条 · 建立与健全事项](条文补录1601.lean#L766) · [第 42 条 · 义务](行为规范001.lean#L700) · [第 44 条 · 建立与健全事项](条文补录1601.lean#L779) · [第 45 条 · 分句条件义务](条文补录601.lean#L456) · [第 46 条 · 加强工作](条文补录1701.lean#L363) · [第 47 条 · 义务](行为规范001.lean#L704) · [第 49 条 · 纳入或列入事项](条文补录1601.lean#L792) · [第 50 条 · 纳入或列入事项](条文补录1601.lean#L805) · [第 51 条 · 义务](行为规范001.lean#L708) · [第 52 条 · 义务](行为规范001.lean#L712) · [第 53 条 · 及时办理](条文补录1201.lean#L650) · [第 54 条 · 立即办理](条文补录1201.lean#L663) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 58 条 · 罚款区间](条文补录001.lean#L2190) · [第 59 条 · 罚款区间](条文补录001.lean#L2203) · [第 60 条 · 罚款区间](条文补录001.lean#L2229) · [第 62 条 · 罚款区间](条文补录001.lean#L2245) · [第 63 条 · 罚款区间](条文补录001.lean#L2258) · [第 64 条 · 罚款上限](条文补录101.lean#L632) · [第 65 条 · 法律法规转致](条文补录1001.lean#L559) · [第 66 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 67 条 · 施行日](条文补录14201.lean#L368) |
+| [兰州市药品和医疗器械流通监督管理条例](原文/兰州市药品和医疗器械流通监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280b78d44c58) | 64 | [第 2 条 · 地域和事项](条文补录301.lean#L1114) · [第 3 条 · 建立与健全事项](条文补录1601.lean#L714) · [第 4 条 · 职责分工事项](条文补录801.lean#L341) · [第 5 条 · 并列三项任务](条文补录1101.lean#L793) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L461) · [第 8 条 · 义务](行为规范001.lean#L649) · [第 9 条 · 义务](行为规范001.lean#L653) · [第 10 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L479) · [第 12 条 · 数量下限](条文补录101.lean#L477) · [第 13 条 · 数量下限](条文补录101.lean#L488) · [第 14 条 · 数量下限](条文补录101.lean#L501) · [第 15 条 · 周期办理](条文补录1201.lean#L585) · [第 17 条 · 条件义务](条文补录401.lean#L704) · [第 18 条 · 义务](行为规范001.lean#L657) · [第 19 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L114) · [第 20 条 · 数量下限](条文补录101.lean#L512) · [第 21 条 · 数量下限](条文补录101.lean#L524) · [第 22 条 · 分句条件禁止](条文补录601.lean#L404) · [第 23 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L417) · [第 25 条 · 禁止](行为规范001.lean#L661) · [第 26 条 · 禁止](行为规范001.lean#L665) · [第 27 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 30 条 · 义务](行为规范001.lean#L669) · [第 31 条 · 义务](行为规范001.lean#L673) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L497) · [第 34 条 · 周期办理](条文补录1201.lean#L598) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L727) · [第 38 条 · 适用语境与禁止行为](条文补录13801.lean#L317) · [第 39 条 · 及时办理](条文补录1201.lean#L611) · [第 40 条 · 立即办理](条文补录1201.lean#L624) · [第 41 条 · 义务](行为规范001.lean#L677) · [第 42 条 · 数量下限](条文补录101.lean#L535) · [第 43 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 44 条 · 罚款区间](条文补录001.lean#L2127) · [第 45 条 · 罚款区间](条文补录001.lean#L2140) · [第 46 条 · 罚款区间](条文补录001.lean#L2153) · [第 47 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 50 条 · 倍数罚款](条文补录101.lean#L547) · [第 51 条 · 罚款区间](数值规则.lean#L344) · [第 53 条 · 倍数罚款](条文补录101.lean#L561) · [第 54 条 · 罚款上限](条文补录101.lean#L575) · [第 55 条 · 倍数罚款](条文补录101.lean#L586) · [第 56 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L65) · [第 57 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L83) · [第 58 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 64 条 · 施行日](条文补录14401.lean#L42) |
+| [兰州市轨道交通条例](原文/兰州市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180adcc8a0180b5cd9ce51c70) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L1130) · [第 3 条 · 并列原则核对](条文补录1401.lean#L325) · [第 4 条 · 义务](行为规范001.lean#L684) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L533) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L740) · [第 7 条 · 主体权利行使](条文补录901.lean#L233) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L753) · [第 10 条 · 数量下限](条文补录101.lean#L600) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L334) · [第 12 条 · 禁止行为与对象同案核对](条文补录7601.lean#L204) · [第 13 条 · 可选行为记录](条文补录9901.lean#L31) · [第 14 条 · 办理程度核对](条文补录2501.lean#L247) · [第 15 条 · 标准规范核对](条文补录1401.lean#L338) · [第 16 条 · 与字限定与同案行为核对](条文补录14802.lean#L11) · [第 17 条 · 统筹职责核对](条文补录2801.lean#L403) · [第 18 条 · 条件义务](条文补录401.lean#L717) · [第 19 条 · 分句条件义务](条文补录601.lean#L430) · [第 20 条 · 组织实施主体](条文补录2201.lean#L246) · [第 21 条 · 阶段义务](条文补录501.lean#L249) · [第 22 条 · 数量下限](条文补录101.lean#L616) · [第 23 条 · 义务](行为规范001.lean#L688) · [第 24 条 · 制度运行与推行核对](条文补录7201.lean#L116) · [第 25 条 · 另有规定例外核对](条文补录8001.lean#L161) · [第 26 条 · 工作日数余量](条文补录001.lean#L2166) · [第 27 条 · 分句条件义务](条文补录601.lean#L443) · [第 28 条 · 义务](行为规范001.lean#L692) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 30 条 · 义务](行为规范001.lean#L696) · [第 31 条 · 清单义务适用](条文补录2001.lean#L139) · [第 32 条 · 周期办理](条文补录1201.lean#L637) · [第 33 条 · 协调关系核对](条文补录2701.lean#L220) · [第 34 条 · 配合职责核对](条文补录2801.lean#L416) · [第 36 条 · 条件义务](条文补录401.lean#L730) · [第 38 条 · 期限余量](数值规则.lean#L357) · [第 41 条 · 建立与健全事项](条文补录1601.lean#L766) · [第 42 条 · 义务](行为规范001.lean#L700) · [第 44 条 · 建立与健全事项](条文补录1601.lean#L779) · [第 45 条 · 分句条件义务](条文补录601.lean#L456) · [第 46 条 · 加强工作](条文补录1701.lean#L363) · [第 47 条 · 义务](行为规范001.lean#L704) · [第 49 条 · 纳入或列入事项](条文补录1601.lean#L792) · [第 50 条 · 纳入或列入事项](条文补录1601.lean#L805) · [第 51 条 · 义务](行为规范001.lean#L708) · [第 52 条 · 义务](行为规范001.lean#L712) · [第 53 条 · 及时办理](条文补录1201.lean#L650) · [第 54 条 · 立即办理](条文补录1201.lean#L663) · [第 56 条 · 前件合读与履行义务](条文补录15301.lean#L551) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 58 条 · 罚款区间](条文补录001.lean#L2190) · [第 59 条 · 罚款区间](条文补录001.lean#L2203) · [第 60 条 · 罚款区间](条文补录001.lean#L2229) · [第 62 条 · 罚款区间](条文补录001.lean#L2245) · [第 63 条 · 罚款区间](条文补录001.lean#L2258) · [第 64 条 · 罚款上限](条文补录101.lean#L632) · [第 65 条 · 法律法规转致](条文补录1001.lean#L559) · [第 66 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 67 条 · 施行日](条文补录14201.lean#L368) |
 | [兰州市道路交通安全管理若干规定](原文/兰州市道路交通安全管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190baa6da875710) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 4 条 · 直接负责事项](条文补录801.lean#L356) · [第 5 条 · 主体许可行为](条文补录901.lean#L246) · [第 6 条 · 任一情形](条文补录001.lean#L2275) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L351) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 11 条 · 分句条件义务](条文补录601.lean#L469) · [第 12 条 · 刑事责任分支](条文补录1001.lean#L572) · [第 14 条 · 阶段义务](条文补录501.lean#L262) · [第 15 条 · 罚款区间](条文补录001.lean#L2293) · [第 16 条 · 分项义务](条文补录301.lean#L1146) · [第 17 条 · 条件义务](条文补录401.lean#L743) · [第 18 条 · 罚款区间](条文补录001.lean#L2318) · [第 20 条 · 条件许可行为](条文补录901.lean#L259) · [第 21 条 · 及时办理](条文补录1201.lean#L676) · [第 22 条 · 并列义务](条文补录401.lean#L756) · [第 23 条 · 义务与禁止](条文补录601.lean#L482) · [第 24 条 · 罚款区间](数值规则.lean#L371) · [第 25 条 · 义务](行为规范001.lean#L719) · [第 26 条 · 日数余量](条文补录001.lean#L2334) · [第 27 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 28 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 30 条 · 事项发生阶段核对](条文补录7001.lean#L101) · [第 31 条 · 义务](行为规范001.lean#L723) · [第 32 条 · 条件禁止](条文补录401.lean#L769) · [第 33 条 · 分句条件义务](条文补录601.lean#L495) · [第 34 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 35 条 · 施行日](条文补录001.lean#L2349) |
-| [兰州市黄河文化保护条例](原文/兰州市黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a55e22f13d53) | 54 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 地域和事项](条文补录301.lean#L1169) · [第 3 条 · 并列工作原则逐项记录](条文补录11101.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L274) · [第 5 条 · 直接负责事项](条文补录801.lean#L371) · [第 6 条 · 结合特定情况办理](条文补录1801.lean#L181) · [第 7 条 · 层级履行核对](条文补录4701.lean#L373) · [第 8 条 · 义务](行为规范001.lean#L730) · [第 9 条 · 层级履行核对](条文补录4701.lean#L388) · [第 10 条 · 会同办理](条文补录1201.lean#L689) · [第 11 条 · 数量下限](条文补录101.lean#L644) · [第 12 条 · 义务](行为规范001.lean#L734) · [第 13 条 · 办理程度核对](条文补录2501.lean#L260) · [第 14 条 · 加强工作](条文补录1701.lean#L376) · [第 15 条 · 加强工作](条文补录1701.lean#L389) · [第 16 条 · 并列两项任务](条文补录1101.lean#L806) · [第 17 条 · 建立与健全事项](条文补录1601.lean#L818) · [第 18 条 · 加强工作](条文补录1701.lean#L402) · [第 19 条 · 层级履行核对](条文补录4701.lean#L403) · [第 20 条 · 并列原则核对](条文补录1401.lean#L351) · [第 21 条 · 组织职责核对](条文补录2801.lean#L429) · [第 22 条 · 层级履行核对](条文补录4701.lean#L418) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L831) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 26 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 27 条 · 明示途径核对](条文补录2701.lean#L233) · [第 28 条 · 层级履行核对](条文补录4701.lean#L433) · [第 29 条 · 规定要求核对](条文补录1401.lean#L364) · [第 30 条 · 层级履行核对](条文补录4701.lean#L448) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 32 条 · 并列六项任务](条文补录1101.lean#L819) · [第 33 条 · 并列两项任务](条文补录1101.lean#L832) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 35 条 · 参照事件与行动次序核对](条文补录8201.lean#L26) · [第 36 条 · 会同机构与办理环节](条文补录7501.lean#L41) · [第 37 条 · 会同机构与办理环节](条文补录7501.lean#L56) · [第 38 条 · 会同机构与办理环节](条文补录7501.lean#L71) · [第 39 条 · 制度建立和完善分项核对](条文补录7201.lean#L131) · [第 40 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 41 条 · 义务](行为规范001.lean#L738) · [第 42 条 · 义务](行为规范001.lean#L742) · [第 43 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 45 条 · 并列依据核对](条文补录2301.lean#L306) · [第 46 条 · 许可条件与方式](条文补录2101.lean#L77) · [第 48 条 · 可选事项正反记录核对](条文补录9701.lean#L252) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 50 条 · 条件下的两项义务](条文补录601.lean#L508) · [第 51 条 · 会同办理](条文补录1201.lean#L702) · [第 52 条 · 处理依据转引核对](条文补录13701.lean#L173) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L585) · [54](施行日期.lean#L1) |
+| [兰州市黄河文化保护条例](原文/兰州市黄河文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1a55e22f13d53) | 54 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L120) · [第 2 条 · 地域和事项](条文补录301.lean#L1169) · [第 3 条 · 并列工作原则逐项记录](条文补录11101.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L274) · [第 5 条 · 直接负责事项](条文补录801.lean#L371) · [第 6 条 · 结合特定情况办理](条文补录1801.lean#L181) · [第 7 条 · 层级履行核对](条文补录4701.lean#L373) · [第 8 条 · 义务](行为规范001.lean#L730) · [第 9 条 · 层级履行核对](条文补录4701.lean#L388) · [第 10 条 · 会同办理](条文补录1201.lean#L689) · [第 11 条 · 数量下限](条文补录101.lean#L644) · [第 12 条 · 义务](行为规范001.lean#L734) · [第 13 条 · 办理程度核对](条文补录2501.lean#L260) · [第 14 条 · 加强工作](条文补录1701.lean#L376) · [第 15 条 · 加强工作](条文补录1701.lean#L389) · [第 16 条 · 并列两项任务](条文补录1101.lean#L806) · [第 17 条 · 建立与健全事项](条文补录1601.lean#L818) · [第 18 条 · 加强工作](条文补录1701.lean#L402) · [第 19 条 · 层级履行核对](条文补录4701.lean#L403) · [第 20 条 · 并列原则核对](条文补录1401.lean#L351) · [第 21 条 · 组织职责核对](条文补录2801.lean#L429) · [第 22 条 · 层级履行核对](条文补录4701.lean#L418) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L831) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 26 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 27 条 · 明示途径核对](条文补录2701.lean#L233) · [第 28 条 · 层级履行核对](条文补录4701.lean#L433) · [第 29 条 · 规定要求核对](条文补录1401.lean#L364) · [第 30 条 · 层级履行核对](条文补录4701.lean#L448) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 32 条 · 并列六项任务](条文补录1101.lean#L819) · [第 33 条 · 并列两项任务](条文补录1101.lean#L832) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 35 条 · 参照事件与行动次序核对](条文补录8201.lean#L26) · [第 36 条 · 会同机构与办理环节](条文补录7501.lean#L41) · [第 37 条 · 会同机构与办理环节](条文补录7501.lean#L56) · [第 38 条 · 会同机构与办理环节](条文补录7501.lean#L71) · [第 39 条 · 制度建立和完善分项核对](条文补录7201.lean#L131) · [第 40 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 41 条 · 义务](行为规范001.lean#L738) · [第 42 条 · 义务](行为规范001.lean#L742) · [第 43 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 45 条 · 并列依据核对](条文补录2301.lean#L306) · [第 46 条 · 许可条件与方式](条文补录2101.lean#L77) · [第 47 条 · 前件合读与履行义务](条文补录15301.lean#L569) · [第 48 条 · 可选事项正反记录核对](条文补录9701.lean#L252) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 50 条 · 条件下的两项义务](条文补录601.lean#L508) · [第 51 条 · 会同办理](条文补录1201.lean#L702) · [第 52 条 · 处理依据转引核对](条文补录13701.lean#L173) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L585) · [54](施行日期.lean#L1) |
 | [兰州市黄河风情线大景区保护管理条例](原文/兰州市黄河风情线大景区保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181915044450191c4d61a6800f7) | 54 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L83) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L176) · [第 3 条 · 决定审批主体](条文补录2201.lean#L259) · [第 4 条 · 并列原则核对](条文补录1401.lean#L377) · [第 5 条 · 义务](行为规范001.lean#L749) · [第 6 条 · 分项义务](条文补录301.lean#L1197) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L207) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L301) · [第 13 条 · 并列公开核对](条文补录2301.lean#L320) · [第 14 条 · 推进职责核对](条文补录2801.lean#L442) · [第 15 条 · 义务](行为规范001.lean#L753) · [第 16 条 · 义务](行为规范001.lean#L757) · [第 17 条 · 阶段义务](条文补录501.lean#L275) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L220) · [第 19 条 · 鼓励事项](条文补录1501.lean#L306) · [第 20 条 · 义务](行为规范001.lean#L761) · [第 21 条 · 会同办理](条文补录1201.lean#L715) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 23 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 25 条 · 义务](行为规范001.lean#L765) · [第 26 条 · 义务](行为规范001.lean#L769) · [第 27 条 · 义务](行为规范001.lean#L773) · [第 28 条 · 义务](行为规范001.lean#L777) · [第 29 条 · 义务](行为规范001.lean#L781) · [第 30 条 · 条件禁令分支核对](条文补录3701.lean#L152) · [第 31 条 · 禁止行为](条文补录001.lean#L2362) · [第 32 条 · 义务](行为规范001.lean#L785) · [第 33 条 · 制度建设动作核对](条文补录7201.lean#L146) · [第 34 条 · 鼓励与支持事项](条文补录1501.lean#L320) · [第 35 条 · 义务](行为规范001.lean#L789) · [第 36 条 · 义务](行为规范001.lean#L793) · [第 37 条 · 列举前两项分别核对](条文补录6101.lean#L96) · [第 38 条 · 会同办理](条文补录1201.lean#L728) · [第 39 条 · 制定编制主体](条文补录2201.lean#L272) · [第 40 条 · 义务](行为规范001.lean#L797) · [第 41 条 · 清单义务适用](条文补录2001.lean#L153) · [第 42 条 · 义务](行为规范001.lean#L801) · [第 43 条 · 建立或设立事项](条文补录1601.lean#L844) · [第 44 条 · 义务](行为规范001.lean#L805) · [第 45 条 · 罚款区间](条文补录001.lean#L2385) · [第 46 条 · 同版引款前件](条文补录10201.lean#L30) · [第 47 条 · 罚款区间](数值规则.lean#L385) · [第 48 条 · 罚款区间](条文补录001.lean#L2398) · [第 49 条 · 罚款区间](条文补录001.lean#L2417) · [第 50 条 · 罚款区间](条文补录001.lean#L2430) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 52 条 · 另有规定援引核对](条文补录8001.lean#L191) · [第 53 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 54 条 · 施行日](条文补录001.lean#L2443) |
-| [兰州经济技术开发区条例](原文/兰州经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128073e70490a) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L68) · [第 4 条 · 义务](行为规范001.lean#L57) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 8 条 · 义务](行为规范001.lean#L61) · [第 9 条 · 并列原则核对](条文补录1401.lean#L403) · [第 10 条 · 清单职权适用](条文补录2001.lean#L167) · [第 11 条 · 义务](行为规范001.lean#L65) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L754) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L319) · [第 14 条 · 义务](行为规范001.lean#L69) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L337) · [第 17 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 18 条 · 鼓励事项](条文补录1501.lean#L348) · [第 20 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L896) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L909) · [第 25 条 · 义务](行为规范001.lean#L73) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L27) · [第 27 条 · 司法机关追究分支](条文补录1001.lean#L624) · [第 28 条 · 施行日](条文补录14201.lean#L382) |
-| [兰州高新技术产业开发区条例](原文/兰州高新技术产业开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f7795537fe) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 4 条 · 职责分工事项](条文补录801.lean#L401) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 8 条 · 分工和事项分别核对](条文补录6801.lean#L70) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L922) · [第 12 条 · 先义务后禁止分句核对](条文补录4901.lean#L63) · [第 14 条 · 条件许可行为](条文补录901.lean#L272) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L573) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L587) · [第 18 条 · 条件许可行为](条文补录901.lean#L285) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L601) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L615) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L935) · [第 22 条 · 条件义务](条文补录401.lean#L795) · [第 23 条 · 义务](行为规范001.lean#L80) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 27 条 · 义务](行为规范001.lean#L84) · [第 28 条 · 义务](行为规范001.lean#L88) · [第 29 条 · 并列行动分别核对](条文补录6001.lean#L100) · [第 30 条 · 鼓励事项](条文补录1501.lean#L362) · [第 32 条 · 规划方案核对](条文补录1401.lean#L416) · [第 33 条 · 依法履行事项核对](条文补录5501.lean#L68) · [第 34 条 · 施行日](条文补录14201.lean#L396) |
-| [连城国家级自然保护区条例](原文/连城国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec094fc4f0324) | 27 | [第 3 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 4 条 · 并列原则核对](条文补录1401.lean#L429) · [第 5 条 · 授权范围和办理记录](条文补录10901.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L416) · [第 8 条 · 义务](行为规范001.lean#L831) · [第 9 条 · 表彰奖励适用对象核对](条文补录4801.lean#L72) · [第 10 条 · 办理程度核对](条文补录2501.lean#L286) · [第 11 条 · 擅自行为限制](条文补录1301.lean#L442) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 16 条 · 义务](行为规范001.lean#L835) · [第 17 条 · 规定要求核对](条文补录1401.lean#L442) · [第 18 条 · 分句条件义务](条文补录601.lean#L521) · [第 21 条 · 罚款区间](数值规则.lean#L398) · [第 22 条 · 罚款区间](条文补录001.lean#L2469) · [第 23 条 · 罚款区间](条文补录001.lean#L2482) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L637) · [第 25 条 · 另有规定援引核对](条文补录8001.lean#L206) · [第 26 条 · 条件许可行为](条文补录901.lean#L298) · [第 27 条 · 施行日](条文补录14201.lean#L410) |
+| [兰州经济技术开发区条例](原文/兰州经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128073e70490a) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L68) · [第 4 条 · 义务](行为规范001.lean#L57) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L587) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 8 条 · 义务](行为规范001.lean#L61) · [第 9 条 · 并列原则核对](条文补录1401.lean#L403) · [第 10 条 · 清单职权适用](条文补录2001.lean#L167) · [第 11 条 · 义务](行为规范001.lean#L65) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L754) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L319) · [第 14 条 · 义务](行为规范001.lean#L69) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L337) · [第 17 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 18 条 · 鼓励事项](条文补录1501.lean#L348) · [第 20 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L896) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L909) · [第 25 条 · 义务](行为规范001.lean#L73) · [第 26 条 · 备选经办方的同案记录](条文补录12401.lean#L27) · [第 27 条 · 司法机关追究分支](条文补录1001.lean#L624) · [第 28 条 · 施行日](条文补录14201.lean#L382) |
+| [兰州高新技术产业开发区条例](原文/兰州高新技术产业开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f7795537fe) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 4 条 · 职责分工事项](条文补录801.lean#L401) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 8 条 · 分工和事项分别核对](条文补录6801.lean#L70) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L922) · [第 12 条 · 先义务后禁止分句核对](条文补录4901.lean#L63) · [第 13 条 · 前件合读与选择办理](条文补录15301.lean#L605) · [第 14 条 · 条件许可行为](条文补录901.lean#L272) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L573) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L587) · [第 18 条 · 条件许可行为](条文补录901.lean#L285) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L601) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L615) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L935) · [第 22 条 · 条件义务](条文补录401.lean#L795) · [第 23 条 · 义务](行为规范001.lean#L80) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 27 条 · 义务](行为规范001.lean#L84) · [第 28 条 · 义务](行为规范001.lean#L88) · [第 29 条 · 并列行动分别核对](条文补录6001.lean#L100) · [第 30 条 · 鼓励事项](条文补录1501.lean#L362) · [第 32 条 · 规划方案核对](条文补录1401.lean#L416) · [第 33 条 · 依法履行事项核对](条文补录5501.lean#L68) · [第 34 条 · 施行日](条文补录14201.lean#L396) |
+| [连城国家级自然保护区条例](原文/连城国家级自然保护区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec094fc4f0324) | 27 | [第 3 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 4 条 · 并列原则核对](条文补录1401.lean#L429) · [第 5 条 · 授权范围和办理记录](条文补录10901.lean#L12) · [第 6 条 · 直接负责事项](条文补录801.lean#L416) · [第 8 条 · 义务](行为规范001.lean#L831) · [第 9 条 · 表彰奖励适用对象核对](条文补录4801.lean#L72) · [第 10 条 · 办理程度核对](条文补录2501.lean#L286) · [第 11 条 · 擅自行为限制](条文补录1301.lean#L442) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 16 条 · 义务](行为规范001.lean#L835) · [第 17 条 · 规定要求核对](条文补录1401.lean#L442) · [第 18 条 · 分句条件义务](条文补录601.lean#L521) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L623) · [第 21 条 · 罚款区间](数值规则.lean#L398) · [第 22 条 · 罚款区间](条文补录001.lean#L2469) · [第 23 条 · 罚款区间](条文补录001.lean#L2482) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L637) · [第 25 条 · 另有规定援引核对](条文补录8001.lean#L206) · [第 26 条 · 条件许可行为](条文补录901.lean#L298) · [第 27 条 · 施行日](条文补录14201.lean#L410) |

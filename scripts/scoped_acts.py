@@ -133,6 +133,118 @@ def admin_select(parts):
         r=admin_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+
+# 明确写出规范对象的规定。若对象是报告、规划或程序，检查该事项本身，不推断具体负责人。
+SUBJECT_LABEL={k:'事项及完整规范内容核对·'+v for k,v in NAMES.items()}
+SUBJECT_KINDS=set(SUBJECT_LABEL.values())
+KINDS.update(SUBJECT_KINDS)
+TOPIC=re.compile(
+    r'(?:建设|管理|规划|保护|使用|治理|服务|处理|申请|审批|监督|工作|审核|制定|公开|实施|验收|选举|设置|调整|经营|核定|评估|安置|登记|'
+    r'处置|变更|活动|补偿|认定|决议|决定|办法|规定|意见|原则|方案|项目|行为|权利|财产|办法|质量|人员|考核|办理|收费|制度|程序|会议|'
+    r'任务|标准|事项|义务|申请书|合同|协议|规约|证明|报告|公告|议案|预算|草案|建议|议程|提案|措施|档案|名录|记录|目录|设施|建筑物|'
+    r'产品|道路|场所|费用|资金|价格|标志|信息|材料|文件|要求|资料|结果|内容|经营者|承包方|申请人|权利人|所有人|单位|机关|组织|企业|'
+    r'人民政府|部门|办事处|机构|委员会|代表|公民|个人|公司|当事人|负责人|企业事业单位|管理人|法人|主管部门|使用者|所有者|所有权人|受托人)$')
+NON_TOPIC=re.compile(
+    r'^(?:按照|依照|对|自|为|根据|当|有|由|如|除|从|向|经|若|按|因|受|现|从事|采取|要|建议|作为|对于|或者|属于|上述|其中|'
+    r'在|未经|未|其他|凡|并|涉及|具有|违反|有关规定|本条例所称|鼓励|支持|倡导|作出|依|不|已经|取得|视为|比照|以|通过|落实|建立|委托|'
+    r'确定|要求|证明|负责|指定|提交|报送|书面|发现|给予|通知|报告|组织实施|应|提交)|认为|须经|提出|委托|规定的.*的|依据|以前|实行.*的|'
+    r'授权|报请|告知|要求|同时|负责管理|逾期|未按|督促|申请.*的|依照|责令|指出|建议|同意|报送|未履行|审议通过的|另行|视为|未在|经批准')
+def topic_parse(q):
+    if not ordinary(q) or len(q)>215 or ADMIN_BLOCK.search(q) or DROP.search(q):return
+    if re.search(r'[；;：:，]{2}|[\[\]{}|#*_<>\x00-\x1f]|\.mark|PAGE|http|/-|-/|�|军|警|生物|处置技术|药品|刀具|爆|安防|安全设施|物种|致病|武器|涉密|病毒|防控|执法装备|防护|战备|枪|病虫|养殖|保密|急救|安检|武装|攻击|医学|预警|伤员|安全检查|干扰|消防|检验|检测',q):return
+    marks=list(WORD.finditer(q))
+    if len(marks)!=1:return
+    m=marks[0]
+    left,op,act=q[:m.start()],m[0],q[m.end():-1]
+    if op not in ('应当','必须','可以','不得','有权') or not 3<=len(act)<=174:return
+    if not 2<=len(left)<=120 or not balanced(left) or not balanced(act):return
+    context,_,topic=left.rpartition('，')
+    if context and (not topic or '，' in context or len(context)<3 or not balanced(context) or re.search('认为|通知|要求|规定.*的规定|指示|建议|依据.*决定|之一|责令|认定|委托|交由|授权|有权|需要|包括',context)):return
+    if not TOPIC.search(topic) or NON_TOPIC.search(topic) or not balanced(topic) or len(topic)>74:return
+    if re.search(r'[、,]$|只有|以下|时$|在[^《》]{1,24}(时|前|后|内)$|要求|办法规定|本条例第|所称|告知|以及由|或由|按照|申请.*的|以下.*的|下列|分别由',topic):return
+    if op=='有权' and not ADMIN_PARTY.search(topic):return
+    if act.startswith(('，','、','或','和','及','是','的',';','以及','由其','作为','不再','属于','只有','并非','无需')) or act.endswith(('的','之一','等','期间','除外','时','后','前','行为的','方可')):return
+    if re.search(r'，由|的，|，若|，则|，不|，请|，经|，其|，还|，另|，对其|，如|，有|，未|，再|，依照|，否则|，会同|，按照|，按|，以及|，各|，县|，市|，省|，乡|，申请|，应|，可|，不得|，给予|，报|，其中|，同时由|，责令|，依法追究|，属于|，及时|，符合|，在|，向|，导致|，视为|，具体|不履行|未按|未经|擅自|追究|处罚|责令|不承担|予以免|要求.*提交|拒不|无正当理由|不符合|另有|选举产生的',act):return
+    mode=OPS[op]
+    return SUBJECT_LABEL[mode],mode,context,topic,op,'',act
+
+def topic_select(parts):
+    for part in parts:
+        q=part.split('　',1)[1]
+        r=topic_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
+# 定位整句或分号前的完整分句。只抽取一个主规范词，不将附属条件中的词当作主句。
+from consequence_checks import SKIP, EXTRA, FILTER
+LEAD_LABEL={m:'前件合读与'+v for m,v in NAMES.items()}
+LEAD_KINDS=set(LEAD_LABEL.values())
+KINDS.update(LEAD_KINDS)
+TECHNICAL=re.compile(
+    r'["\\/#*|<>\x00-\x1f\ue000-\uf8ff{}\[\]]|http|PAGE|�|武器|枪|弹药|作战|军用|军队|武装|国防|兵器|爆|战备|防空|射击|反恐|'
+    r'监控|安防|搜查|侦查|侦察|安全防范|安检|警报|警戒|攻击|侵入|漏洞|口令|密码|拦截|网络安全|涉密|技防|'
+    r'毒|病原|生物技术|基因|病毒|疫苗|疫病|传染|免疫|菌|血液|细胞|取样|采样|样本|检疫|防疫|药剂|饲养|屠宰|'
+    r'有害生物|繁育|育种|种质|试验|实验室|诊疗技术|诊断|处方|用药|救治|临床|操作方法|操作规程|武力|暴力|'
+    r'配备.*设备|安全防护|安全警示|标本|有害物种|菌种|动植物检|生物制|生物安|繁殖|遗传|繁育|种畜|种禽|养殖技术|动物病|易燃|易制|危险化学|化学品|易爆|危化|设备安装|排查隐患|防盗|布防|布控|执法装备|应急处置|隔离|隐私|安全技术|急救|'
+    r'安全检查|消防器材|消防设施|防护设备|监视|设卡|防范系统|警示系统|技术设备|特种装备|民防|预警系统|避难场所|安全设施|技术防范|杀灭|防治技术|医疗技术|疾病防治|防控技术')
+def plain_clause(q):
+    return (7<=len(q)<=390 and balanced(q) and
+            not any(rx.search(q) for rx in (TECHNICAL,SKIP,FILTER,EXTRA)))
+
+def lead_pieces(text):
+    # 不跨越句号或分号，不从列举项中抽取没有引导语的片段。
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for v in body.split('。')[:-1]:
+        v=v.lstrip('\\\ue004')
+        left,sep,_=v.partition('；')
+        q=left+(sep or '。')
+        if body.count(q)!=1 or not plain_clause(q):continue
+        if re.search(r'[：:;]|[（(][一二三四五六七八九十0-9]+[)）]|^第.+[项章节]|下列|下述|如下|以下各项',q):continue
+        if re.match(r'^(?:或|且|其中|但|并|另|此外|还|以上|前款|前项|前述|上述|对此|为此|该|其(?!他)|同时|后者|相应的|这些|这类|除此|本款|本项|又|以及)',q):continue
+        yield q
+
+LEAD_BLOCK=re.compile(
+    r'是否|不应当|不可以|不得不|可以不|不必|不需要|无须|另有|另行规定的除外|不得已|不得以外|未履行|不履行|未按照|未依法|'
+    r'不承担|免于|免予|不予|但|不适用|除非|除外|不受|无需|不属于|上述|前述|前条|前款|本款|所称|是指|有权利|规定应当|认为应当|'
+    r'明知|应当知道|告知.*应当|应当或者|依法应当|未按规定|违反.*规定|应当承担的|必须具备的|应当.*的，.*(给予|依法|责令|处以)|'
+    r'禁止性|禁止的|不享有|以外的，|未能|以.*为由拒绝|可以免|不能|方可|应当由.*的，|具有.*权利的|不符合.*的，|'
+    r'构成犯罪|罚款|处罚|处分|依法追究|刑事|依法责令|法律责任|清单所列|可以.*的情形')
+LEAD_PREFIX=re.compile(
+    r'提出|拒绝|接到.*通知要求|申请.*许可后才|发生.*行为时应|是否|知道|建议|履行.*的义务|指出|提醒|督促.*企业|告知|'
+    r'未依|所列|建议|表明|有证据证明|认为|说明|要求.{1,45}$|指定|承诺|转告|明确指出|宣告|认定|规定为|包括|符合.*规定应|列为|'
+    r'下列|前项|依法禁止|违反|指示|依据.*条.*的规定，.*规定')
+def lead_parse(q):
+    if not plain_clause(q) or q[-1] not in '。；' or LEAD_BLOCK.search(q):return
+    marks=list(WORD.finditer(q))
+    if len(marks)!=1:return
+    m=marks[0]
+    pre,op,act=q[:m.start()],m[0],q[m.end():-1]
+    if op not in ('应当','必须','可以','有权','不得'):return
+    if not 2<=len(pre)<=172 or not 2<=len(act)<=216 or not balanced(pre) or not balanced(act):return
+    if LEAD_PREFIX.search(pre) or pre.startswith(('除','不','能','未','对未','为防止','没有','无权','对不','凡不','原','如果没有')):return
+    if pre.endswith(('不','未','无','或者','或','且','和','及','能','的规定','是','由','与','的行为','须','有','持','身','被','享','包括','非','其','类','的情形','说明','为','的事项','确定','按照','谓','在','涉及','并','凡','属','适用','标明','可','指','了','属于','的','对于','时','可由','，但','对','将','而','以','所','明','报','对其','的内容','下','的范围','之一','告知','如','经','通过','提出','规定','要','和其他','明知','关于','告','让','证明','依法应','的权利','特别是','知道','才','受','的义务')):return
+    if act.startswith(('的','、','和','或','，','属于','是指','权','性','按照前','不予','由其','当','享有的','在内','之前','为其所','之一','承担的','并且','以及','需由')):return
+    if act.endswith(('的','之前','之后','时','情形','情况下','之一','以外','前','后','等','期间','规定的行为','之日起','的事项','的范围','以上的','不包括','或','以及','和')):return
+    if re.search(r'的，|才可|，其|，经|，由|，未|，如|，另|，若|，可|，否则|，则|，也|，在.*(后|时|前)，|，按.*规定的|，其他|，还|，如有|，有|，发生|，对.*的，|，市|，县|，区|，省|，不|，现|，并由|，该|，有关|，依照前|，相关|，任何|，当事人|，各级|，是|，除|，上级|，本|，根据.*需要，|，对其|，应|，因|，确需|，并可|时，|后，|前，|，方|，其中|，一律|，视为|，仍|，且由|，可以|，再由',act):return
+    if op=='有权' and (not ADMIN_PARTY.search(pre) or act.startswith(('属','利','证','人','机关','组织','部门','使用的','单位'))):return
+    # 以整段前件及其末尾的明示主体为依据。前件以逗号结束时，不从中猜测主语。
+    context,_,party=pre.rpartition('，')
+    if not balanced(context) or not balanced(party):return
+    if party and (len(party)<2 or party in ('同时','原则上','一般','此时','依法','还应','通常','均应','方才','按规定','也就','并且','仍然')):return
+    if context and len(context)<2:return
+    if not party and not context:return
+    qual=''
+    z=MANNER.match(act)
+    if z and z[0] not in ('统一','严格','公开','合理','主动','书面','自行','直接','独立','全面') and len(act)-z.end()>=3 and act[z.end()] not in '，、和及的或者与':
+        qual=z[0]
+        act=act[z.end():]
+    mode=OPS[op]
+    return LEAD_LABEL[mode],mode,context,party,op,qual,act
+
+def lead_select(text):
+    for q in lead_pieces(text):
+        r=lead_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ScopedActs
 
 /- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
@@ -145,8 +257,16 @@ open LocalLaw.ScopedActs
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,context,party,op,qual,act=admin_parse(quote) if kind in ADMIN_KINDS else parse(quote)
-    assert typ==kind and (context+'，' if context else '')+party+op+qual+act+'。'==quote
+    if kind in LEAD_KINDS:
+        typ,mode,context,party,op,qual,act=lead_parse(quote)
+    elif kind in SUBJECT_KINDS:
+        typ,mode,context,party,op,qual,act=topic_parse(quote)
+    else:
+        typ,mode,context,party,op,qual,act=admin_parse(quote) if kind in ADMIN_KINDS else parse(quote)
+    assert typ==kind and (context+'，' if context else '')+party+op+qual+act+quote[-1]==quote and quote[-1] in '。；'
+    if kind in LEAD_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
+        context=(context+'，' if context else '')+party
+        party='本分句依上下文确定的适用主体'
     yes,no=ANS[mode]
     a,b=(no,'pending') if qual else (yes,yes)
     return f'''def check_{tag} : Rule :=

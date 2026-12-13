@@ -1,0 +1,17 @@
+{
+  "title": "南京市动物重大疫病免疫条例",
+  "authority": "南京市人民代表大会常务委员会",
+  "version": "索引公布日 2007-12-22",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e83b512775",
+  "total": 39,
+  "articles": [
+    {
+      "number": 39,
+      "part": "施行日期",
+      "rule": "用年月日编码表示原文施行起点",
+      "claim": "施行日计入本条所定期间，闰年二月末日早于该期间",
+      "theorem": "LocalLaw.«江苏省».«南京市».«南京市动物重大疫病免疫条例».commencementBoundary",
+      "text": "第三十九条　本条例自2008年3月1日起施行。"
+    }
+  ]
+}

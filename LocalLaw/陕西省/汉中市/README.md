@@ -2,7 +2,7 @@
 
 [返回陕西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **13 件**。其中 13 件合计 **549 条**，0 件条数待核。已开始 13 件，含 474 条规则和 13 条施行日。
+候选 **13 件**。其中 13 件合计 **549 条**，0 件条数待核。已开始 13 件，含 506 条规则和 13 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,98 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [汉中市农村供水用水条例](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd681af453914)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第三条　本条例所称农村供水，是指向城市建成区以外的镇人民政府、街道办事处、村庄供应生活生产用水（不包括灌溉用水）的活动。
+> 农村供水工程包括集中式供水工程和分散式供水工程。
+
+[第 3 条 · 农村供水定义 · 查看 Lean 形式化](汉中市农村供水用水条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村供水定义。城市建成区以外向规定对象供应生活或生产用水，且排除灌溉用水。 -/
+def ruralWaterSupply (outsideBuiltArea eligibleRecipient domesticOrProduction irrigation : Bool) : Bool :=
+  outsideBuiltArea && eligibleRecipient && domesticOrProduction && !irrigation
+
+theorem eligibleDomesticSupplyQualifies : ruralWaterSupply true true true false = true := by decide
+
+example : ruralWaterSupply true true true false = true := eligibleDomesticSupplyQualifies
+example : ruralWaterSupply true true true true = false := by decide
+```
+
+</details>
+
+> 第九条　农村供水工程建设以政府投资为主，鼓励社会资本和受益群众投资、投劳、捐资建设农村供水工程。农村集中式供水工程入户设施，由用水户筹资建设、维护管理。
+
+[第 9 条 · 集中供水工程入户设施 · 查看 Lean 形式化](汉中市农村供水用水条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集中供水工程入户设施。农村集中式供水工程入户设施由用水户筹资建设、维护管理。 -/
+def householdFacilityUserDuty (ruralCentralized householdFacility : Bool) : Bool :=
+  ruralCentralized && householdFacility
+
+theorem centralizedHouseholdFacilityUserDuty : householdFacilityUserDuty true true = true := by decide
+
+example : householdFacilityUserDuty true true = true := centralizedHouseholdFacilityUserDuty
+example : householdFacilityUserDuty true false = false := by decide
+```
+
+</details>
+
+> 第十七条　市、县（区）人民政府水行政主管部门应当按照国家和省、市有关规定，划定农村供水工程保护范围。
+> 在农村供水工程保护范围内，禁止下列活动：
+> （一）修建建筑物、构筑物；
+> （二）开沟挖渠、挖沙取土、采石、爆破；
+> （三）打桩、顶进作业；
+> （四）其他影响供水工程运行和危害供水工程安全的活动。
+
+[第 17 条 · 保护范围划定职责 · 查看 Lean 形式化](汉中市农村供水用水条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护范围划定职责。市、县（区）人民政府水行政主管部门依法划定农村供水工程保护范围。 -/
+def delineationResponsibility (cityAuthority countyAuthority ruralSupplyProject : Bool) : Bool :=
+  (cityAuthority || countyAuthority) && ruralSupplyProject
+
+theorem countyWaterAuthorityDelineates : delineationResponsibility false true true = true := by decide
+
+example : delineationResponsibility false true true = true := countyWaterAuthorityDelineates
+example : delineationResponsibility false false true = false := by decide
+```
+
+</details>
+
+> 第三十八条　本条例中下列用语的含义：
+> （一）集中式供水工程，是指从水源集中取水，经必要的净化消毒后，通过配水管网输送到用户或集中供水点的供水工程，供水人口大于等于100人；
+> （二）分散式供水工程，是指使用和采用简易设施及工具直接从水源取水，或者供水人口100人以下的供水工程。
+
+[第 38 条 · 集中式工程人口条件 · 查看 Lean 形式化](汉中市农村供水用水条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集中式工程人口条件。集中式供水工程的供水人口门槛为至少一百人。 -/
+def centralSupplyPopulationThreshold (population : Nat) : Bool :=
+  decide (100 ≤ population)
+
+theorem hundredMeetsPopulationThreshold : centralSupplyPopulationThreshold 100 = true := by decide
+
+example : centralSupplyPopulationThreshold 100 = true := hundredMeetsPopulationThreshold
+example : centralSupplyPopulationThreshold 99 = false := by decide
+```
+
+</details>
 
 ### [汉中市地方立法条例](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191925875743d89)
 
@@ -39,6 +131,346 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+### [汉中市张骞墓保护条例](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fd6813e2c4c68)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第三条　张骞墓的保护与管理应当贯彻保护为主、抢救第一、合理利用、加强管理的方针，正确处理文物保护与当地社会经济发展、人民群众生产生活的关系。
+
+[第 3 条 · 保护管理方针 · 查看 Lean 形式化](汉中市张骞墓保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护管理方针。保护与管理贯彻保护为主、抢救第一、合理利用和加强管理的方针。 -/
+def tombManagementPrinciples (prioritizesProtection rescueFirst reasonableUse strongerManagement : Bool) : Bool :=
+  prioritizesProtection && rescueFirst && reasonableUse && strongerManagement
+
+theorem fourManagementPrinciplesSatisfied : tombManagementPrinciples true true true true = true := by decide
+
+example : tombManagementPrinciples true true true true = true := fourManagementPrinciplesSatisfied
+example : tombManagementPrinciples true false true true = false := by decide
+```
+
+</details>
+
+> 第九条　张骞墓的保护对象包括：
+> （一）张骞墓本体；
+> （二）附属文物：
+> （1）石兽两尊；
+> （2）汉博望侯张公骞墓碑；
+> （3）汉博望侯墓碑记碑；
+> （4）后裔碑；
+> （5）增修汉博望侯张公墓道碑记碑。
+> （三）张骞墓保护管理机构收藏、保管、登记的文物藏品和重要资料；
+> （四）张骞墓保护范围内的古树名木及其生存的生态环境；
+> （五）保护范围和建设控制地带内与张骞墓有关的其他具有历史、艺术、科学价值的文物。
+
+[第 9 条 · 第四项古树名木及生存环境 · 查看 Lean 形式化](汉中市张骞墓保护条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项古树名木及生存环境。保护范围内的古树名木及其生存的生态环境属于保护对象。 -/
+def treeRelatedProtection (withinArea ancientOrNotableTree associatedHabitat : Bool) : Bool :=
+  withinArea && (ancientOrNotableTree || associatedHabitat)
+
+theorem ancientTreeWithinAreaProtected : treeRelatedProtection true true false = true := by decide
+
+example : treeRelatedProtection true true false = true := ancientTreeWithinAreaProtected
+example : treeRelatedProtection false true false = false := by decide
+```
+
+</details>
+
+> 第十条　除法律法规另有规定外，张骞墓保护范围内禁止下列行为：
+> （一）在文物及其保护设施上张贴、涂写、刻划、攀登、踩踏；
+> （二）排放污水、挖沙取土取石、修建坟墓、倾倒垃圾和其他可能损害文物安全的行为；
+> （三）存放易燃、易爆等危险物品；
+> （四）设置户外广告设施，修建人造景点和其他与张骞墓保护无关的工程。
+
+[第 10 条 · 第四项户外广告设施 · 查看 Lean 形式化](汉中市张骞墓保护条例.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项户外广告设施。除法律法规另有规定外，保护范围内禁止设置户外广告设施。 -/
+def outdoorAdvertisementProhibited (insideProtectionArea installsAdvertising statutoryException : Bool) : Bool :=
+  insideProtectionArea && installsAdvertising && !statutoryException
+
+theorem advertisingInAreaProhibitedByDefault : outdoorAdvertisementProhibited true true false = true := by decide
+
+example : outdoorAdvertisementProhibited true true false = true := advertisingInAreaProhibitedByDefault
+example : outdoorAdvertisementProhibited true true true = false := by decide
+```
+
+</details>
+
+> 第十一条　在张骞墓保护范围内，不得进行与文物保护无关的其他建设工程或者爆破、钻探、挖掘等作业。因特殊情况需要进行下列工程或者作业的，应当制定文物保护工程方案，依照法定程序和权限报请批准，并保证张骞墓保护对象的安全。
+> （一）新建、改建、扩建张骞墓保护设施的；
+> （二）实施修缮、保养文物工程的；
+> （三）铺设通信、供电、供水、供气、排污管线的；
+> （四）设置防火、防雷、防盗设施和修建防洪工程的；
+> （五）实施环境整治工程的；
+> （六）其他有关张骞墓保护的建设工程。
+
+[第 11 条 · 特殊工程报批程序 · 查看 Lean 形式化](汉中市张骞墓保护条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特殊工程报批程序。在保护范围内因特殊情况需要实施列举工程时，应制定文物保护工程方案、依法报批并保证保护对象安全。 -/
+def specialProjectProcedureSatisfied (protectionPlan lawfulApproval protectsObjects : Bool) : Bool :=
+  protectionPlan && lawfulApproval && protectsObjects
+
+theorem planWithoutApprovalInsufficient : specialProjectProcedureSatisfied true false true = false := by decide
+
+example : specialProjectProcedureSatisfied true false true = false := planWithoutApprovalInsufficient
+example : specialProjectProcedureSatisfied true true true = true := by decide
+```
+
+</details>
+
+> 第十四条　张骞墓保护范围内的古树名木应当造册登记，按照保护规划进行抚育管理和保护，禁止砍伐、损毁、擅自移植以及法律法规规定的其他损害行为，禁止破坏古树名木及其生存的生态环境。
+
+[第 14 条 · 古树名木造册登记 · 查看 Lean 形式化](汉中市张骞墓保护条例.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 古树名木造册登记。保护范围内的古树名木应当造册登记。 -/
+def treeRegistrationRequired (inProtectionArea ancientOrNotable : Bool) : Bool :=
+  inProtectionArea && ancientOrNotable
+
+theorem protectedAncientTreeRequiresRegistration : treeRegistrationRequired true true = true := by decide
+
+example : treeRegistrationRequired true true = true := protectedAncientTreeRequiresRegistration
+example : treeRegistrationRequired false true = false := by decide
+```
+
+</details>
+
+### [汉中市机动车停车场管理条例](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d7333eeb212bf)
+
+索引公布日 2023-12-29，施行日 2024-03-01。
+
+> 第二条　本市行政区域内停车场的规划、建设、使用，以及停车管理、停车服务适用本条例。
+> 公共交通、道路客货运输车辆、危险化学品运输车辆等停车场的规划、建设、管理，适用国家和本省、市其他有关规定。
+
+[第 2 条 · 普通停车场适用范围 · 查看 Lean 形式化](汉中市机动车停车场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 普通停车场适用范围。本市行政区域内普通停车场的规划、建设、使用及停车管理、服务适用本条例，专用类别按相关规定处理。 -/
+def ordinaryParkingScope (inCity listedActivity specialCategory : Bool) : Bool :=
+  inCity && listedActivity && !specialCategory
+
+theorem localOrdinaryParkingInScope : ordinaryParkingScope true true false = true := by decide
+
+example : ordinaryParkingScope true true false = true := localOrdinaryParkingInScope
+example : ordinaryParkingScope true true true = false := by decide
+```
+
+</details>
+
+> 第九条　加强文明停车宣传教育，倡导规范停车，鼓励开展维护停车秩序等志愿活动。
+
+[第 9 条 · 文明停车志愿活动 · 查看 Lean 形式化](汉中市机动车停车场管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文明停车志愿活动。鼓励开展维护停车秩序等志愿活动。 -/
+def encouragedParkingActivity (voluntary maintainsOrder : Bool) : Bool :=
+  voluntary && maintainsOrder
+
+theorem voluntaryOrderMaintenanceEncouraged : encouragedParkingActivity true true = true := by decide
+
+example : encouragedParkingActivity true true = true := voluntaryOrderMaintenanceEncouraged
+example : encouragedParkingActivity false true = false := by decide
+```
+
+</details>
+
+> 第十七条　城市道路规划红线外与建筑物外缘之间的开放式场地可以按照相关规定设置停车场，属于城市公共空间的，由城市管理部门会同公安机关交通管理、自然资源、消防救援等部门统一施划管理。
+
+[第 17 条 · 城市公共空间停车场施划 · 查看 Lean 形式化](汉中市机动车停车场管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市公共空间停车场施划。位于城市道路规划红线外与建筑物外缘之间的开放式场地，属于城市公共空间时由城市管理部门会同有关部门统一施划管理。 -/
+def jointParkingDelineation (betweenBoundaries openSite publicSpace : Bool) : Bool :=
+  betweenBoundaries && openSite && publicSpace
+
+theorem publicOpenSiteJointlyDelineated : jointParkingDelineation true true true = true := by decide
+
+example : jointParkingDelineation true true true = true := publicOpenSiteJointlyDelineated
+example : jointParkingDelineation true true false = false := by decide
+```
+
+</details>
+
+> 第四十一条　违反本条例第三十一条、第三十三条关于机动车停放、临时停车规定的，公安机关交通管理部门可以指出违法行为，并予以口头警告，令其立即驶离。
+> 驾驶人不在现场或者虽在现场但拒绝立即驶离，妨碍其他车辆、行人通行的，由公安机关交通管理部门按照有关法律、法规进行处罚。
+
+[第 41 条 · 妨碍通行时处罚 · 查看 Lean 形式化](汉中市机动车停车场管理条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 妨碍通行时处罚。违反指定停放规定，驾驶人不在现场或拒绝立即驶离，并妨碍通行的，由公安机关交通管理部门依法处罚。 -/
+def parkingPenaltyConditions (violation present refusesDeparture obstructsPassage : Bool) : Bool :=
+  violation && (!present || refusesDeparture) && obstructsPassage
+
+theorem absentDriverObstructionMeetsConditions : parkingPenaltyConditions true false false true = true := by decide
+
+example : parkingPenaltyConditions true false false true = true := absentDriverObstructionMeetsConditions
+example : parkingPenaltyConditions true false false false = false := by decide
+```
+
+</details>
+
+### [汉中市电动车管理条例](https://flk.npc.gov.cn/detail?id=ff80818186024faf01860b14d4323b03)
+
+索引公布日 2022-11-14，施行日 2023-03-01。
+
+> 第一条　为了规范电动车管理，维护道路交通秩序，预防和减少交通事故，保护公民人身和财产安全，根据《中华人民共和国道路交通安全法》《中华人民共和国产品质量法》《中华人民共和国道路交通安全法实施条例》《陕西省实施\<中华人民共和国道路交通安全法\>办法》等法律法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](汉中市电动车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。将预防和减少交通事故列入立法目的。 -/
+def servesAccidentPreventionGoal (preventsAccidents reducesAccidents : Bool) : Bool :=
+  preventsAccidents || reducesAccidents
+
+theorem preventionServesGoal : servesAccidentPreventionGoal true false = true := by decide
+
+example : servesAccidentPreventionGoal true false = true := preventionServesGoal
+example : servesAccidentPreventionGoal false false = false := by decide
+```
+
+</details>
+
+> 第十四条　驾驶电动自行车、非国标电动自行车（互联网租赁电动自行车除外）上路行驶，应当携带行驶证；驾驶其他电动车上道路行驶，应当携带行驶证、驾驶证。
+
+[第 14 条 · 其他电动车上路证件 · 查看 Lean 形式化](汉中市电动车管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他电动车上路证件。驾驶其他电动车上道路须同时携带行驶证和驾驶证。 -/
+def otherVehicleDocuments (vehiclePermit driverLicense : Bool) : Bool :=
+  vehiclePermit && driverLicense
+
+theorem vehiclePermitAloneInsufficient : otherVehicleDocuments true false = false := by decide
+
+example : otherVehicleDocuments true false = false := vehiclePermitAloneInsufficient
+example : otherVehicleDocuments true true = true := by decide
+```
+
+</details>
+
+> 第十五条　驾驶电动车上道路行驶时，应当遵守下列道路通行规定：
+> （一）在指定位置悬挂号牌并保持清晰、完整，不得故意遮挡、污损，不得转借、涂改，不得伪造、变造或者使用其他电动车的号牌、行驶证;
+> （二）遵守交通信号灯、交通标志、交通标线，服从交通警察指挥；
+> （三）遵守通行路段、通行时间的管理规定；
+> （四）保持制动器、后视镜、夜间照明灯、反光装置等安全设施性能状况良好；
+> （五）转弯时让直行车辆和行人优先通行；
+> （六）转弯时，应当开启转向灯，没有转向灯的，应当在确保安全的前提下转弯；遇有雾、霾、雨等低能见度或者夜间行驶，应当开启照明装置；
+> （七）行经人行横道时减速慢行，遇行人正在通过人行横道的，停车让行；
+> （八）电动自行车、非国标电动自行车应当在非机动车道行驶，在没有划设非机动车道的道路上应当靠车行道的右侧行驶。电动三轮车、电动四轮车应当在最右侧机动车道行驶；
+> （九）因非机动车道被占用无法在本车道内行驶的电动自行车,可以在受阻的路段借用相邻的机动车道行驶，并在驶过被占用路段后迅速驶回非机动车道；
+> （十）电动自行车、非国标电动自行车在非机动车道内行驶时速不得超过十五公里，其他电动车按限速标志、标线行驶；
+> （十一）法律、法规关于机动车、非机动车道路通行的其他规定。
+
+[第 15 条 · 第十项非机动车道电动自行车限速 · 查看 Lean 形式化](汉中市电动车管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十项非机动车道电动自行车限速。电动自行车和非国标电动自行车在非机动车道内时速不得超过十五公里。 -/
+def cycleLaneSpeedAllowed (kmPerHour : Nat) : Bool :=
+  decide (kmPerHour ≤ 15)
+
+theorem fifteenPermitted : cycleLaneSpeedAllowed 15 = true := by decide
+
+example : cycleLaneSpeedAllowed 15 = true := fifteenPermitted
+example : cycleLaneSpeedAllowed 16 = false := by decide
+```
+
+</details>
+
+> 第十六条　驾驶电动车禁止下列行为：
+> （一）逆向行驶;
+> （二）从事载客营运；
+> （三）手中持物、单手扶持行驶或者使用电子设备等影响安全驾驶的行为；
+> （四）醉酒驾驶电动自行车，饮酒后驾驶其他电动车；
+> （五）服用国家管制的精神药品或者麻醉药品后驾驶电动车；
+> （六）驾驶拼装、改装的或者加装影响行驶安全装置的电动车；
+> （七）驾驶时扶身并行或者互相追逐、竞驶、竞技、驾驶表演等危害道路交通安全行为；
+> （八）法律、法规禁止的其他行为。
+
+[第 16 条 · 第一项和第二项 · 查看 Lean 形式化](汉中市电动车管理条例.lean#L61)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项和第二项。禁止逆向行驶或从事载客营运。 -/
+def listedDrivingProhibition (wrongWay passengerBusiness : Bool) : Bool :=
+  wrongWay || passengerBusiness
+
+theorem passengerBusinessProhibited : listedDrivingProhibition false true = true := by decide
+
+example : listedDrivingProhibition false true = true := passengerBusinessProhibited
+example : listedDrivingProhibition false false = false := by decide
+```
+
+</details>
+
+> 第二十条　电动车停放、充电时，不得有下列行为：
+> （一）在民用建筑的公共门厅、疏散通道、楼梯间、安全出口等公共区域停放或者充电；
+> （二）违反消防安全规定在居家、宿舍、办公楼内等非集中充电的室内场所为电动车充电;
+> （三）违反用电安全要求，私拉电线和插座充电；
+> （四）圈占、遮挡消火栓或者占用防火间距；
+> （五）占用、堵塞、封闭消防通道、疏散通道、安全出口、消防车通道等专用通道；
+> （六）其他违反消防安全规定的行为。
+> 违反前款规定的，由公安机关或者消防救援机构按照各自职责依法予以查处。
+
+[第 20 条 · 查处机关 · 查看 Lean 形式化](汉中市电动车管理条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 查处机关。公安机关和消防救援机构按各自职责查处违反本条的行为。 -/
+def parkingChargingEnforcement (police fireRescue withinDuties violation : Bool) : Bool :=
+  (police || fireRescue) && withinDuties && violation
+
+theorem policeWithinDutiesEnforces : parkingChargingEnforcement true false true true = true := by decide
+
+example : parkingChargingEnforcement true false true true = true := policeWithinDutiesEnforces
+example : parkingChargingEnforcement true false false true = false := by decide
 ```
 
 </details>
@@ -74,16 +506,16 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [汉中市农村供水用水条例](原文/汉中市农村供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd681af453914) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [3](汉中市农村供水用水条例.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 村居委员会职责](条文补录701.lean#L14) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L26) · [第 8 条 · 结合关系核对](条文补录2701.lean#L25) · [9](汉中市农村供水用水条例.lean#L25) · [第 10 条 · 条件义务](条文补录401.lean#L54) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 12 条 · 分句条件义务](条文补录601.lean#L40) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 14 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 15 条 · 鼓励事项](条文补录1501.lean#L26) · [第 16 条 · 并列两项任务](条文补录1101.lean#L39) · [17](汉中市农村供水用水条例.lean#L38) · [第 18 条 · 禁止](行为规范001.lean#L50) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 20 条 · 加强工作](条文补录1701.lean#L25) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 22 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 23 条 · 普遍禁止](条文补录701.lean#L27) · [第 24 条 · 义务](行为规范001.lean#L54) · [第 25 条 · 全部条件](条文补录001.lean#L236) · [第 26 条 · 分项义务](条文补录301.lean#L112) · [第 27 条 · 分项义务](条文补录301.lean#L134) · [第 28 条 · 期限余量](数值规则.lean#L54) · [第 29 条 · 提前量](条文补录101.lean#L24) · [第 30 条 · 义务](行为规范001.lean#L58) · [第 31 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 32 条 · 立即办理](条文补录1201.lean#L52) · [第 33 条 · 罚款区间](条文补录001.lean#L256) · [第 34 条 · 罚款区间](条文补录001.lean#L269) · [第 35 条 · 罚款区间](条文补录001.lean#L286) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 37 条 · 法律法规转致](条文补录1001.lean#L39) · [38](汉中市农村供水用水条例.lean#L56) · [第 39 条 · 施行日](条文补录14201.lean#L28) |
 | [汉中市地方立法条例](原文/汉中市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191925875743d89) | 82 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 7 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 8 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 11 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 13 条 · 邀请职责核对](条文补录2801.lean#L26) · [第 14 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 15 条 · 派员职责核对](条文补录2801.lean#L39) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 17 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 18 条 · 报告报送要求](条文补录2401.lean#L11) · [第 19 条 · 议程及表决前阶段核对](条文补录5101.lean#L40) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 21 条 · 过半数](条文补录101.lean#L35) · [第 22 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L67) · [第 24 条 · 月数提前量核对](条文补录3201.lean#L26) · [第 25 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 27 条 · 可选行为记录](条文补录9901.lean#L12) · [第 28 条 · 派员职责核对](条文补录2801.lean#L52) · [第 29 条 · 可选办理方式](条文补录3101.lean#L54) · [第 30 条 · 条件义务](条文补录401.lean#L80) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 32 条 · 阶段义务](条文补录501.lean#L28) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L12) · [34](汉中市地方立法条例.lean#L13) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 36 条 · 可选事项正反记录核对](条文补录9701.lean#L52) · [第 37 条 · 议程及表决前阶段核对](条文补录5101.lean#L68) · [第 38 条 · 过半数](条文补录101.lean#L48) · [第 39 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 40 条 · 可选办理方式](条文补录3101.lean#L68) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 42 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 43 条 · 决定审批主体](条文补录2201.lean#L38) · [第 44 条 · 过半数](条文补录101.lean#L63) · [第 46 条 · 条件义务](条文补录401.lean#L93) · [第 47 条 · 可选申请及提议](条文补录3101.lean#L82) · [第 48 条 · 及时办理](条文补录1201.lean#L65) · [第 49 条 · 及时办理](条文补录1201.lean#L78) · [第 50 条 · 制定编制主体](条文补录2201.lean#L51) · [第 51 条 · 阶段义务](条文补录501.lean#L41) · [第 52 条 · 并列行为核对](条文补录2301.lean#L12) · [第 53 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 55 条 · 数量下限](条文补录101.lean#L76) · [第 56 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 57 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 58 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 59 条 · 条件义务](条文补录401.lean#L106) · [第 60 条 · 义务](行为规范001.lean#L65) · [第 61 条 · 阶段义务](条文补录501.lean#L54) · [第 62 条 · 义务](行为规范001.lean#L69) · [第 63 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 64 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 65 条 · 义务](行为规范001.lean#L73) · [第 66 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 67 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 68 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 69 条 · 及时办理](条文补录1201.lean#L91) · [第 73 条 · 所列场合的承办核对](条文补录10601.lean#L12) · [第 74 条 · 过半数](条文补录101.lean#L88) · [第 75 条 · 任一情形](条文补录001.lean#L304) · [第 76 条 · 日数余量](条文补录001.lean#L321) · [第 77 条 · 日数余量](条文补录001.lean#L334) · [第 78 条 · 条件与行为同案核对](条文补录14802.lean#L11) · [第 79 条 · 条件许可行为](条文补录901.lean#L38) · [第 80 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 81 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 82 条 · 施行日](条文补录14201.lean#L42) |
-| [汉中市住宅小区物业服务监督条例](原文/汉中市住宅小区物业服务监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197e93a0986207e) | 60 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 6 条 · 条件许可行为](条文补录901.lean#L12) · [第 7 条 · 加强工作](条文补录1701.lean#L12) · [第 8 条 · 分项义务](条文补录301.lean#L30) · [第 10 条 · 分项义务](条文补录301.lean#L53) · [第 11 条 · 义务](行为规范001.lean#L27) · [第 12 条 · 义务](行为规范001.lean#L31) · [第 13 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 14 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 15 条 · 分项义务](条文补录301.lean#L72) · [第 16 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 17 条 · 期限余量](数值规则.lean#L11) · [第 18 条 · 及时办理](条文补录1201.lean#L13) · [第 19 条 · 政策表述与资格](条文补录1901.lean#L13) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 22 条 · 并列义务](条文补录401.lean#L15) · [第 23 条 · 适用语境与选择办理](条文补录14601.lean#L11) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 25 条 · 条件下的义务与禁止](条文补录601.lean#L14) · [第 26 条 · 条件义务](条文补录401.lean#L28) · [第 27 条 · 义务](行为规范001.lean#L35) · [第 28 条 · 条件与规范方向核对](条文补录14801.lean#L11) · [第 30 条 · 分项禁止](条文补录301.lean#L92) · [第 31 条 · 并列原则核对](条文补录1401.lean#L13) · [第 32 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 33 条 · 制定编制主体](条文补录2201.lean#L12) · [第 35 条 · 及时办理](条文补录1201.lean#L26) · [第 37 条 · 在字限定与同案行为核对](条文补录8101.lean#L11) · [第 38 条 · 决定审批主体](条文补录2201.lean#L25) · [第 39 条 · 阶段义务](条文补录501.lean#L15) · [第 40 条 · 会同办理](条文补录1201.lean#L39) · [第 41 条 · 义务](行为规范001.lean#L39) · [第 42 条 · 义务](行为规范001.lean#L43) · [第 43 条 · 鼓励事项](条文补录1501.lean#L12) · [第 44 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 45 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 46 条 · 条件义务](条文补录401.lean#L41) · [第 47 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 48 条 · 按项核对可选方式](条文补录9301.lean#L29) · [第 49 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 50 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 51 条 · 层级权限核对](条文补录4701.lean#L13) · [第 52 条 · 罚款区间](条文补录001.lean#L14) · [第 53 条 · 限期指令核对](条文补录2601.lean#L12) · [第 54 条 · 罚款区间](条文补录001.lean#L27) · [第 55 条 · 罚款区间](条文补录001.lean#L40) · [第 56 条 · 罚款上限](条文补录101.lean#L13) · [第 57 条 · 罚款区间](条文补录001.lean#L53) · [第 59 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 60 条 · 施行日](条文补录001.lean#L66) |
-| [汉中市养犬管理条例](原文/汉中市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f79fc1e7307ed) | 27 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 并列两项任务](条文补录1101.lean#L13) · [第 5 条 · 主体许可行为](条文补录901.lean#L25) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 7 条 · 罚款区间](条文补录001.lean#L79) · [第 9 条 · 罚款区间](条文补录001.lean#L95) · [第 10 条 · 罚款区间](数值规则.lean#L38) · [第 11 条 · 罚款区间](条文补录001.lean#L111) · [第 12 条 · 全部条件](条文补录001.lean#L126) · [第 13 条 · 全部条件](条文补录001.lean#L143) · [第 14 条 · 罚款区间](条文补录001.lean#L160) · [第 16 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 17 条 · 罚款区间](条文补录001.lean#L176) · [第 18 条 · 罚款区间](条文补录001.lean#L195) · [第 19 条 · 罚款区间](条文补录001.lean#L217) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 26 条 · 法律法规转致](条文补录1001.lean#L13) · [第 27 条 · 施行日](条文补录14201.lean#L14) |
-| [汉中市农村供水用水条例](原文/汉中市农村供水用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd681af453914) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 村居委员会职责](条文补录701.lean#L14) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L26) · [第 8 条 · 结合关系核对](条文补录2701.lean#L25) · [第 10 条 · 条件义务](条文补录401.lean#L54) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 12 条 · 分句条件义务](条文补录601.lean#L40) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 14 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 15 条 · 鼓励事项](条文补录1501.lean#L26) · [第 16 条 · 并列两项任务](条文补录1101.lean#L39) · [第 18 条 · 禁止](行为规范001.lean#L50) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L38) · [第 20 条 · 加强工作](条文补录1701.lean#L25) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 22 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 23 条 · 普遍禁止](条文补录701.lean#L27) · [第 24 条 · 义务](行为规范001.lean#L54) · [第 25 条 · 全部条件](条文补录001.lean#L236) · [第 26 条 · 分项义务](条文补录301.lean#L112) · [第 27 条 · 分项义务](条文补录301.lean#L134) · [第 28 条 · 期限余量](数值规则.lean#L54) · [第 29 条 · 提前量](条文补录101.lean#L24) · [第 30 条 · 义务](行为规范001.lean#L58) · [第 31 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 32 条 · 立即办理](条文补录1201.lean#L52) · [第 33 条 · 罚款区间](条文补录001.lean#L256) · [第 34 条 · 罚款区间](条文补录001.lean#L269) · [第 35 条 · 罚款区间](条文补录001.lean#L286) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 37 条 · 法律法规转致](条文补录1001.lean#L39) · [第 39 条 · 施行日](条文补录14201.lean#L28) |
-| [汉中市大气污染防治条例](原文/汉中市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fd681dec235be) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L156) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 4 条 · 社会公开](条文补录1201.lean#L104) · [第 5 条 · 及时办理](条文补录1201.lean#L117) · [第 6 条 · 逐年办理](条文补录1201.lean#L130) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 8 条 · 办理程度核对](条文补录2501.lean#L26) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 11 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 12 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L80) · [第 14 条 · 及时办理](条文补录1201.lean#L143) · [第 15 条 · 义务](行为规范001.lean#L84) · [第 16 条 · 义务](行为规范001.lean#L88) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 19 条 · 明示途径核对](条文补录2701.lean#L64) · [第 20 条 · 义务](行为规范001.lean#L92) · [第 21 条 · 分句条件义务](条文补录601.lean#L53) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 25 条 · 明示途径核对](条文补录2701.lean#L90) · [第 26 条 · 条件义务](条文补录401.lean#L119) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 28 条 · 数量下限](条文补录101.lean#L101) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 30 条 · 条件义务](条文补录401.lean#L132) · [第 31 条 · 鼓励事项](条文补录1501.lean#L40) · [第 32 条 · 条件禁止](条文补录401.lean#L145) · [第 33 条 · 分句条件义务](条文补录601.lean#L79) · [第 34 条 · 条件义务](条文补录401.lean#L158) · [第 35 条 · 义务](行为规范001.lean#L96) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 38 条 · 并列主体禁令核对](条文补录5401.lean#L11) · [第 41 条 · 并列三项任务](条文补录1101.lean#L52) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 44 条 · 条件义务](条文补录401.lean#L171) · [第 46 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 47 条 · 并列义务](条文补录401.lean#L184) · [第 48 条 · 罚款区间](条文补录001.lean#L347) · [第 49 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 50 条 · 罚款区间](条文补录001.lean#L361) · [第 51 条 · 罚款区间](条文补录001.lean#L377) · [第 52 条 · 罚款区间](条文补录001.lean#L391) · [第 53 条 · 罚款区间](条文补录001.lean#L412) · [第 54 条 · 罚款区间](条文补录001.lean#L429) · [第 55 条 · 罚款区间](数值规则.lean#L68) · [第 56 条 · 罚款区间](条文补录001.lean#L451) · [第 57 条 · 罚款区间](条文补录001.lean#L465) · [第 58 条 · 罚款区间](条文补录001.lean#L480) · [第 59 条 · 罚款区间](条文补录001.lean#L495) · [第 61 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 62 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 63 条 · 施行日](条文补录14201.lean#L59) |
-| [汉中市张骞墓保护条例](原文/汉中市张骞墓保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fd6813e2c4c68) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 4 条 · 鼓励事项](条文补录1501.lean#L54) · [第 5 条 · 义务](行为规范001.lean#L103) · [第 6 条 · 清单职责适用](条文补录2001.lean#L13) · [第 7 条 · 禁止事项正反记录核对](条文补录9701.lean#L92) · [第 8 条 · 衔接关系核对](条文补录2701.lean#L116) · [第 12 条 · 阶段义务](条文补录501.lean#L67) · [第 13 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [第 15 条 · 阶段义务](条文补录501.lean#L80) · [第 16 条 · 义务](行为规范001.lean#L107) · [第 17 条 · 义务](行为规范001.lean#L111) · [第 18 条 · 义务](行为规范001.lean#L115) · [第 19 条 · 义务](行为规范001.lean#L119) · [第 20 条 · 制定文件](条文补录1601.lean#L77) · [第 21 条 · 义务](行为规范001.lean#L123) · [第 22 条 · 加强工作](条文补录1701.lean#L38) · [第 23 条 · 义务](行为规范001.lean#L127) · [第 24 条 · 罚款区间](条文补录001.lean#L508) · [第 25 条 · 罚款区间](数值规则.lean#L81) · [第 26 条 · 罚款区间](条文补录001.lean#L521) · [第 27 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 29 条 · 施行日](条文补录14201.lean#L73) |
-| [汉中市文明行为促进条例](原文/汉中市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd68172103913) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L172) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 办理程度核对](条文补录2501.lean#L39) · [第 7 条 · 鼓励事项](条文补录1501.lean#L68) · [第 11 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 15 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 18 条 · 各级职责](条文补录701.lean#L40) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 20 条 · 并列四项任务](条文补录1101.lean#L65) · [第 21 条 · 鼓励事项](条文补录1501.lean#L82) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 23 条 · 义务](行为规范001.lean#L12) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 25 条 · 制定文件](条文补录1601.lean#L103) · [第 26 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 27 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 29 条 · 义务](行为规范001.lean#L16) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 32 条 · 义务](行为规范001.lean#L20) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 34 条 · 施行日](条文补录14201.lean#L87) |
-| [汉中市机动车停车场管理条例](原文/汉中市机动车停车场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d7333eeb212bf) | 44 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 5 条 · 并列四项任务](条文补录1101.lean#L78) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L134) · [第 11 条 · 义务](行为规范001.lean#L138) · [第 12 条 · 依规办理核对](条文补录3801.lean#L26) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 15 条 · 鼓励事项](条文补录1501.lean#L110) · [第 16 条 · 许可条件与依据](条文补录2101.lean#L103) · [第 18 条 · 条件许可行为](条文补录901.lean#L51) · [第 19 条 · 义务](行为规范001.lean#L142) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L31) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 22 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 23 条 · 期限余量](数值规则.lean#L94) · [第 24 条 · 分项义务](条文补录301.lean#L188) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 26 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 27 条 · 鼓励事项](条文补录1501.lean#L124) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 29 条 · 分项义务](条文补录301.lean#L210) · [第 30 条 · 分项禁止](条文补录301.lean#L232) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 32 条 · 普遍禁止](条文补录701.lean#L53) · [第 33 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 34 条 · 条件义务](条文补录401.lean#L197) · [第 35 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 36 条 · 禁止](行为规范001.lean#L146) · [第 37 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 38 条 · 罚款区间](条文补录001.lean#L534) · [第 39 条 · 条件许可行为](条文补录901.lean#L64) · [第 40 条 · 罚款区间](条文补录001.lean#L547) · [第 42 条 · 罚款区间](条文补录001.lean#L564) · [第 43 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 44 条 · 施行日](条文补录001.lean#L579) |
-| [汉中市汉江水质保护条例](原文/汉中市汉江水质保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a021b8ca656057) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 4 条 · 标准规范核对](条文补录1401.lean#L26) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 8 条 · 鼓励事项](条文补录1501.lean#L138) · [第 9 条 · 主体权利行使](条文补录901.lean#L77) · [第 10 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 加强工作](条文补录1701.lean#L51) · [第 12 条 · 并列义务](条文补录401.lean#L210) · [第 13 条 · 加强工作](条文补录1701.lean#L64) · [第 14 条 · 加强工作](条文补录1701.lean#L77) · [第 16 条 · 并列义务](条文补录401.lean#L223) · [第 17 条 · 层级履行核对](条文补录4701.lean#L28) · [第 18 条 · 并列行为核对](条文补录2301.lean#L26) · [第 19 条 · 义务](行为规范001.lean#L153) · [第 20 条 · 条件义务](条文补录401.lean#L236) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 24 条 · 条件禁止](条文补录401.lean#L249) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L155) · [第 26 条 · 义务](行为规范001.lean#L157) · [第 27 条 · 编制文件](条文补录1601.lean#L168) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 30 条 · 及时办理](条文补录1201.lean#L169) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 32 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 33 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 35 条 · 并列三项任务](条文补录1101.lean#L91) · [第 36 条 · 并列五项任务](条文补录1101.lean#L104) · [第 37 条 · 禁止行为](条文补录001.lean#L592) · [第 38 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 39 条 · 分工和事项分别核对](条文补录6801.lean#L55) · [第 41 条 · 鼓励事项](条文补录1501.lean#L152) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 43 条 · 罚款区间](条文补录001.lean#L615) · [第 44 条 · 罚款区间](条文补录001.lean#L628) · [第 45 条 · 罚款区间](条文补录001.lean#L641) · [第 46 条 · 罚款区间](数值规则.lean#L112) · [第 47 条 · 罚款区间](条文补录001.lean#L655) · [第 48 条 · 罚款区间](条文补录001.lean#L668) · [第 49 条 · 罚款区间](条文补录001.lean#L682) · [第 50 条 · 罚款区间](条文补录001.lean#L697) · [第 51 条 · 罚款区间](条文补录001.lean#L711) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 53 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 54 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 55 条 · 施行日](条文补录14201.lean#L101) |
-| [汉中市电动车管理条例](原文/汉中市电动车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024faf01860b14d4323b03) | 27 | [第 2 条 · 地域和事项](条文补录301.lean#L253) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 标准规范核对](条文补录1401.lean#L39) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 7 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 8 条 · 鼓励事项](条文补录1501.lean#L166) · [第 9 条 · 普遍禁止](条文补录701.lean#L66) · [第 10 条 · 主体许可行为](条文补录901.lean#L90) · [第 11 条 · 期限余量](数值规则.lean#L125) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 13 条 · 年满周岁](条文补录101.lean#L112) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L49) · [第 18 条 · 年满周岁](条文补录101.lean#L123) · [第 19 条 · 提前量](条文补录101.lean#L139) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 22 条 · 义务](行为规范001.lean#L164) · [第 23 条 · 鼓励事项](条文补录1501.lean#L180) · [第 24 条 · 罚款区间](条文补录001.lean#L729) · [第 25 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 26 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 27 条 · 施行日](条文补录001.lean#L750) |
-| [汉中市陕南民歌保护传承发展条例](原文/汉中市陕南民歌保护传承发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101943ac161064c89) | 28 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 按项核对列明范围](条文补录9301.lean#L148) · [第 5 条 · 加强工作](条文补录1701.lean#L90) · [第 6 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 9 条 · 义务](行为规范001.lean#L171) · [第 10 条 · 鼓励事项](条文补录1501.lean#L194) · [第 12 条 · 并列两项任务](条文补录1101.lean#L117) · [第 14 条 · 许可条件与依据](条文补录2101.lean#L129) · [第 15 条 · 分项义务](条文补录301.lean#L269) · [第 16 条 · 加强工作](条文补录1701.lean#L103) · [第 17 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 19 条 · 组织活动](条文补录1701.lean#L116) · [第 20 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 21 条 · 主体许可行为](条文补录901.lean#L103) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 26 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 28 条 · 施行日](条文补录001.lean#L763) |
+| [汉中市张骞墓保护条例](原文/汉中市张骞墓保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fd6813e2c4c68) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [3](汉中市张骞墓保护条例.lean#L11) · [第 4 条 · 鼓励事项](条文补录1501.lean#L54) · [第 5 条 · 义务](行为规范001.lean#L103) · [第 6 条 · 清单职责适用](条文补录2001.lean#L13) · [第 7 条 · 禁止事项正反记录核对](条文补录9701.lean#L92) · [第 8 条 · 衔接关系核对](条文补录2701.lean#L116) · [9](汉中市张骞墓保护条例.lean#L24) · [10](汉中市张骞墓保护条例.lean#L47) · [11](汉中市张骞墓保护条例.lean#L64) · [第 12 条 · 阶段义务](条文补录501.lean#L67) · [第 13 条 · 禁止行为与对象同案核对](条文补录7601.lean#L60) · [14](汉中市张骞墓保护条例.lean#L83) · [第 15 条 · 阶段义务](条文补录501.lean#L80) · [第 16 条 · 义务](行为规范001.lean#L107) · [第 17 条 · 义务](行为规范001.lean#L111) · [第 18 条 · 义务](行为规范001.lean#L115) · [第 19 条 · 义务](行为规范001.lean#L119) · [第 20 条 · 制定文件](条文补录1601.lean#L77) · [第 21 条 · 义务](行为规范001.lean#L123) · [第 22 条 · 加强工作](条文补录1701.lean#L38) · [第 23 条 · 义务](行为规范001.lean#L127) · [第 24 条 · 罚款区间](条文补录001.lean#L508) · [第 25 条 · 罚款区间](数值规则.lean#L81) · [第 26 条 · 罚款区间](条文补录001.lean#L521) · [第 27 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 29 条 · 施行日](条文补录14201.lean#L73) |
+| [汉中市机动车停车场管理条例](原文/汉中市机动车停车场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9371018d7333eeb212bf) | 44 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [2](汉中市机动车停车场管理条例.lean#L11) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 5 条 · 并列四项任务](条文补录1101.lean#L78) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [9](汉中市机动车停车场管理条例.lean#L25) · [第 10 条 · 义务](行为规范001.lean#L134) · [第 11 条 · 义务](行为规范001.lean#L138) · [第 12 条 · 依规办理核对](条文补录3801.lean#L26) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 15 条 · 鼓励事项](条文补录1501.lean#L110) · [第 16 条 · 许可条件与依据](条文补录2101.lean#L103) · [17](汉中市机动车停车场管理条例.lean#L38) · [第 18 条 · 条件许可行为](条文补录901.lean#L51) · [第 19 条 · 义务](行为规范001.lean#L142) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L31) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 22 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 23 条 · 期限余量](数值规则.lean#L94) · [第 24 条 · 分项义务](条文补录301.lean#L188) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 26 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 27 条 · 鼓励事项](条文补录1501.lean#L124) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 29 条 · 分项义务](条文补录301.lean#L210) · [第 30 条 · 分项禁止](条文补录301.lean#L232) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 32 条 · 普遍禁止](条文补录701.lean#L53) · [第 33 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 34 条 · 条件义务](条文补录401.lean#L197) · [第 35 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 36 条 · 禁止](行为规范001.lean#L146) · [第 37 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 38 条 · 罚款区间](条文补录001.lean#L534) · [第 39 条 · 条件许可行为](条文补录901.lean#L64) · [第 40 条 · 罚款区间](条文补录001.lean#L547) · [41](汉中市机动车停车场管理条例.lean#L51) · [第 42 条 · 罚款区间](条文补录001.lean#L564) · [第 43 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 44 条 · 施行日](条文补录001.lean#L579) |
+| [汉中市电动车管理条例](原文/汉中市电动车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186024faf01860b14d4323b03) | 27 | [1](汉中市电动车管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L253) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 标准规范核对](条文补录1401.lean#L39) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 7 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 8 条 · 鼓励事项](条文补录1501.lean#L166) · [第 9 条 · 普遍禁止](条文补录701.lean#L66) · [第 10 条 · 主体许可行为](条文补录901.lean#L90) · [第 11 条 · 期限余量](数值规则.lean#L125) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 13 条 · 年满周岁](条文补录101.lean#L112) · [14](汉中市电动车管理条例.lean#L24) · [15](汉中市电动车管理条例.lean#L37) · [16](汉中市电动车管理条例.lean#L61) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L49) · [第 18 条 · 年满周岁](条文补录101.lean#L123) · [第 19 条 · 提前量](条文补录101.lean#L139) · [20](汉中市电动车管理条例.lean#L82) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 22 条 · 义务](行为规范001.lean#L164) · [第 23 条 · 鼓励事项](条文补录1501.lean#L180) · [第 24 条 · 罚款区间](条文补录001.lean#L729) · [第 25 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 26 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 27 条 · 施行日](条文补录001.lean#L750) |
+| [汉中市住宅小区物业服务监督条例](原文/汉中市住宅小区物业服务监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197e93a0986207e) | 60 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 5 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 6 条 · 条件许可行为](条文补录901.lean#L12) · [第 7 条 · 加强工作](条文补录1701.lean#L12) · [第 8 条 · 分项义务](条文补录301.lean#L30) · [第 10 条 · 分项义务](条文补录301.lean#L53) · [第 11 条 · 义务](行为规范001.lean#L27) · [第 12 条 · 义务](行为规范001.lean#L31) · [第 13 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 14 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 15 条 · 分项义务](条文补录301.lean#L72) · [第 16 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 17 条 · 期限余量](数值规则.lean#L11) · [第 18 条 · 及时办理](条文补录1201.lean#L13) · [第 19 条 · 政策表述与资格](条文补录1901.lean#L13) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 22 条 · 并列义务](条文补录401.lean#L15) · [第 23 条 · 适用语境与选择办理](条文补录14601.lean#L11) · [第 24 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 25 条 · 条件下的义务与禁止](条文补录601.lean#L14) · [第 26 条 · 条件义务](条文补录401.lean#L28) · [第 27 条 · 义务](行为规范001.lean#L35) · [第 28 条 · 条件与规范方向核对](条文补录14801.lean#L11) · [第 30 条 · 分项禁止](条文补录301.lean#L92) · [第 31 条 · 并列原则核对](条文补录1401.lean#L13) · [第 32 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 33 条 · 制定编制主体](条文补录2201.lean#L12) · [第 35 条 · 及时办理](条文补录1201.lean#L26) · [第 37 条 · 在字限定与同案行为核对](条文补录8101.lean#L11) · [第 38 条 · 决定审批主体](条文补录2201.lean#L25) · [第 39 条 · 阶段义务](条文补录501.lean#L15) · [第 40 条 · 会同办理](条文补录1201.lean#L39) · [第 41 条 · 义务](行为规范001.lean#L39) · [第 42 条 · 义务](行为规范001.lean#L43) · [第 43 条 · 鼓励事项](条文补录1501.lean#L12) · [第 44 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 45 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 46 条 · 条件义务](条文补录401.lean#L41) · [第 47 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 48 条 · 按项核对可选方式](条文补录9301.lean#L29) · [第 49 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 50 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 51 条 · 层级权限核对](条文补录4701.lean#L13) · [第 52 条 · 罚款区间](条文补录001.lean#L14) · [第 53 条 · 限期指令核对](条文补录2601.lean#L12) · [第 54 条 · 罚款区间](条文补录001.lean#L27) · [第 55 条 · 罚款区间](条文补录001.lean#L40) · [第 56 条 · 罚款上限](条文补录101.lean#L13) · [第 57 条 · 罚款区间](条文补录001.lean#L53) · [第 58 条 · 明示条件分句·追责前提及认定核对](条文补录15501.lean#L11) · [第 59 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 60 条 · 施行日](条文补录001.lean#L66) |
+| [汉中市养犬管理条例](原文/汉中市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f79fc1e7307ed) | 27 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 并列两项任务](条文补录1101.lean#L13) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 5 条 · 主体许可行为](条文补录901.lean#L25) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 7 条 · 罚款区间](条文补录001.lean#L79) · [第 9 条 · 罚款区间](条文补录001.lean#L95) · [第 10 条 · 罚款区间](数值规则.lean#L38) · [第 11 条 · 罚款区间](条文补录001.lean#L111) · [第 12 条 · 全部条件](条文补录001.lean#L126) · [第 13 条 · 全部条件](条文补录001.lean#L143) · [第 14 条 · 罚款区间](条文补录001.lean#L160) · [第 16 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 17 条 · 罚款区间](条文补录001.lean#L176) · [第 18 条 · 罚款区间](条文补录001.lean#L195) · [第 19 条 · 罚款区间](条文补录001.lean#L217) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 26 条 · 法律法规转致](条文补录1001.lean#L13) · [第 27 条 · 施行日](条文补录14201.lean#L14) |
+| [汉中市大气污染防治条例](原文/汉中市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fd681dec235be) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L156) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 4 条 · 社会公开](条文补录1201.lean#L104) · [第 5 条 · 及时办理](条文补录1201.lean#L117) · [第 6 条 · 逐年办理](条文补录1201.lean#L130) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 8 条 · 办理程度核对](条文补录2501.lean#L26) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 11 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 12 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L80) · [第 14 条 · 及时办理](条文补录1201.lean#L143) · [第 15 条 · 义务](行为规范001.lean#L84) · [第 16 条 · 义务](行为规范001.lean#L88) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 19 条 · 明示途径核对](条文补录2701.lean#L64) · [第 20 条 · 义务](行为规范001.lean#L92) · [第 21 条 · 分句条件义务](条文补录601.lean#L53) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 25 条 · 明示途径核对](条文补录2701.lean#L90) · [第 26 条 · 条件义务](条文补录401.lean#L119) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 28 条 · 数量下限](条文补录101.lean#L101) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 30 条 · 条件义务](条文补录401.lean#L132) · [第 31 条 · 鼓励事项](条文补录1501.lean#L40) · [第 32 条 · 条件禁止](条文补录401.lean#L145) · [第 33 条 · 分句条件义务](条文补录601.lean#L79) · [第 34 条 · 条件义务](条文补录401.lean#L158) · [第 35 条 · 义务](行为规范001.lean#L96) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 38 条 · 并列主体禁令核对](条文补录5401.lean#L11) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 40 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 41 条 · 并列三项任务](条文补录1101.lean#L52) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 44 条 · 条件义务](条文补录401.lean#L171) · [第 46 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 47 条 · 并列义务](条文补录401.lean#L184) · [第 48 条 · 罚款区间](条文补录001.lean#L347) · [第 49 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 50 条 · 罚款区间](条文补录001.lean#L361) · [第 51 条 · 罚款区间](条文补录001.lean#L377) · [第 52 条 · 罚款区间](条文补录001.lean#L391) · [第 53 条 · 罚款区间](条文补录001.lean#L412) · [第 54 条 · 罚款区间](条文补录001.lean#L429) · [第 55 条 · 罚款区间](数值规则.lean#L68) · [第 56 条 · 罚款区间](条文补录001.lean#L451) · [第 57 条 · 罚款区间](条文补录001.lean#L465) · [第 58 条 · 罚款区间](条文补录001.lean#L480) · [第 59 条 · 罚款区间](条文补录001.lean#L495) · [第 61 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 62 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 63 条 · 施行日](条文补录14201.lean#L59) |
+| [汉中市文明行为促进条例](原文/汉中市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd68172103913) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L172) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 办理程度核对](条文补录2501.lean#L39) · [第 7 条 · 鼓励事项](条文补录1501.lean#L68) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 10 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 11 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 15 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 18 条 · 各级职责](条文补录701.lean#L40) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 20 条 · 并列四项任务](条文补录1101.lean#L65) · [第 21 条 · 鼓励事项](条文补录1501.lean#L82) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 23 条 · 义务](行为规范001.lean#L12) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 25 条 · 制定文件](条文补录1601.lean#L103) · [第 26 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 27 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 29 条 · 义务](行为规范001.lean#L16) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 32 条 · 义务](行为规范001.lean#L20) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 34 条 · 施行日](条文补录14201.lean#L87) |
+| [汉中市汉江水质保护条例](原文/汉中市汉江水质保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a021b8ca656057) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L54) · [第 4 条 · 标准规范核对](条文补录1401.lean#L26) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 8 条 · 鼓励事项](条文补录1501.lean#L138) · [第 9 条 · 主体权利行使](条文补录901.lean#L77) · [第 10 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 加强工作](条文补录1701.lean#L51) · [第 12 条 · 并列义务](条文补录401.lean#L210) · [第 13 条 · 加强工作](条文补录1701.lean#L64) · [第 14 条 · 加强工作](条文补录1701.lean#L77) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 16 条 · 并列义务](条文补录401.lean#L223) · [第 17 条 · 层级履行核对](条文补录4701.lean#L28) · [第 18 条 · 并列行为核对](条文补录2301.lean#L26) · [第 19 条 · 义务](行为规范001.lean#L153) · [第 20 条 · 条件义务](条文补录401.lean#L236) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 24 条 · 条件禁止](条文补录401.lean#L249) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L155) · [第 26 条 · 义务](行为规范001.lean#L157) · [第 27 条 · 编制文件](条文补录1601.lean#L168) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 30 条 · 及时办理](条文补录1201.lean#L169) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 32 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 33 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 35 条 · 并列三项任务](条文补录1101.lean#L91) · [第 36 条 · 并列五项任务](条文补录1101.lean#L104) · [第 37 条 · 禁止行为](条文补录001.lean#L592) · [第 38 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 39 条 · 分工和事项分别核对](条文补录6801.lean#L55) · [第 41 条 · 鼓励事项](条文补录1501.lean#L152) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 43 条 · 罚款区间](条文补录001.lean#L615) · [第 44 条 · 罚款区间](条文补录001.lean#L628) · [第 45 条 · 罚款区间](条文补录001.lean#L641) · [第 46 条 · 罚款区间](数值规则.lean#L112) · [第 47 条 · 罚款区间](条文补录001.lean#L655) · [第 48 条 · 罚款区间](条文补录001.lean#L668) · [第 49 条 · 罚款区间](条文补录001.lean#L682) · [第 50 条 · 罚款区间](条文补录001.lean#L697) · [第 51 条 · 罚款区间](条文补录001.lean#L711) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 53 条 · 处罚转致核对](条文补录3301.lean#L68) · [第 54 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 55 条 · 施行日](条文补录14201.lean#L101) |
+| [汉中市陕南民歌保护传承发展条例](原文/汉中市陕南民歌保护传承发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101943ac161064c89) | 28 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 按项核对列明范围](条文补录9301.lean#L148) · [第 5 条 · 加强工作](条文补录1701.lean#L90) · [第 6 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 9 条 · 义务](行为规范001.lean#L171) · [第 10 条 · 鼓励事项](条文补录1501.lean#L194) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 12 条 · 并列两项任务](条文补录1101.lean#L117) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 14 条 · 许可条件与依据](条文补录2101.lean#L129) · [第 15 条 · 分项义务](条文补录301.lean#L269) · [第 16 条 · 加强工作](条文补录1701.lean#L103) · [第 17 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 19 条 · 组织活动](条文补录1701.lean#L116) · [第 20 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 21 条 · 主体许可行为](条文补录901.lean#L103) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 26 条 · 处罚转致核对](条文补录3301.lean#L82) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 28 条 · 施行日](条文补录001.lean#L763) |
 | [汉中市青木川历史文化名镇保护条例](原文/汉中市青木川历史文化名镇保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019cf4c022d64f57) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L289) · [第 6 条 · 日数余量](条文补录001.lean#L776) · [第 7 条 · 普遍禁止](条文补录701.lean#L79) · [第 8 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 9 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 12 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L12) · [第 13 条 · 前件与履行记录](条文补录10701.lean#L67) · [第 14 条 · 组织开展活动](条文补录1701.lean#L129) · [第 15 条 · 义务](行为规范001.lean#L178) · [第 16 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 17 条 · 义务](行为规范001.lean#L182) · [第 18 条 · 义务](行为规范001.lean#L186) · [第 19 条 · 制定文件](条文补录1601.lean#L207) · [第 20 条 · 义务](行为规范001.lean#L190) · [第 21 条 · 按项核对政策支持](条文补录9301.lean#L165) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 23 条 · 处罚转致核对](条文补录3301.lean#L96) · [第 24 条 · 罚款区间](条文补录001.lean#L791) · [第 25 条 · 罚款区间](条文补录001.lean#L804) · [第 26 条 · 追责前提及认定核对](条文补录13701.lean#L65) · [第 27 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [28](施行日期.lean#L1) |
-| [汉中藤编保护发展条例](原文/汉中藤编保护发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a28eaed270d4d) | 33 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 并重原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 办理管理主体](条文补录2201.lean#L64) · [第 5 条 · 加强工作](条文补录1701.lean#L142) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 分句条件义务](条文补录601.lean#L92) · [第 8 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 10 条 · 分项义务](条文补录301.lean#L314) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 12 条 · 分项义务](条文补录301.lean#L337) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 16 条 · 层级履行核对](条文补录4701.lean#L43) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 19 条 · 义务](行为规范001.lean#L197) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 23 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 25 条 · 加强工作](条文补录1701.lean#L155) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L85) · [第 27 条 · 义务](行为规范001.lean#L201) · [第 28 条 · 义务](行为规范001.lean#L205) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 31 条 · 处罚转致核对](条文补录3301.lean#L110) · [第 32 条 · 机构身份与可选事项记录](条文补录13401.lean#L28) · [第 33 条 · 施行日](条文补录001.lean#L817) |
+| [汉中藤编保护发展条例](原文/汉中藤编保护发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a28eaed270d4d) | 33 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 并重原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 办理管理主体](条文补录2201.lean#L64) · [第 5 条 · 加强工作](条文补录1701.lean#L142) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 分句条件义务](条文补录601.lean#L92) · [第 8 条 · 可选组织及规划](条文补录3101.lean#L96) · [第 10 条 · 分项义务](条文补录301.lean#L314) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 12 条 · 分项义务](条文补录301.lean#L337) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 14 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 16 条 · 层级履行核对](条文补录4701.lean#L43) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 19 条 · 义务](行为规范001.lean#L197) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 23 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 25 条 · 加强工作](条文补录1701.lean#L155) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L85) · [第 27 条 · 义务](行为规范001.lean#L201) · [第 28 条 · 义务](行为规范001.lean#L205) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 31 条 · 处罚转致核对](条文补录3301.lean#L110) · [第 32 条 · 机构身份与可选事项记录](条文补录13401.lean#L28) · [第 33 条 · 施行日](条文补录001.lean#L817) |

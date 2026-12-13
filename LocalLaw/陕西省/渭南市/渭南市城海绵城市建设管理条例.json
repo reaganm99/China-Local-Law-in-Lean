@@ -1,0 +1,25 @@
+{
+  "title": "渭南市城海绵城市建设管理条例",
+  "authority": "渭南市人民代表大会常务委员会",
+  "version": "索引公布日 2023-11-06，施行日 2023-12-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d1b3b26870e0f",
+  "total": 31,
+  "articles": [
+    {
+      "number": 2,
+      "part": "适用范围",
+      "rule": "本市行政区域内的海绵城市规划、建设、维护、管理等活动纳入适用范围。",
+      "claim": "spongeCityOrdinanceApplies true spongeCityActivity = spongeCityActivity",
+      "theorem": "LocalLaw.«陕西省».«渭南市».«渭南市城海绵城市建设管理条例».spongeCityOrdinanceAppliesRule",
+      "text": "第二条　本市行政区域内海绵城市规划、建设、维护、管理等活动适用于本条例。"
+    },
+    {
+      "number": 29,
+      "part": "海绵城市设施的功能与方式",
+      "rule": "本条例所称海绵城市设施采用自然生态系统或人工模拟自然生态系统控制城市雨水径流。",
+      "claim": "qualifiesAsRunoffFacility usesEcologicalSystem true = usesEcologicalSystem",
+      "theorem": "LocalLaw.«陕西省».«渭南市».«渭南市城海绵城市建设管理条例».qualifiesAsRunoffFacilityRule",
+      "text": "第二十九条　本条例所称海绵城市设施，是指采用自然或者人工模拟自然生态系统控制城市雨水径流的设施，包括城市水系，以及建筑与小区、道路与广场、停车场、公园绿地、排水设施中的下列设施：\n（一）绿色屋顶、透水铺装、下沉式绿地、雨水花园、生物滞留池、渗透塘、渗井等滞蓄渗透设施；\n（二）湿塘、蓄水池、雨水罐等集蓄利用设施；\n（三）调节塘、调节池等调节设施；\n（四）植草沟、渗管、渗渠等转输设施；\n（五）植被缓冲带、人工土壤渗滤、雨水湿地、初期雨水弃流等净化设施；\n（六）具有控制城市雨水径流功能的其他设施。"
+    }
+  ]
+}

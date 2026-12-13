@@ -657,6 +657,16 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = office_remits.public_select(independent_sentences(text))
         elif model is enactment_purpose and kind == enactment_purpose.COMPOUND:
             found = enactment_purpose.compound_select(text)
+        elif model is scoped_acts and kind in scoped_acts.SUBJECT_KINDS:
+            found = scoped_acts.topic_select(independent_sentences(text))
+        elif model is scoped_acts and kind in scoped_acts.LEAD_KINDS:
+            found = scoped_acts.lead_select(text)
+        elif model is enumerated_tests and kind in enumerated_tests.GROUP_KINDS:
+            found = enumerated_tests.group_select(text)
+        elif model is consequence_checks and kind in consequence_checks.BRANCH_KINDS:
+            found = consequence_checks.response_select(text)
+        elif model is policy_measures and kind in policy_measures.LOCAL_KINDS:
+            found = policy_measures.local_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:
@@ -681,6 +691,10 @@ def generate(file, city, inv, ids, names, out, imports, module):
         elif model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records, district_remit, no_unilateral, event_clauses, stated_aims, local_regimes, defined_subjects, action_basis, joint_offices, qualified_events, paired_principles, filing_routes, numbered_reviews, external_choices, case_roles, occasion_rules, drafting_context, office_mandates, application_routes, express_exceptions, disciplinary_roles, linked_duties, correction_orders, listed_methods, record_sets, term_cases, item_reviews, referenced_acts, mixed_conduct, action_rows, concordance, mandate_checks, option_routes, qualified_conduct, ban_records, cited_triggers, twin_clauses, policy_measures, fallback_routes, handling_stages, duty_evidence, version_terms, basis_actions, joint_signatures, principle_records, record_order, annual_events, open_sessions, stated_exceptions, referral_steps, measure_limits, paired_choices, linked_acts, creation_records, budget_entries, enactment_purpose, event_criteria, acting_authority, conditional_pairs, distributed_roles, local_definitions, enumerated_tests, scope_boundaries, paired_norms, public_actors, conditional_routes, action_checklist, office_remits, local_referrals, event_windows, consequence_checks, scoped_acts, named_offices):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
+            if model is scoped_acts and kind in scoped_acts.SUBJECT_KINDS:
+                segment += '-- 主体栏为原句直接限定的对象或事项。事项本身需要符合要求时，不据此指定负责机关。\n'
+            if model is scoped_acts and kind in scoped_acts.LEAD_KINDS:
+                segment += '-- 前件与主体栏合读。以逗号结束的前件不推定主体，另核主体或事项归属、其余分支和例外。只检查所引分句。\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'
         else:
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文\n{text}\n{label} · 「{quote}」\n-/\n'
