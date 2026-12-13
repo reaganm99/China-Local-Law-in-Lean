@@ -18,6 +18,7 @@ import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录11101»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录11201»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录11601»
+import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录11701»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1201»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1301»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1401»

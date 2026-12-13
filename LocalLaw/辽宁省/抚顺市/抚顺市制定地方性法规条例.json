@@ -1,0 +1,17 @@
+{
+  "title": "抚顺市制定地方性法规条例",
+  "authority": "抚顺市人民代表大会",
+  "version": "索引公布日 2018-10-11，施行日 2018-10-11",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016884039c5e1b1a",
+  "total": 53,
+  "articles": [
+    {
+      "number": 50,
+      "part": "闭会期间部分补充和修改",
+      "rule": "市人民代表大会闭会期间，常委会修订该大会制定的法规仅可作部分补充和修改，并须符合基本原则",
+      "claim": "抵触基本原则时本条许可不触发",
+      "theorem": "LocalLaw.«辽宁省».«抚顺市».«抚顺市制定地方性法规条例».partialLegislativeAmendment_requirements",
+      "text": "第五十条　市人民代表大会闭会期间，常务委员会可以对市人民代表大会制定的地方性法规进行部分补充和修改，但不得同该地方性法规的基本原则相抵触。"
+    }
+  ]
+}

@@ -171,6 +171,7 @@ import LocalLaw.«贵州省».«本级».«条文补录11201»
 import LocalLaw.«贵州省».«本级».«条文补录11301»
 import LocalLaw.«贵州省».«本级».«条文补录11501»
 import LocalLaw.«贵州省».«本级».«条文补录11601»
+import LocalLaw.«贵州省».«本级».«条文补录11801»
 import LocalLaw.«贵州省».«本级».«条文补录1201»
 import LocalLaw.«贵州省».«本级».«条文补录1202»
 import LocalLaw.«贵州省».«本级».«条文补录1301»
@@ -483,6 +484,7 @@ import LocalLaw.«贵州省».«遵义市».«条文补录1101»
 import LocalLaw.«贵州省».«遵义市».«条文补录11101»
 import LocalLaw.«贵州省».«遵义市».«条文补录11201»
 import LocalLaw.«贵州省».«遵义市».«条文补录11301»
+import LocalLaw.«贵州省».«遵义市».«条文补录11901»
 import LocalLaw.«贵州省».«遵义市».«条文补录1201»
 import LocalLaw.«贵州省».«遵义市».«条文补录1301»
 import LocalLaw.«贵州省».«遵义市».«条文补录1401»

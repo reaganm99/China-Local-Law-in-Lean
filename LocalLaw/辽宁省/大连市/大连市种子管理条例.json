@@ -1,0 +1,17 @@
+{
+  "title": "大连市种子管理条例",
+  "authority": "大连市人民代表大会常务委员会",
+  "version": "国家库快照版本 2c90e5ba6a291d8f016b22c59b551a5c",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b22c59b551a5c",
+  "total": 31,
+  "articles": [
+    {
+      "number": 22,
+      "part": "第一款赔偿责任",
+      "rule": "因种子质量问题导致使用者损失时，经营者应予赔偿",
+      "claim": "存在因质量问题导致的使用者损失时，触发对使用者的赔偿责任",
+      "theorem": "LocalLaw.«辽宁省».«大连市».«大连市种子管理条例».compensationOnQualityLoss",
+      "text": "第二十二条　种子经营者因种子质量问题给种子使用者造成损失的，应当予以赔偿。赔偿额包括售种价款和因种子质量原因造成的损失部分。\n经营者赔偿后，有权向为其提供种子的单位和个人追偿"
+    }
+  ]
+}

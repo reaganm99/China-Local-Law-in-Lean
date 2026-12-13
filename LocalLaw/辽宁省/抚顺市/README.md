@@ -2,7 +2,7 @@
 
 [返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **41 件**。其中 40 件合计 **1,441 条**，1 件条数待核。已开始 40 件，含 1180 条规则和 5 条施行日。
+候选 **41 件**。其中 40 件合计 **1,441 条**，1 件条数待核。已开始 40 件，含 1214 条规则和 5 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,188 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [抚顺市体育市场管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0736b707d87)
+
+索引公布日 2017-09-28，施行日 2017-09-28。
+
+> 第八条　经营者从事体育经营活动，应当依法领取营业执照并具备与体育经营项目相适应的下列条件：
+> （一） 有与经营项目相适应的体育活动场所；
+> （二） 有符合标准的体育器械、设备；
+> （三） 有符合要求的治安、消防、卫生、环保等安全保障条件和措施；
+> （四） 有按照规定必须配备的体育专业技术人员；
+> （五） 法律、法规规定的其他条件。
+
+[第 8 条 · 体育经营活动的营业执照和项目条件 · 查看 Lean 形式化](抚顺市体育市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 体育经营活动的营业执照和项目条件。营业执照与各类适用条件均须满足 -/
+def SportsOperationConditions (licensed suitableVenue compliantEquipment safeguards
+    requiredStaff otherApplicableConditions : Bool) : Prop :=
+  licensed = true ∧ suitableVenue = true ∧ compliantEquipment = true ∧ safeguards = true ∧
+    requiredStaff = true ∧ otherApplicableConditions = true
+
+theorem sports_operation_requires_license {venue equipment safety staff other : Bool} :
+    ¬ SportsOperationConditions false venue equipment safety staff other := by
+  simp [SportsOperationConditions]
+
+example : SportsOperationConditions true true true true true true := by
+  simp [SportsOperationConditions]
+
+example : ¬ SportsOperationConditions true true true true false true := by
+  simp [SportsOperationConditions]
+```
+
+</details>
+
+### [抚顺市促进旅游产业发展条例](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747be4430e142c)
+
+索引公布日 2020-08-05，施行日 2020-08-05。
+
+> 第二十条　任何单位和个人都有义务保护旅游资源，不得在旅游景区（点）或者已经规划但尚未开发利用的旅游资源地域内建设对环境有害的项目，不得建设损害景观的设施；建设与旅游有关的其他设施或者项目，其污染物排放不得超过国家或者地方规定的排放标准。
+> 禁止在旅游景区（点）或者已经评估认定但尚未开发利用的旅游资源地域内擅自进行采石、开矿、挖沙、埋坟、砍伐林木等破坏环境、文物或者自然资源的行为。
+
+[第 20 条 · 第一款关于有害项目和损害景观设施的建设限制 · 查看 Lean 形式化](抚顺市促进旅游产业发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款关于有害项目和损害景观设施的建设限制。旅游景区（点）以及已规划尚未开发利用的旅游资源地域是该项建设限制适用的两类地域 -/
+def HarmfulTourismConstructionForbidden (inScenicArea plannedUndeveloped
+    harmfulProject landscapeDamage : Bool) : Prop :=
+  (inScenicArea = true ∨ plannedUndeveloped = true) ∧
+    (harmfulProject = true ∨ landscapeDamage = true)
+
+theorem planned_undeveloped_area_protects_landscape (inScenicArea harmfulProject : Bool) :
+    HarmfulTourismConstructionForbidden inScenicArea true harmfulProject true := by
+  simp [HarmfulTourismConstructionForbidden]
+
+example : HarmfulTourismConstructionForbidden true false true false := by
+  simp [HarmfulTourismConstructionForbidden]
+
+example : ¬ HarmfulTourismConstructionForbidden true true false false := by
+  simp [HarmfulTourismConstructionForbidden]
+```
+
+</details>
+
+> 第二十四条　旅游购物场所应当向旅游者提供有关商品或者服务的真实信息，明码标价，公平交易，不得做引人误解的虚假宣传，不得欺骗、诱导旅游者消费，不得强制旅游者进行交易。
+
+[第 24 条 · 旅游购物场所的告知及交易义务 · 查看 Lean 形式化](抚顺市促进旅游产业发展条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 旅游购物场所的告知及交易义务。应提供真实信息、明码标价、公平交易，并排除条文明列的宣传和交易行为 -/
+def TourismShopConditions (truthfulInfo postedPrices fairDealing misleadingAds
+    deceptiveOrInducedConsumption forcedTransaction : Bool) : Prop :=
+  truthfulInfo = true ∧ postedPrices = true ∧ fairDealing = true ∧ misleadingAds = false ∧
+    deceptiveOrInducedConsumption = false ∧ forcedTransaction = false
+
+theorem forced_sales_fail_tourist_shop_requirements
+    (information price fairness advertising consumption : Bool) :
+    ¬ TourismShopConditions information price fairness advertising consumption true := by
+  simp [TourismShopConditions]
+
+example : TourismShopConditions true true true false false false := by
+  simp [TourismShopConditions]
+
+example : ¬ TourismShopConditions true true true true false false := by
+  simp [TourismShopConditions]
+```
+
+</details>
+
+### [抚顺市促进民营经济发展条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710f5488430ff9)
+
+索引公布日 2019-11-28，施行日 2020-01-01。
+
+> 第三十七条　民营经济组织采取欺诈手段骗取享受本市规定的优惠政策的，应当退回已获资金，并自行为发生之日起五年内不再享受本市的优惠政策；涉嫌犯罪的，依法追究刑事责任。
+
+[第 37 条 · 骗取市级优惠政策的资金返还及五年限制 · 查看 Lean 形式化](抚顺市促进民营经济发展条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 骗取市级优惠政策的资金返还及五年限制。骗取享受本市优惠政策触发返还已获资金，五年限制自行为发生之日起计算，末日由适用的日历规则另行确定 -/
+def MustReturnPreferentialFunds (obtainedCityPolicyByFraud : Bool) : Prop :=
+  obtainedCityPolicyByFraud = true
+
+def WithinFraudRestriction (obtainedCityPolicyByFraud : Bool)
+    (actDay lastRestrictedDay queryDay : Nat) : Prop :=
+  obtainedCityPolicyByFraud = true ∧ actDay ≤ queryDay ∧ queryDay ≤ lastRestrictedDay
+
+theorem fraud_restriction_ends_after_last_restricted_day (fraud : Bool)
+    (actDay lastRestrictedDay : Nat) :
+    ¬ WithinFraudRestriction fraud actDay lastRestrictedDay (lastRestrictedDay + 1) := by
+  simp [WithinFraudRestriction]
+
+example : MustReturnPreferentialFunds true ∧ WithinFraudRestriction true 1 1827 1827 := by
+  simp [MustReturnPreferentialFunds, WithinFraudRestriction]
+
+example : ¬ WithinFraudRestriction false 1 1827 1826 := by
+  simp [WithinFraudRestriction]
+```
+
+</details>
+
+> 第三十八条　本条例规定给予民营经济组织的各项支持、奖励、服务等政策措施，市、县(区)人民政府应当在本条例颁布实施后六个月内制定完成具体实施细则。
+
+[第 38 条 · 支持、奖励及服务等政策措施的实施细则期限 · 查看 Lean 形式化](抚顺市促进民营经济发展条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 支持、奖励及服务等政策措施的实施细则期限。对本条例规定的政策措施，市、县（区）政府须在颁布实施后六个月内制定完成具体实施细则 -/
+def ImplementingRulesTimely (promulgatedAndEffectiveDay sixMonthDeadline completionDay : Nat) :
+    Prop :=
+  promulgatedAndEffectiveDay ≤ completionDay ∧ completionDay ≤ sixMonthDeadline
+
+theorem implementing_rules_can_finish_on_deadline {start deadline : Nat}
+    (deadlineAfterStart : start ≤ deadline) : ImplementingRulesTimely start deadline deadline :=
+  ⟨deadlineAfterStart, Nat.le_refl deadline⟩
+
+example : ImplementingRulesTimely 1 183 180 := by
+  simp [ImplementingRulesTimely]
+
+example : ¬ ImplementingRulesTimely 1 183 184 := by
+  simp [ImplementingRulesTimely]
+```
+
+</details>
+
+### [抚顺市制定地方性法规条例](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016884039c5e1b1a)
+
+索引公布日 2018-10-11，施行日 2018-10-11。
+
+> 第五十条　市人民代表大会闭会期间，常务委员会可以对市人民代表大会制定的地方性法规进行部分补充和修改，但不得同该地方性法规的基本原则相抵触。
+
+[第 50 条 · 闭会期间部分补充和修改 · 查看 Lean 形式化](抚顺市制定地方性法规条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 闭会期间部分补充和修改。市人民代表大会闭会期间，常委会修订该大会制定的法规仅可作部分补充和修改，并须符合基本原则 -/
+def partialLegislativeAmendment (assemblyInRecess enactedByCityAssembly partialChange conflictsWithBasicPrinciples : Bool) : Bool :=
+  assemblyInRecess && enactedByCityAssembly && partialChange && !conflictsWithBasicPrinciples
+
+theorem partialLegislativeAmendment_requirements (assemblyInRecess enactedByCityAssembly partialChange conflictsWithBasicPrinciples : Bool)
+    (h : conflictsWithBasicPrinciples = true) : partialLegislativeAmendment assemblyInRecess enactedByCityAssembly partialChange conflictsWithBasicPrinciples = false := by
+  simp [partialLegislativeAmendment, h]
+
+example : partialLegislativeAmendment true true true false = true := by decide
+example : partialLegislativeAmendment true true true true = false := by decide
+```
+
+</details>
 
 ### [抚顺市噪声污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019469d156f16d6e)
 
@@ -37,6 +219,835 @@ theorem prohibition_iff (inSensitiveArea seriouslyDisruptiveNoise : Bool) :
 example : prohibited true true = true := by decide
 example : prohibited false true = false := by decide
 example : prohibited true false = false := by decide
+```
+
+</details>
+
+### [抚顺市地方铁路管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128617aec2097)
+
+国家库快照版本 4028abcc61277793016128617aec2097。
+
+> 第十三条　地方铁路运输、运营企业应当建立健全专业技术及安全教育培训制度。
+> 地方铁路管理机构应当对地方铁路运输、运营企业安全教育和铁路行业特有技术工种培训工作进行组织、监督和指导。
+> 地方铁路行业特有技术工种从业人员应当依照国家的有关规定，取得职业资格证书和特种作业操作资格证书后方可上岗作业。
+
+[第 13 条 · 第三款从业人员资质 · 查看 Lean 形式化](抚顺市地方铁路管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款从业人员资质。对地方铁路行业特有技术工种，在国家规定下上岗须同时取得两种资格证书 -/
+def railOccupationalCredentials (vocationalCertificate operationsCertificate : Bool) : Bool :=
+  vocationalCertificate && operationsCertificate
+
+theorem railOccupationalCredentials_requirements (vocationalCertificate operationsCertificate : Bool)
+    (h : operationsCertificate = false) : railOccupationalCredentials vocationalCertificate operationsCertificate = false := by
+  simp [railOccupationalCredentials, h]
+
+example : railOccupationalCredentials true true = true := by decide
+example : railOccupationalCredentials true false = false := by decide
+```
+
+</details>
+
+### [抚顺市城乡规划管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f43650344b)
+
+国家库快照版本 4028abcc61277793016127f43650344b。
+
+> 第三十三条　建筑设计单位应当按照城乡规划主管部门确定的规划条件进行设计，建筑面积不得超出规划条件确定的建筑总量，其中计入容积率的计算办法由市人民政府另行规定。
+
+[第 33 条 · 建筑设计单位规划条件和面积上限 · 查看 Lean 形式化](抚顺市城乡规划管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建筑设计单位规划条件和面积上限。建筑设计须符合主管部门确定的规划条件，建筑面积须不超过建筑总量 -/
+def planningDesignCompliance (followsPlanningConditions : Bool) (floorArea allowedTotal : Nat) : Bool :=
+  followsPlanningConditions && decide (floorArea ≤ allowedTotal)
+
+theorem designAtAreaLimit (followsPlanningConditions : Bool) (allowedTotal : Nat) :
+    planningDesignCompliance followsPlanningConditions allowedTotal allowedTotal = followsPlanningConditions := by
+  simp [planningDesignCompliance]
+
+example : planningDesignCompliance true 120 120 = true := by decide
+example : planningDesignCompliance true 121 120 = false := by decide
+example : planningDesignCompliance false 120 120 = false := by decide
+```
+
+</details>
+
+> 第四十四条　对公众利益、公共环境和历史、自然、文化遗产可能产生重大影响，或者社会争议较大的建设项目，应当报市、县人民代表大会常务委员会审议，审议意见交同级人民政府处理。
+
+[第 44 条 · 建设项目报审触发条件 · 查看 Lean 形式化](抚顺市城乡规划管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设项目报审触发条件。可能产生所列重大影响或者社会争议较大的建设项目须报市、县人大常委会审议 -/
+def projectReviewRequired (possibleMajorListedImpact substantialSocialDispute : Bool) : Bool :=
+  possibleMajorListedImpact || substantialSocialDispute
+
+theorem projectReviewRequired_requirements (possibleMajorListedImpact substantialSocialDispute : Bool)
+    (h : substantialSocialDispute = true) : projectReviewRequired possibleMajorListedImpact substantialSocialDispute = true := by
+  simp [projectReviewRequired, h]
+
+example : projectReviewRequired false true = true := by decide
+example : projectReviewRequired false false = false := by decide
+```
+
+</details>
+
+### [抚顺市城市供水用水管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128153e5a55f1)
+
+索引公布日 2016-03-23，施行日 2016-07-01。
+
+> 第十六条　供水设施包括城市供水企业管理的引水渠道、泵站、净水设施、输配水管网、进户水表、公用给水站等公共供水设施和用户自建的与公共供水管道连接的地下水池、水箱、水塔、水泵机组、管道等供水设施。
+
+[第 16 条 · 用户自建设施纳入供水设施范围 · 查看 Lean 形式化](抚顺市城市供水用水管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用户自建设施纳入供水设施范围。用户自建且与公共供水管道连接的供水设施纳入本条列明范围 -/
+def userBuiltFacilityCovered (isSupplyFacility userBuilt connectedToPublicPipe : Bool) : Bool :=
+  isSupplyFacility && userBuilt && connectedToPublicPipe
+
+theorem userBuiltFacilityRequiresConnection (facility userBuilt connected : Bool) :
+    userBuiltFacilityCovered facility userBuilt connected = true ↔
+      (facility = true ∧ userBuilt = true) ∧ connected = true := by
+  simp [userBuiltFacilityCovered, Bool.and_eq_true]
+
+example : userBuiltFacilityCovered true true true = true := by decide
+example : userBuiltFacilityCovered true true false = false := by decide
+```
+
+</details>
+
+### [抚顺市城市供热条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbedd93ce3)
+
+国家库快照版本 4028abcc61277793016127fbedd93ce3。
+
+> 第十二条　新建建筑供热设施的保修期为两个供热期，自其竣工验收合格之日起计算。在保修期内由建设单位履行保修义务，由供热单位负责养护、管理工作。
+> 保修期满后，共享供热设施（含居民住宅楼外的供热设施和楼内的共享供热设施）由供热单位负责维修、养护、管理。未分户供热的住宅用户室内供热设施，由供热单位负责维修、养护，用户擅自拆改的部分除外。已经分户供热的住宅用户室内供热设施，由用户负责日常管理，供热单位负责维修，其更换供热设施的费用由用户承担，但因供热事故造成损失的除外。
+> 非住宅用户以入口阀门井为界，阀门井前（按热流方向）的供热设施由房屋产权单位负责维修和更新改造，阀门井后（含阀门井）的供热设施由供热单位负责维修和更新改造。有供热维修协议的从其约定。
+
+[第 12 条 · 分户供热住宅设施保修期满后更换费用 · 查看 Lean 形式化](抚顺市城市供热条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分户供热住宅设施保修期满后更换费用。保修期满且属于分户供热住宅室内设施时，一般由用户承担更换费用，供热事故造成损失的除外 -/
+def residentPaysReplacement (warrantyExpired individuallyHeated indoorResidential
+    replacement accidentCausedLoss : Bool) : Bool :=
+  warrantyExpired && individuallyHeated && indoorResidential && replacement &&
+    !accidentCausedLoss
+
+theorem heatingAccidentExcludesReplacementCharge
+    (expired separate indoor replacement : Bool) :
+    residentPaysReplacement expired separate indoor replacement true = false := by
+  simp [residentPaysReplacement]
+
+example : residentPaysReplacement true true true true false = true := by decide
+example : residentPaysReplacement true true true true true = false := by decide
+```
+
+</details>
+
+> 第三十六条　发生设备设施事故停止供热的，供热单位应当按照下列时限进行抢修：
+> （一）一般事故，抢修时限为八小时内；
+> （二）较大事故，抢修时限为二十四小时内；
+> （三）重大事故，抢修时限为七十二小时内。
+
+[第 36 条 · 设备设施事故导致停热后的抢修时限 · 查看 Lean 形式化](抚顺市城市供热条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设备设施事故导致停热后的抢修时限。一般、较大、重大事故分别适用八、二十四、七十二小时的抢修时限，含届满时点 -/
+inductive HeatingAccidentSeverity where
+  | ordinary | larger | major
+
+def repairDeadlineHours : HeatingAccidentSeverity → Nat
+  | .ordinary => 8
+  | .larger => 24
+  | .major => 72
+
+def repairWithinDeadline (severity : HeatingAccidentSeverity) (elapsedHours : Nat) : Prop :=
+  elapsedHours ≤ repairDeadlineHours severity
+
+theorem majorAccidentRepairDeadline (elapsedHours : Nat) :
+    repairWithinDeadline .major elapsedHours ↔ elapsedHours ≤ 72 := Iff.rfl
+
+example : repairWithinDeadline .major 72 := by
+  unfold repairWithinDeadline repairDeadlineHours
+  decide
+example : ¬ repairWithinDeadline .larger 25 := by
+  unfold repairWithinDeadline repairDeadlineHours
+  decide
+```
+
+</details>
+
+### [抚顺市城市公共汽车客运管理条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa58e34593538)
+
+索引公布日 2024-04-08，施行日 2024-06-01。
+
+> 第八条　新城区、居民区、商务区、旅游景区（点）、大型公共活动场所、火车站、长途汽车客运站、轨道交通主要换乘站等建设项目，应当按照标准建设配套城市公共汽车客运服务设施，组织开展由公安、交通运输等部门参加的交通影响评价工作。
+> 配套建设的城市公共汽车客运服务设施应当与建设项目主体工程同步设计、同步建设、同步验收、同步交付使用。
+> 新建、改建或者扩建城市道路，应当根据城市公共交通规划设置城市公共汽车客运服务设施，具备条件的，应当设置城市公共汽车港湾式停靠站。
+
+[第 8 条 · 第二款，配套公交客运设施与主体工程同步 · 查看 Lean 形式化](抚顺市城市公共汽车客运管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，配套公交客运设施与主体工程同步。配套设施须与建设项目主体工程分别同步设计、建设、验收及交付使用 -/
+def busFacilitySynchronous (design construction acceptance delivery : Bool) : Bool :=
+  design && construction && acceptance && delivery
+
+theorem busFacilityAcceptanceMustBeSynchronous (design construction delivery : Bool) :
+    busFacilitySynchronous design construction false delivery = false := by
+  simp [busFacilitySynchronous]
+
+example : busFacilitySynchronous true true true true = true := by decide
+example : busFacilitySynchronous true true false true = false := by decide
+```
+
+</details>
+
+> 第二十七条　禁止从事下列危害城市公共汽车运营安全、扰乱乘车秩序的行为：
+> （一）非法拦截或者强行上下城市公共汽车车辆；
+> （二）在城市公共汽车场站及其出入口通道擅自停放非城市公共汽车车辆、堆放杂物或者摆摊设点等；
+> （三）妨碍驾驶员的正常驾驶；
+> （四）违反规定进入公交专用车道；
+> （五）擅自操作有警示标志的城市公共汽车按钮、开关装置，非紧急状态下动用紧急或者安全装置；
+> （六）妨碍乘客正常上下车；
+> （七）其他危害城市公共汽车运营安全、扰乱乘车秩序的行为。
+> 运营企业从业人员接到报告或者发现上述行为应当及时制止；制止无效的，及时报告公安部门处理。
+
+[第 27 条 · 第二款，运营企业从业人员报告公安部门的条件 · 查看 Lean 形式化](抚顺市城市公共汽车客运管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，运营企业从业人员报告公安部门的条件。从业人员接到前款所列行为的报告或自行发现时，应及时制止，制止无效后应及时报告公安部门 -/
+def busPoliceReportRequired (receivedReport observed interventionFailed : Bool) : Bool :=
+  (receivedReport || observed) && interventionFailed
+
+theorem busPoliceReportRequiresUnsuccessfulIntervention (received observed failed : Bool) :
+    busPoliceReportRequired received observed failed = true ↔
+      (received = true ∨ observed = true) ∧ failed = true := by
+  simp [busPoliceReportRequired, Bool.and_eq_true, Bool.or_eq_true]
+
+example : busPoliceReportRequired false true true = true := by decide
+example : busPoliceReportRequired true false false = false := by decide
+```
+
+</details>
+
+### [抚顺市城市市容管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f8d1c33978)
+
+国家库快照版本 4028abcc61277793016127f8d1c33978。
+
+> 第三十三条　违反本条例第十二条、第十四条、第二十三条第一款规定的，由城市市容行政主管部门责令限期改正，并按照下列规定处罚：
+> （一）擅自变更、修饰或者未按照批准的要求变更、修饰临街建筑物、构筑物外部立面的，按照违法变更、修饰立面面积每平米处以1000元罚款；
+> （二）施工工地未按照规定设置围挡的，按照应当设置围挡长度每延长米处以100元罚款；废水、泥浆随意排放的，按照污染面积每平方米处以500元罚款；工程竣工后未在规定期限拆除临时建筑物、构筑物，清理平整场地的，处以1万以上3万元以下罚款；
+> （三）擅自设置或者未按照批准的要求设置户外广告的，按照擅自设置广告版面面积每平方米处以200元罚款。
+
+[第 33 条 · 第二项第三分句 · 查看 Lean 形式化](抚顺市城市市容管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项第三分句。竣工后未按期拆除临时建构筑物并清理平整场地的罚款闭区间为一万至三万元 -/
+def postCompletionFineInRange (yuan : Nat) : Prop :=
+  10000 ≤ yuan ∧ yuan ≤ 30000
+
+theorem constructionFineIncludesEndpoints :
+    postCompletionFineInRange 10000 ∧ postCompletionFineInRange 30000 := by
+  unfold postCompletionFineInRange
+  decide
+
+example : postCompletionFineInRange 20000 := by unfold postCompletionFineInRange; decide
+example : ¬ postCompletionFineInRange 30001 := by unfold postCompletionFineInRange; decide
+```
+
+</details>
+
+> 第三十四条　违反本条例第十三条第（四）项、第（五）项、第十六条、第十七条、第十八条、第十九条第三款、第二十三条第二款、第二十五条规定的，由城市市容行政主管部门责令限期改正；逾期不改正的，由城市市容行政主管部门按照下列规定处罚；有本条第（一）项、第（二）项情形，拒不改正的，可以予以没收；有本条第（三）项、第（五）项、第（六）项、第（八）项情形的，可以扣押与违法行为相关的
+> 物品、工具或者车辆：
+> （一）在居住区内饲养鸡、鸭、鹅、兔、羊、猪等家禽家畜的，每头（只）处以50元罚款；
+> （二）在户外屠宰禽类的，每只处以50元罚款；屠宰畜类的，每头（只）处以500元罚款；
+> （三）擅自占用城市道路、广场、步行街、游园以及其他公共场地举办节庆、文体、宣传等大型活动或者设置设施、堆放物品的，按照占地面积每平方米处以200元罚款；
+> （四）集贸市场未按照规定的时间、地点和范围经营或者环境不整洁、经营设施不完好的，对市场开办单位处以1000元罚款；
+> （五）临街的经营者超出其经营场所的门窗、外墙、场地界线摆卖、展示商品和进行经营、作业活动的，按照超出面积每平方米处以200元罚款；
+> （六）在露天公共停车场所和其他公共空地内停放、展示预售车辆的，对预售车辆停放者处以每辆1000元罚款；
+> （七）户外广告设施陈旧、破损、到期、失去使用价值未整修或者拆除的，按照广告版面面积每平方米处以100元罚款；
+> （八）擅自或者未按照批准的地点、要求和时限在城市道路、桥梁、建筑物、构筑物以及其他设施或者户外公共场所设置标志、悬挂标语等宣传物品的，处以500元罚款。
+
+[第 34 条 · 第三项和首段所列处罚前置程序 · 查看 Lean 形式化](抚顺市城市市容管理条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项和首段所列处罚前置程序。对应擅自占用情形的面积计罚以已责令限期改正、且逾期未改正为前提 -/
+def publicSpaceOccupationFine (orderedCorrection overdueUncorrected : Bool)
+    (squareMetres : Nat) : Option Nat :=
+  if orderedCorrection && overdueUncorrected then some (200 * squareMetres) else none
+
+theorem publicSpaceFineAfterCorrectionDeadline (squareMetres : Nat) :
+    publicSpaceOccupationFine true true squareMetres = some (200 * squareMetres) ∧
+    publicSpaceOccupationFine true false squareMetres = none := ⟨rfl, rfl⟩
+
+example : publicSpaceOccupationFine true true 5 = some 1000 := rfl
+example : publicSpaceOccupationFine false true 5 = none := rfl
+```
+
+</details>
+
+### [抚顺市城市环境卫生管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612867bbff2673)
+
+国家库快照版本 4028abcc6127779301612867bbff2673。
+
+> 第十条　主次干道两侧、居住区及人流密集地区，由市城市环境卫生行政主管部门
+> 设置封闭式垃圾容器、果皮箱等环境卫生设施。
+
+[第 10 条 · 所列设施设置地点与主管部门 · 查看 Lean 形式化](抚顺市城市环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 所列设施设置地点与主管部门。主次干道两侧、居住区或人流密集地区任一条件成立，市城市环境卫生行政主管部门即承担该条设施设置职责 -/
+def citySanitationPlacementDuty (arterialRoadside residential crowded : Bool) : Bool :=
+  arterialRoadside || residential || crowded
+
+theorem busyAreaTriggersFacilityPlacement :
+    citySanitationPlacementDuty false false true = true := rfl
+
+example : citySanitationPlacementDuty false true false = true := rfl
+example : citySanitationPlacementDuty false false false = false := rfl
+```
+
+</details>
+
+> 第二十二条　居住区内的旱厕由环境卫生专业单位清掏，单位自建的旱厕自行清掏或者委托环境卫生专业单位有偿清掏。
+
+[第 22 条 · 单位自建旱厕的清掏途径 · 查看 Lean 形式化](抚顺市城市环境卫生管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位自建旱厕的清掏途径。单位自建旱厕可自行清掏，或有偿委托环境卫生专业单位清掏 -/
+def unitLatrineCleaningRoute (selfCleaning professional paid : Bool) : Bool :=
+  selfCleaning || (professional && paid)
+
+theorem unitLatrinePaidProfessionalDelegation (professional paid : Bool) :
+    unitLatrineCleaningRoute false professional paid = (professional && paid) := rfl
+
+example : unitLatrineCleaningRoute true false false = true := rfl
+example : unitLatrineCleaningRoute false true false = false := rfl
+```
+
+</details>
+
+### [抚顺市城市绿化管理条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec078e8997e8f)
+
+索引公布日 2017-09-28，施行日 2017-09-28。
+
+> 第二十三条　公园内不得擅自设置临时商业服务设施和摊点。确需设置的，由管理单位提出方案，报市城市绿化行政主管部门按照规划方案批准。
+> 第4章　 法律责任
+
+[第 23 条 · 确需在公园设置临时商业服务设施和摊点的程序 · 查看 Lean 形式化](抚顺市城市绿化管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 确需在公园设置临时商业服务设施和摊点的程序。确有设置需要时，由管理单位提出方案，由市城市绿化行政主管部门依规划方案批准 -/
+def parkStallProcedureMet (necessary managementProposal planningApproval : Bool) : Bool :=
+  necessary && managementProposal && planningApproval
+
+theorem parkStallProposalAloneInsufficient (necessary : Bool) :
+    parkStallProcedureMet necessary true false = false := by
+  cases necessary <;> rfl
+
+example : parkStallProcedureMet true true true = true := rfl
+example : parkStallProcedureMet true false true = false := rfl
+```
+
+</details>
+
+> 第二十八条　违反本条例规定，在城市绿地内建设永久性建筑物或者未经批准擅自在城市绿地内进行临时建设的，由市城市规划行政主管部门依照有关法律、法规的规定予以处罚。
+
+[第 28 条 · 城市绿地内建筑物和临时建设的处罚触发情形 · 查看 Lean 形式化](抚顺市城市绿化管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市绿地内建筑物和临时建设的处罚触发情形。违反条例在城市绿地内建设永久性建筑物、或未经批准开展临时建设，属于该条列举的处罚情形 -/
+inductive GreenSpaceConstruction where
+  | permanentBuilding | temporaryConstruction
+
+def violatesGreenSpaceConstructionRule
+    (kind : GreenSpaceConstruction) (inUrbanGreenSpace approved : Bool) : Bool :=
+  inUrbanGreenSpace && (match kind with
+    | .permanentBuilding => true
+    | .temporaryConstruction => !approved)
+
+theorem temporaryGreenSpaceConstructionApproval (approved : Bool) :
+    violatesGreenSpaceConstructionRule .temporaryConstruction true approved = !approved := rfl
+
+example : violatesGreenSpaceConstructionRule .permanentBuilding true false = true := rfl
+example : violatesGreenSpaceConstructionRule .temporaryConstruction true true = false := rfl
+```
+
+</details>
+
+### [抚顺市城市道路管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0d85a65e5120a)
+
+索引公布日 2026-08-24，施行日 2026-10-01。
+
+> 第二十五条　下列城市道路范围内除市政公用设施建设和养护、维修等特殊需要外，不得占用：
+> （一）医院、学校、幼儿园、敬老院门前及其两侧五十米范围内；
+> （二）公交站亭两侧、道路交叉路口周边和弯路三十米范围内及桥面；
+> （三）人行天桥、地下通道、消防通道和消防设施及其周边十米范围内；
+> （四）盲道等无障碍设施及其周边0.2米范围内；
+> （五）地下管线闸阀、检查井、雨水井、污水井的使用和操作范围内；
+> （六）其他法律、法规、规章规定不得占用的。
+
+[第 25 条 · 第一项门前及两侧道路范围和条首例外 · 查看 Lean 形式化](抚顺市城市道路管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项门前及两侧道路范围和条首例外。对列举场所门前或其任一侧五十米以内的道路核对特殊需要例外 -/
+def listedFrontageOccupancyProhibited
+    (atListedSite atEntrance specialNeed : Bool) (sideDistanceMetres : Nat) : Bool :=
+  atListedSite && (atEntrance || decide (sideDistanceMetres ≤ 50)) && !specialNeed
+
+theorem occupancyProhibitedAtFiftyMetres :
+    listedFrontageOccupancyProhibited true false false 50 = true := by
+  decide
+
+example : listedFrontageOccupancyProhibited true true false 100 = true := by decide
+example : listedFrontageOccupancyProhibited true false false 51 = false := by decide
+example : listedFrontageOccupancyProhibited true false true 50 = false := by decide
+```
+
+</details>
+
+> 第二十九条　埋设在城市道路下的管线发生故障需要紧急抢修的，可以先行破路抢修，同时通知城市道路管理行政部门和公安交通管理部门，并在二十四小时内补办批准手续。
+
+[第 29 条 · 道路下故障管线紧急抢修的通知和补办程序 · 查看 Lean 形式化](抚顺市城市道路管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 道路下故障管线紧急抢修的通知和补办程序。在确需紧急抢修的情形同时通知两个部门并在二十四小时内补办 -/
+def emergencyRoadRepairProcedure (urgent notifiedRoad notifiedTraffic : Prop)
+    (filingHours : Nat) : Prop :=
+  urgent ∧ notifiedRoad ∧ notifiedTraffic ∧ filingHours ≤ 24
+
+theorem emergencyRoadRepairFilingWithinDay {u r t : Prop} {hours : Nat}
+    (h : emergencyRoadRepairProcedure u r t hours) : hours ≤ 24 :=
+  h.2.2.2
+
+example : emergencyRoadRepairProcedure True True True 24 :=
+  ⟨trivial, trivial, trivial, by decide⟩
+
+example : ¬ emergencyRoadRepairProcedure True True True 25 :=
+  fun h => (by decide : ¬ 25 ≤ 24) (emergencyRoadRepairFilingWithinDay h)
+
+example : ¬ emergencyRoadRepairProcedure True True False 1 :=
+  fun h => h.2.2.1
+```
+
+</details>
+
+### [抚顺市客运出租汽车管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6d6283741)
+
+国家库快照版本 4028abcc61277793016127f6d6283741。
+
+> 第十三条　道路运输证实行年度审验。年度审验不合格或者超过12个月未接受年度审验的客运出租汽车，吊销道路运输证，不得继续营运。
+
+[第 13 条 · 年度审验结果与超期未审验 · 查看 Lean 形式化](抚顺市客运出租汽车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度审验结果与超期未审验。审验不合格或超过十二个月未接受审验时触发吊销条件 -/
+def taxiReviewRevocation (failedReview : Bool) (monthsWithoutReview : Nat) : Bool :=
+  failedReview || decide (12 < monthsWithoutReview)
+
+theorem taxiReviewTwelveMonthBoundary :
+    taxiReviewRevocation false 12 = false ∧ taxiReviewRevocation false 13 = true := by
+  decide
+
+example : taxiReviewRevocation true 1 = true := by decide
+example : taxiReviewRevocation false 11 = false := by decide
+```
+
+</details>
+
+> 第二十四条　客运出租汽车驾驶员遇有下列情况之一的，可以拒绝提供服务：
+> （一）携带易燃、易爆等危险品乘车的；
+> （二）故意损坏车辆的；
+> （三）在禁止停车路段或者在禁止调头路段逆向拦车的；
+> （四）精神病患者和酗酒者乘车无人陪同的；
+> （五）不支付经过依法收费的设施和路段所应支付费用的；
+> （六）携带大型宠物的（导盲犬除外）；
+> （七）实施或者要求客运出租汽车驾驶员实施违法行为的。
+
+[第 24 条 · 第六项大型宠物与导盲犬例外 · 查看 Lean 形式化](抚顺市客运出租汽车管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第六项大型宠物与导盲犬例外。大型宠物可以触发该项拒载事由，导盲犬适用例外 -/
+def largePetRefusalGround (largePet guideDog : Bool) : Bool :=
+  largePet && !guideDog
+
+theorem guideDogExemptFromPetGround (largePet : Bool) :
+    largePetRefusalGround largePet true = false := by
+  cases largePet <;> decide
+
+example : largePetRefusalGround true false = true := by decide
+example : largePetRefusalGround true true = false := by decide
+```
+
+</details>
+
+### [抚顺市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181927f1276019469d68b4577d5)
+
+索引公布日 2024-12-13，施行日 2025-03-01。
+
+> 第九条　市、县（区）人民政府应当分区分级规划设置居
+> 家养老服务设施。新建住宅区配套建设居家养老服务设施的，应当依法纳入供应地块的规划条件，并在国有建设用地使用权出让合同或者划拨决定书中明确配套建设、移交方式、产权归属等内容。
+> 新建住宅区应当按照每百户（不足百户的按照百户计，下同）建筑面积不少于二十五平方米，且单处不少于二百五十平方米的标准配套建设居家养老服务设施。
+> 已建成住宅区按照每百户建筑面积不少于二十平方米，且单处不少于二百平方米的标准配套建设居家养老服务设施。未达到标准的由县、区人民政府通过资源整合、购置、租赁、腾退、置换等方式予以解决。
+> 居家养老服务设施应当符合相关公共设施配套标准和设计规范，满足通风采光、无障碍设施建设、环境保护、消防安全、卫生防疫、紧急救援、食品安全等要求。
+> 居家养老服务设施应当优先设置在建筑物低层，不得设置在地下室、半地下室；设置在二层以上的，应当配置电梯或者无障碍通道。
+
+[第 9 条 · 第二款及第三款住宅区配套养老设施面积 · 查看 Lean 形式化](抚顺市居家养老服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款及第三款住宅区配套养老设施面积。按户数向上折算百户组数，再分别核对住宅区配套面积和单处面积 -/
+def elderCareAreaStandard (newDevelopment : Bool) (households totalArea siteArea : Nat) :
+    Bool :=
+  let hundredHouseholdGroups := (households + 99) / 100
+  let rate := if newDevelopment then 25 else 20
+  let minimumSite := if newDevelopment then 250 else 200
+  decide (rate * hundredHouseholdGroups ≤ totalArea) && decide (minimumSite ≤ siteArea)
+
+theorem newElderCareAreaAt1001Households :
+    elderCareAreaStandard true 1001 275 250 = true ∧
+      elderCareAreaStandard true 1001 274 250 = false ∧
+      elderCareAreaStandard true 1001 275 249 = false := by
+  decide
+
+example : elderCareAreaStandard false 1001 220 200 = true := by decide
+example : elderCareAreaStandard false 1001 219 200 = false := by decide
+```
+
+</details>
+
+### [抚顺市志愿服务条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128191b8259e8)
+
+国家库快照版本 4028abcc61277793016128191b8259e8。
+
+> 第十二条　符合以下条件的人员，经向志愿者组织提出申请和志愿者组织同意，可以登记成为志愿者：
+> （一）自愿从事志愿服务；
+> （二）具备与志愿服务相应的健康条件；
+> （三）具有相应的体能和服务技能；
+> （四）遵守国家法律。
+
+[第 12 条 · 第十二条登记条件 · 查看 Lean 形式化](抚顺市志愿服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十二条登记条件。登记许可要求申请、组织同意及四项服务和守法条件 -/
+def VolunteerRegistration (willing healthy fitAndSkilled lawAbiding applied consented : Prop) : Prop :=
+  willing ∧ healthy ∧ fitAndSkilled ∧ lawAbiding ∧ applied ∧ consented
+
+theorem registrationRequiresConsent {willing healthy fitAndSkilled lawAbiding applied consented : Prop}
+    (h : VolunteerRegistration willing healthy fitAndSkilled lawAbiding applied consented) :
+    consented :=
+  h.2.2.2.2.2
+
+example : VolunteerRegistration True True True True True True := by
+  unfold VolunteerRegistration
+  decide
+
+example : ¬ VolunteerRegistration True True True True True False := by
+  unfold VolunteerRegistration
+  decide
+```
+
+</details>
+
+> 第十八条　对违反本条例及市志愿服务联合会章程的注册志愿者，情节严重的可以撤销其注册志愿者资格。
+
+[第 18 条 · 第十八条撤销资格条件 · 查看 Lean 形式化](抚顺市志愿服务条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十八条撤销资格条件。注册志愿者违反条例及章程并且情节严重时，可以撤销资格 -/
+def VolunteerRevocation (registered violatedOrdinance violatedCharter serious : Prop) : Prop :=
+  registered ∧ violatedOrdinance ∧ violatedCharter ∧ serious
+
+theorem noRevocationWithoutSeriousness {registered violatedOrdinance violatedCharter serious : Prop}
+    (h : ¬ serious) : ¬ VolunteerRevocation registered violatedOrdinance violatedCharter serious :=
+  fun eligible => h eligible.2.2.2
+
+example : VolunteerRevocation True True True True := by
+  unfold VolunteerRevocation
+  decide
+
+example : ¬ VolunteerRevocation True True True False := by
+  unfold VolunteerRevocation
+  decide
+```
+
+</details>
+
+### [抚顺市技术市场管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f645763698)
+
+索引公布日 2005-11-25。
+
+> 第五条　除国家有特殊规定的以外，凡有益于经济建设、社会发展和科技进步的技术、技术信息，均可进入技术市场。
+> 技术交易活动不受地区、行业、隶属关系、经济性质和专业范围的限制。
+
+[第 5 条 · 第五条第一款一般准入及国家特别规定例外 · 查看 Lean 形式化](抚顺市技术市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五条第一款一般准入及国家特别规定例外。没有国家特别规定时，具有条文所列效益的技术或技术信息可依一般条款进入市场 -/
+def GeneralTechnologyMarketAdmission (qualifyingTechnologyOrInformation beneficial specialRule : Prop) :
+    Prop :=
+  qualifyingTechnologyOrInformation ∧ beneficial ∧ ¬ specialRule
+
+theorem specialRuleDisplacesGeneralAdmission {qualifying beneficial specialRule : Prop}
+    (h : specialRule) : ¬ GeneralTechnologyMarketAdmission qualifying beneficial specialRule :=
+  fun admission => admission.2.2 h
+
+example : GeneralTechnologyMarketAdmission True True False := by
+  unfold GeneralTechnologyMarketAdmission
+  decide
+
+example : ¬ GeneralTechnologyMarketAdmission True True True := by
+  unfold GeneralTechnologyMarketAdmission
+  decide
+```
+
+</details>
+
+> 第十八条　技术合同买方可以从投产项目的新增纯收入中一次性提取3%至5%作为酬金，奖励为实施该项技术做出显著成绩的有关人员。
+
+[第 18 条 · 第十八条的一次性奖励酬金 · 查看 Lean 形式化](抚顺市技术市场管理条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十八条的一次性奖励酬金。技术合同买方可从投产项目新增纯收入中一次性提取百分之三至五奖励有显著实施成绩的人员 -/
+def TechnologyRewardAllowed (buyer qualifyingIncome notableContribution oneTime : Prop)
+    (rateBasisPoints : Nat) : Prop :=
+  buyer ∧ qualifyingIncome ∧ notableContribution ∧ oneTime ∧
+    300 ≤ rateBasisPoints ∧ rateBasisPoints ≤ 500
+
+theorem rewardIncludesEndpoints {buyer income contribution once : Prop}
+    (hBuyer : buyer) (hIncome : income) (hContribution : contribution) (hOnce : once) :
+    TechnologyRewardAllowed buyer income contribution once 300 ∧
+    TechnologyRewardAllowed buyer income contribution once 500 :=
+  ⟨⟨hBuyer, hIncome, hContribution, hOnce, by decide, by decide⟩,
+    ⟨hBuyer, hIncome, hContribution, hOnce, by decide, by decide⟩⟩
+
+example : TechnologyRewardAllowed True True True True 500 := by
+  unfold TechnologyRewardAllowed
+  decide
+
+example : ¬ TechnologyRewardAllowed True True True True 501 := by
+  unfold TechnologyRewardAllowed
+  decide
+```
+
+</details>
+
+### [抚顺市排水管理条例](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfaa79ca0a57)
+
+索引公布日 2020-11-24，施行日 2021-03-01。
+
+> 第三条　本条例所称排水是指对排入排水设施的产业废水、生活污水（以下统称污水）和雨水的接纳、输送、处理、排放的行为。
+> 本条例所称排水设施，包括排水管网、泵站、污水处理厂及其附属设施。排水设施分为公共排水设施和自用排水设施。公共排水设施是指提供公共服务的排水设施；自用排水设施是指供本区域特定单位或者个体经营者专用的排水设施。
+> 本条例所称排水户，包括工业、建筑、餐饮、医疗等排放产业废水、生活污水活动的企业事业机关单位、个体工商户。
+
+[第 3 条 · 第三条的排水户定义 · 查看 Lean 形式化](抚顺市排水管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三条的排水户定义。从事产业废水或生活污水排放活动的企业事业机关单位或个体工商户属于排水户 -/
+def DrainageUser (organization individualBusiness industrial domestic : Prop) : Prop :=
+  (organization ∨ individualBusiness) ∧ (industrial ∨ domestic)
+
+theorem householdBusinessWithDomesticWastewaterIsDischarger
+    {organization individualBusiness industrial domestic : Prop}
+    (hBusiness : individualBusiness) (hDomestic : domestic) :
+    DrainageUser organization individualBusiness industrial domestic :=
+  ⟨Or.inr hBusiness, Or.inr hDomestic⟩
+
+example : DrainageUser False True False True := by
+  unfold DrainageUser
+  decide
+
+example : ¬ DrainageUser True False False False := by
+  unfold DrainageUser
+  decide
+```
+
+</details>
+
+> 第二十四条　禁止下列损害排水与污水处理设施的行为:
+> （一）损毁、盗窃排水与污水处理设施；
+> （二）穿凿、堵塞排水与污水处理设施；
+> （三）向排水与污水处理设施排放、倾倒剧毒、易燃易爆、腐蚀性废液和废渣；
+> （四）向排水与污水处理设施倾倒垃圾、渣土、施工泥浆等废弃物；
+> （五）建设占压排水与污水处理设施的建筑物、构筑物或者其他设施；
+> （六）其他危及排水与污水处理设施安全的活动。
+
+[第 24 条 · 第二十四条第四项和第五项 · 查看 Lean 形式化](抚顺市排水管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十四条第四项和第五项。禁止向设施倾倒所列废弃物，也禁止建设占压设施的建筑物、构筑物等设施 -/
+def ProhibitedWasteDumpOrConstruction (dumpedWasteIntoFacility builtOverFacility : Prop) : Prop :=
+  dumpedWasteIntoFacility ∨ builtOverFacility
+
+theorem buildingOverFacilityIsProhibited {dumpedWasteIntoFacility builtOverFacility : Prop}
+    (h : builtOverFacility) : ProhibitedWasteDumpOrConstruction dumpedWasteIntoFacility builtOverFacility :=
+  Or.inr h
+
+example : ProhibitedWasteDumpOrConstruction True False := by
+  unfold ProhibitedWasteDumpOrConstruction
+  decide
+
+example : ¬ ProhibitedWasteDumpOrConstruction False False := by
+  unfold ProhibitedWasteDumpOrConstruction
+  decide
+```
+
+</details>
+
+### [抚顺市政务数据资源共享开放条例](https://flk.npc.gov.cn/detail?id=ff808181857bc62f018591b6d68826db)
+
+索引公布日 2022-12-07，施行日 2023-03-01。
+
+> 第二十二条　政务部门通过共享平台获取的文书类、证照类、合同类政务数据资源，与纸质文书具有同等效力，可以作为行政管理和公共服务的依据。
+> 政务部门办理公民、法人和其他组织的政府服务事项，应当充分利用共享信息。凡是能够通过共享平台获取政务数据资源的，除法律、法规另有规定外，不得要求重复提交。
+
+[第 22 条 · 第二十二条第二款禁止重复提交 · 查看 Lean 形式化](抚顺市政务数据资源共享开放条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十二条第二款禁止重复提交。政务部门办理政府服务事项，能够通过共享平台获取政务数据资源且法律、法规没有另行规定的，不得要求重复提交 -/
+def duplicateSubmissionForbidden
+    (governmentService platformAccessible legalException : Bool) : Bool :=
+  governmentService && platformAccessible && !legalException
+
+theorem duplicateSubmissionBanIff
+    (governmentService platformAccessible legalException : Bool) :
+    duplicateSubmissionForbidden governmentService platformAccessible legalException = true ↔
+      (governmentService = true ∧ platformAccessible = true) ∧ legalException = false := by
+  cases legalException <;> simp [duplicateSubmissionForbidden]
+
+example : duplicateSubmissionForbidden true true false = true := by decide
+example : duplicateSubmissionForbidden true true true = false := by decide
+example : duplicateSubmissionForbidden true false false = false := by decide
+```
+
+</details>
+
+### [抚顺市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d362c93a53416)
+
+索引公布日 2021-10-22，施行日 2022-01-01。
+
+> 第二十七条　市、县（区）人民政府及有关部门应当加强对下列公共服务设施的规划、建设、维护和管理，保障文明行为促进工作的实施：
+> （一）交通标志、交通标线、交通信号灯、交通监控系统等交通设施；
+> （二）人行横道、过街天桥、地下通道、绿化照明、停车泊位等市政设施；
+> （三）盲道、坡道、电梯等无障碍设施；
+> （四）公共厕所，垃圾、污水处理等环卫设施；
+> （五）体育场（馆）、图书馆、文化馆、美术馆、博物馆、影剧院等公共文化设施；
+> （六）公园、广场等休闲娱乐设施；
+> （七）居住小区、街道、楼宇、门牌等地名标识标志设施；
+> （八）公益广告栏、宣传栏，文明行为提示牌等广告宣传设施；
+> （九）其他与文明行为促进有关的设施。
+
+[第 27 条 · 第二十七条公共服务设施管理职责 · 查看 Lean 形式化](抚顺市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十七条公共服务设施管理职责。市、县区人民政府及有关部门对列举的公共服务设施和其他与文明行为促进有关的设施承担加强规划、建设、维护和管理的职责 -/
+inductive Facility where
+  | traffic | municipal | accessibility | sanitation | publicCulture | leisure
+  | placeNameSign | publicNotice | other (relatedToCivilConductPromotion : Bool)
+
+def coveredFacility : Facility → Bool
+  | .other related => related
+  | _ => true
+
+inductive FacilityDuty where
+  | planning | construction | maintenance | management
+
+def facilityDutiesApply (isResponsibleAuthority : Bool) (facility : Facility)
+    : FacilityDuty → Bool
+  | .planning | .construction | .maintenance | .management =>
+      isResponsibleAuthority && coveredFacility facility
+
+theorem otherFacilityDutiesIff (isResponsibleAuthority related : Bool) :
+    (∀ duty, facilityDutiesApply isResponsibleAuthority (.other related) duty = true) ↔
+      isResponsibleAuthority = true ∧ related = true := by
+  constructor
+  · intro duties
+    simpa [facilityDutiesApply, coveredFacility] using duties .planning
+  · intro conditions duty
+    cases duty <;> simp [facilityDutiesApply, coveredFacility, conditions.1, conditions.2]
+
+example : facilityDutiesApply true .accessibility .maintenance = true := by decide
+example : facilityDutiesApply true (.other false) .planning = false := by decide
+example : facilityDutiesApply false .sanitation .management = false := by decide
 ```
 
 </details>
@@ -280,34 +1291,34 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [抚顺市体育市场管理条例](原文/抚顺市体育市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0736b707d87) | 25 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 6 条 · 制定编制主体](条文补录2201.lean#L12) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [8](抚顺市体育市场管理条例.lean#L11) · [第 9 条 · 并列依据核对](条文补录2301.lean#L12) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 13 条 · 并列行为核对](条文补录2301.lean#L26) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 16 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 17 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L16) · [第 19 条 · 分项义务](条文补录301.lean#L14) · [第 20 条 · 及时办理](条文补录1201.lean#L26) · [第 21 条 · 限期指令核对](条文补录2601.lean#L12) · [第 22 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L13) |
+| [抚顺市促进旅游产业发展条例](原文/抚顺市促进旅游产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747be4430e142c) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 并列三项任务](条文补录1101.lean#L13) · [第 6 条 · 规划方案核对](条文补录1401.lean#L13) · [第 7 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 8 条 · 阶段义务](条文补录501.lean#L15) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 11 条 · 鼓励事项](条文补录1501.lean#L26) · [第 12 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 14 条 · 鼓励事项](条文补录1501.lean#L40) · [第 15 条 · 层级履行核对](条文补录4701.lean#L13) · [第 16 条 · 规划方案核对](条文补录1401.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L23) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L27) · [20](抚顺市促进旅游产业发展条例.lean#L11) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 23 条 · 义务](行为规范001.lean#L31) · [24](抚顺市促进旅游产业发展条例.lean#L32) · [第 25 条 · 义务](行为规范001.lean#L35) · [第 26 条 · 义务](行为规范001.lean#L39) · [第 27 条 · 义务](行为规范001.lean#L43) · [第 28 条 · 周期办理](条文补录1201.lean#L39) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) |
+| [抚顺市促进民营经济发展条例](原文/抚顺市促进民营经济发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710f5488430ff9) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 实际情况和需要核对](条文补录7401.lean#L11) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 7 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 8 条 · 支持事项](条文补录1501.lean#L54) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 13 条 · 并列两项任务](条文补录1101.lean#L26) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 16 条 · 办理程度核对](条文补录2501.lean#L13) · [第 17 条 · 并列两项任务](条文补录1101.lean#L39) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 20 条 · 义务](行为规范001.lean#L99) · [第 21 条 · 义务](行为规范001.lean#L103) · [第 22 条 · 义务](行为规范001.lean#L107) · [第 23 条 · 义务](行为规范001.lean#L111) · [第 25 条 · 任一情形](条文补录001.lean#L14) · [第 26 条 · 清单义务适用](条文补录2001.lean#L13) · [第 27 条 · 任一情形](条文补录001.lean#L33) · [第 28 条 · 任一情形](条文补录001.lean#L50) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 30 条 · 鼓励事项](条文补录1501.lean#L68) · [第 32 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 义务与禁止](条文补录601.lean#L14) · [第 35 条 · 分项禁止](条文补录301.lean#L33) · [第 36 条 · 可选申请及提议](条文补录3101.lean#L12) · [37](抚顺市促进民营经济发展条例.lean#L11) · [38](抚顺市促进民营经济发展条例.lean#L34) |
+| [抚顺市制定地方性法规条例](原文/抚顺市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016884039c5e1b1a) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 分项义务](条文补录301.lean#L59) · [第 4 条 · 按项核对地方立法事项](条文补录9301.lean#L12) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 办理程度核对](条文补录2501.lean#L26) · [第 7 条 · 主体许可行为](条文补录901.lean#L12) · [第 8 条 · 说明与告知内容核对](条文补录3001.lean#L12) · [第 9 条 · 阶段义务](条文补录501.lean#L41) · [第 10 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 14 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 15 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 17 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L26) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 21 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 22 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 24 条 · 过半数](条文补录101.lean#L13) · [第 25 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 26 条 · 条件义务](条文补录401.lean#L28) · [第 27 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 28 条 · 阶段义务](条文补录501.lean#L54) · [第 29 条 · 派员职责核对](条文补录2801.lean#L39) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 31 条 · 条件义务](条文补录401.lean#L41) · [第 32 条 · 阶段义务](条文补录501.lean#L67) · [第 33 条 · 报告报送要求](条文补录2401.lean#L11) · [第 34 条 · 可选行为记录](条文补录9901.lean#L12) · [第 35 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 36 条 · 并列行为核对](条文补录2301.lean#L40) · [第 37 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 38 条 · 过半数](条文补录101.lean#L26) · [第 39 条 · 主体许可行为](条文补录901.lean#L25) · [第 40 条 · 期限余量](数值规则.lean#L11) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 42 条 · 登记备案要求](条文补录2401.lean#L24) · [第 43 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 44 条 · 主体许可行为](条文补录901.lean#L38) · [第 45 条 · 决定审批主体](条文补录2201.lean#L25) · [第 46 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 47 条 · 过半数](条文补录101.lean#L42) · [第 49 条 · 择一事由和适用性核对](条文补录7901.lean#L28) · [50](抚顺市制定地方性法规条例.lean#L11) · [第 51 条 · 义务](行为规范001.lean#L118) · [第 52 条 · 阶段义务](条文补录501.lean#L80) |
 | [抚顺市噪声污染防治条例](原文/抚顺市噪声污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019469d156f16d6e) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L78) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 6 条 · 义务](行为规范001.lean#L125) · [第 7 条 · 逐年办理](条文补录1201.lean#L52) · [第 8 条 · 并列公开核对](条文补录2301.lean#L54) · [第 9 条 · 义务](行为规范001.lean#L129) · [第 10 条 · 公示公开要求](条文补录2401.lean#L37) · [第 11 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 13 条 · 义务](行为规范001.lean#L133) · [第 14 条 · 如实提供](条文补录1201.lean#L65) · [第 15 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L137) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 19 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L40) · [22](抚顺市噪声污染防治条例.lean#L11) · [第 23 条 · 明示途径核对](条文补录2701.lean#L12) · [第 24 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 25 条 · 条件许可行为](条文补录901.lean#L51) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 29 条 · 义务](行为规范001.lean#L141) · [第 30 条 · 义务](行为规范001.lean#L145) · [第 31 条 · 数量下限](条文补录101.lean#L55) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 36 条 · 法律法规转致](条文补录1001.lean#L39) |
+| [抚顺市地方铁路管理条例](原文/抚顺市地方铁路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128617aec2097) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 职责分工事项](条文补录801.lean#L56) · [第 4 条 · 义务](行为规范001.lean#L152) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 7 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 8 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 9 条 · 直接负责事项](条文补录801.lean#L71) · [第 10 条 · 条件义务](条文补录401.lean#L54) · [第 11 条 · 分句条件义务](条文补录601.lean#L27) · [第 12 条 · 全部条件](条文补录001.lean#L68) · [13](抚顺市地方铁路管理条例.lean#L11) · [第 15 条 · 依规办理核对](条文补录3801.lean#L26) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 17 条 · 并列原则核对](条文补录1401.lean#L39) · [第 18 条 · 义务](行为规范001.lean#L156) · [第 19 条 · 各级职责](条文补录701.lean#L27) · [第 21 条 · 分项禁止](条文补录301.lean#L94) · [第 22 条 · 责令事项核对](条文补录2601.lean#L26) · [第 23 条 · 罚款区间](条文补录001.lean#L86) · [第 24 条 · 限期指令核对](条文补录2601.lean#L40) · [第 25 条 · 罚款区间](数值规则.lean#L24) · [第 26 条 · 罚款区间](条文补录001.lean#L99) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L52) |
+| [抚顺市城乡规划管理条例](原文/抚顺市城乡规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f43650344b) | 58 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 直接负责事项](条文补录801.lean#L86) · [第 4 条 · 并列两项任务](条文补录1101.lean#L52) · [第 5 条 · 并列原则核对](条文补录1401.lean#L52) · [第 7 条 · 义务](行为规范001.lean#L163) · [第 8 条 · 规划方案核对](条文补录1401.lean#L65) · [第 9 条 · 组织实施主体](条文补录2201.lean#L38) · [第 10 条 · 任一情形](条文补录001.lean#L116) · [第 11 条 · 任一情形](条文补录001.lean#L134) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 13 条 · 工作日数余量](条文补录001.lean#L150) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 工作日数余量](条文补录001.lean#L169) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 17 条 · 事项发生阶段核对](条文补录7001.lean#L56) · [第 18 条 · 数量下限](条文补录101.lean#L68) · [第 19 条 · 条件义务](条文补录401.lean#L80) · [第 20 条 · 工作日数余量](条文补录001.lean#L189) · [第 21 条 · 条件禁止](条文补录401.lean#L93) · [第 23 条 · 期限余量](数值规则.lean#L37) · [第 24 条 · 条件义务](条文补录401.lean#L106) · [第 25 条 · 条件义务](条文补录401.lean#L119) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 27 条 · 规划方案核对](条文补录1401.lean#L78) · [第 28 条 · 阶段义务](条文补录501.lean#L93) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 31 条 · 任一情形](条文补录001.lean#L204) · [第 32 条 · 数量下限](条文补录101.lean#L84) · [33](抚顺市城乡规划管理条例.lean#L11) · [第 34 条 · 阶段义务](条文补录501.lean#L106) · [第 35 条 · 日数余量](条文补录001.lean#L225) · [第 36 条 · 义务](行为规范001.lean#L167) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 38 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 39 条 · 日数余量](条文补录001.lean#L247) · [第 40 条 · 日数余量](条文补录001.lean#L263) · [第 41 条 · 日数余量](条文补录001.lean#L279) · [第 42 条 · 日数余量](条文补录001.lean#L296) · [第 43 条 · 义务](行为规范001.lean#L171) · [44](抚顺市城乡规划管理条例.lean#L27) · [第 45 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 47 条 · 数量下限](条文补录101.lean#L98) · [第 49 条 · 主体权利行使](条文补录901.lean#L64) · [第 50 条 · 分句条件义务](条文补录601.lean#L40) · [第 51 条 · 列举情形之一](条文补录301.lean#L115) · [第 52 条 · 日数余量](条文补录001.lean#L312) · [第 53 条 · 限期指令核对](条文补录2601.lean#L54) · [第 54 条 · 罚款区间](条文补录001.lean#L325) · [第 55 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L65) |
+| [抚顺市城市供水用水管理条例](原文/抚顺市城市供水用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128153e5a55f1) | 51 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 并列行为核对](条文补录2301.lean#L68) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 5 条 · 义务](行为规范001.lean#L178) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 9 条 · 符合要求核对](条文补录3801.lean#L68) · [第 10 条 · 征求职责核对](条文补录2801.lean#L52) · [第 11 条 · 分句条件义务](条文补录601.lean#L53) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 14 条 · 并列行为核对](条文补录2301.lean#L82) · [第 15 条 · 条件禁令分支核对](条文补录3701.lean#L96) · [16](抚顺市城市供水用水管理条例.lean#L11) · [第 17 条 · 组织实施主体](条文补录2201.lean#L51) · [第 18 条 · 义务](行为规范001.lean#L182) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 20 条 · 条件义务](条文补录401.lean#L132) · [第 21 条 · 标准规范核对](条文补录1401.lean#L91) · [第 23 条 · 逐项履行和适用性核对](条文补录7901.lean#L44) · [第 24 条 · 分句条件义务](条文补录601.lean#L66) · [第 25 条 · 分项义务](条文补录301.lean#L139) · [第 26 条 · 提前量](条文补录101.lean#L110) · [第 27 条 · 分项义务](条文补录301.lean#L159) · [第 28 条 · 全部条件](条文补录001.lean#L338) · [第 29 条 · 工作日数余量](条文补录001.lean#L353) · [第 30 条 · 立即办理](条文补录1201.lean#L78) · [第 31 条 · 条件义务](条文补录401.lean#L145) · [第 32 条 · 制定编制主体](条文补录2201.lean#L64) · [第 33 条 · 期限余量](数值规则.lean#L51) · [第 34 条 · 条件许可行为](条文补录901.lean#L77) · [第 35 条 · 工作日数余量](条文补录001.lean#L366) · [第 36 条 · 禁止行为](条文补录001.lean#L379) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 38 条 · 罚款区间](条文补录001.lean#L397) · [第 39 条 · 罚款区间](条文补录001.lean#L410) · [第 40 条 · 责令停止事项核对](条文补录8901.lean#L11) · [第 41 条 · 罚款区间](条文补录001.lean#L424) · [第 42 条 · 罚款区间](条文补录001.lean#L437) · [第 43 条 · 罚款区间](条文补录001.lean#L450) · [第 44 条 · 罚款区间](条文补录001.lean#L463) · [第 45 条 · 限期指令核对](条文补录2601.lean#L68) · [第 46 条 · 数量上限](条文补录101.lean#L122) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 49 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 50 条 · 可选行为记录](条文补录9901.lean#L31) |
+| [抚顺市城市供热条例](原文/抚顺市城市供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbedd93ce3) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 并列原则核对](条文补录1401.lean#L104) · [第 6 条 · 分句条件禁止](条文补录601.lean#L79) · [第 7 条 · 条件禁止](条文补录401.lean#L158) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 10 条 · 义务](行为规范001.lean#L189) · [第 11 条 · 明示办理依据核对](条文补录6301.lean#L10) · [12](抚顺市城市供热条例.lean#L11) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 14 条 · 条件义务](条文补录401.lean#L171) · [第 15 条 · 条件义务](条文补录401.lean#L184) · [第 16 条 · 数量下限](条文补录101.lean#L134) · [第 17 条 · 义务](行为规范001.lean#L193) · [第 19 条 · 条件义务](条文补录401.lean#L197) · [第 20 条 · 全部条件](条文补录001.lean#L476) · [第 21 条 · 可选行为记录](条文补录9901.lean#L50) · [第 22 条 · 日数余量](条文补录001.lean#L499) · [第 23 条 · 任一情形](条文补录001.lean#L513) · [第 24 条 · 期限余量](数值规则.lean#L65) · [第 25 条 · 禁止行为](条文补录001.lean#L532) · [第 26 条 · 分项禁止](条文补录301.lean#L180) · [第 27 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 28 条 · 日数余量](条文补录001.lean#L551) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 30 条 · 义务](行为规范001.lean#L197) · [第 31 条 · 义务](行为规范001.lean#L201) · [第 32 条 · 条件义务](条文补录401.lean#L210) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 34 条 · 工作日数余量](条文补录001.lean#L564) · [第 35 条 · 分句条件义务](条文补录601.lean#L92) · [36](抚顺市城市供热条例.lean#L31) · [第 37 条 · 阶段义务](条文补录501.lean#L119) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 39 条 · 立即办理](条文补录1201.lean#L91) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 43 条 · 限期指令核对](条文补录2601.lean#L82) · [第 45 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 46 条 · 可选行为记录](条文补录9901.lean#L69) |
+| [抚顺市城市公共汽车客运管理条例](原文/抚顺市城市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa58e34593538) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L203) · [第 3 条 · 原则适用核对](条文补录3801.lean#L96) · [第 4 条 · 逐年活动指定周核对](条文补录11301.lean#L11) · [第 5 条 · 职责分工事项](条文补录801.lean#L131) · [第 6 条 · 义务](行为规范001.lean#L208) · [第 7 条 · 当时履责分支核对](条文补录3701.lean#L110) · [8](抚顺市城市公共汽车客运管理条例.lean#L11) · [第 9 条 · 通知告知要求](条文补录2401.lean#L50) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 11 条 · 分句条件义务](条文补录601.lean#L118) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 14 条 · 全部条件](条文补录001.lean#L580) · [第 15 条 · 提前量](条文补录101.lean#L148) · [第 16 条 · 条件义务](条文补录401.lean#L223) · [第 17 条 · 义务](行为规范001.lean#L212) · [第 18 条 · 义务](行为规范001.lean#L216) · [第 19 条 · 分项义务](条文补录301.lean#L221) · [第 20 条 · 清单义务适用](条文补录2001.lean#L27) · [第 21 条 · 分项义务](条文补录301.lean#L242) · [第 22 条 · 义务](行为规范001.lean#L220) · [第 23 条 · 分项义务](条文补录301.lean#L263) · [第 24 条 · 提前量](条文补录101.lean#L161) · [第 25 条 · 并列三项任务](条文补录1101.lean#L65) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L103) · [27](抚顺市城市公共汽车客运管理条例.lean#L28) · [第 28 条 · 禁止行为](条文补录001.lean#L599) · [第 29 条 · 层级履行核对](条文补录4701.lean#L28) · [第 30 条 · 并列两项任务](条文补录1101.lean#L78) · [第 31 条 · 义务](行为规范001.lean#L224) · [第 32 条 · 义务](行为规范001.lean#L228) · [第 33 条 · 义务](行为规范001.lean#L232) · [第 34 条 · 罚款上限](条文补录101.lean#L172) · [第 35 条 · 罚款区间](数值规则.lean#L78) · [第 36 条 · 罚款区间](条文补录001.lean#L616) · [第 37 条 · 罚款区间](条文补录001.lean#L629) · [第 38 条 · 罚款上限](条文补录101.lean#L183) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 40 条 · 施行日](条文补录001.lean#L643) |
+| [抚顺市城市市容管理条例](原文/抚顺市城市市容管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f8d1c33978) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 义务](行为规范001.lean#L239) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 9 条 · 义务](行为规范001.lean#L243) · [第 10 条 · 标准规范核对](条文补录1401.lean#L117) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 12 条 · 必经手续要求](条文补录3501.lean#L13) · [第 13 条 · 禁止行为](条文补录001.lean#L656) · [第 14 条 · 并列行为核对](条文补录2301.lean#L96) · [第 15 条 · 条件义务](条文补录401.lean#L236) · [第 16 条 · 禁止](行为规范001.lean#L247) · [第 17 条 · 并列行为核对](条文补录2301.lean#L110) · [第 18 条 · 禁止](行为规范001.lean#L251) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 20 条 · 条件禁止](条文补录401.lean#L249) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 22 条 · 分项义务](条文补录301.lean#L285) · [第 23 条 · 条件义务](条文补录401.lean#L262) · [第 24 条 · 任一情形](条文补录001.lean#L674) · [第 25 条 · 必经手续要求](条文补录3501.lean#L27) · [第 26 条 · 条件义务](条文补录401.lean#L275) · [第 27 条 · 条件义务](条文补录401.lean#L288) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 29 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 30 条 · 分项义务](条文补录301.lean#L303) · [第 31 条 · 条件义务](条文补录401.lean#L301) · [第 32 条 · 罚款区间](数值规则.lean#L91) · [33](抚顺市城市市容管理条例.lean#L11) · [34](抚顺市城市市容管理条例.lean#L30) · [第 35 条 · 罚款区间](条文补录001.lean#L693) · [第 37 条 · 义务](行为规范001.lean#L255) · [第 38 条 · 可选参照与事项核对](条文补录8501.lean#L11) |
+| [抚顺市城市环境卫生管理条例](原文/抚顺市城市环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612867bbff2673) | 36 | [第 4 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 7 条 · 必经手续要求](条文补录3501.lean#L41) · [第 8 条 · 普遍禁止](条文补录701.lean#L40) · [第 9 条 · 分句条件义务](条文补录601.lean#L131) · [10](抚顺市城市环境卫生管理条例.lean#L11) · [第 11 条 · 及时办理](条文补录1201.lean#L117) · [第 12 条 · 禁止](行为规范001.lean#L262) · [第 13 条 · 并列禁止记录核对](条文补录10101.lean#L32) · [第 14 条 · 条件义务](条文补录401.lean#L314) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 18 条 · 禁止行为](条文补录001.lean#L706) · [第 19 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 20 条 · 并列行为核对](条文补录2301.lean#L124) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [22](抚顺市城市环境卫生管理条例.lean#L26) · [第 23 条 · 并列行为核对](条文补录2301.lean#L138) · [第 24 条 · 禁止](行为规范001.lean#L266) · [第 25 条 · 及时办理](条文补录1201.lean#L130) · [第 26 条 · 制定编制主体](条文补录2201.lean#L77) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 28 条 · 日数余量](条文补录001.lean#L723) · [第 29 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 30 条 · 罚款区间](数值规则.lean#L104) · [第 31 条 · 罚款区间](条文补录001.lean#L736) · [第 33 条 · 条件许可行为](条文补录901.lean#L90) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 35 条 · 参照执行与事项核对](条文补录8501.lean#L25) |
+| [抚顺市城市绿化管理条例](原文/抚顺市城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec078e8997e8f) | 32 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 并列义务](条文补录401.lean#L327) · [第 6 条 · 禁止](行为规范001.lean#L273) · [第 7 条 · 分项义务](条文补录301.lean#L321) · [第 8 条 · 明确事项核对](条文补录3001.lean#L25) · [第 9 条 · 分句条件义务](条文补录601.lean#L144) · [第 10 条 · 义务](行为规范001.lean#L277) · [第 12 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 13 条 · 禁止](行为规范001.lean#L281) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 15 条 · 禁止](行为规范001.lean#L285) · [第 16 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 17 条 · 必经手续要求](条文补录3501.lean#L55) · [第 18 条 · 条件义务](条文补录401.lean#L340) · [第 19 条 · 任一情形](条文补录001.lean#L760) · [第 20 条 · 禁止行为](条文补录001.lean#L777) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 22 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [23](抚顺市城市绿化管理条例.lean#L11) · [第 24 条 · 任一情形](条文补录001.lean#L794) · [第 25 条 · 罚款区间](条文补录001.lean#L812) · [第 27 条 · 罚款区间](数值规则.lean#L122) · [28](抚顺市城市绿化管理条例.lean#L27) · [第 30 条 · 条件许可行为](条文补录901.lean#L103) |
+| [抚顺市城市道路管理条例](原文/抚顺市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0d85a65e5120a) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L340) · [第 3 条 · 职责分工事项](条文补录801.lean#L191) · [第 4 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 8 条 · 鼓励事项](条文补录1501.lean#L82) · [第 9 条 · 日数余量](条文补录001.lean#L829) · [第 10 条 · 并列行为核对](条文补录2301.lean#L152) · [第 11 条 · 条件禁止](条文补录401.lean#L353) · [第 12 条 · 办理管理主体](条文补录2201.lean#L90) · [第 13 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 14 条 · 分项义务](条文补录301.lean#L357) · [第 15 条 · 条件授权分支核对](条文补录3701.lean#L124) · [第 16 条 · 并列行为核对](条文补录2301.lean#L166) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 20 条 · 分句条件义务](条文补录601.lean#L170) · [第 21 条 · 禁止行为](条文补录001.lean#L843) · [第 22 条 · 批准或同意等前提](条文补录501.lean#L132) · [第 23 条 · 分项义务](条文补录301.lean#L377) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L156) · [25](抚顺市城市道路管理条例.lean#L11) · [第 26 条 · 数量上限](条文补录101.lean#L194) · [第 28 条 · 条件义务](条文补录401.lean#L366) · [29](抚顺市城市道路管理条例.lean#L34) · [第 30 条 · 日数余量](条文补录001.lean#L860) · [第 32 条 · 列举情形之一](条文补录301.lean#L398) · [第 34 条 · 义务](行为规范001.lean#L292) · [第 35 条 · 批准或同意等前提](条文补录501.lean#L145) · [第 36 条 · 罚款上限](条文补录101.lean#L205) · [第 37 条 · 罚款上限](条文补录101.lean#L219) · [第 38 条 · 罚款区间](条文补录001.lean#L875) · [第 39 条 · 罚款区间](条文补录001.lean#L890) · [第 40 条 · 罚款上限](条文补录101.lean#L230) · [第 41 条 · 罚款区间](数值规则.lean#L135) · [第 42 条 · 罚款上限](条文补录101.lean#L245) · [第 43 条 · 罚款上限](条文补录101.lean#L259) |
+| [抚顺市客运出租汽车管理条例](原文/抚顺市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6d6283741) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 3 条 · 地域和事项](条文补录301.lean#L436) · [第 4 条 · 职责分工事项](条文补录801.lean#L221) · [第 5 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L310) · [第 7 条 · 阶段义务](条文补录501.lean#L158) · [第 8 条 · 支持事项](条文补录1501.lean#L96) · [第 9 条 · 全部条件](条文补录001.lean#L963) · [第 10 条 · 日数余量](条文补录001.lean#L982) · [第 11 条 · 分项义务](条文补录301.lean#L452) · [第 12 条 · 条件义务](条文补录401.lean#L379) · [13](抚顺市客运出租汽车管理条例.lean#L11) · [第 14 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 15 条 · 分项义务](条文补录301.lean#L473) · [第 16 条 · 禁止](行为规范001.lean#L314) · [第 17 条 · 义务](行为规范001.lean#L318) · [第 18 条 · 禁止行为与对象同案核对](条文补录7601.lean#L156) · [第 19 条 · 及时办理](条文补录1201.lean#L143) · [第 20 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 21 条 · 分项义务](条文补录301.lean#L495) · [第 22 条 · 分项义务](条文补录301.lean#L519) · [第 23 条 · 择一事由和适用性核对](条文补录7901.lean#L63) · [24](抚顺市客运出租汽车管理条例.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L322) · [第 26 条 · 规定要求核对](条文补录1401.lean#L130) · [第 27 条 · 义务](行为规范001.lean#L326) · [第 28 条 · 义务](行为规范001.lean#L330) · [第 29 条 · 日数余量](条文补录001.lean#L998) · [第 30 条 · 条件许可行为](条文补录901.lean#L116) · [第 31 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 32 条 · 罚款区间](数值规则.lean#L161) · [第 33 条 · 责令事项核对](条文补录2601.lean#L96) · [第 34 条 · 责令事项核对](条文补录2601.lean#L110) · [第 35 条 · 任一情形](条文补录001.lean#L1012) · [第 36 条 · 责令事项核对](条文补录2601.lean#L124) · [第 37 条 · 责令事项核对](条文补录2601.lean#L138) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 39 条 · 任一情形](条文补录001.lean#L1029) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 43 条 · 义务](行为规范001.lean#L334) |
+| [抚顺市居家养老服务条例](原文/抚顺市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019469d68b4577d5) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L545) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 5 条 · 村居委员会职责](条文补录701.lean#L53) · [第 6 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 8 条 · 义务](行为规范001.lean#L341) · [9](抚顺市居家养老服务条例.lean#L11) · [第 10 条 · 阶段义务](条文补录501.lean#L171) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 12 条 · 条件义务](条文补录401.lean#L392) · [第 13 条 · 并列两项任务](条文补录1101.lean#L104) · [第 14 条 · 清单义务适用](条文补录2001.lean#L41) · [第 15 条 · 鼓励事项](条文补录1501.lean#L110) · [第 16 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 18 条 · 支持职责核对](条文补录2801.lean#L78) · [第 19 条 · 许可条件与方式](条文补录2101.lean#L38) · [第 20 条 · 义务](行为规范001.lean#L345) · [第 21 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 23 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 24 条 · 并列两项任务](条文补录1101.lean#L117) · [第 25 条 · 并列两项任务](条文补录1101.lean#L130) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L142) · [第 27 条 · 义务](行为规范001.lean#L349) · [第 28 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 29 条 · 义务](行为规范001.lean#L353) · [第 30 条 · 义务](行为规范001.lean#L357) · [第 31 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 32 条 · 依规办理核对](条文补录3801.lean#L110) · [第 33 条 · 义务](行为规范001.lean#L361) · [第 34 条 · 并列两项任务](条文补录1101.lean#L143) · [第 35 条 · 义务](行为规范001.lean#L365) · [第 36 条 · 义务](行为规范001.lean#L369) · [第 37 条 · 义务](行为规范001.lean#L373) · [第 38 条 · 义务](行为规范001.lean#L377) · [第 39 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 42 条 · 施行日](条文补录001.lean#L1048) |
+| [抚顺市志愿服务条例](原文/抚顺市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128191b8259e8) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 职责分工事项](条文补录801.lean#L251) · [第 5 条 · 鼓励事项](条文补录1501.lean#L124) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 7 条 · 配合职责核对](条文补录2801.lean#L91) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [12](抚顺市志愿服务条例.lean#L11) · [第 13 条 · 清单权利适用](条文补录2001.lean#L55) · [第 14 条 · 清单义务适用](条文补录2001.lean#L69) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 16 条 · 义务](行为规范001.lean#L50) · [第 17 条 · 条件许可行为](条文补录901.lean#L129) · [18](抚顺市志愿服务条例.lean#L36) · [第 19 条 · 办理场合与履行记录](条文补录10701.lean#L48) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 22 条 · 并列行为核对](条文补录2301.lean#L194) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 24 条 · 主体许可行为](条文补录901.lean#L142) · [第 25 条 · 加强工作](条文补录1701.lean#L12) |
+| [抚顺市技术市场管理条例](原文/抚顺市技术市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f645763698) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 授权范围和办理记录](条文补录10901.lean#L29) · [5](抚顺市技术市场管理条例.lean#L11) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 8 条 · 并列行为核对](条文补录2301.lean#L208) · [第 9 条 · 签署事项核对](条文补录3001.lean#L38) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 11 条 · 期限余量](数值规则.lean#L174) · [第 12 条 · 禁止](行为规范001.lean#L384) · [第 13 条 · 可选行为记录](条文补录9901.lean#L88) · [第 14 条 · 禁止行为](条文补录001.lean#L1061) · [第 15 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 16 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [18](抚顺市技术市场管理条例.lean#L33) · [第 19 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L182) |
+| [抚顺市排水管理条例](原文/抚顺市排水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfaa79ca0a57) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 适用范围的明文例外](条文补录11501.lean#L12) · [3](抚顺市排水管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L266) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 6 条 · 义务](行为规范001.lean#L391) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 8 条 · 层级履行核对](条文补录4701.lean#L58) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 10 条 · 分句条件禁止](条文补录601.lean#L222) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 12 条 · 条件禁止](条文补录401.lean#L405) · [第 13 条 · 规划方案核对](条文补录1401.lean#L143) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 15 条 · 日数余量](条文补录001.lean#L1080) · [第 16 条 · 条件义务](条文补录401.lean#L418) · [第 17 条 · 分项义务](条文补录301.lean#L561) · [第 18 条 · 直接负责事项](条文补录801.lean#L281) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 21 条 · 条件义务](条文补录401.lean#L431) · [第 22 条 · 并列行为核对](条文补录2301.lean#L222) · [第 23 条 · 办理程度核对](条文补录2501.lean#L117) · [24](抚顺市排水管理条例.lean#L35) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 26 条 · 条件义务](条文补录401.lean#L444) · [第 27 条 · 事前手续条件分支](条文补录3501.lean#L69) · [第 29 条 · 并列义务](条文补录401.lean#L457) · [第 30 条 · 义务](行为规范001.lean#L395) · [第 31 条 · 规定要求核对](条文补录1401.lean#L156) · [第 32 条 · 禁止](行为规范001.lean#L399) · [第 33 条 · 条件义务](条文补录401.lean#L470) · [第 34 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 35 条 · 罚款区间](数值规则.lean#L187) · [第 36 条 · 罚款区间](条文补录001.lean#L1093) · [第 37 条 · 罚款区间](条文补录001.lean#L1106) · [第 38 条 · 罚款区间](条文补录001.lean#L1119) |
+| [抚顺市政务数据资源共享开放条例](原文/抚顺市政务数据资源共享开放条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bc62f018591b6d68826db) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 4 条 · 并列原则核对](条文补录1401.lean#L169) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 6 条 · 直接负责事项](条文补录801.lean#L296) · [第 9 条 · 鼓励事项](条文补录1501.lean#L138) · [第 10 条 · 及时办理](条文补录1201.lean#L156) · [第 12 条 · 直接负责事项](条文补录801.lean#L311) · [第 13 条 · 直接负责事项](条文补录801.lean#L326) · [第 14 条 · 直接负责事项](条文补录801.lean#L341) · [第 15 条 · 直接负责事项](条文补录801.lean#L356) · [第 16 条 · 直接负责事项](条文补录801.lean#L371) · [第 17 条 · 直接负责事项](条文补录801.lean#L386) · [第 18 条 · 直接负责事项](条文补录801.lean#L401) · [第 19 条 · 办理管理主体](条文补录2201.lean#L103) · [第 21 条 · 期限余量](数值规则.lean#L200) · [22](抚顺市政务数据资源共享开放条例.lean#L11) · [第 24 条 · 工作日数余量](条文补录001.lean#L1132) · [第 25 条 · 义务](行为规范001.lean#L406) · [第 26 条 · 会同办理](条文补录1201.lean#L169) · [第 27 条 · 义务](行为规范001.lean#L410) · [第 28 条 · 义务](行为规范001.lean#L414) · [第 29 条 · 义务](行为规范001.lean#L418) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L39) |
+| [抚顺市文明行为促进条例](原文/抚顺市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d362c93a53416) | 31 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L581) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 分项义务](条文补录301.lean#L597) · [第 5 条 · 职责分工事项](条文补录801.lean#L416) · [第 6 条 · 鼓励事项](条文补录1501.lean#L152) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 8 条 · 逐项履行和适用性核对](条文补录7901.lean#L80) · [第 11 条 · 义务](行为规范001.lean#L425) · [第 12 条 · 义务](行为规范001.lean#L429) · [第 13 条 · 分项义务](条文补录301.lean#L620) · [第 15 条 · 鼓励事项](条文补录1501.lean#L166) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 18 条 · 鼓励事项](条文补录1501.lean#L180) · [第 19 条 · 并列义务](条文补录401.lean#L483) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 21 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 24 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 25 条 · 义务](行为规范001.lean#L433) · [27](抚顺市文明行为促进条例.lean#L11) · [第 28 条 · 义务](行为规范001.lean#L437) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 30 条 · 罚款区间](数值规则.lean#L216) |
 | [抚顺市机动车排气污染防治条例](原文/抚顺市机动车排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170ec9376d146f2) | 31 | [14](抚顺市机动车排气污染防治条例.lean#L11) · [20](抚顺市机动车排气污染防治条例.lean#L27) |
 | [抚顺市水土保持条例](原文/抚顺市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281dc2105f0d) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 5 条 · 直接负责事项](条文补录801.lean#L461) · [第 6 条 · 明确事项核对](条文补录3001.lean#L51) · [7](抚顺市水土保持条例.lean#L11) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 10 条 · 并列行为核对](条文补录2301.lean#L236) · [第 11 条 · 条件义务](条文补录401.lean#L587) · [第 12 条 · 决定审批主体](条文补录2201.lean#L129) · [13](抚顺市水土保持条例.lean#L34) · [14](抚顺市水土保持条例.lean#L51) · [第 16 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 19 条 · 会同分工核对](条文补录4401.lean#L12) · [第 20 条 · 条件义务](条文补录401.lean#L600) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [22](抚顺市水土保持条例.lean#L81) · [23](抚顺市水土保持条例.lean#L99) · [第 24 条 · 同版引条前件](条文补录10201.lean#L48) · [第 25 条 · 责令事项核对](条文补录2601.lean#L152) · [第 26 条 · 责令限期改正事项核对](条文补录8901.lean#L26) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L260) |
-| [抚顺市体育市场管理条例](原文/抚顺市体育市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0736b707d87) | 25 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 6 条 · 制定编制主体](条文补录2201.lean#L12) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 9 条 · 并列依据核对](条文补录2301.lean#L12) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L13) · [第 13 条 · 并列行为核对](条文补录2301.lean#L26) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 16 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 17 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L16) · [第 19 条 · 分项义务](条文补录301.lean#L14) · [第 20 条 · 及时办理](条文补录1201.lean#L26) · [第 21 条 · 限期指令核对](条文补录2601.lean#L12) · [第 22 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L13) |
-| [抚顺市促进旅游产业发展条例](原文/抚顺市促进旅游产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808174681d4a01747be4430e142c) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 并列三项任务](条文补录1101.lean#L13) · [第 6 条 · 规划方案核对](条文补录1401.lean#L13) · [第 7 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 8 条 · 阶段义务](条文补录501.lean#L15) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 11 条 · 鼓励事项](条文补录1501.lean#L26) · [第 12 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 14 条 · 鼓励事项](条文补录1501.lean#L40) · [第 15 条 · 层级履行核对](条文补录4701.lean#L13) · [第 16 条 · 规划方案核对](条文补录1401.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L23) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L27) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 23 条 · 义务](行为规范001.lean#L31) · [第 25 条 · 义务](行为规范001.lean#L35) · [第 26 条 · 义务](行为规范001.lean#L39) · [第 27 条 · 义务](行为规范001.lean#L43) · [第 28 条 · 周期办理](条文补录1201.lean#L39) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) |
-| [抚顺市促进民营经济发展条例](原文/抚顺市促进民营经济发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710f5488430ff9) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 5 条 · 实际情况和需要核对](条文补录7401.lean#L11) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 7 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 8 条 · 支持事项](条文补录1501.lean#L54) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 13 条 · 并列两项任务](条文补录1101.lean#L26) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 16 条 · 办理程度核对](条文补录2501.lean#L13) · [第 17 条 · 并列两项任务](条文补录1101.lean#L39) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 20 条 · 义务](行为规范001.lean#L99) · [第 21 条 · 义务](行为规范001.lean#L103) · [第 22 条 · 义务](行为规范001.lean#L107) · [第 23 条 · 义务](行为规范001.lean#L111) · [第 25 条 · 任一情形](条文补录001.lean#L14) · [第 26 条 · 清单义务适用](条文补录2001.lean#L13) · [第 27 条 · 任一情形](条文补录001.lean#L33) · [第 28 条 · 任一情形](条文补录001.lean#L50) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 30 条 · 鼓励事项](条文补录1501.lean#L68) · [第 32 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 33 条 · 阶段义务](条文补录501.lean#L28) · [第 34 条 · 义务与禁止](条文补录601.lean#L14) · [第 35 条 · 分项禁止](条文补录301.lean#L33) · [第 36 条 · 可选申请及提议](条文补录3101.lean#L12) |
-| [抚顺市制定地方性法规条例](原文/抚顺市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016884039c5e1b1a) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 分项义务](条文补录301.lean#L59) · [第 4 条 · 按项核对地方立法事项](条文补录9301.lean#L12) · [第 5 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 6 条 · 办理程度核对](条文补录2501.lean#L26) · [第 7 条 · 主体许可行为](条文补录901.lean#L12) · [第 8 条 · 说明与告知内容核对](条文补录3001.lean#L12) · [第 9 条 · 阶段义务](条文补录501.lean#L41) · [第 10 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 14 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 15 条 · 条件义务](条文补录401.lean#L15) · [第 16 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 17 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L26) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 21 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 22 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 23 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 24 条 · 过半数](条文补录101.lean#L13) · [第 25 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 26 条 · 条件义务](条文补录401.lean#L28) · [第 27 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 28 条 · 阶段义务](条文补录501.lean#L54) · [第 29 条 · 派员职责核对](条文补录2801.lean#L39) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 31 条 · 条件义务](条文补录401.lean#L41) · [第 32 条 · 阶段义务](条文补录501.lean#L67) · [第 33 条 · 报告报送要求](条文补录2401.lean#L11) · [第 34 条 · 可选行为记录](条文补录9901.lean#L12) · [第 35 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 36 条 · 并列行为核对](条文补录2301.lean#L40) · [第 37 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 38 条 · 过半数](条文补录101.lean#L26) · [第 39 条 · 主体许可行为](条文补录901.lean#L25) · [第 40 条 · 期限余量](数值规则.lean#L11) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 42 条 · 登记备案要求](条文补录2401.lean#L24) · [第 43 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 44 条 · 主体许可行为](条文补录901.lean#L38) · [第 45 条 · 决定审批主体](条文补录2201.lean#L25) · [第 46 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 47 条 · 过半数](条文补录101.lean#L42) · [第 49 条 · 择一事由和适用性核对](条文补录7901.lean#L28) · [第 51 条 · 义务](行为规范001.lean#L118) · [第 52 条 · 阶段义务](条文补录501.lean#L80) |
-| [抚顺市地方铁路管理条例](原文/抚顺市地方铁路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128617aec2097) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 职责分工事项](条文补录801.lean#L56) · [第 4 条 · 义务](行为规范001.lean#L152) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 7 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 8 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 9 条 · 直接负责事项](条文补录801.lean#L71) · [第 10 条 · 条件义务](条文补录401.lean#L54) · [第 11 条 · 分句条件义务](条文补录601.lean#L27) · [第 12 条 · 全部条件](条文补录001.lean#L68) · [第 15 条 · 依规办理核对](条文补录3801.lean#L26) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 17 条 · 并列原则核对](条文补录1401.lean#L39) · [第 18 条 · 义务](行为规范001.lean#L156) · [第 19 条 · 各级职责](条文补录701.lean#L27) · [第 21 条 · 分项禁止](条文补录301.lean#L94) · [第 22 条 · 责令事项核对](条文补录2601.lean#L26) · [第 23 条 · 罚款区间](条文补录001.lean#L86) · [第 24 条 · 限期指令核对](条文补录2601.lean#L40) · [第 25 条 · 罚款区间](数值规则.lean#L24) · [第 26 条 · 罚款区间](条文补录001.lean#L99) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L52) |
-| [抚顺市城乡规划管理条例](原文/抚顺市城乡规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f43650344b) | 58 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 直接负责事项](条文补录801.lean#L86) · [第 4 条 · 并列两项任务](条文补录1101.lean#L52) · [第 5 条 · 并列原则核对](条文补录1401.lean#L52) · [第 7 条 · 义务](行为规范001.lean#L163) · [第 8 条 · 规划方案核对](条文补录1401.lean#L65) · [第 9 条 · 组织实施主体](条文补录2201.lean#L38) · [第 10 条 · 任一情形](条文补录001.lean#L116) · [第 11 条 · 任一情形](条文补录001.lean#L134) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 13 条 · 工作日数余量](条文补录001.lean#L150) · [第 14 条 · 条件义务](条文补录401.lean#L67) · [第 15 条 · 工作日数余量](条文补录001.lean#L169) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 17 条 · 事项发生阶段核对](条文补录7001.lean#L56) · [第 18 条 · 数量下限](条文补录101.lean#L68) · [第 19 条 · 条件义务](条文补录401.lean#L80) · [第 20 条 · 工作日数余量](条文补录001.lean#L189) · [第 21 条 · 条件禁止](条文补录401.lean#L93) · [第 23 条 · 期限余量](数值规则.lean#L37) · [第 24 条 · 条件义务](条文补录401.lean#L106) · [第 25 条 · 条件义务](条文补录401.lean#L119) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 27 条 · 规划方案核对](条文补录1401.lean#L78) · [第 28 条 · 阶段义务](条文补录501.lean#L93) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 31 条 · 任一情形](条文补录001.lean#L204) · [第 32 条 · 数量下限](条文补录101.lean#L84) · [第 34 条 · 阶段义务](条文补录501.lean#L106) · [第 35 条 · 日数余量](条文补录001.lean#L225) · [第 36 条 · 义务](行为规范001.lean#L167) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 38 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 39 条 · 日数余量](条文补录001.lean#L247) · [第 40 条 · 日数余量](条文补录001.lean#L263) · [第 41 条 · 日数余量](条文补录001.lean#L279) · [第 42 条 · 日数余量](条文补录001.lean#L296) · [第 43 条 · 义务](行为规范001.lean#L171) · [第 45 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 47 条 · 数量下限](条文补录101.lean#L98) · [第 49 条 · 主体权利行使](条文补录901.lean#L64) · [第 50 条 · 分句条件义务](条文补录601.lean#L40) · [第 51 条 · 列举情形之一](条文补录301.lean#L115) · [第 52 条 · 日数余量](条文补录001.lean#L312) · [第 53 条 · 限期指令核对](条文补录2601.lean#L54) · [第 54 条 · 罚款区间](条文补录001.lean#L325) · [第 55 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L65) |
-| [抚顺市城市供水用水管理条例](原文/抚顺市城市供水用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128153e5a55f1) | 51 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 并列行为核对](条文补录2301.lean#L68) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 5 条 · 义务](行为规范001.lean#L178) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 9 条 · 符合要求核对](条文补录3801.lean#L68) · [第 10 条 · 征求职责核对](条文补录2801.lean#L52) · [第 11 条 · 分句条件义务](条文补录601.lean#L53) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 14 条 · 并列行为核对](条文补录2301.lean#L82) · [第 15 条 · 条件禁令分支核对](条文补录3701.lean#L96) · [第 17 条 · 组织实施主体](条文补录2201.lean#L51) · [第 18 条 · 义务](行为规范001.lean#L182) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 20 条 · 条件义务](条文补录401.lean#L132) · [第 21 条 · 标准规范核对](条文补录1401.lean#L91) · [第 23 条 · 逐项履行和适用性核对](条文补录7901.lean#L44) · [第 24 条 · 分句条件义务](条文补录601.lean#L66) · [第 25 条 · 分项义务](条文补录301.lean#L139) · [第 26 条 · 提前量](条文补录101.lean#L110) · [第 27 条 · 分项义务](条文补录301.lean#L159) · [第 28 条 · 全部条件](条文补录001.lean#L338) · [第 29 条 · 工作日数余量](条文补录001.lean#L353) · [第 30 条 · 立即办理](条文补录1201.lean#L78) · [第 31 条 · 条件义务](条文补录401.lean#L145) · [第 32 条 · 制定编制主体](条文补录2201.lean#L64) · [第 33 条 · 期限余量](数值规则.lean#L51) · [第 34 条 · 条件许可行为](条文补录901.lean#L77) · [第 35 条 · 工作日数余量](条文补录001.lean#L366) · [第 36 条 · 禁止行为](条文补录001.lean#L379) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 38 条 · 罚款区间](条文补录001.lean#L397) · [第 39 条 · 罚款区间](条文补录001.lean#L410) · [第 40 条 · 责令停止事项核对](条文补录8901.lean#L11) · [第 41 条 · 罚款区间](条文补录001.lean#L424) · [第 42 条 · 罚款区间](条文补录001.lean#L437) · [第 43 条 · 罚款区间](条文补录001.lean#L450) · [第 44 条 · 罚款区间](条文补录001.lean#L463) · [第 45 条 · 限期指令核对](条文补录2601.lean#L68) · [第 46 条 · 数量上限](条文补录101.lean#L122) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 49 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 50 条 · 可选行为记录](条文补录9901.lean#L31) |
-| [抚顺市城市供热条例](原文/抚顺市城市供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbedd93ce3) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 并列原则核对](条文补录1401.lean#L104) · [第 6 条 · 分句条件禁止](条文补录601.lean#L79) · [第 7 条 · 条件禁止](条文补录401.lean#L158) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 10 条 · 义务](行为规范001.lean#L189) · [第 11 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 14 条 · 条件义务](条文补录401.lean#L171) · [第 15 条 · 条件义务](条文补录401.lean#L184) · [第 16 条 · 数量下限](条文补录101.lean#L134) · [第 17 条 · 义务](行为规范001.lean#L193) · [第 19 条 · 条件义务](条文补录401.lean#L197) · [第 20 条 · 全部条件](条文补录001.lean#L476) · [第 21 条 · 可选行为记录](条文补录9901.lean#L50) · [第 22 条 · 日数余量](条文补录001.lean#L499) · [第 23 条 · 任一情形](条文补录001.lean#L513) · [第 24 条 · 期限余量](数值规则.lean#L65) · [第 25 条 · 禁止行为](条文补录001.lean#L532) · [第 26 条 · 分项禁止](条文补录301.lean#L180) · [第 27 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 28 条 · 日数余量](条文补录001.lean#L551) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 30 条 · 义务](行为规范001.lean#L197) · [第 31 条 · 义务](行为规范001.lean#L201) · [第 32 条 · 条件义务](条文补录401.lean#L210) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 34 条 · 工作日数余量](条文补录001.lean#L564) · [第 35 条 · 分句条件义务](条文补录601.lean#L92) · [第 37 条 · 阶段义务](条文补录501.lean#L119) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 39 条 · 立即办理](条文补录1201.lean#L91) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 43 条 · 限期指令核对](条文补录2601.lean#L82) · [第 45 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 46 条 · 可选行为记录](条文补录9901.lean#L69) |
-| [抚顺市城市公共汽车客运管理条例](原文/抚顺市城市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018fa58e34593538) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L203) · [第 3 条 · 原则适用核对](条文补录3801.lean#L96) · [第 4 条 · 逐年活动指定周核对](条文补录11301.lean#L11) · [第 5 条 · 职责分工事项](条文补录801.lean#L131) · [第 6 条 · 义务](行为规范001.lean#L208) · [第 7 条 · 当时履责分支核对](条文补录3701.lean#L110) · [第 9 条 · 通知告知要求](条文补录2401.lean#L50) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L104) · [第 11 条 · 分句条件义务](条文补录601.lean#L118) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 14 条 · 全部条件](条文补录001.lean#L580) · [第 15 条 · 提前量](条文补录101.lean#L148) · [第 16 条 · 条件义务](条文补录401.lean#L223) · [第 17 条 · 义务](行为规范001.lean#L212) · [第 18 条 · 义务](行为规范001.lean#L216) · [第 19 条 · 分项义务](条文补录301.lean#L221) · [第 20 条 · 清单义务适用](条文补录2001.lean#L27) · [第 21 条 · 分项义务](条文补录301.lean#L242) · [第 22 条 · 义务](行为规范001.lean#L220) · [第 23 条 · 分项义务](条文补录301.lean#L263) · [第 24 条 · 提前量](条文补录101.lean#L161) · [第 25 条 · 并列三项任务](条文补录1101.lean#L65) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 28 条 · 禁止行为](条文补录001.lean#L599) · [第 29 条 · 层级履行核对](条文补录4701.lean#L28) · [第 30 条 · 并列两项任务](条文补录1101.lean#L78) · [第 31 条 · 义务](行为规范001.lean#L224) · [第 32 条 · 义务](行为规范001.lean#L228) · [第 33 条 · 义务](行为规范001.lean#L232) · [第 34 条 · 罚款上限](条文补录101.lean#L172) · [第 35 条 · 罚款区间](数值规则.lean#L78) · [第 36 条 · 罚款区间](条文补录001.lean#L616) · [第 37 条 · 罚款区间](条文补录001.lean#L629) · [第 38 条 · 罚款上限](条文补录101.lean#L183) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 40 条 · 施行日](条文补录001.lean#L643) |
-| [抚顺市城市市容管理条例](原文/抚顺市城市市容管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f8d1c33978) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 义务](行为规范001.lean#L239) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 9 条 · 义务](行为规范001.lean#L243) · [第 10 条 · 标准规范核对](条文补录1401.lean#L117) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 12 条 · 必经手续要求](条文补录3501.lean#L13) · [第 13 条 · 禁止行为](条文补录001.lean#L656) · [第 14 条 · 并列行为核对](条文补录2301.lean#L96) · [第 15 条 · 条件义务](条文补录401.lean#L236) · [第 16 条 · 禁止](行为规范001.lean#L247) · [第 17 条 · 并列行为核对](条文补录2301.lean#L110) · [第 18 条 · 禁止](行为规范001.lean#L251) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 20 条 · 条件禁止](条文补录401.lean#L249) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 22 条 · 分项义务](条文补录301.lean#L285) · [第 23 条 · 条件义务](条文补录401.lean#L262) · [第 24 条 · 任一情形](条文补录001.lean#L674) · [第 25 条 · 必经手续要求](条文补录3501.lean#L27) · [第 26 条 · 条件义务](条文补录401.lean#L275) · [第 27 条 · 条件义务](条文补录401.lean#L288) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 29 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 30 条 · 分项义务](条文补录301.lean#L303) · [第 31 条 · 条件义务](条文补录401.lean#L301) · [第 32 条 · 罚款区间](数值规则.lean#L91) · [第 35 条 · 罚款区间](条文补录001.lean#L693) · [第 37 条 · 义务](行为规范001.lean#L255) · [第 38 条 · 可选参照与事项核对](条文补录8501.lean#L11) |
-| [抚顺市城市环境卫生管理条例](原文/抚顺市城市环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612867bbff2673) | 36 | [第 4 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 7 条 · 必经手续要求](条文补录3501.lean#L41) · [第 8 条 · 普遍禁止](条文补录701.lean#L40) · [第 9 条 · 分句条件义务](条文补录601.lean#L131) · [第 11 条 · 及时办理](条文补录1201.lean#L117) · [第 12 条 · 禁止](行为规范001.lean#L262) · [第 13 条 · 并列禁止记录核对](条文补录10101.lean#L32) · [第 14 条 · 条件义务](条文补录401.lean#L314) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 18 条 · 禁止行为](条文补录001.lean#L706) · [第 19 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 20 条 · 并列行为核对](条文补录2301.lean#L124) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 23 条 · 并列行为核对](条文补录2301.lean#L138) · [第 24 条 · 禁止](行为规范001.lean#L266) · [第 25 条 · 及时办理](条文补录1201.lean#L130) · [第 26 条 · 制定编制主体](条文补录2201.lean#L77) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 28 条 · 日数余量](条文补录001.lean#L723) · [第 29 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 30 条 · 罚款区间](数值规则.lean#L104) · [第 31 条 · 罚款区间](条文补录001.lean#L736) · [第 33 条 · 条件许可行为](条文补录901.lean#L90) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 35 条 · 参照执行与事项核对](条文补录8501.lean#L25) |
-| [抚顺市城市绿化管理条例](原文/抚顺市城市绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec078e8997e8f) | 32 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 并列义务](条文补录401.lean#L327) · [第 6 条 · 禁止](行为规范001.lean#L273) · [第 7 条 · 分项义务](条文补录301.lean#L321) · [第 8 条 · 明确事项核对](条文补录3001.lean#L25) · [第 9 条 · 分句条件义务](条文补录601.lean#L144) · [第 10 条 · 义务](行为规范001.lean#L277) · [第 12 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 13 条 · 禁止](行为规范001.lean#L281) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 15 条 · 禁止](行为规范001.lean#L285) · [第 16 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 17 条 · 必经手续要求](条文补录3501.lean#L55) · [第 18 条 · 条件义务](条文补录401.lean#L340) · [第 19 条 · 任一情形](条文补录001.lean#L760) · [第 20 条 · 禁止行为](条文补录001.lean#L777) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 22 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 24 条 · 任一情形](条文补录001.lean#L794) · [第 25 条 · 罚款区间](条文补录001.lean#L812) · [第 27 条 · 罚款区间](数值规则.lean#L122) · [第 30 条 · 条件许可行为](条文补录901.lean#L103) |
-| [抚顺市城市道路管理条例](原文/抚顺市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0d85a65e5120a) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L340) · [第 3 条 · 职责分工事项](条文补录801.lean#L191) · [第 4 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 8 条 · 鼓励事项](条文补录1501.lean#L82) · [第 9 条 · 日数余量](条文补录001.lean#L829) · [第 10 条 · 并列行为核对](条文补录2301.lean#L152) · [第 11 条 · 条件禁止](条文补录401.lean#L353) · [第 12 条 · 办理管理主体](条文补录2201.lean#L90) · [第 13 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 14 条 · 分项义务](条文补录301.lean#L357) · [第 15 条 · 条件授权分支核对](条文补录3701.lean#L124) · [第 16 条 · 并列行为核对](条文补录2301.lean#L166) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 20 条 · 分句条件义务](条文补录601.lean#L170) · [第 21 条 · 禁止行为](条文补录001.lean#L843) · [第 22 条 · 批准或同意等前提](条文补录501.lean#L132) · [第 23 条 · 分项义务](条文补录301.lean#L377) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 26 条 · 数量上限](条文补录101.lean#L194) · [第 28 条 · 条件义务](条文补录401.lean#L366) · [第 30 条 · 日数余量](条文补录001.lean#L860) · [第 32 条 · 列举情形之一](条文补录301.lean#L398) · [第 34 条 · 义务](行为规范001.lean#L292) · [第 35 条 · 批准或同意等前提](条文补录501.lean#L145) · [第 36 条 · 罚款上限](条文补录101.lean#L205) · [第 37 条 · 罚款上限](条文补录101.lean#L219) · [第 38 条 · 罚款区间](条文补录001.lean#L875) · [第 39 条 · 罚款区间](条文补录001.lean#L890) · [第 40 条 · 罚款上限](条文补录101.lean#L230) · [第 41 条 · 罚款区间](数值规则.lean#L135) · [第 42 条 · 罚款上限](条文补录101.lean#L245) · [第 43 条 · 罚款上限](条文补录101.lean#L259) |
 | [抚顺市堆场扬尘污染防治条例](原文/抚顺市堆场扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819bdff260019bf81c76f27e20) | 17 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L419) · [第 3 条 · 层级职责核对](条文补录4701.lean#L43) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 并列三项任务](条文补录1101.lean#L91) · [第 6 条 · 数量下限](条文补录101.lean#L270) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 8 条 · 并列行为核对](条文补录2301.lean#L180) · [第 9 条 · 分句条件义务](条文补录601.lean#L196) · [第 10 条 · 义务](行为规范001.lean#L299) · [第 11 条 · 义务](行为规范001.lean#L303) · [第 12 条 · 罚款区间](条文补录001.lean#L905) · [第 13 条 · 罚款区间](条文补录001.lean#L922) · [第 14 条 · 罚款区间](条文补录001.lean#L937) · [第 15 条 · 罚款区间](数值规则.lean#L148) · [第 16 条 · 法律法规转致](条文补录1001.lean#L130) · [第 17 条 · 施行日](条文补录001.lean#L950) |
-| [抚顺市客运出租汽车管理条例](原文/抚顺市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6d6283741) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 3 条 · 地域和事项](条文补录301.lean#L436) · [第 4 条 · 职责分工事项](条文补录801.lean#L221) · [第 5 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L310) · [第 7 条 · 阶段义务](条文补录501.lean#L158) · [第 8 条 · 支持事项](条文补录1501.lean#L96) · [第 9 条 · 全部条件](条文补录001.lean#L963) · [第 10 条 · 日数余量](条文补录001.lean#L982) · [第 11 条 · 分项义务](条文补录301.lean#L452) · [第 12 条 · 条件义务](条文补录401.lean#L379) · [第 14 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 15 条 · 分项义务](条文补录301.lean#L473) · [第 16 条 · 禁止](行为规范001.lean#L314) · [第 17 条 · 义务](行为规范001.lean#L318) · [第 18 条 · 禁止行为与对象同案核对](条文补录7601.lean#L156) · [第 19 条 · 及时办理](条文补录1201.lean#L143) · [第 20 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 21 条 · 分项义务](条文补录301.lean#L495) · [第 22 条 · 分项义务](条文补录301.lean#L519) · [第 23 条 · 择一事由和适用性核对](条文补录7901.lean#L63) · [第 25 条 · 义务](行为规范001.lean#L322) · [第 26 条 · 规定要求核对](条文补录1401.lean#L130) · [第 27 条 · 义务](行为规范001.lean#L326) · [第 28 条 · 义务](行为规范001.lean#L330) · [第 29 条 · 日数余量](条文补录001.lean#L998) · [第 30 条 · 条件许可行为](条文补录901.lean#L116) · [第 31 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 32 条 · 罚款区间](数值规则.lean#L161) · [第 33 条 · 责令事项核对](条文补录2601.lean#L96) · [第 34 条 · 责令事项核对](条文补录2601.lean#L110) · [第 35 条 · 任一情形](条文补录001.lean#L1012) · [第 36 条 · 责令事项核对](条文补录2601.lean#L124) · [第 37 条 · 责令事项核对](条文补录2601.lean#L138) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 39 条 · 任一情形](条文补录001.lean#L1029) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 43 条 · 义务](行为规范001.lean#L334) |
-| [抚顺市居家养老服务条例](原文/抚顺市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019469d68b4577d5) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L545) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 5 条 · 村居委员会职责](条文补录701.lean#L53) · [第 6 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 8 条 · 义务](行为规范001.lean#L341) · [第 10 条 · 阶段义务](条文补录501.lean#L171) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 12 条 · 条件义务](条文补录401.lean#L392) · [第 13 条 · 并列两项任务](条文补录1101.lean#L104) · [第 14 条 · 清单义务适用](条文补录2001.lean#L41) · [第 15 条 · 鼓励事项](条文补录1501.lean#L110) · [第 16 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 18 条 · 支持职责核对](条文补录2801.lean#L78) · [第 19 条 · 许可条件与方式](条文补录2101.lean#L38) · [第 20 条 · 义务](行为规范001.lean#L345) · [第 21 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 23 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 24 条 · 并列两项任务](条文补录1101.lean#L117) · [第 25 条 · 并列两项任务](条文补录1101.lean#L130) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L142) · [第 27 条 · 义务](行为规范001.lean#L349) · [第 28 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 29 条 · 义务](行为规范001.lean#L353) · [第 30 条 · 义务](行为规范001.lean#L357) · [第 31 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 32 条 · 依规办理核对](条文补录3801.lean#L110) · [第 33 条 · 义务](行为规范001.lean#L361) · [第 34 条 · 并列两项任务](条文补录1101.lean#L143) · [第 35 条 · 义务](行为规范001.lean#L365) · [第 36 条 · 义务](行为规范001.lean#L369) · [第 37 条 · 义务](行为规范001.lean#L373) · [第 38 条 · 义务](行为规范001.lean#L377) · [第 39 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 42 条 · 施行日](条文补录001.lean#L1048) |
-| [抚顺市志愿服务条例](原文/抚顺市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128191b8259e8) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 职责分工事项](条文补录801.lean#L251) · [第 5 条 · 鼓励事项](条文补录1501.lean#L124) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 7 条 · 配合职责核对](条文补录2801.lean#L91) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 13 条 · 清单权利适用](条文补录2001.lean#L55) · [第 14 条 · 清单义务适用](条文补录2001.lean#L69) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 16 条 · 义务](行为规范001.lean#L50) · [第 17 条 · 条件许可行为](条文补录901.lean#L129) · [第 19 条 · 办理场合与履行记录](条文补录10701.lean#L48) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 22 条 · 并列行为核对](条文补录2301.lean#L194) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 24 条 · 主体许可行为](条文补录901.lean#L142) · [第 25 条 · 加强工作](条文补录1701.lean#L12) |
-| [抚顺市技术市场管理条例](原文/抚顺市技术市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f645763698) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 授权范围和办理记录](条文补录10901.lean#L29) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 8 条 · 并列行为核对](条文补录2301.lean#L208) · [第 9 条 · 签署事项核对](条文补录3001.lean#L38) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 11 条 · 期限余量](数值规则.lean#L174) · [第 12 条 · 禁止](行为规范001.lean#L384) · [第 13 条 · 可选行为记录](条文补录9901.lean#L88) · [第 14 条 · 禁止行为](条文补录001.lean#L1061) · [第 15 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 16 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 19 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L182) |
-| [抚顺市排水管理条例](原文/抚顺市排水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dfaa79ca0a57) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 适用范围的明文例外](条文补录11501.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L266) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 6 条 · 义务](行为规范001.lean#L391) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 8 条 · 层级履行核对](条文补录4701.lean#L58) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 10 条 · 分句条件禁止](条文补录601.lean#L222) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 12 条 · 条件禁止](条文补录401.lean#L405) · [第 13 条 · 规划方案核对](条文补录1401.lean#L143) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 15 条 · 日数余量](条文补录001.lean#L1080) · [第 16 条 · 条件义务](条文补录401.lean#L418) · [第 17 条 · 分项义务](条文补录301.lean#L561) · [第 18 条 · 直接负责事项](条文补录801.lean#L281) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 21 条 · 条件义务](条文补录401.lean#L431) · [第 22 条 · 并列行为核对](条文补录2301.lean#L222) · [第 23 条 · 办理程度核对](条文补录2501.lean#L117) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 26 条 · 条件义务](条文补录401.lean#L444) · [第 27 条 · 事前手续条件分支](条文补录3501.lean#L69) · [第 29 条 · 并列义务](条文补录401.lean#L457) · [第 30 条 · 义务](行为规范001.lean#L395) · [第 31 条 · 规定要求核对](条文补录1401.lean#L156) · [第 32 条 · 禁止](行为规范001.lean#L399) · [第 33 条 · 条件义务](条文补录401.lean#L470) · [第 34 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 35 条 · 罚款区间](数值规则.lean#L187) · [第 36 条 · 罚款区间](条文补录001.lean#L1093) · [第 37 条 · 罚款区间](条文补录001.lean#L1106) · [第 38 条 · 罚款区间](条文补录001.lean#L1119) |
-| [抚顺市政务数据资源共享开放条例](原文/抚顺市政务数据资源共享开放条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bc62f018591b6d68826db) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 4 条 · 并列原则核对](条文补录1401.lean#L169) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 6 条 · 直接负责事项](条文补录801.lean#L296) · [第 9 条 · 鼓励事项](条文补录1501.lean#L138) · [第 10 条 · 及时办理](条文补录1201.lean#L156) · [第 12 条 · 直接负责事项](条文补录801.lean#L311) · [第 13 条 · 直接负责事项](条文补录801.lean#L326) · [第 14 条 · 直接负责事项](条文补录801.lean#L341) · [第 15 条 · 直接负责事项](条文补录801.lean#L356) · [第 16 条 · 直接负责事项](条文补录801.lean#L371) · [第 17 条 · 直接负责事项](条文补录801.lean#L386) · [第 18 条 · 直接负责事项](条文补录801.lean#L401) · [第 19 条 · 办理管理主体](条文补录2201.lean#L103) · [第 21 条 · 期限余量](数值规则.lean#L200) · [第 24 条 · 工作日数余量](条文补录001.lean#L1132) · [第 25 条 · 义务](行为规范001.lean#L406) · [第 26 条 · 会同办理](条文补录1201.lean#L169) · [第 27 条 · 义务](行为规范001.lean#L410) · [第 28 条 · 义务](行为规范001.lean#L414) · [第 29 条 · 义务](行为规范001.lean#L418) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L39) |
-| [抚顺市文明行为促进条例](原文/抚顺市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d362c93a53416) | 31 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L581) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 分项义务](条文补录301.lean#L597) · [第 5 条 · 职责分工事项](条文补录801.lean#L416) · [第 6 条 · 鼓励事项](条文补录1501.lean#L152) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 8 条 · 逐项履行和适用性核对](条文补录7901.lean#L80) · [第 11 条 · 义务](行为规范001.lean#L425) · [第 12 条 · 义务](行为规范001.lean#L429) · [第 13 条 · 分项义务](条文补录301.lean#L620) · [第 15 条 · 鼓励事项](条文补录1501.lean#L166) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 18 条 · 鼓励事项](条文补录1501.lean#L180) · [第 19 条 · 并列义务](条文补录401.lean#L483) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 21 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 24 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 25 条 · 义务](行为规范001.lean#L433) · [第 28 条 · 义务](行为规范001.lean#L437) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 30 条 · 罚款区间](数值规则.lean#L216) |
 | [抚顺市未成年人保护条例](原文/抚顺市未成年人保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6e5f43754) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 未满周岁](条文补录101.lean#L286) · [第 3 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L641) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 8 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L444) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 11 条 · 同案履行及禁止核对](条文补录6001.lean#L85) · [第 12 条 · 两项禁止](条文补录601.lean#L235) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 14 条 · 禁止行为](条文补录001.lean#L1147) · [第 15 条 · 行动优先性核对](条文补录2501.lean#L143) · [第 16 条 · 鼓励与支持事项](条文补录1501.lean#L194) · [第 17 条 · 主体许可行为](条文补录901.lean#L155) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 20 条 · 条件义务](条文补录401.lean#L496) · [第 21 条 · 义务](行为规范001.lean#L448) · [第 22 条 · 加强工作](条文补录1701.lean#L25) · [第 23 条 · 义务](行为规范001.lean#L452) · [第 24 条 · 义务与禁止](条文补录601.lean#L248) · [第 26 条 · 同版引条前件](条文补录10201.lean#L12) |
 | [抚顺市机动车停车条例](原文/抚顺市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181d823c501821af13d7708ca) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 5 条 · 直接负责事项](条文补录801.lean#L431) · [第 6 条 · 并列五项任务](条文补录1101.lean#L156) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 9 条 · 规定要求核对](条文补录1401.lean#L182) · [第 10 条 · 分项义务](条文补录301.lean#L661) · [第 11 条 · 列举情形之一](条文补录301.lean#L683) · [第 12 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 13 条 · 禁止行为](条文补录001.lean#L1166) · [第 16 条 · 条件义务](条文补录401.lean#L509) · [第 17 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 19 条 · 分句条件义务](条文补录601.lean#L261) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 21 条 · 鼓励事项](条文补录1501.lean#L208) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 24 条 · 普遍禁止](条文补录701.lean#L92) · [第 26 条 · 并列工作原则逐项记录](条文补录11101.lean#L12) · [第 27 条 · 分项义务](条文补录301.lean#L705) · [第 29 条 · 列举情形之一](条文补录301.lean#L726) · [第 30 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 31 条 · 制定文件](条文补录1601.lean#L220) · [第 33 条 · 罚款区间](数值规则.lean#L231) |
 | [抚顺市森林资源保护条例](原文/抚顺市森林资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819bdff3f7019bf820725010f6) | 41 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 8 条 · 主体许可行为](条文补录901.lean#L168) · [第 9 条 · 及时办理](条文补录1201.lean#L195) · [第 10 条 · 擅自行为限制](条文补录1301.lean#L234) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 12 条 · 直接负责事项](条文补录801.lean#L446) · [第 13 条 · 日数余量](条文补录001.lean#L1184) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L247) · [第 15 条 · 条件义务](条文补录401.lean#L522) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 17 条 · 条件义务](条文补录401.lean#L535) · [第 18 条 · 分句条件义务](条文补录601.lean#L274) · [第 20 条 · 层级职责核对](条文补录4701.lean#L73) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 25 条 · 并列三项任务](条文补录1101.lean#L169) · [第 27 条 · 督促职责核对](条文补录2801.lean#L130) · [第 29 条 · 日数余量](条文补录001.lean#L1200) · [第 31 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 32 条 · 任一情形](条文补录001.lean#L1213) · [第 33 条 · 义务](行为规范001.lean#L459) · [第 34 条 · 罚款区间](条文补录001.lean#L1230) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 37 条 · 倍数罚款](条文补录101.lean#L297) · [第 38 条 · 罚款区间](条文补录001.lean#L1246) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 40 条 · 同版引款前件](条文补录10201.lean#L30) · [41](施行日期.lean#L1) |
-| [抚顺市殡葬管理条例](原文/抚顺市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612865ecf524c3) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 3 条 · 地域和事项](条文补录301.lean#L747) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 7 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 8 条 · 条件义务](条文补录401.lean#L548) · [第 9 条 · 数量上限](条文补录101.lean#L317) · [第 11 条 · 条件义务](条文补录401.lean#L561) · [第 13 条 · 数量上限](条文补录101.lean#L329) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 15 条 · 条件义务](条文补录401.lean#L574) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 21 条 · 办理管理主体](条文补录2201.lean#L116) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 24 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 28 条 · 倍数罚款](条文补录101.lean#L340) · [第 29 条 · 倍数罚款](条文补录101.lean#L354) · [第 30 条 · 倍数罚款](条文补录101.lean#L368) · [第 31 条 · 罚款上限](条文补录101.lean#L382) · [第 33 条 · 倍数罚款](条文补录101.lean#L396) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 37 条 · 条件许可行为](条文补录901.lean#L181) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L138) |
+| [抚顺市殡葬管理条例](原文/抚顺市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612865ecf524c3) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 3 条 · 地域和事项](条文补录301.lean#L747) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 7 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 8 条 · 条件义务](条文补录401.lean#L548) · [第 9 条 · 数量上限](条文补录101.lean#L317) · [第 11 条 · 条件义务](条文补录401.lean#L561) · [第 13 条 · 数量上限](条文补录101.lean#L329) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 15 条 · 条件义务](条文补录401.lean#L574) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 21 条 · 办理管理主体](条文补录2201.lean#L116) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 24 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 26 条 · 计量要求的包含式上限](条文补录11701.lean#L11) · [第 28 条 · 倍数罚款](条文补录101.lean#L340) · [第 29 条 · 倍数罚款](条文补录101.lean#L354) · [第 30 条 · 倍数罚款](条文补录101.lean#L368) · [第 31 条 · 罚款上限](条文补录101.lean#L382) · [第 33 条 · 倍数罚款](条文补录101.lean#L396) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 37 条 · 条件许可行为](条文补录901.lean#L181) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L138) |
 | [抚顺市河道管理条例](原文/抚顺市河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f9e931ecb) | 33 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L138) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 4 条 · 办理管理主体](条文补录2201.lean#L142) · [第 5 条 · 办理管理主体](条文补录2201.lean#L155) · [第 6 条 · 并列行为核对](条文补录2301.lean#L250) · [第 8 条 · 加强工作](条文补录1701.lean#L38) · [第 9 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 10 条 · 并列行为核对](条文补录2301.lean#L264) · [第 11 条 · 加强工作](条文补录1701.lean#L51) · [第 12 条 · 数量下限](条文补录101.lean#L410) · [第 14 条 · 禁止行为](条文补录001.lean#L1259) · [第 15 条 · 并列义务](条文补录401.lean#L613) · [第 16 条 · 日数余量](条文补录001.lean#L1280) · [第 17 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 18 条 · 加强工作](条文补录1701.lean#L64) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L156) · [第 21 条 · 办理程度核对](条文补录2501.lean#L169) · [第 22 条 · 组织职责核对](条文补录2801.lean#L143) · [第 23 条 · 条件义务](条文补录401.lean#L626) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 25 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 26 条 · 罚款区间](条文补录001.lean#L1294) · [第 27 条 · 任一情形](条文补录001.lean#L1311) · [第 28 条 · 罚款区间](数值规则.lean#L244) · [第 29 条 · 罚款区间](条文补录001.lean#L1329) · [第 30 条 · 罚款上限](条文补录101.lean#L422) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 32 条 · 列举行为择一核对](条文补录4201.lean#L53) |
 | [抚顺市法治宣传教育条例](原文/抚顺市法治宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282feaf67370) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 6 条 · 义务](行为规范001.lean#L57) · [第 7 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 9 条 · 鼓励事项](条文补录1501.lean#L250) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 12 条 · 并列两项任务](条文补录1101.lean#L182) · [第 13 条 · 义务](行为规范001.lean#L61) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 15 条 · 并列两项任务](条文补录1101.lean#L195) · [第 16 条 · 义务](行为规范001.lean#L65) · [第 17 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 19 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L27) |
 | [抚顺市烟花爆竹燃放管理条例](原文/抚顺市烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285910c81870) | 21 | [第 4 条 · 并列两项任务](条文补录1101.lean#L208) · [第 6 条 · 全部条件](条文补录001.lean#L1342) · [第 13 条 · 期限余量](数值规则.lean#L257) · [第 14 条 · 分句条件义务](条文补录601.lean#L287) · [第 17 条 · 条件下的义务与禁止](条文补录601.lean#L300) |

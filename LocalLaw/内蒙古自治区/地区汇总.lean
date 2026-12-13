@@ -489,6 +489,8 @@ import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录11101»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录11201»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录11501»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录11601»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录11901»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录12001»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1301»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1401»
@@ -882,6 +884,9 @@ import LocalLaw.«内蒙古自治区».«本级».«条文补录11301»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录11401»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录11501»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录11601»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录11801»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录11901»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录12001»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录1201»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录1202»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录1301»

@@ -1,0 +1,25 @@
+{
+  "title": "大连市促进科技中介服务发展条例",
+  "authority": "大连市人民代表大会常务委员会",
+  "version": "索引公布日 2006-09-28，施行日 2007-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b2530847f1ad3",
+  "total": 25,
+  "articles": [
+    {
+      "number": 17,
+      "part": "科技中介服务费的允许列支方式",
+      "rule": "可以一次或分期摊入成本，事业单位还可在事业费支出中列支",
+      "claim": "在事业费支出中列支这一方式适用于事业单位",
+      "theorem": "LocalLaw.«辽宁省».«大连市».«大连市促进科技中介服务发展条例».institutionalExpenditureIffPublicInstitution",
+      "text": "第十七条　科技中介服务费的支付，可以一次或者分期摊入成本，其中属于事业单位的可以在事业费支出中列支。"
+    },
+    {
+      "number": 23,
+      "part": "突出贡献的奖励",
+      "rule": "单位或个人在发展或服务中作出突出贡献时，由政府或科技行政部门给予奖励",
+      "claim": "在给定主体范围内，依法定主体颁发奖励要求有突出贡献",
+      "theorem": "LocalLaw.«辽宁省».«大连市».«大连市促进科技中介服务发展条例».awardFromDesignatedAuthorityRequiresContribution",
+      "text": "第二十三条　在促进科技中介服务发展和科技中介服务中做出突出贡献的单位和个人，由政府或者科技行政部门给予奖励。\\"
+    }
+  ]
+}

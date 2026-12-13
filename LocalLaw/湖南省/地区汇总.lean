@@ -224,6 +224,7 @@ import LocalLaw.«湖南省».«张家界市».«条文补录10801»
 import LocalLaw.«湖南省».«张家界市».«条文补录10901»
 import LocalLaw.«湖南省».«张家界市».«条文补录1101»
 import LocalLaw.«湖南省».«张家界市».«条文补录11201»
+import LocalLaw.«湖南省».«张家界市».«条文补录11901»
 import LocalLaw.«湖南省».«张家界市».«条文补录1201»
 import LocalLaw.«湖南省».«张家界市».«条文补录1301»
 import LocalLaw.«湖南省».«张家界市».«条文补录1401»
@@ -383,6 +384,8 @@ import LocalLaw.«湖南省».«本级».«条文补录1101»
 import LocalLaw.«湖南省».«本级».«条文补录11201»
 import LocalLaw.«湖南省».«本级».«条文补录11301»
 import LocalLaw.«湖南省».«本级».«条文补录11501»
+import LocalLaw.«湖南省».«本级».«条文补录11801»
+import LocalLaw.«湖南省».«本级».«条文补录12001»
 import LocalLaw.«湖南省».«本级».«条文补录1201»
 import LocalLaw.«湖南省».«本级».«条文补录1202»
 import LocalLaw.«湖南省».«本级».«条文补录1301»
@@ -645,6 +648,7 @@ import LocalLaw.«湖南省».«湘潭市».«条文补录10701»
 import LocalLaw.«湖南省».«湘潭市».«条文补录1101»
 import LocalLaw.«湖南省».«湘潭市».«条文补录11201»
 import LocalLaw.«湖南省».«湘潭市».«条文补录11601»
+import LocalLaw.«湖南省».«湘潭市».«条文补录11901»
 import LocalLaw.«湖南省».«湘潭市».«条文补录1201»
 import LocalLaw.«湖南省».«湘潭市».«条文补录1301»
 import LocalLaw.«湖南省».«湘潭市».«条文补录1401»
@@ -1073,6 +1077,7 @@ import LocalLaw.«湖南省».«长沙市».«条文补录11001»
 import LocalLaw.«湖南省».«长沙市».«条文补录1101»
 import LocalLaw.«湖南省».«长沙市».«条文补录11201»
 import LocalLaw.«湖南省».«长沙市».«条文补录11601»
+import LocalLaw.«湖南省».«长沙市».«条文补录11901»
 import LocalLaw.«湖南省».«长沙市».«条文补录1201»
 import LocalLaw.«湖南省».«长沙市».«条文补录1301»
 import LocalLaw.«湖南省».«长沙市».«条文补录1401»
