@@ -1,0 +1,17 @@
+{
+  "title": "鹤岗市农村人居环境卫生管理条例",
+  "authority": "鹤岗市人民代表大会常务委员会",
+  "version": "索引公布日 2026-09-22，施行日 2026-09-22",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a143c8a1166cda",
+  "total": 28,
+  "articles": [
+    {
+      "number": 23,
+      "part": "第二十三条处罚依据及主管机关",
+      "rule": "故意损毁或盗取农村人居环境卫生设施设备的，由公安机关依治安管理处罚法有关规定处罚",
+      "claim": "对象属于农村人居环境卫生设施设备时，故意损毁或盗取任一种行为均触发所述处罚规则",
+      "theorem": "LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市农村人居环境卫生管理条例».intentional_damage_or_theft_triggers_public_security_penalty",
+      "text": "第二十三条　故意损毁、盗取农村人居环境卫生设施设备的，由公安机关依照《中华人民共和国治安管理处罚法》的有关规定予以处罚。"
+    }
+  ]
+}

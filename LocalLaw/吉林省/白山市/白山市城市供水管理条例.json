@@ -1,0 +1,17 @@
+{
+  "title": "白山市城市供水管理条例",
+  "authority": "白山市人民代表大会常务委员会",
+  "version": "索引公布日 2019-04-04，施行日 2019-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c6b127885057a",
+  "total": 32,
+  "articles": [
+    {
+      "number": 7,
+      "part": "城市供水工程建设",
+      "rule": "城市供水工程建设应符合发展规划和年度建设计划，并与城市发展进度匹配",
+      "claim": "符合规划且符合年度计划的工程若与城市发展进度不匹配，仍不满足本条",
+      "theorem": "LocalLaw.«吉林省».«白山市».«白山市城市供水管理条例».supplyConstructionScheduleRequired",
+      "text": "第七条　城市供水工程建设，应当按照城市供水发展规划及其年度建设计划进行，与城市发展进度相匹配。"
+    }
+  ]
+}

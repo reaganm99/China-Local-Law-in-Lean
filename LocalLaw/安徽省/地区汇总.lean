@@ -21,6 +21,8 @@ import LocalLaw.«安徽省».«亳州市».«条文补录1101»
 import LocalLaw.«安徽省».«亳州市».«条文补录11201»
 import LocalLaw.«安徽省».«亳州市».«条文补录1201»
 import LocalLaw.«安徽省».«亳州市».«条文补录1301»
+import LocalLaw.«安徽省».«亳州市».«条文补录13201»
+import LocalLaw.«安徽省».«亳州市».«条文补录13501»
 import LocalLaw.«安徽省».«亳州市».«条文补录1401»
 import LocalLaw.«安徽省».«亳州市».«条文补录1501»
 import LocalLaw.«安徽省».«亳州市».«条文补录1601»
@@ -96,6 +98,8 @@ import LocalLaw.«安徽省».«六安市».«条文补录11501»
 import LocalLaw.«安徽省».«六安市».«条文补录1201»
 import LocalLaw.«安徽省».«六安市».«条文补录12501»
 import LocalLaw.«安徽省».«六安市».«条文补录1301»
+import LocalLaw.«安徽省».«六安市».«条文补录13201»
+import LocalLaw.«安徽省».«六安市».«条文补录13401»
 import LocalLaw.«安徽省».«六安市».«条文补录1401»
 import LocalLaw.«安徽省».«六安市».«条文补录1501»
 import LocalLaw.«安徽省».«六安市».«条文补录1601»
@@ -188,6 +192,10 @@ import LocalLaw.«安徽省».«合肥市».«条文补录12801»
 import LocalLaw.«安徽省».«合肥市».«条文补录12901»
 import LocalLaw.«安徽省».«合肥市».«条文补录13001»
 import LocalLaw.«安徽省».«合肥市».«条文补录1301»
+import LocalLaw.«安徽省».«合肥市».«条文补录13201»
+import LocalLaw.«安徽省».«合肥市».«条文补录13301»
+import LocalLaw.«安徽省».«合肥市».«条文补录13401»
+import LocalLaw.«安徽省».«合肥市».«条文补录13501»
 import LocalLaw.«安徽省».«合肥市».«条文补录1401»
 import LocalLaw.«安徽省».«合肥市».«条文补录1501»
 import LocalLaw.«安徽省».«合肥市».«条文补录1601»
@@ -293,6 +301,8 @@ import LocalLaw.«安徽省».«安庆市».«条文补录11501»
 import LocalLaw.«安徽省».«安庆市».«条文补录1201»
 import LocalLaw.«安徽省».«安庆市».«条文补录12301»
 import LocalLaw.«安徽省».«安庆市».«条文补录1301»
+import LocalLaw.«安徽省».«安庆市».«条文补录13201»
+import LocalLaw.«安徽省».«安庆市».«条文补录13301»
 import LocalLaw.«安徽省».«安庆市».«条文补录1401»
 import LocalLaw.«安徽省».«安庆市».«条文补录1501»
 import LocalLaw.«安徽省».«安庆市».«条文补录1601»
@@ -450,6 +460,8 @@ import LocalLaw.«安徽省».«宿州市».«条文补录12401»
 import LocalLaw.«安徽省».«宿州市».«条文补录12501»
 import LocalLaw.«安徽省».«宿州市».«条文补录12701»
 import LocalLaw.«安徽省».«宿州市».«条文补录1301»
+import LocalLaw.«安徽省».«宿州市».«条文补录13201»
+import LocalLaw.«安徽省».«宿州市».«条文补录13501»
 import LocalLaw.«安徽省».«宿州市».«条文补录1401»
 import LocalLaw.«安徽省».«宿州市».«条文补录1501»
 import LocalLaw.«安徽省».«宿州市».«条文补录1601»
@@ -565,6 +577,10 @@ import LocalLaw.«安徽省».«本级».«条文补录12901»
 import LocalLaw.«安徽省».«本级».«条文补录13001»
 import LocalLaw.«安徽省».«本级».«条文补录1301»
 import LocalLaw.«安徽省».«本级».«条文补录1302»
+import LocalLaw.«安徽省».«本级».«条文补录13201»
+import LocalLaw.«安徽省».«本级».«条文补录13301»
+import LocalLaw.«安徽省».«本级».«条文补录13401»
+import LocalLaw.«安徽省».«本级».«条文补录13501»
 import LocalLaw.«安徽省».«本级».«条文补录1401»
 import LocalLaw.«安徽省».«本级».«条文补录1501»
 import LocalLaw.«安徽省».«本级».«条文补录1601»
@@ -687,6 +703,8 @@ import LocalLaw.«安徽省».«池州市».«条文补录12701»
 import LocalLaw.«安徽省».«池州市».«条文补录12901»
 import LocalLaw.«安徽省».«池州市».«条文补录13001»
 import LocalLaw.«安徽省».«池州市».«条文补录1301»
+import LocalLaw.«安徽省».«池州市».«条文补录13201»
+import LocalLaw.«安徽省».«池州市».«条文补录13401»
 import LocalLaw.«安徽省».«池州市».«条文补录1401»
 import LocalLaw.«安徽省».«池州市».«条文补录1501»
 import LocalLaw.«安徽省».«池州市».«条文补录1601»
@@ -775,6 +793,7 @@ import LocalLaw.«安徽省».«淮北市».«条文补录1201»
 import LocalLaw.«安徽省».«淮北市».«条文补录12401»
 import LocalLaw.«安徽省».«淮北市».«条文补录12901»
 import LocalLaw.«安徽省».«淮北市».«条文补录1301»
+import LocalLaw.«安徽省».«淮北市».«条文补录13401»
 import LocalLaw.«安徽省».«淮北市».«条文补录1401»
 import LocalLaw.«安徽省».«淮北市».«条文补录1501»
 import LocalLaw.«安徽省».«淮北市».«条文补录1601»
@@ -875,6 +894,8 @@ import LocalLaw.«安徽省».«淮南市».«条文补录12601»
 import LocalLaw.«安徽省».«淮南市».«条文补录12701»
 import LocalLaw.«安徽省».«淮南市».«条文补录12801»
 import LocalLaw.«安徽省».«淮南市».«条文补录1301»
+import LocalLaw.«安徽省».«淮南市».«条文补录13201»
+import LocalLaw.«安徽省».«淮南市».«条文补录13401»
 import LocalLaw.«安徽省».«淮南市».«条文补录1401»
 import LocalLaw.«安徽省».«淮南市».«条文补录1501»
 import LocalLaw.«安徽省».«淮南市».«条文补录1601»
@@ -1062,6 +1083,8 @@ import LocalLaw.«安徽省».«芜湖市».«条文补录12501»
 import LocalLaw.«安徽省».«芜湖市».«条文补录12601»
 import LocalLaw.«安徽省».«芜湖市».«条文补录12701»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1301»
+import LocalLaw.«安徽省».«芜湖市».«条文补录13201»
+import LocalLaw.«安徽省».«芜湖市».«条文补录13501»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1401»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1501»
 import LocalLaw.«安徽省».«芜湖市».«条文补录1601»
@@ -1235,6 +1258,8 @@ import LocalLaw.«安徽省».«铜陵市».«条文补录1201»
 import LocalLaw.«安徽省».«铜陵市».«条文补录12701»
 import LocalLaw.«安徽省».«铜陵市».«条文补录12801»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1301»
+import LocalLaw.«安徽省».«铜陵市».«条文补录13101»
+import LocalLaw.«安徽省».«铜陵市».«条文补录13201»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1401»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1501»
 import LocalLaw.«安徽省».«铜陵市».«条文补录1601»
@@ -1323,6 +1348,8 @@ import LocalLaw.«安徽省».«阜阳市».«条文补录12301»
 import LocalLaw.«安徽省».«阜阳市».«条文补录12701»
 import LocalLaw.«安徽省».«阜阳市».«条文补录13001»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1301»
+import LocalLaw.«安徽省».«阜阳市».«条文补录13201»
+import LocalLaw.«安徽省».«阜阳市».«条文补录13301»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1401»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1501»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1601»
@@ -1420,6 +1447,9 @@ import LocalLaw.«安徽省».«马鞍山市».«条文补录12501»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录12601»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录12701»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1301»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录13101»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录13201»
+import LocalLaw.«安徽省».«马鞍山市».«条文补录13501»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1401»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1501»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录1601»
@@ -1482,6 +1512,8 @@ import LocalLaw.«安徽省».«马鞍山市».«条文补录9601»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录9701»
 import LocalLaw.«安徽省».«马鞍山市».«条文补录9901»
 import LocalLaw.«安徽省».«马鞍山市».«行为规范001»
+import LocalLaw.«安徽省».«马鞍山市».«马鞍山市养犬管理条例»
+import LocalLaw.«安徽省».«马鞍山市».«马鞍山市文明行为促进条例»
 import LocalLaw.«安徽省».«马鞍山市».«马鞍山市电梯安全管理条例»
 import LocalLaw.«安徽省».«黄山市».«数值规则»
 import LocalLaw.«安徽省».«黄山市».«施行日期»
@@ -1501,6 +1533,8 @@ import LocalLaw.«安徽省».«黄山市».«条文补录1201»
 import LocalLaw.«安徽省».«黄山市».«条文补录12201»
 import LocalLaw.«安徽省».«黄山市».«条文补录12701»
 import LocalLaw.«安徽省».«黄山市».«条文补录1301»
+import LocalLaw.«安徽省».«黄山市».«条文补录13301»
+import LocalLaw.«安徽省».«黄山市».«条文补录13401»
 import LocalLaw.«安徽省».«黄山市».«条文补录1401»
 import LocalLaw.«安徽省».«黄山市».«条文补录1501»
 import LocalLaw.«安徽省».«黄山市».«条文补录1601»
@@ -1563,3 +1597,5 @@ import LocalLaw.«安徽省».«黄山市».«条文补录9701»
 import LocalLaw.«安徽省».«黄山市».«条文补录9801»
 import LocalLaw.«安徽省».«黄山市».«行为规范001»
 import LocalLaw.«安徽省».«黄山市».«黄山市传统名茶保护条例»
+import LocalLaw.«安徽省».«黄山市».«黄山市养犬管理条例»
+import LocalLaw.«安徽省».«黄山市».«黄山市太平湖风景名胜区条例»

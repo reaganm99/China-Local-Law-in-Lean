@@ -1,0 +1,17 @@
+{
+  "title": "牡丹江市餐厨废弃物管理条例",
+  "authority": "牡丹江市人民代表大会常务委员会",
+  "version": "索引公布日 2026-09-28，施行日 2026-09-28",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a1438e0e3b68cf",
+  "total": 26,
+  "articles": [
+    {
+      "number": 10,
+      "part": "企业经营性收运或处置的特许经营条件",
+      "rule": "企业未取得特许经营权时，经营性收运与处置分别受到禁止。",
+      "claim": "合规企业只要开展其中一项活动，即须取得特许经营权。",
+      "theorem": "LocalLaw.«黑龙江省».«牡丹江市».«牡丹江市餐厨废弃物管理条例».either_commercial_activity_requires_franchise",
+      "text": "第十条　未取得特许经营权的企业，不得从事餐厨废弃物的经营性收运、处置活动。"
+    }
+  ]
+}

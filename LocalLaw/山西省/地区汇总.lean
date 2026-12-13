@@ -44,6 +44,9 @@ import LocalLaw.«山西省».«临汾市».«条文补录12601»
 import LocalLaw.«山西省».«临汾市».«条文补录12701»
 import LocalLaw.«山西省».«临汾市».«条文补录12801»
 import LocalLaw.«山西省».«临汾市».«条文补录1301»
+import LocalLaw.«山西省».«临汾市».«条文补录13201»
+import LocalLaw.«山西省».«临汾市».«条文补录13301»
+import LocalLaw.«山西省».«临汾市».«条文补录13401»
 import LocalLaw.«山西省».«临汾市».«条文补录1401»
 import LocalLaw.«山西省».«临汾市».«条文补录1501»
 import LocalLaw.«山西省».«临汾市».«条文补录1601»
@@ -161,6 +164,8 @@ import LocalLaw.«山西省».«吕梁市».«条文补录12801»
 import LocalLaw.«山西省».«吕梁市».«条文补录12901»
 import LocalLaw.«山西省».«吕梁市».«条文补录13001»
 import LocalLaw.«山西省».«吕梁市».«条文补录1301»
+import LocalLaw.«山西省».«吕梁市».«条文补录13201»
+import LocalLaw.«山西省».«吕梁市».«条文补录13501»
 import LocalLaw.«山西省».«吕梁市».«条文补录1401»
 import LocalLaw.«山西省».«吕梁市».«条文补录1501»
 import LocalLaw.«山西省».«吕梁市».«条文补录1601»
@@ -330,6 +335,10 @@ import LocalLaw.«山西省».«大同市».«条文补录12801»
 import LocalLaw.«山西省».«大同市».«条文补录12901»
 import LocalLaw.«山西省».«大同市».«条文补录13001»
 import LocalLaw.«山西省».«大同市».«条文补录1301»
+import LocalLaw.«山西省».«大同市».«条文补录13101»
+import LocalLaw.«山西省».«大同市».«条文补录13201»
+import LocalLaw.«山西省».«大同市».«条文补录13401»
+import LocalLaw.«山西省».«大同市».«条文补录13501»
 import LocalLaw.«山西省».«大同市».«条文补录1401»
 import LocalLaw.«山西省».«大同市».«条文补录1501»
 import LocalLaw.«山西省».«大同市».«条文补录1601»
@@ -524,6 +533,10 @@ import LocalLaw.«山西省».«太原市».«条文补录12801»
 import LocalLaw.«山西省».«太原市».«条文补录12901»
 import LocalLaw.«山西省».«太原市».«条文补录13001»
 import LocalLaw.«山西省».«太原市».«条文补录1301»
+import LocalLaw.«山西省».«太原市».«条文补录13201»
+import LocalLaw.«山西省».«太原市».«条文补录13301»
+import LocalLaw.«山西省».«太原市».«条文补录13401»
+import LocalLaw.«山西省».«太原市».«条文补录13501»
 import LocalLaw.«山西省».«太原市».«条文补录1401»
 import LocalLaw.«山西省».«太原市».«条文补录1501»
 import LocalLaw.«山西省».«太原市».«条文补录1601»
@@ -655,6 +668,9 @@ import LocalLaw.«山西省».«忻州市».«条文补录12701»
 import LocalLaw.«山西省».«忻州市».«条文补录12801»
 import LocalLaw.«山西省».«忻州市».«条文补录12901»
 import LocalLaw.«山西省».«忻州市».«条文补录1301»
+import LocalLaw.«山西省».«忻州市».«条文补录13201»
+import LocalLaw.«山西省».«忻州市».«条文补录13301»
+import LocalLaw.«山西省».«忻州市».«条文补录13501»
 import LocalLaw.«山西省».«忻州市».«条文补录1401»
 import LocalLaw.«山西省».«忻州市».«条文补录1501»
 import LocalLaw.«山西省».«忻州市».«条文补录1601»
@@ -874,6 +890,10 @@ import LocalLaw.«山西省».«晋城市».«条文补录12301»
 import LocalLaw.«山西省».«晋城市».«条文补录12601»
 import LocalLaw.«山西省».«晋城市».«条文补录12701»
 import LocalLaw.«山西省».«晋城市».«条文补录1301»
+import LocalLaw.«山西省».«晋城市».«条文补录13201»
+import LocalLaw.«山西省».«晋城市».«条文补录13301»
+import LocalLaw.«山西省».«晋城市».«条文补录13401»
+import LocalLaw.«山西省».«晋城市».«条文补录13501»
 import LocalLaw.«山西省».«晋城市».«条文补录1401»
 import LocalLaw.«山西省».«晋城市».«条文补录1501»
 import LocalLaw.«山西省».«晋城市».«条文补录1601»
@@ -985,6 +1005,10 @@ import LocalLaw.«山西省».«朔州市».«条文补录12701»
 import LocalLaw.«山西省».«朔州市».«条文补录12801»
 import LocalLaw.«山西省».«朔州市».«条文补录13001»
 import LocalLaw.«山西省».«朔州市».«条文补录1301»
+import LocalLaw.«山西省».«朔州市».«条文补录13201»
+import LocalLaw.«山西省».«朔州市».«条文补录13301»
+import LocalLaw.«山西省».«朔州市».«条文补录13401»
+import LocalLaw.«山西省».«朔州市».«条文补录13501»
 import LocalLaw.«山西省».«朔州市».«条文补录1401»
 import LocalLaw.«山西省».«朔州市».«条文补录1501»
 import LocalLaw.«山西省».«朔州市».«条文补录1601»
@@ -1300,6 +1324,10 @@ import LocalLaw.«山西省».«本级».«条文补录12801»
 import LocalLaw.«山西省».«本级».«条文补录12901»
 import LocalLaw.«山西省».«本级».«条文补录13001»
 import LocalLaw.«山西省».«本级».«条文补录1301»
+import LocalLaw.«山西省».«本级».«条文补录13201»
+import LocalLaw.«山西省».«本级».«条文补录13301»
+import LocalLaw.«山西省».«本级».«条文补录13401»
+import LocalLaw.«山西省».«本级».«条文补录13501»
 import LocalLaw.«山西省».«本级».«条文补录1401»
 import LocalLaw.«山西省».«本级».«条文补录1501»
 import LocalLaw.«山西省».«本级».«条文补录1601»
@@ -1421,6 +1449,8 @@ import LocalLaw.«山西省».«运城市».«条文补录12601»
 import LocalLaw.«山西省».«运城市».«条文补录12701»
 import LocalLaw.«山西省».«运城市».«条文补录12901»
 import LocalLaw.«山西省».«运城市».«条文补录1301»
+import LocalLaw.«山西省».«运城市».«条文补录13201»
+import LocalLaw.«山西省».«运城市».«条文补录13301»
 import LocalLaw.«山西省».«运城市».«条文补录1401»
 import LocalLaw.«山西省».«运城市».«条文补录1501»
 import LocalLaw.«山西省».«运城市».«条文补录1601»
@@ -1518,6 +1548,7 @@ import LocalLaw.«山西省».«长治市».«条文补录11601»
 import LocalLaw.«山西省».«长治市».«条文补录1201»
 import LocalLaw.«山西省».«长治市».«条文补录12701»
 import LocalLaw.«山西省».«长治市».«条文补录1301»
+import LocalLaw.«山西省».«长治市».«条文补录13301»
 import LocalLaw.«山西省».«长治市».«条文补录1401»
 import LocalLaw.«山西省».«长治市».«条文补录1501»
 import LocalLaw.«山西省».«长治市».«条文补录1601»
@@ -1625,6 +1656,9 @@ import LocalLaw.«山西省».«阳泉市».«条文补录12401»
 import LocalLaw.«山西省».«阳泉市».«条文补录12601»
 import LocalLaw.«山西省».«阳泉市».«条文补录12801»
 import LocalLaw.«山西省».«阳泉市».«条文补录1301»
+import LocalLaw.«山西省».«阳泉市».«条文补录13201»
+import LocalLaw.«山西省».«阳泉市».«条文补录13301»
+import LocalLaw.«山西省».«阳泉市».«条文补录13501»
 import LocalLaw.«山西省».«阳泉市».«条文补录1401»
 import LocalLaw.«山西省».«阳泉市».«条文补录1501»
 import LocalLaw.«山西省».«阳泉市».«条文补录1601»

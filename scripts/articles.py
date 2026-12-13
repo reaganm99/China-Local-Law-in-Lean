@@ -139,6 +139,11 @@ import local_definitions
 import enumerated_tests
 import scope_boundaries
 import paired_norms
+import public_actors
+import conditional_routes
+import action_checklist
+import office_remits
+import local_referrals
 
 PREFIX = '条文补录'
 MARKER = re.compile(r'[（(]([一二三四五六七八九十]+)[）)]')
@@ -277,6 +282,16 @@ example : ({f} {first}, {f} {last}, {f} {leading}) =
 
 
 def family(kind):
+    if kind in local_referrals.KINDS:
+        return local_referrals
+    if kind in office_remits.KINDS:
+        return office_remits
+    if kind in action_checklist.KINDS:
+        return action_checklist
+    if kind in conditional_routes.KINDS:
+        return conditional_routes
+    if kind in public_actors.KINDS:
+        return public_actors
     if kind in paired_norms.KINDS:
         return paired_norms
     if kind in scope_boundaries.KINDS:
@@ -571,7 +586,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
             raise ValueError(name)
         names.add(name)
         label = kind if kind not in ('工作日','日') else kind+'数余量'
-        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records, district_remit, no_unilateral, event_clauses, stated_aims, local_regimes, defined_subjects, action_basis, joint_offices, qualified_events, paired_principles, filing_routes, numbered_reviews, external_choices, case_roles, occasion_rules, drafting_context, office_mandates, application_routes, express_exceptions, disciplinary_roles, linked_duties, correction_orders, listed_methods, record_sets, term_cases, item_reviews, referenced_acts, mixed_conduct, action_rows, concordance, mandate_checks, option_routes, qualified_conduct, ban_records, cited_triggers, twin_clauses, policy_measures, fallback_routes, handling_stages, duty_evidence, version_terms, basis_actions, joint_signatures, principle_records, record_order, annual_events, open_sessions, stated_exceptions, referral_steps, measure_limits, paired_choices, linked_acts, creation_records, budget_entries, enactment_purpose, event_criteria, acting_authority, conditional_pairs, distributed_roles, local_definitions, enumerated_tests, scope_boundaries, paired_norms):
+        if model in (conditional, branches, reach, mandates, permissions, referrals, joint_tasks, procedure, restrictions, standards, directions, measures, activities, guidance, policy_scope, catalogues, authorizations, designations, linked, communications, qualifiers, rectifications, benchmarks, participation, recipients, documentary, discretion, advance_notices, cross_references, accountability, clearances, majorities, circumstances, conformity, withdrawals, report_rights, deliberation, alternatives, numbered_items, coordination, after_approval, meeting_terms, government_levels, commendations, separate_clauses, territorial_branches, agenda_entry, cited_requirements, choice_routes, public_clauses, express_basis, parallel_works, minimum_frequency, written_steps, guiding_principles, joint_steps, first_two_items, action_qualifiers, stated_procedure, policy_terms, assigned_offices, office_options, action_records, district_remit, no_unilateral, event_clauses, stated_aims, local_regimes, defined_subjects, action_basis, joint_offices, qualified_events, paired_principles, filing_routes, numbered_reviews, external_choices, case_roles, occasion_rules, drafting_context, office_mandates, application_routes, express_exceptions, disciplinary_roles, linked_duties, correction_orders, listed_methods, record_sets, term_cases, item_reviews, referenced_acts, mixed_conduct, action_rows, concordance, mandate_checks, option_routes, qualified_conduct, ban_records, cited_triggers, twin_clauses, policy_measures, fallback_routes, handling_stages, duty_evidence, version_terms, basis_actions, joint_signatures, principle_records, record_order, annual_events, open_sessions, stated_exceptions, referral_steps, measure_limits, paired_choices, linked_acts, creation_records, budget_entries, enactment_purpose, event_criteria, acting_authority, conditional_pairs, distributed_roles, local_definitions, enumerated_tests, scope_boundaries, paired_norms, public_actors, conditional_routes, action_checklist, office_remits, local_referrals):
             text = '第'+cn(k)+'条（节选）　'+quote
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文节选\n{text}\n{label}\n-/\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'

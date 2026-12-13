@@ -30,6 +30,10 @@ import LocalLaw.«上海市».«本级».«上海市信访条例»
 import LocalLaw.«上海市».«本级».«上海市公共卫生应急管理条例»
 import LocalLaw.«上海市».«本级».«上海市公共文化服务保障与促进条例»
 import LocalLaw.«上海市».«本级».«上海市公园管理条例»
+import LocalLaw.«上海市».«本级».«上海市公路管理条例»
+import LocalLaw.«上海市».«本级».«上海市养犬管理条例»
+import LocalLaw.«上海市».«本级».«上海市养老服务条例»
+import LocalLaw.«上海市».«本级».«上海市制定地方性法规条例»
 import LocalLaw.«上海市».«本级».«上海市区人民代表大会常务委员会街道工作委员会工作条例»
 import LocalLaw.«上海市».«本级».«上海市华侨权益保护条例»
 import LocalLaw.«上海市».«本级».«上海市历史文化名镇保护条例»
@@ -130,6 +134,11 @@ import LocalLaw.«上海市».«本级».«条文补录12801»
 import LocalLaw.«上海市».«本级».«条文补录12901»
 import LocalLaw.«上海市».«本级».«条文补录13001»
 import LocalLaw.«上海市».«本级».«条文补录1301»
+import LocalLaw.«上海市».«本级».«条文补录13101»
+import LocalLaw.«上海市».«本级».«条文补录13201»
+import LocalLaw.«上海市».«本级».«条文补录13301»
+import LocalLaw.«上海市».«本级».«条文补录13401»
+import LocalLaw.«上海市».«本级».«条文补录13501»
 import LocalLaw.«上海市».«本级».«条文补录1401»
 import LocalLaw.«上海市».«本级».«条文补录1501»
 import LocalLaw.«上海市».«本级».«条文补录1502»

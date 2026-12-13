@@ -1,0 +1,17 @@
+{
+  "title": "白城市居家养老服务条例",
+  "authority": "白城市人民代表大会常务委员会",
+  "version": "索引公布日 2026-03-27，施行日 2026-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d89be2e4b14f4",
+  "total": 36,
+  "articles": [
+    {
+      "number": 12,
+      "part": "老年人居室和休息室的楼层设置",
+      "rule": "居室和休息室均不应设在地下室或半地下室。",
+      "claim": "无论是居室还是休息室，只要设在地下室或半地下室，就触发本条楼层限制。",
+      "theorem": "LocalLaw.«吉林省».«白城市».«白城市居家养老服务条例».olderAdultRoomsSubjectToFloorRestriction",
+      "text": "第十二条　居家养老服务用房应当方便老年人出入和活动，老年人居室和休息室不应设置在地下室、半地下室。"
+    }
+  ]
+}

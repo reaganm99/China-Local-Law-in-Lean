@@ -1,4 +1,8 @@
+import LocalLaw.«福建省».«三明市».«三明市东牙溪和薯沙溪水库饮用水水源保护条例»
 import LocalLaw.«福建省».«三明市».«三明市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«三明市».«三明市公共文明行为促进条例»
+import LocalLaw.«福建省».«三明市».«三明市城市养犬管理条例»
+import LocalLaw.«福建省».«三明市».«三明市泰宁历史文化名城保护条例»
 import LocalLaw.«福建省».«三明市».«数值规则»
 import LocalLaw.«福建省».«三明市».«施行日期»
 import LocalLaw.«福建省».«三明市».«条文补录001»
@@ -17,6 +21,8 @@ import LocalLaw.«福建省».«三明市».«条文补录11201»
 import LocalLaw.«福建省».«三明市».«条文补录11901»
 import LocalLaw.«福建省».«三明市».«条文补录1201»
 import LocalLaw.«福建省».«三明市».«条文补录1301»
+import LocalLaw.«福建省».«三明市».«条文补录13301»
+import LocalLaw.«福建省».«三明市».«条文补录13401»
 import LocalLaw.«福建省».«三明市».«条文补录1401»
 import LocalLaw.«福建省».«三明市».«条文补录1501»
 import LocalLaw.«福建省».«三明市».«条文补录1601»
@@ -78,6 +84,10 @@ import LocalLaw.«福建省».«三明市».«条文补录9801»
 import LocalLaw.«福建省».«三明市».«条文补录9901»
 import LocalLaw.«福建省».«三明市».«行为规范001»
 import LocalLaw.«福建省».«南平市».«南平市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«南平市».«南平市停车场建设和管理办法»
+import LocalLaw.«福建省».«南平市».«南平市城市防洪排涝管理办法»
+import LocalLaw.«福建省».«南平市».«南平市市容和环境卫生管理办法»
+import LocalLaw.«福建省».«南平市».«南平市文明行为促进条例»
 import LocalLaw.«福建省».«南平市».«数值规则»
 import LocalLaw.«福建省».«南平市».«施行日期»
 import LocalLaw.«福建省».«南平市».«条文补录001»
@@ -98,6 +108,9 @@ import LocalLaw.«福建省».«南平市».«条文补录12201»
 import LocalLaw.«福建省».«南平市».«条文补录12401»
 import LocalLaw.«福建省».«南平市».«条文补录12701»
 import LocalLaw.«福建省».«南平市».«条文补录1301»
+import LocalLaw.«福建省».«南平市».«条文补录13301»
+import LocalLaw.«福建省».«南平市».«条文补录13401»
+import LocalLaw.«福建省».«南平市».«条文补录13501»
 import LocalLaw.«福建省».«南平市».«条文补录1401»
 import LocalLaw.«福建省».«南平市».«条文补录1501»
 import LocalLaw.«福建省».«南平市».«条文补录1601»
@@ -163,6 +176,10 @@ import LocalLaw.«福建省».«南平市».«条文补录9701»
 import LocalLaw.«福建省».«南平市».«条文补录9801»
 import LocalLaw.«福建省».«南平市».«行为规范001»
 import LocalLaw.«福建省».«厦门市».«厦门市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«厦门市».«厦门市市政工程设施管理条例»
+import LocalLaw.«福建省».«厦门市».«厦门市海上交通安全条例»
+import LocalLaw.«福建省».«厦门市».«厦门市海洋生态环境保护规定»
+import LocalLaw.«福建省».«厦门市».«厦门市社会保障性住房管理条例»
 import LocalLaw.«福建省».«厦门市».«数值规则»
 import LocalLaw.«福建省».«厦门市».«施行日期»
 import LocalLaw.«福建省».«厦门市».«条文补录001»
@@ -188,6 +205,9 @@ import LocalLaw.«福建省».«厦门市».«条文补录12501»
 import LocalLaw.«福建省».«厦门市».«条文补录12701»
 import LocalLaw.«福建省».«厦门市».«条文补录13001»
 import LocalLaw.«福建省».«厦门市».«条文补录1301»
+import LocalLaw.«福建省».«厦门市».«条文补录13201»
+import LocalLaw.«福建省».«厦门市».«条文补录13301»
+import LocalLaw.«福建省».«厦门市».«条文补录13501»
 import LocalLaw.«福建省».«厦门市».«条文补录1401»
 import LocalLaw.«福建省».«厦门市».«条文补录1501»
 import LocalLaw.«福建省».«厦门市».«条文补录1601»
@@ -268,7 +288,11 @@ import LocalLaw.«福建省».«厦门市».«条文补录9701»
 import LocalLaw.«福建省».«厦门市».«条文补录9801»
 import LocalLaw.«福建省».«厦门市».«条文补录9901»
 import LocalLaw.«福建省».«厦门市».«行为规范001»
+import LocalLaw.«福建省».«宁德市».«宁德市三都澳海域环境保护条例»
 import LocalLaw.«福建省».«宁德市».«宁德市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«宁德市».«宁德市噪声污染防治条例»
+import LocalLaw.«福建省».«宁德市».«宁德市城市停车场建设管理条例»
+import LocalLaw.«福建省».«宁德市».«宁德市霍童溪流域保护条例»
 import LocalLaw.«福建省».«宁德市».«数值规则»
 import LocalLaw.«福建省».«宁德市».«施行日期»
 import LocalLaw.«福建省».«宁德市».«条文补录001»
@@ -287,6 +311,9 @@ import LocalLaw.«福建省».«宁德市».«条文补录1201»
 import LocalLaw.«福建省».«宁德市».«条文补录12201»
 import LocalLaw.«福建省».«宁德市».«条文补录12701»
 import LocalLaw.«福建省».«宁德市».«条文补录1301»
+import LocalLaw.«福建省».«宁德市».«条文补录13301»
+import LocalLaw.«福建省».«宁德市».«条文补录13401»
+import LocalLaw.«福建省».«宁德市».«条文补录13501»
 import LocalLaw.«福建省».«宁德市».«条文补录1401»
 import LocalLaw.«福建省».«宁德市».«条文补录1501»
 import LocalLaw.«福建省».«宁德市».«条文补录1601»
@@ -395,6 +422,11 @@ import LocalLaw.«福建省».«本级».«条文补录12801»
 import LocalLaw.«福建省».«本级».«条文补录12901»
 import LocalLaw.«福建省».«本级».«条文补录13001»
 import LocalLaw.«福建省».«本级».«条文补录1301»
+import LocalLaw.«福建省».«本级».«条文补录13101»
+import LocalLaw.«福建省».«本级».«条文补录13201»
+import LocalLaw.«福建省».«本级».«条文补录13301»
+import LocalLaw.«福建省».«本级».«条文补录13401»
+import LocalLaw.«福建省».«本级».«条文补录13501»
 import LocalLaw.«福建省».«本级».«条文补录1401»
 import LocalLaw.«福建省».«本级».«条文补录1501»
 import LocalLaw.«福建省».«本级».«条文补录1601»
@@ -506,6 +538,7 @@ import LocalLaw.«福建省».«本级».«行为规范004»
 import LocalLaw.«福建省».«本级».«行为规范005»
 import LocalLaw.«福建省».«本级».«行为规范006»
 import LocalLaw.«福建省».«本级».«行为规范007»
+import LocalLaw.«福建省».«泉州市».«“泉州：宋元中国的世界海洋商贸中心”世界遗产保护管理条例»
 import LocalLaw.«福建省».«泉州市».«数值规则»
 import LocalLaw.«福建省».«泉州市».«施行日期»
 import LocalLaw.«福建省».«泉州市».«条文补录001»
@@ -523,6 +556,8 @@ import LocalLaw.«福建省».«泉州市».«条文补录12201»
 import LocalLaw.«福建省».«泉州市».«条文补录12301»
 import LocalLaw.«福建省».«泉州市».«条文补录12401»
 import LocalLaw.«福建省».«泉州市».«条文补录1301»
+import LocalLaw.«福建省».«泉州市».«条文补录13301»
+import LocalLaw.«福建省».«泉州市».«条文补录13401»
 import LocalLaw.«福建省».«泉州市».«条文补录1401»
 import LocalLaw.«福建省».«泉州市».«条文补录1501»
 import LocalLaw.«福建省».«泉州市».«条文补录1601»
@@ -586,6 +621,9 @@ import LocalLaw.«福建省».«泉州市».«条文补录9701»
 import LocalLaw.«福建省».«泉州市».«条文补录9801»
 import LocalLaw.«福建省».«泉州市».«条文补录9901»
 import LocalLaw.«福建省».«泉州市».«泉州市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«泉州市».«泉州市传承弘扬创新发展“晋江经验”条例»
+import LocalLaw.«福建省».«泉州市».«泉州市机动车停车管理条例»
+import LocalLaw.«福建省».«泉州市».«泉州市海上丝绸之路史迹保护条例»
 import LocalLaw.«福建省».«泉州市».«行为规范001»
 import LocalLaw.«福建省».«漳州市».«数值规则»
 import LocalLaw.«福建省».«漳州市».«施行日期»
@@ -607,6 +645,9 @@ import LocalLaw.«福建省».«漳州市».«条文补录12301»
 import LocalLaw.«福建省».«漳州市».«条文补录12401»
 import LocalLaw.«福建省».«漳州市».«条文补录12601»
 import LocalLaw.«福建省».«漳州市».«条文补录1301»
+import LocalLaw.«福建省».«漳州市».«条文补录13301»
+import LocalLaw.«福建省».«漳州市».«条文补录13401»
+import LocalLaw.«福建省».«漳州市».«条文补录13501»
 import LocalLaw.«福建省».«漳州市».«条文补录1401»
 import LocalLaw.«福建省».«漳州市».«条文补录1501»
 import LocalLaw.«福建省».«漳州市».«条文补录1601»
@@ -672,6 +713,9 @@ import LocalLaw.«福建省».«漳州市».«条文补录9501»
 import LocalLaw.«福建省».«漳州市».«条文补录9701»
 import LocalLaw.«福建省».«漳州市».«条文补录9801»
 import LocalLaw.«福建省».«漳州市».«漳州市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«漳州市».«漳州市城市公共停车管理规定»
+import LocalLaw.«福建省».«漳州市».«漳州市市容和环境卫生“门前三包”责任区管理若干规定»
+import LocalLaw.«福建省».«漳州市».«漳州市建筑垃圾管理办法»
 import LocalLaw.«福建省».«漳州市».«行为规范001»
 import LocalLaw.«福建省».«福州市».«数值规则»
 import LocalLaw.«福建省».«福州市».«施行日期»
@@ -702,6 +746,10 @@ import LocalLaw.«福建省».«福州市».«条文补录12701»
 import LocalLaw.«福建省».«福州市».«条文补录12801»
 import LocalLaw.«福建省».«福州市».«条文补录13001»
 import LocalLaw.«福建省».«福州市».«条文补录1301»
+import LocalLaw.«福建省».«福州市».«条文补录13201»
+import LocalLaw.«福建省».«福州市».«条文补录13301»
+import LocalLaw.«福建省».«福州市».«条文补录13401»
+import LocalLaw.«福建省».«福州市».«条文补录13501»
 import LocalLaw.«福建省».«福州市».«条文补录1401»
 import LocalLaw.«福建省».«福州市».«条文补录1501»
 import LocalLaw.«福建省».«福州市».«条文补录1601»
@@ -788,8 +836,11 @@ import LocalLaw.«福建省».«福州市».«条文补录9701»
 import LocalLaw.«福建省».«福州市».«条文补录9801»
 import LocalLaw.«福建省».«福州市».«条文补录9901»
 import LocalLaw.«福建省».«福州市».«福州保税区条例»
+import LocalLaw.«福建省».«福州市».«福州市人民代表大会议事规则»
 import LocalLaw.«福建省».«福州市».«福州市保护城市中学小学幼儿园建设用地若干规定»
+import LocalLaw.«福建省».«福州市».«福州市历史文化名城保护条例»
 import LocalLaw.«福建省».«福州市».«福州市城市养犬管理条例»
+import LocalLaw.«福建省».«福州市».«福州市寿山石资源保护办法»
 import LocalLaw.«福建省».«福州市».«行为规范001»
 import LocalLaw.«福建省».«莆田市».«数值规则»
 import LocalLaw.«福建省».«莆田市».«施行日期»
@@ -808,6 +859,9 @@ import LocalLaw.«福建省».«莆田市».«条文补录11601»
 import LocalLaw.«福建省».«莆田市».«条文补录1201»
 import LocalLaw.«福建省».«莆田市».«条文补录12601»
 import LocalLaw.«福建省».«莆田市».«条文补录1301»
+import LocalLaw.«福建省».«莆田市».«条文补录13201»
+import LocalLaw.«福建省».«莆田市».«条文补录13301»
+import LocalLaw.«福建省».«莆田市».«条文补录13401»
 import LocalLaw.«福建省».«莆田市».«条文补录1401»
 import LocalLaw.«福建省».«莆田市».«条文补录1501»
 import LocalLaw.«福建省».«莆田市».«条文补录1601»
@@ -868,7 +922,10 @@ import LocalLaw.«福建省».«莆田市».«条文补录9301»
 import LocalLaw.«福建省».«莆田市».«条文补录9601»
 import LocalLaw.«福建省».«莆田市».«条文补录9701»
 import LocalLaw.«福建省».«莆田市».«条文补录9801»
+import LocalLaw.«福建省».«莆田市».«莆田市东圳库区水环境保护条例»
 import LocalLaw.«福建省».«莆田市».«莆田市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«莆田市».«莆田市文明行为促进条例»
+import LocalLaw.«福建省».«莆田市».«莆田市湄洲岛保护管理条例»
 import LocalLaw.«福建省».«莆田市».«行为规范001»
 import LocalLaw.«福建省».«龙岩市».«数值规则»
 import LocalLaw.«福建省».«龙岩市».«施行日期»
@@ -890,6 +947,9 @@ import LocalLaw.«福建省».«龙岩市».«条文补录12501»
 import LocalLaw.«福建省».«龙岩市».«条文补录12601»
 import LocalLaw.«福建省».«龙岩市».«条文补录12701»
 import LocalLaw.«福建省».«龙岩市».«条文补录1301»
+import LocalLaw.«福建省».«龙岩市».«条文补录13201»
+import LocalLaw.«福建省».«龙岩市».«条文补录13301»
+import LocalLaw.«福建省».«龙岩市».«条文补录13401»
 import LocalLaw.«福建省».«龙岩市».«条文补录1401»
 import LocalLaw.«福建省».«龙岩市».«条文补录1501»
 import LocalLaw.«福建省».«龙岩市».«条文补录1601»
@@ -959,4 +1019,6 @@ import LocalLaw.«福建省».«龙岩市».«条文补录9601»
 import LocalLaw.«福建省».«龙岩市».«条文补录9701»
 import LocalLaw.«福建省».«龙岩市».«条文补录9901»
 import LocalLaw.«福建省».«龙岩市».«行为规范001»
+import LocalLaw.«福建省».«龙岩市».«龙岩市中小学校幼儿园规划建设条例»
 import LocalLaw.«福建省».«龙岩市».«龙岩市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«福建省».«龙岩市».«龙岩市文明行为促进条例»

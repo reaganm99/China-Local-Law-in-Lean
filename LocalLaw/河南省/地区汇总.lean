@@ -18,6 +18,7 @@ import LocalLaw.«河南省».«三门峡市».«条文补录11501»
 import LocalLaw.«河南省».«三门峡市».«条文补录1201»
 import LocalLaw.«河南省».«三门峡市».«条文补录12601»
 import LocalLaw.«河南省».«三门峡市».«条文补录1301»
+import LocalLaw.«河南省».«三门峡市».«条文补录13401»
 import LocalLaw.«河南省».«三门峡市».«条文补录1401»
 import LocalLaw.«河南省».«三门峡市».«条文补录1501»
 import LocalLaw.«河南省».«三门峡市».«条文补录1601»
@@ -182,6 +183,7 @@ import LocalLaw.«河南省».«南阳市».«条文补录1201»
 import LocalLaw.«河南省».«南阳市».«条文补录12201»
 import LocalLaw.«河南省».«南阳市».«条文补录12601»
 import LocalLaw.«河南省».«南阳市».«条文补录1301»
+import LocalLaw.«河南省».«南阳市».«条文补录13201»
 import LocalLaw.«河南省».«南阳市».«条文补录1401»
 import LocalLaw.«河南省».«南阳市».«条文补录1501»
 import LocalLaw.«河南省».«南阳市».«条文补录1601»
@@ -259,6 +261,7 @@ import LocalLaw.«河南省».«周口市».«条文补录12501»
 import LocalLaw.«河南省».«周口市».«条文补录12601»
 import LocalLaw.«河南省».«周口市».«条文补录12801»
 import LocalLaw.«河南省».«周口市».«条文补录1301»
+import LocalLaw.«河南省».«周口市».«条文补录13501»
 import LocalLaw.«河南省».«周口市».«条文补录1401»
 import LocalLaw.«河南省».«周口市».«条文补录1501»
 import LocalLaw.«河南省».«周口市».«条文补录1601»
@@ -335,6 +338,7 @@ import LocalLaw.«河南省».«商丘市».«条文补录12601»
 import LocalLaw.«河南省».«商丘市».«条文补录12701»
 import LocalLaw.«河南省».«商丘市».«条文补录12801»
 import LocalLaw.«河南省».«商丘市».«条文补录1301»
+import LocalLaw.«河南省».«商丘市».«条文补录13401»
 import LocalLaw.«河南省».«商丘市».«条文补录1401»
 import LocalLaw.«河南省».«商丘市».«条文补录1501»
 import LocalLaw.«河南省».«商丘市».«条文补录1601»
@@ -578,6 +582,8 @@ import LocalLaw.«河南省».«开封市».«条文补录12701»
 import LocalLaw.«河南省».«开封市».«条文补录12801»
 import LocalLaw.«河南省».«开封市».«条文补录13001»
 import LocalLaw.«河南省».«开封市».«条文补录1301»
+import LocalLaw.«河南省».«开封市».«条文补录13401»
+import LocalLaw.«河南省».«开封市».«条文补录13501»
 import LocalLaw.«河南省».«开封市».«条文补录1401»
 import LocalLaw.«河南省».«开封市».«条文补录1501»
 import LocalLaw.«河南省».«开封市».«条文补录1601»
@@ -663,6 +669,7 @@ import LocalLaw.«河南省».«新乡市».«条文补录12601»
 import LocalLaw.«河南省».«新乡市».«条文补录12801»
 import LocalLaw.«河南省».«新乡市».«条文补录13001»
 import LocalLaw.«河南省».«新乡市».«条文补录1301»
+import LocalLaw.«河南省».«新乡市».«条文补录13201»
 import LocalLaw.«河南省».«新乡市».«条文补录1401»
 import LocalLaw.«河南省».«新乡市».«条文补录1501»
 import LocalLaw.«河南省».«新乡市».«条文补录1601»
@@ -768,6 +775,11 @@ import LocalLaw.«河南省».«本级».«条文补录12901»
 import LocalLaw.«河南省».«本级».«条文补录13001»
 import LocalLaw.«河南省».«本级».«条文补录1301»
 import LocalLaw.«河南省».«本级».«条文补录1302»
+import LocalLaw.«河南省».«本级».«条文补录13101»
+import LocalLaw.«河南省».«本级».«条文补录13201»
+import LocalLaw.«河南省».«本级».«条文补录13301»
+import LocalLaw.«河南省».«本级».«条文补录13401»
+import LocalLaw.«河南省».«本级».«条文补录13501»
 import LocalLaw.«河南省».«本级».«条文补录1401»
 import LocalLaw.«河南省».«本级».«条文补录1501»
 import LocalLaw.«河南省».«本级».«条文补录1601»
@@ -906,6 +918,10 @@ import LocalLaw.«河南省».«洛阳市».«条文补录12801»
 import LocalLaw.«河南省».«洛阳市».«条文补录12901»
 import LocalLaw.«河南省».«洛阳市».«条文补录13001»
 import LocalLaw.«河南省».«洛阳市».«条文补录1301»
+import LocalLaw.«河南省».«洛阳市».«条文补录13101»
+import LocalLaw.«河南省».«洛阳市».«条文补录13201»
+import LocalLaw.«河南省».«洛阳市».«条文补录13401»
+import LocalLaw.«河南省».«洛阳市».«条文补录13501»
 import LocalLaw.«河南省».«洛阳市».«条文补录1401»
 import LocalLaw.«河南省».«洛阳市».«条文补录1501»
 import LocalLaw.«河南省».«洛阳市».«条文补录1601»
@@ -1098,6 +1114,8 @@ import LocalLaw.«河南省».«濮阳市».«条文补录12201»
 import LocalLaw.«河南省».«濮阳市».«条文补录12501»
 import LocalLaw.«河南省».«濮阳市».«条文补录12901»
 import LocalLaw.«河南省».«濮阳市».«条文补录1301»
+import LocalLaw.«河南省».«濮阳市».«条文补录13301»
+import LocalLaw.«河南省».«濮阳市».«条文补录13501»
 import LocalLaw.«河南省».«濮阳市».«条文补录1401»
 import LocalLaw.«河南省».«濮阳市».«条文补录1501»
 import LocalLaw.«河南省».«濮阳市».«条文补录1601»
@@ -1189,6 +1207,9 @@ import LocalLaw.«河南省».«焦作市».«条文补录12701»
 import LocalLaw.«河南省».«焦作市».«条文补录12801»
 import LocalLaw.«河南省».«焦作市».«条文补录12901»
 import LocalLaw.«河南省».«焦作市».«条文补录1301»
+import LocalLaw.«河南省».«焦作市».«条文补录13301»
+import LocalLaw.«河南省».«焦作市».«条文补录13401»
+import LocalLaw.«河南省».«焦作市».«条文补录13501»
 import LocalLaw.«河南省».«焦作市».«条文补录1401»
 import LocalLaw.«河南省».«焦作市».«条文补录1501»
 import LocalLaw.«河南省».«焦作市».«条文补录1601»
@@ -1273,6 +1294,7 @@ import LocalLaw.«河南省».«许昌市».«条文补录12501»
 import LocalLaw.«河南省».«许昌市».«条文补录12601»
 import LocalLaw.«河南省».«许昌市».«条文补录12701»
 import LocalLaw.«河南省».«许昌市».«条文补录1301»
+import LocalLaw.«河南省».«许昌市».«条文补录13201»
 import LocalLaw.«河南省».«许昌市».«条文补录1401»
 import LocalLaw.«河南省».«许昌市».«条文补录1501»
 import LocalLaw.«河南省».«许昌市».«条文补录1601»
@@ -1367,6 +1389,10 @@ import LocalLaw.«河南省».«郑州市».«条文补录12701»
 import LocalLaw.«河南省».«郑州市».«条文补录12801»
 import LocalLaw.«河南省».«郑州市».«条文补录13001»
 import LocalLaw.«河南省».«郑州市».«条文补录1301»
+import LocalLaw.«河南省».«郑州市».«条文补录13201»
+import LocalLaw.«河南省».«郑州市».«条文补录13301»
+import LocalLaw.«河南省».«郑州市».«条文补录13401»
+import LocalLaw.«河南省».«郑州市».«条文补录13501»
 import LocalLaw.«河南省».«郑州市».«条文补录1401»
 import LocalLaw.«河南省».«郑州市».«条文补录1501»
 import LocalLaw.«河南省».«郑州市».«条文补录1601»
@@ -1557,6 +1583,7 @@ import LocalLaw.«河南省».«鹤壁市».«条文补录12601»
 import LocalLaw.«河南省».«鹤壁市».«条文补录12701»
 import LocalLaw.«河南省».«鹤壁市».«条文补录12901»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1301»
+import LocalLaw.«河南省».«鹤壁市».«条文补录13301»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1401»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1501»
 import LocalLaw.«河南省».«鹤壁市».«条文补录1601»

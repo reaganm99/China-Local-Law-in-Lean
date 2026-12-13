@@ -81,6 +81,9 @@ import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录11101»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录11201»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1301»
+import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录13101»
+import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录13201»
+import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录13301»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1401»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«吴忠市».«条文补录1601»
@@ -159,6 +162,7 @@ import LocalLaw.«宁夏回族自治区».«固原市».«条文补录12701»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录12801»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录13001»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1301»
+import LocalLaw.«宁夏回族自治区».«固原市».«条文补录13401»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1401»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«固原市».«条文补录1601»
@@ -399,6 +403,7 @@ import LocalLaw.«宁夏回族自治区».«本级».«条文补录1101»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录11601»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1201»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1301»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录13401»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1601»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1901»
@@ -546,6 +551,10 @@ import LocalLaw.«宁夏回族自治区».«银川市».«条文补录12801»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录12901»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录13001»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1301»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录13101»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录13201»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录13401»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文补录13501»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1401»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1501»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录1601»
