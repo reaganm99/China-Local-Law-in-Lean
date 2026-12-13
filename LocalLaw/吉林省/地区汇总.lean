@@ -740,6 +740,11 @@ import LocalLaw.«吉林省».«本级».«条文补录41801»
 import LocalLaw.«吉林省».«本级».«条文补录41901»
 import LocalLaw.«吉林省».«本级».«条文补录4201»
 import LocalLaw.«吉林省».«本级».«条文补录4301»
+import LocalLaw.«吉林省».«本级».«条文补录43201»
+import LocalLaw.«吉林省».«本级».«条文补录43301»
+import LocalLaw.«吉林省».«本级».«条文补录43302»
+import LocalLaw.«吉林省».«本级».«条文补录43303»
+import LocalLaw.«吉林省».«本级».«条文补录43304»
 import LocalLaw.«吉林省».«本级».«条文补录4401»
 import LocalLaw.«吉林省».«本级».«条文补录4501»
 import LocalLaw.«吉林省».«本级».«条文补录4701»
