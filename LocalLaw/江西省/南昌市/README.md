@@ -2,7 +2,7 @@
 
 [返回江西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **70 件**。其中 67 件合计 **2,796 条**，3 件条数待核。已开始 67 件，含 2370 条规则和 63 条施行日。
+候选 **70 件**。其中 67 件合计 **2,796 条**，3 件条数待核。已开始 67 件，含 2475 条规则和 66 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -58,6 +58,159 @@ theorem eitherCategoryTriggersMarketBan (inMarket prohibitedWildlifeGoods unlawf
 
 example : marketSaleProhibited true false true := by unfold marketSaleProhibited; decide
 example : ¬ marketSaleProhibited false true true := by unfold marketSaleProhibited; decide
+```
+
+</details>
+
+### [南昌市人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876abe03498)
+
+国家库快照版本 4028abcc6127779301612876abe03498。
+
+> 第一条　根据《中华人民共和国宪法》、《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》、《中华人民共和国各级人民代表大会常务委员会监督法》及其他有关法律法规的规定，结合工作实际，制定本规则。
+
+[第 1 条 · 制定依据 · 查看 Lean 形式化](南昌市人民代表大会常务委员会议事规则.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定依据。制定规则结合工作实际，并依据宪法、地方组织法和人大常委会监督法。 -/
+def article1Rule (constitution organizationLaw supervisionLaw workContext : Bool) : Bool :=
+  constitution && organizationLaw && supervisionLaw && workContext
+
+theorem workContextRequired (constitution organizationLaw supervisionLaw workContext : Bool) : article1Rule constitution organizationLaw supervisionLaw workContext = true → workContext = true := by
+  cases workContext <;> simp [article1Rule, Bool.and_false]
+
+example : article1Rule true true true true = true := by decide
+example : article1Rule true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　南昌市人民代表大会常务委员会（以下简称常务委员会）审议议案和报告，作出决议、决定，应当充分发扬民主，实行民主集中制的原则。
+
+[第 2 条 · 议事原则 · 查看 Lean 形式化](南昌市人民代表大会常务委员会议事规则.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 议事原则。审议议案和报告、作出决议和决定，应发扬民主并实行民主集中制。 -/
+def article2Rule (democracy centralism : Bool) : Bool :=
+  democracy && centralism
+
+theorem centralismRequired (democracy centralism : Bool) : article2Rule democracy centralism = true → centralism = true := by
+  cases centralism <;> simp [article2Rule, Bool.and_false]
+
+example : article2Rule true true = true := by decide
+example : article2Rule true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　常务委员会听取和审议专项工作报告、执法检查报告及其他报告的年度计划，经主任会议通过，印发常务委员会组成人员并向社会公布。
+
+[第 24 条 · 年度计划程序 · 查看 Lean 形式化](南昌市人民代表大会常务委员会议事规则.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 年度计划程序。主任会议通过后，年度计划印发常委会组成人员并向社会公布。 -/
+def article24Rule (approved circulated published : Bool) : Bool :=
+  approved && circulated && published
+
+theorem annualPlanPublication (approved circulated published : Bool) : article24Rule approved circulated published = true → published = true := by
+  cases published <;> simp [article24Rule, Bool.and_false]
+
+example : article24Rule true true true = true := by decide
+example : article24Rule true true false = false := by decide
+```
+
+</details>
+
+> 第三十一条　常务委员会听取的专项工作报告、国民经济和社会发展计划执行情况报告、预算执行情况报告、审计工作报告、执法检查报告及审议意见，市人民政府、市中级人民法院、市人民检察院对审议意见研究处理情况或者执行决议情况的报告，向市人民代表大会代表通报并向社会公布。
+
+[第 31 条 · 报告审议情况公开 · 查看 Lean 形式化](南昌市人民代表大会常务委员会议事规则.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报告审议情况公开。所列报告及审议意见等向市人大代表通报并向社会公布。 -/
+def article31Rule (delegatesInformed publicInformed : Bool) : Bool :=
+  delegatesInformed && publicInformed
+
+theorem reportsPublished (delegatesInformed publicInformed : Bool) : article31Rule delegatesInformed publicInformed = true → publicInformed = true := by
+  cases publicInformed <;> simp [article31Rule, Bool.and_false]
+
+example : article31Rule true true = true := by decide
+example : article31Rule true false = false := by decide
+```
+
+</details>
+
+> 第三十七条　质询案在主任会议决定前，提议案人要求撤回的，质询案即行终止。
+> 经主任会议决定，受质询机关答复尚未作出，提议案人要求撤回的，经主任会议同意，该质询案即行终止。
+
+[第 37 条 · 质询案撤回 · 查看 Lean 形式化](南昌市人民代表大会常务委员会议事规则.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 质询案撤回。提议案人请求撤回，主任会议决定前即终止；决定后答复未作出且主任会议同意时终止。 -/
+def article37Rule (requested decided answered consent : Bool) : Bool :=
+  requested && (!decided || (!answered && consent))
+
+theorem answeredQuestionNotTerminated (requested consent : Bool) : article37Rule requested true true consent = false := by
+  simp [article37Rule]
+
+example : article37Rule true false false false = true := by decide
+example : article37Rule true true false false = false := by decide
+```
+
+</details>
+
+> 第四十一条　常务委员会组成人员在常务委员会各种会议上的发言和表决，不受法律追究。
+> 列席常务委员会会议的省、市人民代表大会代表在常务委员会各种会议上的发言，不受法律追究。
+
+[第 41 条 · 会议发言与表决 · 查看 Lean 形式化](南昌市人民代表大会常务委员会议事规则.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会议发言与表决。常委会组成人员的发言和表决受保护，列席省市人大代表的发言受保护。 -/
+def article41Rule (inMeeting member attendingDelegate speech vote : Bool) : Bool :=
+  inMeeting && ((member && (speech || vote)) || (attendingDelegate && speech))
+
+theorem attendingDelegateSpeechProtected : article41Rule true false true true false = true := by
+  decide
+
+example : article41Rule true false true true false = true := by decide
+example : article41Rule true false true false true = false := by decide
+```
+
+</details>
+
+> 第四十五条　撤职案采用无记名投票方式，任免案采用无记名投票或者按表决器方式，逐人表决。
+
+[第 45 条 · 表决方式 · 查看 Lean 形式化](南昌市人民代表大会常务委员会议事规则.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表决方式。撤职案采用无记名投票，任免案允许无记名投票或表决器，逐人表决。 -/
+def article45Rule (removal secret device individual : Bool) : Bool :=
+  individual && (secret || (!removal && device))
+
+theorem removalRequiresSecretBallot (individual : Bool) : article45Rule true false true individual = false := by
+  simp [article45Rule]
+
+example : article45Rule false false true true = true := by decide
+example : article45Rule true false true true = false := by decide
 ```
 
 </details>
@@ -292,6 +445,1218 @@ example : dogActivityAreaCompliant true true false true true true = false := by 
 
 </details>
 
+### [南昌市军山湖保护条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612874bd9932a7)
+
+国家库快照版本 4028abcc6127779301612874bd9932a7。
+
+> 第一条　为了实施鄱阳湖生态经济区规划，加强军山湖的保护和利用，防治污染，维护和改善生态环境，促进经济和社会可持续发展，根据《中华人民共和国水法》、《中华人民共和国防洪法》和《中华人民共和国水污染防治法》以及其他有关法律、法规的规定，结合军山湖实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](南昌市军山湖保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。条例旨在实施规划、保护和利用军山湖、防治污染、改善生态及促进可持续发展。 -/
+def article1Rule (implementsPlan protectsLake preventsPollution improvesEcology sustainableDevelopment : Bool) : Bool :=
+  implementsPlan && protectsLake && preventsPollution && improvesEcology && sustainableDevelopment
+
+theorem sustainabilityIsPurpose (implementsPlan protectsLake preventsPollution improvesEcology sustainableDevelopment : Bool) : article1Rule implementsPlan protectsLake preventsPollution improvesEcology sustainableDevelopment = true → sustainableDevelopment = true := by
+  cases sustainableDevelopment <;> simp [article1Rule, Bool.and_false]
+
+example : article1Rule true true true true true = true := by decide
+example : article1Rule true true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　军山湖保护范围包括保护区和控制区。
+> 保护区是指以吴淞高程17.00米为基准线的军山湖水域及其外延五十米的区域，北至军山湖堤；控制区是指保护区外延一千米的区域。
+
+[第 2 条 · 湖外缓冲距离 · 查看 Lean 形式化](南昌市军山湖保护条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 湖外缓冲距离。以既定水域基线和北界为前提，保护区外延五十米，控制区自保护区再外延一千米。 -/
+def article2Rule (metresFromProtectionBoundary : Nat) : Bool :=
+  metresFromProtectionBoundary ≤ 1000
+
+theorem outsideControlDistance : article2Rule 1001 = false := by
+  decide
+
+example : article2Rule 1000 = true := by decide
+example : article2Rule 1001 = false := by decide
+```
+
+</details>
+
+> 第七条　进贤县人民政府设立军山湖保护综合协调机构，综合协调军山湖保护和利用中的重大事项，督促有关部门依法履行军山湖保护的监督管理职责。
+
+[第 7 条 · 综合协调机构职责 · 查看 Lean 形式化](南昌市军山湖保护条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 综合协调机构职责。进贤县人民政府设立协调机构协调重大事项并督促有关部门依法履职。 -/
+def article7Rule (establishedByCounty coordinatesMajorMatters supervisesDepartments : Bool) : Bool :=
+  establishedByCounty && coordinatesMajorMatters && supervisesDepartments
+
+theorem departmentOversightRequired (establishedByCounty coordinatesMajorMatters supervisesDepartments : Bool) : article7Rule establishedByCounty coordinatesMajorMatters supervisesDepartments = true → supervisesDepartments = true := by
+  cases supervisesDepartments <;> simp [article7Rule, Bool.and_false]
+
+example : article7Rule true true true = true := by decide
+example : article7Rule true true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　禁止向与军山湖相连的幸福港、下埠港、池溪港和钟陵港排放未达到排放标准的生活污水和工业废水，倾倒工业废渣及农业、医疗废弃物和生活垃圾。
+
+[第 22 条 · 污水排放 · 查看 Lean 形式化](南昌市军山湖保护条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 污水排放。禁止向本条所列四港排放不达标的生活污水或工业废水。 -/
+def article22Rule (listedHarbor domestic industrial meetsStandard : Bool) : Bool :=
+  listedHarbor && (domestic || industrial) && !meetsStandard
+
+theorem noncompliantIndustrialDischarge : article22Rule true false true false = true := by
+  decide
+
+example : article22Rule true false true false = true := by decide
+example : article22Rule true false true true = false := by decide
+```
+
+</details>
+
+> 第三十五条　违反本条例规定，在保护区内新建餐饮业项目的，由进贤县工商行政管理部门予以取缔；有违法所得的，没收违法所得。
+
+[第 35 条 · 取缔并没收条件 · 查看 Lean 形式化](南昌市军山湖保护条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 取缔并没收条件。在保护区内违规新建餐饮项目由进贤县工商行政管理部门取缔，有违法所得的并予没收。 -/
+def article35Rule (inProtectionArea unlawfulNewCatering unlawfulProceeds : Bool) : Bool :=
+  inProtectionArea && unlawfulNewCatering && unlawfulProceeds
+
+theorem confiscationRequiresProceeds (inProtectionArea unlawfulNewCatering unlawfulProceeds : Bool) : article35Rule inProtectionArea unlawfulNewCatering unlawfulProceeds = true → unlawfulProceeds = true := by
+  cases unlawfulProceeds <;> simp [article35Rule, Bool.and_false]
+
+example : article35Rule true true true = true := by decide
+example : article35Rule true true false = false := by decide
+```
+
+</details>
+
+> 第三十九条　本条例自2010年7月1日起施行。
+
+[第 39 条 · 施行日 · 查看 Lean 形式化](南昌市军山湖保护条例.lean#L82)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。按日期顺序编码，档案所示施行日为20100701。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def article39Rule (day : Nat) : Bool :=
+  20100701 ≤ day
+
+theorem lakeRegulationStarts : article39Rule 20100701 = true := by
+  decide
+
+example : article39Rule 20100701 = true := by decide
+example : article39Rule 20100630 = false := by decide
+```
+
+</details>
+
+### [南昌市国有企业法定代表人任期经济责任审计条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128094dc14b36)
+
+国家库快照版本 4028abcc61277793016128094dc14b36。
+
+> 第一条　为了加强对国有企业法定代表人任职期间经济责任的审计监督，客观、公正评价其法定代表人经营业绩，保障国有资产的安全与增值，依据《中华人民共和国审计法》和其他有关法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 审计立法目的 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审计立法目的。加强任期监督，客观公正评价经营业绩，保障国有资产安全和增值。 -/
+def article1Rule (auditSupervision fairEvaluation assetProtection : Bool) : Bool :=
+  auditSupervision && fairEvaluation && assetProtection
+
+theorem assetPreservationPurpose (auditSupervision fairEvaluation assetProtection : Bool) : article1Rule auditSupervision fairEvaluation assetProtection = true → assetProtection = true := by
+  cases assetProtection <;> simp [article1Rule, Bool.and_false]
+
+example : article1Rule true true true = true := by decide
+example : article1Rule true true false = false := by decide
+```
+
+</details>
+
+> 第二条　市、县、区所属国有企业（包括国有资产控股企业）法定代表人任职期间的经济责任审计，适用本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。适用于市县区所属国有企业及国有资产控股企业法定代表人的任期经济责任审计。 -/
+def article2Rule (localEnterprise stateOwnedOrControlled representativeTenureAudit : Bool) : Bool :=
+  localEnterprise && stateOwnedOrControlled && representativeTenureAudit
+
+theorem tenureAuditScope (localEnterprise stateOwnedOrControlled representativeTenureAudit : Bool) : article2Rule localEnterprise stateOwnedOrControlled representativeTenureAudit = true → representativeTenureAudit = true := by
+  cases representativeTenureAudit <;> simp [article2Rule, Bool.and_false]
+
+example : article2Rule true true true = true := by decide
+example : article2Rule true true false = false := by decide
+```
+
+</details>
+
+> 第三条　国有企业法定代表人任职期满，或者因辞职、辞聘、调动、退休、撤职、解聘等原因不再担任本职务的，应当对其任职期间内的经济责任（以下简称任期经济责任）进行审计。
+
+[第 3 条 · 审计触发 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审计触发。法定代表人任期届满或因其他列明原因离任时进行任期经济责任审计。 -/
+def article3Rule (expired otherDeparture : Bool) : Bool :=
+  expired || otherDeparture
+
+theorem expiryTriggersAudit (otherDeparture : Bool) : article3Rule true otherDeparture = true := by
+  simp [article3Rule]
+
+example : article3Rule true false = true := by decide
+example : article3Rule false false = false := by decide
+```
+
+</details>
+
+> 第四条　市、县、区人民政府审计机关负责对国有企业法定代表人任期经济责任的审计工作。
+
+[第 4 条 · 负责机关 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 负责机关。市、县、区人民政府审计机关负责审计。 -/
+def article4Rule (governmentAuditOffice listedLevel : Bool) : Bool :=
+  governmentAuditOffice && listedLevel
+
+theorem districtAuditAuthority : article4Rule true true = true := by
+  decide
+
+example : article4Rule true true = true := by decide
+example : article4Rule false true = false := by decide
+```
+
+</details>
+
+> 第五条　审计机关依法独立行使对国有企业法定代表人任期经济责任审计监督权。
+> 国有企业法定代表人任期经济责任审计应当客观公正、实事求是。
+> 审计人员应当保守实施国有企业法定代表人任期经济责任审计中知悉的商业秘密。
+
+[第 5 条 · 审计职责 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审计职责。审计依法独立，客观公正实事求是，审计人员保守知悉的商业秘密。 -/
+def article5Rule (independent objectiveAndFair keepsSecrets : Bool) : Bool :=
+  independent && objectiveAndFair && keepsSecrets
+
+theorem auditCommercialSecrecy (independent objectiveAndFair keepsSecrets : Bool) : article5Rule independent objectiveAndFair keepsSecrets = true → keepsSecrets = true := by
+  cases keepsSecrets <;> simp [article5Rule, Bool.and_false]
+
+example : article5Rule true true true = true := by decide
+example : article5Rule true true false = false := by decide
+```
+
+</details>
+
+> 第七条　审计机关和审计人员依法实施国有企业法定代表人任期经济责任审计受法律保护。任何单位和个人不得拒绝、阻碍和干扰审计机关和审计人员依法实施审计工作，不得打击陷害审计人员。
+
+[第 7 条 · 审计工作保护 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审计工作保护。依法审计受法律保护，禁止拒绝、阻碍、干扰以及打击陷害。 -/
+def article7Rule (noObstruction noRetaliation : Bool) : Bool :=
+  noObstruction && noRetaliation
+
+theorem auditNoRetaliation (noObstruction noRetaliation : Bool) : article7Rule noObstruction noRetaliation = true → noRetaliation = true := by
+  cases noRetaliation <;> simp [article7Rule, Bool.and_false]
+
+example : article7Rule true true = true := by decide
+example : article7Rule true false = false := by decide
+```
+
+</details>
+
+> 第九条　人民政府委派的国有企业法定代表人任期经济责任审计，由同级审计机关实施。其他国有企业法定代表人任期经济责任审计，可以由审计机关实施，也可以由审计机关指定的国有企业主管部门的内部审计机构或者社会审计机构实施。
+> 被指定的内部审计机构或者社会审计机构（以下简称审计机构）必须具有相应的审计资格。
+
+[第 9 条 · 实施与资格 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实施与资格。政府委派由同级审计机关实施；其他审计可由审计机关或其指定且合资格的机构实施。 -/
+def article9Rule (governmentAppointed sameLevel auditOffice designated qualified : Bool) : Bool :=
+  if governmentAppointed then sameLevel else auditOffice || (designated && qualified)
+
+theorem delegatedAuditNeedsQualification : article9Rule false false false true false = false := by
+  decide
+
+example : article9Rule false false false true true = true := by decide
+example : article9Rule false false false true false = false := by decide
+```
+
+</details>
+
+> 第十条　对国有企业法定代表人任期经济责任实施审计所必需的经费，应当列入本级人民政府专项财政预算，由本级人民政府予以保证。
+
+[第 10 条 · 经费保障 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经费保障。所需经费列入本级专项财政预算并由本级政府保证。 -/
+def article10Rule (specialBudget guaranteed : Bool) : Bool :=
+  specialBudget && guaranteed
+
+theorem auditFundingGuaranteed (specialBudget guaranteed : Bool) : article10Rule specialBudget guaranteed = true → guaranteed = true := by
+  cases guaranteed <;> simp [article10Rule, Bool.and_false]
+
+example : article10Rule true true = true := by decide
+example : article10Rule true false = false := by decide
+```
+
+</details>
+
+> 第十一条　实施国有企业法定代表人任期经济责任审计的审计机关和审计机构，具有下列职权：
+> （一）检查被审计的国有企业法定代表人所在国有企业的会计凭证、会计账簿、会计报表以及与法定代表人任期经济责任有关的其他证明资料、文件；
+> （二）就审计事项涉及的有关问题向有关单位和个人进行调查，并取得证明材料；
+> （三）法律、法规规定的其他职权。
+
+[第 11 条 · 会计资料检查 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L126)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 会计资料检查。实施审计的机关或机构可检查被审计代表所在企业的会计凭证等资料。 -/
+def article11Rule (auditBody enterpriseOfAuditee listedAccountingMaterial : Bool) : Bool :=
+  auditBody && enterpriseOfAuditee && listedAccountingMaterial
+
+theorem accountingInspectionScope (auditBody enterpriseOfAuditee listedAccountingMaterial : Bool) : article11Rule auditBody enterpriseOfAuditee listedAccountingMaterial = true → listedAccountingMaterial = true := by
+  cases listedAccountingMaterial <;> simp [article11Rule, Bool.and_false]
+
+example : article11Rule true true true = true := by decide
+example : article11Rule true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　国有企业法定代表人任期经济责任审计的内容包括：
+> （一）执行财经法律、法规的情况；
+> （二）国有资产保值、增值及其他经营目标完成情况；
+> （三）企业资产、负债、损益情况；
+> （四）有关生产、经营、投资方面重大决策及其效益情况；
+> （五）其他需要审计的事项。
+> 上款第（二）项应当以人民政府或者人民政府国有资产管理部门、国有企业主管部门或者国有资产经营公司下达的国有资产保值、增值及其他经营目标为依据。
+> 实施国有企业法定代表人任期经济责任审计的审计机关和审计机构在审计中，为查明有关事项，有权追溯到该国有企业法定代表人任职以前的年度，但应当分清阶段和责任人。
+
+[第 13 条 · 追溯要求 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L143)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 追溯要求。为查明事项可追溯至任职以前年度，并应分清阶段和责任人。 -/
+def article13Rule (clarifiesAuditMatter distinguishesStage distinguishesResponsiblePerson : Bool) : Bool :=
+  clarifiesAuditMatter && distinguishesStage && distinguishesResponsiblePerson
+
+theorem lookbackDistinguishesResponsibility (clarifiesAuditMatter distinguishesStage distinguishesResponsiblePerson : Bool) : article13Rule clarifiesAuditMatter distinguishesStage distinguishesResponsiblePerson = true → distinguishesResponsiblePerson = true := by
+  cases distinguishesResponsiblePerson <;> simp [article13Rule, Bool.and_false]
+
+example : article13Rule true true true = true := by decide
+example : article13Rule true true false = false := by decide
+```
+
+</details>
+
+> 第十四条　国有企业法定代表人任职期满的，提请部门应当在其任职期满30日前提请审计。
+> 国有企业法定代表人因辞职、辞聘、调动、退休、撤职、解聘等原因不再担任本职务的，提请部门应当自决定或者批准之日起5日内提请审计。
+
+[第 14 条 · 提请时限 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L164)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 提请时限。期满至少提前30日提请，其他列明原因自决定或批准之日起5日内提请。 -/
+def article14Rule (expiry : Bool) (days : Nat) : Bool :=
+  if expiry then 30 ≤ days else days ≤ 5
+
+theorem departureRequestLate : article14Rule false 6 = false := by
+  decide
+
+example : article14Rule true 30 = true := by decide
+example : article14Rule true 29 = false := by decide
+```
+
+</details>
+
+> 第十五条　国有企业法定代表人任职期满，或者辞职、辞聘、调动、退休的，应当先审计后离任；被撤职、解聘的，可以先撤职、解聘后审计。
+> 国有企业法定代表人任期经济责任未经审计，不得解除其经济责任。
+
+[第 15 条 · 解除经济责任 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L179)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 解除经济责任。未完成任期经济责任审计，不得解除经济责任。 -/
+def article15Rule (audited releasesResponsibility : Bool) : Bool :=
+  !releasesResponsibility || audited
+
+theorem releaseNeedsAudit : article15Rule false true = false := by
+  decide
+
+example : article15Rule true true = true := by decide
+example : article15Rule false true = false := by decide
+```
+
+</details>
+
+> 第十六条　审计机关或者审计机构应当在受理审计后3日内，通知被审计的国有企业法定代表人及其所在国有企业。被审计的国有企业法定代表人及其所在国有企业应当准备下列资料：
+> （一）国有企业法定代表人任职期间的述职报告或者工作总结；
+> （二）国有企业法定代表人任职期间的经济责任文件及其有关资料；
+> （三）会计凭证、会计账簿、会计报表等有关资料；
+> （四）资产、负债、损益的有关资料（含有形资产盘点清册、债权债务函证和双方确认后的详细资料）；
+> （五）企业章程、合同或者协议、生产经营计划及重大决策的有关资料；
+> （六）与审计事项有关的其他资料。
+> 被审计的国有企业法定代表人及其所在国有企业提供的资料必须真实、完整；不得转移、隐匿、篡改、毁弃会计凭证、会计账簿、会计报表以及其他与财务收支有关的资料。
+
+[第 16 条 · 受理后通知 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L194)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 受理后通知。受理审计后应在3日内通知法定代表人与所在企业。 -/
+def article16Rule (elapsed : Nat) : Bool :=
+  elapsed ≤ 3
+
+theorem acceptanceNoticeLimit : article16Rule 4 = false := by
+  decide
+
+example : article16Rule 3 = true := by decide
+example : article16Rule 4 = false := by decide
+```
+
+</details>
+
+> 第十七条　实施审计的审计机关或者审计机构应当在实施审计3日前，以书面形式通知被审计的国有企业法定代表人及其所在国有企业。
+
+[第 17 条 · 实施前书面通知 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L215)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实施前书面通知。书面通知应在实施审计3日前发出。 -/
+def article17Rule (lead : Nat) : Bool :=
+  3 ≤ lead
+
+theorem writtenNoticeLead : article17Rule 2 = false := by
+  decide
+
+example : article17Rule 3 = true := by decide
+example : article17Rule 2 = false := by decide
+```
+
+</details>
+
+> 第十八条　实施审计的审计机关或者审计机构应当在发出审计通知书之日起60日内，完成审计工作。审计事项复杂，在规定期限内不能审结的，经审计机关主要负责人批准后可以适当延长，但延长时间不得超过30日。
+
+[第 18 条 · 审结时限 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L229)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审结时限。通知发出后60日内审结，复杂且不能按期审结经批准可延长，延长不得超过30日。 -/
+def article18Rule (elapsed extension : Nat) (complex unableToFinish approved : Bool) : Bool :=
+  (elapsed ≤ 60) || (complex && unableToFinish && approved && extension ≤ 30 && elapsed ≤ 60 + extension)
+
+theorem auditMaximumDuration : article18Rule 91 30 true true true = false := by
+  decide
+
+example : article18Rule 90 30 true true true = true := by decide
+example : article18Rule 61 1 true true false = false := by decide
+```
+
+</details>
+
+> 第十九条　实施国有企业法定代表人任期经济责任审计，应当出具审计报告。
+> 审计报告应当征求被审计的国有企业法定代表人及其所在国有企业的意见。被审计的国有企业法定代表人及其所在国有企业应当自收到审计报告之日起10日内，提出书面意见；逾期未提出的，视为无异议。
+
+[第 19 条 · 书面意见期限 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L243)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 书面意见期限。法定代表人及所在企业应自收到报告起10日内提出书面意见。 -/
+def article19Rule (elapsed : Nat) : Bool :=
+  elapsed ≤ 10
+
+theorem auditCommentLimit : article19Rule 11 = false := by
+  decide
+
+example : article19Rule 10 = true := by decide
+example : article19Rule 11 = false := by decide
+```
+
+</details>
+
+> 第二十条　审计机关和内部审计机构实施国有企业法定代表人任期经济责任审计，应当出具审计意见书。审计机关和内部审计机构出具的审计意见书，应当自出具之日起15日内，抄送国有资产管理部门和国有企业法定代表人管理部门，并送达被审计的国有企业法定代表人及其所在国有企业。
+> 内部审计机构出具的审计意见书应当同时报送指定其实施审计的审计机关。
+> 社会审计机构出具的审计报告应当自出具之日起15日内，报送指定其实施审计的审计机关和国有资产管理部门、国有企业法定代表人管理部门，并送达被审计的国有企业法定代表人及其所在国有企业。
+
+[第 20 条 · 意见书及报告的送达时限 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L258)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 意见书及报告的送达时限。相应审计文书自出具起15日内完成条文要求的送达。 -/
+def article20Rule (elapsed : Nat) : Bool :=
+  elapsed ≤ 15
+
+theorem opinionDeliveryLimit : article20Rule 16 = false := by
+  decide
+
+example : article20Rule 15 = true := by decide
+example : article20Rule 16 = false := by decide
+```
+
+</details>
+
+> 第二十一条　实施审计的审计机关、指定审计机构实施审计的审计机关或者上级审计机关发现审计意见书、社会审计机构出具的审计报告存在重大问题的，可以决定复审。
+> 被审计的国有企业法定代表人及其所在国有企业对审计意见书有异议的，可以自收到审计意见书之日起15日内向实施审计的审计机关、指定审计机构实施审计的审计机关申请复审。
+
+[第 21 条 · 异议复审申请 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L274)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 异议复审申请。对意见书有异议的当事人自收到起15日内可向规定的审计机关申请复审。 -/
+def article21Rule (elapsed : Nat) : Bool :=
+  elapsed ≤ 15
+
+theorem auditReviewRequestLimit : article21Rule 16 = false := by
+  decide
+
+example : article21Rule 15 = true := by decide
+example : article21Rule 16 = false := by decide
+```
+
+</details>
+
+> 第二十二条　审计机关对违反国家规定的财务收支的行为，应当依法作出处理、处罚的审计决定或者向有关部门、单位提出处理、处罚意见。
+> 审计机构对违反国家规定的财务收支行为，认为需要处理、处罚的，应当提出处理、处罚建议书，报请指定其实施审计的审计机关决定。
+> 审计决定应当自作出之日起15日内，抄送国有资产管理部门、国有企业法定代表人管理部门和有关管理部门。
+
+[第 22 条 · 审计决定抄送期限 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L289)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审计决定抄送期限。审计决定自作出之日起15日内抄送所列管理部门。 -/
+def article22Rule (elapsed : Nat) : Bool :=
+  elapsed ≤ 15
+
+theorem decisionCopyLimit : article22Rule 16 = false := by
+  decide
+
+example : article22Rule 15 = true := by decide
+example : article22Rule 16 = false := by decide
+```
+
+</details>
+
+> 第二十三条　审计机关向有关部门、单位提出对被审计国有企业法定代表人的处理、处罚意见，有关部门、单位应当及时作出决定，并将决定书面通知审计机关。
+
+[第 23 条 · 其他部门处理审计意见 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L305)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他部门处理审计意见。收到处理处罚意见的有关部门、单位应及时作决定并书面通知审计机关。 -/
+def article23Rule (timelyDecision writtenNotice : Bool) : Bool :=
+  timelyDecision && writtenNotice
+
+theorem decisionNoticeInWriting (timelyDecision writtenNotice : Bool) : article23Rule timelyDecision writtenNotice = true → writtenNotice = true := by
+  cases writtenNotice <;> simp [article23Rule, Bool.and_false]
+
+example : article23Rule true true = true := by decide
+example : article23Rule true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　国有企业法定代表人管理部门未按照本条例规定提请任期经济责任审计的，由国有资产管理部门责令其按照本条例规定提请审计；拒不提请的，对直接负责的主管人员和其他直接责任人员由有关行政主管部门或者所在单位依法给予行政处分。
+
+[第 24 条 · 拒不提请的处分条件 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L319)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拒不提请的处分条件。管理部门未依法提请，国资管理部门责令提请后仍拒不提请的，直接责任人员依法受处分。 -/
+def article24Rule (failedToRequest orderedToRequest refused : Bool) : Bool :=
+  failedToRequest && orderedToRequest && refused
+
+theorem failureToRequestAfterOrder (failedToRequest orderedToRequest refused : Bool) : article24Rule failedToRequest orderedToRequest refused = true → refused = true := by
+  cases refused <;> simp [article24Rule, Bool.and_false]
+
+example : article24Rule true true true = true := by decide
+example : article24Rule true true false = false := by decide
+```
+
+</details>
+
+> 第二十五条　被审计的国有企业法定代表人及有关责任人员违反本条例的规定，拒绝提供与审计事项有关资料的，或者拒绝、阻碍检查的，由审计机关责令改正，可以通报批评；拒不改正的，对被审计的国有企业法定代表人处5000元以上2万元以下罚款，对负有直接责任的主管人员和其他直接责任人员处500元以上5000元以下的罚款；审计机关认为应当给予行政处分的，可以向有关部门、单位提出处分的建议；构成犯罪的，依法追究刑事责任。
+> 依照前款规定，追究责任后，国有企业法定代表人及其所在国有企业仍然应当接受任期经济责任审计。
+
+[第 25 条 · 法定代表人罚款 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L333)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法定代表人罚款。在列明情形下拒不改正的，被审计法定代表人罚款区间为5000至20000元。 -/
+def article25Rule (amount : Nat) : Bool :=
+  5000 ≤ amount && amount ≤ 20000
+
+theorem representativeFineCeiling : article25Rule 20001 = false := by
+  decide
+
+example : article25Rule 5000 = true := by decide
+example : article25Rule 4999 = false := by decide
+```
+
+</details>
+
+> 第二十六条　被审计的国有企业法定代表人及有关责任人员违反本条例规定，转移、隐匿、篡改、毁弃会计凭证、会计账簿、会计报表以及其他与财务收支有关资料的，由审计机关予以制止，责令交出有关资料或者采取措施予以补救；必要时，经审计机关负责人批准，暂时封存国有企业法定代表人所在国有企业与违反国家规定的财务收支有关的账册资料。
+
+[第 26 条 · 暂时封存条件 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L348)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 暂时封存条件。必要时经审计机关负责人批准，可暂时封存与所涉财务收支有关的账册资料。 -/
+def article26Rule (necessary approved relatedRecords : Bool) : Bool :=
+  necessary && approved && relatedRecords
+
+theorem temporarySealingRequiresRelatedRecords (necessary approved relatedRecords : Bool) : article26Rule necessary approved relatedRecords = true → relatedRecords = true := by
+  cases relatedRecords <;> simp [article26Rule, Bool.and_false]
+
+example : article26Rule true true true = true := by decide
+example : article26Rule true true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　审计机构出具不实或者虚假审计报告，或者对审计中发现的重大问题在审计报告中不予说明的，由审计机关责令改正；情节严重的，依法取消其审计资格，并予以通报批评。
+> 审计人员违反本条例第五条规定，侵犯商业秘密，造成被审计单位经济损失的，依法承担赔偿责任。
+
+[第 27 条 · 取消审计资格 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L362)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 取消审计资格。审计机构出具不实虚假报告或不说明重大问题，情节严重依法取消资格并通报。 -/
+def article27Rule (reportViolation serious : Bool) : Bool :=
+  reportViolation && serious
+
+theorem qualificationCancellationSeverity (reportViolation serious : Bool) : article27Rule reportViolation serious = true → serious = true := by
+  cases serious <;> simp [article27Rule, Bool.and_false]
+
+example : article27Rule true true = true := by decide
+example : article27Rule true false = false := by decide
+```
+
+</details>
+
+> 第二十八条　审计人员滥用职权、徇私舞弊、玩忽职守，构成犯罪的，依法追究刑事责任；尚未构成犯罪的，依法给予行政处分。
+
+[第 28 条 · 审计人员行政处分 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L377)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 审计人员行政处分。审计人员滥用职权、徇私舞弊或玩忽职守，尚不构成犯罪的依法行政处分。 -/
+def article28Rule (misconduct crime : Bool) : Bool :=
+  misconduct && !crime
+
+theorem administrativeDisciplineBranch (misconduct : Bool) : article28Rule misconduct true = false := by
+  simp [article28Rule]
+
+example : article28Rule true false = true := by decide
+example : article28Rule true true = false := by decide
+```
+
+</details>
+
+> 第二十九条　打击陷害审计人员，构成犯罪的，依法追究刑事责任；尚未构成犯罪的，依法给予行政处分。
+
+[第 29 条 · 打击陷害的行政处分分支 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L391)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 打击陷害的行政处分分支。打击陷害审计人员且尚未构成犯罪时依法行政处分。 -/
+def article29Rule (retaliation crime : Bool) : Bool :=
+  retaliation && !crime
+
+theorem retaliationRequired (crime : Bool) : article29Rule false crime = false := by
+  simp [article29Rule]
+
+example : article29Rule true false = true := by decide
+example : article29Rule false false = false := by decide
+```
+
+</details>
+
+> 第三十条　当事人对行政处罚决定不服的，可以依法申请行政复议或者向人民法院提起诉讼。
+
+[第 30 条 · 处罚救济途径 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L405)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚救济途径。当事人对行政处罚决定不服可依法申请行政复议或向人民法院起诉。 -/
+def article30Rule (disputes reconsideration lawsuit : Bool) : Bool :=
+  disputes && (reconsideration || lawsuit)
+
+theorem reconsiderationAvailable : article30Rule true true false = true := by
+  decide
+
+example : article30Rule true true false = true := by decide
+example : article30Rule true false false = false := by decide
+```
+
+</details>
+
+> 第三十一条　本条例具体应用中的问题由市人民政府负责解释。
+
+[第 31 条 · 具体应用解释 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L419)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 具体应用解释。本条例具体应用问题由南昌市人民政府负责解释。 -/
+def article31Rule (applicationQuestion cityGovernment : Bool) : Bool :=
+  applicationQuestion && cityGovernment
+
+theorem interpretationByCityGovernment (applicationQuestion cityGovernment : Bool) : article31Rule applicationQuestion cityGovernment = true → cityGovernment = true := by
+  cases cityGovernment <;> simp [article31Rule, Bool.and_false]
+
+example : article31Rule true true = true := by decide
+example : article31Rule true false = false := by decide
+```
+
+</details>
+
+> 第三十二条　本条例自公布之日起施行。
+
+[第 32 条 · 施行日 · 查看 Lean 形式化](南昌市国有企业法定代表人任期经济责任审计条例.lean#L433)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。条例从公布之日起施行，公布日作为参数。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def article32Rule (publication day : Nat) : Bool :=
+  publication ≤ day
+
+theorem auditRegulationPublicationDay (publication : Nat) : article32Rule publication publication = true := by
+  simp [article32Rule]
+
+example : article32Rule 100 100 = true := by decide
+example : article32Rule 100 99 = false := by decide
+```
+
+</details>
+
+### [南昌市城乡建设档案管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b0169498714a3)
+
+索引公布日 2019-04-24，施行日 2019-04-24。
+
+> 第一条　为了加强城乡建设档案管理，发挥城乡建设档案在城乡规划、建设及其管理中的作用，根据《中华人民共和国档案法》《中华人民共和国城乡规划法》和其他有关法律、法规的规定，结合本市实际，制定本条例。\
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。加强城建档案管理，发挥其在城乡规划、建设和管理中的作用。 -/
+def article1Rule (strengthensManagement supportsPlanning supportsConstruction supportsAdministration : Bool) : Bool :=
+  strengthensManagement && supportsPlanning && supportsConstruction && supportsAdministration
+
+theorem archiveManagementPurpose (strengthensManagement supportsPlanning supportsConstruction supportsAdministration : Bool) : article1Rule strengthensManagement supportsPlanning supportsConstruction supportsAdministration = true → supportsAdministration = true := by
+  cases supportsAdministration <;> simp [article1Rule, Bool.and_false]
+
+example : article1Rule true true true true = true := by decide
+example : article1Rule true true true false = false := by decide
+```
+
+</details>
+
+> 第二条　本市城市、镇、乡、村庄规划区内的城乡建设档案（以下简称城建档案）的编制、接收、收集、整理、保管和利用，适用本条例。
+> 本条例所称城建档案，是指在城乡规划、建设及其管理活动中直接形成的对国家和社会具有保存价值的文字、图纸、图表、声像、电子文件等各种载体的文件材料。\
+
+[第 2 条 · 档案定义 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案定义。城乡规划、建设及其管理活动中直接形成且有保存价值的文件属于城建档案。 -/
+def article2Rule (formedDirectly planningConstructionOrManagement preservationValue : Bool) : Bool :=
+  formedDirectly && planningConstructionOrManagement && preservationValue
+
+theorem archivePreservationValue (formedDirectly planningConstructionOrManagement preservationValue : Bool) : article2Rule formedDirectly planningConstructionOrManagement preservationValue = true → preservationValue = true := by
+  cases preservationValue <;> simp [article2Rule, Bool.and_false]
+
+example : article2Rule true true true = true := by decide
+example : article2Rule true true false = false := by decide
+```
+
+</details>
+
+> 第三条　市、县人民政府应当加强对城建档案管理工作的领导，将城建档案事业发展所需经费列入本级财政预算。\
+
+[第 3 条 · 经费预算 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经费预算。市、县政府加强领导并将档案事业发展经费列入本级预算。 -/
+def article3Rule (leadsManagement includesBudgetFunding : Bool) : Bool :=
+  leadsManagement && includesBudgetFunding
+
+theorem archiveBudgetRequired (leadsManagement includesBudgetFunding : Bool) : article3Rule leadsManagement includesBudgetFunding = true → includesBudgetFunding = true := by
+  cases includesBudgetFunding <;> simp [article3Rule, Bool.and_false]
+
+example : article3Rule true true = true := by decide
+example : article3Rule true false = false := by decide
+```
+
+</details>
+
+> 第四条　市、县城建档案主管部门负责本行政区域内的城建档案管理工作，业务上接受同级档案行政管理部门的监督、指导。
+> 市、县城建档案馆对城建档案实行集中管理。市城建档案馆负责东湖区、西湖区、青云谱区、青山湖区、湾里区、新建区的城建档案以及跨县（区）的城建档案的接收、收集、整理、保管和提供利用；县城建档案馆负责所辖区域内的城建档案的接收、收集、整理、保管和提供利用。\
+
+[第 4 条 · 市档案馆接收责任 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市档案馆接收责任。市档案馆接收所列六区及跨县区的城建档案。 -/
+def article4Rule (listedDistrict crossCounty : Bool) : Bool :=
+  listedDistrict || crossCounty
+
+theorem cityReceivesCrossCountyRecords (listedDistrict : Bool) : article4Rule listedDistrict true = true := by
+  simp [article4Rule]
+
+example : article4Rule false true = true := by decide
+example : article4Rule false false = false := by decide
+```
+
+</details>
+
+> 第五条　城建档案馆集中管理以下城市、镇规划区内的城建档案：
+> （一）工业、民用建筑工程档案，含工厂、城镇住宅、商业、机关、学校、社会公益事业及其他公共建筑工程档案；
+> （二）市政基础设施工程档案，含道路、广场、停车场、桥梁、涵洞、隧道、排水、照明、污水处理等工程档案及有关现状图；
+> （三）公用基础设施工程档案，含水源地、给水管网、再生水利用、燃气、热力、电力、电讯等工程档案及有关现状图；
+> （四）交通基础设施工程档案，含加油站、加气站、充电站、公共交通场站、长途客运场站、铁路运输站台、集装箱运输场站、国道和高速公路城市段、轨道交通、索道、缆车等工程档案及有关现状图；
+> （五）园林建设、风景名胜建设工程档案，含绿地、公园、动物园、植物园、古树名木保护和标志性设施、雕塑等工程档案；
+> （六）市容环境卫生设施建设工程档案，含公厕、垃圾压缩站、垃圾填埋场及其他重要环境卫生设施工程档案；
+> （七）防洪、抗震和人防工程档案；
+> （八）军事工程档案中，除军事禁区和军事管理区以外的穿越市区的地下管线走向和有关隐蔽工程的位置图；
+> （九）国家规定应当归档的其他城建档案。
+> 城建档案馆集中管理以下乡、村庄规划区内的城建档案：
+> （一）乡镇企业建设工程档案；
+> （二）乡村公共设施建设工程档案；
+> （三）公益事业建设工程档案；
+> （四）村民住宅集中建设工程档案；
+> （五）乡、村庄规划区内国有土地上的其他建设工程档案。
+
+[第 5 条 · 乡村公益事业建设工程档案 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 乡村公益事业建设工程档案。乡、村庄规划区内的公益事业建设工程档案由城建档案馆集中管理。 -/
+def article5Rule (ruralPlanningArea publicWelfareProject : Bool) : Bool :=
+  ruralPlanningArea && publicWelfareProject
+
+theorem ruralPublicWelfareArchiveScope (ruralPlanningArea publicWelfareProject : Bool) : article5Rule ruralPlanningArea publicWelfareProject = true → publicWelfareProject = true := by
+  cases publicWelfareProject <;> simp [article5Rule, Bool.and_false]
+
+example : article5Rule true true = true := by decide
+example : article5Rule true false = false := by decide
+```
+
+</details>
+
+> 第六条　建设工程档案由建设单位会同勘察、设计、施工、监理单位负责编制，并在建设工程竣工验收合格之日起三个月内向城建档案馆移交。\
+> 停建、缓建的建设工程，建设工程档案暂由建设单位保管。\
+> 建设单位被撤销的，建设工程档案应当向上级主管机构或者城建档案馆移交。\
+> 国家、省重点建设项目依照国家和省有关规定组织验收和移交档案。\
+
+[第 6 条 · 工程档案移交 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工程档案移交。普通建设工程竣工验收合格之日起三个月内移交档案。 -/
+def article6Rule (elapsed : Nat) : Bool :=
+  elapsed ≤ 3
+
+theorem ordinaryArchiveHandoverLimit : article6Rule 4 = false := by
+  decide
+
+example : article6Rule 3 = true := by decide
+example : article6Rule 4 = false := by decide
+```
+
+</details>
+
+> 第七条　改建、扩建和重要部位维修的建设工程，建设单位应当会同设计、施工单位根据实际情况修改、补充原建设工程档案，并在建设工程竣工验收合格之日起三个月内将修改、补充的建设工程档案移交城建档案馆，其中结构和平面布置等改变的，应当重新编制建设工程档案。\
+
+[第 7 条 · 改扩建档案移交 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L115)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 改扩建档案移交。改建、扩建和重要部位维修工程竣工验收合格之日起三个月内移交修改补充的档案。 -/
+def article7Rule (elapsed : Nat) : Bool :=
+  elapsed ≤ 3
+
+theorem modifiedArchiveHandoverLimit : article7Rule 4 = false := by
+  decide
+
+example : article7Rule 3 = true := by decide
+example : article7Rule 4 = false := by decide
+```
+
+</details>
+
+> 第九条　建设单位报送的建设工程档案应当包括建设工程准备阶段文件、监理文件、施工文件、竣工图和竣工验收文件。\
+
+[第 9 条 · 报送材料 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L129)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报送材料。报送档案包括准备阶段、监理、施工文件、竣工图和竣工验收文件。 -/
+def article9Rule (preparation supervision construction asBuilt finalAcceptance : Bool) : Bool :=
+  preparation && supervision && construction && asBuilt && finalAcceptance
+
+theorem acceptanceRecordsRequired (preparation supervision construction asBuilt finalAcceptance : Bool) : article9Rule preparation supervision construction asBuilt finalAcceptance = true → finalAcceptance = true := by
+  cases finalAcceptance <;> simp [article9Rule, Bool.and_false]
+
+example : article9Rule true true true true true = true := by decide
+example : article9Rule true true true true false = false := by decide
+```
+
+</details>
+
+> 第十条　报送建设工程档案应当符合有关技术规范并遵守下列规定：\
+> （一）建设工程档案齐全；\
+> （二）建设工程档案内容真实、准确地反映工程建设活动和建设工程实际状况；\
+> （三）建设工程竣工图应当与建设工程实体相符，图样清晰，图表整洁，签字盖章手续完备；\
+> （四）建设工程档案已经按照有关规范整理立卷。
+> 建设单位在报送建设工程纸质档案的同时，应当将声像档案、电子档案一并报送，电子档案应当与纸质档案一致。
+> 市、县城建档案馆定期对建设单位报送城建档案工作进行指导。\
+
+[第 10 条 · 同步报送 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L143)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同步报送。纸质、声像、电子档案一并报送，电子档案与纸质档案一致。 -/
+def article10Rule (paperSubmitted audiovisualSubmitted electronicSubmitted consistentCopies : Bool) : Bool :=
+  paperSubmitted && audiovisualSubmitted && electronicSubmitted && consistentCopies
+
+theorem electronicMatchesPaper (paperSubmitted audiovisualSubmitted electronicSubmitted consistentCopies : Bool) : article10Rule paperSubmitted audiovisualSubmitted electronicSubmitted consistentCopies = true → consistentCopies = true := by
+  cases consistentCopies <;> simp [article10Rule, Bool.and_false]
+
+example : article10Rule true true true true = true := by decide
+example : article10Rule true true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　建设单位在申请办理建设工程规划许可证或者乡村建设规划许可证前，应当到城建档案馆查询施工地段地下建（构）筑物、地下管线工程档案，取得其现状资料。查询城建档案，不得收取费用。\
+
+[第 13 条 · 查询收费 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L163)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 查询收费。查询城建档案不得收取费用。 -/
+def article13Rule (fee : Nat) : Bool :=
+  fee == 0
+
+theorem archiveQueriesFree : article13Rule 1 = false := by
+  decide
+
+example : article13Rule 0 = true := by decide
+example : article13Rule 1 = false := by decide
+```
+
+</details>
+
+> 第十四条　城建档案馆应当建立健全城建档案的接收、收集、
+> 整理、保管、统计、鉴定、保密和提供利用等管理制度。\
+
+[第 14 条 · 档案管理制度 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L177)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案管理制度。档案馆应建立接收收集、整理保管、统计鉴定、保密和利用制度。 -/
+def article14Rule (intake arrangement preservation statistics appraisal confidentiality access : Bool) : Bool :=
+  intake && arrangement && preservation && statistics && appraisal && confidentiality && access
+
+theorem archiveAccessSystemRequired (intake arrangement preservation statistics appraisal confidentiality access : Bool) : article14Rule intake arrangement preservation statistics appraisal confidentiality access = true → access = true := by
+  cases access <;> simp [article14Rule, Bool.and_false]
+
+example : article14Rule true true true true true true true = true := by decide
+example : article14Rule true true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　城建档案馆应当采取措施，保证城建档案的完好和安全。\
+> 城建档案馆应当做好城建档案的防火、防盗、防虫、防潮、防霉、防鼠、防光、防尘、防磁、防有害气体等工作，保持库房适当的温度和湿度，及时抢救损坏和变质的城建档案。\
+
+[第 15 条 · 档案保存管理 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L192)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案保存管理。档案馆保证档案完好，并及时抢救损坏和变质的档案。 -/
+def article15Rule (keepsIntact timelyRescue : Bool) : Bool :=
+  keepsIntact && timelyRescue
+
+theorem damagedArchivesRescued (keepsIntact timelyRescue : Bool) : article15Rule keepsIntact timelyRescue = true → timelyRescue = true := by
+  cases timelyRescue <;> simp [article15Rule, Bool.and_false]
+
+example : article15Rule true true = true := by decide
+example : article15Rule true false = false := by decide
+```
+
+</details>
+
+> 第十六条　城建档案馆对需要永久保存的城建档案，应当采取光盘、磁盘及其他现代技术手段备份保存。
+> 电子档案的存放，应当符合信息安全要求，具备载体存放环境，同时进行异地备份。\
+
+[第 16 条 · 永久档案备份 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L207)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 永久档案备份。需永久保存的城建档案应采取技术手段备份保存。 -/
+def article16Rule (permanent backedUp : Bool) : Bool :=
+  !permanent || backedUp
+
+theorem permanentArchivesNeedBackup : article16Rule true false = false := by
+  decide
+
+example : article16Rule true true = true := by decide
+example : article16Rule true false = false := by decide
+```
+
+</details>
+
+> 第十七条　城建档案馆应当充分利用城建档案信息资源，建立城建档案资料信息库、目录库，汇编城建档案综合信息，为社会提供城乡建设基础数据、城乡建设信息咨询和技术服务。\
+> 城建档案馆应当定期向同级国家综合档案馆报送城建档案目录，县城建档案馆应当定期向市城建档案馆报送城建档案目录。\
+
+[第 17 条 · 县档案馆目录报送 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L222)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县档案馆目录报送。县城建档案馆定期报送目录给同级国家综合档案馆和市城建档案馆。 -/
+def article17Rule (sentRegularlyToSameLevel sentRegularlyToCity : Bool) : Bool :=
+  sentRegularlyToSameLevel && sentRegularlyToCity
+
+theorem countyCatalogueSentToCity (sentRegularlyToSameLevel sentRegularlyToCity : Bool) : article17Rule sentRegularlyToSameLevel sentRegularlyToCity = true → sentRegularlyToCity = true := by
+  cases sentRegularlyToCity <;> simp [article17Rule, Bool.and_false]
+
+example : article17Rule true true = true := by decide
+example : article17Rule true false = false := by decide
+```
+
+</details>
+
+> 第十九条　市、县人民政府应当将城建档案信息化建设纳入电子政务和政府信息化建设平台，实现信息共享。\
+
+[第 19 条 · 档案信息化 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L237)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 档案信息化。市县政府将档案信息化纳入电子政务和政府信息化建设平台，并实现共享。 -/
+def article19Rule (includedInGovernmentPlatform shared : Bool) : Bool :=
+  includedInGovernmentPlatform && shared
+
+theorem archiveInformationSharing (includedInGovernmentPlatform shared : Bool) : article19Rule includedInGovernmentPlatform shared = true → shared = true := by
+  cases shared <;> simp [article19Rule, Bool.and_false]
+
+example : article19Rule true true = true := by decide
+example : article19Rule true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　任何单位或者个人利用城建档案，应当遵
+> 守有关规定，不得涂改、伪造、损毁、丢失城建档案。\
+
+[第 22 条 · 利用档案要求 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L251)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 利用档案要求。利用者应遵守有关规定，禁止涂改、伪造、损毁或丢失档案。 -/
+def article22Rule (followsRules noAlteration noForgery noDestruction noLoss : Bool) : Bool :=
+  followsRules && noAlteration && noForgery && noDestruction && noLoss
+
+theorem archiveUsePreventsLoss (followsRules noAlteration noForgery noDestruction noLoss : Bool) : article22Rule followsRules noAlteration noForgery noDestruction noLoss = true → noLoss = true := by
+  cases noLoss <;> simp [article22Rule, Bool.and_false]
+
+example : article22Rule true true true true true = true := by decide
+example : article22Rule true true true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　保管、利用城建档案，应当执行有关保密的法律、法规的规定，不得泄露应当保密的城建档案内容。\
+
+[第 23 条 · 保密义务 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L266)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保密义务。保管、利用城建档案不得泄露依法应当保密的内容。 -/
+def article23Rule (mustKeepSecret disclosed : Bool) : Bool :=
+  !mustKeepSecret || !disclosed
+
+theorem confidentialDisclosureForbidden : article23Rule true true = false := by
+  decide
+
+example : article23Rule true false = true := by decide
+example : article23Rule true true = false := by decide
+```
+
+</details>
+
+> 第二十五条　违反本条例规定，有下列情形之一的，由档案行政管理部门、有关主管部门对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任：\
+> （一）涂改、伪造、损毁、丢失城建档案的；
+> （二）不按照国家规定开放城建档案的；
+> （三）城建档案管理人员玩忽职守、滥用职权、徇私舞弊的。\
+
+[第 25 条 · 处分事由 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L280)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处分事由。所列事由包括涂改等档案行为、未按国家规定开放、档案管理人员失职或滥权徇私。 -/
+def article25Rule (archiveTampering improperClosure staffMisconduct : Bool) : Bool :=
+  archiveTampering || improperClosure || staffMisconduct
+
+theorem failureToOpenIsListed : article25Rule false true false = true := by
+  decide
+
+example : article25Rule false true false = true := by decide
+example : article25Rule false false false = false := by decide
+```
+
+</details>
+
+> 第二十七条　本条例自公布之日起施行。2006年3月1日南昌市第十二届人民代表大会常务委员会第四十二次会议通过，2006年3月30日江西省第十届人民代表大会常务委员会第二十次会议批准的《南昌市城市建设档案管理条例》同时废止。
+> 南昌市人大常委会办公厅 2019年4月24日印发
+
+[第 27 条 · 施行日 · 查看 Lean 形式化](南昌市城乡建设档案管理条例.lean#L297)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。按日期顺序编码，档案所示施行日为20190424。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def article27Rule (day : Nat) : Bool :=
+  20190424 ≤ day
+
+theorem archivesRegulationStarts : article27Rule 20190424 = true := by
+  decide
+
+example : article27Rule 20190424 = true := by decide
+example : article27Rule 20190423 = false := by decide
+```
+
+</details>
+
 ### [南昌市森林公园管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a796d5b74)
 
 国家库快照版本 4028abcc612777930161281a796d5b74。
@@ -458,69 +1823,69 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [南昌市中心城区农贸市场管理条例](原文/南昌市中心城区农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b1c84017f43a1ea4300c8) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 并列三项任务](条文补录1101.lean#L13) · [第 6 条 · 职责分工事项](条文补录801.lean#L11) · [第 7 条 · 机构身份与职责记录](条文补录14204.lean#L10) · [第 9 条 · 并列两项任务](条文补录1101.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L321) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 义务](行为规范001.lean#L325) · [第 13 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 14 条 · 条件禁止](条文补录401.lean#L15) · [第 15 条 · 并列两项任务](条文补录1101.lean#L39) · [第 16 条 · 日数余量](条文补录001.lean#L14) · [第 17 条 · 鼓励支持职责核对](条文补录2801.lean#L13) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 19 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 20 条 · 清单义务适用](条文补录2001.lean#L13) · [第 21 条 · 数量下限](条文补录101.lean#L13) · [第 24 条 · 逐项权利核对](条文补录4301.lean#L28) · [第 25 条 · 数量下限](条文补录101.lean#L28) · [第 26 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 27 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 28 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 29 条 · 主体权利行使](条文补录901.lean#L12) · [30](南昌市中心城区农贸市场管理条例.lean#L11) · [31](南昌市中心城区农贸市场管理条例.lean#L26) · [第 33 条 · 义务](行为规范001.lean#L329) · [第 34 条 · 制定编制主体](条文补录2201.lean#L12) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 36 条 · 义务](行为规范001.lean#L333) · [第 37 条 · 分句条件义务](条文补录601.lean#L14) · [第 38 条 · 提前量](条文补录101.lean#L44) · [第 39 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 41 条 · 层级履行核对](条文补录4701.lean#L13) · [第 42 条 · 层级履行核对](条文补录4701.lean#L28) · [第 44 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 46 条 · 层级履行核对](条文补录4701.lean#L43) · [第 47 条 · 义务](行为规范001.lean#L337) · [第 48 条 · 义务](行为规范001.lean#L341) · [第 49 条 · 会同办理](条文补录1201.lean#L13) · [第 50 条 · 并列两项任务](条文补录1101.lean#L52) · [第 51 条 · 会同办理](条文补录1201.lean#L26) · [第 52 条 · 并列义务](条文补录401.lean#L28) · [第 53 条 · 法律法规转致](条文补录1001.lean#L13) · [第 54 条 · 罚款区间](数值规则.lean#L11) · [第 55 条 · 罚款区间](条文补录001.lean#L28) · [第 56 条 · 罚款区间](条文补录001.lean#L46) · [第 57 条 · 任一情形](条文补录001.lean#L59) · [第 58 条 · 罚款区间](条文补录001.lean#L74) · [第 59 条 · 罚款区间](条文补录001.lean#L87) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 61 条 · 可选参照与事项核对](条文补录8501.lean#L25) · [第 62 条 · 施行日](条文补录14202.lean#L14) |
+| [南昌市中心城区农贸市场管理条例](原文/南昌市中心城区农贸市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b1c84017f43a1ea4300c8) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 并列三项任务](条文补录1101.lean#L13) · [第 6 条 · 职责分工事项](条文补录801.lean#L11) · [第 7 条 · 机构身份与职责记录](条文补录14204.lean#L10) · [第 9 条 · 并列两项任务](条文补录1101.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L321) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 义务](行为规范001.lean#L325) · [第 13 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 14 条 · 条件禁止](条文补录401.lean#L15) · [第 15 条 · 并列两项任务](条文补录1101.lean#L39) · [第 16 条 · 日数余量](条文补录001.lean#L14) · [第 17 条 · 鼓励支持职责核对](条文补录2801.lean#L13) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 19 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 20 条 · 清单义务适用](条文补录2001.lean#L13) · [第 21 条 · 数量下限](条文补录101.lean#L13) · [第 22 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 24 条 · 逐项权利核对](条文补录4301.lean#L28) · [第 25 条 · 数量下限](条文补录101.lean#L28) · [第 26 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 27 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 28 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 29 条 · 主体权利行使](条文补录901.lean#L12) · [30](南昌市中心城区农贸市场管理条例.lean#L11) · [31](南昌市中心城区农贸市场管理条例.lean#L26) · [第 33 条 · 义务](行为规范001.lean#L329) · [第 34 条 · 制定编制主体](条文补录2201.lean#L12) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 36 条 · 义务](行为规范001.lean#L333) · [第 37 条 · 分句条件义务](条文补录601.lean#L14) · [第 38 条 · 提前量](条文补录101.lean#L44) · [第 39 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 41 条 · 层级履行核对](条文补录4701.lean#L13) · [第 42 条 · 层级履行核对](条文补录4701.lean#L28) · [第 44 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 46 条 · 层级履行核对](条文补录4701.lean#L43) · [第 47 条 · 义务](行为规范001.lean#L337) · [第 48 条 · 义务](行为规范001.lean#L341) · [第 49 条 · 会同办理](条文补录1201.lean#L13) · [第 50 条 · 并列两项任务](条文补录1101.lean#L52) · [第 51 条 · 会同办理](条文补录1201.lean#L26) · [第 52 条 · 并列义务](条文补录401.lean#L28) · [第 53 条 · 法律法规转致](条文补录1001.lean#L13) · [第 54 条 · 罚款区间](数值规则.lean#L11) · [第 55 条 · 罚款区间](条文补录001.lean#L28) · [第 56 条 · 罚款区间](条文补录001.lean#L46) · [第 57 条 · 任一情形](条文补录001.lean#L59) · [第 58 条 · 罚款区间](条文补录001.lean#L74) · [第 59 条 · 罚款区间](条文补录001.lean#L87) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 61 条 · 可选参照与事项核对](条文补录8501.lean#L25) · [第 62 条 · 施行日](条文补录14202.lean#L14) |
+| [南昌市人民代表大会常务委员会议事规则](原文/南昌市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876abe03498) | 48 | [1](南昌市人民代表大会常务委员会议事规则.lean#L11) · [2](南昌市人民代表大会常务委员会议事规则.lean#L25) · [第 3 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 4 条 · 过半数](条文补录101.lean#L56) · [第 5 条 · 决定审批主体](条文补录2201.lean#L25) · [第 6 条 · 并列行为核对](条文补录2301.lean#L12) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 8 条 · 阶段义务](条文补录501.lean#L28) · [第 9 条 · 条件许可行为](条文补录901.lean#L25) · [第 10 条 · 主体许可行为](条文补录901.lean#L38) · [第 11 条 · 分句条件义务](条文补录601.lean#L27) · [第 12 条 · 主体许可行为](条文补录901.lean#L51) · [第 13 条 · 可选委托记录](条文补录9901.lean#L12) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 15 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 办理场合与履行记录](条文补录10701.lean#L30) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 19 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 20 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 21 条 · 决定审批主体](条文补录2201.lean#L38) · [第 22 条 · 暂缓表决记录](条文补录9901.lean#L31) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L12) · [24](南昌市人民代表大会常务委员会议事规则.lean#L39) · [第 25 条 · 办理场合与履行记录](条文补录10701.lean#L48) · [第 26 条 · 并列行为核对](条文补录2301.lean#L40) · [第 27 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 29 条 · 报告报送要求](条文补录2401.lean#L11) · [第 30 条 · 日数余量](条文补录001.lean#L206) · [31](南昌市人民代表大会常务委员会议事规则.lean#L53) · [第 32 条 · 当时履责分支核对](条文补录3701.lean#L26) · [第 33 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 34 条 · 行使条件与完整事项](条文补录2101.lean#L38) · [第 35 条 · 分句条件义务](条文补录601.lean#L40) · [第 36 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [37](南昌市人民代表大会常务委员会议事规则.lean#L67) · [第 38 条 · 联名路径比例下限](条文补录11001.lean#L13) · [第 39 条 · 主体许可行为](条文补录901.lean#L64) · [第 40 条 · 义务](行为规范001.lean#L371) · [41](南昌市人民代表大会常务委员会议事规则.lean#L82) · [第 42 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 43 条 · 决定审批主体](条文补录2201.lean#L51) · [第 44 条 · 决定审批主体](条文补录2201.lean#L64) · [45](南昌市人民代表大会常务委员会议事规则.lean#L97) · [第 46 条 · 过半数](条文补录101.lean#L70) · [第 47 条 · 期限余量](数值规则.lean#L37) · [第 48 条 · 施行日](条文补录14202.lean#L28) |
 | [南昌市人民代表大会议事规则](原文/南昌市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287ab3f4373a) | 70 | [第 2 条 · 主语或事项与履行记录](条文补录14821.lean#L12) · [第 3 条 · 分期最低次数核对](条文补录14836.lean#L11) · [第 4 条 · 指定主体实际经办的核对](条文补录14837.lean#L10) · [5](南昌市人民代表大会议事规则.lean#L11) · [7](南昌市人民代表大会议事规则.lean#L28) · [第 8 条 · 指定事件之前的办理记录](条文补录14824.lean#L10) · [第 9 条 · 指定事件之前的办理记录](条文补录14824.lean#L26) · [第 10 条 · 指定事件之前的办理记录](条文补录14824.lean#L42) · [第 11 条 · 指定主体实际经办的核对](条文补录14837.lean#L27) · [第 13 条 · 明列经办方与办理记录](条文补录14801.lean#L12) · [第 14 条 · 义务中的两个备选分支](条文补录14842.lean#L12) · [第 15 条 · 适用语境与选择办理](条文补录14860.lean#L11) · [第 16 条 · 适用语境与选择办理](条文补录14860.lean#L28) · [第 18 条 · 明列经办方与办理记录](条文补录14801.lean#L27) · [第 19 条 · 可选行为逐份记录核对](条文补录14854.lean#L12) · [第 20 条 · 明列事项的承办核对](条文补录14826.lean#L12) · [第 21 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 22 条 · 向字限定与同案行为核对](条文补录14810.lean#L11) · [第 23 条 · 适用语境与履行义务](条文补录14860.lean#L45) · [第 24 条 · 适用语境与履行义务](条文补录14860.lean#L62) · [第 25 条 · 适用语境与履行义务](条文补录14860.lean#L79) · [第 26 条 · 指定主体实际经办的核对](条文补录14837.lean#L44) · [第 27 条 · 完整前件与可选分支](条文补录14813.lean#L11) · [第 28 条 · 可选行为记录](条文补录14841.lean#L12) · [第 29 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 30 条 · 应为事项正反记录核对](条文补录14811.lean#L12) · [第 31 条 · 计量要求的包含式上限](条文补录14835.lean#L11) · [第 32 条 · 指定事件之后的办理记录](条文补录14824.lean#L58) · [第 33 条 · 指定主体作出决定的核对](条文补录14837.lean#L61) · [第 34 条 · 明列经办方与办理记录](条文补录14801.lean#L42) · [第 35 条 · 应为事项正反记录核对](条文补录14811.lean#L32) · [第 36 条 · 指定事件之后的办理记录](条文补录14203.lean#L10) · [第 37 条 · 明列经办方与办理记录](条文补录14801.lean#L57) · [第 39 条 · 指定主体实际经办的核对](条文补录14837.lean#L78) · [第 40 条 · 联名路径人数下限](条文补录14827.lean#L13) · [第 41 条 · 义务和选项分句分别核对](条文补录14861.lean#L12) · [第 42 条 · 指定主体实际经办的核对](条文补录14837.lean#L95) · [第 43 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 44 条 · 适用语境与禁止行为](条文补录14860.lean#L96) · [第 45 条 · 明列经办方与办理记录](条文补录14801.lean#L72) · [第 46 条 · 主语或事项与履行记录](条文补录14821.lean#L30) · [第 47 条 · 明列事项的承办核对](条文补录14826.lean#L29) · [第 48 条 · 事项发生阶段核对](条文补录14823.lean#L11) · [第 49 条 · 提请决定与决定记录](条文补录14856.lean#L13) · [第 50 条 · 联名路径比例下限](条文补录14827.lean#L30) · [第 52 条 · 同一义务下的连续要求记录](条文补录14803.lean#L11) · [第 53 条 · 指定主体实际经办的核对](条文补录14837.lean#L112) · [第 54 条 · 适用语境与履行义务](条文补录14860.lean#L113) · [第 55 条 · 活动期间的办理记录](条文补录14824.lean#L74) · [第 56 条 · 适用语境与履行义务](条文补录14860.lean#L130) · [第 57 条 · 联名路径人数下限](条文补录14827.lean#L47) · [第 58 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 60 条 · 机构身份与可选事项记录](条文补录14840.lean#L10) · [第 61 条 · 明列经办方与办理记录](条文补录14801.lean#L87) · [第 62 条 · 条件义务](条文补录401.lean#L41) · [第 63 条 · 义务](行为规范001.lean#L12) · [第 65 条 · 明列经办方与办理记录](条文补录14801.lean#L102) · [第 66 条 · 适用语境与选择办理](条文补录14860.lean#L147) · [第 67 条 · 明列事项的承办核对](条文补录14826.lean#L46) · [第 68 条 · 明列经办方与办理记录](条文补录14801.lean#L117) · [第 69 条 · 指定事件之后的办理记录](条文补录14824.lean#L90) · [第 70 条 · 施行日](条文补录14202.lean#L45) |
 | [南昌市人民防空设施管理规定](原文/南昌市人民防空设施管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a854b5b82) | 20 | [5](南昌市人民防空设施管理规定.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 15 条 · 义务](行为规范001.lean#L23) · [19](南昌市人民防空设施管理规定.lean#L35) · [第 20 条 · 施行日](条文补录14202.lean#L62) |
-| [南昌市优化投资环境条例](原文/南昌市优化投资环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b5f2b5c7e) | 75 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L30) · [第 3 条 · 主语或事项与履行记录](条文补录14821.lean#L48) · [第 4 条 · 适用语境与履行义务](条文补录14860.lean#L164) · [第 5 条 · 政策表述与事项](条文补录14846.lean#L13) · [第 6 条 · 工作措施与目标分列核对](条文补录14845.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L30) · [第 8 条 · 适用语境与履行义务](条文补录14860.lean#L181) · [第 9 条 · 指定主体实际经办的核对](条文补录14837.lean#L129) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 13 条 · 义务](行为规范001.lean#L34) · [第 14 条 · 义务](行为规范001.lean#L38) · [第 15 条 · 同句分段核对禁止与禁止](条文补录14843.lean#L12) · [17](南昌市优化投资环境条例.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L42) · [第 19 条 · 义务](行为规范001.lean#L46) · [第 20 条 · 同一记录办理事项核对](条文补录14805.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L50) · [第 22 条 · 分句条件义务](条文补录601.lean#L53) · [第 23 条 · 指定主体实际经办的核对](条文补录14837.lean#L146) · [第 24 条 · 可选办理方式](条文补录14818.lean#L12) · [第 25 条 · 两处明示条件及对应事项核对](条文补录14812.lean#L12) · [第 26 条 · 完整前件与应办分支](条文补录14813.lean#L28) · [第 27 条 · 机构身份与禁止事项记录](条文补录14840.lean#L28) · [第 28 条 · 正向行为及其限定核对](条文补录14851.lean#L12) · [第 29 条 · 限定方式与履行义务](条文补录14206.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L54) · [第 31 条 · 适用语境与履行义务](条文补录14860.lean#L198) · [32](南昌市优化投资环境条例.lean#L35) · [第 34 条 · 指定主体实际经办的核对](条文补录14837.lean#L163) · [第 35 条 · 指定事件之后的办理记录](条文补录14824.lean#L106) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 38 条 · 完整前件与行权分支](条文补录14813.lean#L45) · [第 39 条 · 同句分段核对义务与义务](条文补录14843.lean#L30) · [第 40 条 · 义务](行为规范001.lean#L58) · [第 41 条 · 指定主体实际经办的核对](条文补录14837.lean#L180) · [第 42 条 · 制定编制主体](条文补录2201.lean#L77) · [第 43 条 · 同一记录办理事项核对](条文补录14805.lean#L27) · [第 44 条 · 同一记录办理事项核对](条文补录14805.lean#L43) · [第 45 条 · 适用语境与禁止行为](条文补录14860.lean#L215) · [第 46 条 · 适用语境与履行义务](条文补录14860.lean#L232) · [第 47 条 · 义务](行为规范001.lean#L62) · [第 48 条 · 义务履行逐份记录核对](条文补录14854.lean#L30) · [第 49 条 · 义务](行为规范001.lean#L66) · [第 50 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 51 条 · 可选手段及所属事项核对](条文补录14830.lean#L11) · [第 52 条 · 履行时间限定核对](条文补录14804.lean#L10) · [第 53 条 · 条件与规范方向核对](条文补录14823.lean#L26) · [第 55 条 · 义务](行为规范001.lean#L70) · [第 56 条 · 义务](行为规范001.lean#L74) · [第 57 条 · 义务履行逐份记录核对](条文补录14854.lean#L48) · [第 58 条 · 义务](行为规范001.lean#L78) · [第 59 条 · 条件许可行为](条文补录901.lean#L77) · [第 60 条 · 机构身份与应办事项记录](条文补录14840.lean#L46) · [第 61 条 · 机构身份与权利行使记录](条文补录14840.lean#L64) · [第 62 条 · 处分对象及认定核对](条文补录14814.lean#L11) · [第 65 条 · 处分对象与直接责任核对](条文补录14817.lean#L11) · [第 66 条 · 责令事项及前提核对](条文补录14814.lean#L29) · [第 67 条 · 机关承办候选逐项核对](条文补录14839.lean#L10) · [第 68 条 · 机关承办候选逐项核对](条文补录14839.lean#L26) · [第 69 条 · 责令事项及前提核对](条文补录14814.lean#L47) · [第 70 条 · 适用语境与禁止行为](条文补录14860.lean#L249) · [第 71 条 · 赔偿和致损归属核对](条文补录14814.lean#L65) · [第 72 条 · 条件与行为同案核对](条文补录14838.lean#L11) · [第 73 条 · 转引依据与办理记录](条文补录14832.lean#L10) · [第 74 条 · 指定主体实际经办的核对](条文补录14837.lean#L197) · [第 75 条 · 施行日](条文补录14202.lean#L76) |
-| [南昌市养犬管理条例](原文/南昌市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818df2759a4) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录14205.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 6 条 · 义务](行为规范001.lean#L479) · [第 7 条 · 明示途径核对](条文补录2701.lean#L25) · [第 8 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [9](南昌市养犬管理条例.lean#L11) · [第 10 条 · 公告发布主体](条文补录2201.lean#L103) · [第 11 条 · 普遍禁止](条文补录701.lean#L27) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 14 条 · 周期办理](条文补录1201.lean#L65) · [第 15 条 · 全部条件](条文补录001.lean#L472) · [第 16 条 · 日数余量](条文补录001.lean#L487) · [第 17 条 · 全部条件](条文补录001.lean#L503) · [第 18 条 · 日数余量](条文补录001.lean#L520) · [第 19 条 · 工作日数余量](条文补录001.lean#L537) · [第 20 条 · 义务](行为规范001.lean#L483) · [第 22 条 · 日数余量](条文补录001.lean#L551) · [第 23 条 · 分句条件义务](条文补录601.lean#L79) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 25 条 · 鼓励事项](条文补录1501.lean#L82) · [第 26 条 · 义务](行为规范001.lean#L487) · [第 27 条 · 阶段义务](条文补录501.lean#L54) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 29 条 · 分项义务](条文补录301.lean#L108) · [第 30 条 · 禁令和义务分句分别核对](条文补录10301.lean#L28) · [第 31 条 · 层级权限核对](条文补录4701.lean#L103) · [32](南昌市养犬管理条例.lean#L27) · [第 33 条 · 未满周岁](条文补录101.lean#L123) · [第 34 条 · 立即办理](条文补录1201.lean#L78) · [第 35 条 · 立即办理](条文补录1201.lean#L91) · [第 36 条 · 义务](行为规范001.lean#L491) · [第 37 条 · 分句条件义务](条文补录601.lean#L92) · [第 38 条 · 期限余量](数值规则.lean#L92) · [第 39 条 · 条件许可行为](条文补录901.lean#L129) · [第 40 条 · 义务](行为规范001.lean#L495) · [第 41 条 · 义务与禁止](条文补录601.lean#L105) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 44 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 45 条 · 罚款上限](条文补录101.lean#L143) · [第 46 条 · 罚款区间](条文补录001.lean#L569) · [第 47 条 · 日数余量](条文补录001.lean#L591) · [第 49 条 · 处罚条件及认定核对](条文补录14201.lean#L11) · [第 50 条 · 责令事项核对](条文补录2601.lean#L26) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 54 条 · 施行日](条文补录14202.lean#L146) |
+| [南昌市优化投资环境条例](原文/南昌市优化投资环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b5f2b5c7e) | 75 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L30) · [第 3 条 · 主语或事项与履行记录](条文补录14821.lean#L48) · [第 4 条 · 适用语境与履行义务](条文补录14860.lean#L164) · [第 5 条 · 政策表述与事项](条文补录14846.lean#L13) · [第 6 条 · 工作措施与目标分列核对](条文补录14845.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L30) · [第 8 条 · 适用语境与履行义务](条文补录14860.lean#L181) · [第 9 条 · 指定主体实际经办的核对](条文补录14837.lean#L129) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 13 条 · 义务](行为规范001.lean#L34) · [第 14 条 · 义务](行为规范001.lean#L38) · [第 15 条 · 同句分段核对禁止与禁止](条文补录14843.lean#L12) · [17](南昌市优化投资环境条例.lean#L11) · [第 18 条 · 义务](行为规范001.lean#L42) · [第 19 条 · 义务](行为规范001.lean#L46) · [第 20 条 · 同一记录办理事项核对](条文补录14805.lean#L11) · [第 21 条 · 义务](行为规范001.lean#L50) · [第 22 条 · 分句条件义务](条文补录601.lean#L53) · [第 23 条 · 指定主体实际经办的核对](条文补录14837.lean#L146) · [第 24 条 · 可选办理方式](条文补录14818.lean#L12) · [第 25 条 · 两处明示条件及对应事项核对](条文补录14812.lean#L12) · [第 26 条 · 完整前件与应办分支](条文补录14813.lean#L28) · [第 27 条 · 机构身份与禁止事项记录](条文补录14840.lean#L28) · [第 28 条 · 正向行为及其限定核对](条文补录14851.lean#L12) · [第 29 条 · 限定方式与履行义务](条文补录14206.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L54) · [第 31 条 · 适用语境与履行义务](条文补录14860.lean#L198) · [32](南昌市优化投资环境条例.lean#L35) · [第 34 条 · 指定主体实际经办的核对](条文补录14837.lean#L163) · [第 35 条 · 指定事件之后的办理记录](条文补录14824.lean#L106) · [第 36 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 38 条 · 完整前件与行权分支](条文补录14813.lean#L45) · [第 39 条 · 同句分段核对义务与义务](条文补录14843.lean#L30) · [第 40 条 · 义务](行为规范001.lean#L58) · [第 41 条 · 指定主体实际经办的核对](条文补录14837.lean#L180) · [第 42 条 · 制定编制主体](条文补录2201.lean#L77) · [第 43 条 · 同一记录办理事项核对](条文补录14805.lean#L27) · [第 44 条 · 同一记录办理事项核对](条文补录14805.lean#L43) · [第 45 条 · 适用语境与禁止行为](条文补录14860.lean#L215) · [第 46 条 · 适用语境与履行义务](条文补录14860.lean#L232) · [第 47 条 · 义务](行为规范001.lean#L62) · [第 48 条 · 义务履行逐份记录核对](条文补录14854.lean#L30) · [第 49 条 · 义务](行为规范001.lean#L66) · [第 50 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 51 条 · 可选手段及所属事项核对](条文补录14830.lean#L11) · [第 52 条 · 履行时间限定核对](条文补录14804.lean#L10) · [第 53 条 · 条件与规范方向核对](条文补录14823.lean#L26) · [第 55 条 · 义务](行为规范001.lean#L70) · [第 56 条 · 义务](行为规范001.lean#L74) · [第 57 条 · 义务履行逐份记录核对](条文补录14854.lean#L48) · [第 58 条 · 义务](行为规范001.lean#L78) · [第 59 条 · 条件许可行为](条文补录901.lean#L77) · [第 60 条 · 机构身份与应办事项记录](条文补录14840.lean#L46) · [第 61 条 · 机构身份与权利行使记录](条文补录14840.lean#L64) · [第 62 条 · 处分对象及认定核对](条文补录14814.lean#L11) · [第 65 条 · 处分对象与直接责任核对](条文补录14817.lean#L11) · [第 66 条 · 责令事项及前提核对](条文补录14814.lean#L29) · [第 67 条 · 机关承办候选逐项核对](条文补录14839.lean#L10) · [第 68 条 · 机关承办候选逐项核对](条文补录14839.lean#L26) · [第 69 条 · 责令事项及前提核对](条文补录14814.lean#L47) · [第 70 条 · 适用语境与禁止行为](条文补录14860.lean#L249) · [第 71 条 · 赔偿和致损归属核对](条文补录14814.lean#L65) · [第 72 条 · 条件与行为同案核对](条文补录14838.lean#L11) · [第 73 条 · 转引依据与办理记录](条文补录14832.lean#L10) · [第 74 条 · 指定主体实际经办的核对](条文补录14837.lean#L197) · [第 75 条 · 施行日](条文补录14202.lean#L76) |
+| [南昌市养犬管理条例](原文/南昌市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818df2759a4) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录14205.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 6 条 · 义务](行为规范001.lean#L479) · [第 7 条 · 明示途径核对](条文补录2701.lean#L25) · [第 8 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [9](南昌市养犬管理条例.lean#L11) · [第 10 条 · 公告发布主体](条文补录2201.lean#L103) · [第 11 条 · 普遍禁止](条文补录701.lean#L27) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 14 条 · 周期办理](条文补录1201.lean#L65) · [第 15 条 · 全部条件](条文补录001.lean#L472) · [第 16 条 · 日数余量](条文补录001.lean#L487) · [第 17 条 · 全部条件](条文补录001.lean#L503) · [第 18 条 · 日数余量](条文补录001.lean#L520) · [第 19 条 · 工作日数余量](条文补录001.lean#L537) · [第 20 条 · 义务](行为规范001.lean#L483) · [第 22 条 · 日数余量](条文补录001.lean#L551) · [第 23 条 · 分句条件义务](条文补录601.lean#L79) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 25 条 · 鼓励事项](条文补录1501.lean#L82) · [第 26 条 · 义务](行为规范001.lean#L487) · [第 27 条 · 阶段义务](条文补录501.lean#L54) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 29 条 · 分项义务](条文补录301.lean#L108) · [第 30 条 · 禁令和义务分句分别核对](条文补录10301.lean#L28) · [第 31 条 · 层级权限核对](条文补录4701.lean#L103) · [32](南昌市养犬管理条例.lean#L27) · [第 33 条 · 未满周岁](条文补录101.lean#L123) · [第 34 条 · 立即办理](条文补录1201.lean#L78) · [第 35 条 · 立即办理](条文补录1201.lean#L91) · [第 36 条 · 义务](行为规范001.lean#L491) · [第 37 条 · 分句条件义务](条文补录601.lean#L92) · [第 38 条 · 期限余量](数值规则.lean#L92) · [第 39 条 · 条件许可行为](条文补录901.lean#L129) · [第 40 条 · 义务](行为规范001.lean#L495) · [第 41 条 · 义务与禁止](条文补录601.lean#L105) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 44 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 45 条 · 罚款上限](条文补录101.lean#L143) · [第 46 条 · 罚款区间](条文补录001.lean#L569) · [第 47 条 · 日数余量](条文补录001.lean#L591) · [第 48 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L11) · [第 49 条 · 处罚条件及认定核对](条文补录14201.lean#L11) · [第 50 条 · 责令事项核对](条文补录2601.lean#L26) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 52 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 54 条 · 施行日](条文补录14202.lean#L146) |
+| [南昌市军山湖保护条例](原文/南昌市军山湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612874bd9932a7) | 39 | [1](南昌市军山湖保护条例.lean#L11) · [2](南昌市军山湖保护条例.lean#L25) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L502) · [第 6 条 · 义务](行为规范001.lean#L506) · [7](南昌市军山湖保护条例.lean#L40) · [第 8 条 · 直接负责事项](条文补录801.lean#L71) · [第 9 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 10 条 · 义务](行为规范001.lean#L510) · [第 11 条 · 义务](行为规范001.lean#L514) · [第 12 条 · 规划方案核对](条文补录1401.lean#L52) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 14 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 17 条 · 指导职责核对](条文补录2801.lean#L26) · [第 18 条 · 禁止行为](条文补录001.lean#L604) · [第 19 条 · 禁止行为](条文补录001.lean#L623) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [22](南昌市军山湖保护条例.lean#L54) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 24 条 · 义务](行为规范001.lean#L518) · [第 25 条 · 鼓励事项](条文补录1501.lean#L96) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 27 条 · 并列两项任务](条文补录1101.lean#L91) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 29 条 · 及时办理](条文补录1201.lean#L104) · [第 30 条 · 分句条件义务](条文补录601.lean#L118) · [第 31 条 · 罚款区间](数值规则.lean#L105) · [第 32 条 · 责令事项核对](条文补录2601.lean#L40) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 34 条 · 罚款区间](条文补录001.lean#L644) · [35](南昌市军山湖保护条例.lean#L68) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 37 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 38 条 · 列举行为处分核对](条文补录3401.lean#L12) · [39](南昌市军山湖保护条例.lean#L82) |
+| [南昌市国有企业法定代表人任期经济责任审计条例](原文/南昌市国有企业法定代表人任期经济责任审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128094dc14b36) | 32 | [1](南昌市国有企业法定代表人任期经济责任审计条例.lean#L11) · [2](南昌市国有企业法定代表人任期经济责任审计条例.lean#L25) · [3](南昌市国有企业法定代表人任期经济责任审计条例.lean#L39) · [4](南昌市国有企业法定代表人任期经济责任审计条例.lean#L53) · [5](南昌市国有企业法定代表人任期经济责任审计条例.lean#L67) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [7](南昌市国有企业法定代表人任期经济责任审计条例.lean#L83) · [第 8 条 · 阶段义务](条文补录501.lean#L80) · [9](南昌市国有企业法定代表人任期经济责任审计条例.lean#L97) · [10](南昌市国有企业法定代表人任期经济责任审计条例.lean#L112) · [11](南昌市国有企业法定代表人任期经济责任审计条例.lean#L126) · [第 12 条 · 义务](行为规范001.lean#L103) · [13](南昌市国有企业法定代表人任期经济责任审计条例.lean#L143) · [14](南昌市国有企业法定代表人任期经济责任审计条例.lean#L164) · [15](南昌市国有企业法定代表人任期经济责任审计条例.lean#L179) · [16](南昌市国有企业法定代表人任期经济责任审计条例.lean#L194) · [17](南昌市国有企业法定代表人任期经济责任审计条例.lean#L215) · [18](南昌市国有企业法定代表人任期经济责任审计条例.lean#L229) · [19](南昌市国有企业法定代表人任期经济责任审计条例.lean#L243) · [20](南昌市国有企业法定代表人任期经济责任审计条例.lean#L258) · [21](南昌市国有企业法定代表人任期经济责任审计条例.lean#L274) · [22](南昌市国有企业法定代表人任期经济责任审计条例.lean#L289) · [23](南昌市国有企业法定代表人任期经济责任审计条例.lean#L305) · [24](南昌市国有企业法定代表人任期经济责任审计条例.lean#L319) · [25](南昌市国有企业法定代表人任期经济责任审计条例.lean#L333) · [26](南昌市国有企业法定代表人任期经济责任审计条例.lean#L348) · [27](南昌市国有企业法定代表人任期经济责任审计条例.lean#L362) · [28](南昌市国有企业法定代表人任期经济责任审计条例.lean#L377) · [29](南昌市国有企业法定代表人任期经济责任审计条例.lean#L391) · [30](南昌市国有企业法定代表人任期经济责任审计条例.lean#L405) · [31](南昌市国有企业法定代表人任期经济责任审计条例.lean#L419) · [32](南昌市国有企业法定代表人任期经济责任审计条例.lean#L433) |
+| [南昌市城乡建设档案管理条例](原文/南昌市城乡建设档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b0169498714a3) | 27 | [1](南昌市城乡建设档案管理条例.lean#L11) · [2](南昌市城乡建设档案管理条例.lean#L25) · [3](南昌市城乡建设档案管理条例.lean#L40) · [4](南昌市城乡建设档案管理条例.lean#L54) · [5](南昌市城乡建设档案管理条例.lean#L69) · [6](南昌市城乡建设档案管理条例.lean#L98) · [7](南昌市城乡建设档案管理条例.lean#L115) · [第 8 条 · 并列义务](条文补录401.lean#L106) · [9](南昌市城乡建设档案管理条例.lean#L129) · [10](南昌市城乡建设档案管理条例.lean#L143) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 12 条 · 条件义务](条文补录401.lean#L119) · [13](南昌市城乡建设档案管理条例.lean#L163) · [14](南昌市城乡建设档案管理条例.lean#L177) · [15](南昌市城乡建设档案管理条例.lean#L192) · [16](南昌市城乡建设档案管理条例.lean#L207) · [17](南昌市城乡建设档案管理条例.lean#L222) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [19](南昌市城乡建设档案管理条例.lean#L237) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [22](南昌市城乡建设档案管理条例.lean#L251) · [23](南昌市城乡建设档案管理条例.lean#L266) · [第 24 条 · 罚款区间](数值规则.lean#L131) · [25](南昌市城乡建设档案管理条例.lean#L280) · [第 26 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [27](南昌市城乡建设档案管理条例.lean#L297) |
 | [南昌市森林公园管理条例](原文/南昌市森林公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a796d5b74) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L101) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L138) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L659) · [第 4 条 · 机构身份与职责记录](条文补录14840.lean#L424) · [5](南昌市森林公园管理条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L181) · [第 7 条 · 明列依据与办理记录核对](条文补录14802.lean#L41) · [第 9 条 · 义务](行为规范001.lean#L185) · [第 10 条 · 适用语境与履行义务](条文补录15003.lean#L11) · [第 11 条 · 工作措施与目标分列核对](条文补录14845.lean#L50) · [第 12 条 · 义务](行为规范001.lean#L189) · [第 13 条 · 义务](行为规范001.lean#L193) · [第 14 条 · 义务](行为规范001.lean#L197) · [第 15 条 · 同句分段核对禁止与义务](条文补录14843.lean#L246) · [第 16 条 · 主语或事项与履行记录](条文补录14821.lean#L264) · [第 17 条 · 义务](行为规范001.lean#L201) · [18](南昌市森林公园管理条例.lean#L28) · [第 19 条 · 主语或事项与履行记录](条文补录14821.lean#L282) · [第 20 条 · 义务中的两项关联记录](条文补录14828.lean#L46) · [第 23 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L155) · [第 25 条 · 处罚条件及认定核对](条文补录14814.lean#L335) · [第 26 条 · 处分对象及认定核对](条文补录14814.lean#L353) · [第 27 条 · 施行日](条文补录14202.lean#L486) |
-| [南昌市滕王阁名胜区保护条例](原文/南昌市滕王阁名胜区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876b022349d) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L137) · [第 3 条 · 适用语境与履行义务](条文补录14860.lean#L946) · [5](南昌市滕王阁名胜区保护条例.lean#L11) · [第 6 条 · 限定方式与履行义务](条文补录14860.lean#L963) · [7](南昌市滕王阁名胜区保护条例.lean#L28) · [第 8 条 · 义务](行为规范001.lean#L223) · [第 9 条 · 同一义务下的连续要求记录](条文补录14803.lean#L45) · [第 11 条 · 义务](行为规范001.lean#L227) · [第 12 条 · 义务和禁令分句分别核对](条文补录14861.lean#L76) · [第 13 条 · 限定方式与履行义务](条文补录14860.lean#L980) · [第 14 条 · 征求职责核对](条文补录2801.lean#L351) · [第 15 条 · 单项禁止记录核对](条文补录14809.lean#L52) · [第 16 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L72) · [第 19 条 · 处罚条件及认定核对](条文补录14814.lean#L497) · [第 21 条 · 追责前提及认定核对](条文补录14814.lean#L515) · [第 22 条 · 条件许可行为](条文补录14844.lean#L25) · [第 23 条 · 指定主体实际经办的核对](条文补录14837.lean#L452) · [第 24 条 · 施行日](条文补录14202.lean#L542) |
+| [南昌市滕王阁名胜区保护条例](原文/南昌市滕王阁名胜区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876b022349d) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L137) · [第 3 条 · 适用语境与履行义务](条文补录14860.lean#L946) · [5](南昌市滕王阁名胜区保护条例.lean#L11) · [第 6 条 · 限定方式与履行义务](条文补录14860.lean#L963) · [7](南昌市滕王阁名胜区保护条例.lean#L28) · [第 8 条 · 义务](行为规范001.lean#L223) · [第 9 条 · 同一义务下的连续要求记录](条文补录14803.lean#L45) · [第 10 条 · 单独分句中的禁止行为](条文补录16401.lean#L263) · [第 11 条 · 义务](行为规范001.lean#L227) · [第 12 条 · 义务和禁令分句分别核对](条文补录14861.lean#L76) · [第 13 条 · 限定方式与履行义务](条文补录14860.lean#L980) · [第 14 条 · 征求职责核对](条文补录2801.lean#L351) · [第 15 条 · 单项禁止记录核对](条文补录14809.lean#L52) · [第 16 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L72) · [第 19 条 · 处罚条件及认定核对](条文补录14814.lean#L497) · [第 21 条 · 追责前提及认定核对](条文补录14814.lean#L515) · [第 22 条 · 条件许可行为](条文补录14844.lean#L25) · [第 23 条 · 指定主体实际经办的核对](条文补录14837.lean#L452) · [第 24 条 · 施行日](条文补录14202.lean#L542) |
 | [南昌市电梯安全管理条例](原文/南昌市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197a60ec7604076) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L249) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 4 条 · 直接负责事项](条文补录801.lean#L431) · [第 5 条 · 义务](行为规范002.lean#L12) · [第 6 条 · 加强工作](条文补录1701.lean#L272) · [第 7 条 · 义务](行为规范002.lean#L16) · [第 8 条 · 鼓励事项](条文补录1501.lean#L334) · [第 9 条 · 条件义务](条文补录401.lean#L691) · [第 10 条 · 义务](行为规范002.lean#L20) · [第 11 条 · 义务](行为规范002.lean#L24) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L947) · [第 13 条 · 事后履责分支核对](条文补录3701.lean#L208) · [第 14 条 · 义务](行为规范002.lean#L28) · [第 15 条 · 日数余量](条文补录001.lean#L2357) · [第 16 条 · 清单义务适用](条文补录2001.lean#L139) · [第 17 条 · 义务](行为规范002.lean#L32) · [第 18 条 · 并列原则核对](条文补录1401.lean#L403) · [第 19 条 · 义务](行为规范002.lean#L36) · [第 20 条 · 分项禁止](条文补录301.lean#L594) · [第 21 条 · 工作日数余量](条文补录001.lean#L2371) · [第 22 条 · 分项义务](条文补录301.lean#L623) · [第 23 条 · 鼓励事项](条文补录1501.lean#L348) · [第 24 条 · 义务](行为规范002.lean#L40) · [第 25 条 · 分项义务](条文补录301.lean#L644) · [第 26 条 · 任一情形](条文补录001.lean#L2384) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L965) · [第 30 条 · 义务](行为规范002.lean#L44) · [31](南昌市电梯安全管理条例.lean#L16) · [第 32 条 · 日数余量](条文补录001.lean#L2401) · [第 33 条 · 分项义务](条文补录301.lean#L667) · [第 34 条 · 并列两项任务](条文补录1101.lean#L533) · [第 36 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 37 条 · 立即办理](条文补录1201.lean#L494) · [第 38 条 · 义务](行为规范002.lean#L48) · [第 39 条 · 条件许可行为](条文补录901.lean#L233) · [第 40 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 41 条 · 罚款区间](条文补录001.lean#L2414) · [第 42 条 · 罚款区间](条文补录001.lean#L2427) · [第 43 条 · 罚款区间](条文补录001.lean#L2440) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 46 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L233) · [第 47 条 · 施行日](条文补录001.lean#L2453) |
 | [南昌市人民代表大会常务委员会规范性文件备案审查规定](原文/南昌市人民代表大会常务委员会规范性文件备案审查规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a44afd4e361d3) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L12) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 5 条 · 日数余量](条文补录001.lean#L100) · [第 6 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L348) · [第 8 条 · 工作日数余量](条文补录001.lean#L115) · [第 9 条 · 工作日数余量](条文补录001.lean#L130) · [第 10 条 · 期限余量](数值规则.lean#L24) · [第 11 条 · 列举情形之一](条文补录301.lean#L14) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 13 条 · 日数余量](条文补录001.lean#L148) · [第 14 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 15 条 · 任一情形](条文补录001.lean#L162) · [第 16 条 · 工作日数余量](条文补录001.lean#L180) · [第 17 条 · 义务](行为规范001.lean#L352) · [第 18 条 · 义务](行为规范001.lean#L356) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L360) · [第 21 条 · 义务](行为规范001.lean#L364) · [第 22 条 · 施行日](条文补录001.lean#L193) |
-| [南昌市人民代表大会常务委员会议事规则](原文/南昌市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876abe03498) | 48 | [第 3 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 4 条 · 过半数](条文补录101.lean#L56) · [第 5 条 · 决定审批主体](条文补录2201.lean#L25) · [第 6 条 · 并列行为核对](条文补录2301.lean#L12) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 8 条 · 阶段义务](条文补录501.lean#L28) · [第 9 条 · 条件许可行为](条文补录901.lean#L25) · [第 10 条 · 主体许可行为](条文补录901.lean#L38) · [第 11 条 · 分句条件义务](条文补录601.lean#L27) · [第 12 条 · 主体许可行为](条文补录901.lean#L51) · [第 13 条 · 可选委托记录](条文补录9901.lean#L12) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 15 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 16 条 · 并列行为核对](条文补录2301.lean#L26) · [第 17 条 · 办理场合与履行记录](条文补录10701.lean#L30) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 19 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 20 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 21 条 · 决定审批主体](条文补录2201.lean#L38) · [第 22 条 · 暂缓表决记录](条文补录9901.lean#L31) · [第 23 条 · 议程及表决前阶段核对](条文补录5101.lean#L12) · [第 25 条 · 办理场合与履行记录](条文补录10701.lean#L48) · [第 26 条 · 并列行为核对](条文补录2301.lean#L40) · [第 27 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 29 条 · 报告报送要求](条文补录2401.lean#L11) · [第 30 条 · 日数余量](条文补录001.lean#L206) · [第 32 条 · 当时履责分支核对](条文补录3701.lean#L26) · [第 33 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 34 条 · 行使条件与完整事项](条文补录2101.lean#L38) · [第 35 条 · 分句条件义务](条文补录601.lean#L40) · [第 36 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 38 条 · 联名路径比例下限](条文补录11001.lean#L13) · [第 39 条 · 主体许可行为](条文补录901.lean#L64) · [第 40 条 · 义务](行为规范001.lean#L371) · [第 42 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 43 条 · 决定审批主体](条文补录2201.lean#L51) · [第 44 条 · 决定审批主体](条文补录2201.lean#L64) · [第 46 条 · 过半数](条文补录101.lean#L70) · [第 47 条 · 期限余量](数值规则.lean#L37) · [第 48 条 · 施行日](条文补录14202.lean#L28) |
 | [南昌市低碳发展促进条例](原文/南昌市低碳发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017452bd8863109a) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L36) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L378) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 加强工作](条文补录1701.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L382) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 10 条 · 义务](行为规范001.lean#L386) · [第 11 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 13 条 · 义务](行为规范001.lean#L390) · [第 14 条 · 义务](行为规范001.lean#L394) · [第 15 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 16 条 · 义务](行为规范001.lean#L398) · [第 17 条 · 并列义务](条文补录401.lean#L54) · [第 18 条 · 鼓励事项](条文补录1501.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L402) · [第 20 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 21 条 · 结合情形核对](条文补录2701.lean#L12) · [第 23 条 · 鼓励事项](条文补录1501.lean#L26) · [第 24 条 · 义务](行为规范001.lean#L406) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 26 条 · 义务](行为规范001.lean#L410) · [第 27 条 · 义务](行为规范001.lean#L414) · [第 28 条 · 比例下限](条文补录101.lean#L84) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 30 条 · 鼓励事项](条文补录1501.lean#L40) · [第 31 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 34 条 · 义务](行为规范001.lean#L418) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 36 条 · 义务](行为规范001.lean#L422) · [第 38 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 40 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 41 条 · 层级履行核对](条文补录4701.lean#L58) · [第 42 条 · 层级履行核对](条文补录4701.lean#L73) · [第 43 条 · 层级履行核对](条文补录4701.lean#L88) · [第 44 条 · 主体许可行为](条文补录901.lean#L90) · [第 45 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 46 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 47 条 · 鼓励事项](条文补录1501.lean#L54) · [第 48 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 49 条 · 义务](行为规范001.lean#L426) · [第 50 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 51 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 52 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 53 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 54 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 55 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 56 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 57 条 · 罚款区间](条文补录001.lean#L221) · [第 58 条 · 罚款区间](数值规则.lean#L51) · [第 59 条 · 罚款区间](条文补录001.lean#L234) · [第 61 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 62 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 63 条 · 施行日](条文补录14202.lean#L90) |
 | [南昌市住房公积金管理条例](原文/南昌市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128155b025615) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L52) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 公示公开要求](条文补录2401.lean#L24) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L433) · [第 8 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 10 条 · 日数余量](条文补录001.lean#L247) · [第 11 条 · 日数余量](条文补录001.lean#L262) · [第 12 条 · 并列公开核对](条文补录2301.lean#L54) · [第 13 条 · 期限余量](数值规则.lean#L64) · [第 14 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 15 条 · 日数余量](条文补录001.lean#L276) · [第 16 条 · 日数余量](条文补录001.lean#L291) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 18 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 19 条 · 登记备案要求](条文补录2401.lean#L37) · [第 20 条 · 逐年办理](条文补录1201.lean#L39) · [第 21 条 · 任一情形](条文补录001.lean#L305) · [第 22 条 · 列举情形之一](条文补录301.lean#L68) · [第 23 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 24 条 · 日数余量](条文补录001.lean#L321) · [第 25 条 · 条件许可行为](条文补录901.lean#L103) · [第 26 条 · 全部条件](条文补录001.lean#L336) · [第 27 条 · 全部条件](条文补录001.lean#L355) · [第 28 条 · 工作日数余量](条文补录001.lean#L371) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 32 条 · 义务](行为规范001.lean#L437) · [第 33 条 · 义务](行为规范001.lean#L441) · [第 34 条 · 阶段义务](条文补录501.lean#L41) · [第 35 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 36 条 · 可选行为记录](条文补录9901.lean#L50) · [第 37 条 · 条件许可行为](条文补录901.lean#L116) · [第 38 条 · 日数余量](条文补录001.lean#L386) · [第 40 条 · 日数余量](条文补录001.lean#L401) · [第 41 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 42 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 43 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 44 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 45 条 · 可选参照与事项核对](条文补录8501.lean#L39) · [第 46 条 · 施行日](条文补录14202.lean#L104) |
-| [南昌市促进发展新型墙体材料条例](原文/南昌市促进发展新型墙体材料条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017451c976860fa5) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 地域和事项](条文补录301.lean#L92) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L85) · [第 8 条 · 鼓励事项](条文补录1501.lean#L68) · [第 9 条 · 并列两项任务](条文补录1101.lean#L65) · [第 10 条 · 义务](行为规范001.lean#L89) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 12 条 · 分句条件义务](条文补录601.lean#L66) · [第 13 条 · 并列两项任务](条文补录1101.lean#L78) · [第 14 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 15 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 16 条 · 限期指令核对](条文补录2601.lean#L12) · [第 18 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 20 条 · 施行日](条文补录14202.lean#L118) |
+| [南昌市促进发展新型墙体材料条例](原文/南昌市促进发展新型墙体材料条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017451c976860fa5) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 地域和事项](条文补录301.lean#L92) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 义务](行为规范001.lean#L85) · [第 8 条 · 鼓励事项](条文补录1501.lean#L68) · [第 9 条 · 并列两项任务](条文补录1101.lean#L65) · [第 10 条 · 义务](行为规范001.lean#L89) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 12 条 · 分句条件义务](条文补录601.lean#L66) · [第 13 条 · 并列两项任务](条文补录1101.lean#L78) · [第 14 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 15 条 · 纳入或列入事项](条文补录1601.lean#L38) · [第 16 条 · 限期指令核对](条文补录2601.lean#L12) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 18 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 20 条 · 施行日](条文补录14202.lean#L118) |
 | [南昌市公园条例](原文/南昌市公园条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d017452f535d41104) | 33 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 公告发布主体](条文补录2201.lean#L90) · [第 3 条 · 职责分工事项](条文补录801.lean#L56) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 7 条 · 义务](行为规范001.lean#L448) · [第 8 条 · 规划方案核对](条文补录1401.lean#L26) · [第 9 条 · 规定要求核对](条文补录1401.lean#L39) · [第 10 条 · 义务](行为规范001.lean#L452) · [第 11 条 · 普遍禁止](条文补录701.lean#L14) · [第 12 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 13 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 14 条 · 禁止](行为规范001.lean#L456) · [第 15 条 · 加强工作](条文补录1701.lean#L25) · [第 16 条 · 义务](行为规范001.lean#L460) · [第 17 条 · 义务](行为规范001.lean#L464) · [第 18 条 · 义务](行为规范001.lean#L468) · [第 19 条 · 义务](行为规范001.lean#L472) · [第 20 条 · 并列依据核对](条文补录2301.lean#L68) · [第 21 条 · 加强工作](条文补录1701.lean#L38) · [第 22 条 · 提前量](条文补录101.lean#L97) · [第 23 条 · 比例下限](条文补录101.lean#L109) · [第 25 条 · 禁止行为](条文补录001.lean#L415) · [第 27 条 · 任一情形](条文补录001.lean#L439) · [第 28 条 · 罚款区间](条文补录001.lean#L455) · [第 29 条 · 罚款区间](数值规则.lean#L77) · [第 30 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 33 条 · 施行日](条文补录14202.lean#L132) |
-| [南昌市军山湖保护条例](原文/南昌市军山湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612874bd9932a7) | 39 | [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L502) · [第 6 条 · 义务](行为规范001.lean#L506) · [第 8 条 · 直接负责事项](条文补录801.lean#L71) · [第 9 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 10 条 · 义务](行为规范001.lean#L510) · [第 11 条 · 义务](行为规范001.lean#L514) · [第 12 条 · 规划方案核对](条文补录1401.lean#L52) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 14 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 17 条 · 指导职责核对](条文补录2801.lean#L26) · [第 18 条 · 禁止行为](条文补录001.lean#L604) · [第 19 条 · 禁止行为](条文补录001.lean#L623) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 24 条 · 义务](行为规范001.lean#L518) · [第 25 条 · 鼓励事项](条文补录1501.lean#L96) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 27 条 · 并列两项任务](条文补录1101.lean#L91) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 29 条 · 及时办理](条文补录1201.lean#L104) · [第 30 条 · 分句条件义务](条文补录601.lean#L118) · [第 31 条 · 罚款区间](数值规则.lean#L105) · [第 32 条 · 责令事项核对](条文补录2601.lean#L40) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 34 条 · 罚款区间](条文补录001.lean#L644) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 37 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 38 条 · 列举行为处分核对](条文补录3401.lean#L12) |
 | [南昌市制定地方性法规条例](原文/南昌市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281beea65d06) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L48) · [第 3 条 · 义务和禁令分句分别核对](条文补录14861.lean#L28) · [第 4 条 · 主语或事项与履行记录](条文补录14821.lean#L66) · [第 6 条 · 机构身份与应办事项记录](条文补录14840.lean#L82) · [第 7 条 · 适用语境与履行义务](条文补录14860.lean#L266) · [第 8 条 · 指定事件之后的办理记录](条文补录14824.lean#L122) · [第 9 条 · 可选行为记录](条文补录14841.lean#L31) · [第 10 条 · 同句分段核对可选行为与可选行为](条文补录14843.lean#L48) · [第 12 条 · 指定主体作出决定的核对](条文补录14837.lean#L214) · [第 13 条 · 义务中的两项关联记录](条文补录14828.lean#L12) · [第 15 条 · 主语或事项与履行记录](条文补录14821.lean#L84) · [第 16 条 · 义务和选项分句分别核对](条文补录14861.lean#L44) · [第 17 条 · 适用语境与履行义务](条文补录14860.lean#L283) · [第 18 条 · 明列经办方与办理记录](条文补录14801.lean#L132) · [第 19 条 · 联名路径人数下限](条文补录14827.lean#L64) · [第 20 条 · 前一环节结束后的事项时序](条文补录14853.lean#L12) · [第 21 条 · 主语或事项与履行记录](条文补录14821.lean#L102) · [第 22 条 · 指定主体实际经办的核对](条文补录14837.lean#L231) · [第 23 条 · 明列经办方与办理记录](条文补录14801.lean#L147) · [第 24 条 · 会议议程入口核对](条文补录14806.lean#L12) · [第 25 条 · 适用语境与选择办理](条文补录14860.lean#L300) · [第 26 条 · 议程及表决前阶段核对](条文补录14806.lean#L26) · [第 27 条 · 提请决定与决定记录](条文补录14856.lean#L30) · [第 28 条 · 交付表决与表决记录](条文补录14856.lean#L47) · [第 29 条 · 明列经办方与办理记录](条文补录14801.lean#L162) · [第 30 条 · 联名路径人数下限](条文补录14827.lean#L81) · [第 32 条 · 前一环节结束后的事项时序](条文补录14853.lean#L30) · [第 33 条 · 办理事项与权限核对](条文补录14834.lean#L12) · [第 34 条 · 前一环节结束后的事项时序](条文补录14853.lean#L48) · [第 35 条 · 暂缓表决记录](条文补录14841.lean#L50) · [第 36 条 · 适用语境与履行义务](条文补录14860.lean#L317) · [第 37 条 · 适用语境与履行义务](条文补录14860.lean#L334) · [第 38 条 · 指定主体实际经办的核对](条文补录14837.lean#L248) · [第 39 条 · 条件义务](条文补录401.lean#L67) · [第 40 条 · 适用语境与履行义务](条文补录14860.lean#L351) · [第 41 条 · 听取职责核对](条文补录2801.lean#L52) · [第 42 条 · 可选行为记录](条文补录14841.lean#L69) · [第 43 条 · 适用语境与履行义务](条文补录14860.lean#L368) · [第 44 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 45 条 · 会议议程入口核对](条文补录14806.lean#L40) · [第 46 条 · 指定事件之后的办理记录](条文补录14824.lean#L138) · [第 47 条 · 联名路径人数下限](条文补录14827.lean#L98) · [第 48 条 · 适用语境与选择办理](条文补录14860.lean#L385) · [第 50 条 · 指定事件之后的办理记录](条文补录14824.lean#L154) · [第 51 条 · 指定事件之后的办理记录](条文补录14824.lean#L170) · [第 52 条 · 指定事件之后的办理记录](条文补录14824.lean#L186) · [第 53 条 · 指定主体实际经办的核对](条文补录14837.lean#L265) · [第 54 条 · 机构身份与可选事项记录](条文补录14840.lean#L100) · [第 55 条 · 指定事件之后的办理记录](条文补录14824.lean#L202) · [第 56 条 · 明列经办方与办理记录](条文补录14801.lean#L177) · [第 58 条 · 完整前件与应办分支](条文补录14813.lean#L62) · [第 59 条 · 单项禁止记录核对](条文补录14809.lean#L12) · [第 60 条 · 机构身份与可选事项记录](条文补录14840.lean#L118) · [第 62 条 · 适用语境与履行义务](条文补录14860.lean#L402) · [第 63 条 · 适用语境与行使权利](条文补录14860.lean#L419) · [第 65 条 · 完整前件与应办分支](条文补录14813.lean#L79) · [第 66 条 · 完整前件与应办分支](条文补录14813.lean#L96) · [第 67 条 · 义务](行为规范001.lean#L96) · [第 68 条 · 适用语境与履行义务](条文补录14860.lean#L436) · [第 69 条 · 施行日](条文补录14401.lean#L14) |
-| [南昌市历史文化名城保护条例](原文/南昌市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010162f61ace3125b8) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L130) · [第 3 条 · 并列原则核对](条文补录1401.lean#L65) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 6 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 8 条 · 鼓励事项](条文补录1501.lean#L110) · [第 9 条 · 加强工作](条文补录1701.lean#L51) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 11 条 · 及时办理](条文补录1201.lean#L117) · [第 13 条 · 按项核对择一事由](条文补录9301.lean#L29) · [第 14 条 · 义务](行为规范001.lean#L525) · [第 15 条 · 条件义务](条文补录401.lean#L80) · [第 16 条 · 义务](行为规范001.lean#L529) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 19 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 21 条 · 清单义务适用](条文补录2001.lean#L27) · [第 22 条 · 并列时效核对](条文补录2301.lean#L82) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 25 条 · 擅自行为限制](条文补录1301.lean#L156) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 27 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 29 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 30 条 · 义务中的两个备选分支](条文补录11801.lean#L12) · [第 32 条 · 条件义务](条文补录401.lean#L93) · [第 33 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 34 条 · 普遍禁止](条文补录701.lean#L53) · [第 35 条 · 阶段义务](条文补录501.lean#L67) · [第 36 条 · 规划方案核对](条文补录1401.lean#L78) · [第 37 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 38 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 39 条 · 法律法规转致](条文补录1001.lean#L78) · [第 40 条 · 罚款区间](条文补录001.lean#L657) · [第 41 条 · 罚款区间](数值规则.lean#L118) · [第 42 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 43 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 44 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 45 条 · 施行日](条文补录001.lean#L671) |
-| [南昌市国有企业法定代表人任期经济责任审计条例](原文/南昌市国有企业法定代表人任期经济责任审计条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128094dc14b36) | 32 | [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 8 条 · 阶段义务](条文补录501.lean#L80) · [第 12 条 · 义务](行为规范001.lean#L103) |
+| [南昌市历史文化名城保护条例](原文/南昌市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010162f61ace3125b8) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L130) · [第 3 条 · 并列原则核对](条文补录1401.lean#L65) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 6 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 8 条 · 鼓励事项](条文补录1501.lean#L110) · [第 9 条 · 加强工作](条文补录1701.lean#L51) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 11 条 · 及时办理](条文补录1201.lean#L117) · [第 12 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 13 条 · 按项核对择一事由](条文补录9301.lean#L29) · [第 14 条 · 义务](行为规范001.lean#L525) · [第 15 条 · 条件义务](条文补录401.lean#L80) · [第 16 条 · 义务](行为规范001.lean#L529) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 18 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 19 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 21 条 · 清单义务适用](条文补录2001.lean#L27) · [第 22 条 · 并列时效核对](条文补录2301.lean#L82) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 25 条 · 擅自行为限制](条文补录1301.lean#L156) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 27 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 28 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 29 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 30 条 · 义务中的两个备选分支](条文补录11801.lean#L12) · [第 32 条 · 条件义务](条文补录401.lean#L93) · [第 33 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 34 条 · 普遍禁止](条文补录701.lean#L53) · [第 35 条 · 阶段义务](条文补录501.lean#L67) · [第 36 条 · 规划方案核对](条文补录1401.lean#L78) · [第 37 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 38 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 39 条 · 法律法规转致](条文补录1001.lean#L78) · [第 40 条 · 罚款区间](条文补录001.lean#L657) · [第 41 条 · 罚款区间](数值规则.lean#L118) · [第 42 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 43 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 44 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 45 条 · 施行日](条文补录001.lean#L671) |
 | [南昌市国民经济和社会发展计划审查监督条例](原文/南昌市国民经济和社会发展计划审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281853a15907) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 直接负责事项](条文补录801.lean#L86) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 6 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 7 条 · 邀请职责核对](条文补录2801.lean#L65) · [第 8 条 · 义务](行为规范001.lean#L110) · [第 9 条 · 听取职责核对](条文补录2801.lean#L78) · [第 10 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 11 条 · 义务](行为规范001.lean#L114) · [第 12 条 · 层级履行核对](条文补录4701.lean#L118) · [第 13 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 14 条 · 义务](行为规范001.lean#L118) · [第 15 条 · 义务](行为规范001.lean#L122) · [第 16 条 · 组织实施主体](条文补录2201.lean#L116) · [第 17 条 · 可选申请及提议](条文补录3101.lean#L40) · [第 18 条 · 报告报送要求](条文补录2401.lean#L50) · [第 19 条 · 阶段义务](条文补录501.lean#L93) · [第 20 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 21 条 · 义务](行为规范001.lean#L126) · [第 22 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 23 条 · 施行日](条文补录14202.lean#L160) |
-| [南昌市城乡建设档案管理条例](原文/南昌市城乡建设档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b0169498714a3) | 27 | [第 8 条 · 并列义务](条文补录401.lean#L106) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 12 条 · 条件义务](条文补录401.lean#L119) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 24 条 · 罚款区间](数值规则.lean#L131) · [第 26 条 · 明列事项的承办核对](条文补录10601.lean#L12) |
 | [南昌市城乡规划管理规定](原文/南昌市城乡规划管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817503457e4) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 规定要求核对](条文补录1401.lean#L91) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 各级职责](条文补录701.lean#L66) · [第 5 条 · 分句条件义务](条文补录601.lean#L144) · [第 6 条 · 义务](行为规范001.lean#L536) · [第 7 条 · 义务](行为规范001.lean#L540) · [第 8 条 · 规划方案核对](条文补录1401.lean#L117) · [第 9 条 · 条件义务](条文补录401.lean#L132) · [第 10 条 · 符合要求核对](条文补录3801.lean#L40) · [第 11 条 · 工作日数余量](条文补录001.lean#L684) · [第 12 条 · 工作日数余量](条文补录001.lean#L698) · [第 13 条 · 分句条件义务](条文补录601.lean#L157) · [第 14 条 · 期限余量](数值规则.lean#L144) · [第 15 条 · 条件禁止](条文补录401.lean#L145) · [第 16 条 · 数量下限](条文补录101.lean#L154) · [第 17 条 · 公告发布主体](条文补录2201.lean#L129) · [第 18 条 · 分句条件义务](条文补录601.lean#L170) · [第 19 条 · 日数余量](条文补录001.lean#L712) · [第 20 条 · 工作日数余量](条文补录001.lean#L726) · [第 21 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 23 条 · 同句分段核对义务与禁止](条文补录13001.lean#L12) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 26 条 · 数量上限](条文补录101.lean#L172) · [第 27 条 · 条件义务](条文补录401.lean#L158) · [第 28 条 · 分句条件义务](条文补录601.lean#L183) · [第 29 条 · 工作日数余量](条文补录001.lean#L744) · [第 30 条 · 工作日数余量](条文补录001.lean#L758) · [第 31 条 · 加强工作](条文补录1701.lean#L64) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 33 条 · 义务与禁止](条文补录601.lean#L196) · [第 34 条 · 阶段义务](条文补录501.lean#L106) · [第 35 条 · 条件义务](条文补录401.lean#L171) · [第 36 条 · 分句条件义务](条文补录601.lean#L209) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 39 条 · 责令事项核对](条文补录2601.lean#L54) · [第 40 条 · 责令事项核对](条文补录2601.lean#L68) · [第 41 条 · 数量下限](条文补录101.lean#L185) · [第 42 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 43 条 · 罚款区间](条文补录001.lean#L782) · [第 44 条 · 责令事项及前提核对](条文补录13701.lean#L65) · [第 45 条 · 组织实施主体](条文补录2201.lean#L142) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 47 条 · 施行日](条文补录14202.lean#L174) |
 | [南昌市城市中小学校用地保护规定](原文/南昌市城市中小学校用地保护规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744df6dce50d5c) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 3 条 · 直接负责事项](条文补录801.lean#L116) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 5 条 · 义务](行为规范001.lean#L547) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L222) · [第 8 条 · 禁止](行为规范001.lean#L551) · [第 9 条 · 普遍禁止](条文补录701.lean#L79) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 13 条 · 任一情形](条文补录001.lean#L795) · [第 14 条 · 会同机构与办理环节](条文补录7501.lean#L41) · [第 15 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 17 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 18 条 · 依法履行事项核对](条文补录5501.lean#L40) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 20 条 · 可选参照与事项核对](条文补录8501.lean#L95) · [第 21 条 · 施行日](条文补录14202.lean#L188) |
 | [南昌市城市供水和节约用水管理条例](原文/南昌市城市供水和节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128752765330e) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 职责分工事项](条文补录801.lean#L131) · [第 4 条 · 并列原则核对](条文补录1401.lean#L130) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 开展活动](条文补录1701.lean#L77) · [第 7 条 · 并列义务](条文补录401.lean#L184) · [第 8 条 · 义务](行为规范001.lean#L558) · [第 9 条 · 阶段义务](条文补录501.lean#L119) · [第 10 条 · 规定要求核对](条文补录1401.lean#L143) · [第 11 条 · 义务](行为规范001.lean#L562) · [第 12 条 · 条件禁止](条文补录401.lean#L197) · [第 13 条 · 分句条件禁止](条文补录601.lean#L235) · [第 14 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 15 条 · 办理管理主体](条文补录2201.lean#L155) · [第 16 条 · 分句条件义务](条文补录601.lean#L248) · [第 17 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 20 条 · 禁止](行为规范001.lean#L566) · [第 21 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 22 条 · 义务](行为规范001.lean#L570) · [第 23 条 · 义务](行为规范001.lean#L574) · [第 24 条 · 条件义务](条文补录401.lean#L210) · [第 25 条 · 义务](行为规范001.lean#L578) · [第 26 条 · 义务](行为规范001.lean#L582) · [第 27 条 · 组织实施主体](条文补录2201.lean#L168) · [第 28 条 · 期限余量](数值规则.lean#L158) · [第 29 条 · 加强工作](条文补录1701.lean#L90) · [第 30 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 31 条 · 日数余量](条文补录001.lean#L811) · [第 32 条 · 禁止行为](条文补录001.lean#L825) · [第 33 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 35 条 · 并列行为核对](条文补录2301.lean#L96) · [第 36 条 · 义务](行为规范001.lean#L586) · [第 37 条 · 义务](行为规范001.lean#L590) · [第 38 条 · 擅自行为限制](条文补录1301.lean#L247) · [第 39 条 · 义务](行为规范001.lean#L594) · [第 40 条 · 条件义务](条文补录401.lean#L223) · [第 41 条 · 条件义务](条文补录401.lean#L236) · [第 42 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 43 条 · 工作日数余量](条文补录001.lean#L843) · [第 44 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 45 条 · 条件义务](条文补录401.lean#L249) · [第 46 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 47 条 · 并列两项任务](条文补录1101.lean#L104) · [第 48 条 · 按项核对政策支持](条文补录9301.lean#L63) · [第 49 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 50 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 51 条 · 罚款区间](条文补录001.lean#L861) · [第 52 条 · 罚款区间](条文补录001.lean#L874) · [第 53 条 · 罚款区间](条文补录001.lean#L890) · [第 54 条 · 任一情形](条文补录001.lean#L909) · [第 55 条 · 罚款区间](条文补录001.lean#L930) · [第 56 条 · 罚款区间](条文补录001.lean#L943) · [第 57 条 · 适用语境与选择办理](条文补录14601.lean#L11) · [第 58 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 59 条 · 处罚条件及认定核对](条文补录13701.lean#L83) · [第 60 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 61 条 · 施行日](条文补录14202.lean#L205) |
-| [南昌市城市公共汽车电车客运管理条例](原文/南昌市城市公共汽车电车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287acadc3749) | 46 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L29) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L66) · [第 3 条 · 适用语境与履行义务](条文补录14860.lean#L453) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 5 条 · 适用语境与履行义务](条文补录14860.lean#L470) · [第 6 条 · 义务](行为规范001.lean#L601) · [第 7 条 · 义务](行为规范001.lean#L605) · [第 8 条 · 同句分段核对义务与禁止](条文补录14843.lean#L66) · [第 9 条 · 阶段义务](条文补录501.lean#L132) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 11 条 · 主语或事项与履行记录](条文补录14821.lean#L120) · [第 12 条 · 主语或事项与履行记录](条文补录14821.lean#L138) · [第 13 条 · 义务](行为规范001.lean#L609) · [第 14 条 · 指定主体实际经办的核对](条文补录14837.lean#L282) · [第 15 条 · 机构身份与可选事项记录](条文补录14840.lean#L136) · [第 17 条 · 明列经办方与办理记录](条文补录14801.lean#L192) · [第 18 条 · 完整前件与禁止分支](条文补录14813.lean#L113) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 20 条 · 完整前件与应办分支](条文补录14813.lean#L130) · [第 21 条 · 完整前件与应办分支](条文补录14813.lean#L147) · [第 23 条 · 正向行为及其限定核对](条文补录14851.lean#L28) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 26 条 · 适用语境与履行义务](条文补录14860.lean#L487) · [第 27 条 · 适用语境与禁止行为](条文补录14860.lean#L504) · [第 28 条 · 适用语境与履行义务](条文补录14860.lean#L521) · [第 29 条 · 前件合读与选择办理](条文补录15301.lean#L119) · [第 31 条 · 单位及个人监督权核对](条文补录14857.lean#L11) · [第 32 条 · 正向行为及其限定核对](条文补录14851.lean#L44) · [第 33 条 · 义务](行为规范001.lean#L613) · [第 34 条 · 禁止](行为规范001.lean#L617) · [第 35 条 · 并列主体义务核对](条文补录14850.lean#L11) · [第 37 条 · 罚款区间](数值规则.lean#L174) · [第 39 条 · 罚款区间](条文补录001.lean#L959) · [第 40 条 · 罚款区间](条文补录001.lean#L975) · [第 43 条 · 处罚条件及认定核对](条文补录14814.lean#L83) · [第 44 条 · 处分对象及认定核对](条文补录14814.lean#L101) · [第 45 条 · 指定主体实际经办的核对](条文补录14837.lean#L299) · [第 46 条 · 施行日](条文补录14401.lean#L31) |
-| [南昌市城市出租汽车管理条例](原文/南昌市城市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876cc4b34b9) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L47) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L84) · [第 3 条 · 直接适用与事项核对](条文补录14807.lean#L11) · [第 4 条 · 分工和事项分别核对](条文补录14819.lean#L10) · [第 5 条 · 会同办理](条文补录1201.lean#L130) · [第 6 条 · 并列措施记录核对](条文补录14848.lean#L12) · [第 11 条 · 同句分段核对义务与义务](条文补录14843.lean#L84) · [第 12 条 · 须事先取得批准](条文补录1301.lean#L273) · [第 13 条 · 指定主体实际经办的核对](条文补录14837.lean#L316) · [第 14 条 · 完整前件与应办分支](条文补录14813.lean#L164) · [第 17 条 · 适用语境与履行义务](条文补录14860.lean#L538) · [第 18 条 · 适用语境与履行义务](条文补录14860.lean#L555) · [第 19 条 · 义务中的两项关联记录](条文补录14828.lean#L29) · [第 24 条 · 可选行为记录](条文补录14841.lean#L88) · [第 25 条 · 同句分段核对义务与义务](条文补录14843.lean#L102) · [第 28 条 · 主语或事项与履行记录](条文补录14821.lean#L156) · [第 29 条 · 适用语境与禁止行为](条文补录14860.lean#L572) · [第 30 条 · 义务](行为规范001.lean#L133) · [第 31 条 · 机构身份与应办事项记录](条文补录14840.lean#L154) · [第 32 条 · 在字限定与同案行为核对](条文补录14810.lean#L26) · [第 33 条 · 完整前件与可选分支](条文补录14813.lean#L181) · [第 34 条 · 可选行为记录](条文补录14841.lean#L107) · [第 35 条 · 条件与规范方向核对](条文补录14823.lean#L41) · [第 40 条 · 条件义务](条文补录401.lean#L262) · [第 41 条 · 责令事项及前提核对](条文补录14814.lean#L119) · [第 43 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 46 条 · 处分对象及认定核对](条文补录14814.lean#L137) |
-| [南昌市城市地下管线管理条例](原文/南昌市城市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019ddd6c78ee32ef) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 3 条 · 并列原则核对](条文补录1401.lean#L156) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 8 条 · 权利行使逐份记录核对](条文补录9101.lean#L84) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 10 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 11 条 · 同句分段核对义务与义务](条文补录13001.lean#L30) · [第 12 条 · 条件义务](条文补录401.lean#L275) · [第 13 条 · 并列义务](条文补录401.lean#L288) · [第 14 条 · 条件义务](条文补录401.lean#L301) · [第 15 条 · 分句条件义务](条文补录601.lean#L274) · [第 16 条 · 义务](行为规范001.lean#L624) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L55) · [第 18 条 · 阶段义务](条文补录501.lean#L145) · [第 19 条 · 并列行为核对](条文补录2301.lean#L110) · [第 20 条 · 条件义务](条文补录401.lean#L314) · [第 22 条 · 条件禁止](条文补录401.lean#L327) · [第 23 条 · 并列行为核对](条文补录2301.lean#L124) · [第 24 条 · 条件义务](条文补录401.lean#L340) · [第 25 条 · 统筹职责核对](条文补录2801.lean#L91) · [第 26 条 · 清单义务适用](条文补录2001.lean#L41) · [第 27 条 · 事前履责分支核对](条文补录3701.lean#L68) · [第 28 条 · 事后履责分支核对](条文补录3701.lean#L82) · [第 29 条 · 并列两项任务](条文补录1101.lean#L117) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 31 条 · 义务](行为规范001.lean#L628) · [第 33 条 · 义务](行为规范001.lean#L632) · [第 34 条 · 义务](行为规范001.lean#L636) · [第 36 条 · 条件义务](条文补录401.lean#L353) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L287) · [第 38 条 · 禁止](行为规范001.lean#L640) · [第 39 条 · 义务](行为规范001.lean#L644) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 41 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 42 条 · 鼓励事项](条文补录1501.lean#L124) · [第 43 条 · 义务](行为规范001.lean#L648) · [第 44 条 · 阶段义务](条文补录501.lean#L158) · [第 45 条 · 配合职责核对](条文补录2801.lean#L104) · [第 46 条 · 条件义务](条文补录401.lean#L366) · [第 47 条 · 日数余量](条文补录001.lean#L992) · [第 48 条 · 义务](行为规范001.lean#L652) · [第 49 条 · 规定要求核对](条文补录1401.lean#L169) · [第 50 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 51 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 52 条 · 限期指令核对](条文补录2601.lean#L82) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L117) · [55](施行日期.lean#L1) |
+| [南昌市城市公共汽车电车客运管理条例](原文/南昌市城市公共汽车电车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287acadc3749) | 46 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L29) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L66) · [第 3 条 · 适用语境与履行义务](条文补录14860.lean#L453) · [第 4 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 5 条 · 适用语境与履行义务](条文补录14860.lean#L470) · [第 6 条 · 义务](行为规范001.lean#L601) · [第 7 条 · 义务](行为规范001.lean#L605) · [第 8 条 · 同句分段核对义务与禁止](条文补录14843.lean#L66) · [第 9 条 · 阶段义务](条文补录501.lean#L132) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 11 条 · 主语或事项与履行记录](条文补录14821.lean#L120) · [第 12 条 · 主语或事项与履行记录](条文补录14821.lean#L138) · [第 13 条 · 义务](行为规范001.lean#L609) · [第 14 条 · 指定主体实际经办的核对](条文补录14837.lean#L282) · [第 15 条 · 机构身份与可选事项记录](条文补录14840.lean#L136) · [第 17 条 · 明列经办方与办理记录](条文补录14801.lean#L192) · [第 18 条 · 完整前件与禁止分支](条文补录14813.lean#L113) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 20 条 · 完整前件与应办分支](条文补录14813.lean#L130) · [第 21 条 · 完整前件与应办分支](条文补录14813.lean#L147) · [第 23 条 · 正向行为及其限定核对](条文补录14851.lean#L28) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 26 条 · 适用语境与履行义务](条文补录14860.lean#L487) · [第 27 条 · 适用语境与禁止行为](条文补录14860.lean#L504) · [第 28 条 · 适用语境与履行义务](条文补录14860.lean#L521) · [第 29 条 · 前件合读与选择办理](条文补录15301.lean#L119) · [第 31 条 · 单位及个人监督权核对](条文补录14857.lean#L11) · [第 32 条 · 正向行为及其限定核对](条文补录14851.lean#L44) · [第 33 条 · 义务](行为规范001.lean#L613) · [第 34 条 · 禁止](行为规范001.lean#L617) · [第 35 条 · 并列主体义务核对](条文补录14850.lean#L11) · [第 37 条 · 罚款区间](数值规则.lean#L174) · [第 39 条 · 罚款区间](条文补录001.lean#L959) · [第 40 条 · 罚款区间](条文补录001.lean#L975) · [第 42 条 · 单独分句中的选择办理](条文补录16401.lean#L29) · [第 43 条 · 处罚条件及认定核对](条文补录14814.lean#L83) · [第 44 条 · 处分对象及认定核对](条文补录14814.lean#L101) · [第 45 条 · 指定主体实际经办的核对](条文补录14837.lean#L299) · [第 46 条 · 施行日](条文补录14401.lean#L31) |
+| [南昌市城市出租汽车管理条例](原文/南昌市城市出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612876cc4b34b9) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L47) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L84) · [第 3 条 · 直接适用与事项核对](条文补录14807.lean#L11) · [第 4 条 · 分工和事项分别核对](条文补录14819.lean#L10) · [第 5 条 · 会同办理](条文补录1201.lean#L130) · [第 6 条 · 并列措施记录核对](条文补录14848.lean#L12) · [第 11 条 · 同句分段核对义务与义务](条文补录14843.lean#L84) · [第 12 条 · 须事先取得批准](条文补录1301.lean#L273) · [第 13 条 · 指定主体实际经办的核对](条文补录14837.lean#L316) · [第 14 条 · 完整前件与应办分支](条文补录14813.lean#L164) · [第 17 条 · 适用语境与履行义务](条文补录14860.lean#L538) · [第 18 条 · 适用语境与履行义务](条文补录14860.lean#L555) · [第 19 条 · 义务中的两项关联记录](条文补录14828.lean#L29) · [第 24 条 · 可选行为记录](条文补录14841.lean#L88) · [第 25 条 · 同句分段核对义务与义务](条文补录14843.lean#L102) · [第 28 条 · 主语或事项与履行记录](条文补录14821.lean#L156) · [第 29 条 · 适用语境与禁止行为](条文补录14860.lean#L572) · [第 30 条 · 义务](行为规范001.lean#L133) · [第 31 条 · 机构身份与应办事项记录](条文补录14840.lean#L154) · [第 32 条 · 在字限定与同案行为核对](条文补录14810.lean#L26) · [第 33 条 · 完整前件与可选分支](条文补录14813.lean#L181) · [第 34 条 · 可选行为记录](条文补录14841.lean#L107) · [第 35 条 · 条件与规范方向核对](条文补录14823.lean#L41) · [第 39 条 · 单独分句中的选择办理](条文补录16401.lean#L47) · [第 40 条 · 条件义务](条文补录401.lean#L262) · [第 41 条 · 责令事项及前提核对](条文补录14814.lean#L119) · [第 42 条 · 单独分句中的选择办理](条文补录16401.lean#L65) · [第 43 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 44 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L28) · [第 46 条 · 处分对象及认定核对](条文补录14814.lean#L137) |
+| [南昌市城市地下管线管理条例](原文/南昌市城市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019ddd6c78ee32ef) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 3 条 · 并列原则核对](条文补录1401.lean#L156) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 8 条 · 权利行使逐份记录核对](条文补录9101.lean#L84) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 10 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 11 条 · 同句分段核对义务与义务](条文补录13001.lean#L30) · [第 12 条 · 条件义务](条文补录401.lean#L275) · [第 13 条 · 并列义务](条文补录401.lean#L288) · [第 14 条 · 条件义务](条文补录401.lean#L301) · [第 15 条 · 分句条件义务](条文补录601.lean#L274) · [第 16 条 · 义务](行为规范001.lean#L624) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L55) · [第 18 条 · 阶段义务](条文补录501.lean#L145) · [第 19 条 · 并列行为核对](条文补录2301.lean#L110) · [第 20 条 · 条件义务](条文补录401.lean#L314) · [第 22 条 · 条件禁止](条文补录401.lean#L327) · [第 23 条 · 并列行为核对](条文补录2301.lean#L124) · [第 24 条 · 条件义务](条文补录401.lean#L340) · [第 25 条 · 统筹职责核对](条文补录2801.lean#L91) · [第 26 条 · 清单义务适用](条文补录2001.lean#L41) · [第 27 条 · 事前履责分支核对](条文补录3701.lean#L68) · [第 28 条 · 事后履责分支核对](条文补录3701.lean#L82) · [第 29 条 · 并列两项任务](条文补录1101.lean#L117) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 31 条 · 义务](行为规范001.lean#L628) · [第 33 条 · 义务](行为规范001.lean#L632) · [第 34 条 · 义务](行为规范001.lean#L636) · [第 35 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L96) · [第 36 条 · 条件义务](条文补录401.lean#L353) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L287) · [第 38 条 · 禁止](行为规范001.lean#L640) · [第 39 条 · 义务](行为规范001.lean#L644) · [第 40 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 41 条 · 依法办理主体核对](条文补录5501.lean#L54) · [第 42 条 · 鼓励事项](条文补录1501.lean#L124) · [第 43 条 · 义务](行为规范001.lean#L648) · [第 44 条 · 阶段义务](条文补录501.lean#L158) · [第 45 条 · 配合职责核对](条文补录2801.lean#L104) · [第 46 条 · 条件义务](条文补录401.lean#L366) · [第 47 条 · 日数余量](条文补录001.lean#L992) · [第 48 条 · 义务](行为规范001.lean#L652) · [第 49 条 · 规定要求核对](条文补录1401.lean#L169) · [第 50 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 51 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 52 条 · 限期指令核对](条文补录2601.lean#L82) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L117) · [55](施行日期.lean#L1) |
 | [南昌市城市市容和环境卫生管理条例](原文/南昌市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744deaa3e00ce1) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L68) · [第 3 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 4 条 · 并列行动分别核对](条文补录6001.lean#L70) · [第 5 条 · 义务](行为规范001.lean#L659) · [第 6 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 7 条 · 义务](行为规范001.lean#L663) · [第 8 条 · 义务与禁止](条文补录601.lean#L300) · [第 9 条 · 标准规范核对](条文补录1401.lean#L182) · [第 10 条 · 条件义务](条文补录401.lean#L379) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 12 条 · 禁止](行为规范001.lean#L667) · [第 13 条 · 禁止](行为规范001.lean#L671) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 16 条 · 分句条件义务](条文补录601.lean#L313) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 18 条 · 依规办理核对](条文补录3801.lean#L82) · [第 19 条 · 指定事件之后的办理记录](条文补录14824.lean#L218) · [第 20 条 · 期限余量](数值规则.lean#L187) · [第 21 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 23 条 · 组织实施主体](条文补录2201.lean#L181) · [第 24 条 · 禁止行为与对象同案核对](条文补录7601.lean#L204) · [第 25 条 · 同案履行及禁止核对](条文补录6001.lean#L100) · [第 27 条 · 分项禁止](条文补录301.lean#L147) · [第 28 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 29 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 30 条 · 标准规范核对](条文补录1401.lean#L195) · [第 31 条 · 参加职责核对](条文补录2801.lean#L117) · [第 32 条 · 义务](行为规范001.lean#L675) · [第 33 条 · 禁止事项正反记录核对](条文补录9701.lean#L72) · [第 34 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 35 条 · 实际情况和需要核对](条文补录7401.lean#L41) · [第 36 条 · 日数余量](条文补录001.lean#L1005) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 38 条 · 罚款区间](条文补录001.lean#L1018) · [第 39 条 · 任一情形](条文补录001.lean#L1031) · [第 40 条 · 任一情形](条文补录001.lean#L1048) · [第 41 条 · 任一情形](条文补录001.lean#L1064) · [第 42 条 · 罚款区间](条文补录001.lean#L1084) · [第 43 条 · 倍数罚款](条文补录101.lean#L197) · [第 44 条 · 罚款区间](条文补录001.lean#L1098) · [第 45 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 46 条 · 处罚条件及认定核对](条文补录14814.lean#L155) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 48 条 · 追责前提及认定核对](条文补录13701.lean#L101) · [第 49 条 · 参照执行与事项核对](条文补录8501.lean#L109) · [第 50 条 · 施行日](条文补录14202.lean#L219) |
-| [南昌市城市建筑垃圾管理条例](原文/南昌市城市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281bb7065ce2) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L102) · [第 4 条 · 义务](行为规范001.lean#L682) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 12 条 · 鼓励事项](条文补录1501.lean#L138) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 14 条 · 期限余量](数值规则.lean#L200) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 17 条 · 明示并列义务同案核对](条文补录14829.lean#L11) · [第 18 条 · 分项义务](条文补录301.lean#L169) · [第 19 条 · 义务](行为规范001.lean#L686) · [第 20 条 · 立即办理](条文补录1201.lean#L156) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 22 条 · 义务](行为规范001.lean#L690) · [第 23 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 24 条 · 按项核对明列禁止](条文补录9301.lean#L97) · [第 25 条 · 分项义务](条文补录301.lean#L189) · [第 26 条 · 擅自行为限制](条文补录1301.lean#L338) · [第 28 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 29 条 · 组织活动](条文补录1701.lean#L116) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 31 条 · 义务](行为规范001.lean#L694) · [第 32 条 · 义务](行为规范001.lean#L698) · [第 33 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 34 条 · 罚款区间](条文补录001.lean#L1111) · [第 35 条 · 罚款区间](条文补录001.lean#L1124) · [第 37 条 · 任一情形](条文补录001.lean#L1137) · [第 38 条 · 罚款区间](条文补录001.lean#L1154) · [第 39 条 · 罚款区间](条文补录001.lean#L1167) · [第 40 条 · 责令事项核对](条文补录2601.lean#L96) · [第 41 条 · 罚款区间](条文补录001.lean#L1180) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 43 条 · 参照依据与可比性记录](条文补录13501.lean#L26) · [第 44 条 · 参照执行与事项核对](条文补录8501.lean#L137) · [第 45 条 · 施行日](条文补录14202.lean#L233) |
+| [南昌市城市建筑垃圾管理条例](原文/南昌市城市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281bb7065ce2) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L102) · [第 4 条 · 义务](行为规范001.lean#L682) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 12 条 · 鼓励事项](条文补录1501.lean#L138) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 14 条 · 期限余量](数值规则.lean#L200) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 17 条 · 明示并列义务同案核对](条文补录14829.lean#L11) · [第 18 条 · 分项义务](条文补录301.lean#L169) · [第 19 条 · 义务](行为规范001.lean#L686) · [第 20 条 · 立即办理](条文补录1201.lean#L156) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 22 条 · 义务](行为规范001.lean#L690) · [第 23 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 24 条 · 按项核对明列禁止](条文补录9301.lean#L97) · [第 25 条 · 分项义务](条文补录301.lean#L189) · [第 26 条 · 擅自行为限制](条文补录1301.lean#L338) · [第 28 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 29 条 · 组织活动](条文补录1701.lean#L116) · [第 30 条 · 建立与健全事项](条文补录1601.lean#L116) · [第 31 条 · 义务](行为规范001.lean#L694) · [第 32 条 · 义务](行为规范001.lean#L698) · [第 33 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 34 条 · 罚款区间](条文补录001.lean#L1111) · [第 35 条 · 罚款区间](条文补录001.lean#L1124) · [第 36 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L45) · [第 37 条 · 任一情形](条文补录001.lean#L1137) · [第 38 条 · 罚款区间](条文补录001.lean#L1154) · [第 39 条 · 罚款区间](条文补录001.lean#L1167) · [第 40 条 · 责令事项核对](条文补录2601.lean#L96) · [第 41 条 · 罚款区间](条文补录001.lean#L1180) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 43 条 · 参照依据与可比性记录](条文补录13501.lean#L26) · [第 44 条 · 参照执行与事项核对](条文补录8501.lean#L137) · [第 45 条 · 施行日](条文补录14202.lean#L233) |
 | [南昌市城市房屋租赁管理条例](原文/南昌市城市房屋租赁管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191690962063142) | 16 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L151) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 并列原则核对](条文补录1401.lean#L208) · [第 5 条 · 职责分工事项](条文补录801.lean#L176) · [第 6 条 · 任一情形](条文补录001.lean#L1193) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 8 条 · 日数余量](条文补录001.lean#L1210) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 10 条 · 期限余量](数值规则.lean#L215) · [第 11 条 · 日数余量](条文补录001.lean#L1229) · [第 12 条 · 罚款区间](条文补录001.lean#L1242) · [第 13 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 14 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 15 条 · 参照执行与事项核对](条文补录8501.lean#L165) · [第 16 条 · 施行日](条文补录14202.lean#L247) |
 | [南昌市城市水土保持条例](原文/南昌市城市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a67ac5b61) | 32 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L65) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L120) · [第 3 条 · 地域边界与适用事项比对](条文补录14859.lean#L11) · [第 4 条 · 同一义务下的连续要求记录](条文补录14803.lean#L28) · [第 5 条 · 机构身份与应办事项记录](条文补录14840.lean#L172) · [第 6 条 · 分工和明示地域核对](条文补录14819.lean#L25) · [第 7 条 · 备案报送与收件事实](条文补录14856.lean#L64) · [第 8 条 · 机构身份与应办事项记录](条文补录14840.lean#L190) · [第 9 条 · 机构身份与应办事项记录](条文补录14840.lean#L208) · [第 10 条 · 并列两项任务](条文补录1101.lean#L130) · [第 11 条 · 适用语境与履行义务](条文补录14860.lean#L589) · [第 12 条 · 转引依据与办理记录](条文补录14832.lean#L26) · [第 14 条 · 期限余量](数值规则.lean#L228) · [第 15 条 · 适用语境与履行义务](条文补录14860.lean#L606) · [第 16 条 · 适用语境与履行义务](条文补录14860.lean#L623) · [第 17 条 · 适用语境与履行义务](条文补录14860.lean#L640) · [第 18 条 · 机构身份与应办事项记录](条文补录14840.lean#L226) · [第 19 条 · 机构身份与应办事项记录](条文补录14840.lean#L244) · [第 20 条 · 两处明示条件及对应事项核对](条文补录15001.lean#L12) · [第 21 条 · 义务和义务分句分别核对](条文补录14861.lean#L60) · [第 22 条 · 义务](行为规范001.lean#L705) · [第 23 条 · 制度运行与推行核对](条文补录14833.lean#L11) · [第 24 条 · 事项发生阶段核对](条文补录14823.lean#L56) · [第 25 条 · 义务](行为规范001.lean#L709) · [第 26 条 · 责令事项及前提核对](条文补录14814.lean#L173) · [第 27 条 · 明示承办与办理环节](条文补录14808.lean#L10) · [第 28 条 · 完整前件与指定办理分支](条文补录14813.lean#L198) · [第 29 条 · 后续条件和初始情形分开核对](条文补录14812.lean#L30) · [第 30 条 · 处分对象及认定核对](条文补录14814.lean#L191) · [第 31 条 · 处分对象及认定核对](条文补录14814.lean#L209) · [第 32 条 · 施行日](条文补录14202.lean#L264) |
 | [南昌市城市管理条例](原文/南昌市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280935c84b1e) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 4 条 · 加强工作](条文补录1701.lean#L129) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 6 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 7 条 · 主体许可行为](条文补录901.lean#L142) · [第 8 条 · 职责分工事项](条文补录801.lean#L191) · [第 9 条 · 清单义务适用](条文补录2001.lean#L55) · [第 10 条 · 清单义务适用](条文补录2001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L716) · [第 12 条 · 层级履行核对](条文补录4701.lean#L133) · [第 13 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 16 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 17 条 · 属地管辖及办理职责核对](条文补录8401.lean#L26) · [第 20 条 · 规定要求核对](条文补录1401.lean#L221) · [第 21 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L30) · [第 22 条 · 义务](行为规范001.lean#L720) · [第 23 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 24 条 · 分句条件义务](条文补录601.lean#L339) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 26 条 · 标准规范核对](条文补录1401.lean#L234) · [第 27 条 · 义务与禁止](条文补录601.lean#L352) · [第 28 条 · 义务](行为规范001.lean#L724) · [第 29 条 · 分句条件义务](条文补录601.lean#L365) · [第 30 条 · 分句条件禁止](条文补录601.lean#L378) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 33 条 · 擅自行为限制](条文补录1301.lean#L377) · [第 34 条 · 适用语境与禁止行为](条文补录14860.lean#L657) · [第 35 条 · 制定编制主体](条文补录2201.lean#L194) · [第 36 条 · 加强工作](条文补录1701.lean#L142) · [第 37 条 · 义务](行为规范001.lean#L728) · [第 38 条 · 并列两项任务](条文补录1101.lean#L143) · [第 39 条 · 当时履责分支核对](条文补录3701.lean#L110) · [第 40 条 · 条件下的义务与禁止](条文补录601.lean#L391) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 44 条 · 并列五项任务](条文补录1101.lean#L156) · [第 45 条 · 层级履行核对](条文补录4701.lean#L148) · [第 46 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 47 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 48 条 · 组织职责核对](条文补录2801.lean#L130) · [第 49 条 · 及时办理](条文补录1201.lean#L169) · [第 50 条 · 义务](行为规范001.lean#L732) · [第 51 条 · 期限余量](数值规则.lean#L243) · [第 52 条 · 义务](行为规范001.lean#L736) · [第 53 条 · 义务](行为规范001.lean#L740) · [第 54 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 55 条 · 制定编制主体](条文补录2201.lean#L207) · [第 56 条 · 处罚条件及认定核对](条文补录13701.lean#L137) · [第 57 条 · 罚款区间](条文补录001.lean#L1255) · [第 58 条 · 罚款区间](条文补录001.lean#L1268) · [第 59 条 · 罚款区间](条文补录001.lean#L1281) · [第 60 条 · 罚款区间](条文补录001.lean#L1294) · [第 61 条 · 罚款区间](条文补录001.lean#L1307) · [第 62 条 · 任一情形](条文补录001.lean#L1320) · [第 63 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 64 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 65 条 · 任一情形](条文补录001.lean#L1335) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 67 条 · 列举行为处分核对](条文补录3401.lean#L26) · [第 68 条 · 参照执行与事项核对](条文补录8501.lean#L179) · [第 69 条 · 施行日](条文补录14202.lean#L278) |
-| [南昌市城市绿化管理规定](原文/南昌市城市绿化管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d07612b66) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L83) · [第 2 条 · 主语或事项与履行记录](条文补录14821.lean#L174) · [第 4 条 · 机构身份与应办事项记录](条文补录14840.lean#L262) · [第 5 条 · 分工和事项分别核对](条文补录14819.lean#L40) · [第 6 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 7 条 · 两项措施逐项核对](条文补录10401.lean#L50) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L42) · [第 9 条 · 明示承办与办理环节](条文补录14808.lean#L26) · [第 10 条 · 并列主体的禁止行为](条文补录14849.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L747) · [第 12 条 · 同句分段核对义务与义务](条文补录14843.lean#L120) · [第 13 条 · 转引依据与办理记录](条文补录14832.lean#L42) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 15 条 · 完整前件与指定办理分支](条文补录14813.lean#L215) · [第 16 条 · 适用语境与履行义务](条文补录14860.lean#L674) · [第 17 条 · 明确事项核对](条文补录14820.lean#L12) · [第 18 条 · 后续条件和初始情形分开核对](条文补录14812.lean#L48) · [第 19 条 · 适用语境与履行义务](条文补录14860.lean#L691) · [第 20 条 · 机构身份与应办事项记录](条文补录14840.lean#L280) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 22 条 · 单项政策用词核对](条文补录14847.lean#L10) · [第 23 条 · 机构身份与应办事项记录](条文补录14840.lean#L298) · [第 24 条 · 义务](行为规范001.lean#L751) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 27 条 · 前件合读与禁止行为](条文补录15301.lean#L137) · [第 29 条 · 事前手续条件分支](条文补录3501.lean#L27) · [第 30 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L80) · [第 31 条 · 条件与行为同案核对](条文补录14838.lean#L26) · [第 32 条 · 禁令中的两个并列分支](条文补录14842.lean#L30) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 35 条 · 禁止](行为规范001.lean#L755) · [第 36 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L97) · [第 37 条 · 同句分段核对义务与禁止](条文补录14843.lean#L138) · [第 39 条 · 义务](行为规范001.lean#L759) · [第 40 条 · 责令事项及前提核对](条文补录14814.lean#L227) · [第 41 条 · 罚款区间](数值规则.lean#L258) · [第 42 条 · 处罚条件及认定核对](条文补录14814.lean#L245) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 45 条 · 参照依据与可比性记录](条文补录14832.lean#L58) · [第 46 条 · 指定主体实际经办的核对](条文补录14837.lean#L333) · [第 47 条 · 施行日](条文补录14202.lean#L292) |
-| [南昌市城市道路管理条例](原文/南昌市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612874b8e932a2) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L193) · [第 3 条 · 原则适用核对](条文补录3801.lean#L96) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 并列主体义务核对](条文补录14850.lean#L25) · [第 6 条 · 义务](行为规范001.lean#L766) · [第 7 条 · 可选行为记录](条文补录14841.lean#L126) · [第 8 条 · 并列行为核对](条文补录2301.lean#L138) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 10 条 · 日数余量](条文补录001.lean#L1351) · [第 11 条 · 同句分段核对义务与义务](条文补录13001.lean#L48) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 13 条 · 分句条件义务](条文补录601.lean#L417) · [第 14 条 · 同案两步履行核对](条文补录6001.lean#L130) · [第 15 条 · 选项和禁令分句分别核对](条文补录10301.lean#L76) · [第 16 条 · 办理管理主体](条文补录2201.lean#L220) · [第 17 条 · 当时履责分支核对](条文补录3701.lean#L124) · [第 18 条 · 办理程度核对](条文补录2501.lean#L104) · [第 19 条 · 擅自行为限制](条文补录1301.lean#L429) · [第 20 条 · 阶段义务](条文补录501.lean#L171) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 22 条 · 制定文件](条文补录1601.lean#L129) · [第 23 条 · 义务](行为规范001.lean#L770) · [第 25 条 · 分句条件义务](条文补录601.lean#L430) · [第 26 条 · 工作日数余量](条文补录001.lean#L1364) · [第 27 条 · 提前量](条文补录101.lean#L212) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 29 条 · 两项禁止](条文补录601.lean#L443) · [第 31 条 · 日数余量](条文补录001.lean#L1377) · [第 32 条 · 前件合读与选择办理](条文补录15301.lean#L191) · [第 33 条 · 工作日数余量](条文补录001.lean#L1390) · [第 35 条 · 标准规范核对](条文补录1401.lean#L247) · [第 36 条 · 条件义务](条文补录401.lean#L392) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 38 条 · 立即办理](条文补录1201.lean#L182) · [第 39 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 40 条 · 工作日数余量](条文补录001.lean#L1404) · [第 41 条 · 依指定依据办理](条文补录1201.lean#L195) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 43 条 · 立即办理](条文补录1201.lean#L208) · [第 44 条 · 任一情形](条文补录001.lean#L1418) · [第 46 条 · 罚款区间](条文补录001.lean#L1434) · [第 47 条 · 罚款区间](条文补录001.lean#L1451) · [第 48 条 · 罚款区间](条文补录001.lean#L1467) · [第 49 条 · 罚款区间](条文补录001.lean#L1484) · [第 50 条 · 罚款区间](数值规则.lean#L278) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L155) · [第 53 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 54 条 · 明列依据与办理记录核对](条文补录14802.lean#L11) · [第 55 条 · 参照执行与事项核对](条文补录8501.lean#L207) · [第 56 条 · 施行日](条文补录14202.lean#L309) |
-| [南昌市城市防洪条例](原文/南昌市城市防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612873a805319e) | 58 | [第 2 条 · 主语或事项与履行记录](条文补录14821.lean#L192) · [第 4 条 · 并列工作原则逐项记录](条文补录14848.lean#L29) · [第 5 条 · 主语或事项与履行记录](条文补录14821.lean#L210) · [第 6 条 · 指定主体实际经办的核对](条文补录14837.lean#L350) · [第 7 条 · 直接负责事项](条文补录801.lean#L221) · [第 9 条 · 并列主体义务核对](条文补录14850.lean#L39) · [第 10 条 · 义务](行为规范001.lean#L777) · [第 11 条 · 适用语境与履行义务](条文补录14860.lean#L708) · [第 12 条 · 机构身份与应办事项记录](条文补录14840.lean#L316) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 14 条 · 明示承办与办理环节](条文补录14808.lean#L42) · [第 16 条 · 适用语境与履行义务](条文补录14860.lean#L725) · [第 17 条 · 如实提供](条文补录1201.lean#L221) · [第 18 条 · 义务](行为规范001.lean#L781) · [第 19 条 · 擅自行为限制](条文补录1301.lean#L455) · [第 21 条 · 前件合读与选择办理](条文补录15301.lean#L263) · [第 22 条 · 明列经办方与办理记录](条文补录14801.lean#L207) · [第 24 条 · 义务](行为规范001.lean#L785) · [第 25 条 · 禁止](行为规范001.lean#L789) · [第 26 条 · 适用语境与履行义务](条文补录14860.lean#L742) · [第 27 条 · 单项禁止记录核对](条文补录14809.lean#L32) · [第 28 条 · 转引依据与办理记录](条文补录14832.lean#L74) · [第 30 条 · 适用语境与选择办理](条文补录14860.lean#L759) · [第 31 条 · 义务](行为规范001.lean#L793) · [第 35 条 · 主语或事项与履行记录](条文补录14821.lean#L228) · [第 36 条 · 转引依据与办理记录](条文补录14832.lean#L90) · [第 37 条 · 适用语境与选择办理](条文补录14860.lean#L776) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 41 条 · 机构身份与应办事项记录](条文补录14840.lean#L334) · [第 42 条 · 机构身份与应办事项记录](条文补录14840.lean#L352) · [第 43 条 · 主语或事项与履行记录](条文补录14821.lean#L246) · [第 44 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 45 条 · 禁止](行为规范001.lean#L797) · [第 48 条 · 责令停止事项核对](条文补录14815.lean#L11) · [第 49 条 · 责令事项及前提核对](条文补录14814.lean#L263) · [第 50 条 · 罚款区间](数值规则.lean#L291) · [第 53 条 · 条件许可行为](条文补录901.lean#L155) · [第 54 条 · 义务履行逐份记录核对](条文补录14854.lean#L66) · [第 55 条 · 追责前提及认定核对](条文补录14814.lean#L281) · [第 57 条 · 指定主体实际经办的核对](条文补录14837.lean#L367) · [第 58 条 · 施行日](条文补录14202.lean#L323) |
-| [南昌市娱乐场所治安管理条例](原文/南昌市娱乐场所治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287a138836ea) | 31 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [第 5 条 · 职责分工事项](条文补录801.lean#L236) · [第 6 条 · 义务](行为规范001.lean#L804) · [第 8 条 · 义务](行为规范001.lean#L808) · [第 11 条 · 禁止行为与对象同案核对](条文补录7601.lean#L236) · [第 12 条 · 禁止行为与对象同案核对](条文补录7601.lean#L252) · [第 13 条 · 适用语境与禁止行为](条文补录13801.lean#L96) · [第 14 条 · 义务](行为规范001.lean#L812) · [第 15 条 · 数量下限](条文补录101.lean#L224) · [第 16 条 · 义务](行为规范001.lean#L816) · [第 17 条 · 禁止行为](条文补录001.lean#L1497) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 19 条 · 期限余量](数值规则.lean#L304) · [第 21 条 · 义务](行为规范001.lean#L820) · [第 22 条 · 日数余量](条文补录001.lean#L1522) · [第 23 条 · 并列义务](条文补录401.lean#L405) · [第 24 条 · 禁止](行为规范001.lean#L824) · [第 27 条 · 罚款区间](条文补录001.lean#L1537) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 30 条 · 可选行为逐份记录核对](条文补录9101.lean#L102) · [第 31 条 · 施行日](条文补录14401.lean#L45) |
-| [南昌市安全生产条例](原文/南昌市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287369a6315f) | 45 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 4 条 · 行动合法性核对](条文补录14852.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L831) · [第 6 条 · 义务](行为规范001.lean#L835) · [第 7 条 · 指定主体实际经办的核对](条文补录14837.lean#L384) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 10 条 · 条件与行为同案核对](条文补录14838.lean#L41) · [第 12 条 · 适用语境与履行义务](条文补录14860.lean#L793) · [第 14 条 · 义务](行为规范001.lean#L839) · [第 15 条 · 转引依据与办理记录](条文补录14832.lean#L106) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 17 条 · 义务](行为规范001.lean#L843) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 28 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L83) · [第 29 条 · 正向行为及其限定核对](条文补录14851.lean#L60) · [第 30 条 · 指定主体实际经办的核对](条文补录14837.lean#L401) · [第 31 条 · 指定主体实际经办的核对](条文补录14837.lean#L418) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 33 条 · 义务](行为规范001.lean#L847) · [第 34 条 · 义务](行为规范001.lean#L851) · [第 38 条 · 罚款区间](数值规则.lean#L328) · [第 39 条 · 责令事项及前提核对](条文补录14814.lean#L299) · [第 40 条 · 责令事项及前提核对](条文补录13701.lean#L173) · [第 43 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L101) · [第 45 条 · 施行日](条文补录14202.lean#L340) |
-| [南昌市实施《中华人民共和国集会游行示威法》若干规定](原文/南昌市实施《中华人民共和国集会游行示威法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286775d5262e) | 23 | [第 1 条 · 制定目的与本地前提核对](条文补录12201.lean#L29) · [第 2 条 · 规定要求核对](条文补录1401.lean#L260) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 6 条 · 日数提前量核对](条文补录3201.lean#L54) · [第 7 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 9 条 · 阶段义务](条文补录501.lean#L184) · [第 10 条 · 立即办理](条文补录1201.lean#L234) · [第 11 条 · 分句条件义务](条文补录601.lean#L456) · [第 12 条 · 任一情形](条文补录001.lean#L1550) · [第 13 条 · 期限余量](数值规则.lean#L341) · [第 15 条 · 未办手续禁止分支](条文补录3501.lean#L41) · [第 18 条 · 禁止行为](条文补录001.lean#L1567) · [第 19 条 · 并列行为核对](条文补录2301.lean#L152) · [第 20 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L114) · [第 21 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L119) · [第 22 条 · 办理管理主体](条文补录2201.lean#L233) · [第 23 条 · 施行日](条文补录14202.lean#L354) |
-| [南昌市居家养老服务条例](原文/南昌市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170f0b27dce526f) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L210) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 5 条 · 分项义务](条文补录301.lean#L226) · [第 6 条 · 直接负责事项](条文补录801.lean#L251) · [第 7 条 · 分项义务](条文补录301.lean#L249) · [第 8 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 12 条 · 依规办理核对](条文补录3801.lean#L110) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 14 条 · 义务](行为规范001.lean#L858) · [第 15 条 · 义务](行为规范001.lean#L862) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 18 条 · 标准规范核对](条文补录1401.lean#L273) · [第 19 条 · 普遍禁止](条文补录701.lean#L92) · [第 20 条 · 数量下限](条文补录101.lean#L236) · [第 21 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L72) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 24 条 · 义务](行为规范001.lean#L866) · [第 25 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 26 条 · 条件义务](条文补录401.lean#L418) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 28 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 29 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L131) · [第 30 条 · 鼓励事项](条文补录1501.lean#L152) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 32 条 · 行动与明示依据核对](条文补录2501.lean#L143) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 34 条 · 机构身份与应办事项记录](条文补录14840.lean#L370) · [第 35 条 · 义务](行为规范001.lean#L870) · [第 36 条 · 并列义务](条文补录401.lean#L431) · [第 37 条 · 会同职责核对](条文补录2801.lean#L156) · [第 38 条 · 层级履行核对](条文补录4701.lean#L163) · [第 39 条 · 义务](行为规范001.lean#L874) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 41 条 · 机构身份与应办事项记录](条文补录14840.lean#L388) · [第 42 条 · 法律法规转致](条文补录1001.lean#L208) · [第 43 条 · 罚款区间](数值规则.lean#L355) · [第 44 条 · 罚款区间](条文补录001.lean#L1588) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 46 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 48 条 · 施行日](条文补录001.lean#L1601) |
+| [南昌市城市绿化管理规定](原文/南昌市城市绿化管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286d07612b66) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L83) · [第 2 条 · 主语或事项与履行记录](条文补录14821.lean#L174) · [第 4 条 · 机构身份与应办事项记录](条文补录14840.lean#L262) · [第 5 条 · 分工和事项分别核对](条文补录14819.lean#L40) · [第 6 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 7 条 · 两项措施逐项核对](条文补录10401.lean#L50) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L42) · [第 9 条 · 明示承办与办理环节](条文补录14808.lean#L26) · [第 10 条 · 并列主体的禁止行为](条文补录14849.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L747) · [第 12 条 · 同句分段核对义务与义务](条文补录14843.lean#L120) · [第 13 条 · 转引依据与办理记录](条文补录14832.lean#L42) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 15 条 · 完整前件与指定办理分支](条文补录14813.lean#L215) · [第 16 条 · 适用语境与履行义务](条文补录14860.lean#L674) · [第 17 条 · 明确事项核对](条文补录14820.lean#L12) · [第 18 条 · 后续条件和初始情形分开核对](条文补录14812.lean#L48) · [第 19 条 · 适用语境与履行义务](条文补录14860.lean#L691) · [第 20 条 · 机构身份与应办事项记录](条文补录14840.lean#L280) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 22 条 · 单项政策用词核对](条文补录14847.lean#L10) · [第 23 条 · 机构身份与应办事项记录](条文补录14840.lean#L298) · [第 24 条 · 义务](行为规范001.lean#L751) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 27 条 · 前件合读与禁止行为](条文补录15301.lean#L137) · [第 29 条 · 事前手续条件分支](条文补录3501.lean#L27) · [第 30 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L80) · [第 31 条 · 条件与行为同案核对](条文补录14838.lean#L26) · [第 32 条 · 禁令中的两个并列分支](条文补录14842.lean#L30) · [第 34 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 35 条 · 禁止](行为规范001.lean#L755) · [第 36 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L97) · [第 37 条 · 同句分段核对义务与禁止](条文补录14843.lean#L138) · [第 39 条 · 义务](行为规范001.lean#L759) · [第 40 条 · 责令事项及前提核对](条文补录14814.lean#L227) · [第 41 条 · 罚款区间](数值规则.lean#L258) · [第 42 条 · 处罚条件及认定核对](条文补录14814.lean#L245) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 44 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 45 条 · 参照依据与可比性记录](条文补录14832.lean#L58) · [第 46 条 · 指定主体实际经办的核对](条文补录14837.lean#L333) · [第 47 条 · 施行日](条文补录14202.lean#L292) |
+| [南昌市城市道路管理条例](原文/南昌市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612874b8e932a2) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L193) · [第 3 条 · 原则适用核对](条文补录3801.lean#L96) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 并列主体义务核对](条文补录14850.lean#L25) · [第 6 条 · 义务](行为规范001.lean#L766) · [第 7 条 · 可选行为记录](条文补录14841.lean#L126) · [第 8 条 · 并列行为核对](条文补录2301.lean#L138) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 10 条 · 日数余量](条文补录001.lean#L1351) · [第 11 条 · 同句分段核对义务与义务](条文补录13001.lean#L48) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 13 条 · 分句条件义务](条文补录601.lean#L417) · [第 14 条 · 同案两步履行核对](条文补录6001.lean#L130) · [第 15 条 · 选项和禁令分句分别核对](条文补录10301.lean#L76) · [第 16 条 · 办理管理主体](条文补录2201.lean#L220) · [第 17 条 · 当时履责分支核对](条文补录3701.lean#L124) · [第 18 条 · 办理程度核对](条文补录2501.lean#L104) · [第 19 条 · 擅自行为限制](条文补录1301.lean#L429) · [第 20 条 · 阶段义务](条文补录501.lean#L171) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 22 条 · 制定文件](条文补录1601.lean#L129) · [第 23 条 · 义务](行为规范001.lean#L770) · [第 25 条 · 分句条件义务](条文补录601.lean#L430) · [第 26 条 · 工作日数余量](条文补录001.lean#L1364) · [第 27 条 · 提前量](条文补录101.lean#L212) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 29 条 · 两项禁止](条文补录601.lean#L443) · [第 30 条 · 按引导语核对前两项义务](条文补录16301.lean#L130) · [第 31 条 · 日数余量](条文补录001.lean#L1377) · [第 32 条 · 前件合读与选择办理](条文补录15301.lean#L191) · [第 33 条 · 工作日数余量](条文补录001.lean#L1390) · [第 35 条 · 标准规范核对](条文补录1401.lean#L247) · [第 36 条 · 条件义务](条文补录401.lean#L392) · [第 37 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 38 条 · 立即办理](条文补录1201.lean#L182) · [第 39 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 40 条 · 工作日数余量](条文补录001.lean#L1404) · [第 41 条 · 依指定依据办理](条文补录1201.lean#L195) · [第 42 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 43 条 · 立即办理](条文补录1201.lean#L208) · [第 44 条 · 任一情形](条文补录001.lean#L1418) · [第 46 条 · 罚款区间](条文补录001.lean#L1434) · [第 47 条 · 罚款区间](条文补录001.lean#L1451) · [第 48 条 · 罚款区间](条文补录001.lean#L1467) · [第 49 条 · 罚款区间](条文补录001.lean#L1484) · [第 50 条 · 罚款区间](数值规则.lean#L278) · [第 51 条 · 处罚条件及认定核对](条文补录13701.lean#L155) · [第 52 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L62) · [第 53 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 54 条 · 明列依据与办理记录核对](条文补录14802.lean#L11) · [第 55 条 · 参照执行与事项核对](条文补录8501.lean#L207) · [第 56 条 · 施行日](条文补录14202.lean#L309) |
+| [南昌市城市防洪条例](原文/南昌市城市防洪条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612873a805319e) | 58 | [第 2 条 · 主语或事项与履行记录](条文补录14821.lean#L192) · [第 4 条 · 并列工作原则逐项记录](条文补录14848.lean#L29) · [第 5 条 · 主语或事项与履行记录](条文补录14821.lean#L210) · [第 6 条 · 指定主体实际经办的核对](条文补录14837.lean#L350) · [第 7 条 · 直接负责事项](条文补录801.lean#L221) · [第 8 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 9 条 · 并列主体义务核对](条文补录14850.lean#L39) · [第 10 条 · 义务](行为规范001.lean#L777) · [第 11 条 · 适用语境与履行义务](条文补录14860.lean#L708) · [第 12 条 · 机构身份与应办事项记录](条文补录14840.lean#L316) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 14 条 · 明示承办与办理环节](条文补录14808.lean#L42) · [第 16 条 · 适用语境与履行义务](条文补录14860.lean#L725) · [第 17 条 · 如实提供](条文补录1201.lean#L221) · [第 18 条 · 义务](行为规范001.lean#L781) · [第 19 条 · 擅自行为限制](条文补录1301.lean#L455) · [第 21 条 · 前件合读与选择办理](条文补录15301.lean#L263) · [第 22 条 · 明列经办方与办理记录](条文补录14801.lean#L207) · [第 24 条 · 义务](行为规范001.lean#L785) · [第 25 条 · 禁止](行为规范001.lean#L789) · [第 26 条 · 适用语境与履行义务](条文补录14860.lean#L742) · [第 27 条 · 单项禁止记录核对](条文补录14809.lean#L32) · [第 28 条 · 转引依据与办理记录](条文补录14832.lean#L74) · [第 30 条 · 适用语境与选择办理](条文补录14860.lean#L759) · [第 31 条 · 义务](行为规范001.lean#L793) · [第 35 条 · 主语或事项与履行记录](条文补录14821.lean#L228) · [第 36 条 · 转引依据与办理记录](条文补录14832.lean#L90) · [第 37 条 · 适用语境与选择办理](条文补录14860.lean#L776) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 41 条 · 机构身份与应办事项记录](条文补录14840.lean#L334) · [第 42 条 · 机构身份与应办事项记录](条文补录14840.lean#L352) · [第 43 条 · 主语或事项与履行记录](条文补录14821.lean#L246) · [第 44 条 · 前件合读与履行义务](条文补录15301.lean#L299) · [第 45 条 · 禁止](行为规范001.lean#L797) · [第 48 条 · 责令停止事项核对](条文补录14815.lean#L11) · [第 49 条 · 责令事项及前提核对](条文补录14814.lean#L263) · [第 50 条 · 罚款区间](数值规则.lean#L291) · [第 53 条 · 条件许可行为](条文补录901.lean#L155) · [第 54 条 · 义务履行逐份记录核对](条文补录14854.lean#L66) · [第 55 条 · 追责前提及认定核对](条文补录14814.lean#L281) · [第 57 条 · 指定主体实际经办的核对](条文补录14837.lean#L367) · [第 58 条 · 施行日](条文补录14202.lean#L323) |
+| [南昌市娱乐场所治安管理条例](原文/南昌市娱乐场所治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287a138836ea) | 31 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [第 5 条 · 职责分工事项](条文补录801.lean#L236) · [第 6 条 · 义务](行为规范001.lean#L804) · [第 8 条 · 义务](行为规范001.lean#L808) · [第 11 条 · 禁止行为与对象同案核对](条文补录7601.lean#L236) · [第 12 条 · 禁止行为与对象同案核对](条文补录7601.lean#L252) · [第 13 条 · 适用语境与禁止行为](条文补录13801.lean#L96) · [第 14 条 · 义务](行为规范001.lean#L812) · [第 15 条 · 数量下限](条文补录101.lean#L224) · [第 16 条 · 义务](行为规范001.lean#L816) · [第 17 条 · 禁止行为](条文补录001.lean#L1497) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L317) · [第 19 条 · 期限余量](数值规则.lean#L304) · [第 21 条 · 义务](行为规范001.lean#L820) · [第 22 条 · 日数余量](条文补录001.lean#L1522) · [第 23 条 · 并列义务](条文补录401.lean#L405) · [第 24 条 · 禁止](行为规范001.lean#L824) · [第 25 条 · 单独分句中的禁止行为](条文补录16401.lean#L83) · [第 27 条 · 罚款区间](条文补录001.lean#L1537) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 30 条 · 可选行为逐份记录核对](条文补录9101.lean#L102) · [第 31 条 · 施行日](条文补录14401.lean#L45) |
+| [南昌市安全生产条例](原文/南昌市安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287369a6315f) | 45 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L29) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L335) · [第 4 条 · 行动合法性核对](条文补录14852.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L831) · [第 6 条 · 义务](行为规范001.lean#L835) · [第 7 条 · 指定主体实际经办的核对](条文补录14837.lean#L384) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 10 条 · 条件与行为同案核对](条文补录14838.lean#L41) · [第 12 条 · 适用语境与履行义务](条文补录14860.lean#L793) · [第 14 条 · 义务](行为规范001.lean#L839) · [第 15 条 · 转引依据与办理记录](条文补录14832.lean#L106) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L353) · [第 17 条 · 义务](行为规范001.lean#L843) · [第 21 条 · 单独分句中的禁止行为](条文补录16401.lean#L101) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L371) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L389) · [第 25 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 26 条 · 前件合读与履行义务](条文补录15301.lean#L407) · [第 28 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L83) · [第 29 条 · 正向行为及其限定核对](条文补录14851.lean#L60) · [第 30 条 · 指定主体实际经办的核对](条文补录14837.lean#L401) · [第 31 条 · 指定主体实际经办的核对](条文补录14837.lean#L418) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L425) · [第 33 条 · 义务](行为规范001.lean#L847) · [第 34 条 · 义务](行为规范001.lean#L851) · [第 36 条 · 并列分句核对义务与禁止](条文补录16501.lean#L30) · [第 38 条 · 罚款区间](数值规则.lean#L328) · [第 39 条 · 责令事项及前提核对](条文补录14814.lean#L299) · [第 40 条 · 责令事项及前提核对](条文补录13701.lean#L173) · [第 41 条 · 单独分句中的选择办理](条文补录16401.lean#L119) · [第 43 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L101) · [第 45 条 · 施行日](条文补录14202.lean#L340) |
+| [南昌市实施《中华人民共和国集会游行示威法》若干规定](原文/南昌市实施《中华人民共和国集会游行示威法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286775d5262e) | 23 | [第 1 条 · 制定目的与本地前提核对](条文补录12201.lean#L29) · [第 2 条 · 规定要求核对](条文补录1401.lean#L260) · [第 3 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 6 条 · 日数提前量核对](条文补录3201.lean#L54) · [第 7 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 9 条 · 阶段义务](条文补录501.lean#L184) · [第 10 条 · 立即办理](条文补录1201.lean#L234) · [第 11 条 · 分句条件义务](条文补录601.lean#L456) · [第 12 条 · 任一情形](条文补录001.lean#L1550) · [第 13 条 · 期限余量](数值规则.lean#L341) · [第 14 条 · 按引导语核对前两项义务](条文补录16301.lean#L147) · [第 15 条 · 未办手续禁止分支](条文补录3501.lean#L41) · [第 18 条 · 禁止行为](条文补录001.lean#L1567) · [第 19 条 · 并列行为核对](条文补录2301.lean#L152) · [第 20 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L114) · [第 21 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L119) · [第 22 条 · 办理管理主体](条文补录2201.lean#L233) · [第 23 条 · 施行日](条文补录14202.lean#L354) |
+| [南昌市居家养老服务条例](原文/南昌市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170f0b27dce526f) | 48 | [第 2 条 · 地域和事项](条文补录301.lean#L210) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 5 条 · 分项义务](条文补录301.lean#L226) · [第 6 条 · 直接负责事项](条文补录801.lean#L251) · [第 7 条 · 分项义务](条文补录301.lean#L249) · [第 8 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 12 条 · 依规办理核对](条文补录3801.lean#L110) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 14 条 · 义务](行为规范001.lean#L858) · [第 15 条 · 义务](行为规范001.lean#L862) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 18 条 · 标准规范核对](条文补录1401.lean#L273) · [第 19 条 · 普遍禁止](条文补录701.lean#L92) · [第 20 条 · 数量下限](条文补录101.lean#L236) · [第 21 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L72) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 24 条 · 义务](行为规范001.lean#L866) · [第 25 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 26 条 · 条件义务](条文补录401.lean#L418) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 28 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 29 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L131) · [第 30 条 · 鼓励事项](条文补录1501.lean#L152) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 32 条 · 行动与明示依据核对](条文补录2501.lean#L143) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 34 条 · 机构身份与应办事项记录](条文补录14840.lean#L370) · [第 35 条 · 义务](行为规范001.lean#L870) · [第 36 条 · 并列义务](条文补录401.lean#L431) · [第 37 条 · 会同职责核对](条文补录2801.lean#L156) · [第 38 条 · 层级履行核对](条文补录4701.lean#L163) · [第 39 条 · 义务](行为规范001.lean#L874) · [第 40 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 41 条 · 机构身份与应办事项记录](条文补录14840.lean#L388) · [第 42 条 · 法律法规转致](条文补录1001.lean#L208) · [第 43 条 · 罚款区间](数值规则.lean#L355) · [第 44 条 · 罚款区间](条文补录001.lean#L1588) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 46 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 47 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 48 条 · 施行日](条文补录001.lean#L1601) |
 | [南昌市工业园区环境保护管理条例](原文/南昌市工业园区环境保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017452d2b9720e0d) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 并列三项任务](条文补录1101.lean#L169) · [第 4 条 · 清单义务适用](条文补录2001.lean#L83) · [第 5 条 · 职责分工事项](条文补录801.lean#L266) · [第 6 条 · 并列原则核对](条文补录1401.lean#L286) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L481) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L443) · [第 9 条 · 条件禁止](条文补录401.lean#L444) · [第 10 条 · 分句条件义务](条文补录601.lean#L482) · [第 11 条 · 并列行为核对](条文补录2301.lean#L166) · [第 12 条 · 义务](行为规范001.lean#L881) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L461) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 17 条 · 义务](行为规范001.lean#L885) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 20 条 · 制定文件](条文补录1601.lean#L155) · [第 21 条 · 周期办理](条文补录1201.lean#L247) · [第 22 条 · 配合职责核对](条文补录2801.lean#L169) · [第 23 条 · 任一情形](条文补录001.lean#L1614) · [第 24 条 · 列举行为择一核对](条文补录4201.lean#L95) · [第 25 条 · 处罚条件及认定核对](条文补录13701.lean#L191) · [第 26 条 · 施行日](条文补录14202.lean#L371) |
-| [南昌市工业节约能源监察条例](原文/南昌市工业节约能源监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817555157e8) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L268) · [第 3 条 · 直接负责事项](条文补录801.lean#L281) · [第 4 条 · 义务](行为规范001.lean#L892) · [第 5 条 · 分句条件义务](条文补录601.lean#L495) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 7 条 · 义务](行为规范001.lean#L896) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 9 条 · 提前量](条文补录101.lean#L256) · [第 10 条 · 列举情形择一核对](条文补录4201.lean#L109) · [第 11 条 · 义务限定核对·实施方](条文补录10001.lean#L33) · [第 12 条 · 逐项权限核对](条文补录4301.lean#L44) · [第 13 条 · 分句条件义务](条文补录601.lean#L508) · [第 16 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 17 条 · 并列义务](条文补录401.lean#L457) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 19 条 · 条件义务](条文补录401.lean#L470) · [第 20 条 · 义务](行为规范001.lean#L900) · [第 21 条 · 并列义务](条文补录401.lean#L483) · [第 22 条 · 期限余量](数值规则.lean#L368) · [第 23 条 · 义务](行为规范001.lean#L904) · [第 24 条 · 同句分段核对权利与可选行为](条文补录13001.lean#L66) · [第 25 条 · 法律法规转致](条文补录1001.lean#L234) · [第 26 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L48) · [第 27 条 · 罚款区间](条文补录001.lean#L1631) · [第 28 条 · 列举行为处分核对](条文补录3401.lean#L54) · [第 30 条 · 主体许可行为](条文补录901.lean#L168) · [第 31 条 · 施行日](条文补录14202.lean#L385) |
-| [南昌市工会劳动法律监督条例](原文/南昌市工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128156477561f) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 3 条 · 地域和事项](条文补录301.lean#L285) · [第 4 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 7 条 · 义务](行为规范001.lean#L911) · [第 8 条 · 义务](行为规范001.lean#L915) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 10 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L165) · [第 11 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 12 条 · 可选行为记录](条文补录9901.lean#L69) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 17 条 · 数量上限](条文补录101.lean#L269) · [第 18 条 · 义务](行为规范001.lean#L919) · [第 19 条 · 适用语境与履行义务](条文补录13801.lean#L147) · [第 20 条 · 期限余量](数值规则.lean#L381) · [第 21 条 · 条件许可行为](条文补录901.lean#L181) · [第 22 条 · 工作日数余量](条文补录001.lean#L1644) · [第 23 条 · 日数余量](条文补录001.lean#L1659) · [第 24 条 · 日数余量](条文补录001.lean#L1673) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 30 条 · 分句条件义务](条文补录601.lean#L521) · [第 31 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 32 条 · 制定编制主体](条文补录2201.lean#L246) · [第 33 条 · 施行日](条文补录14202.lean#L399) |
+| [南昌市工业节约能源监察条例](原文/南昌市工业节约能源监察条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817555157e8) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L268) · [第 3 条 · 直接负责事项](条文补录801.lean#L281) · [第 4 条 · 义务](行为规范001.lean#L892) · [第 5 条 · 分句条件义务](条文补录601.lean#L495) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L494) · [第 7 条 · 义务](行为规范001.lean#L896) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 9 条 · 提前量](条文补录101.lean#L256) · [第 10 条 · 列举情形择一核对](条文补录4201.lean#L109) · [第 11 条 · 义务限定核对·实施方](条文补录10001.lean#L33) · [第 12 条 · 逐项权限核对](条文补录4301.lean#L44) · [第 13 条 · 分句条件义务](条文补录601.lean#L508) · [第 15 条 · 单独分句中的履行义务](条文补录16401.lean#L137) · [第 16 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 17 条 · 并列义务](条文补录401.lean#L457) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 19 条 · 条件义务](条文补录401.lean#L470) · [第 20 条 · 义务](行为规范001.lean#L900) · [第 21 条 · 并列义务](条文补录401.lean#L483) · [第 22 条 · 期限余量](数值规则.lean#L368) · [第 23 条 · 义务](行为规范001.lean#L904) · [第 24 条 · 同句分段核对权利与可选行为](条文补录13001.lean#L66) · [第 25 条 · 法律法规转致](条文补录1001.lean#L234) · [第 26 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L48) · [第 27 条 · 罚款区间](条文补录001.lean#L1631) · [第 28 条 · 列举行为处分核对](条文补录3401.lean#L54) · [第 29 条 · 单独分句中的选择办理](条文补录16401.lean#L155) · [第 30 条 · 主体许可行为](条文补录901.lean#L168) · [第 31 条 · 施行日](条文补录14202.lean#L385) |
+| [南昌市工会劳动法律监督条例](原文/南昌市工会劳动法律监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128156477561f) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 3 条 · 地域和事项](条文补录301.lean#L285) · [第 4 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 7 条 · 义务](行为规范001.lean#L911) · [第 8 条 · 义务](行为规范001.lean#L915) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 10 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L165) · [第 11 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 12 条 · 可选行为记录](条文补录9901.lean#L69) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L40) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L228) · [第 16 条 · 单独分句中的履行义务](条文补录16401.lean#L173) · [第 17 条 · 数量上限](条文补录101.lean#L269) · [第 18 条 · 义务](行为规范001.lean#L919) · [第 19 条 · 适用语境与履行义务](条文补录13801.lean#L147) · [第 20 条 · 期限余量](数值规则.lean#L381) · [第 21 条 · 条件许可行为](条文补录901.lean#L181) · [第 22 条 · 工作日数余量](条文补录001.lean#L1644) · [第 23 条 · 日数余量](条文补录001.lean#L1659) · [第 24 条 · 日数余量](条文补录001.lean#L1673) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 30 条 · 分句条件义务](条文补录601.lean#L521) · [第 31 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 32 条 · 制定编制主体](条文补录2201.lean#L246) · [第 33 条 · 施行日](条文补录14202.lean#L399) |
 | [南昌市市政工程设施管理条例](原文/南昌市市政工程设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287591d53377) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L235) · [第 4 条 · 分工和明示地域核对](条文补录14819.lean#L55) · [第 5 条 · 适用语境与履行义务](条文补录14860.lean#L810) · [第 6 条 · 并列主体义务核对](条文补录14850.lean#L53) · [第 7 条 · 义务](行为规范001.lean#L140) · [第 8 条 · 同句分段核对可选行为与可选行为](条文补录14843.lean#L156) · [第 9 条 · 正向行为及其限定核对](条文补录14851.lean#L76) · [第 10 条 · 并列行为核对](条文补录2301.lean#L180) · [第 11 条 · 指定事件之后的办理记录](条文补录14824.lean#L234) · [第 12 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L182) · [第 13 条 · 及时办理](条文补录1201.lean#L260) · [第 14 条 · 同句分段核对义务与禁止](条文补录14843.lean#L174) · [第 15 条 · 正向行为及其限定核对](条文补录15002.lean#L12) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L479) · [第 17 条 · 明示并列义务同案核对](条文补录14829.lean#L27) · [第 18 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L199) · [第 19 条 · 完整前件与应办分支](条文补录14813.lean#L232) · [第 20 条 · 限定方式与履行义务](条文补录14860.lean#L827) · [第 21 条 · 完整前件与应办分支](条文补录14813.lean#L249) · [第 22 条 · 完整前件与应办分支](条文补录14813.lean#L266) · [第 23 条 · 前件合读与选择办理](条文补录15301.lean#L497) · [第 25 条 · 同句分段核对义务与义务](条文补录14843.lean#L192) · [第 28 条 · 直接禁止行为](条文补录14858.lean#L13) · [第 30 条 · 同句分段核对义务与义务](条文补录14843.lean#L210) · [第 31 条 · 适用语境与履行义务](条文补录14860.lean#L844) · [第 32 条 · 符合要求核对](条文补录3801.lean#L124) · [第 33 条 · 适用语境与履行义务](条文补录14860.lean#L861) · [第 35 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 36 条 · 同句分段核对义务与义务](条文补录14843.lean#L228) · [第 39 条 · 责令限期改正事项核对](条文补录14815.lean#L26) · [第 41 条 · 罚款上限](条文补录101.lean#L280) · [第 42 条 · 完整前件与应办分支](条文补录14813.lean#L283) · [第 43 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L137) · [第 44 条 · 两处明示条件及对应事项核对](条文补录14812.lean#L66) · [第 45 条 · 处分对象及认定核对](条文补录14814.lean#L317) · [第 46 条 · 明列依据与办理记录核对](条文补录14802.lean#L26) · [第 47 条 · 参照依据与可比性记录](条文补录14832.lean#L122) · [第 48 条 · 施行日](条文补录14202.lean#L413) |
-| [南昌市建筑市场管理规定](原文/南昌市建筑市场管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017452fb47350e44) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L301) · [第 3 条 · 并列原则核对](条文补录1401.lean#L299) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 义务](行为规范001.lean#L926) · [第 6 条 · 并列义务](条文补录401.lean#L496) · [第 7 条 · 禁止行为](条文补录001.lean#L1687) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 9 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 11 条 · 禁止行为](条文补录001.lean#L1704) · [第 12 条 · 单项政策用词核对](条文补录6401.lean#L86) · [第 13 条 · 分句条件义务](条文补录601.lean#L547) · [第 14 条 · 分句条件义务](条文补录601.lean#L560) · [第 15 条 · 义务](行为规范001.lean#L930) · [第 16 条 · 义务](行为规范001.lean#L934) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 18 条 · 及时办理](条文补录1201.lean#L273) · [第 19 条 · 条件禁止](条文补录401.lean#L509) · [第 20 条 · 并列行为核对](条文补录2301.lean#L194) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L164) · [第 22 条 · 期限余量](数值规则.lean#L395) · [第 23 条 · 办理程度核对](条文补录2501.lean#L156) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L573) · [第 25 条 · 条件下的两项禁止](条文补录601.lean#L586) · [第 26 条 · 分句条件义务](条文补录601.lean#L599) · [第 27 条 · 并列行为核对](条文补录2301.lean#L208) · [第 28 条 · 义务](行为规范001.lean#L938) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 30 条 · 法律法规转致](条文补录1001.lean#L260) · [第 31 条 · 罚款区间](条文补录001.lean#L1723) · [第 32 条 · 罚款区间](条文补录001.lean#L1739) · [第 33 条 · 任一情形](条文补录001.lean#L1752) · [第 34 条 · 罚款区间](条文补录001.lean#L1767) · [第 35 条 · 罚款区间](条文补录001.lean#L1780) · [第 36 条 · 罚款区间](条文补录001.lean#L1793) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 38 条 · 罚款区间](条文补录001.lean#L1806) · [第 40 条 · 列举行为处分核对](条文补录3401.lean#L68) · [第 41 条 · 施行日](条文补录14202.lean#L427) |
-| [南昌市房屋使用安全管理条例](原文/南昌市房屋使用安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dd5a99d1626d) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 3 条 · 原则适用核对](条文补录3801.lean#L138) · [第 4 条 · 加强工作](条文补录1701.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 并列义务](条文补录401.lean#L522) · [第 7 条 · 并列两项任务](条文补录1101.lean#L182) · [第 8 条 · 层级履行核对](条文补录4701.lean#L178) · [第 9 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L66) · [第 10 条 · 清单义务适用](条文补录2001.lean#L97) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 12 条 · 依法办理主体核对](条文补录5501.lean#L68) · [第 13 条 · 分句条件义务](条文补录601.lean#L612) · [第 14 条 · 禁止行为与对象同案核对](条文补录7601.lean#L300) · [第 15 条 · 分句条件禁止](条文补录601.lean#L625) · [第 16 条 · 义务](行为规范001.lean#L945) · [第 18 条 · 分句条件义务](条文补录601.lean#L638) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L533) · [第 20 条 · 工作日数余量](条文补录001.lean#L1819) · [第 21 条 · 分句条件义务](条文补录601.lean#L651) · [第 22 条 · 义务](行为规范001.lean#L949) · [第 23 条 · 条件义务](条文补录401.lean#L535) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L551) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 26 条 · 义务](行为规范001.lean#L953) · [第 27 条 · 义务](行为规范001.lean#L957) · [第 28 条 · 立即办理](条文补录1201.lean#L286) · [第 29 条 · 期限余量](数值规则.lean#L408) · [第 30 条 · 加强工作](条文补录1701.lean#L168) · [第 31 条 · 并列义务](条文补录401.lean#L548) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L166) · [第 33 条 · 组织职责核对](条文补录2801.lean#L182) · [第 34 条 · 组织职责核对](条文补录2801.lean#L195) · [第 35 条 · 义务](行为规范001.lean#L961) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L569) · [第 39 条 · 督促职责核对](条文补录2801.lean#L208) · [第 40 条 · 禁止](行为规范001.lean#L965) · [第 41 条 · 罚款区间](条文补录001.lean#L1834) · [第 42 条 · 罚款区间](条文补录001.lean#L1847) · [第 43 条 · 罚款区间](条文补录001.lean#L1860) · [第 44 条 · 罚款区间](条文补录001.lean#L1873) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 46 条 · 罚款区间](条文补录001.lean#L1886) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 48 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 50 条 · 施行日](条文补录001.lean#L1899) |
-| [南昌市拥军优属条例](原文/南昌市拥军优属条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128756498334d) | 40 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 4 条 · 义务](行为规范001.lean#L972) · [第 5 条 · 直接负责事项](条文补录801.lean#L326) · [第 6 条 · 义务](行为规范001.lean#L976) · [第 7 条 · 义务](行为规范001.lean#L980) · [第 8 条 · 义务](行为规范001.lean#L984) · [第 9 条 · 义务](行为规范001.lean#L988) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 12 条 · 义务](行为规范001.lean#L992) · [第 15 条 · 履行时间限定核对](条文补录6201.lean#L42) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L587) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 21 条 · 义务](行为规范001.lean#L996) · [第 22 条 · 鼓励事项](条文补录1501.lean#L166) · [第 24 条 · 并列义务](条文补录401.lean#L561) · [第 25 条 · 阶段义务](条文补录501.lean#L197) · [第 26 条 · 履行方式限定核对](条文补录6201.lean#L58) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 28 条 · 两处明示条件及对应事项核对](条文补录15001.lean#L30) · [第 29 条 · 前件合读与选择办理](条文补录15301.lean#L605) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L623) · [第 32 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 33 条 · 义务](行为规范001.lean#L1000) · [第 34 条 · 按时办理](条文补录1201.lean#L299) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 37 条 · 任一情形](条文补录001.lean#L1912) · [第 38 条 · 罚款区间](数值规则.lean#L423) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 40 条 · 施行日](条文补录14401.lean#L59) |
+| [南昌市建筑市场管理规定](原文/南昌市建筑市场管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba742017452fb47350e44) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L301) · [第 3 条 · 并列原则核对](条文补录1401.lean#L299) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 义务](行为规范001.lean#L926) · [第 6 条 · 并列义务](条文补录401.lean#L496) · [第 7 条 · 禁止行为](条文补录001.lean#L1687) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 9 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 11 条 · 禁止行为](条文补录001.lean#L1704) · [第 12 条 · 单项政策用词核对](条文补录6401.lean#L86) · [第 13 条 · 分句条件义务](条文补录601.lean#L547) · [第 14 条 · 分句条件义务](条文补录601.lean#L560) · [第 15 条 · 义务](行为规范001.lean#L930) · [第 16 条 · 义务](行为规范001.lean#L934) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 18 条 · 及时办理](条文补录1201.lean#L273) · [第 19 条 · 条件禁止](条文补录401.lean#L509) · [第 20 条 · 并列行为核对](条文补录2301.lean#L194) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L164) · [第 22 条 · 期限余量](数值规则.lean#L395) · [第 23 条 · 办理程度核对](条文补录2501.lean#L156) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L573) · [第 25 条 · 条件下的两项禁止](条文补录601.lean#L586) · [第 26 条 · 分句条件义务](条文补录601.lean#L599) · [第 27 条 · 并列行为核对](条文补录2301.lean#L208) · [第 28 条 · 义务](行为规范001.lean#L938) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 30 条 · 法律法规转致](条文补录1001.lean#L260) · [第 31 条 · 罚款区间](条文补录001.lean#L1723) · [第 32 条 · 罚款区间](条文补录001.lean#L1739) · [第 33 条 · 任一情形](条文补录001.lean#L1752) · [第 34 条 · 罚款区间](条文补录001.lean#L1767) · [第 35 条 · 罚款区间](条文补录001.lean#L1780) · [第 36 条 · 罚款区间](条文补录001.lean#L1793) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 38 条 · 罚款区间](条文补录001.lean#L1806) · [第 39 条 · 单独分句中的选择办理](条文补录16401.lean#L191) · [第 40 条 · 列举行为处分核对](条文补录3401.lean#L68) · [第 41 条 · 施行日](条文补录14202.lean#L427) |
+| [南昌市房屋使用安全管理条例](原文/南昌市房屋使用安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081777d0c940177dd5a99d1626d) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 3 条 · 原则适用核对](条文补录3801.lean#L138) · [第 4 条 · 加强工作](条文补录1701.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 并列义务](条文补录401.lean#L522) · [第 7 条 · 并列两项任务](条文补录1101.lean#L182) · [第 8 条 · 层级履行核对](条文补录4701.lean#L178) · [第 9 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L66) · [第 10 条 · 清单义务适用](条文补录2001.lean#L97) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L515) · [第 12 条 · 依法办理主体核对](条文补录5501.lean#L68) · [第 13 条 · 分句条件义务](条文补录601.lean#L612) · [第 14 条 · 禁止行为与对象同案核对](条文补录7601.lean#L300) · [第 15 条 · 分句条件禁止](条文补录601.lean#L625) · [第 16 条 · 义务](行为规范001.lean#L945) · [第 18 条 · 分句条件义务](条文补录601.lean#L638) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L533) · [第 20 条 · 工作日数余量](条文补录001.lean#L1819) · [第 21 条 · 分句条件义务](条文补录601.lean#L651) · [第 22 条 · 义务](行为规范001.lean#L949) · [第 23 条 · 条件义务](条文补录401.lean#L535) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L551) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 26 条 · 义务](行为规范001.lean#L953) · [第 27 条 · 义务](行为规范001.lean#L957) · [第 28 条 · 立即办理](条文补录1201.lean#L286) · [第 29 条 · 期限余量](数值规则.lean#L408) · [第 30 条 · 加强工作](条文补录1701.lean#L168) · [第 31 条 · 并列义务](条文补录401.lean#L548) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L166) · [第 33 条 · 组织职责核对](条文补录2801.lean#L182) · [第 34 条 · 组织职责核对](条文补录2801.lean#L195) · [第 35 条 · 义务](行为规范001.lean#L961) · [第 36 条 · 前件合读与履行义务](条文补录15301.lean#L569) · [第 39 条 · 督促职责核对](条文补录2801.lean#L208) · [第 40 条 · 禁止](行为规范001.lean#L965) · [第 41 条 · 罚款区间](条文补录001.lean#L1834) · [第 42 条 · 罚款区间](条文补录001.lean#L1847) · [第 43 条 · 罚款区间](条文补录001.lean#L1860) · [第 44 条 · 罚款区间](条文补录001.lean#L1873) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 46 条 · 罚款区间](条文补录001.lean#L1886) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 48 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 49 条 · 按引导语核对前两项的归属](条文补录16301.lean#L181) · [第 50 条 · 施行日](条文补录001.lean#L1899) |
+| [南昌市拥军优属条例](原文/南昌市拥军优属条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128756498334d) | 40 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 4 条 · 义务](行为规范001.lean#L972) · [第 5 条 · 直接负责事项](条文补录801.lean#L326) · [第 6 条 · 义务](行为规范001.lean#L976) · [第 7 条 · 义务](行为规范001.lean#L980) · [第 8 条 · 义务](行为规范001.lean#L984) · [第 9 条 · 义务](行为规范001.lean#L988) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 12 条 · 义务](行为规范001.lean#L992) · [第 15 条 · 履行时间限定核对](条文补录6201.lean#L42) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L587) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 21 条 · 义务](行为规范001.lean#L996) · [第 22 条 · 鼓励事项](条文补录1501.lean#L166) · [第 24 条 · 并列义务](条文补录401.lean#L561) · [第 25 条 · 阶段义务](条文补录501.lean#L197) · [第 26 条 · 履行方式限定核对](条文补录6201.lean#L58) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L507) · [第 28 条 · 两处明示条件及对应事项核对](条文补录15001.lean#L30) · [第 29 条 · 前件合读与选择办理](条文补录15301.lean#L605) · [第 30 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L623) · [第 32 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 33 条 · 义务](行为规范001.lean#L1000) · [第 34 条 · 按时办理](条文补录1201.lean#L299) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 37 条 · 任一情形](条文补录001.lean#L1912) · [第 38 条 · 罚款区间](数值规则.lean#L423) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 40 条 · 施行日](条文补录14401.lean#L59) |
 | [南昌市散装水泥应用管理条例](原文/南昌市散装水泥应用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817e6a85886) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L152) · [第 3 条 · 职责分工事项](条文补录801.lean#L341) · [第 4 条 · 经准许或通过后的事项时序](条文补录11201.lean#L30) · [第 5 条 · 同案两步履行核对](条文补录6001.lean#L145) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L246) · [第 7 条 · 条件义务](条文补录401.lean#L574) · [第 8 条 · 任一情形](条文补录001.lean#L1930) · [第 9 条 · 社会公开](条文补录1201.lean#L312) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L325) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L221) · [第 12 条 · 规定要求核对](条文补录1401.lean#L312) · [第 13 条 · 阶段禁止](条文补录501.lean#L210) · [第 14 条 · 清单义务适用](条文补录2001.lean#L111) · [第 15 条 · 义务](行为规范001.lean#L1007) · [第 16 条 · 义务](行为规范001.lean#L1011) · [第 17 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 18 条 · 阶段义务](条文补录501.lean#L223) · [第 19 条 · 禁止事项明示除外核对](条文补录8601.lean#L29) · [第 20 条 · 适用语境与选择办理](条文补录13801.lean#L181) · [第 21 条 · 期限余量](数值规则.lean#L436) · [第 22 条 · 单项禁止记录核对](条文补录10101.lean#L72) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L338) · [第 24 条 · 明示预算列入核对](条文补录12101.lean#L11) · [第 25 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L57) · [第 26 条 · 列举情形择一核对](条文补录4201.lean#L123) · [第 27 条 · 限期指令核对](条文补录2601.lean#L110) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 29 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 31 条 · 施行日](条文补录14202.lean#L441) |
 | [南昌市数字经济促进条例](原文/南昌市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185e7f9390185f77485b25e99) | 69 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 6 条 · 义务](行为规范001.lean#L1018) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 10 条 · 义务](行为规范001.lean#L1022) · [第 11 条 · 推动职责核对](条文补录2801.lean#L247) · [第 12 条 · 义务](行为规范001.lean#L1026) · [第 13 条 · 义务](行为规范001.lean#L1030) · [第 14 条 · 并列三项任务](条文补录1101.lean#L195) · [第 15 条 · 义务](行为规范001.lean#L1034) · [第 16 条 · 义务](行为规范001.lean#L1038) · [第 17 条 · 支持职责核对](条文补录2801.lean#L260) · [第 18 条 · 义务](行为规范001.lean#L1042) · [第 19 条 · 并列六项任务](条文补录1101.lean#L208) · [第 20 条 · 义务](行为规范001.lean#L1046) · [第 21 条 · 并列四项任务](条文补录1101.lean#L221) · [第 22 条 · 义务](行为规范001.lean#L1050) · [第 23 条 · 义务](行为规范001.lean#L1054) · [第 24 条 · 义务](行为规范001.lean#L1058) · [第 25 条 · 义务](行为规范001.lean#L1062) · [第 26 条 · 并列两项任务](条文补录1101.lean#L234) · [第 27 条 · 鼓励职责核对](条文补录2801.lean#L273) · [第 28 条 · 义务](行为规范001.lean#L1066) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 30 条 · 义务](行为规范001.lean#L1070) · [第 31 条 · 并列五项任务](条文补录1101.lean#L247) · [第 32 条 · 义务](行为规范001.lean#L1074) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 34 条 · 并列两项任务](条文补录1101.lean#L260) · [第 35 条 · 义务](行为规范001.lean#L1078) · [第 36 条 · 并列三项任务](条文补录1101.lean#L273) · [第 37 条 · 并列四项任务](条文补录1101.lean#L286) · [第 38 条 · 推动职责核对](条文补录2801.lean#L286) · [第 39 条 · 并列三项任务](条文补录1101.lean#L299) · [第 40 条 · 鼓励事项](条文补录1501.lean#L180) · [第 41 条 · 并列三项任务](条文补录1101.lean#L312) · [第 42 条 · 并列六项任务](条文补录1101.lean#L325) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 44 条 · 义务](行为规范001.lean#L1082) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 46 条 · 义务](行为规范001.lean#L1086) · [第 48 条 · 义务](行为规范001.lean#L1090) · [第 49 条 · 义务](行为规范001.lean#L1094) · [第 51 条 · 层级履行核对](条文补录4701.lean#L193) · [第 52 条 · 统筹职责核对](条文补录2801.lean#L299) · [第 53 条 · 层级履行核对](条文补录4701.lean#L208) · [第 54 条 · 并列五项任务](条文补录1101.lean#L338) · [第 55 条 · 并列两项任务](条文补录1101.lean#L351) · [第 56 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 57 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 58 条 · 并列三项任务](条文补录1101.lean#L364) · [第 59 条 · 机构身份与应办事项记录](条文补录13401.lean#L28) · [第 60 条 · 加强工作](条文补录1701.lean#L194) · [第 61 条 · 支持事项](条文补录1501.lean#L194) · [第 62 条 · 并列五项任务](条文补录1101.lean#L377) · [第 63 条 · 并列三项任务](条文补录1101.lean#L390) · [第 64 条 · 行动与明示依据核对](条文补录2501.lean#L169) · [第 65 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 66 条 · 层级履行核对](条文补录4701.lean#L223) · [第 67 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 68 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 69 条 · 施行日](条文补录001.lean#L1949) |
-| [南昌市文明行为促进条例](原文/南昌市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01673438ce2216b0) | 46 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L319) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L336) · [第 5 条 · 职责分工事项](条文补录801.lean#L356) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 8 条 · 适用语境与履行义务](条文补录14860.lean#L878) · [第 9 条 · 义务](行为规范001.lean#L147) · [第 10 条 · 义务](行为规范001.lean#L151) · [第 11 条 · 义务](行为规范001.lean#L155) · [第 12 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 13 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L28) · [第 17 条 · 义务](行为规范001.lean#L159) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 20 条 · 鼓励事项](条文补录1501.lean#L208) · [第 21 条 · 政策表述与事项](条文补录14846.lean#L27) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 24 条 · 条件许可行为](条文补录901.lean#L194) · [第 25 条 · 鼓励事项](条文补录1501.lean#L236) · [第 26 条 · 工作措施与目标分列核对](条文补录14845.lean#L31) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 30 条 · 层级履行核对](条文补录4701.lean#L238) · [第 31 条 · 鼓励事项](条文补录1501.lean#L250) · [第 32 条 · 并列义务](条文补录401.lean#L587) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 34 条 · 义务](行为规范001.lean#L163) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L641) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L664) · [第 38 条 · 条件义务](条文补录401.lean#L600) · [第 39 条 · 义务分支的明文例外](条文补录11501.lean#L30) · [第 41 条 · 机构身份与应办事项记录](条文补录14840.lean#L406) · [第 43 条 · 处罚条件及认定核对](条文补录13701.lean#L209) · [第 46 条 · 施行日](条文补录14202.lean#L458) |
+| [南昌市文明行为促进条例](原文/南昌市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd01673438ce2216b0) | 46 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L319) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 分项义务](条文补录301.lean#L336) · [第 5 条 · 职责分工事项](条文补录801.lean#L356) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 8 条 · 适用语境与履行义务](条文补录14860.lean#L878) · [第 9 条 · 义务](行为规范001.lean#L147) · [第 10 条 · 义务](行为规范001.lean#L151) · [第 11 条 · 义务](行为规范001.lean#L155) · [第 12 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 13 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L28) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L198) · [第 17 条 · 义务](行为规范001.lean#L159) · [第 18 条 · 并列分句核对义务与禁止](条文补录16501.lean#L48) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 20 条 · 鼓励事项](条文补录1501.lean#L208) · [第 21 条 · 政策表述与事项](条文补录14846.lean#L27) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 24 条 · 条件许可行为](条文补录901.lean#L194) · [第 25 条 · 鼓励事项](条文补录1501.lean#L236) · [第 26 条 · 工作措施与目标分列核对](条文补录14845.lean#L31) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 29 条 · 按引导语核对前两项的归属](条文补录16301.lean#L215) · [第 30 条 · 层级履行核对](条文补录4701.lean#L238) · [第 31 条 · 鼓励事项](条文补录1501.lean#L250) · [第 32 条 · 并列义务](条文补录401.lean#L587) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 34 条 · 义务](行为规范001.lean#L163) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L641) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L664) · [第 38 条 · 条件义务](条文补录401.lean#L600) · [第 39 条 · 义务分支的明文例外](条文补录11501.lean#L30) · [第 41 条 · 机构身份与应办事项记录](条文补录14840.lean#L406) · [第 43 条 · 处罚条件及认定核对](条文补录13701.lean#L209) · [第 44 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L96) · [第 45 条 · 按引导语核对前两项的归属](条文补录16301.lean#L232) · [第 46 条 · 施行日](条文补录14202.lean#L458) |
 | [南昌市机动车和非道路移动机械排放污染防治若干规定](原文/南昌市机动车和非道路移动机械排放污染防治若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310194a21fe7254981) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 3 条 · 许可条件与方式](条文补录2101.lean#L103) · [第 4 条 · 职责分工事项](条文补录801.lean#L371) · [第 5 条 · 主体许可行为](条文补录901.lean#L207) · [第 6 条 · 义务](行为规范001.lean#L170) · [第 7 条 · 条件义务](条文补录401.lean#L613) · [第 8 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 9 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 10 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L216) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 12 条 · 义务](行为规范001.lean#L174) · [第 13 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 14 条 · 法律法规转致](条文补录1001.lean#L351) · [第 15 条 · 限期指令核对](条文补录2601.lean#L124) · [第 16 条 · 限期指令核对](条文补录2601.lean#L138) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 18 条 · 施行日](条文补录14202.lean#L472) |
-| [南昌市殡葬管理条例](原文/南昌市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b3a5829bb) | 51 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L119) · [第 2 条 · 地域边界与适用事项比对](条文补录14859.lean#L26) · [第 3 条 · 制度运行与推行核对](条文补录14833.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L208) · [第 5 条 · 分工和明示地域核对](条文补录14819.lean#L70) · [第 7 条 · 各级职责](条文补录701.lean#L118) · [第 9 条 · 完整前件与应办分支](条文补录14813.lean#L300) · [第 10 条 · 前件合读与禁止行为](条文补录15301.lean#L677) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L695) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L713) · [第 14 条 · 数量上限](条文补录101.lean#L299) · [第 15 条 · 应为事项正反记录核对](条文补录14811.lean#L52) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L731) · [第 17 条 · 适用语境与禁止行为](条文补录14860.lean#L895) · [第 18 条 · 适用语境与禁止行为](条文补录14860.lean#L912) · [第 19 条 · 完整前件与应办分支](条文补录14813.lean#L317) · [第 20 条 · 直接禁止行为](条文补录14858.lean#L26) · [第 22 条 · 适用语境与履行义务](条文补录14860.lean#L929) · [第 25 条 · 同句分段核对禁止与禁止](条文补录14843.lean#L264) · [第 26 条 · 完整前件与应办分支](条文补录14813.lean#L334) · [第 28 条 · 两项措施逐项核对](条文补录14845.lean#L69) · [第 29 条 · 义务](行为规范001.lean#L212) · [第 30 条 · 后续条件和初始情形分开核对](条文补录14812.lean#L84) · [第 31 条 · 条件与行为同案核对](条文补录14838.lean#L56) · [第 32 条 · 直接禁止行为](条文补录14858.lean#L39) · [第 33 条 · 直接禁止行为](条文补录14858.lean#L52) · [第 34 条 · 义务](行为规范001.lean#L216) · [第 35 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L173) · [第 36 条 · 责令事项及前提核对](条文补录14814.lean#L371) · [第 39 条 · 责令事项及前提核对](条文补录14814.lean#L389) · [第 40 条 · 明列经办方与办理记录](条文补录14801.lean#L222) · [第 41 条 · 责令事项及前提核对](条文补录14814.lean#L407) · [第 42 条 · 处罚条件及认定核对](条文补录14814.lean#L425) · [第 43 条 · 责令事项及前提核对](条文补录14814.lean#L443) · [第 44 条 · 责令事项及前提核对](条文补录14814.lean#L461) · [第 45 条 · 条件许可行为](条文补录14844.lean#L12) · [第 46 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L191) · [第 47 条 · 处分对象及认定核对](条文补录14814.lean#L479) · [第 49 条 · 转引依据与办理记录](条文补录14832.lean#L138) · [第 50 条 · 指定主体实际经办的核对](条文补录14837.lean#L435) · [第 51 条 · 施行日](条文补录14202.lean#L500) |
+| [南昌市殡葬管理条例](原文/南昌市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b3a5829bb) | 51 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L119) · [第 2 条 · 地域边界与适用事项比对](条文补录14859.lean#L26) · [第 3 条 · 制度运行与推行核对](条文补录14833.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L208) · [第 5 条 · 分工和明示地域核对](条文补录14819.lean#L70) · [第 7 条 · 各级职责](条文补录701.lean#L118) · [第 9 条 · 完整前件与应办分支](条文补录14813.lean#L300) · [第 10 条 · 前件合读与禁止行为](条文补录15301.lean#L677) · [第 11 条 · 单独分句中的履行义务](条文补录16401.lean#L209) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L695) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L713) · [第 14 条 · 数量上限](条文补录101.lean#L299) · [第 15 条 · 应为事项正反记录核对](条文补录14811.lean#L52) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L731) · [第 17 条 · 适用语境与禁止行为](条文补录14860.lean#L895) · [第 18 条 · 适用语境与禁止行为](条文补录14860.lean#L912) · [第 19 条 · 完整前件与应办分支](条文补录14813.lean#L317) · [第 20 条 · 直接禁止行为](条文补录14858.lean#L26) · [第 22 条 · 适用语境与履行义务](条文补录14860.lean#L929) · [第 23 条 · 单独分句中的禁止行为](条文补录16401.lean#L227) · [第 25 条 · 同句分段核对禁止与禁止](条文补录14843.lean#L264) · [第 26 条 · 完整前件与应办分支](条文补录14813.lean#L334) · [第 28 条 · 两项措施逐项核对](条文补录14845.lean#L69) · [第 29 条 · 义务](行为规范001.lean#L212) · [第 30 条 · 后续条件和初始情形分开核对](条文补录14812.lean#L84) · [第 31 条 · 条件与行为同案核对](条文补录14838.lean#L56) · [第 32 条 · 直接禁止行为](条文补录14858.lean#L39) · [第 33 条 · 直接禁止行为](条文补录14858.lean#L52) · [第 34 条 · 义务](行为规范001.lean#L216) · [第 35 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L173) · [第 36 条 · 责令事项及前提核对](条文补录14814.lean#L371) · [第 39 条 · 责令事项及前提核对](条文补录14814.lean#L389) · [第 40 条 · 明列经办方与办理记录](条文补录14801.lean#L222) · [第 41 条 · 责令事项及前提核对](条文补录14814.lean#L407) · [第 42 条 · 处罚条件及认定核对](条文补录14814.lean#L425) · [第 43 条 · 责令事项及前提核对](条文补录14814.lean#L443) · [第 44 条 · 责令事项及前提核对](条文补录14814.lean#L461) · [第 45 条 · 条件许可行为](条文补录14844.lean#L12) · [第 46 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L191) · [第 47 条 · 处分对象及认定核对](条文补录14814.lean#L479) · [第 48 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L113) · [第 49 条 · 转引依据与办理记录](条文补录14832.lean#L138) · [第 50 条 · 指定主体实际经办的核对](条文补录14837.lean#L435) · [第 51 条 · 施行日](条文补录14202.lean#L500) |
 | [南昌市水资源条例](原文/南昌市水资源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818db53599f) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域和事项](条文补录301.lean#L357) · [第 3 条 · 层级履行核对](条文补录4701.lean#L253) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 5 条 · 免费办理](条文补录1201.lean#L364) · [第 6 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 8 条 · 义务](行为规范001.lean#L1101) · [第 9 条 · 编制文件](条文补录1601.lean#L246) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 11 条 · 事前履责分支核对](条文补录3701.lean#L194) · [第 12 条 · 分句条件义务](条文补录601.lean#L677) · [第 13 条 · 义务](行为规范001.lean#L1105) · [第 14 条 · 履行方式限定核对](条文补录6201.lean#L74) · [第 15 条 · 义务](行为规范001.lean#L1109) · [第 16 条 · 义务](行为规范001.lean#L1113) · [第 17 条 · 层级履行核对](条文补录4701.lean#L268) · [第 18 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 19 条 · 义务](行为规范001.lean#L1117) · [第 20 条 · 并列五项任务](条文补录1101.lean#L403) · [第 21 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 22 条 · 加强工作](条文补录1701.lean#L207) · [第 23 条 · 加强工作](条文补录1701.lean#L220) · [第 24 条 · 义务](行为规范001.lean#L1121) · [第 25 条 · 义务](行为规范001.lean#L1125) · [第 26 条 · 并列义务](条文补录401.lean#L626) · [第 27 条 · 加强工作力度核对](条文补录2801.lean#L312) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L749) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 30 条 · 条件与行为同案核对](条文补录14838.lean#L71) · [第 31 条 · 并列三项任务](条文补录1101.lean#L416) · [第 32 条 · 加强工作](条文补录1701.lean#L233) · [第 33 条 · 并列四项任务](条文补录1101.lean#L429) · [第 34 条 · 并列两项任务](条文补录1101.lean#L442) · [第 35 条 · 义务](行为规范001.lean#L1129) · [第 36 条 · 义务](行为规范001.lean#L1133) · [第 37 条 · 义务](行为规范001.lean#L1137) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L690) · [第 39 条 · 法律法规转致](条文补录1001.lean#L377) · [第 40 条 · 罚款区间](条文补录001.lean#L1962) · [第 41 条 · 罚款区间](条文补录001.lean#L1977) · [第 42 条 · 罚款区间](数值规则.lean#L451) · [第 43 条 · 罚款区间](条文补录001.lean#L1990) · [第 44 条 · 罚款区间](条文补录001.lean#L2003) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 46 条 · 施行日](条文补录14202.lean#L514) |
-| [南昌市消防条例](原文/南昌市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b11205c25) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 地域和事项](条文补录301.lean#L374) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 6 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L767) · [第 10 条 · 编制文件](条文补录1601.lean#L285) · [第 11 条 · 规定要求核对](条文补录1401.lean#L325) · [第 13 条 · 分句条件义务](条文补录601.lean#L703) · [第 14 条 · 普遍禁止](条文补录701.lean#L157) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 18 条 · 标准规范核对](条文补录1401.lean#L338) · [第 19 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [第 20 条 · 分项义务](条文补录301.lean#L390) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L785) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L803) · [第 23 条 · 义务](行为规范001.lean#L1144) · [第 24 条 · 规划方案核对](条文补录1401.lean#L351) · [第 25 条 · 周期办理](条文补录1201.lean#L377) · [第 27 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 28 条 · 分句条件义务](条文补录601.lean#L716) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 32 条 · 各级职责](条文补录701.lean#L170) · [第 33 条 · 乡镇和街道职责](条文补录701.lean#L183) · [第 34 条 · 义务](行为规范001.lean#L1148) · [第 35 条 · 免费办理](条文补录1201.lean#L390) · [第 36 条 · 义务](行为规范001.lean#L1152) · [第 37 条 · 并列义务](条文补录401.lean#L639) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L729) · [第 39 条 · 义务](行为规范001.lean#L1156) · [第 40 条 · 办理管理主体](条文补录2201.lean#L259) · [第 42 条 · 组织职责核对](条文补录2801.lean#L325) · [第 43 条 · 组织职责核对](条文补录2801.lean#L338) · [第 45 条 · 提前量](条文补录101.lean#L312) · [第 46 条 · 法律法规转致](条文补录1001.lean#L403) · [第 47 条 · 罚款区间](条文补录001.lean#L2018) · [第 48 条 · 罚款区间](条文补录001.lean#L2031) · [第 49 条 · 罚款区间](条文补录001.lean#L2044) · [第 50 条 · 罚款区间](条文补录001.lean#L2059) · [第 51 条 · 罚款区间](数值规则.lean#L464) · [第 52 条 · 罚款区间](条文补录001.lean#L2074) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 54 条 · 施行日](条文补录14401.lean#L73) |
+| [南昌市消防条例](原文/南昌市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281b11205c25) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 地域和事项](条文补录301.lean#L374) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 6 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L767) · [第 10 条 · 编制文件](条文补录1601.lean#L285) · [第 11 条 · 规定要求核对](条文补录1401.lean#L325) · [第 13 条 · 分句条件义务](条文补录601.lean#L703) · [第 14 条 · 普遍禁止](条文补录701.lean#L157) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 18 条 · 标准规范核对](条文补录1401.lean#L338) · [第 19 条 · 适用语境与履行义务](条文补录13801.lean#L198) · [第 20 条 · 分项义务](条文补录301.lean#L390) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L785) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L803) · [第 23 条 · 义务](行为规范001.lean#L1144) · [第 24 条 · 规划方案核对](条文补录1401.lean#L351) · [第 25 条 · 周期办理](条文补录1201.lean#L377) · [第 27 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 28 条 · 分句条件义务](条文补录601.lean#L716) · [第 29 条 · 单独分句中的履行义务](条文补录16401.lean#L245) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 32 条 · 各级职责](条文补录701.lean#L170) · [第 33 条 · 乡镇和街道职责](条文补录701.lean#L183) · [第 34 条 · 义务](行为规范001.lean#L1148) · [第 35 条 · 免费办理](条文补录1201.lean#L390) · [第 36 条 · 义务](行为规范001.lean#L1152) · [第 37 条 · 并列义务](条文补录401.lean#L639) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L729) · [第 39 条 · 义务](行为规范001.lean#L1156) · [第 40 条 · 办理管理主体](条文补录2201.lean#L259) · [第 42 条 · 组织职责核对](条文补录2801.lean#L325) · [第 43 条 · 组织职责核对](条文补录2801.lean#L338) · [第 45 条 · 提前量](条文补录101.lean#L312) · [第 46 条 · 法律法规转致](条文补录1001.lean#L403) · [第 47 条 · 罚款区间](条文补录001.lean#L2018) · [第 48 条 · 罚款区间](条文补录001.lean#L2031) · [第 49 条 · 罚款区间](条文补录001.lean#L2044) · [第 50 条 · 罚款区间](条文补录001.lean#L2059) · [第 51 条 · 罚款区间](数值规则.lean#L464) · [第 52 条 · 罚款区间](条文补录001.lean#L2074) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 54 条 · 施行日](条文补录14401.lean#L73) |
 | [南昌市涉及国家安全事项建设项目管理条例](原文/南昌市涉及国家安全事项建设项目管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817ebab588b) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 3 条 · 地域和事项](条文补录301.lean#L410) · [第 4 条 · 直接负责事项](条文补录801.lean#L386) · [第 5 条 · 义务](行为规范001.lean#L1163) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 7 条 · 阶段义务](条文补录501.lean#L236) · [第 9 条 · 履行方式限定核对](条文补录6201.lean#L90) · [第 10 条 · 分句条件义务](条文补录601.lean#L742) · [第 12 条 · 工作日数余量](条文补录001.lean#L2087) · [第 14 条 · 分句条件义务](条文补录601.lean#L755) · [第 16 条 · 日数余量](条文补录001.lean#L2104) · [第 17 条 · 并列行为核对](条文补录2301.lean#L222) · [第 18 条 · 义务](行为规范001.lean#L1167) · [第 19 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L209) · [第 20 条 · 罚款区间](条文补录001.lean#L2117) · [第 21 条 · 罚款区间](条文补录001.lean#L2130) · [第 22 条 · 罚款区间](条文补录001.lean#L2143) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 24 条 · 期限余量](数值规则.lean#L477) · [第 25 条 · 施行日](条文补录14202.lean#L528) |
-| [南昌市燃气管理条例](原文/南昌市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287d57553886) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 地域和事项](条文补录301.lean#L426) · [第 3 条 · 并列三项任务](条文补录1101.lean#L455) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 并列原则核对](条文补录1401.lean#L364) · [第 6 条 · 加强工作](条文补录1701.lean#L246) · [第 7 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 8 条 · 阶段义务](条文补录501.lean#L249) · [第 9 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 11 条 · 期限余量](数值规则.lean#L490) · [第 12 条 · 义务](行为规范001.lean#L1174) · [第 13 条 · 日数余量](条文补录001.lean#L2156) · [第 14 条 · 条件禁止](条文补录401.lean#L652) · [第 15 条 · 数量上限](条文补录101.lean#L324) · [第 16 条 · 数量下限](条文补录101.lean#L337) · [第 17 条 · 分项义务](条文补录301.lean#L442) · [第 18 条 · 分项义务](条文补录301.lean#L461) · [第 19 条 · 分项义务](条文补录301.lean#L479) · [第 20 条 · 清单禁止适用](条文补录2001.lean#L125) · [第 21 条 · 日数余量](条文补录001.lean#L2176) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L821) · [第 24 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 25 条 · 按时办理](条文补录1201.lean#L403) · [第 26 条 · 分项义务](条文补录301.lean#L498) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 29 条 · 办理管理主体](条文补录2201.lean#L272) · [第 30 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L84) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 32 条 · 周期办理](条文补录1201.lean#L416) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 34 条 · 义务](行为规范001.lean#L1178) · [第 35 条 · 义务](行为规范001.lean#L1182) · [第 36 条 · 数量下限](条文补录101.lean#L355) · [第 38 条 · 阶段义务](条文补录501.lean#L262) · [第 39 条 · 禁止行为](条文补录001.lean#L2189) · [第 40 条 · 会同办理](条文补录1201.lean#L429) · [第 41 条 · 鼓励事项](条文补录1501.lean#L278) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L768) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L781) · [第 45 条 · 直接负责事项](条文补录801.lean#L401) · [第 46 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 47 条 · 逐项权限核对](条文补录4301.lean#L60) · [第 48 条 · 及时办理](条文补录1201.lean#L442) · [第 49 条 · 义务](行为规范001.lean#L1186) · [第 50 条 · 法律法规转致](条文补录1001.lean#L442) · [第 51 条 · 罚款区间](条文补录001.lean#L2207) · [第 52 条 · 罚款区间](条文补录001.lean#L2220) · [第 53 条 · 限期指令核对](条文补录2601.lean#L152) · [第 54 条 · 罚款区间](条文补录001.lean#L2233) · [第 55 条 · 罚款区间](条文补录001.lean#L2248) · [第 56 条 · 罚款区间](条文补录001.lean#L2261) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 60 条 · 施行日](条文补录14202.lean#L559) |
-| [南昌市爱国卫生工作条例](原文/南昌市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c4c154991779) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L517) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 6 条 · 逐年活动月份核对](条文补录11301.lean#L26) · [第 7 条 · 两类引用要求核对](条文补录5201.lean#L87) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L215) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L839) · [第 10 条 · 明确事项核对](条文补录3001.lean#L38) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 13 条 · 并列两项任务](条文补录1101.lean#L468) · [第 14 条 · 义务](行为规范001.lean#L234) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L857) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L875) · [第 18 条 · 组织开展活动](条文补录1701.lean#L259) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L893) · [第 21 条 · 并列五项任务](条文补录1101.lean#L481) · [第 22 条 · 义务](行为规范001.lean#L238) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L911) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L929) · [第 26 条 · 并列两项任务](条文补录1101.lean#L494) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 28 条 · 分句条件义务](条文补录601.lean#L794) · [第 29 条 · 鼓励事项](条文补录1501.lean#L292) · [第 30 条 · 并列两项任务](条文补录1101.lean#L507) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 32 条 · 并列公开核对](条文补录2301.lean#L236) · [第 33 条 · 义务](行为规范001.lean#L242) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 35 条 · 及时办理](条文补录1201.lean#L455) · [第 36 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L102) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 40 条 · 施行日](条文补录14202.lean#L576) |
+| [南昌市燃气管理条例](原文/南昌市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161287d57553886) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 地域和事项](条文补录301.lean#L426) · [第 3 条 · 并列三项任务](条文补录1101.lean#L455) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 并列原则核对](条文补录1401.lean#L364) · [第 6 条 · 加强工作](条文补录1701.lean#L246) · [第 7 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 8 条 · 阶段义务](条文补录501.lean#L249) · [第 9 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 11 条 · 期限余量](数值规则.lean#L490) · [第 12 条 · 义务](行为规范001.lean#L1174) · [第 13 条 · 日数余量](条文补录001.lean#L2156) · [第 14 条 · 条件禁止](条文补录401.lean#L652) · [第 15 条 · 数量上限](条文补录101.lean#L324) · [第 16 条 · 数量下限](条文补录101.lean#L337) · [第 17 条 · 分项义务](条文补录301.lean#L442) · [第 18 条 · 分项义务](条文补录301.lean#L461) · [第 19 条 · 分项义务](条文补录301.lean#L479) · [第 20 条 · 清单禁止适用](条文补录2001.lean#L125) · [第 21 条 · 日数余量](条文补录001.lean#L2176) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L821) · [第 23 条 · 按引导语核对前两项的归属](条文补录16301.lean#L249) · [第 24 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 25 条 · 按时办理](条文补录1201.lean#L403) · [第 26 条 · 分项义务](条文补录301.lean#L498) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 29 条 · 办理管理主体](条文补录2201.lean#L272) · [第 30 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L84) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 32 条 · 周期办理](条文补录1201.lean#L416) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 34 条 · 义务](行为规范001.lean#L1178) · [第 35 条 · 义务](行为规范001.lean#L1182) · [第 36 条 · 数量下限](条文补录101.lean#L355) · [第 37 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L130) · [第 38 条 · 阶段义务](条文补录501.lean#L262) · [第 39 条 · 禁止行为](条文补录001.lean#L2189) · [第 40 条 · 会同办理](条文补录1201.lean#L429) · [第 41 条 · 鼓励事项](条文补录1501.lean#L278) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L768) · [第 43 条 · 条件下的两项义务](条文补录601.lean#L781) · [第 44 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L147) · [第 45 条 · 直接负责事项](条文补录801.lean#L401) · [第 46 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 47 条 · 逐项权限核对](条文补录4301.lean#L60) · [第 48 条 · 及时办理](条文补录1201.lean#L442) · [第 49 条 · 义务](行为规范001.lean#L1186) · [第 50 条 · 法律法规转致](条文补录1001.lean#L442) · [第 51 条 · 罚款区间](条文补录001.lean#L2207) · [第 52 条 · 罚款区间](条文补录001.lean#L2220) · [第 53 条 · 限期指令核对](条文补录2601.lean#L152) · [第 54 条 · 罚款区间](条文补录001.lean#L2233) · [第 55 条 · 罚款区间](条文补录001.lean#L2248) · [第 56 条 · 罚款区间](条文补录001.lean#L2261) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 60 条 · 施行日](条文补录14202.lean#L559) |
+| [南昌市爱国卫生工作条例](原文/南昌市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197c4c154991779) | 40 | [第 2 条 · 地域和事项](条文补录301.lean#L517) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L298) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 6 条 · 逐年活动月份核对](条文补录11301.lean#L26) · [第 7 条 · 两类引用要求核对](条文补录5201.lean#L87) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L215) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L839) · [第 10 条 · 明确事项核对](条文补录3001.lean#L38) · [第 11 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 13 条 · 并列两项任务](条文补录1101.lean#L468) · [第 14 条 · 义务](行为规范001.lean#L234) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L857) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L875) · [第 18 条 · 组织开展活动](条文补录1701.lean#L259) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L893) · [第 21 条 · 并列五项任务](条文补录1101.lean#L481) · [第 22 条 · 义务](行为规范001.lean#L238) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L911) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L929) · [第 25 条 · 按引导语核对前两项的归属](条文补录16301.lean#L266) · [第 26 条 · 并列两项任务](条文补录1101.lean#L494) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 28 条 · 分句条件义务](条文补录601.lean#L794) · [第 29 条 · 鼓励事项](条文补录1501.lean#L292) · [第 30 条 · 并列两项任务](条文补录1101.lean#L507) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 32 条 · 并列公开核对](条文补录2301.lean#L236) · [第 33 条 · 义务](行为规范001.lean#L242) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 35 条 · 及时办理](条文补录1201.lean#L455) · [第 36 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L102) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 40 条 · 施行日](条文补录14202.lean#L576) |
 | [南昌市电动自行车管理条例](原文/南昌市电动自行车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018ce864f71c3fa2) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 地域和事项](条文补录301.lean#L534) · [第 3 条 · 并列原则核对](条文补录1401.lean#L377) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 5 条 · 直接负责事项](条文补录801.lean#L416) · [第 6 条 · 并列两项任务](条文补录1101.lean#L520) · [第 7 条 · 义务](行为规范001.lean#L1193) · [第 8 条 · 社会公开](条文补录1201.lean#L468) · [第 9 条 · 社会公开](条文补录1201.lean#L481) · [第 10 条 · 条件与规范方向核对](条文补录7001.lean#L101) · [第 11 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L46) · [第 12 条 · 鼓励事项](条文补录1501.lean#L306) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L182) · [第 14 条 · 期限余量](数值规则.lean#L504) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 16 条 · 并列义务](条文补录401.lean#L665) · [第 17 条 · 日数余量](条文补录001.lean#L2280) · [第 18 条 · 日数余量](条文补录001.lean#L2296) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 20 条 · 义务](行为规范001.lean#L1197) · [第 21 条 · 日数余量](条文补录001.lean#L2309) · [第 22 条 · 年满周岁](条文补录101.lean#L373) · [第 24 条 · 分项义务](条文补录301.lean#L551) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L264) · [第 26 条 · 禁止行为](条文补录001.lean#L2323) · [第 27 条 · 两项禁止](条文补录601.lean#L807) · [第 28 条 · 并列行为核对](条文补录2301.lean#L250) · [第 29 条 · 条件义务](条文补录401.lean#L678) · [第 30 条 · 阶段义务](条文补录501.lean#L275) · [第 31 条 · 分项禁止](条文补录301.lean#L574) · [第 32 条 · 标准规范核对](条文补录1401.lean#L390) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 34 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 35 条 · 限定方式与履行义务](条文补录13801.lean#L232) · [第 36 条 · 义务](行为规范001.lean#L1201) · [第 37 条 · 鼓励事项](条文补录1501.lean#L320) · [第 38 条 · 法律法规转致](条文补录1001.lean#L494) · [第 41 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L227) · [第 42 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L245) · [第 43 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L263) · [第 44 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L281) · [第 45 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L299) · [第 46 条 · 条件许可行为](条文补录901.lean#L220) · [第 47 条 · 阶段义务](条文补录501.lean#L288) · [第 48 条 · 列举行为处分核对](条文补录3401.lean#L82) · [第 49 条 · 施行日](条文补录001.lean#L2344) |
-| [南昌市禁止燃放烟花爆竹规定](原文/南昌市禁止燃放烟花爆竹规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281955d75a2c) | 18 | [第 4 条 · 分句条件义务](条文补录601.lean#L820) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L833) · [第 9 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 10 条 · 义务](行为规范002.lean#L55) · [第 11 条 · 分句条件义务](条文补录601.lean#L846) · [第 12 条 · 罚款区间](条文补录001.lean#L2466) · [第 14 条 · 罚款区间](数值规则.lean#L521) · [第 15 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L317) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 18 条 · 施行日](条文补录14401.lean#L87) |
+| [南昌市禁止燃放烟花爆竹规定](原文/南昌市禁止燃放烟花爆竹规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281955d75a2c) | 18 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 4 条 · 分句条件义务](条文补录601.lean#L820) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L833) · [第 9 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 10 条 · 义务](行为规范002.lean#L55) · [第 11 条 · 分句条件义务](条文补录601.lean#L846) · [第 12 条 · 罚款区间](条文补录001.lean#L2466) · [第 14 条 · 罚款区间](数值规则.lean#L521) · [第 15 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L317) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 18 条 · 施行日](条文补录14401.lean#L87) |
 | [南昌市科学技术投入条例](原文/南昌市科学技术投入条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d0174533a5d9f11ea) | 35 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L71) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L263) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 5 条 · 同句分段核对义务与义务](条文补录13001.lean#L84) · [第 6 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 7 条 · 加强工作](条文补录1701.lean#L285) · [第 8 条 · 直接负责事项](条文补录801.lean#L446) · [第 9 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L364) · [第 11 条 · 义务](行为规范001.lean#L249) · [第 12 条 · 比例下限](条文补录101.lean#L384) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L983) · [第 14 条 · 义务](行为规范001.lean#L253) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 16 条 · 许可条件与方式](条文补录2101.lean#L129) · [第 17 条 · 鼓励事项](条文补录1501.lean#L362) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 20 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 21 条 · 可选行为及其限定核对](条文补录7601.lean#L348) · [第 22 条 · 同案两步履行核对](条文补录6001.lean#L160) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L507) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [第 25 条 · 义务](行为规范001.lean#L257) · [第 26 条 · 报告报送要求](条文补录2401.lean#L63) · [第 27 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 28 条 · 周期办理](条文补录1201.lean#L520) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L380) · [第 30 条 · 处分对象与直接责任核对](条文补录8701.lean#L59) · [第 31 条 · 处理依据转引核对](条文补录13701.lean#L227) · [第 32 条 · 处分对象与直接责任核对](条文补录8701.lean#L75) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L96) · [第 34 条 · 追责前提及认定核对](条文补录13701.lean#L245) · [第 35 条 · 施行日](条文补录14202.lean#L590) |
-| [南昌市粉煤灰综合利用管理条例](原文/南昌市粉煤灰综合利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b2a2729ad) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L476) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L166) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L396) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L337) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 7 条 · 义务](行为规范002.lean#L62) · [第 8 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L175) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 11 条 · 条件禁止](条文补录401.lean#L704) · [第 12 条 · 条件义务](条文补录401.lean#L717) · [第 13 条 · 可选行为记录](条文补录9901.lean#L88) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L624) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 17 条 · 并列义务](条文补录401.lean#L730) · [第 18 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 19 条 · 义务](行为规范002.lean#L66) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 21 条 · 普遍禁止](条文补录701.lean#L235) · [第 22 条 · 按项核对可选方式](条文补录9301.lean#L182) · [第 24 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L87) · [第 25 条 · 罚款区间](数值规则.lean#L534) · [第 26 条 · 条件许可行为](条文补录901.lean#L246) · [第 27 条 · 追责前提及认定核对](条文补录13701.lean#L263) · [第 28 条 · 施行日](条文补录14202.lean#L604) |
+| [南昌市粉煤灰综合利用管理条例](原文/南昌市粉煤灰综合利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b2a2729ad) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L476) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L166) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L396) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L337) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 7 条 · 义务](行为规范002.lean#L62) · [第 8 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L175) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 11 条 · 条件禁止](条文补录401.lean#L704) · [第 12 条 · 条件义务](条文补录401.lean#L717) · [第 13 条 · 可选行为记录](条文补录9901.lean#L88) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L624) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L75) · [第 16 条 · 并列分句核对义务与义务](条文补录16501.lean#L66) · [第 17 条 · 并列义务](条文补录401.lean#L730) · [第 18 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 19 条 · 义务](行为规范002.lean#L66) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L282) · [第 21 条 · 普遍禁止](条文补录701.lean#L235) · [第 22 条 · 按项核对可选方式](条文补录9301.lean#L182) · [第 24 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L87) · [第 25 条 · 罚款区间](数值规则.lean#L534) · [第 26 条 · 条件许可行为](条文补录901.lean#L246) · [第 27 条 · 追责前提及认定核对](条文补录13701.lean#L263) · [第 28 条 · 施行日](条文补录14202.lean#L604) |
 | [南昌市职业教育条例](原文/南昌市职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817defc587c) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L491) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L57) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L412) · [第 5 条 · 并列三项任务](条文补录1101.lean#L546) · [第 6 条 · 直接负责事项](条文补录801.lean#L461) · [第 7 条 · 义务](行为规范002.lean#L73) · [第 8 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L102) · [第 9 条 · 鼓励事项](条文补录1501.lean#L376) · [第 10 条 · 分句条件禁止](条文补录601.lean#L859) · [第 11 条 · 条件义务](条文补录401.lean#L743) · [第 12 条 · 层级履行核对](条文补录4701.lean#L283) · [第 13 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L637) · [第 15 条 · 鼓励事项](条文补录1501.lean#L390) · [第 16 条 · 禁止行为](条文补录001.lean#L2479) · [第 17 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L650) · [第 19 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 20 条 · 许可条件与依据](条文补录2101.lean#L155) · [第 21 条 · 可选事项正反记录核对](条文补录9701.lean#L312) · [第 22 条 · 并列行为核对](条文补录2301.lean#L264) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L195) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L102) · [第 26 条 · 加强工作](条文补录1701.lean#L298) · [第 27 条 · 义务](行为规范002.lean#L77) · [第 28 条 · 义务](行为规范002.lean#L81) · [第 29 条 · 义务](行为规范002.lean#L85) · [第 30 条 · 义务](行为规范002.lean#L89) · [第 31 条 · 未满周岁](条文补录101.lean#L401) · [第 32 条 · 义务](行为规范002.lean#L93) · [第 33 条 · 普遍禁止](条文补录701.lean#L248) · [第 34 条 · 单类引用要求核对](条文补录5201.lean#L117) · [第 35 条 · 鼓励事项](条文补录1501.lean#L404) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 37 条 · 义务限定核对·依据或标准](条文补录10001.lean#L96) · [第 38 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 40 条 · 鼓励事项](条文补录1501.lean#L418) · [第 41 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 42 条 · 列举情形择一核对](条文补录4201.lean#L137) · [第 43 条 · 罚款区间](数值规则.lean#L554) · [第 44 条 · 责令事项核对](条文补录2601.lean#L166) · [第 45 条 · 罚款区间](条文补录001.lean#L2497) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L546) · [第 47 条 · 施行日](条文补录14202.lean#L621) |
 | [南昌市荣誉市民条例](原文/南昌市荣誉市民条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f3b1c84017f405769b436ec) | 16 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 直接负责事项](条文补录801.lean#L476) · [第 4 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 5 条 · 阶段义务](条文补录501.lean#L301) · [第 6 条 · 数量下限](条文补录101.lean#L413) · [第 7 条 · 义务](行为规范001.lean#L264) · [第 8 条 · 分句条件义务](条文补录601.lean#L872) · [第 9 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 11 条 · 义务](行为规范001.lean#L268) · [第 12 条 · 列举情形之一](条文补录301.lean#L687) · [第 13 条 · 条件义务](条文补录401.lean#L756) · [第 14 条 · 组织实施主体](条文补录2201.lean#L285) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L559) · [第 16 条 · 施行日](条文补录14202.lean#L635) |
 | [南昌市见义勇为人员奖励和保护条例](原文/南昌市见义勇为人员奖励和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a7dd45b79) | 36 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L155) · [第 2 条 · 地域边界与适用事项比对](条文补录14859.lean#L41) · [第 5 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 6 条 · 适用语境与履行义务](条文补录14860.lean#L997) · [第 9 条 · 应为事项正反记录核对](条文补录14811.lean#L72) · [第 10 条 · 期限余量](数值规则.lean#L567) · [第 11 条 · 两处明示条件及对应事项核对](条文补录14812.lean#L102) · [第 12 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 16 条 · 条件与行为同案核对](条文补录14838.lean#L86) · [第 23 条 · 前件合读与禁止行为](条文补录15301.lean#L1001) · [第 25 条 · 指定主体实际经办的核对](条文补录14837.lean#L469) · [第 26 条 · 两处明示条件及对应事项核对](条文补录14812.lean#L120) · [第 28 条 · 完整前件与应办分支](条文补录14813.lean#L351) · [第 29 条 · 限定方式与履行义务](条文补录14860.lean#L1014) · [第 30 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [第 31 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L335) · [第 32 条 · 责令事项及前提核对](条文补录14814.lean#L533) · [第 33 条 · 处分对象及认定核对](条文补录14814.lean#L551) · [第 34 条 · 参照依据与可比性记录](条文补录14832.lean#L154) · [第 35 条 · 完整前件与适用依据分支](条文补录14813.lean#L368) · [第 36 条 · 施行日](条文补录14202.lean#L649) |
-| [南昌市轨道交通条例](原文/南昌市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817ef815890) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [第 2 条 · 地域和事项](条文补录301.lean#L708) · [第 3 条 · 并列原则核对](条文补录1401.lean#L416) · [第 4 条 · 义务](行为规范002.lean#L100) · [第 5 条 · 直接负责事项](条文补录801.lean#L491) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 7 条 · 鼓励事项](条文补录1501.lean#L432) · [第 8 条 · 并列两项任务](条文补录1101.lean#L559) · [第 9 条 · 义务](行为规范002.lean#L104) · [第 10 条 · 阶段义务](条文补录501.lean#L314) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 12 条 · 义务](行为规范002.lean#L108) · [第 13 条 · 义务](行为规范002.lean#L112) · [第 14 条 · 条件义务](条文补录401.lean#L769) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 16 条 · 两类引用要求核对](条文补录5201.lean#L132) · [第 17 条 · 规定要求核对](条文补录1401.lean#L429) · [第 18 条 · 并列义务](条文补录401.lean#L782) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L1019) · [第 20 条 · 条件义务](条文补录401.lean#L795) · [第 21 条 · 条件义务](条文补录401.lean#L808) · [第 22 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L120) · [第 23 条 · 转引依据与办理记录](条文补录14832.lean#L170) · [第 24 条 · 义务](行为规范002.lean#L116) · [第 25 条 · 义务](行为规范002.lean#L120) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L250) · [第 28 条 · 义务](行为规范002.lean#L124) · [第 29 条 · 义务](行为规范002.lean#L128) · [第 30 条 · 义务](行为规范002.lean#L132) · [第 31 条 · 适用语境与履行义务](条文补录14860.lean#L1031) · [第 32 条 · 条件义务](条文补录401.lean#L821) · [第 33 条 · 分句条件义务](条文补录601.lean#L885) · [第 34 条 · 分项禁止](条文补录301.lean#L725) · [第 35 条 · 义务](行为规范002.lean#L136) · [第 36 条 · 并列行为核对](条文补录2301.lean#L278) · [第 37 条 · 期限余量](数值规则.lean#L580) · [第 38 条 · 报批后单项程序核对](条文补录4501.lean#L64) · [第 40 条 · 义务](行为规范002.lean#L140) · [第 41 条 · 前一环节结束后的事项时序](条文补录11201.lean#L67) · [第 42 条 · 工作日数余量](条文补录001.lean#L2510) · [第 43 条 · 分句条件义务](条文补录601.lean#L898) · [第 44 条 · 禁止行为与对象同案核对](条文补录7601.lean#L428) · [第 45 条 · 禁止行为](条文补录001.lean#L2530) · [第 46 条 · 义务](行为规范002.lean#L144) · [第 47 条 · 义务](行为规范002.lean#L148) · [第 48 条 · 义务](行为规范002.lean#L152) · [第 49 条 · 条件义务](条文补录401.lean#L834) · [第 50 条 · 前件合读与履行义务](条文补录15301.lean#L1037) · [第 51 条 · 及时办理](条文补录1201.lean#L533) · [第 52 条 · 处理依据转引核对](条文补录14814.lean#L569) · [第 53 条 · 罚款上限](条文补录101.lean#L425) · [第 54 条 · 罚款区间](条文补录001.lean#L2548) · [第 56 条 · 罚款区间](条文补录001.lean#L2567) · [第 57 条 · 罚款区间](条文补录002.lean#L14) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L572) · [第 59 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 60 条 · 施行日](条文补录14202.lean#L663) |
+| [南昌市轨道交通条例](原文/南昌市轨道交通条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817ef815890) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L506) · [第 2 条 · 地域和事项](条文补录301.lean#L708) · [第 3 条 · 并列原则核对](条文补录1401.lean#L416) · [第 4 条 · 义务](行为规范002.lean#L100) · [第 5 条 · 直接负责事项](条文补录801.lean#L491) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 7 条 · 鼓励事项](条文补录1501.lean#L432) · [第 8 条 · 并列两项任务](条文补录1101.lean#L559) · [第 9 条 · 义务](行为规范002.lean#L104) · [第 10 条 · 阶段义务](条文补录501.lean#L314) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 12 条 · 义务](行为规范002.lean#L108) · [第 13 条 · 义务](行为规范002.lean#L112) · [第 14 条 · 条件义务](条文补录401.lean#L769) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 16 条 · 两类引用要求核对](条文补录5201.lean#L132) · [第 17 条 · 规定要求核对](条文补录1401.lean#L429) · [第 18 条 · 并列义务](条文补录401.lean#L782) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L1019) · [第 20 条 · 条件义务](条文补录401.lean#L795) · [第 21 条 · 条件义务](条文补录401.lean#L808) · [第 22 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L120) · [第 23 条 · 转引依据与办理记录](条文补录14832.lean#L170) · [第 24 条 · 义务](行为规范002.lean#L116) · [第 25 条 · 义务](行为规范002.lean#L120) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L250) · [第 28 条 · 义务](行为规范002.lean#L124) · [第 29 条 · 义务](行为规范002.lean#L128) · [第 30 条 · 义务](行为规范002.lean#L132) · [第 31 条 · 适用语境与履行义务](条文补录14860.lean#L1031) · [第 32 条 · 条件义务](条文补录401.lean#L821) · [第 33 条 · 分句条件义务](条文补录601.lean#L885) · [第 34 条 · 分项禁止](条文补录301.lean#L725) · [第 35 条 · 义务](行为规范002.lean#L136) · [第 36 条 · 并列行为核对](条文补录2301.lean#L278) · [第 37 条 · 期限余量](数值规则.lean#L580) · [第 38 条 · 报批后单项程序核对](条文补录4501.lean#L64) · [第 40 条 · 义务](行为规范002.lean#L140) · [第 41 条 · 前一环节结束后的事项时序](条文补录11201.lean#L67) · [第 42 条 · 工作日数余量](条文补录001.lean#L2510) · [第 43 条 · 分句条件义务](条文补录601.lean#L898) · [第 44 条 · 禁止行为与对象同案核对](条文补录7601.lean#L428) · [第 45 条 · 禁止行为](条文补录001.lean#L2530) · [第 46 条 · 义务](行为规范002.lean#L144) · [第 47 条 · 义务](行为规范002.lean#L148) · [第 48 条 · 义务](行为规范002.lean#L152) · [第 49 条 · 条件义务](条文补录401.lean#L834) · [第 50 条 · 前件合读与履行义务](条文补录15301.lean#L1037) · [第 51 条 · 及时办理](条文补录1201.lean#L533) · [第 52 条 · 处理依据转引核对](条文补录14814.lean#L569) · [第 53 条 · 罚款上限](条文补录101.lean#L425) · [第 54 条 · 罚款区间](条文补录001.lean#L2548) · [第 55 条 · 分句明示条件·完整前件与行权分支](条文补录16101.lean#L164) · [第 56 条 · 罚款区间](条文补录001.lean#L2567) · [第 57 条 · 罚款区间](条文补录002.lean#L14) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L572) · [第 59 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 60 条 · 施行日](条文补录14202.lean#L663) |
 | [南昌市青山湖保护条例](原文/南昌市青山湖保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612873ad2f31a3) | 27 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 3 条 · 适用语境与履行义务](条文补录14860.lean#L1048) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L1055) · [第 5 条 · 义务](行为规范002.lean#L159) · [第 6 条 · 义务](行为规范002.lean#L163) · [第 7 条 · 限定方式与履行义务](条文补录14860.lean#L1065) · [第 8 条 · 普遍禁止](条文补录701.lean#L261) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L1073) · [第 10 条 · 机构身份与应办事项记录](条文补录14840.lean#L442) · [第 11 条 · 适用语境与履行义务](条文补录14860.lean#L1082) · [第 12 条 · 适用语境与禁止行为](条文补录14860.lean#L1099) · [第 14 条 · 机构身份与应办事项记录](条文补录14840.lean#L460) · [第 15 条 · 转引依据与办理记录](条文补录14832.lean#L186) · [第 16 条 · 限定方式与履行义务](条文补录14860.lean#L1116) · [第 17 条 · 指定主体实际经办的核对](条文补录14837.lean#L486) · [第 18 条 · 正向行为及其限定核对](条文补录14851.lean#L92) · [第 19 条 · 责令事项及前提核对](条文补录14814.lean#L587) · [第 20 条 · 罚款区间](数值规则.lean#L594) · [第 21 条 · 赔偿和致损归属核对](条文补录14814.lean#L605) · [第 22 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L353) · [第 23 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L371) · [第 24 条 · 处分对象及认定核对](条文补录14814.lean#L623) · [第 25 条 · 指定主体实际经办的核对](条文补录14837.lean#L503) · [第 26 条 · 本法规术语与完整定义的双向比对](条文补录14831.lean#L156) · [第 27 条 · 施行日](条文补录14202.lean#L677) |
 | [南昌市饮用水水源保护条例](原文/南昌市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d170bdb018d2fa2c2ff0f43) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L521) · [第 2 条 · 地域和事项](条文补录301.lean#L756) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L350) · [第 4 条 · 并列两项任务](条文补录1101.lean#L572) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 6 条 · 直接负责事项](条文补录801.lean#L506) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L274) · [第 8 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L377) · [第 11 条 · 公示公开要求](条文补录2401.lean#L76) · [第 12 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L117) · [第 13 条 · 层级履行核对](条文补录4701.lean#L298) · [第 14 条 · 鼓励事项](条文补录1501.lean#L446) · [第 15 条 · 层级履行核对](条文补录4701.lean#L313) · [第 16 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 17 条 · 义务](行为规范002.lean#L170) · [第 18 条 · 制定编制主体](条文补录2201.lean#L298) · [第 19 条 · 条件履责分支核对](条文补录3701.lean#L236) · [第 20 条 · 期限余量](数值规则.lean#L612) · [第 21 条 · 协调关系核对](条文补录2701.lean#L103) · [第 22 条 · 禁止行为](条文补录002.lean#L27) · [第 23 条 · 分项禁止](条文补录301.lean#L773) · [第 24 条 · 分项禁止](条文补录301.lean#L796) · [第 25 条 · 规定要求核对](条文补录1401.lean#L442) · [第 26 条 · 办理程度核对](条文补录2501.lean#L208) · [第 27 条 · 阶段义务](条文补录501.lean#L327) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L444) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 30 条 · 义务](行为规范002.lean#L174) · [第 31 条 · 并列五项任务](条文补录1101.lean#L585) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L911) · [第 33 条 · 义务](行为规范002.lean#L178) · [第 34 条 · 义务](行为规范002.lean#L182) · [第 35 条 · 并列四项任务](条文补录1101.lean#L598) · [第 36 条 · 义务](行为规范002.lean#L186) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L376) · [第 38 条 · 条件义务](条文补录401.lean#L847) · [第 39 条 · 阶段义务](条文补录501.lean#L340) · [第 40 条 · 罚款区间](条文补录002.lean#L45) · [第 41 条 · 罚款区间](条文补录002.lean#L59) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L585) · [第 43 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 44 条 · 施行日](条文补录002.lean#L73) |
 | [南昌经济技术开发区条例](原文/南昌经济技术开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281a948a5b96) | 27 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14822.lean#L173) · [第 3 条 · 适用语境与履行义务](条文补录14860.lean#L1133) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 5 条 · 适用语境与履行义务](条文补录14860.lean#L1150) · [第 6 条 · 适用语境与行使权利](条文补录14860.lean#L1167) · [第 8 条 · 机构身份与应办事项记录](条文补录14840.lean#L478) · [第 9 条 · 并列工作原则逐项记录](条文补录14848.lean#L46) · [第 10 条 · 义务限定核对·依据或标准](条文补录10001.lean#L117) · [第 11 条 · 义务](行为规范001.lean#L275) · [第 12 条 · 主语或事项与履行记录](条文补录14821.lean#L300) · [第 13 条 · 工作措施与目标分列核对](条文补录14845.lean#L88) · [第 14 条 · 工作措施与目标分列核对](条文补录14845.lean#L107) · [第 15 条 · 禁止行为与对象同案核对](条文补录14851.lean#L108) · [第 16 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 17 条 · 义务](行为规范001.lean#L279) · [第 18 条 · 义务](行为规范001.lean#L283) · [第 19 条 · 适用语境与履行义务](条文补录14860.lean#L1184) · [第 20 条 · 主语或事项与履行记录](条文补录14821.lean#L318) · [第 22 条 · 适用语境与履行义务](条文补录14860.lean#L1201) · [第 23 条 · 完整前件与行权分支](条文补录14813.lean#L385) · [第 24 条 · 义务](行为规范001.lean#L287) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 26 条 · 指定主体实际经办的核对](条文补录14837.lean#L520) · [第 27 条 · 施行日](条文补录14202.lean#L694) |

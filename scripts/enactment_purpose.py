@@ -65,6 +65,35 @@ def compound_select(text):
     r=compound(q)
     if r:return [r[0],q,[1,len(r[1][0]),len(r[2]),len(r[3])]]
 
+# 只核对第一条明示的公共政策目标、立法依据和地方背景。保留并列目标及其共同限定。
+POLICY_AIM='首条公共目的和立法依据分栏核对'
+GOAL_KINDS={POLICY_AIM}
+KINDS.update(GOAL_KINDS)
+def policy_goal(q):
+    from scoped_acts import balanced
+    m=HEAD.fullmatch(q)
+    if not m or any(p.search(q) for p in (SKIP,EXTRA,FILTER)):return
+    if re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff“”]|\.mark|PAGE|http|�|[：:；;]|^为此|技术流程|采样|标本|实验|试验|化验|药品生产|工艺|检测方法|操作规程|繁殖|繁育|工程技术|检验方法|病毒|遗传技术|技术要求|技术规范|防护用品|配制|消毒|采集血|血液|实验室|采血|传染病防治技术|技术防范|装备|弹药|作战|武器|枪|爆破|军事设施|战术|战时|军火|训练|部署|武装|技术手段|安全检查|侦查|防爆|预警系统|监测系统|处置程序|防御设施|网络攻击|反恐|排查|制备|应当|不得|必须|可以|禁止|下列|除外|适用范围',q):return
+    goals=m[2]
+    local=basis=''
+    bg=re.search(r'[，,]((?:结合|联系|根据)[^，,]{1,39}(?:实际情况|实际|具体情况|实际需要|实际和需要))$',goals)
+    if bg:local=bg[1];goals=goals[:bg.start()]
+    ref=re.search(r'[，,]((?:根据|依照|遵照|参照|依据|按照)[^，,]{3,230})$',goals)
+    if ref:
+        basis=ref[1];goals=goals[:ref.start()]
+        if not re.search('法|条例|规定|办法|规则|规章|《|政策|决定|细则',basis):return
+    if not basis and not local:return
+    if not re.match('促进|增强|构建|加强|增进|发挥|提高|推进|推动|防止|鼓励|保障|维护|保护|规范|建立|完善|预防|培育|弘扬|改善|贯彻|加快|传承|倡导|发展|引导|实现|优化|有效|统筹|支持|巩固|坚持|深入|落实|确保|减少|健全|制止|合理|适应|进一步',goals):return
+    if re.search(r'实际情况|根据|依照|依据|按照|参照|结合本|联系本|制定本|[，,、的和及与或]$',goals):return
+    if not all(balanced(z) for z in (goals,basis,local)):return
+    return POLICY_AIM,[goals],basis,local
+
+def policy_goal_select(text):
+    if not text.startswith('第一条　'):return
+    q=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    r=policy_goal(q)
+    if r:return [r[0],q,[1,len(r[1][0]),len(r[2]),len(r[3])]]
+
 INTRO='''import LocalLaw.EnactmentPurpose
 
 /- 仅核对本法规第一条列明的立法目的及相关依据和地方背景。按原文分段保留共同限定和列举内容。
@@ -78,7 +107,7 @@ open LocalLaw.EnactmentPurpose
 '''
 
 def render_clause(tag,kind,quote):
-    typ,goals,basis,local=compound(quote) if kind==COMPOUND else parse(quote)
+    typ,goals,basis,local=policy_goal(quote) if kind in GOAL_KINDS else compound(quote) if kind==COMPOUND else parse(quote)
     assert typ==kind
     fields=', '.join('"'+s+'"' for s in goals)
     opt=lambda s:'some "'+s+'"' if s else 'none'

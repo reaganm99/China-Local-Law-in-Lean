@@ -50,6 +50,37 @@ def select(text):
         q=s+'。'
         r=parse(q)
         if r and x.count(q)==1:return [r[0],q,list(map(len,r[3:]))]
+# 分别核对并列句中的两项行为，所有共同前提和省略主体均按原条补足。
+DUAL_KINDS={'并列分句核对'+TYPES[a]+'与'+TYPES[b] for a in TYPES for b in TYPES}
+KINDS.update(DUAL_KINDS)
+def dual_parse(q):
+    from scoped_acts import unit_parse,plain_clause,UNIT_BLOCK,WORD
+    if not 13<=len(q)<=265 or q[-1] not in '。；' or not plain_clause(q):return
+    if UNIT_BLOCK.search(q) or re.search('但|除外|方可|才可|所有权|是否|不可以|有权利|，或者|，或|，直至|之一|否则|是指|所称|视为|应当承担|列入.*目录的|免除|不适用|转为|不予|应当予以.*的，|禁止性|不应当|不必|未按|拒绝|违反|标本|遗体|尸体|消毒|处置流程|传染|高危|安防|防暴|枪|弹药|危险品|武器|防控|灾害处置|军|法定情形|下列|[：:;；。]',q[:-1]):return
+    marks=list(WORD.finditer(q))
+    if len(marks)!=2 or any(x[0] not in OPS for x in marks):return
+    m,n=marks
+    sep=q.rfind('，',m.end(),n.start())
+    if sep<0:return
+    l,r=q[:sep],q[sep+1:]
+    if not unit_parse(l+'。') or not unit_parse(r):return
+    left,op,x=l[:m.start()],m[0],l[m.end():]
+    right,op2,y=q[sep+1:n.start()],n[0],q[n.end():-1]
+    if not left or left==right and x==y:return
+    if any(zz.endswith(('用于','依法','之前','之后','产生','认为','中的','注明','声称','明确','要求','认定','表明','关于','决定','遵守','包括','经','属于','规定','下','体现','按照','受到','符合','与','等','内的')) for zz in (left,right)):return
+    if right.startswith(('并','同时','以及','且','还','与','和','有关的','不得','才','或','可以','又','也','以','将','由','在','对')):return
+    if right and not re.search(r'(?:局|处|部|厅|政府|部门|单位|组织|人|机构|主体|代表|委员会|成员|大会|企业|机关|会议|中心|公司|学校|居民|业主|用户|管理者|有关各方|经营者|代表团|主席团|街道办事处|组织者|村民|个人|公民|劳动者|群众|经营户|承办方|双方|一方|行使者|社区|公众|社会团体)$',right):return
+    if any(re.search('^(?:在|向|对|针对|按照|根据|依照|自|从|以|经|由|除|因|于)[^，]{1,40}(?:内|外|中|后|前|时|上|下|规定|要求|同意|批准|情况|方式|手续)$|，(?:按照|在|由|向|自|从|经|依照|根据|以|如|若|受|因|对|并非|造成|承办|且|接受|提出|有关|不再|其他|其|未|该|属|为|非|将)|(?:内|外|的|等|如|起|以前|以后|期间|和|及|或者|时限|按照规定|，|与|、|依法|有关规定|要求的|符合条件|义务的|规定的|有权)$',act) for act in (x,y)):return
+    a,b=OPS[op],OPS[op2]
+    return '并列分句核对'+TYPES[a]+'与'+TYPES[b],a,b,left,op,x,'，',right,op2,y
+
+def dual_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[；。]',body):
+        if len(TOKEN.findall(q))!=2 or body.count(q)!=1:continue
+        r=dual_parse(q)
+        if r:return [r[0],q,list(map(len,r[3:]))]
+
 INTRO='''import LocalLaw.PairedNorms
 
 /- 单独核实两个分句。共同主语、限定、前后阶段、对象和例外按同一事项完整补足，
@@ -63,8 +94,8 @@ open LocalLaw.PairedNorms
 
 '''
 def render_clause(tag,kind,quote):
-    typ,a,b,left,op,x,sep,right,op2,y=parse(quote)
-    assert typ==kind and quote==left+op+x+sep+right+op2+y+'。'
+    typ,a,b,left,op,x,sep,right,op2,y=dual_parse(quote) if kind in DUAL_KINDS else parse(quote)
+    assert typ==kind and quote==left+op+x+sep+right+op2+y+quote[-1]
     u,v=ANS[a];w,z=ANS[b]
     return f'''def check_{tag} : Rule :=
   ⟨⟨"{left}", .{a}, "{x}"⟩, ⟨"{right}", .{b}, "{y}"⟩⟩

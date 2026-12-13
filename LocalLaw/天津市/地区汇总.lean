@@ -28,9 +28,13 @@ import LocalLaw.«天津市».«本级».«天津市促进海水淡化产业发�
 import LocalLaw.«天津市».«本级».«天津市促进科技成果转化条例»
 import LocalLaw.«天津市».«本级».«天津市促进精神文明建设条例»
 import LocalLaw.«天津市».«本级».«天津市全民健身条例»
+import LocalLaw.«天津市».«本级».«天津市公共交通治安管理条例»
 import LocalLaw.«天津市».«本级».«天津市公共文化服务保障与促进条例»
+import LocalLaw.«天津市».«本级».«天津市公共消防设施管理条例»
+import LocalLaw.«天津市».«本级».«天津市公安机关警务辅助人员管理条例»
 import LocalLaw.«天津市».«本级».«天津市养犬管理条例»
 import LocalLaw.«天津市».«本级».«天津市农民专业合作社促进条例»
+import LocalLaw.«天津市».«本级».«天津市农药管理条例»
 import LocalLaw.«天津市».«本级».«天津市制定规章设定罚款限额规定»
 import LocalLaw.«天津市».«本级».«天津市区人民代表大会常务委员会街道工作委员会工作条例»
 import LocalLaw.«天津市».«本级».«天津市区级以下人民代表大会代表选举实施细则»
@@ -182,6 +186,12 @@ import LocalLaw.«天津市».«本级».«条文补录15601»
 import LocalLaw.«天津市».«本级».«条文补录15602»
 import LocalLaw.«天津市».«本级».«条文补录1601»
 import LocalLaw.«天津市».«本级».«条文补录1602»
+import LocalLaw.«天津市».«本级».«条文补录16101»
+import LocalLaw.«天津市».«本级».«条文补录16201»
+import LocalLaw.«天津市».«本级».«条文补录16301»
+import LocalLaw.«天津市».«本级».«条文补录16401»
+import LocalLaw.«天津市».«本级».«条文补录16501»
+import LocalLaw.«天津市».«本级».«条文补录16601»
 import LocalLaw.«天津市».«本级».«条文补录1701»
 import LocalLaw.«天津市».«本级».«条文补录1801»
 import LocalLaw.«天津市».«本级».«条文补录1901»

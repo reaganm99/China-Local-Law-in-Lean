@@ -667,6 +667,18 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = consequence_checks.response_select(text)
         elif model is policy_measures and kind in policy_measures.LOCAL_KINDS:
             found = policy_measures.local_select(text)
+        elif model is conditional_routes and kind in conditional_routes.CASE_KINDS:
+            found = conditional_routes.case_select(text)
+        elif model is office_remits and kind in office_remits.OFFICE_KINDS:
+            found = office_remits.designated_select(text)
+        elif model is first_two_items and kind in first_two_items.ITEM_KINDS:
+            found = first_two_items.pair_select(text)
+        elif model is scoped_acts and kind in scoped_acts.UNIT_KINDS:
+            found = scoped_acts.unit_select(text)
+        elif model is paired_norms and kind in paired_norms.DUAL_KINDS:
+            found = paired_norms.dual_select(text)
+        elif model is enactment_purpose and kind in enactment_purpose.GOAL_KINDS:
+            found = enactment_purpose.policy_goal_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:
@@ -695,6 +707,8 @@ def generate(file, city, inv, ids, names, out, imports, module):
                 segment += '-- 主体栏为原句直接限定的对象或事项。事项本身需要符合要求时，不据此指定负责机关。\n'
             if model is scoped_acts and kind in scoped_acts.LEAD_KINDS:
                 segment += '-- 前件与主体栏合读。以逗号结束的前件不推定主体，另核主体或事项归属、其余分支和例外。只检查所引分句。\n'
+            if model is scoped_acts and kind in scoped_acts.UNIT_KINDS:
+                segment += '-- 只核对所引行为，前置限定与主体合读。省略条件和主体、后续分支及例外须按原条核实。\n'
             segment += model.render_clause(tag,kind,quote)+'\n\n'
         else:
             segment = f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n原文\n{text}\n{label} · 「{quote}」\n-/\n'

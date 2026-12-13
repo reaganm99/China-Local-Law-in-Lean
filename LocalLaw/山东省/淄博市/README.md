@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **50 件**。其中 48 件合计 **1,937 条**，2 件条数待核。已开始 48 件，含 1664 条规则和 47 条施行日。
+候选 **50 件**。其中 48 件合计 **1,937 条**，2 件条数待核。已开始 48 件，含 1751 条规则和 48 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,393 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [淄博市人民防空工程建设管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f334d23321)
+
+索引公布日 2004-06-01。
+
+> 第一条　为了加强人民防空工程（以下简称人防工程）的建设和管理，保护人民生命和财产安全，根据《中华人民共和国人民防空法》和《山东省实施＜中华人民共和国人民防空法＞办法》，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。以加强建设管理及保护生命财产为目的。 -/
+def civilPurpose (management life property : Bool) : Bool := management && life && property
+
+theorem civilPurpose_rule (management life property : Bool) :
+    civilPurpose management life property = (management && life && property) := rfl
+
+example : civilPurpose true true true = true := by decide
+example : civilPurpose true true false = false := by decide
+```
+
+</details>
+
+> 第二条　本条例所称人防工程是指为保障战时人员与物资掩蔽、人民防空指挥、医疗救护等而单独修建的地下防护建筑，以及结合地面建筑修建的战时可用于防空的地下室（以下简称防空地下室）。
+
+[第 2 条 · 法规划分的工程类别 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规划分的工程类别。范围包括单独修建的地下防护建筑及结合地面建筑修建的防空地下室。 -/
+def classifiedCivilWorks (independentProtectiveBuilding integratedCivilBasement : Bool) : Bool := independentProtectiveBuilding || integratedCivilBasement
+
+theorem classifiedCivilWorks_rule (independentProtectiveBuilding integratedCivilBasement : Bool) :
+    classifiedCivilWorks independentProtectiveBuilding integratedCivilBasement = (independentProtectiveBuilding || integratedCivilBasement) := rfl
+
+example : classifiedCivilWorks false true = true := by decide
+example : classifiedCivilWorks false false = false := by decide
+```
+
+</details>
+
+> 第六条　市、区县人民政府和同级军事机关领导本行政区域内的人民防空工作。
+> 市人民防空主管部门统一负责本市行政区域内人防工程的建设和管理工作；区县人民防空主管部门负责本行政区域内人防工程的建设和管理工作。
+> 计划、规划、建设、国土资源、财政、公安消防等部门，应当按照各自职责，做好人防工程建设管理的相关工作。
+
+[第 6 条 · 行政职责 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政职责。市级主管部门统一负责，区县主管部门负责本行政区域。 -/
+def districtRemit (districtOffice withinDistrict : Bool) : Bool := districtOffice && withinDistrict
+
+theorem districtRemit_rule (districtOffice withinDistrict : Bool) :
+    districtRemit districtOffice withinDistrict = (districtOffice && withinDistrict) := rfl
+
+example : districtRemit true true = true := by decide
+example : districtRemit true false = false := by decide
+```
+
+</details>
+
+> 第八条　一切组织和个人都有得到人民防空保护的权利；都必须依法履行人民防空的义务。
+
+[第 8 条 · 主体范围 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 主体范围。组织或个人均属于权利义务主体。 -/
+def civilSubject (organization individual : Bool) : Bool := organization || individual
+
+theorem civilSubject_rule (organization individual : Bool) :
+    civilSubject organization individual = (organization || individual) := rfl
+
+example : civilSubject false true = true := by decide
+example : civilSubject false false = false := by decide
+```
+
+</details>
+
+> 第十一条　对在人防工程建设和管理工作中做出显著成绩的单位和个人，市、区县人民政府和同级军事机关给予表彰和奖励。
+
+[第 11 条 · 表彰条件 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L65)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 表彰条件。单位或个人在建设管理中做出显著成绩的，属于表彰奖励对象。 -/
+def commendation (organization individual distinguished : Bool) : Bool := (organization || individual) && distinguished
+
+theorem commendation_rule (organization individual distinguished : Bool) :
+    commendation organization individual distinguished = ((organization || individual) && distinguished) := rfl
+
+example : commendation true false true = true := by decide
+example : commendation true false false = false := by decide
+```
+
+</details>
+
+> 第十五条　市、区县人民防空主管部门应当依据人防工程建设规划，编制本级人防工程建设中长期计划，经本级人民政府发展计划主管部门审核，报上一级人民防空主管部门批准后实施。
+
+[第 15 条 · 计划审批程序 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计划审批程序。依规划编制的中长期计划经本级发展计划主管部门审核，并由上一级主管部门批准后实施。 -/
+def planImplementation (basedOnPlan reviewed approved : Bool) : Bool := basedOnPlan && reviewed && approved
+
+theorem planImplementation_rule (basedOnPlan reviewed approved : Bool) :
+    planImplementation basedOnPlan reviewed approved = (basedOnPlan && reviewed && approved) := rfl
+
+example : planImplementation true true true = true := by decide
+example : planImplementation true true false = false := by decide
+```
+
+</details>
+
+> 第十七条　城市供电、供水、供气、供热、通信、交通等公用基础设施及其重要物资储备工程、重要经济目标的规划和建设，应当注重开发利用地下空间，采取可靠的防护技术措施，增强防空抗毁能力。
+> 城市地下交通干线、地下过街道、地下停车场及其他地下工程的建设应当兼顾人民防空需要。
+
+[第 17 条 · 规划统筹义务 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L91)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划统筹义务。城市地下交通、地下过街道、地下停车场及其他地下工程的建设应兼顾法定人民防空需要。 -/
+def undergroundPlanningDuty (urbanUndergroundProject considersStatutoryNeeds : Bool) : Bool := urbanUndergroundProject && considersStatutoryNeeds
+
+theorem undergroundPlanningDuty_rule (urbanUndergroundProject considersStatutoryNeeds : Bool) :
+    undergroundPlanningDuty urbanUndergroundProject considersStatutoryNeeds = (urbanUndergroundProject && considersStatutoryNeeds) := rfl
+
+example : undergroundPlanningDuty true true = true := by decide
+example : undergroundPlanningDuty true false = false := by decide
+```
+
+</details>
+
+> 第十八条　人防工程建设分工和经费来源按下列规定执行：
+> （一）人民防空指挥工程，由人民防空主管部门组织修建，建设经费由本级人民政府预算安排；
+> （二）公用的人员掩蔽工程和疏散干道工程，由人民防空主管部门组织修建，建设经费由各级人民政府预算安排、国家预算补助和人民防空主管部门筹措解决；
+> （三）医疗救护、物资储备、重要经济目标和防空专业队防护等专用工程，由有关部门负责组织修建，建设经费列入基本建设投资计划；
+> （四）单位的人员、物资掩蔽工程，由单位负责组织修建，建设经费由单位自筹；
+> （五）防空地下室工程，由有关单位或者个人负责组织修建，建设经费由单位或者个人筹措。
+
+[第 18 条 · 单位工程经费来源 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位工程经费来源。单位的人员及物资掩蔽工程由单位组织建设且经费自筹。 -/
+def unitFunding (unitOrganizes selfFinanced : Bool) : Bool := unitOrganizes && selfFinanced
+
+theorem unitFunding_rule (unitOrganizes selfFinanced : Bool) :
+    unitFunding unitOrganizes selfFinanced = (unitOrganizes && selfFinanced) := rfl
+
+example : unitFunding true true = true := by decide
+example : unitFunding true false = false := by decide
+```
+
+</details>
+
+> 第十九条　城市规划区内的新建民用建筑，建设单位应当按照国家规定同步建设符合防护标准的防空地下室。
+
+[第 19 条 · 建设单位义务触发条件 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L123)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设单位义务触发条件。城市规划区内新建民用建筑的建设单位负有同步建设义务。 -/
+def concurrentConstructionDuty (inUrbanPlanningArea newConstruction civilBuilding : Bool) : Bool := inUrbanPlanningArea && newConstruction && civilBuilding
+
+theorem concurrentConstructionDuty_rule (inUrbanPlanningArea newConstruction civilBuilding : Bool) :
+    concurrentConstructionDuty inUrbanPlanningArea newConstruction civilBuilding = (inUrbanPlanningArea && newConstruction && civilBuilding) := rfl
+
+example : concurrentConstructionDuty true true true = true := by decide
+example : concurrentConstructionDuty true false true = false := by decide
+```
+
+</details>
+
+> 第二十一条　应当修建防空地下室的新建民用建筑，因地质、地形等原因不宜修建的，应当报人民防空主管部门批准，并按照规定缴纳易地建设费，由人民防空主管部门组织易地修建。
+
+[第 21 条 · 易地建设审批和缴费 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L136)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 易地建设审批和缴费。因地质、地形等不宜修建时，办理易地建设需经主管部门批准并依规定缴费。 -/
+def relocationProcedure (unsuitable approved feePaid : Bool) : Bool := unsuitable && approved && feePaid
+
+theorem relocationProcedure_rule (unsuitable approved feePaid : Bool) :
+    relocationProcedure unsuitable approved feePaid = (unsuitable && approved && feePaid) := rfl
+
+example : relocationProcedure true true true = true := by decide
+example : relocationProcedure true false true = false := by decide
+```
+
+</details>
+
+> 第二十三条　除国家和省规定的减免项目外，任何部门和个人不得批准减少应建防空地下室建筑面积和减免易地建设费，或者降低防空地下室防护标准。
+
+[第 23 条 · 减免审批边界 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L149)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 减免审批边界。无国家或省规定的减免项目时，不得批准减免易地建设费。 -/
+def feeReliefException (nationalProject provincialProject : Bool) : Bool := nationalProject || provincialProject
+
+theorem feeReliefException_rule (nationalProject provincialProject : Bool) :
+    feeReliefException nationalProject provincialProject = (nationalProject || provincialProject) := rfl
+
+example : feeReliefException false true = true := by decide
+example : feeReliefException false false = false := by decide
+```
+
+</details>
+
+> 第二十五条　防空地下室竣工后，由人民防空主管部门按照《人防工程施工及验收规范》和《人民防空工程质量检验评定标准》的规定，实行备案审查，审查不合格的，不得投入使用。
+
+[第 25 条 · 竣工备案审查 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L162)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工备案审查。竣工后备案审查未合格不得投入使用。 -/
+def passedFilingReview (filed passed : Bool) : Bool := filed && passed
+
+theorem passedFilingReview_rule (filed passed : Bool) :
+    passedFilingReview filed passed = (filed && passed) := rfl
+
+example : passedFilingReview true true = true := by decide
+example : passedFilingReview true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　任何单位和个人不得实施下列行为：
+> （一）侵占人防工程；
+> （二）向人防工程内排放废水、废气和倾倒废弃物；
+> （三）在人防工程出入口设置障碍、堆放物品，妨碍人防工程维护、管理和使用；
+> （四）在单独修建的人防工程口部预留建筑物倒塌半径防护范围内新建、改建、扩建其他建筑物；
+> （五）未经批准，在单独修建的人防工程五十米范围内采石、取土、爆破、挖洞；
+> （六）改变人防工程主体结构、拆除人防工程设备设施或者其他危害人防工程安全和使用效能的行为；
+> （七）故意损坏人防设施或者在人防工程内生产或者储存易燃、易爆、剧毒、放射性和腐蚀性等危险品。
+
+[第 29 条 · 环保禁止条款 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L175)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 环保禁止条款。排放废水、废气或倾倒废弃物均属禁止行为。 -/
+def prohibitedDischarge (wastewater exhaust dumping : Bool) : Bool := wastewater || exhaust || dumping
+
+theorem prohibitedDischarge_rule (wastewater exhaust dumping : Bool) :
+    prohibitedDischarge wastewater exhaust dumping = (wastewater || exhaust || dumping) := rfl
+
+example : prohibitedDischarge false true false = true := by decide
+example : prohibitedDischarge false false false = false := by decide
+```
+
+</details>
+
+> 第三十一条　人防工程确需拆除的，应当经市人民防空主管部门审核，报原批准机关批准，并由拆除单位按照相同防护等级和建筑面积重建或者按照重置价格补偿。
+
+[第 31 条 · 拆除审批、重建或补偿 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L195)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拆除审批、重建或补偿。确需拆除需经市主管部门审核及原批准机关批准，并按规定重建或补偿。 -/
+def removalProcedure (necessary reviewed approved rebuilt compensated : Bool) : Bool := necessary && reviewed && approved && (rebuilt || compensated)
+
+theorem removalProcedure_rule (necessary reviewed approved rebuilt compensated : Bool) :
+    removalProcedure necessary reviewed approved rebuilt compensated = (necessary && reviewed && approved && (rebuilt || compensated)) := rfl
+
+example : removalProcedure true true true false true = true := by decide
+example : removalProcedure true true false true true = false := by decide
+```
+
+</details>
+
+> 第三十六条　国家机关及其工作人员在人防工程的建设和管理工作中，有下列行为之一的，依法给予行政处分；造成损失的，依法承担赔偿责任；构成犯罪的，依法追究刑事责任：
+> （一）收取防空地下室易地建设费后，未按规定建设人防工程的；
+> （二）索取、收受贿赂的；
+> （三）截留、克扣、挪用、贪污人防工程建设资金的；
+> （四）玩忽职守、滥用职权、徇私舞弊、弄虚作假的。
+
+[第 36 条 · 赔偿责任 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L208)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 赔偿责任。列举违法行为造成损失时，依法承担赔偿责任。 -/
+def civilCompensation (listedMisconduct loss : Bool) : Bool := listedMisconduct && loss
+
+theorem civilCompensation_rule (listedMisconduct loss : Bool) :
+    civilCompensation listedMisconduct loss = (listedMisconduct && loss) := rfl
+
+example : civilCompensation true true = true := by decide
+example : civilCompensation true false = false := by decide
+```
+
+</details>
+
+> 第三十八条　本条例所称民用建筑，是指除工业生产厂房及配套设施以外的所有非生产性建筑。
+
+[第 38 条 · 民用建筑定义 · 查看 Lean 形式化](淄博市人民防空工程建设管理条例.lean#L225)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民用建筑定义。民用建筑属于非生产性建筑，排除工业生产厂房及配套设施。 -/
+def civilBuilding (nonproductive industrialPlant ancillary : Bool) : Bool := nonproductive && !(industrialPlant || ancillary)
+
+theorem civilBuilding_rule (nonproductive industrialPlant ancillary : Bool) :
+    civilBuilding nonproductive industrialPlant ancillary = (nonproductive && !(industrialPlant || ancillary)) := rfl
+
+example : civilBuilding true false false = true := by decide
+example : civilBuilding true false true = false := by decide
+```
+
+</details>
+
+### [淄博市公共汽车客运管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3aa5122b5)
+
+索引公布日 2001-12-10。
+
+> 第一条　为了加强公共汽车客运管理，维护营运秩序，提高服务质量，保障乘客和经营者的合法权益，根据本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](淄博市公共汽车客运管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。条例目的包括维护营运秩序、提高服务质量并保障乘客和经营者的合法权益。 -/
+def busPurpose (order quality passengerRights operatorRights : Bool) : Bool := order && quality && passengerRights && operatorRights
+
+theorem busPurpose_rule (order quality passengerRights operatorRights : Bool) :
+    busPurpose order quality passengerRights operatorRights = (order && quality && passengerRights && operatorRights) := rfl
+
+example : busPurpose true true true true = true := by decide
+example : busPurpose true true false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　遇有抢险救灾或者其他特殊情况时，经营者和驾驶员应当服从交通行政主管部门或者公安交通管理部门统一调度用车。
+
+[第 24 条 · 特殊情形调度义务 · 查看 Lean 形式化](淄博市公共汽车客运管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特殊情形调度义务。遇抢险救灾或其他特殊情形，经营者或驾驶员服从两类主管机关之一的统一用车调度。 -/
+def dispatchDuty (rescue special operator driver transportAgency trafficPolice : Bool) : Bool := (rescue || special) && (operator || driver) && (transportAgency || trafficPolice)
+
+theorem dispatchDuty_rule (rescue special operator driver transportAgency trafficPolice : Bool) :
+    dispatchDuty rescue special operator driver transportAgency trafficPolice = ((rescue || special) && (operator || driver) && (transportAgency || trafficPolice)) := rfl
+
+example : dispatchDuty true false false true true false = true := by decide
+example : dispatchDuty false false true true true true = false := by decide
+```
+
+</details>
 
 ### [淄博市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff80818180adc6080180d120f1536727)
 
@@ -284,6 +671,724 @@ example : ¬ meetsMinimumFacilityCoverage [5, 0, 2] := by
 
 </details>
 
+### [淄博市殡葬管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163c8d32d5f6c45)
+
+索引公布日 2012-08-02，施行日 2012-08-02。
+
+> 第一条　为了加强殡葬管理，推进殡葬改革，促进社会主义精神文明建设，根据国务院《殡葬管理条例》，结合本市实际，制定本条例。\
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。加强殡葬管理、推进改革及促进社会主义精神文明建设。 -/
+def funeralPurpose (management reform civility : Bool) : Bool := management && reform && civility
+
+theorem funeralPurpose_rule (management reform civility : Bool) :
+    funeralPurpose management reform civility = (management && reform && civility) := rfl
+
+example : funeralPurpose true true true = true := by decide
+example : funeralPurpose true false true = false := by decide
+```
+
+</details>
+
+> 第二条　本市行政区域内的殡葬活动、殡葬服务和管理，适用本条例。\
+
+[第 2 条 · 地域及事项 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地域及事项。市行政区域内的殡葬活动、服务或管理在适用范围内。 -/
+def funeralScope (inCity activity service management : Bool) : Bool := inCity && (activity || service || management)
+
+theorem funeralScope_rule (inCity activity service management : Bool) :
+    funeralScope inCity activity service management = (inCity && (activity || service || management)) := rfl
+
+example : funeralScope true false true false = true := by decide
+example : funeralScope false true true true = false := by decide
+```
+
+</details>
+
+> 第三条　殡葬管理工作坚持实行火葬、破除丧葬陋俗、文明节俭办丧事的原则。\
+> 尊重少数民族的丧葬习俗。自愿改革丧葬习俗的，他人不得干涉。\
+
+[第 3 条 · 自愿改革丧葬习俗 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自愿改革丧葬习俗。不得干涉他人自愿改革丧葬习俗。 -/
+def interferenceProhibited (voluntaryReform interference : Bool) : Bool := voluntaryReform && interference
+
+theorem interferenceProhibited_rule (voluntaryReform interference : Bool) :
+    interferenceProhibited voluntaryReform interference = (voluntaryReform && interference) := rfl
+
+example : interferenceProhibited true true = true := by decide
+example : interferenceProhibited true false = false := by decide
+```
+
+</details>
+
+> 第五条　市、区(县)人民政府应当制定殡葬设施建设规划，将新建和改建殡仪馆(含火葬场，下同)、公墓(含骨灰堂等骨灰安放设施，下同)等纳入城乡建设规划和土地利用计划。\
+
+[第 5 条 · 纳入相关规划 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 纳入相关规划。新建或改建设施纳入城乡建设规划和土地利用计划。 -/
+def facilityPlan (newBuild renovation urbanRuralPlan landPlan : Bool) : Bool := (newBuild || renovation) && urbanRuralPlan && landPlan
+
+theorem facilityPlan_rule (newBuild renovation urbanRuralPlan landPlan : Bool) :
+    facilityPlan newBuild renovation urbanRuralPlan landPlan = ((newBuild || renovation) && urbanRuralPlan && landPlan) := rfl
+
+example : facilityPlan false true true true = true := by decide
+example : facilityPlan true false true false = false := by decide
+```
+
+</details>
+
+> 第六条　建设殡葬设施应当根据全市殡葬设施建设规划，履行审批手续：\
+> （一）新建和改建殡仪馆，由市、区(县)民政部门会同有关部门提出方案，报同级人民政府审批；\
+> （二）农村为村民设置的公益性墓地应当经乡(镇)人民政府审核同意后，报区(县)民政部门审批；\
+> （三）建设经营性公墓，由区(县)民政部门会同有关部门提出方案，经市民政部门审核同意后，报省民政部门审批。\
+
+[第 6 条 · 经营性公墓审批 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营性公墓审批。区县联合提出方案，市民政审核同意后报省民政审批。 -/
+def commercialCemeteryApproval (districtProposal cityConsent provincialApproval : Bool) : Bool := districtProposal && cityConsent && provincialApproval
+
+theorem commercialCemeteryApproval_rule (districtProposal cityConsent provincialApproval : Bool) :
+    commercialCemeteryApproval districtProposal cityConsent provincialApproval = (districtProposal && cityConsent && provincialApproval) := rfl
+
+example : commercialCemeteryApproval true true true = true := by decide
+example : commercialCemeteryApproval true false true = false := by decide
+```
+
+</details>
+
+> 第七条　禁止在下列区域建造坟墓：\
+> （一）耕地、林地；\
+> （二）城市公园、风景名胜区、文物保护区；\
+> （三）水库、河流堤坝附近和水源保护区；\
+> （四）铁路、公路主干线两侧500米内；\
+> （五）城市总体规划区内的建成区及村镇规划区范围内。\
+> 前款规定区域内现有的坟墓，除受国家保护的具有历史、艺术、科学价值的予以保留外，应当限期迁移或者深埋不留坟头。\
+
+[第 7 条 · 部分禁建区域 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L80)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部分禁建区域。耕地、林地、城市公园、风景名胜区或文物保护区不得建造坟墓。 -/
+def graveRestrictedArea (farmland forest park scenic cultural : Bool) : Bool := farmland || forest || park || scenic || cultural
+
+theorem graveRestrictedArea_rule (farmland forest park scenic cultural : Bool) :
+    graveRestrictedArea farmland forest park scenic cultural = (farmland || forest || park || scenic || cultural) := rfl
+
+example : graveRestrictedArea false true false false false = true := by decide
+example : graveRestrictedArea false false false false false = false := by decide
+```
+
+</details>
+
+> 第八条　禁止建立和恢复宗族墓地和宗族祠堂。禁止建立寿穴。禁止在公墓以外建造坟墓、树立墓碑。\
+
+[第 8 条 · 公墓外禁止事项 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公墓外禁止事项。禁止在公墓外建墓或立碑。 -/
+def outsideCemetery (outside grave monument : Bool) : Bool := outside && (grave || monument)
+
+theorem outsideCemetery_rule (outside grave monument : Bool) :
+    outsideCemetery outside grave monument = (outside && (grave || monument)) := rfl
+
+example : outsideCemetery true false true = true := by decide
+example : outsideCemetery false true true = false := by decide
+```
+
+</details>
+
+> 第九条　殡葬设备必须符合国家规定的技术标准，禁止制造、销售不符合国家技术标准的殡葬设备。\
+> 禁止沿街露天经营摆放花圈等殡葬用品。\
+
+[第 9 条 · 设备质量限制 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L112)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 设备质量限制。禁止制造或销售不符合国家技术标准的殡葬设备。 -/
+def substandardEquipment (manufacture sale meetsStandard : Bool) : Bool := (manufacture || sale) && !meetsStandard
+
+theorem substandardEquipment_rule (manufacture sale meetsStandard : Bool) :
+    substandardEquipment manufacture sale meetsStandard = ((manufacture || sale) && !meetsStandard) := rfl
+
+example : substandardEquipment false true false = true := by decide
+example : substandardEquipment true true true = false := by decide
+```
+
+</details>
+
+> 第十条　禁止制造销售封建迷信殡葬用品及棺材等土葬用品。\
+
+[第 10 条 · 用品产销禁令 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L126)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用品产销禁令。禁止制造或销售条文列举的迷信殡葬用品及棺材等土葬用品。 -/
+def prohibitedGoods (superstitious burial manufacture sale : Bool) : Bool := (superstitious || burial) && (manufacture || sale)
+
+theorem prohibitedGoods_rule (superstitious burial manufacture sale : Bool) :
+    prohibitedGoods superstitious burial manufacture sale = ((superstitious || burial) && (manufacture || sale)) := rfl
+
+example : prohibitedGoods false true true false = true := by decide
+example : prohibitedGoods true true false false = false := by decide
+```
+
+</details>
+
+> 第十二条　殡葬活动不得妨碍社会公共秩序、危害公共安全、侵害他人合法权益，不得借机敛财、搞封建迷信活动。\
+> 禁止在广场、学校、医院、住宅小区、城乡道路、林地搭设灵棚、停放遗体(医院太平间除外)和抛撒、焚烧祭祀品。\
+
+[第 12 条 · 一般活动约束 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L139)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 一般活动约束。妨碍公共秩序、危害公共安全、侵害权益、借机敛财或搞封建迷信活动均属禁止。 -/
+def funeralMisconduct (disorder endangersSafety infringes profiteering superstition : Bool) : Bool := disorder || endangersSafety || infringes || profiteering || superstition
+
+theorem funeralMisconduct_rule (disorder endangersSafety infringes profiteering superstition : Bool) :
+    funeralMisconduct disorder endangersSafety infringes profiteering superstition = (disorder || endangersSafety || infringes || profiteering || superstition) := rfl
+
+example : funeralMisconduct false false true false false = true := by decide
+example : funeralMisconduct false false false false false = false := by decide
+```
+
+</details>
+
+> 第十三条　死者有亲属的，亲属是丧事承办人；死者有亲属又有工作单位的，单位应当协助丧事承办人办理丧事。死者没有亲属的，其生前工作单位或者临终居住地的村(居)民委员会是丧事承办人。\
+
+[第 13 条 · 单位协助义务 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L153)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位协助义务。死者同时有亲属和工作单位时，单位应协助承办丧事。 -/
+def employerAssistance (relatives employer : Bool) : Bool := relatives && employer
+
+theorem employerAssistance_rule (relatives employer : Bool) :
+    employerAssistance relatives employer = (relatives && employer) := rfl
+
+example : employerAssistance true true = true := by decide
+example : employerAssistance false true = false := by decide
+```
+
+</details>
+
+> 第十四条　村(居)民委员会的殡葬服务组织应当帮助村(居)民文明节俭办丧事。\
+
+[第 14 条 · 村居殡葬服务组织义务 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L166)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村居殡葬服务组织义务。村居殡葬服务组织应帮助村居民文明节俭办丧事。 -/
+def communityAssistance (communityFuneralGroup resident funeral : Bool) : Bool := communityFuneralGroup && resident && funeral
+
+theorem communityAssistance_rule (communityFuneralGroup resident funeral : Bool) :
+    communityAssistance communityFuneralGroup resident funeral = (communityFuneralGroup && resident && funeral) := rfl
+
+example : communityAssistance true true true = true := by decide
+example : communityAssistance false true true = false := by decide
+```
+
+</details>
+
+> 第十五条　在本市死亡的，遗体应当就近就地火化。遗体火化时，正常死亡的，丧事承办人应当持国务院卫生行政部门规定的医疗机构或者死者所在村(居)民委员会出具的死亡证明；非正常死亡的，丧事承办人应当持公安机关或者司法机关出具的死亡证明。\
+> 遗体火化后，殡仪馆应当向丧事承办人出具火化证明。\
+
+[第 15 条 · 火化证明出具 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L179)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 火化证明出具。火化后殡仪馆应向丧事承办人出具火化证明。 -/
+def cremationCertificate (cremated funeralHome organizer : Bool) : Bool := cremated && funeralHome && organizer
+
+theorem cremationCertificate_rule (cremated funeralHome organizer : Bool) :
+    cremationCertificate cremated funeralHome organizer = (cremated && funeralHome && organizer) := rfl
+
+example : cremationCertificate true true true = true := by decide
+example : cremationCertificate false true true = false := by decide
+```
+
+</details>
+
+> 第十六条　丧事承办人应当自知道死者死亡之日起三日内通知殡葬服务单位将遗体运至殡仪馆。\
+> 无名遗体、无主遗体由公安机关通知殡仪馆接运。涉及刑事案件的遗体由公安机关或者司法机关通知死者亲属或者殡仪馆接运。
+> 涉及医疗事故死亡及捐献的遗体按照国家有关规定办理。\
+
+[第 16 条 · 通知期限 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L193)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 通知期限。以知悉死亡后经过的日数检验三日内通知。 -/
+def notificationTimely (elapsedDays : Nat) : Bool := elapsedDays ≤ 3
+
+theorem notification_boundary : notificationTimely 3 = true ∧ notificationTimely 4 = false := by decide
+
+example : notificationTimely 3 = true := by decide
+example : notificationTimely 4 = false := by decide
+```
+
+</details>
+
+> 第十七条　运送遗体应当采用封闭式专用设施，确保卫生，防止环境污染。\
+> 遗体运送由殡仪馆或者乡(镇)、村殡葬服务组织承办。其他单位和个人不得从事以营利为目的的遗体运送业务。\
+
+[第 17 条 · 营利性运送主体 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L207)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 营利性运送主体。殡仪馆或乡镇、村殡葬服务组织以外的主体不得营利性运送。 -/
+def forbiddenPaidTransport (paid funeralHome townshipGroup villageGroup : Bool) : Bool := paid && !(funeralHome || townshipGroup || villageGroup)
+
+theorem forbiddenPaidTransport_rule (paid funeralHome townshipGroup villageGroup : Bool) :
+    forbiddenPaidTransport paid funeralHome townshipGroup villageGroup = (paid && !(funeralHome || townshipGroup || villageGroup)) := rfl
+
+example : forbiddenPaidTransport true false false false = true := by decide
+example : forbiddenPaidTransport true false true false = false := by decide
+```
+
+</details>
+
+> 第十八条　运至殡仪馆的遗体应当及时火化。对死因难以确定的遗体，经区(县)以上公安机关或者司法机关批准，可以暂缓火化，但存放时间一般不超过九十日。逾期不办理火化手续，又不续办暂缓火化手续的，经所在区(县)公安机关或者司法机关批准后予以火化。\
+
+[第 18 条 · 暂缓火化审批 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L221)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 暂缓火化审批。死因难以确定时，暂缓火化须有区县以上公安机关或司法机关批准。 -/
+def cremationDeferral (uncertainCause eligiblePoliceApproval eligibleJudicialApproval : Bool) : Bool := uncertainCause && (eligiblePoliceApproval || eligibleJudicialApproval)
+
+theorem cremationDeferral_rule (uncertainCause eligiblePoliceApproval eligibleJudicialApproval : Bool) :
+    cremationDeferral uncertainCause eligiblePoliceApproval eligibleJudicialApproval = (uncertainCause && (eligiblePoliceApproval || eligibleJudicialApproval)) := rfl
+
+example : cremationDeferral true false true = true := by decide
+example : cremationDeferral true false false = false := by decide
+```
+
+</details>
+
+> 第十九条　少数民族公民死亡后，按照其丧葬习俗土葬的，应当在规定的地点埋葬。\
+
+[第 19 条 · 规定地点安葬 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L234)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规定地点安葬。少数民族公民按丧葬习俗土葬的，应在规定地点安葬。 -/
+def customaryBurialLocation (minority customaryBurial designatedLocation : Bool) : Bool := minority && customaryBurial && designatedLocation
+
+theorem customaryBurialLocation_rule (minority customaryBurial designatedLocation : Bool) :
+    customaryBurialLocation minority customaryBurial designatedLocation = (minority && customaryBurial && designatedLocation) := rfl
+
+example : customaryBurialLocation true true true = true := by decide
+example : customaryBurialLocation true true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　无名遗体火化后，骨灰超过一百八十日无人认领的，由殡仪馆按照无主骨灰处理。\
+
+[第 21 条 · 无名骨灰处理时限 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L247)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无名骨灰处理时限。超过一百八十日无人认领时由殡仪馆按无主骨灰处理。 -/
+def unclaimedAshes (anonymous claimed : Bool) (days : Nat) : Bool :=
+  anonymous && !claimed && decide (days > 180)
+
+theorem unclaimed_boundary :
+    unclaimedAshes true false 180 = false ∧ unclaimedAshes true false 181 = true := by decide
+
+example : unclaimedAshes true false 181 = true := by decide
+example : unclaimedAshes true false 180 = false := by decide
+```
+
+</details>
+
+> 第二十二条　骨灰应当在殡仪馆或者经批准建设的经营性骨灰公墓、公益性墓地内安葬、存放。\
+> 提倡采用播撒、植树葬、深埋不留坟头等方式处理骨灰。\
+
+[第 22 条 · 安葬存放场所 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L261)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 安葬存放场所。安葬存放场所在条文中包括殡仪馆或经批准的经营性骨灰公墓、公益性墓地。 -/
+def approvedAshesSite (funeralHome approved commercial publicInterest : Bool) : Bool := funeralHome || (approved && (commercial || publicInterest))
+
+theorem approvedAshesSite_rule (funeralHome approved commercial publicInterest : Bool) :
+    approvedAshesSite funeralHome approved commercial publicInterest = (funeralHome || (approved && (commercial || publicInterest))) := rfl
+
+example : approvedAshesSite false true false true = true := by decide
+example : approvedAshesSite false false true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　购买经营性骨灰公墓墓穴(含骨灰存放格位，下同)的，应当持殡仪馆的火化证明。公益性墓地不得对村民以外的人员提供墓穴用地。\
+> 禁止出售寿穴。禁止炒买炒卖墓穴。\
+
+[第 23 条 · 购买凭证 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L275)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 购买凭证。购买经营性骨灰公墓墓穴或格位需持殡仪馆火化证明。 -/
+def commercialPlotEvidence (commercialPlot certificate : Bool) : Bool := commercialPlot && certificate
+
+theorem commercialPlotEvidence_rule (commercialPlot certificate : Bool) :
+    commercialPlotEvidence commercialPlot certificate = (commercialPlot && certificate) := rfl
+
+example : commercialPlotEvidence true true = true := by decide
+example : commercialPlotEvidence true false = false := by decide
+```
+
+</details>
+
+> 第二十四条　严格限制墓穴占地面积和碑高。单穴占地不得超过零点八平方米，双穴占地不得超过一点二平方米，墓碑高不得超过零点八米。\
+
+[第 24 条 · 尺寸限制 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L289)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 尺寸限制。面积用平方分米，碑高用分米，按单穴八十、双穴一百二十、碑高八比较。 -/
+def plotSizeAllowed (double : Bool) (area height : Nat) : Bool :=
+  decide (area ≤ (if double then 120 else 80)) && decide (height ≤ 8)
+
+theorem plot_boundary :
+    plotSizeAllowed true 120 8 = true ∧ plotSizeAllowed true 120 9 = false := by decide
+
+example : plotSizeAllowed true 120 8 = true := by decide
+example : plotSizeAllowed false 81 8 = false := by decide
+```
+
+</details>
+
+> 第二十五条　在经营性骨灰公墓内安葬骨灰的，应当同公墓主办单位签订骨灰安葬协议，并一次性缴纳有关费用。缴费期按年计算，最长不超过二十年。期满仍需保留的，公墓主办单位应当在期满一百八十日前通知当事人办理继续使用手续；期满不办理的，按照无主墓处理。\
+
+[第 25 条 · 缴费期限 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L303)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 缴费期限。骨灰安葬费用缴费期按年计算，最长二十年。 -/
+def paymentTermAllowed (years : Nat) : Bool := years ≤ 20
+
+theorem fee_term_boundary : paymentTermAllowed 20 = true ∧ paymentTermAllowed 21 = false := by decide
+
+example : paymentTermAllowed 20 = true := by decide
+example : paymentTermAllowed 21 = false := by decide
+```
+
+</details>
+
+> 第二十六条　殡葬服务单位工作人员应当遵守操作规程和职业道德，文明服务，不得利用工作之便索取财物，不得出具虚假证明。\
+
+[第 26 条 · 工作人员禁止事项 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L315)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工作人员禁止事项。利用工作之便索财及出具虚假证明均属禁止。 -/
+def funeralStaffMisconduct (solicits falseCertificate : Bool) : Bool := solicits || falseCertificate
+
+theorem funeralStaffMisconduct_rule (solicits falseCertificate : Bool) :
+    funeralStaffMisconduct solicits falseCertificate = (solicits || falseCertificate) := rfl
+
+example : funeralStaffMisconduct true false = true := by decide
+example : funeralStaffMisconduct false false = false := by decide
+```
+
+</details>
+
+> 第二十七条　殡葬服务单位应当严格执行物价部门规定的收费标准，不得超范围、超标准收费。\
+
+[第 27 条 · 收费约束 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L328)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 收费约束。收费须在物价部门规定的范围内且不超标准。 -/
+def funeralFeeAllowed (withinScope withinStandard : Bool) : Bool := withinScope && withinStandard
+
+theorem funeralFeeAllowed_rule (withinScope withinStandard : Bool) :
+    funeralFeeAllowed withinScope withinStandard = (withinScope && withinStandard) := rfl
+
+example : funeralFeeAllowed true true = true := by decide
+example : funeralFeeAllowed true false = false := by decide
+```
+
+</details>
+
+> 第二十九条　违反本条例，有下列情形之一的，由民政部门分别会同建设、土地管理、工商行政管理部门责令限期改正，没收违法所得，可以并处违法所得一倍以上三倍以下罚款：\
+> (一)未经批准擅自兴建殡葬设施的；\
+> (二)沿街露天经营摆放花圈等殡葬用品的；\
+> (三)制造销售封建迷信殡葬用品及棺材等土葬用品的；\
+> (四)墓穴面积和碑高超过规定标准的；\
+> (五)出售寿穴或者炒买炒卖墓穴的。\
+> 前款第(一)项除按照规定予以处罚外，还应当责令恢复土地原状。\
+
+[第 29 条 · 恢复土地原状 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L341)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 恢复土地原状。擅自兴建设施的，除处罚外还应责令恢复土地原状。 -/
+def restoreLand (constructsFacility approved : Bool) : Bool := constructsFacility && !approved
+
+theorem restoreLand_rule (constructsFacility approved : Bool) :
+    restoreLand constructsFacility approved = (constructsFacility && !approved) := rfl
+
+example : restoreLand true false = true := by decide
+example : restoreLand true true = false := by decide
+```
+
+</details>
+
+> 第三十条　违反本条例，在广场、学校、医院、住宅小区、城乡道路、林地搭设灵棚或者停放遗体(医院太平间除外)的，由民政部门会同有关部门责令改正，可以处五十元以上三百元以下罚款。\
+
+[第 30 条 · 罚款区间 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L360)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 罚款区间。可处罚款金额五十至三百元，均含本数。 -/
+def structureFine (yuan : Nat) : Bool := decide (50 ≤ yuan ∧ yuan ≤ 300)
+
+theorem structure_fine_boundary : structureFine 50 = true ∧ structureFine 301 = false := by decide
+
+example : structureFine 300 = true := by decide
+example : structureFine 49 = false := by decide
+```
+
+</details>
+
+> 第三十一条　违反本条例，擅自从事以营利为目的的遗体运送业务的，由民政部门会同交通等部门责令改正，没收违法所得，可以并处二百元以上五百元以下罚款。\
+
+[第 31 条 · 并处罚款区间 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L372)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 并处罚款区间。擅自营利运送遗体时，可并处二百至五百元的罚款，均含本数。 -/
+def transportFine (yuan : Nat) : Bool := decide (200 ≤ yuan ∧ yuan ≤ 500)
+
+theorem transport_fine_boundary : transportFine 200 = true ∧ transportFine 501 = false := by decide
+
+example : transportFine 500 = true := by decide
+example : transportFine 199 = false := by decide
+```
+
+</details>
+
+> 第三十二条　违反本条例，有下列行为之一的，由民政部门责令限期改正；逾期不改正的，依法予以处理：\
+> （一）建立宗族墓地和宗族祠堂的；\
+> （二）在公墓以外建造坟墓、树立墓碑的；\
+> （三）将应当火化的遗体土葬的；\
+> （四）除夫妻健在一方、高龄老人、危重病人以外建立寿穴的。\
+
+[第 32 条 · 限期改正后的处理 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L384)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限期改正后的处理。对列举行为责令限期改正，逾期不改依法处理。 -/
+def uncorrectedViolation (listed deadlinePassed corrected : Bool) : Bool := listed && deadlinePassed && !corrected
+
+theorem uncorrectedViolation_rule (listed deadlinePassed corrected : Bool) :
+    uncorrectedViolation listed deadlinePassed corrected = (listed && deadlinePassed && !corrected) := rfl
+
+example : uncorrectedViolation true true false = true := by decide
+example : uncorrectedViolation true true true = false := by decide
+```
+
+</details>
+
+> 第三十三条　威胁、阻碍殡葬管理人员依法执行公务，扰乱殡葬服务单位工作秩序，故意毁坏殡葬设施或者侮辱、殴打殡葬工作人员，构成违反治安管理行为的，由公安机关依法给予治安管理处罚；构成犯罪的，依法追究刑事责任。\
+
+[第 33 条 · 治安处罚条件 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L401)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 治安处罚条件。列举行为构成违反治安管理行为的，由公安机关依法给予治安管理处罚。 -/
+def publicOrderPenalty (listed qualifies : Bool) : Bool := listed && qualifies
+
+theorem publicOrderPenalty_rule (listed qualifies : Bool) :
+    publicOrderPenalty listed qualifies = (listed && qualifies) := rfl
+
+example : publicOrderPenalty true true = true := by decide
+example : publicOrderPenalty true false = false := by decide
+```
+
+</details>
+
+> 第三十四条　殡葬服务工作人员利用工作之便索取财物、出具虚假证明，或者违反服务规范造成重大事故的，由民政部门责令改正；造成损失的，依法予以赔偿；构成犯罪的，依法追究刑事责任。\
+
+[第 34 条 · 损失赔偿 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L414)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 损失赔偿。工作人员实施列举的行为并造成损失时，依法赔偿。 -/
+def funeralCompensation (listed loss : Bool) : Bool := listed && loss
+
+theorem funeralCompensation_rule (listed loss : Bool) :
+    funeralCompensation listed loss = (listed && loss) := rfl
+
+example : funeralCompensation true true = true := by decide
+example : funeralCompensation true false = false := by decide
+```
+
+</details>
+
+> 第三十五条　民政部门及其工作人员在殡葬管理中徇私舞弊、索贿受贿、玩忽职守的，由有关部门对责任人给予行政处分；构成犯罪的，依法追究刑事责任。\
+
+[第 35 条 · 行政处分 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L427)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处分。民政部门及工作人员在殡葬管理中徇私舞弊、索贿受贿或玩忽职守的，对责任人给予处分。 -/
+def funeralAdministrativeDiscipline (duringManagement favoritism bribery neglect : Bool) : Bool := duringManagement && (favoritism || bribery || neglect)
+
+theorem funeralAdministrativeDiscipline_rule (duringManagement favoritism bribery neglect : Bool) :
+    funeralAdministrativeDiscipline duringManagement favoritism bribery neglect = (duringManagement && (favoritism || bribery || neglect)) := rfl
+
+example : funeralAdministrativeDiscipline true true false false = true := by decide
+example : funeralAdministrativeDiscipline false true true true = false := by decide
+```
+
+</details>
+
+> 第三十七条　本条例自2000年1月1日起施行
+
+[第 37 条 · 施行日 · 查看 Lean 形式化](淄博市殡葬管理条例.lean#L440)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。以年月日顺序编码比较原文施行日起点。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def originalFuneralCommencement (date : Nat) : Bool := date ≥ 20000101
+
+theorem originalFuneralCommencement_boundary : originalFuneralCommencement 20000101 = true ∧ originalFuneralCommencement 19991231 = false := by decide
+
+example : originalFuneralCommencement 20000101 = true := by decide
+example : originalFuneralCommencement 19991231 = false := by decide
+```
+
+</details>
+
+### [淄博市水土保持条例](https://flk.npc.gov.cn/detail?id=ff8081819073506301915014dc4908ff)
+
+索引公布日 2024-07-30，施行日 2024-10-01。
+
+> 第一条　为了预防和治理水土流失，保护和合理利用水土资源，减轻水、旱、风沙灾害，改善生态环境，促进生态文明建设，保障经济社会可持续发展，根据《中华人民共和国水土保持法》《中华人民共和国黄河保护法》《山东省水土保持条例》等法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 水土资源立法目的 · 查看 Lean 形式化](淄博市水土保持条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水土资源立法目的。预防治理水土流失、保护和合理利用水土资源均为立法目的。 -/
+def soilConservationPurpose (prevention treatment protection prudentUse : Bool) : Bool := prevention && treatment && protection && prudentUse
+
+theorem soilConservationPurpose_rule (prevention treatment protection prudentUse : Bool) :
+    soilConservationPurpose prevention treatment protection prudentUse = (prevention && treatment && protection && prudentUse) := rfl
+
+example : soilConservationPurpose true true true true = true := by decide
+example : soilConservationPurpose true true false true = false := by decide
+```
+
+</details>
+
+> 第二十一条　依法应当编制水土保持方案的生产建设项目，生产建设单位对生产建设活动中排弃的砂、石、土、矸石、尾矿、废渣等应当综合利用；不能综合利用，确需废弃的，应当堆放在水土保持方案确定的弃渣场或者专门存放地，并落实防治措施。
+> 下列区域不得设置弃渣场或者专门存放地：
+> （一）饮用水水源保护区、泥石流易发区和崩塌、滑坡危险区；
+> （二）河道及水库、大型塘坝等水利工程项目管理范围；
+> （三）危及重要基础设施、公共设施、工矿企业、居民生活和防洪等安全的区域；
+> （四）其他依法不能设置弃渣场或者专门存放地的区域。
+
+[第 21 条 · 弃渣存放条件 · 查看 Lean 形式化](淄博市水土保持条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 弃渣存放条件。应编方案的项目，其不能综合利用且确需废弃的材料应堆放于方案确定场所并落实防治措施。 -/
+def soilWasteStorage (planRequired cannotReuse necessary designated mitigation : Bool) : Bool := planRequired && cannotReuse && necessary && designated && mitigation
+
+theorem soilWasteStorage_rule (planRequired cannotReuse necessary designated mitigation : Bool) :
+    soilWasteStorage planRequired cannotReuse necessary designated mitigation = (planRequired && cannotReuse && necessary && designated && mitigation) := rfl
+
+example : soilWasteStorage true true true true true = true := by decide
+example : soilWasteStorage true true true false true = false := by decide
+```
+
+</details>
+
 ### [淄博市矛盾纠纷预防化解条例](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a16674cb6b220d)
 
 索引公布日 2026-09-29。
@@ -315,52 +1420,52 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [淄博市养犬管理条例](原文/淄博市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180adc6080180d120f1536727) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录14206.lean#L11) · [第 3 条 · 公示公开要求](条文补录2401.lean#L11) · [第 5 条 · 加强工作](条文补录1701.lean#L51) · [第 7 条 · 将字限定与同案行为核对](条文补录8101.lean#L41) · [第 8 条 · 村居委员会职责](条文补录701.lean#L14) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 10 条 · 制定文件](条文补录1601.lean#L116) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 15 条 · 鼓励事项](条文补录1501.lean#L12) · [第 16 条 · 数量上限](条文补录101.lean#L165) · [第 17 条 · 日数余量](条文补录001.lean#L316) · [第 19 条 · 日数余量](条文补录001.lean#L332) · [第 20 条 · 清单义务适用](条文补录2001.lean#L13) · [第 21 条 · 清单义务适用](条文补录2001.lean#L27) · [第 22 条 · 期限余量](数值规则.lean#L76) · [23](淄博市养犬管理条例.lean#L11) · [第 24 条 · 任一情形](条文补录001.lean#L347) · [第 25 条 · 义务](行为规范001.lean#L185) · [第 26 条 · 日数余量](条文补录001.lean#L364) · [第 28 条 · 分句条件义务](条文补录601.lean#L79) · [第 29 条 · 禁止行为](条文补录001.lean#L379) · [30](淄博市养犬管理条例.lean#L23) · [第 31 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 32 条 · 同一记录可选事项核对](条文补录6701.lean#L59) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 34 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 35 条 · 义务](行为规范001.lean#L189) · [第 36 条 · 义务](行为规范001.lean#L193) · [37](淄博市养犬管理条例.lean#L35) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 40 条 · 前件合读与禁止行为](条文补录15301.lean#L29) · [第 41 条 · 义务](行为规范001.lean#L197) · [第 42 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 44 条 · 处理依据转引核对](条文补录14201.lean#L11) · [第 45 条 · 罚款区间](条文补录001.lean#L399) · [第 46 条 · 罚款区间](条文补录001.lean#L412) · [第 47 条 · 罚款区间](条文补录001.lean#L435) · [第 48 条 · 责令事项及前提核对](条文补录14201.lean#L29) · [第 51 条 · 罚款区间](条文补录001.lean#L451) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 54 条 · 施行日](条文补录001.lean#L464) |
+| [淄博市人民防空工程建设管理条例](原文/淄博市人民防空工程建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f334d23321) | 39 | [1](淄博市人民防空工程建设管理条例.lean#L11) · [2](淄博市人民防空工程建设管理条例.lean#L24) · [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [6](淄博市人民防空工程建设管理条例.lean#L37) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L12) · [8](淄博市人民防空工程建设管理条例.lean#L52) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L10) · [11](淄博市人民防空工程建设管理条例.lean#L65) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 13 条 · 分项义务](条文补录301.lean#L30) · [第 14 条 · 条件义务](条文补录401.lean#L41) · [15](淄博市人民防空工程建设管理条例.lean#L78) · [第 16 条 · 符合要求核对](条文补录3801.lean#L26) · [17](淄博市人民防空工程建设管理条例.lean#L91) · [18](淄博市人民防空工程建设管理条例.lean#L105) · [19](淄博市人民防空工程建设管理条例.lean#L123) · [第 20 条 · 批准或同意等前提](条文补录501.lean#L28) · [21](淄博市人民防空工程建设管理条例.lean#L136) · [第 22 条 · 制定编制主体](条文补录2201.lean#L25) · [23](淄博市人民防空工程建设管理条例.lean#L149) · [第 24 条 · 义务](行为规范001.lean#L105) · [25](淄博市人民防空工程建设管理条例.lean#L162) · [第 26 条 · 阶段义务](条文补录501.lean#L41) · [第 27 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 28 条 · 义务](行为规范001.lean#L109) · [29](淄博市人民防空工程建设管理条例.lean#L175) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L40) · [31](淄博市人民防空工程建设管理条例.lean#L195) · [第 32 条 · 罚款上限](条文补录101.lean#L13) · [第 33 条 · 罚款区间](数值规则.lean#L24) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L52) · [36](淄博市人民防空工程建设管理条例.lean#L208) · [第 37 条 · 条件许可行为](条文补录901.lean#L25) · [38](淄博市人民防空工程建设管理条例.lean#L225) · [第 39 条 · 施行日](条文补录14202.lean#L28) |
+| [淄博市公共汽车客运管理条例](原文/淄博市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3aa5122b5) | 44 | [1](淄博市公共汽车客运管理条例.lean#L11) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 4 条 · 职责分工事项](条文补录801.lean#L56) · [第 5 条 · 义务](行为规范001.lean#L170) · [第 6 条 · 适应关系核对](条文补录2701.lean#L25) · [第 7 条 · 并列原则核对](条文补录1401.lean#L52) · [第 8 条 · 义务](行为规范001.lean#L174) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 10 条 · 全部条件](条文补录001.lean#L148) · [第 11 条 · 日数余量](条文补录001.lean#L165) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 13 条 · 条件禁止](条文补录401.lean#L106) · [第 14 条 · 条件许可行为](条文补录901.lean#L77) · [第 15 条 · 参加职责核对](条文补录2801.lean#L130) · [第 16 条 · 义务](行为规范001.lean#L178) · [第 17 条 · 分项义务](条文补录301.lean#L69) · [第 18 条 · 分项义务](条文补录301.lean#L89) · [第 19 条 · 必经手续要求](条文补录3501.lean#L13) · [第 20 条 · 分项义务](条文补录301.lean#L110) · [第 21 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 22 条 · 分项义务](条文补录301.lean#L136) · [第 23 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [24](淄博市公共汽车客运管理条例.lean#L24) · [第 25 条 · 适用语境与选择办理](条文补录13801.lean#L45) · [第 26 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 27 条 · 期限余量](数值规则.lean#L63) · [第 28 条 · 条件义务](条文补录401.lean#L119) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 30 条 · 决定审批主体](条文补录2201.lean#L38) · [第 31 条 · 禁止行为](条文补录001.lean#L178) · [第 32 条 · 并列两项任务](条文补录1101.lean#L143) · [第 33 条 · 日数余量](条文补录001.lean#L195) · [第 34 条 · 日数余量](条文补录001.lean#L209) · [第 35 条 · 罚款区间](条文补录001.lean#L223) · [第 36 条 · 罚款区间](条文补录001.lean#L236) · [第 37 条 · 罚款区间](条文补录001.lean#L249) · [第 38 条 · 任一情形](条文补录001.lean#L262) · [第 39 条 · 罚款区间](条文补录001.lean#L279) · [第 40 条 · 任一情形](条文补录001.lean#L298) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 43 条 · 条件许可行为](条文补录901.lean#L90) · [第 44 条 · 施行日](条文补录14202.lean#L84) |
+| [淄博市养犬管理条例](原文/淄博市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180adc6080180d120f1536727) | 54 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录14206.lean#L11) · [第 3 条 · 公示公开要求](条文补录2401.lean#L11) · [第 5 条 · 加强工作](条文补录1701.lean#L51) · [第 6 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 7 条 · 将字限定与同案行为核对](条文补录8101.lean#L41) · [第 8 条 · 村居委员会职责](条文补录701.lean#L14) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 10 条 · 制定文件](条文补录1601.lean#L116) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 15 条 · 鼓励事项](条文补录1501.lean#L12) · [第 16 条 · 数量上限](条文补录101.lean#L165) · [第 17 条 · 日数余量](条文补录001.lean#L316) · [第 19 条 · 日数余量](条文补录001.lean#L332) · [第 20 条 · 清单义务适用](条文补录2001.lean#L13) · [第 21 条 · 清单义务适用](条文补录2001.lean#L27) · [第 22 条 · 期限余量](数值规则.lean#L76) · [23](淄博市养犬管理条例.lean#L11) · [第 24 条 · 任一情形](条文补录001.lean#L347) · [第 25 条 · 义务](行为规范001.lean#L185) · [第 26 条 · 日数余量](条文补录001.lean#L364) · [第 28 条 · 分句条件义务](条文补录601.lean#L79) · [第 29 条 · 禁止行为](条文补录001.lean#L379) · [30](淄博市养犬管理条例.lean#L23) · [第 31 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 32 条 · 同一记录可选事项核对](条文补录6701.lean#L59) · [第 33 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 34 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 35 条 · 义务](行为规范001.lean#L189) · [第 36 条 · 义务](行为规范001.lean#L193) · [37](淄博市养犬管理条例.lean#L35) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L129) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 40 条 · 前件合读与禁止行为](条文补录15301.lean#L29) · [第 41 条 · 义务](行为规范001.lean#L197) · [第 42 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 44 条 · 处理依据转引核对](条文补录14201.lean#L11) · [第 45 条 · 罚款区间](条文补录001.lean#L399) · [第 46 条 · 罚款区间](条文补录001.lean#L412) · [第 47 条 · 罚款区间](条文补录001.lean#L435) · [第 48 条 · 责令事项及前提核对](条文补录14201.lean#L29) · [第 51 条 · 罚款区间](条文补录001.lean#L451) · [第 52 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L45) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 54 条 · 施行日](条文补录001.lean#L464) |
 | [淄博市国土绿化条例](原文/淄博市国土绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec067fb377b40) | 37 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录14205.lean#L12) · [第 3 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 将字限定与同案行为核对](条文补录8101.lean#L56) · [第 6 条 · 直接负责事项](条文补录801.lean#L86) · [第 8 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 9 条 · 会同办理](条文补录1201.lean#L78) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L29) · [11](淄博市国土绿化条例.lean#L11) · [12](淄博市国土绿化条例.lean#L29) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 14 条 · 并列行为核对](条文补录2301.lean#L26) · [第 15 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 16 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 19 条 · 适用语境与履行义务](条文补录14207.lean#L11) · [第 20 条 · 公告发布主体](条文补录2201.lean#L51) · [第 21 条 · 义务](行为规范001.lean#L34) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [23](淄博市国土绿化条例.lean#L41) · [第 24 条 · 并列两项任务](条文补录1101.lean#L156) · [第 25 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 26 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 27 条 · 组织实施主体](条文补录2201.lean#L64) · [第 28 条 · 并列时效核对](条文补录2301.lean#L40) · [第 29 条 · 列举事项的分项归属](条文补录14204.lean#L12) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 32 条 · 分句条件义务](条文补录601.lean#L105) · [第 34 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 36 条 · 可选申请及提议](条文补录3101.lean#L54) · [第 37 条 · 施行日](条文补录14202.lean#L112) |
 | [淄博市地下管线管理条例](原文/淄博市地下管线管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d612ec1511) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14205.lean#L30) · [第 4 条 · 并列原则核对](条文补录1401.lean#L65) · [第 5 条 · 并列义务](条文补录401.lean#L158) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 8 条 · 义务](行为规范001.lean#L211) · [第 9 条 · 鼓励事项](条文补录1501.lean#L26) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L215) · [第 12 条 · 分项义务](条文补录301.lean#L170) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 14 条 · 条件义务](条文补录401.lean#L171) · [第 15 条 · 期限余量](数值规则.lean#L102) · [第 16 条 · 义务](行为规范001.lean#L219) · [第 17 条 · 阶段义务](条文补录501.lean#L80) · [第 18 条 · 按明文援引核对办理](条文补录9401.lean#L69) · [第 19 条 · 阶段义务](条文补录501.lean#L93) · [第 20 条 · 清单义务适用](条文补录2001.lean#L41) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 23 条 · 提前量](条文补录101.lean#L176) · [第 24 条 · 阶段义务](条文补录501.lean#L106) · [第 25 条 · 条件义务](条文补录401.lean#L184) · [第 26 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 27 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 29 条 · 日数余量](条文补录001.lean#L477) · [第 30 条 · 禁止行为](条文补录001.lean#L491) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 32 条 · 并列原则核对](条文补录1401.lean#L78) · [第 33 条 · 义务](行为规范001.lean#L223) · [第 34 条 · 日数余量](条文补录001.lean#L512) · [第 35 条 · 义务](行为规范001.lean#L227) · [第 37 条 · 统筹职责核对](条文补录2801.lean#L156) · [第 38 条 · 履行方式限定核对](条文补录6201.lean#L42) · [第 39 条 · 鼓励事项](条文补录1501.lean#L40) · [40](淄博市地下管线管理条例.lean#L11) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 42 条 · 义务](行为规范001.lean#L231) · [第 43 条 · 罚款区间](条文补录001.lean#L526) · [第 44 条 · 罚款区间](条文补录001.lean#L539) · [第 45 条 · 罚款上限](条文补录101.lean#L187) · [第 46 条 · 罚款区间](条文补录001.lean#L552) · [第 47 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 48 条 · 罚款上限](条文补录101.lean#L198) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 50 条 · 罚款区间](条文补录001.lean#L565) · [第 51 条 · 罚款区间](条文补录001.lean#L578) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L182) · [53](淄博市地下管线管理条例.lean#L23) · [第 54 条 · 本法规术语与完整定义的双向比对](条文补录14205.lean#L48) · [第 56 条 · 施行日](条文补录14202.lean#L126) |
 | [淄博市地方史志工作条例](原文/淄博市地方史志工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d3b6f112e8) | 23 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 释义及其明列示例核对](条文补录9201.lean#L71) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 逐项分工核对](条文补录4301.lean#L60) · [第 6 条 · 普遍禁止](条文补录701.lean#L27) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 8 条 · 明确事项核对](条文补录3001.lean#L25) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 10 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [12](淄博市地方史志工作条例.lean#L11) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [16](淄博市地方史志工作条例.lean#L32) · [第 18 条 · 阶段义务](条文补录501.lean#L119) · [第 19 条 · 鼓励事项](条文补录1501.lean#L54) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 21 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 22 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 23 条 · 施行日](条文补录14202.lean#L140) |
 | [淄博市居家养老服务条例](原文/淄博市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf2901951312c8f6109f) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L331) · [第 3 条 · 原则适用核对](条文补录3801.lean#L82) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 7 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 8 条 · 村居委员会职责](条文补录701.lean#L53) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L169) · [第 11 条 · 层级履行核对](条文补录4701.lean#L13) · [13](淄博市居家养老服务条例.lean#L16) · [第 14 条 · 义务](行为规范001.lean#L341) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 16 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 17 条 · 禁止](行为规范001.lean#L345) · [第 18 条 · 并列两项任务](条文补录1101.lean#L195) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 20 条 · 许可条件与方式](条文补录2101.lean#L51) · [第 21 条 · 条件义务](条文补录401.lean#L249) · [第 22 条 · 支持职责核对](条文补录2801.lean#L182) · [第 23 条 · 会同办理](条文补录1201.lean#L156) · [第 24 条 · 支持事项](条文补录1501.lean#L68) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 28 条 · 义务](行为规范001.lean#L349) · [第 29 条 · 支持职责核对](条文补录2801.lean#L195) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 31 条 · 并列义务](条文补录401.lean#L262) · [第 32 条 · 许可条件与方式](条文补录2101.lean#L64) · [第 33 条 · 及时办理](条文补录1201.lean#L169) · [第 34 条 · 清单权利适用](条文补录2001.lean#L69) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 37 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 38 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 39 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 40 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 41 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 42 条 · 并列行为核对](条文补录2301.lean#L82) · [第 43 条 · 有外部责任规定时转引](条文补录10501.lean#L50) · [第 44 条 · 罚款区间](条文补录001.lean#L765) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 46 条 · 分项释义同一对象核对](条文补录9201.lean#L116) · [第 47 条 · 施行日](条文补录001.lean#L778) |
+| [淄博市殡葬管理条例](原文/淄博市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163c8d32d5f6c45) | 37 | [1](淄博市殡葬管理条例.lean#L11) · [2](淄博市殡葬管理条例.lean#L24) · [3](淄博市殡葬管理条例.lean#L37) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [5](淄博市殡葬管理条例.lean#L51) · [6](淄博市殡葬管理条例.lean#L64) · [7](淄博市殡葬管理条例.lean#L80) · [8](淄博市殡葬管理条例.lean#L99) · [9](淄博市殡葬管理条例.lean#L112) · [10](淄博市殡葬管理条例.lean#L126) · [第 11 条 · 义务](行为规范001.lean#L64) · [12](淄博市殡葬管理条例.lean#L139) · [13](淄博市殡葬管理条例.lean#L153) · [14](淄博市殡葬管理条例.lean#L166) · [15](淄博市殡葬管理条例.lean#L179) · [16](淄博市殡葬管理条例.lean#L193) · [17](淄博市殡葬管理条例.lean#L207) · [18](淄博市殡葬管理条例.lean#L221) · [19](淄博市殡葬管理条例.lean#L234) · [21](淄博市殡葬管理条例.lean#L247) · [22](淄博市殡葬管理条例.lean#L261) · [23](淄博市殡葬管理条例.lean#L275) · [24](淄博市殡葬管理条例.lean#L289) · [25](淄博市殡葬管理条例.lean#L303) · [26](淄博市殡葬管理条例.lean#L315) · [27](淄博市殡葬管理条例.lean#L328) · [第 28 条 · 阶段义务](条文补录501.lean#L262) · [29](淄博市殡葬管理条例.lean#L341) · [30](淄博市殡葬管理条例.lean#L360) · [31](淄博市殡葬管理条例.lean#L372) · [32](淄博市殡葬管理条例.lean#L384) · [33](淄博市殡葬管理条例.lean#L401) · [34](淄博市殡葬管理条例.lean#L414) · [35](淄博市殡葬管理条例.lean#L427) · [第 36 条 · 条件许可行为](条文补录901.lean#L207) · [37](淄博市殡葬管理条例.lean#L440) |
+| [淄博市水土保持条例](原文/淄博市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301915014dc4908ff) | 28 | [1](淄博市水土保持条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 加强工作](条文补录1701.lean#L116) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 7 条 · 鼓励职责核对](条文补录2801.lean#L247) · [第 8 条 · 及时办理](条文补录1201.lean#L286) · [第 9 条 · 周期办理](条文补录1201.lean#L299) · [第 10 条 · 义务](行为规范001.lean#L71) · [第 11 条 · 义务](行为规范001.lean#L75) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 17 条 · 并列行为核对](条文补录2301.lean#L138) · [第 18 条 · 义务](行为规范001.lean#L79) · [第 19 条 · 分句条件义务](条文补录601.lean#L482) · [第 20 条 · 普遍禁止](条文补录701.lean#L66) · [21](淄博市水土保持条例.lean#L24) · [第 22 条 · 组织职责核对](条文补录2801.lean#L260) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 24 条 · 标准规范核对](条文补录1401.lean#L208) · [第 25 条 · 分句条件义务](条文补录601.lean#L495) · [第 26 条 · 义务](行为规范001.lean#L83) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 28 条 · 施行日](条文补录14202.lean#L342) |
 | [淄博市专利管理若干规定](原文/淄博市专利管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612854c8c5143a) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 职责分工事项](条文补录801.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L90) · [第 7 条 · 签署事项核对](条文补录3001.lean#L12) · [第 8 条 · 阶段义务](条文补录501.lean#L15) · [第 9 条 · 规定要求核对](条文补录1401.lean#L13) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 11 条 · 适用语境与行使权利](条文补录13801.lean#L11) · [第 12 条 · 实际情况和需要核对](条文补录7401.lean#L11) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 14 条 · 义务与禁止](条文补录601.lean#L14) · [第 16 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 17 条 · 条件义务](条文补录401.lean#L15) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 19 条 · 可选行为记录](条文补录9901.lean#L12) · [第 20 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 21 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 22 条 · 条件义务](条文补录401.lean#L28) · [第 23 条 · 办理管理主体](条文补录2201.lean#L12) · [第 24 条 · 条件许可行为](条文补录901.lean#L12) · [第 25 条 · 分句条件义务](条文补录601.lean#L27) · [第 26 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 27 条 · 并列两项任务](条文补录1101.lean#L13) · [第 28 条 · 义务](行为规范001.lean#L94) · [第 29 条 · 义务](行为规范001.lean#L98) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 31 条 · 罚款区间](数值规则.lean#L11) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 33 条 · 同版引条前件](条文补录10201.lean#L12) · [第 34 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 35 条 · 施行日](条文补录14202.lean#L14) |
-| [淄博市人民防空工程建设管理条例](原文/淄博市人民防空工程建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f334d23321) | 39 | [第 3 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 将字限定与同案行为核对](条文补录8101.lean#L11) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 13 条 · 分项义务](条文补录301.lean#L30) · [第 14 条 · 条件义务](条文补录401.lean#L41) · [第 16 条 · 符合要求核对](条文补录3801.lean#L26) · [第 20 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 22 条 · 制定编制主体](条文补录2201.lean#L25) · [第 24 条 · 义务](行为规范001.lean#L105) · [第 26 条 · 阶段义务](条文补录501.lean#L41) · [第 27 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 28 条 · 义务](行为规范001.lean#L109) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 32 条 · 罚款上限](条文补录101.lean#L13) · [第 33 条 · 罚款区间](数值规则.lean#L24) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 37 条 · 条件许可行为](条文补录901.lean#L25) · [第 39 条 · 施行日](条文补录14202.lean#L28) |
-| [淄博市企业民主管理条例](原文/淄博市企业民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb90c72b37) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 并列行为核对](条文补录2301.lean#L12) · [第 7 条 · 组织职责核对](条文补录2801.lean#L13) · [第 8 条 · 义务](行为规范001.lean#L116) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 11 条 · 数量下限](条文补录101.lean#L24) · [第 12 条 · 义务](行为规范001.lean#L120) · [第 13 条 · 过半数](条文补录101.lean#L35) · [第 14 条 · 过半数](条文补录101.lean#L49) · [第 15 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 16 条 · 数量下限](条文补录101.lean#L65) · [第 17 条 · 可选行为记录](条文补录9901.lean#L31) · [第 18 条 · 比例下限](条文补录101.lean#L81) · [第 19 条 · 过半数](条文补录101.lean#L96) · [第 20 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 21 条 · 期限余量](数值规则.lean#L37) · [第 22 条 · 比例下限](条文补录101.lean#L109) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 24 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 25 条 · 日数余量](条文补录001.lean#L14) · [第 26 条 · 按项核对明列职责](条文补录9301.lean#L12) · [第 27 条 · 逐项职权核对](条文补录4301.lean#L28) · [第 28 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 29 条 · 义务](行为规范001.lean#L124) · [第 31 条 · 组织职责核对](条文补录2801.lean#L26) · [第 33 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 34 条 · 日数余量](条文补录001.lean#L27) · [第 35 条 · 日数余量](条文补录001.lean#L45) · [第 36 条 · 义务](行为规范001.lean#L128) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 39 条 · 日数余量](条文补录001.lean#L59) · [第 40 条 · 数量下限](条文补录101.lean#L124) · [第 41 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 42 条 · 条件许可行为](条文补录901.lean#L38) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 44 条 · 主体许可行为](条文补录901.lean#L51) · [第 45 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 46 条 · 分句条件义务](条文补录601.lean#L53) · [第 47 条 · 日数余量](条文补录001.lean#L74) · [第 48 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 49 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 50 条 · 日数余量](条文补录001.lean#L88) · [第 52 条 · 并列两项任务](条文补录1101.lean#L26) · [第 53 条 · 日数余量](条文补录001.lean#L101) · [第 54 条 · 条件许可行为](条文补录901.lean#L64) · [第 55 条 · 义务](行为规范001.lean#L132) · [第 56 条 · 过半数](条文补录101.lean#L135) · [第 57 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 58 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 59 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 60 条 · 罚款区间](条文补录001.lean#L115) · [第 62 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 66 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 67 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 68 条 · 施行日](条文补录14202.lean#L42) |
+| [淄博市企业民主管理条例](原文/淄博市企业民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb90c72b37) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 并列行为核对](条文补录2301.lean#L12) · [第 7 条 · 组织职责核对](条文补录2801.lean#L13) · [第 8 条 · 义务](行为规范001.lean#L116) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 11 条 · 数量下限](条文补录101.lean#L24) · [第 12 条 · 义务](行为规范001.lean#L120) · [第 13 条 · 过半数](条文补录101.lean#L35) · [第 14 条 · 过半数](条文补录101.lean#L49) · [第 15 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 16 条 · 数量下限](条文补录101.lean#L65) · [第 17 条 · 可选行为记录](条文补录9901.lean#L31) · [第 18 条 · 比例下限](条文补录101.lean#L81) · [第 19 条 · 过半数](条文补录101.lean#L96) · [第 20 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 21 条 · 期限余量](数值规则.lean#L37) · [第 22 条 · 比例下限](条文补录101.lean#L109) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 24 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 25 条 · 日数余量](条文补录001.lean#L14) · [第 26 条 · 按项核对明列职责](条文补录9301.lean#L12) · [第 27 条 · 逐项职权核对](条文补录4301.lean#L28) · [第 28 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 29 条 · 义务](行为规范001.lean#L124) · [第 31 条 · 组织职责核对](条文补录2801.lean#L26) · [第 32 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 33 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 34 条 · 日数余量](条文补录001.lean#L27) · [第 35 条 · 日数余量](条文补录001.lean#L45) · [第 36 条 · 义务](行为规范001.lean#L128) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 39 条 · 日数余量](条文补录001.lean#L59) · [第 40 条 · 数量下限](条文补录101.lean#L124) · [第 41 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 42 条 · 条件许可行为](条文补录901.lean#L38) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 44 条 · 主体许可行为](条文补录901.lean#L51) · [第 45 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 46 条 · 分句条件义务](条文补录601.lean#L53) · [第 47 条 · 日数余量](条文补录001.lean#L74) · [第 48 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 49 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 50 条 · 日数余量](条文补录001.lean#L88) · [第 52 条 · 并列两项任务](条文补录1101.lean#L26) · [第 53 条 · 日数余量](条文补录001.lean#L101) · [第 54 条 · 条件许可行为](条文补录901.lean#L64) · [第 55 条 · 义务](行为规范001.lean#L132) · [第 56 条 · 过半数](条文补录101.lean#L135) · [第 57 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 58 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 59 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 60 条 · 罚款区间](条文补录001.lean#L115) · [第 61 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [第 62 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 63 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 66 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 67 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 68 条 · 施行日](条文补录14202.lean#L42) |
 | [淄博市信息化条例](原文/淄博市信息化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e8f995284a) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L40) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 制定文件](条文补录1601.lean#L51) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 8 条 · 规划方案核对](条文补录1401.lean#L26) · [第 9 条 · 征求职责核对](条文补录2801.lean#L39) · [第 10 条 · 条件义务](条文补录401.lean#L54) · [第 11 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 14 条 · 条件禁止](条文补录401.lean#L67) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 17 条 · 及时办理](条文补录1201.lean#L13) · [第 18 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 20 条 · 条件义务](条文补录401.lean#L80) · [第 21 条 · 并列三项任务](条文补录1101.lean#L39) · [第 22 条 · 并列三项任务](条文补录1101.lean#L52) · [第 23 条 · 义务](行为规范001.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L16) · [第 25 条 · 阶段义务](条文补录501.lean#L54) · [第 26 条 · 统筹职责核对](条文补录2801.lean#L52) · [第 27 条 · 义务](行为规范001.lean#L20) · [第 28 条 · 并列禁止记录核对](条文补录10101.lean#L32) · [第 29 条 · 倍数罚款](条文补录101.lean#L151) · [第 30 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 32 条 · 施行日](条文补录14202.lean#L56) |
 | [淄博市全域公园城市建设管理条例](原文/淄博市全域公园城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181869cda400186a12587d1750b) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 并列四项任务](条文补录1101.lean#L65) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L139) · [第 10 条 · 统筹职责核对](条文补录2801.lean#L78) · [第 11 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 12 条 · 实际情况和需要核对](条文补录7401.lean#L26) · [第 13 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 15 条 · 并列原则核对](条文补录1401.lean#L39) · [第 16 条 · 义务](行为规范001.lean#L143) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 18 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 19 条 · 义务](行为规范001.lean#L147) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L13) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 23 条 · 义务](行为规范001.lean#L151) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 25 条 · 组织实施事项](条文补录1701.lean#L25) · [第 26 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 27 条 · 推进职责核对](条文补录2801.lean#L91) · [第 28 条 · 组织开展活动](条文补录1701.lean#L38) · [第 29 条 · 并列三项任务](条文补录1101.lean#L78) · [第 30 条 · 并列五项任务](条文补录1101.lean#L91) · [第 31 条 · 并列三项任务](条文补录1101.lean#L104) · [第 32 条 · 引导职责核对](条文补录2801.lean#L104) · [第 33 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 34 条 · 并列三项任务](条文补录1101.lean#L117) · [第 35 条 · 并列三项任务](条文补录1101.lean#L130) · [第 37 条 · 义务](行为规范001.lean#L155) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 39 条 · 及时办理](条文补录1201.lean#L26) · [第 40 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 41 条 · 义务](行为规范001.lean#L159) · [第 42 条 · 统筹职责核对](条文补录2801.lean#L117) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 45 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 46 条 · 主语或事项与履行记录](条文补录10701.lean#L31) · [第 47 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 48 条 · 周期办理](条文补录1201.lean#L52) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 50 条 · 制定文件](条文补录1601.lean#L103) · [第 51 条 · 义务](行为规范001.lean#L163) · [第 52 条 · 并列义务](条文补录401.lean#L93) · [第 53 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 54 条 · 罚款区间](数值规则.lean#L50) · [第 55 条 · 列举行为处分核对](条文补录3401.lean#L26) · [第 56 条 · 分项释义同一对象核对](条文补录9201.lean#L26) · [第 57 条 · 施行日](条文补录001.lean#L135) |
-| [淄博市公共场所禁止吸烟的规定](原文/淄博市公共场所禁止吸烟的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f1011b30c7) | 13 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 6 条 · 分项义务](条文补录301.lean#L51) · [第 8 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 9 条 · 阶段义务](条文补录501.lean#L67) · [第 10 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 12 条 · 义务](行为规范001.lean#L27) · [第 13 条 · 施行日](条文补录14202.lean#L70) |
-| [淄博市公共汽车客运管理条例](原文/淄博市公共汽车客运管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3aa5122b5) | 44 | [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 4 条 · 职责分工事项](条文补录801.lean#L56) · [第 5 条 · 义务](行为规范001.lean#L170) · [第 6 条 · 适应关系核对](条文补录2701.lean#L25) · [第 7 条 · 并列原则核对](条文补录1401.lean#L52) · [第 8 条 · 义务](行为规范001.lean#L174) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 10 条 · 全部条件](条文补录001.lean#L148) · [第 11 条 · 日数余量](条文补录001.lean#L165) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 13 条 · 条件禁止](条文补录401.lean#L106) · [第 14 条 · 条件许可行为](条文补录901.lean#L77) · [第 15 条 · 参加职责核对](条文补录2801.lean#L130) · [第 16 条 · 义务](行为规范001.lean#L178) · [第 17 条 · 分项义务](条文补录301.lean#L69) · [第 18 条 · 分项义务](条文补录301.lean#L89) · [第 19 条 · 必经手续要求](条文补录3501.lean#L13) · [第 20 条 · 分项义务](条文补录301.lean#L110) · [第 21 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 22 条 · 分项义务](条文补录301.lean#L136) · [第 23 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 25 条 · 适用语境与选择办理](条文补录13801.lean#L45) · [第 26 条 · 禁止事项明示除外核对](条文补录8601.lean#L11) · [第 27 条 · 期限余量](数值规则.lean#L63) · [第 28 条 · 条件义务](条文补录401.lean#L119) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 30 条 · 决定审批主体](条文补录2201.lean#L38) · [第 31 条 · 禁止行为](条文补录001.lean#L178) · [第 32 条 · 并列两项任务](条文补录1101.lean#L143) · [第 33 条 · 日数余量](条文补录001.lean#L195) · [第 34 条 · 日数余量](条文补录001.lean#L209) · [第 35 条 · 罚款区间](条文补录001.lean#L223) · [第 36 条 · 罚款区间](条文补录001.lean#L236) · [第 37 条 · 罚款区间](条文补录001.lean#L249) · [第 38 条 · 任一情形](条文补录001.lean#L262) · [第 39 条 · 罚款区间](条文补录001.lean#L279) · [第 40 条 · 任一情形](条文补录001.lean#L298) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 43 条 · 条件许可行为](条文补录901.lean#L90) · [第 44 条 · 施行日](条文补录14202.lean#L84) |
+| [淄博市公共场所禁止吸烟的规定](原文/淄博市公共场所禁止吸烟的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f1011b30c7) | 13 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 2 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L28) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 6 条 · 分项义务](条文补录301.lean#L51) · [第 8 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 9 条 · 阶段义务](条文补录501.lean#L67) · [第 10 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 11 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L28) · [第 12 条 · 义务](行为规范001.lean#L27) · [第 13 条 · 施行日](条文补录14202.lean#L70) |
 | [淄博市农业综合开发项目管护办法](原文/淄博市农业综合开发项目管护办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d18195111f) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 释义及其明列示例核对](条文补录9201.lean#L56) · [第 3 条 · 地域和事项](条文补录301.lean#L154) · [第 4 条 · 并列义务](条文补录401.lean#L132) · [第 5 条 · 职责分工事项](条文补录801.lean#L71) · [第 6 条 · 及时办理](条文补录1201.lean#L65) · [第 7 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 8 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L40) · [第 11 条 · 列举前两项禁止核对](条文补录6101.lean#L11) · [第 12 条 · 禁止](行为规范001.lean#L204) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 14 条 · 条件义务](条文补录401.lean#L145) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 16 条 · 罚款区间](数值规则.lean#L89) · [第 17 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 20 条 · 条件许可行为](条文补录901.lean#L103) · [第 21 条 · 施行日](条文补录14202.lean#L98) |
 | [淄博市城乡建设档案管理条例](原文/淄博市城乡建设档案管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0e1603612daf) | 45 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L191) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 加强工作](条文补录1701.lean#L77) · [第 6 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 7 条 · 义务](行为规范001.lean#L238) · [第 8 条 · 并列两项任务](条文补录1101.lean#L169) · [第 9 条 · 对字限定与同案行为核对](条文补录8101.lean#L86) · [第 10 条 · 适用语境与履行义务](条文补录14812.lean#L11) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 15 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 16 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 17 条 · 指定事件之前的办理记录](条文补录13601.lean#L10) · [第 18 条 · 按明文援引核对办理](条文补录9401.lean#L107) · [第 19 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 20 条 · 条件义务](条文补录401.lean#L197) · [第 21 条 · 及时办理](条文补录1201.lean#L104) · [第 22 条 · 清单义务适用](条文补录2001.lean#L55) · [第 23 条 · 工作日数余量](条文补录001.lean#L591) · [第 24 条 · 明确事项核对](条文补录3001.lean#L38) · [第 25 条 · 义务](行为规范001.lean#L242) · [第 26 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 27 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 28 条 · 依规办理核对](条文补录3801.lean#L54) · [第 29 条 · 主体许可行为](条文补录901.lean#L116) · [第 30 条 · 加强工作](条文补录1701.lean#L90) · [第 31 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 32 条 · 依指定依据办理](条文补录1201.lean#L117) · [第 33 条 · 义务](行为规范001.lean#L246) · [第 34 条 · 文书及材料核对](条文补录3001.lean#L51) · [第 35 条 · 主语或事项与履行记录](条文补录10701.lean#L49) · [第 36 条 · 义务](行为规范001.lean#L250) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 38 条 · 义务](行为规范001.lean#L254) · [第 41 条 · 责任转致核对](条文补录3301.lean#L12) · [第 42 条 · 罚款区间](数值规则.lean#L116) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 44 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 45 条 · 施行日](条文补录14202.lean#L154) |
 | [淄博市城乡规划管理办法](原文/淄博市城乡规划管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e569622475) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L207) · [第 3 条 · 并列原则核对](条文补录1401.lean#L91) · [第 4 条 · 制定编制主体](条文补录2201.lean#L77) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 7 条 · 按明文援引核对办理](条文补录9401.lean#L145) · [第 8 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 9 条 · 并列义务](条文补录401.lean#L210) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 11 条 · 分句条件义务](条文补录601.lean#L131) · [第 12 条 · 并列行为核对](条文补录2301.lean#L54) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 14 条 · 数量上限](条文补录101.lean#L209) · [第 15 条 · 数量上限](条文补录101.lean#L221) · [第 16 条 · 数量上限](条文补录101.lean#L234) · [第 17 条 · 数量上限](条文补录101.lean#L246) · [第 18 条 · 日数余量](条文补录001.lean#L604) · [第 19 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 20 条 · 并列行为核对](条文补录2301.lean#L68) · [第 21 条 · 日数余量](条文补录001.lean#L619) · [第 22 条 · 列举情形择一核对](条文补录4201.lean#L95) · [第 23 条 · 两处明示条件及对应事项核对](条文补录14805.lean#L12) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 25 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 26 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 27 条 · 阶段义务](条文补录501.lean#L132) · [第 28 条 · 期限余量](数值规则.lean#L129) · [第 29 条 · 阶段义务](条文补录501.lean#L145) · [第 30 条 · 工作日数余量](条文补录001.lean#L632) · [第 31 条 · 义务](行为规范001.lean#L261) · [第 32 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 33 条 · 工作日数余量](条文补录001.lean#L646) · [第 34 条 · 罚款区间](条文补录001.lean#L660) · [第 35 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 37 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 38 条 · 施行日](条文补录14202.lean#L168) |
-| [淄博市城市绿化条例](原文/淄博市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f31d3f3304) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 5 条 · 并重原则与两端核对](条文补录7701.lean#L11) · [第 6 条 · 并列义务](条文补录401.lean#L223) · [第 7 条 · 并列四项任务](条文补录1101.lean#L182) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 10 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L268) · [第 12 条 · 义务](行为规范001.lean#L272) · [第 14 条 · 义务](行为规范001.lean#L276) · [第 15 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 17 条 · 条件义务](条文补录401.lean#L236) · [第 19 条 · 义务](行为规范001.lean#L280) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 24 条 · 义务](行为规范001.lean#L284) · [第 25 条 · 两项禁止](条文补录601.lean#L144) · [第 26 条 · 禁止](行为规范001.lean#L288) · [第 27 条 · 禁止行为](条文补录001.lean#L673) · [第 28 条 · 禁止](行为规范001.lean#L292) · [第 30 条 · 分句条件义务](条文补录601.lean#L157) · [第 31 条 · 及时办理](条文补录1201.lean#L143) · [第 32 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L47) · [第 33 条 · 义务](行为规范001.lean#L296) · [第 34 条 · 罚款区间](数值规则.lean#L142) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L109) · [第 36 条 · 条件许可行为](条文补录901.lean#L129) · [第 37 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 39 条 · 施行日](条文补录14202.lean#L182) |
+| [淄博市城市绿化条例](原文/淄博市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f31d3f3304) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 5 条 · 并重原则与两端核对](条文补录7701.lean#L11) · [第 6 条 · 并列义务](条文补录401.lean#L223) · [第 7 条 · 并列四项任务](条文补录1101.lean#L182) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 10 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L268) · [第 12 条 · 义务](行为规范001.lean#L272) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 14 条 · 义务](行为规范001.lean#L276) · [第 15 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 17 条 · 条件义务](条文补录401.lean#L236) · [第 19 条 · 义务](行为规范001.lean#L280) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 24 条 · 义务](行为规范001.lean#L284) · [第 25 条 · 两项禁止](条文补录601.lean#L144) · [第 26 条 · 禁止](行为规范001.lean#L288) · [第 27 条 · 禁止行为](条文补录001.lean#L673) · [第 28 条 · 禁止](行为规范001.lean#L292) · [第 30 条 · 分句条件义务](条文补录601.lean#L157) · [第 31 条 · 及时办理](条文补录1201.lean#L143) · [第 32 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L47) · [第 33 条 · 义务](行为规范001.lean#L296) · [第 34 条 · 罚款区间](数值规则.lean#L142) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L109) · [第 36 条 · 条件许可行为](条文补录901.lean#L129) · [第 37 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L81) · [第 39 条 · 施行日](条文补录14202.lean#L182) |
 | [淄博市基本农田保护办法](原文/淄博市基本农田保护办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec092b11d02e7) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 分句条件义务](条文补录601.lean#L170) · [第 7 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 8 条 · 会同分工核对](条文补录4401.lean#L12) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 10 条 · 分项义务](条文补录301.lean#L223) · [第 11 条 · 擅自行为限制](条文补录1301.lean#L156) · [第 12 条 · 前件合读与禁止行为](条文补录15301.lean#L83) · [第 13 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 14 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 15 条 · 禁止行为](条文补录001.lean#L691) · [第 16 条 · 分句条件义务](条文补录601.lean#L183) · [第 17 条 · 组织实施主体](条文补录2201.lean#L90) · [第 18 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 19 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L303) · [第 21 条 · 义务](行为规范001.lean#L307) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 23 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 24 条 · 罚款区间](条文补录001.lean#L710) · [第 25 条 · 罚款区间](数值规则.lean#L161) · [第 26 条 · 倍数罚款](条文补录101.lean#L258) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 28 条 · 同版引条前件](条文补录10201.lean#L30) · [第 29 条 · 条件许可行为](条文补录901.lean#L142) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 31 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 32 条 · 施行日](条文补录14202.lean#L196) |
-| [淄博市太河水库饮用水源地保护管理条例](原文/淄博市太河水库饮用水源地保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0236da73a59c2) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 4 条 · 原则适用核对](条文补录3801.lean#L68) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 职责分工事项](条文补录801.lean#L146) · [第 8 条 · 义务](行为规范001.lean#L314) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 11 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 12 条 · 义务](行为规范001.lean#L318) · [第 13 条 · 义务](行为规范001.lean#L322) · [第 14 条 · 普遍禁止](条文补录701.lean#L40) · [第 17 条 · 分项禁止](条文补录301.lean#L244) · [第 19 条 · 禁止行为](条文补录001.lean#L724) · [第 20 条 · 义务](行为规范001.lean#L326) · [第 21 条 · 义务](行为规范001.lean#L330) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 23 条 · 义务](行为规范001.lean#L334) · [第 25 条 · 分项义务](条文补录301.lean#L269) · [第 26 条 · 分项义务](条文补录301.lean#L290) · [第 28 条 · 分项义务](条文补录301.lean#L310) · [第 29 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 30 条 · 罚款区间](数值规则.lean#L174) · [第 31 条 · 罚款区间](条文补录001.lean#L746) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 33 条 · 施行日](条文补录14202.lean#L213) |
-| [淄博市市容和环境卫生管理办法](原文/淄博市市容和环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018f052681d157b5) | 40 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 2 条 · 地域和事项](条文补录301.lean#L355) · [第 3 条 · 直接负责事项](条文补录801.lean#L176) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 标准规范核对](条文补录1401.lean#L104) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 12 条 · 批准或同意等前提](条文补录501.lean#L158) · [第 13 条 · 履行时间限定核对](条文补录6201.lean#L58) · [第 14 条 · 分句条件义务](条文补录601.lean#L209) · [第 15 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 16 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 20 条 · 禁止行为](条文补录001.lean#L791) · [第 21 条 · 禁止事项明示除外核对](条文补录8601.lean#L29) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 23 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 24 条 · 依法履行事项核对](条文补录5501.lean#L54) · [第 25 条 · 及时办理](条文补录1201.lean#L195) · [第 27 条 · 义务限定核对·时机与频次](条文补录10001.lean#L33) · [第 28 条 · 义务](行为规范001.lean#L356) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 30 条 · 分句条件禁止](条文补录601.lean#L222) · [第 31 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 33 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 34 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 35 条 · 任一情形](条文补录001.lean#L809) · [第 36 条 · 罚款区间](数值规则.lean#L191) · [第 37 条 · 罚款区间](条文补录001.lean#L829) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 40 条 · 施行日](条文补录14202.lean#L227) |
-| [淄博市市政基础设施管理条例](原文/淄博市市政基础设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c51047c784124) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L371) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 并列三项任务](条文补录1101.lean#L208) · [第 7 条 · 义务](行为规范001.lean#L363) · [第 8 条 · 并列义务](条文补录401.lean#L275) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 10 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 11 条 · 规定要求核对](条文补录1401.lean#L117) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 16 条 · 条件禁止](条文补录401.lean#L288) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 19 条 · 禁止行为](条文补录001.lean#L842) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 21 条 · 条件义务](条文补录401.lean#L301) · [第 22 条 · 分项义务](条文补录301.lean#L388) · [第 24 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 25 条 · 数量下限](条文补录101.lean#L272) · [第 26 条 · 并列时效核对](条文补录2301.lean#L96) · [第 28 条 · 禁止](行为规范001.lean#L367) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 30 条 · 鼓励事项](条文补录1501.lean#L82) · [第 31 条 · 清单禁止适用](条文补录2001.lean#L83) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 33 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 34 条 · 编制文件](条文补录1601.lean#L246) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 38 条 · 条件义务](条文补录401.lean#L314) · [第 39 条 · 分句条件义务](条文补录601.lean#L261) · [第 40 条 · 数量下限](条文补录101.lean#L288) · [第 41 条 · 义务](行为规范001.lean#L371) · [第 42 条 · 义务](行为规范001.lean#L375) · [第 43 条 · 并列三项任务](条文补录1101.lean#L221) · [第 44 条 · 有外部责任规定时转引](条文补录10501.lean#L69) · [第 45 条 · 罚款区间](数值规则.lean#L204) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 47 条 · 释义及其明列示例核对](条文补录9201.lean#L131) · [第 48 条 · 施行日](条文补录001.lean#L865) |
-| [淄博市志愿服务条例](原文/淄博市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e759f32685) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L410) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L41) · [第 5 条 · 原则适用核对](条文补录3801.lean#L96) · [第 6 条 · 义务](行为规范001.lean#L41) · [第 7 条 · 并列两项任务](条文补录1101.lean#L234) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 9 条 · 可选申请及提议](条文补录3101.lean#L82) · [第 10 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 11 条 · 社会公开](条文补录1201.lean#L208) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L67) · [第 13 条 · 义务](行为规范001.lean#L45) · [第 14 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 15 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 16 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 18 条 · 两项禁止](条文补录601.lean#L274) · [第 19 条 · 与字限定与同案行为核对](条文补录14804.lean#L11) · [第 20 条 · 及时办理](条文补录1201.lean#L221) · [第 21 条 · 义务](行为规范001.lean#L49) · [第 22 条 · 择一事由和适用性核对](条文补录7901.lean#L29) · [第 23 条 · 禁止](行为规范001.lean#L53) · [第 24 条 · 鼓励事项](条文补录1501.lean#L96) · [第 25 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 26 条 · 对字限定与同案行为核对](条文补录8101.lean#L101) · [第 27 条 · 义务](行为规范001.lean#L57) · [第 28 条 · 加强工作力度核对](条文补录2801.lean#L221) · [第 29 条 · 可选办理方式](条文补录3101.lean#L96) · [第 31 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 32 条 · 施行日](条文补录14202.lean#L244) |
+| [淄博市太河水库饮用水源地保护管理条例](原文/淄博市太河水库饮用水源地保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0236da73a59c2) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 4 条 · 原则适用核对](条文补录3801.lean#L68) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 职责分工事项](条文补录801.lean#L146) · [第 8 条 · 义务](行为规范001.lean#L314) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 11 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 12 条 · 义务](行为规范001.lean#L318) · [第 13 条 · 义务](行为规范001.lean#L322) · [第 14 条 · 普遍禁止](条文补录701.lean#L40) · [第 15 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L62) · [第 17 条 · 分项禁止](条文补录301.lean#L244) · [第 18 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 19 条 · 禁止行为](条文补录001.lean#L724) · [第 20 条 · 义务](行为规范001.lean#L326) · [第 21 条 · 义务](行为规范001.lean#L330) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 23 条 · 义务](行为规范001.lean#L334) · [第 24 条 · 按引导语核对前两项义务](条文补录16301.lean#L79) · [第 25 条 · 分项义务](条文补录301.lean#L269) · [第 26 条 · 分项义务](条文补录301.lean#L290) · [第 27 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 28 条 · 分项义务](条文补录301.lean#L310) · [第 29 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 30 条 · 罚款区间](数值规则.lean#L174) · [第 31 条 · 罚款区间](条文补录001.lean#L746) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 33 条 · 施行日](条文补录14202.lean#L213) |
+| [淄博市市容和环境卫生管理办法](原文/淄博市市容和环境卫生管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018f052681d157b5) | 40 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L57) · [第 2 条 · 地域和事项](条文补录301.lean#L355) · [第 3 条 · 直接负责事项](条文补录801.lean#L176) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 标准规范核对](条文补录1401.lean#L104) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 12 条 · 批准或同意等前提](条文补录501.lean#L158) · [第 13 条 · 履行时间限定核对](条文补录6201.lean#L58) · [第 14 条 · 分句条件义务](条文补录601.lean#L209) · [第 15 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 16 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 20 条 · 禁止行为](条文补录001.lean#L791) · [第 21 条 · 禁止事项明示除外核对](条文补录8601.lean#L29) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 23 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 24 条 · 依法履行事项核对](条文补录5501.lean#L54) · [第 25 条 · 及时办理](条文补录1201.lean#L195) · [第 26 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 27 条 · 义务限定核对·时机与频次](条文补录10001.lean#L33) · [第 28 条 · 义务](行为规范001.lean#L356) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 30 条 · 分句条件禁止](条文补录601.lean#L222) · [第 31 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 33 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 34 条 · 备选经办方的同案记录](条文补录12401.lean#L12) · [第 35 条 · 任一情形](条文补录001.lean#L809) · [第 36 条 · 罚款区间](数值规则.lean#L191) · [第 37 条 · 罚款区间](条文补录001.lean#L829) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 40 条 · 施行日](条文补录14202.lean#L227) |
+| [淄博市市政基础设施管理条例](原文/淄博市市政基础设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c46f9bb019c51047c784124) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L371) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 4 条 · 加强工作](条文补录1701.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 并列三项任务](条文补录1101.lean#L208) · [第 7 条 · 义务](行为规范001.lean#L363) · [第 8 条 · 并列义务](条文补录401.lean#L275) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 10 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 11 条 · 规定要求核对](条文补录1401.lean#L117) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L51) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 16 条 · 条件禁止](条文补录401.lean#L288) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 19 条 · 禁止行为](条文补录001.lean#L842) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 21 条 · 条件义务](条文补录401.lean#L301) · [第 22 条 · 分项义务](条文补录301.lean#L388) · [第 24 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 25 条 · 数量下限](条文补录101.lean#L272) · [第 26 条 · 并列时效核对](条文补录2301.lean#L96) · [第 27 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L113) · [第 28 条 · 禁止](行为规范001.lean#L367) · [第 29 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 30 条 · 鼓励事项](条文补录1501.lean#L82) · [第 31 条 · 清单禁止适用](条文补录2001.lean#L83) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 33 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 34 条 · 编制文件](条文补录1601.lean#L246) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 38 条 · 条件义务](条文补录401.lean#L314) · [第 39 条 · 分句条件义务](条文补录601.lean#L261) · [第 40 条 · 数量下限](条文补录101.lean#L288) · [第 41 条 · 义务](行为规范001.lean#L371) · [第 42 条 · 义务](行为规范001.lean#L375) · [第 43 条 · 并列三项任务](条文补录1101.lean#L221) · [第 44 条 · 有外部责任规定时转引](条文补录10501.lean#L69) · [第 45 条 · 罚款区间](数值规则.lean#L204) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 47 条 · 释义及其明列示例核对](条文补录9201.lean#L131) · [第 48 条 · 施行日](条文补录001.lean#L865) |
+| [淄博市志愿服务条例](原文/淄博市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e759f32685) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L410) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 制度建设动作核对](条文补录7201.lean#L41) · [第 5 条 · 原则适用核对](条文补录3801.lean#L96) · [第 6 条 · 义务](行为规范001.lean#L41) · [第 7 条 · 并列两项任务](条文补录1101.lean#L234) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 9 条 · 可选申请及提议](条文补录3101.lean#L82) · [第 10 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 11 条 · 社会公开](条文补录1201.lean#L208) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L67) · [第 13 条 · 义务](行为规范001.lean#L45) · [第 14 条 · 单项政策用词核对](条文补录6401.lean#L48) · [第 15 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 16 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 17 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 18 条 · 两项禁止](条文补录601.lean#L274) · [第 19 条 · 与字限定与同案行为核对](条文补录14804.lean#L11) · [第 20 条 · 及时办理](条文补录1201.lean#L221) · [第 21 条 · 义务](行为规范001.lean#L49) · [第 22 条 · 择一事由和适用性核对](条文补录7901.lean#L29) · [第 23 条 · 禁止](行为规范001.lean#L53) · [第 24 条 · 鼓励事项](条文补录1501.lean#L96) · [第 25 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 26 条 · 对字限定与同案行为核对](条文补录8101.lean#L101) · [第 27 条 · 义务](行为规范001.lean#L57) · [第 28 条 · 加强工作力度核对](条文补录2801.lean#L221) · [第 29 条 · 可选办理方式](条文补录3101.lean#L96) · [第 30 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 31 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 32 条 · 施行日](条文补录14202.lean#L244) |
 | [淄博市户外广告设置和建筑物外立面保持整洁管理条例](原文/淄博市户外广告设置和建筑物外立面保持整洁管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401758be0e1495454) | 43 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 义务](行为规范001.lean#L382) · [第 7 条 · 义务](行为规范001.lean#L386) · [第 8 条 · 规定要求核对](条文补录1401.lean#L130) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 10 条 · 列举情形之一](条文补录301.lean#L426) · [第 11 条 · 义务](行为规范001.lean#L390) · [第 12 条 · 日数余量](条文补录001.lean#L878) · [第 13 条 · 工作日数余量](条文补录001.lean#L899) · [第 14 条 · 工作日数余量](条文补录001.lean#L913) · [第 15 条 · 日数余量](条文补录001.lean#L926) · [第 16 条 · 逐项要求的履行记录](条文补录12801.lean#L46) · [第 17 条 · 期限余量](数值规则.lean#L220) · [第 18 条 · 条件义务](条文补录401.lean#L327) · [第 19 条 · 及时办理](条文补录1201.lean#L234) · [第 21 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L287) · [第 24 条 · 条件义务](条文补录401.lean#L340) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 26 条 · 规划方案核对](条文补录1401.lean#L143) · [第 27 条 · 条件义务](条文补录401.lean#L353) · [第 28 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 29 条 · 条件义务](条文补录401.lean#L366) · [第 30 条 · 义务](行为规范001.lean#L394) · [第 31 条 · 分句条件禁止](条文补录601.lean#L300) · [第 32 条 · 罚款区间](条文补录001.lean#L942) · [第 33 条 · 罚款区间](条文补录001.lean#L955) · [第 34 条 · 罚款区间](条文补录001.lean#L968) · [第 35 条 · 罚款区间](条文补录001.lean#L985) · [第 36 条 · 罚款区间](条文补录001.lean#L1000) · [第 37 条 · 罚款区间](条文补录001.lean#L1013) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 40 条 · 列举情形择一核对](条文补录4201.lean#L123) · [第 41 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 43 条 · 施行日](条文补录14202.lean#L258) |
 | [淄博市房地产开发经营管理条例](原文/淄博市房地产开发经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cafbcefc731c2) | 50 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 4 条 · 直接负责事项](条文补录801.lean#L221) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 6 条 · 标准规范核对](条文补录1401.lean#L156) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 8 条 · 义务](行为规范001.lean#L401) · [第 9 条 · 义务](行为规范001.lean#L405) · [第 10 条 · 义务](行为规范001.lean#L409) · [第 11 条 · 义务](行为规范001.lean#L413) · [第 12 条 · 义务](行为规范001.lean#L417) · [第 13 条 · 事前履责分支核对](条文补录3701.lean#L54) · [第 14 条 · 书面方式](条文补录1201.lean#L247) · [第 15 条 · 阶段义务](条文补录501.lean#L171) · [第 16 条 · 义务](行为规范001.lean#L421) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 18 条 · 阶段义务](条文补录501.lean#L184) · [第 19 条 · 阶段义务](条文补录501.lean#L197) · [第 20 条 · 分句条件义务](条文补录601.lean#L313) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 22 条 · 分句条件义务](条文补录601.lean#L326) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L259) · [第 24 条 · 义务](行为规范001.lean#L425) · [第 25 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 27 条 · 分项义务](条文补录301.lean#L448) · [第 28 条 · 数量下限](条文补录101.lean#L300) · [第 29 条 · 阶段义务](条文补录501.lean#L210) · [第 30 条 · 义务](行为规范001.lean#L429) · [第 31 条 · 鼓励事项](条文补录1501.lean#L110) · [第 32 条 · 登记备案要求](条文补录2401.lean#L24) · [第 33 条 · 条件下的两项禁止](条文补录601.lean#L339) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L352) · [第 35 条 · 阶段义务](条文补录501.lean#L223) · [第 36 条 · 公示公开要求](条文补录2401.lean#L37) · [第 37 条 · 阶段义务](条文补录501.lean#L236) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L85) · [第 39 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 40 条 · 数量下限](条文补录101.lean#L312) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 42 条 · 义务](行为规范001.lean#L433) · [第 43 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 44 条 · 有外部责任规定时转引](条文补录10501.lean#L88) · [第 45 条 · 罚款区间](条文补录001.lean#L1028) · [第 46 条 · 罚款区间](数值规则.lean#L235) · [第 47 条 · 罚款区间](条文补录001.lean#L1044) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 50 条 · 施行日](条文补录001.lean#L1057) |
-| [淄博市招标投标条例](原文/淄博市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3b81f22c2) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L469) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 直接负责事项](条文补录801.lean#L236) · [第 5 条 · 两项禁止](条文补录601.lean#L365) · [第 6 条 · 义务](行为规范001.lean#L440) · [第 7 条 · 两项禁止](条文补录14803.lean#L14) · [第 8 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 9 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L114) · [第 10 条 · 两项禁止](条文补录601.lean#L378) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L103) · [第 13 条 · 条件义务](条文补录401.lean#L379) · [第 14 条 · 工作日数余量](条文补录001.lean#L1070) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 16 条 · 条件义务](条文补录401.lean#L392) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L92) · [第 18 条 · 条件义务](条文补录401.lean#L405) · [第 19 条 · 数量下限](条文补录101.lean#L325) · [第 20 条 · 条件义务](条文补录401.lean#L418) · [第 21 条 · 条件义务](条文补录401.lean#L431) · [第 22 条 · 日数余量](条文补录001.lean#L1085) · [第 23 条 · 日数余量](条文补录001.lean#L1100) · [第 24 条 · 登记备案要求](条文补录2401.lean#L50) · [第 25 条 · 条件下的义务与禁止](条文补录601.lean#L391) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 27 条 · 条件义务](条文补录401.lean#L444) · [第 28 条 · 履行方式限定核对](条文补录6201.lean#L74) · [第 29 条 · 主体许可行为](条文补录901.lean#L155) · [第 30 条 · 并列行为核对](条文补录2301.lean#L110) · [第 31 条 · 可选办理事项与权限核对](条文补录9801.lean#L84) · [第 32 条 · 义务](行为规范001.lean#L444) · [第 34 条 · 义务](行为规范001.lean#L448) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 37 条 · 比例下限](条文补录101.lean#L337) · [第 38 条 · 日数余量](条文补录001.lean#L1113) · [第 40 条 · 列举行为择一核对](条文补录4201.lean#L137) · [第 41 条 · 义务](行为规范001.lean#L452) · [第 42 条 · 阶段义务](条文补录501.lean#L249) · [第 43 条 · 日数余量](条文补录001.lean#L1129) · [第 44 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 45 条 · 期限余量](数值规则.lean#L248) · [第 46 条 · 日数余量](条文补录001.lean#L1144) · [第 47 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 48 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 49 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 50 条 · 工作日数余量](条文补录001.lean#L1158) · [第 51 条 · 逐项权限核对](条文补录4301.lean#L108) · [第 52 条 · 日数余量](条文补录001.lean#L1176) · [第 53 条 · 工作日数余量](条文补录001.lean#L1190) · [第 54 条 · 前件合读与选择办理](条文补录15301.lean#L137) · [第 55 条 · 罚款区间](条文补录001.lean#L1203) · [第 56 条 · 罚款区间](条文补录001.lean#L1218) · [第 57 条 · 罚款区间](条文补录001.lean#L1231) · [第 58 条 · 罚款上限](条文补录101.lean#L359) · [第 59 条 · 罚款上限](条文补录101.lean#L370) · [第 60 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L12) · [第 61 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L30) · [第 62 条 · 责令事项及前提核对](条文补录13701.lean#L47) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 65 条 · 施行日](条文补录14202.lean#L272) |
+| [淄博市招标投标条例](原文/淄博市招标投标条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e3b81f22c2) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L469) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 直接负责事项](条文补录801.lean#L236) · [第 5 条 · 两项禁止](条文补录601.lean#L365) · [第 6 条 · 义务](行为规范001.lean#L440) · [第 7 条 · 两项禁止](条文补录14803.lean#L14) · [第 8 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 9 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L114) · [第 10 条 · 两项禁止](条文补录601.lean#L378) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L103) · [第 13 条 · 条件义务](条文补录401.lean#L379) · [第 14 条 · 工作日数余量](条文补录001.lean#L1070) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 16 条 · 条件义务](条文补录401.lean#L392) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L92) · [第 18 条 · 条件义务](条文补录401.lean#L405) · [第 19 条 · 数量下限](条文补录101.lean#L325) · [第 20 条 · 条件义务](条文补录401.lean#L418) · [第 21 条 · 条件义务](条文补录401.lean#L431) · [第 22 条 · 日数余量](条文补录001.lean#L1085) · [第 23 条 · 日数余量](条文补录001.lean#L1100) · [第 24 条 · 登记备案要求](条文补录2401.lean#L50) · [第 25 条 · 条件下的义务与禁止](条文补录601.lean#L391) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 27 条 · 条件义务](条文补录401.lean#L444) · [第 28 条 · 履行方式限定核对](条文补录6201.lean#L74) · [第 29 条 · 主体许可行为](条文补录901.lean#L155) · [第 30 条 · 并列行为核对](条文补录2301.lean#L110) · [第 31 条 · 可选办理事项与权限核对](条文补录9801.lean#L84) · [第 32 条 · 义务](行为规范001.lean#L444) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 34 条 · 义务](行为规范001.lean#L448) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 37 条 · 比例下限](条文补录101.lean#L337) · [第 38 条 · 日数余量](条文补录001.lean#L1113) · [第 39 条 · 单独分句中的选择办理](条文补录16401.lean#L29) · [第 40 条 · 列举行为择一核对](条文补录4201.lean#L137) · [第 41 条 · 义务](行为规范001.lean#L452) · [第 42 条 · 阶段义务](条文补录501.lean#L249) · [第 43 条 · 日数余量](条文补录001.lean#L1129) · [第 44 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 45 条 · 期限余量](数值规则.lean#L248) · [第 46 条 · 日数余量](条文补录001.lean#L1144) · [第 47 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 48 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 49 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 50 条 · 工作日数余量](条文补录001.lean#L1158) · [第 51 条 · 逐项权限核对](条文补录4301.lean#L108) · [第 52 条 · 日数余量](条文补录001.lean#L1176) · [第 53 条 · 工作日数余量](条文补录001.lean#L1190) · [第 54 条 · 前件合读与选择办理](条文补录15301.lean#L137) · [第 55 条 · 罚款区间](条文补录001.lean#L1203) · [第 56 条 · 罚款区间](条文补录001.lean#L1218) · [第 57 条 · 罚款区间](条文补录001.lean#L1231) · [第 58 条 · 罚款上限](条文补录101.lean#L359) · [第 59 条 · 罚款上限](条文补录101.lean#L370) · [第 60 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L12) · [第 61 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L30) · [第 62 条 · 责令事项及前提核对](条文补录13701.lean#L47) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 65 条 · 施行日](条文补录14202.lean#L272) |
 | [淄博市散装水泥管理办法](原文/淄博市散装水泥管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301758c0b6bc958a4) | 21 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L487) · [第 3 条 · 直接负责事项](条文补录801.lean#L251) · [第 4 条 · 并列原则核对](条文补录1401.lean#L182) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 6 条 · 并列两项任务](条文补录1101.lean#L247) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L121) · [第 8 条 · 规定要求核对](条文补录1401.lean#L195) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 10 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 11 条 · 先义务后禁止分句核对](条文补录4901.lean#L63) · [第 12 条 · 并列三项任务](条文补录1101.lean#L260) · [第 13 条 · 条件义务](条文补录401.lean#L457) · [第 14 条 · 罚款区间](条文补录001.lean#L1244) · [第 15 条 · 罚款区间](数值规则.lean#L261) · [第 16 条 · 责令事项核对](条文补录2601.lean#L12) · [第 17 条 · 罚款区间](条文补录001.lean#L1257) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L351) · [第 20 条 · 条件许可行为](条文补录901.lean#L168) · [第 21 条 · 施行日](条文补录14202.lean#L286) |
-| [淄博市文物保护管理办法](原文/淄博市文物保护管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301758cde3c785967) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L506) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 4 条 · 直接负责事项](条文补录801.lean#L266) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 7 条 · 并列三项任务](条文补录1101.lean#L273) · [第 8 条 · 适用语境与履行义务](条文补录14812.lean#L28) · [第 9 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 10 条 · 牵头方与会同方的同案记录](条文补录12401.lean#L27) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 13 条 · 协调关系核对](条文补录2701.lean#L142) · [第 14 条 · 分句条件义务](条文补录601.lean#L404) · [第 15 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 16 条 · 条件义务](条文补录401.lean#L470) · [第 17 条 · 可选行为记录](条文补录9901.lean#L50) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L139) · [第 19 条 · 工作日数余量](条文补录001.lean#L1270) · [第 20 条 · 明列事项的承办核对](条文补录10601.lean#L97) · [第 21 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 22 条 · 期限余量](数值规则.lean#L274) · [第 23 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 24 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 25 条 · 立即办理](条文补录1201.lean#L260) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 27 条 · 并列四项任务](条文补录1101.lean#L286) · [第 28 条 · 鼓励事项](条文补录1501.lean#L124) · [第 29 条 · 明确事项核对](条文补录3001.lean#L64) · [第 30 条 · 日数余量](条文补录001.lean#L1283) · [第 31 条 · 罚款区间](条文补录001.lean#L1296) · [第 32 条 · 罚款区间](条文补录001.lean#L1309) · [第 33 条 · 罚款区间](条文补录001.lean#L1322) · [第 34 条 · 罚款区间](条文补录001.lean#L1335) · [第 35 条 · 罚款区间](条文补录001.lean#L1348) · [第 36 条 · 罚款区间](条文补录001.lean#L1361) · [第 37 条 · 罚款区间](条文补录001.lean#L1374) · [第 38 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 39 条 · 施行日](条文补录14202.lean#L300) |
+| [淄博市文物保护管理办法](原文/淄博市文物保护管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301758cde3c785967) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L506) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 4 条 · 直接负责事项](条文补录801.lean#L266) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L234) · [第 7 条 · 并列三项任务](条文补录1101.lean#L273) · [第 8 条 · 适用语境与履行义务](条文补录14812.lean#L28) · [第 9 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 10 条 · 牵头方与会同方的同案记录](条文补录12401.lean#L27) · [第 11 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L181) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 13 条 · 协调关系核对](条文补录2701.lean#L142) · [第 14 条 · 分句条件义务](条文补录601.lean#L404) · [第 15 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 16 条 · 条件义务](条文补录401.lean#L470) · [第 17 条 · 可选行为记录](条文补录9901.lean#L50) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L139) · [第 19 条 · 工作日数余量](条文补录001.lean#L1270) · [第 20 条 · 明列事项的承办核对](条文补录10601.lean#L97) · [第 21 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 22 条 · 期限余量](数值规则.lean#L274) · [第 23 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 24 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 25 条 · 立即办理](条文补录1201.lean#L260) · [第 26 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 27 条 · 并列四项任务](条文补录1101.lean#L286) · [第 28 条 · 鼓励事项](条文补录1501.lean#L124) · [第 29 条 · 明确事项核对](条文补录3001.lean#L64) · [第 30 条 · 日数余量](条文补录001.lean#L1283) · [第 31 条 · 罚款区间](条文补录001.lean#L1296) · [第 32 条 · 罚款区间](条文补录001.lean#L1309) · [第 33 条 · 罚款区间](条文补录001.lean#L1322) · [第 34 条 · 罚款区间](条文补录001.lean#L1335) · [第 35 条 · 罚款区间](条文补录001.lean#L1348) · [第 36 条 · 罚款区间](条文补录001.lean#L1361) · [第 37 条 · 罚款区间](条文补录001.lean#L1374) · [第 38 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 39 条 · 施行日](条文补录14202.lean#L300) |
 | [淄博市新型墙体材料发展应用与民用建筑节能条例](原文/淄博市新型墙体材料发展应用与民用建筑节能条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401758d0e5ecd5621) | 51 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域和事项](条文补录301.lean#L522) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L101) · [第 4 条 · 直接负责事项](条文补录801.lean#L281) · [第 5 条 · 并列三项任务](条文补录1101.lean#L299) · [第 6 条 · 逐年办理](条文补录1201.lean#L273) · [第 7 条 · 机构身份与应办事项记录](条文补录14811.lean#L10) · [第 8 条 · 义务](行为规范001.lean#L459) · [第 10 条 · 单类引用要求核对](条文补录5201.lean#L87) · [第 11 条 · 义务](行为规范001.lean#L463) · [第 12 条 · 分句条件禁止](条文补录601.lean#L417) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 14 条 · 条件禁止](条文补录401.lean#L483) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 16 条 · 义务](行为规范001.lean#L467) · [第 18 条 · 义务](行为规范001.lean#L471) · [第 19 条 · 分句条件义务](条文补录601.lean#L430) · [第 20 条 · 并列行为核对](条文补录2301.lean#L124) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L443) · [第 22 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 23 条 · 条件义务](条文补录401.lean#L496) · [第 24 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 25 条 · 履行方式限定核对](条文补录6201.lean#L90) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L157) · [第 28 条 · 同一义务下的连续要求记录](条文补录14802.lean#L11) · [第 29 条 · 会同办理义务核对](条文补录4401.lean#L28) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L175) · [第 32 条 · 义务](行为规范001.lean#L475) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 34 条 · 义务](行为规范001.lean#L479) · [第 35 条 · 义务](行为规范001.lean#L483) · [第 36 条 · 义务](行为规范001.lean#L487) · [第 37 条 · 并列三项任务](条文补录1101.lean#L312) · [第 38 条 · 罚款区间](条文补录001.lean#L1387) · [第 39 条 · 罚款区间](条文补录001.lean#L1400) · [第 40 条 · 责令事项核对](条文补录2601.lean#L26) · [第 41 条 · 罚款区间](条文补录001.lean#L1417) · [第 42 条 · 责令事项核对](条文补录2601.lean#L40) · [第 43 条 · 罚款区间](条文补录001.lean#L1430) · [第 44 条 · 罚款区间](条文补录001.lean#L1446) · [第 45 条 · 罚款区间](数值规则.lean#L287) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 47 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L65) · [第 48 条 · 任一情形](条文补录001.lean#L1461) · [第 49 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 50 条 · 条件许可行为](条文补录901.lean#L181) · [第 51 条 · 施行日](条文补录14202.lean#L314) |
 | [淄博市林木保护管理规定](原文/淄博市林木保护管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec08173bd004b) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L110) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 可选行为及其限定核对](条文补录7601.lean#L204) · [第 5 条 · 条件下的两项义务](条文补录601.lean#L456) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 9 条 · 义务](行为规范001.lean#L494) · [第 10 条 · 分项禁止](条文补录301.lean#L538) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 13 条 · 禁止行为与对象同案核对](条文补录15001.lean#L12) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 15 条 · 擅自行为限制](条文补录1301.lean#L312) · [第 16 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 17 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 18 条 · 单类引用要求核对](条文补录5201.lean#L102) · [第 19 条 · 倍数罚款](条文补录101.lean#L381) · [第 21 条 · 罚款区间](条文补录001.lean#L1477) · [第 22 条 · 罚款区间](条文补录001.lean#L1491) · [第 23 条 · 赔偿和致损归属核对](条文补录13701.lean#L65) · [第 24 条 · 罚款区间](数值规则.lean#L300) · [第 25 条 · 同版引条前件](条文补录10201.lean#L48) · [第 26 条 · 倍数罚款](条文补录101.lean#L395) · [第 27 条 · 倍数罚款](条文补录101.lean#L409) · [第 28 条 · 完整前件与应办分支](条文补录13201.lean#L11) · [第 29 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 30 条 · 条件许可行为](条文补录901.lean#L194) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L364) · [第 32 条 · 决定审批主体](条文补录2201.lean#L103) · [第 33 条 · 施行日](条文补录14202.lean#L328) |
-| [淄博市殡葬管理条例](原文/淄博市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163c8d32d5f6c45) | 37 | [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 11 条 · 义务](行为规范001.lean#L64) · [第 28 条 · 阶段义务](条文补录501.lean#L262) · [第 36 条 · 条件许可行为](条文补录901.lean#L207) |
-| [淄博市水土保持条例](原文/淄博市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819073506301915014dc4908ff) | 28 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 加强工作](条文补录1701.lean#L116) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 7 条 · 鼓励职责核对](条文补录2801.lean#L247) · [第 8 条 · 及时办理](条文补录1201.lean#L286) · [第 9 条 · 周期办理](条文补录1201.lean#L299) · [第 10 条 · 义务](行为规范001.lean#L71) · [第 11 条 · 义务](行为规范001.lean#L75) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L469) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 17 条 · 并列行为核对](条文补录2301.lean#L138) · [第 18 条 · 义务](行为规范001.lean#L79) · [第 19 条 · 分句条件义务](条文补录601.lean#L482) · [第 20 条 · 普遍禁止](条文补录701.lean#L66) · [第 22 条 · 组织职责核对](条文补录2801.lean#L260) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 24 条 · 标准规范核对](条文补录1401.lean#L208) · [第 25 条 · 分句条件义务](条文补录601.lean#L495) · [第 26 条 · 义务](行为规范001.lean#L83) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L377) · [第 28 条 · 施行日](条文补录14202.lean#L342) |
 | [淄博市水资源保护管理条例](原文/淄博市水资源保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec09994c2046f) | 60 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L562) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 5 条 · 鼓励职责核对](条文补录2801.lean#L273) · [第 7 条 · 直接负责事项](条文补录801.lean#L326) · [第 8 条 · 职责分工事项](条文补录801.lean#L341) · [第 9 条 · 并列义务](条文补录401.lean#L509) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 11 条 · 义务](行为规范001.lean#L501) · [第 12 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 13 条 · 期限余量](数值规则.lean#L313) · [第 14 条 · 条件义务](条文补录401.lean#L522) · [第 15 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 16 条 · 阶段义务](条文补录501.lean#L275) · [第 17 条 · 日数余量](条文补录001.lean#L1504) · [第 18 条 · 条件义务](条文补录401.lean#L535) · [第 19 条 · 分项义务](条文补录301.lean#L580) · [第 20 条 · 义务](行为规范001.lean#L505) · [第 21 条 · 会同办理](条文补录1201.lean#L312) · [第 22 条 · 分句条件义务](条文补录601.lean#L508) · [第 23 条 · 及时办理](条文补录1201.lean#L325) · [第 24 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 27 条 · 并列行为核对](条文补录2301.lean#L152) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L193) · [第 29 条 · 明列依据与办理记录核对](条文补录7401.lean#L101) · [第 30 条 · 明示途径核对](条文补录2701.lean#L155) · [第 31 条 · 义务](行为规范001.lean#L509) · [第 32 条 · 清单义务适用](条文补录2001.lean#L97) · [第 33 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 34 条 · 明列事项的承办核对](条文补录10601.lean#L114) · [第 35 条 · 义务](行为规范001.lean#L513) · [第 36 条 · 义务](行为规范001.lean#L517) · [第 37 条 · 义务](行为规范001.lean#L521) · [第 38 条 · 并列义务](条文补录401.lean#L548) · [第 39 条 · 义务](行为规范001.lean#L525) · [第 40 条 · 对字限定与同案行为核对](条文补录8101.lean#L116) · [第 41 条 · 义务](行为规范001.lean#L529) · [第 42 条 · 义务](行为规范001.lean#L533) · [第 43 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 44 条 · 鼓励职责核对](条文补录2801.lean#L286) · [第 45 条 · 根据实际情况办理](条文补录1801.lean#L77) · [第 46 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L72) · [第 47 条 · 依法履行事项核对](条文补录5501.lean#L68) · [第 48 条 · 罚款区间](条文补录001.lean#L1518) · [第 49 条 · 罚款上限](条文补录101.lean#L423) · [第 50 条 · 责令事项核对](条文补录2601.lean#L54) · [第 51 条 · 罚款区间](条文补录001.lean#L1533) · [第 52 条 · 罚款区间](条文补录001.lean#L1547) · [第 53 条 · 罚款区间](条文补录001.lean#L1560) · [第 54 条 · 罚款区间](条文补录001.lean#L1578) · [第 55 条 · 罚款区间](条文补录001.lean#L1591) · [第 56 条 · 罚款区间](条文补录001.lean#L1604) · [第 57 条 · 罚款区间](条文补录001.lean#L1617) · [第 58 条 · 倍数罚款](条文补录101.lean#L434) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 60 条 · 施行日](条文补录14202.lean#L356) |
 | [淄博市油区管理若干规定](原文/淄博市油区管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401758d1637095669) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L116) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 4 条 · 直接负责事项](条文补录801.lean#L356) · [第 5 条 · 及时办理](条文补录1201.lean#L338) · [第 6 条 · 批准或同意等前提](条文补录501.lean#L288) · [第 7 条 · 事前履责分支核对](条文补录3701.lean#L96) · [第 8 条 · 按明文援引核对办理](条文补录9401.lean#L164) · [第 9 条 · 立即办理](条文补录1201.lean#L351) · [第 10 条 · 条件义务](条文补录401.lean#L561) · [第 11 条 · 阶段义务](条文补录501.lean#L301) · [第 12 条 · 完整前件与指定办理分支](条文补录13201.lean#L28) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L314) · [第 14 条 · 禁止行为](条文补录001.lean#L1630) · [第 15 条 · 按项核对明列禁止](条文补录9301.lean#L148) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 17 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L71) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L403) · [第 20 条 · 依法办理主体核对](条文补录5501.lean#L82) · [第 21 条 · 条件许可行为](条文补录901.lean#L220) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L416) · [第 23 条 · 施行日](条文补录14202.lean#L370) |
-| [淄博市消防条例](原文/淄博市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163c906140b5591) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L598) · [第 3 条 · 义务](行为规范001.lean#L540) · [第 4 条 · 职责分工事项](条文补录801.lean#L371) · [第 5 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L31) · [第 6 条 · 义务](行为规范001.lean#L544) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L42) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 10 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 17 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 18 条 · 义务](行为规范001.lean#L548) · [第 19 条 · 义务](行为规范001.lean#L552) · [第 20 条 · 提前量](条文补录101.lean#L448) · [第 21 条 · 条件义务](条文补录401.lean#L574) · [第 23 条 · 期限余量](数值规则.lean#L328) · [第 24 条 · 工作日数余量](条文补录001.lean#L1645) · [第 25 条 · 工作日数余量](条文补录001.lean#L1660) · [第 26 条 · 条件禁止](条文补录401.lean#L587) · [第 28 条 · 阶段禁止](条文补录501.lean#L327) · [第 29 条 · 义务](行为规范001.lean#L556) · [第 30 条 · 另有约定援引核对](条文补录8001.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L560) · [第 32 条 · 义务](行为规范001.lean#L564) · [第 33 条 · 义务](行为规范001.lean#L568) · [第 35 条 · 阶段禁止](条文补录501.lean#L340) · [第 36 条 · 规定要求核对](条文补录1401.lean#L221) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 39 条 · 义务](行为规范001.lean#L572) · [第 40 条 · 义务](行为规范001.lean#L576) · [第 41 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 43 条 · 周期办理](条文补录1201.lean#L364) · [第 44 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 45 条 · 普遍禁止](条文补录701.lean#L79) · [第 46 条 · 周期办理](条文补录1201.lean#L377) · [第 47 条 · 义务](行为规范001.lean#L580) · [第 48 条 · 及时办理](条文补录1201.lean#L390) · [第 49 条 · 分句条件义务](条文补录601.lean#L521) · [第 50 条 · 日数余量](条文补录001.lean#L1675) · [第 51 条 · 义务](行为规范001.lean#L584) · [第 52 条 · 工作日数余量](条文补录001.lean#L1689) · [第 53 条 · 主体权利行使](条文补录901.lean#L233) · [第 54 条 · 罚款区间](条文补录001.lean#L1702) · [第 55 条 · 罚款区间](条文补录001.lean#L1718) · [第 56 条 · 罚款区间](条文补录001.lean#L1735) · [第 57 条 · 罚款区间](条文补录001.lean#L1748) · [第 58 条 · 罚款区间](条文补录001.lean#L1766) · [第 59 条 · 罚款上限](条文补录101.lean#L459) · [第 60 条 · 罚款区间](条文补录001.lean#L1783) · [第 61 条 · 罚款区间](条文补录001.lean#L1798) · [第 62 条 · 罚款区间](条文补录001.lean#L1815) · [第 65 条 · 施行日](条文补录14401.lean#L14) |
+| [淄博市消防条例](原文/淄博市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163c906140b5591) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L598) · [第 3 条 · 义务](行为规范001.lean#L540) · [第 4 条 · 职责分工事项](条文补录801.lean#L371) · [第 5 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L31) · [第 6 条 · 义务](行为规范001.lean#L544) · [第 7 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L42) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 10 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 11 条 · 按引导语核对前两项义务](条文补录16301.lean#L198) · [第 13 条 · 按引导语核对前两项义务](条文补录16301.lean#L215) · [第 14 条 · 按引导语核对前两项的归属](条文补录16301.lean#L232) · [第 15 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 17 条 · 根据实际情况办理](条文补录1801.lean#L90) · [第 18 条 · 义务](行为规范001.lean#L548) · [第 19 条 · 义务](行为规范001.lean#L552) · [第 20 条 · 提前量](条文补录101.lean#L448) · [第 21 条 · 条件义务](条文补录401.lean#L574) · [第 23 条 · 期限余量](数值规则.lean#L328) · [第 24 条 · 工作日数余量](条文补录001.lean#L1645) · [第 25 条 · 工作日数余量](条文补录001.lean#L1660) · [第 26 条 · 条件禁止](条文补录401.lean#L587) · [第 28 条 · 阶段禁止](条文补录501.lean#L327) · [第 29 条 · 义务](行为规范001.lean#L556) · [第 30 条 · 另有约定援引核对](条文补录8001.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L560) · [第 32 条 · 义务](行为规范001.lean#L564) · [第 33 条 · 义务](行为规范001.lean#L568) · [第 35 条 · 阶段禁止](条文补录501.lean#L340) · [第 36 条 · 规定要求核对](条文补录1401.lean#L221) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 39 条 · 义务](行为规范001.lean#L572) · [第 40 条 · 义务](行为规范001.lean#L576) · [第 41 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 43 条 · 周期办理](条文补录1201.lean#L364) · [第 44 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 45 条 · 普遍禁止](条文补录701.lean#L79) · [第 46 条 · 周期办理](条文补录1201.lean#L377) · [第 47 条 · 义务](行为规范001.lean#L580) · [第 48 条 · 及时办理](条文补录1201.lean#L390) · [第 49 条 · 分句条件义务](条文补录601.lean#L521) · [第 50 条 · 日数余量](条文补录001.lean#L1675) · [第 51 条 · 义务](行为规范001.lean#L584) · [第 52 条 · 工作日数余量](条文补录001.lean#L1689) · [第 53 条 · 主体权利行使](条文补录901.lean#L233) · [第 54 条 · 罚款区间](条文补录001.lean#L1702) · [第 55 条 · 罚款区间](条文补录001.lean#L1718) · [第 56 条 · 罚款区间](条文补录001.lean#L1735) · [第 57 条 · 罚款区间](条文补录001.lean#L1748) · [第 58 条 · 罚款区间](条文补录001.lean#L1766) · [第 59 条 · 罚款上限](条文补录101.lean#L459) · [第 60 条 · 罚款区间](条文补录001.lean#L1783) · [第 61 条 · 罚款区间](条文补录001.lean#L1798) · [第 62 条 · 罚款区间](条文补录001.lean#L1815) · [第 63 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L96) · [第 64 条 · 按引导语核对前两项的归属](条文补录16301.lean#L249) · [第 65 条 · 施行日](条文补录14401.lean#L14) |
 | [淄博市烟草专卖管理办法](原文/淄博市烟草专卖管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301758d13d41459f9) | 24 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L120) · [第 2 条 · 地域和事项](条文补录301.lean#L614) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 4 条 · 直接负责事项](条文补录801.lean#L386) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L377) · [第 6 条 · 批准或同意等前提](条文补录501.lean#L353) · [第 7 条 · 批准或同意等前提](条文补录501.lean#L366) · [第 8 条 · 期限余量](数值规则.lean#L342) · [第 9 条 · 全部条件](条文补录001.lean#L1828) · [第 10 条 · 义务](行为规范001.lean#L591) · [第 11 条 · 并列行为核对](条文补录2301.lean#L166) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 13 条 · 分项禁止](条文补录301.lean#L630) · [第 14 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 15 条 · 数量下限](条文补录101.lean#L474) · [第 16 条 · 日数余量](条文补录001.lean#L1845) · [第 17 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 18 条 · 单类引用要求核对](条文补录5201.lean#L117) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 21 条 · 罚款区间](条文补录001.lean#L1858) · [第 22 条 · 列举行为处分核对](条文补录3401.lean#L68) · [第 23 条 · 条件许可行为](条文补录901.lean#L246) · [第 24 条 · 施行日](条文补录14202.lean#L384) |
-| [淄博市燃气管理条例](原文/淄博市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa362017a179d094810b9) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 并列义务](条文补录401.lean#L600) · [第 4 条 · 直接负责事项](条文补录801.lean#L401) · [第 5 条 · 并列三项任务](条文补录1101.lean#L325) · [第 6 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 7 条 · 适用语境与履行义务](条文补录14812.lean#L45) · [第 8 条 · 条件义务](条文补录401.lean#L613) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L211) · [第 10 条 · 期限余量](数值规则.lean#L356) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 13 条 · 转引依据与办理记录](条文补录14810.lean#L10) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 15 条 · 条件禁止](条文补录401.lean#L626) · [第 16 条 · 义务](行为规范001.lean#L598) · [第 17 条 · 义务](行为规范001.lean#L602) · [第 18 条 · 禁止行为](条文补录001.lean#L1880) · [第 19 条 · 分项义务](条文补录301.lean#L651) · [第 20 条 · 提前量](条文补录101.lean#L485) · [第 21 条 · 义务](行为规范001.lean#L606) · [第 22 条 · 义务中的两项关联记录](条文补录14809.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L639) · [第 24 条 · 禁止行为](条文补录001.lean#L1899) · [第 25 条 · 阶段义务](条文补录501.lean#L379) · [第 26 条 · 工作日数余量](条文补录001.lean#L1919) · [第 27 条 · 办理管理主体](条文补录2201.lean#L116) · [第 28 条 · 普遍禁止](条文补录701.lean#L92) · [第 29 条 · 指定事件之后的办理记录](条文补录14808.lean#L10) · [第 30 条 · 禁止](行为规范001.lean#L610) · [第 31 条 · 义务](行为规范001.lean#L614) · [第 32 条 · 义务](行为规范001.lean#L618) · [第 33 条 · 职责分工事项](条文补录801.lean#L416) · [第 34 条 · 义务](行为规范001.lean#L622) · [第 35 条 · 工作日数余量](条文补录001.lean#L1933) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 37 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 38 条 · 义务](行为规范001.lean#L626) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 41 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 42 条 · 义务](行为规范001.lean#L630) · [第 43 条 · 义务](行为规范001.lean#L634) · [第 44 条 · 立即办理](条文补录1201.lean#L403) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 46 条 · 任一情形](条文补录001.lean#L1948) · [第 47 条 · 罚款区间](条文补录001.lean#L1967) · [第 48 条 · 罚款区间](条文补录001.lean#L1981) · [第 49 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 50 条 · 罚款上限](条文补录101.lean#L498) · [第 51 条 · 罚款区间](条文补录001.lean#L2002) · [第 52 条 · 罚款上限](条文补录101.lean#L510) · [第 53 条 · 罚款上限](条文补录101.lean#L521) · [第 54 条 · 罚款区间](条文补录001.lean#L2015) · [第 55 条 · 罚款区间](条文补录001.lean#L2028) · [第 56 条 · 罚款区间](条文补录001.lean#L2042) · [第 57 条 · 罚款区间](条文补录001.lean#L2055) · [第 58 条 · 罚款区间](条文补录001.lean#L2068) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 61 条 · 征求职责核对](条文补录2801.lean#L299) · [第 63 条 · 施行日](条文补录14202.lean#L398) |
-| [淄博市物业管理条例](原文/淄博市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b356356360837) | 88 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L131) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 并列五项任务](条文补录1101.lean#L338) · [第 5 条 · 直接负责事项](条文补录801.lean#L431) · [第 6 条 · 鼓励事项](条文补录1501.lean#L138) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 9 条 · 分项义务](条文补录301.lean#L672) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 11 条 · 履行方式限定核对](条文补录6201.lean#L106) · [第 12 条 · 制定编制主体](条文补录2201.lean#L129) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 15 条 · 日数余量](条文补录001.lean#L2081) · [第 17 条 · 日数余量](条文补录001.lean#L2096) · [第 18 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 19 条 · 逐项权利核对](条文补录4301.lean#L124) · [第 20 条 · 分项义务](条文补录301.lean#L692) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L547) · [第 23 条 · 工作日数余量](条文补录001.lean#L2116) · [第 24 条 · 分项义务](条文补录301.lean#L717) · [第 25 条 · 期限余量](数值规则.lean#L370) · [第 26 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 27 条 · 通知告知要求](条文补录2401.lean#L63) · [第 28 条 · 阶段义务](条文补录501.lean#L392) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 30 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 31 条 · 日数余量](条文补录001.lean#L2132) · [第 32 条 · 过半数](条文补录101.lean#L532) · [第 33 条 · 过半数](条文补录101.lean#L560) · [第 34 条 · 分项禁止](条文补录301.lean#L740) · [第 35 条 · 日数余量](条文补录001.lean#L2147) · [第 36 条 · 日数余量](条文补录001.lean#L2160) · [第 37 条 · 任一情形](条文补录001.lean#L2176) · [第 38 条 · 组织实施主体](条文补录2201.lean#L142) · [第 39 条 · 两项义务分句核对](条文补录4901.lean#L97) · [第 40 条 · 日数余量](条文补录001.lean#L2192) · [第 41 条 · 两条可选路径核对](条文补录5301.lean#L67) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 43 条 · 日数余量](条文补录001.lean#L2205) · [第 45 条 · 日数余量](条文补录001.lean#L2221) · [第 46 条 · 条件义务](条文补录401.lean#L652) · [第 47 条 · 逐项履行核对](条文补录4301.lean#L140) · [第 48 条 · 另有约定例外核对](条文补录8001.lean#L26) · [第 49 条 · 日数余量](条文补录001.lean#L2234) · [第 50 条 · 两项禁止](条文补录601.lean#L560) · [第 51 条 · 数量上限](条文补录101.lean#L575) · [第 52 条 · 制定文件](条文补录1601.lean#L311) · [第 53 条 · 阶段义务](条文补录501.lean#L405) · [第 54 条 · 两项禁止](条文补录601.lean#L573) · [第 55 条 · 数量下限](条文补录101.lean#L588) · [第 56 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 57 条 · 义务](行为规范001.lean#L641) · [第 58 条 · 条件与规范方向核对](条文补录7001.lean#L101) · [第 59 条 · 义务](行为规范001.lean#L645) · [第 60 条 · 数量下限](条文补录101.lean#L603) · [第 62 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 63 条 · 条件下的义务与禁止](条文补录601.lean#L586) · [第 64 条 · 义务](行为规范001.lean#L649) · [第 65 条 · 日数余量](条文补录001.lean#L2250) · [第 66 条 · 列举情形之一](条文补录301.lean#L765) · [第 67 条 · 数量下限](条文补录101.lean#L621) · [第 68 条 · 可选行为记录](条文补录9901.lean#L69) · [第 70 条 · 通知告知要求](条文补录2401.lean#L76) · [第 71 条 · 分项义务](条文补录301.lean#L789) · [第 72 条 · 分项义务](条文补录301.lean#L814) · [第 73 条 · 分项义务](条文补录301.lean#L837) · [第 74 条 · 分项义务](条文补录301.lean#L866) · [第 75 条 · 分项义务](条文补录301.lean#L890) · [第 76 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 77 条 · 制度建立和完善分项核对](条文补录7201.lean#L71) · [第 78 条 · 条件义务](条文补录401.lean#L665) · [第 79 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 80 条 · 罚款区间](条文补录001.lean#L2265) · [第 81 条 · 罚款区间](条文补录001.lean#L2278) · [第 82 条 · 罚款区间](条文补录001.lean#L2291) · [第 83 条 · 罚款区间](条文补录001.lean#L2304) · [第 84 条 · 罚款区间](条文补录001.lean#L2317) · [第 85 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 86 条 · 列举行为处分核对](条文补录3401.lean#L82) · [第 88 条 · 施行日](条文补录14401.lean#L28) |
-| [淄博市生活饮用水卫生监督管理办法](原文/淄博市生活饮用水卫生监督管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101712942ee37398a) | 41 | [第 2 条 · 两类引用要求核对](条文补录5201.lean#L132) · [第 3 条 · 并列四项任务](条文补录1101.lean#L351) · [第 4 条 · 直接负责事项](条文补录801.lean#L446) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L312) · [第 7 条 · 日数余量](条文补录001.lean#L2330) · [第 8 条 · 条件义务](条文补录401.lean#L678) · [第 9 条 · 分项义务](条文补录301.lean#L910) · [第 10 条 · 标准规范核对](条文补录1401.lean#L234) · [第 11 条 · 分项义务](条文补录301.lean#L930) · [第 12 条 · 分项义务](条文补录301.lean#L951) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 14 条 · 日数余量](条文补录001.lean#L2344) · [第 15 条 · 义务](行为规范001.lean#L656) · [第 16 条 · 义务](行为规范001.lean#L660) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L599) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 20 条 · 分项义务](条文补录301.lean#L972) · [第 21 条 · 并列义务](条文补录401.lean#L691) · [第 22 条 · 分项义务](条文补录301.lean#L995) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 26 条 · 义务](行为规范001.lean#L664) · [第 27 条 · 分项义务](条文补录301.lean#L1015) · [第 28 条 · 组织活动](条文补录1701.lean#L129) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L612) · [第 30 条 · 罚款区间](条文补录001.lean#L2358) · [第 31 条 · 罚款区间](条文补录001.lean#L2371) · [第 32 条 · 罚款区间](条文补录001.lean#L2384) · [第 33 条 · 罚款区间](数值规则.lean#L384) · [第 34 条 · 罚款区间](条文补录001.lean#L2397) · [第 35 条 · 罚款区间](条文补录001.lean#L2410) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L151) · [第 38 条 · 罚款区间](条文补录001.lean#L2423) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 41 条 · 施行日](条文补录001.lean#L2440) |
+| [淄博市燃气管理条例](原文/淄博市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa362017a179d094810b9) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L123) · [第 3 条 · 并列义务](条文补录401.lean#L600) · [第 4 条 · 直接负责事项](条文补录801.lean#L401) · [第 5 条 · 并列三项任务](条文补录1101.lean#L325) · [第 6 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 7 条 · 适用语境与履行义务](条文补录14812.lean#L45) · [第 8 条 · 条件义务](条文补录401.lean#L613) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L211) · [第 10 条 · 期限余量](数值规则.lean#L356) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L390) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 13 条 · 转引依据与办理记录](条文补录14810.lean#L10) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 15 条 · 条件禁止](条文补录401.lean#L626) · [第 16 条 · 义务](行为规范001.lean#L598) · [第 17 条 · 义务](行为规范001.lean#L602) · [第 18 条 · 禁止行为](条文补录001.lean#L1880) · [第 19 条 · 分项义务](条文补录301.lean#L651) · [第 20 条 · 提前量](条文补录101.lean#L485) · [第 21 条 · 义务](行为规范001.lean#L606) · [第 22 条 · 义务中的两项关联记录](条文补录14809.lean#L12) · [第 23 条 · 条件义务](条文补录401.lean#L639) · [第 24 条 · 禁止行为](条文补录001.lean#L1899) · [第 25 条 · 阶段义务](条文补录501.lean#L379) · [第 26 条 · 工作日数余量](条文补录001.lean#L1919) · [第 27 条 · 办理管理主体](条文补录2201.lean#L116) · [第 28 条 · 普遍禁止](条文补录701.lean#L92) · [第 29 条 · 指定事件之后的办理记录](条文补录14808.lean#L10) · [第 30 条 · 禁止](行为规范001.lean#L610) · [第 31 条 · 义务](行为规范001.lean#L614) · [第 32 条 · 义务](行为规范001.lean#L618) · [第 33 条 · 职责分工事项](条文补录801.lean#L416) · [第 34 条 · 义务](行为规范001.lean#L622) · [第 35 条 · 工作日数余量](条文补录001.lean#L1933) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 37 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 38 条 · 义务](行为规范001.lean#L626) · [第 39 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 41 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 42 条 · 义务](行为规范001.lean#L630) · [第 43 条 · 义务](行为规范001.lean#L634) · [第 44 条 · 立即办理](条文补录1201.lean#L403) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 46 条 · 任一情形](条文补录001.lean#L1948) · [第 47 条 · 罚款区间](条文补录001.lean#L1967) · [第 48 条 · 罚款区间](条文补录001.lean#L1981) · [第 49 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 50 条 · 罚款上限](条文补录101.lean#L498) · [第 51 条 · 罚款区间](条文补录001.lean#L2002) · [第 52 条 · 罚款上限](条文补录101.lean#L510) · [第 53 条 · 罚款上限](条文补录101.lean#L521) · [第 54 条 · 罚款区间](条文补录001.lean#L2015) · [第 55 条 · 罚款区间](条文补录001.lean#L2028) · [第 56 条 · 罚款区间](条文补录001.lean#L2042) · [第 57 条 · 罚款区间](条文补录001.lean#L2055) · [第 58 条 · 罚款区间](条文补录001.lean#L2068) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L429) · [第 60 条 · 按引导语核对前两项的归属](条文补录16301.lean#L266) · [第 61 条 · 征求职责核对](条文补录2801.lean#L299) · [第 62 条 · 按引导语核对前两项的归属](条文补录16301.lean#L283) · [第 63 条 · 施行日](条文补录14202.lean#L398) |
+| [淄博市物业管理条例](原文/淄博市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b356356360837) | 88 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L131) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 并列五项任务](条文补录1101.lean#L338) · [第 5 条 · 直接负责事项](条文补录801.lean#L431) · [第 6 条 · 鼓励事项](条文补录1501.lean#L138) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 9 条 · 分项义务](条文补录301.lean#L672) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L117) · [第 11 条 · 履行方式限定核对](条文补录6201.lean#L106) · [第 12 条 · 制定编制主体](条文补录2201.lean#L129) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 15 条 · 日数余量](条文补录001.lean#L2081) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L300) · [第 17 条 · 日数余量](条文补录001.lean#L2096) · [第 18 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 19 条 · 逐项权利核对](条文补录4301.lean#L124) · [第 20 条 · 分项义务](条文补录301.lean#L692) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L547) · [第 23 条 · 工作日数余量](条文补录001.lean#L2116) · [第 24 条 · 分项义务](条文补录301.lean#L717) · [第 25 条 · 期限余量](数值规则.lean#L370) · [第 26 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 27 条 · 通知告知要求](条文补录2401.lean#L63) · [第 28 条 · 阶段义务](条文补录501.lean#L392) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 30 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 31 条 · 日数余量](条文补录001.lean#L2132) · [第 32 条 · 过半数](条文补录101.lean#L532) · [第 33 条 · 过半数](条文补录101.lean#L560) · [第 34 条 · 分项禁止](条文补录301.lean#L740) · [第 35 条 · 日数余量](条文补录001.lean#L2147) · [第 36 条 · 日数余量](条文补录001.lean#L2160) · [第 37 条 · 任一情形](条文补录001.lean#L2176) · [第 38 条 · 组织实施主体](条文补录2201.lean#L142) · [第 39 条 · 两项义务分句核对](条文补录4901.lean#L97) · [第 40 条 · 日数余量](条文补录001.lean#L2192) · [第 41 条 · 两条可选路径核对](条文补录5301.lean#L67) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 43 条 · 日数余量](条文补录001.lean#L2205) · [第 44 条 · 按引导语核对前两项的归属](条文补录16301.lean#L317) · [第 45 条 · 日数余量](条文补录001.lean#L2221) · [第 46 条 · 条件义务](条文补录401.lean#L652) · [第 47 条 · 逐项履行核对](条文补录4301.lean#L140) · [第 48 条 · 另有约定例外核对](条文补录8001.lean#L26) · [第 49 条 · 日数余量](条文补录001.lean#L2234) · [第 50 条 · 两项禁止](条文补录601.lean#L560) · [第 51 条 · 数量上限](条文补录101.lean#L575) · [第 52 条 · 制定文件](条文补录1601.lean#L311) · [第 53 条 · 阶段义务](条文补录501.lean#L405) · [第 54 条 · 两项禁止](条文补录601.lean#L573) · [第 55 条 · 数量下限](条文补录101.lean#L588) · [第 56 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 57 条 · 义务](行为规范001.lean#L641) · [第 58 条 · 条件与规范方向核对](条文补录7001.lean#L101) · [第 59 条 · 义务](行为规范001.lean#L645) · [第 60 条 · 数量下限](条文补录101.lean#L603) · [第 61 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L334) · [第 62 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 63 条 · 条件下的义务与禁止](条文补录601.lean#L586) · [第 64 条 · 义务](行为规范001.lean#L649) · [第 65 条 · 日数余量](条文补录001.lean#L2250) · [第 66 条 · 列举情形之一](条文补录301.lean#L765) · [第 67 条 · 数量下限](条文补录101.lean#L621) · [第 68 条 · 可选行为记录](条文补录9901.lean#L69) · [第 70 条 · 通知告知要求](条文补录2401.lean#L76) · [第 71 条 · 分项义务](条文补录301.lean#L789) · [第 72 条 · 分项义务](条文补录301.lean#L814) · [第 73 条 · 分项义务](条文补录301.lean#L837) · [第 74 条 · 分项义务](条文补录301.lean#L866) · [第 75 条 · 分项义务](条文补录301.lean#L890) · [第 76 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 77 条 · 制度建立和完善分项核对](条文补录7201.lean#L71) · [第 78 条 · 条件义务](条文补录401.lean#L665) · [第 79 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 80 条 · 罚款区间](条文补录001.lean#L2265) · [第 81 条 · 罚款区间](条文补录001.lean#L2278) · [第 82 条 · 罚款区间](条文补录001.lean#L2291) · [第 83 条 · 罚款区间](条文补录001.lean#L2304) · [第 84 条 · 罚款区间](条文补录001.lean#L2317) · [第 85 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 86 条 · 列举行为处分核对](条文补录3401.lean#L82) · [第 88 条 · 施行日](条文补录14401.lean#L28) |
+| [淄博市生活饮用水卫生监督管理办法](原文/淄博市生活饮用水卫生监督管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101712942ee37398a) | 41 | [第 2 条 · 两类引用要求核对](条文补录5201.lean#L132) · [第 3 条 · 并列四项任务](条文补录1101.lean#L351) · [第 4 条 · 直接负责事项](条文补录801.lean#L446) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L312) · [第 7 条 · 日数余量](条文补录001.lean#L2330) · [第 8 条 · 条件义务](条文补录401.lean#L678) · [第 9 条 · 分项义务](条文补录301.lean#L910) · [第 10 条 · 标准规范核对](条文补录1401.lean#L234) · [第 11 条 · 分项义务](条文补录301.lean#L930) · [第 12 条 · 分项义务](条文补录301.lean#L951) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 14 条 · 日数余量](条文补录001.lean#L2344) · [第 15 条 · 义务](行为规范001.lean#L656) · [第 16 条 · 义务](行为规范001.lean#L660) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L599) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 20 条 · 分项义务](条文补录301.lean#L972) · [第 21 条 · 并列义务](条文补录401.lean#L691) · [第 22 条 · 分项义务](条文补录301.lean#L995) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 26 条 · 义务](行为规范001.lean#L664) · [第 27 条 · 分项义务](条文补录301.lean#L1015) · [第 28 条 · 组织活动](条文补录1701.lean#L129) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L612) · [第 30 条 · 罚款区间](条文补录001.lean#L2358) · [第 31 条 · 罚款区间](条文补录001.lean#L2371) · [第 32 条 · 罚款区间](条文补录001.lean#L2384) · [第 33 条 · 罚款区间](数值规则.lean#L384) · [第 34 条 · 罚款区间](条文补录001.lean#L2397) · [第 35 条 · 罚款区间](条文补录001.lean#L2410) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L151) · [第 38 条 · 罚款区间](条文补录001.lean#L2423) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L442) · [第 40 条 · 按引导语核对前两项的归属](条文补录16301.lean#L351) · [第 41 条 · 施行日](条文补录001.lean#L2440) |
 | [淄博市生猪屠宰管理办法](原文/淄博市生猪屠宰管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec08525eb009c) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 地域和事项](条文补录301.lean#L1037) · [第 4 条 · 直接负责事项](条文补录801.lean#L461) · [第 5 条 · 分项义务](条文补录301.lean#L1053) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L229) · [第 7 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 9 条 · 可选办理方式](条文补录3101.lean#L110) · [第 10 条 · 义务](行为规范001.lean#L671) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L403) · [第 15 条 · 义务](行为规范001.lean#L675) · [第 16 条 · 周期办理](条文补录1201.lean#L416) · [第 19 条 · 符合要求核对](条文补录3801.lean#L138) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 21 条 · 罚款区间](数值规则.lean#L397) · [第 22 条 · 罚款区间](条文补录001.lean#L2453) · [第 24 条 · 罚款区间](条文补录001.lean#L2467) · [第 25 条 · 罚款区间](条文补录001.lean#L2481) · [第 26 条 · 处罚条件及认定核对](条文补录13701.lean#L101) · [第 27 条 · 条件与规范方向核对](条文补录7001.lean#L116) · [第 29 条 · 条件许可行为](条文补录901.lean#L259) · [第 30 条 · 主体权利行使](条文补录901.lean#L272) · [第 31 条 · 施行日](条文补录14202.lean#L412) |
-| [淄博市田庄水库保护管理条例](原文/淄博市田庄水库保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0236e7fce59c7) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 3 条 · 义务](行为规范001.lean#L682) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 7 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 9 条 · 标准规范核对](条文补录1401.lean#L247) · [第 10 条 · 义务](行为规范001.lean#L686) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L142) · [第 12 条 · 两项禁止](条文补录601.lean#L625) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L638) · [第 14 条 · 义务](行为规范001.lean#L690) · [第 15 条 · 义务](行为规范001.lean#L694) · [第 16 条 · 义务](行为规范001.lean#L698) · [第 17 条 · 义务](行为规范001.lean#L702) · [第 18 条 · 有外部责任规定时转引](条文补录10501.lean#L107) · [第 19 条 · 罚款区间](条文补录001.lean#L2496) · [第 20 条 · 罚款区间](条文补录001.lean#L2509) · [第 21 条 · 罚款区间](数值规则.lean#L410) · [第 22 条 · 分句条件义务](条文补录601.lean#L651) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 24 条 · 施行日](条文补录14202.lean#L429) |
+| [淄博市田庄水库保护管理条例](原文/淄博市田庄水库保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0236e7fce59c7) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 3 条 · 义务](行为规范001.lean#L682) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 7 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 8 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L368) · [第 9 条 · 标准规范核对](条文补录1401.lean#L247) · [第 10 条 · 义务](行为规范001.lean#L686) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L142) · [第 12 条 · 两项禁止](条文补录601.lean#L625) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L638) · [第 14 条 · 义务](行为规范001.lean#L690) · [第 15 条 · 义务](行为规范001.lean#L694) · [第 16 条 · 义务](行为规范001.lean#L698) · [第 17 条 · 义务](行为规范001.lean#L702) · [第 18 条 · 有外部责任规定时转引](条文补录10501.lean#L107) · [第 19 条 · 罚款区间](条文补录001.lean#L2496) · [第 20 条 · 罚款区间](条文补录001.lean#L2509) · [第 21 条 · 罚款区间](数值规则.lean#L410) · [第 22 条 · 分句条件义务](条文补录601.lean#L651) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 24 条 · 施行日](条文补录14202.lean#L429) |
 | [淄博市电梯安全条例](原文/淄博市电梯安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0e1b77d72ddd) | 59 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1077) · [第 3 条 · 原则适用核对](条文补录3801.lean#L152) · [第 4 条 · 机构身份与应办事项记录](条文补录14811.lean#L28) · [第 5 条 · 义务](行为规范001.lean#L709) · [第 6 条 · 鼓励事项](条文补录1501.lean#L152) · [第 7 条 · 鼓励事项](条文补录1501.lean#L166) · [第 8 条 · 规定要求核对](条文补录1401.lean#L260) · [第 9 条 · 标准规范核对](条文补录1401.lean#L273) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 11 条 · 鼓励事项](条文补录1501.lean#L180) · [第 12 条 · 编制文件](条文补录1601.lean#L337) · [第 13 条 · 日数余量](条文补录001.lean#L2525) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 16 条 · 条件义务](条文补录401.lean#L704) · [第 17 条 · 工作日数余量](条文补录002.lean#L14) · [第 18 条 · 日数余量](条文补录002.lean#L33) · [第 19 条 · 逐项履行和适用性核对](条文补录7901.lean#L46) · [第 20 条 · 义务](行为规范001.lean#L713) · [第 21 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 22 条 · 期限余量](数值规则.lean#L423) · [第 23 条 · 义务](行为规范001.lean#L717) · [第 24 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L69) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 27 条 · 条件许可行为](条文补录901.lean#L285) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L664) · [第 29 条 · 工作日数余量](条文补录002.lean#L60) · [第 30 条 · 数量下限](条文补录101.lean#L638) · [第 32 条 · 履行时间限定核对](条文补录6201.lean#L122) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 34 条 · 择一事由和适用性核对](条文补录7901.lean#L91) · [第 35 条 · 条件下的两项义务](条文补录601.lean#L677) · [第 36 条 · 择一事由的触发](条文补录12801.lean#L80) · [第 37 条 · 义务](行为规范001.lean#L721) · [第 38 条 · 两项义务分句核对](条文补录4901.lean#L114) · [第 39 条 · 义务](行为规范001.lean#L725) · [第 40 条 · 应为事项正反记录核对](条文补录9701.lean#L352) · [第 41 条 · 工作日数余量](条文补录002.lean#L73) · [第 42 条 · 制定文件](条文补录1601.lean#L363) · [第 43 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 44 条 · 阶段义务](条文补录501.lean#L418) · [第 45 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 46 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 48 条 · 转引和本地补充规定](条文补录10501.lean#L126) · [第 49 条 · 罚款区间](条文补录002.lean#L87) · [第 50 条 · 罚款区间](条文补录002.lean#L100) · [第 51 条 · 罚款区间](条文补录002.lean#L113) · [第 52 条 · 罚款区间](条文补录002.lean#L127) · [第 53 条 · 罚款区间](条文补录002.lean#L140) · [第 54 条 · 罚款区间](条文补录002.lean#L153) · [第 55 条 · 罚款区间](条文补录002.lean#L169) · [第 56 条 · 罚款区间](条文补录002.lean#L182) · [第 57 条 · 履职行为处分核对](条文补录14801.lean#L12) · [第 59 条 · 施行日](条文补录14401.lean#L42) |
 | [淄博市矛盾纠纷预防化解条例](原文/淄博市矛盾纠纷预防化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a16674cb6b220d) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域和事项](条文补录301.lean#L1094) · [第 3 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 4 条 · 直接负责事项](条文补录801.lean#L476) · [第 5 条 · 义务](行为规范001.lean#L732) · [第 6 条 · 并列四项任务](条文补录1101.lean#L364) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L143) · [第 9 条 · 并列三项任务](条文补录1101.lean#L377) · [第 10 条 · 义务](行为规范001.lean#L736) · [第 11 条 · 组织开展职责核对](条文补录2801.lean#L325) · [第 12 条 · 义务](行为规范001.lean#L740) · [第 13 条 · 义务](行为规范001.lean#L744) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L247) · [第 15 条 · 按明文援引核对办理](条文补录9401.lean#L183) · [第 16 条 · 义务](行为规范001.lean#L748) · [第 17 条 · 义务](行为规范001.lean#L752) · [第 18 条 · 义务](行为规范001.lean#L756) · [第 19 条 · 会同办理](条文补录1201.lean#L442) · [第 20 条 · 统筹职责核对](条文补录2801.lean#L338) · [第 21 条 · 配合职责核对](条文补录2801.lean#L351) · [第 22 条 · 明示主体的整句履行义务](条文补录14901.lean#L79) · [第 23 条 · 明示主体的整句履行义务](条文补录14901.lean#L96) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 25 条 · 鼓励事项](条文补录1501.lean#L194) · [第 26 条 · 主体许可行为](条文补录901.lean#L298) · [第 27 条 · 条件义务](条文补录401.lean#L717) · [第 28 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 29 条 · 义务](行为规范001.lean#L760) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 31 条 · 并列义务](条文补录401.lean#L730) · [第 32 条 · 义务](行为规范001.lean#L764) · [第 33 条 · 依法履行事项核对](条文补录5501.lean#L96) · [第 34 条 · 分句条件义务](条文补录601.lean#L690) · [第 35 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 36 条 · 并列两项任务](条文补录1101.lean#L390) · [第 37 条 · 义务](行为规范001.lean#L768) · [第 38 条 · 鼓励与支持事项](条文补录1501.lean#L208) · [第 39 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 40 条 · 依指定依据办理](条文补录1201.lean#L455) · [第 41 条 · 义务](行为规范001.lean#L772) · [第 42 条 · 加强工作力度核对](条文补录2801.lean#L364) · [第 45 条 · 列举情形择一核对](条文补录4201.lean#L165) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [47](施行日期.lean#L1) |
-| [淄博市禁止燃放烟花爆竹规定](原文/淄博市禁止燃放烟花爆竹规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e757ac0177eca981740766) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L1110) · [第 4 条 · 直接负责事项](条文补录801.lean#L491) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L703) · [第 15 条 · 条件义务](条文补录401.lean#L743) · [第 17 条 · 立即办理](条文补录1201.lean#L468) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 20 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 21 条 · 罚款区间](条文补录002.lean#L198) · [第 22 条 · 罚款区间](数值规则.lean#L437) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 26 条 · 施行日](条文补录002.lean#L211) |
+| [淄博市禁止燃放烟花爆竹规定](原文/淄博市禁止燃放烟花爆竹规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e757ac0177eca981740766) | 26 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L1110) · [第 4 条 · 直接负责事项](条文补录801.lean#L491) · [第 5 条 · 单独分句中的履行义务](条文补录16401.lean#L65) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L703) · [第 15 条 · 条件义务](条文补录401.lean#L743) · [第 17 条 · 立即办理](条文补录1201.lean#L468) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 20 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 21 条 · 罚款区间](条文补录002.lean#L198) · [第 22 条 · 罚款区间](数值规则.lean#L437) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L481) · [第 26 条 · 施行日](条文补录002.lean#L211) |
 | [淄博市节约能源条例](原文/淄博市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301758be94fe0580e) | 53 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14807.lean#L11) · [第 3 条 · 主语或事项与履行记录](条文补录14806.lean#L12) · [第 4 条 · 同一义务下的连续要求记录](条文补录14802.lean#L28) · [第 5 条 · 机构身份与应办事项记录](条文补录14811.lean#L46) · [第 6 条 · 并列五项任务](条文补录1101.lean#L403) · [第 7 条 · 机构身份与职责记录](条文补录14811.lean#L64) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L372) · [第 9 条 · 直接负责事项](条文补录801.lean#L506) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 11 条 · 义务](行为规范001.lean#L779) · [第 12 条 · 并列义务](条文补录401.lean#L756) · [第 13 条 · 条件禁止](条文补录401.lean#L769) · [第 14 条 · 任一情形](条文补录002.lean#L224) · [第 15 条 · 义务](行为规范001.lean#L783) · [第 16 条 · 义务](行为规范001.lean#L787) · [第 17 条 · 义务](行为规范001.lean#L791) · [第 18 条 · 义务](行为规范001.lean#L795) · [第 19 条 · 义务](行为规范001.lean#L799) · [第 20 条 · 并列两项任务](条文补录1101.lean#L416) · [第 21 条 · 义务](行为规范001.lean#L803) · [第 22 条 · 义务](行为规范001.lean#L807) · [第 23 条 · 义务](行为规范001.lean#L811) · [第 24 条 · 标准规范核对](条文补录1401.lean#L286) · [第 25 条 · 义务](行为规范001.lean#L815) · [第 26 条 · 义务与禁止](条文补录601.lean#L716) · [第 27 条 · 义务](行为规范001.lean#L819) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L348) · [第 29 条 · 义务](行为规范001.lean#L823) · [第 30 条 · 义务](行为规范001.lean#L827) · [第 31 条 · 义务](行为规范001.lean#L831) · [第 32 条 · 义务](行为规范001.lean#L835) · [第 33 条 · 任一情形](条文补录002.lean#L242) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L389) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 37 条 · 义务](行为规范001.lean#L839) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 39 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L165) · [第 40 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 42 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 44 条 · 罚款区间](条文补录002.lean#L259) · [第 45 条 · 罚款区间](数值规则.lean#L450) · [第 46 条 · 罚款区间](条文补录002.lean#L272) · [第 47 条 · 罚款区间](条文补录002.lean#L285) · [第 48 条 · 罚款区间](条文补录002.lean#L298) · [第 49 条 · 罚款区间](条文补录002.lean#L311) · [第 50 条 · 任一情形](条文补录002.lean#L324) · [第 51 条 · 列举行为处分核对](条文补录3401.lean#L96) · [第 52 条 · 分项释义同一对象核对](条文补录9201.lean#L146) · [第 53 条 · 施行日](条文补录14202.lean#L443) |
 | [淄博市荣誉市民称号授予办法](原文/淄博市荣誉市民称号授予办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401758bf7ef2354c1) | 11 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L138) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L137) · [第 3 条 · 列举条件择一核对](条文补录4201.lean#L179) · [第 4 条 · 许可条件与依据](条文补录2101.lean#L90) · [第 5 条 · 职责分工事项](条文补录801.lean#L521) · [第 6 条 · 期限余量](数值规则.lean#L463) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L182) · [第 8 条 · 义务](行为规范001.lean#L846) · [第 10 条 · 司法机关追究分支](条文补录1001.lean#L494) · [第 11 条 · 施行日](条文补录14202.lean#L457) |
-| [淄博市萌山水库保护管理条例](原文/淄博市萌山水库保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0236c838b763d) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 直接负责事项](条文补录801.lean#L536) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L853) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 8 条 · 列举事项的分项归属](条文补录12801.lean#L97) · [第 10 条 · 禁止行为](条文补录002.lean#L341) · [第 11 条 · 义务](行为规范001.lean#L857) · [第 12 条 · 义务](行为规范001.lean#L861) · [第 13 条 · 规定要求核对](条文补录1401.lean#L299) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L131) · [第 15 条 · 义务](行为规范001.lean#L865) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 18 条 · 并列行为核对](条文补录2301.lean#L180) · [第 19 条 · 分项义务](条文补录301.lean#L1127) · [第 20 条 · 分项义务](条文补录301.lean#L1146) · [第 21 条 · 分项义务](条文补录301.lean#L1167) · [第 22 条 · 义务](行为规范001.lean#L869) · [第 23 条 · 有外部责任规定时转引](条文补录10501.lean#L145) · [第 24 条 · 罚款区间](条文补录002.lean#L360) · [第 25 条 · 分句条件义务](条文补录601.lean#L729) · [第 26 条 · 罚款区间](数值规则.lean#L481) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 28 条 · 施行日](条文补录14202.lean#L471) |
-| [淄博市院前医疗急救管理条例](原文/淄博市院前医疗急救管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa403017a18b5d0971730) | 47 | [第 2 条 · 地域和事项](条文补录301.lean#L1187) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 6 条 · 直接负责事项](条文补录801.lean#L551) · [第 7 条 · 并列两项任务](条文补录1101.lean#L429) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L113) · [第 10 条 · 义务](行为规范001.lean#L876) · [第 11 条 · 分项义务](条文补录301.lean#L1203) · [第 14 条 · 分项义务](条文补录301.lean#L1228) · [第 16 条 · 条件许可行为](条文补录901.lean#L311) · [第 17 条 · 义务](行为规范001.lean#L880) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 23 条 · 数量下限](条文补录101.lean#L656) · [第 27 条 · 列举情形之一](条文补录301.lean#L1253) · [第 28 条 · 阶段义务](条文补录501.lean#L431) · [第 30 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 34 条 · 分句条件义务](条文补录601.lean#L742) · [第 35 条 · 阶段义务](条文补录501.lean#L444) · [第 36 条 · 提前量](条文补录101.lean#L669) · [第 38 条 · 制定文件](条文补录1601.lean#L428) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 40 条 · 并列义务](条文补录401.lean#L782) · [第 41 条 · 分句条件义务](条文补录601.lean#L755) · [第 44 条 · 罚款区间](条文补录002.lean#L378) · [第 45 条 · 罚款区间](数值规则.lean#L494) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 47 条 · 施行日](条文补录14401.lean#L56) |
+| [淄博市萌山水库保护管理条例](原文/淄博市萌山水库保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0236c838b763d) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 直接负责事项](条文补录801.lean#L536) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L853) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 8 条 · 列举事项的分项归属](条文补录12801.lean#L97) · [第 9 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L385) · [第 10 条 · 禁止行为](条文补录002.lean#L341) · [第 11 条 · 义务](行为规范001.lean#L857) · [第 12 条 · 义务](行为规范001.lean#L861) · [第 13 条 · 规定要求核对](条文补录1401.lean#L299) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L131) · [第 15 条 · 义务](行为规范001.lean#L865) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 18 条 · 并列行为核对](条文补录2301.lean#L180) · [第 19 条 · 分项义务](条文补录301.lean#L1127) · [第 20 条 · 分项义务](条文补录301.lean#L1146) · [第 21 条 · 分项义务](条文补录301.lean#L1167) · [第 22 条 · 义务](行为规范001.lean#L869) · [第 23 条 · 有外部责任规定时转引](条文补录10501.lean#L145) · [第 24 条 · 罚款区间](条文补录002.lean#L360) · [第 25 条 · 分句条件义务](条文补录601.lean#L729) · [第 26 条 · 罚款区间](数值规则.lean#L481) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L507) · [第 28 条 · 施行日](条文补录14202.lean#L471) |
+| [淄博市院前医疗急救管理条例](原文/淄博市院前医疗急救管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179faa403017a18b5d0971730) | 47 | [第 1 条 · 首条公共目的和立法依据分栏核对](条文补录16601.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L1187) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 6 条 · 直接负责事项](条文补录801.lean#L551) · [第 7 条 · 并列两项任务](条文补录1101.lean#L429) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L113) · [第 10 条 · 义务](行为规范001.lean#L876) · [第 11 条 · 分项义务](条文补录301.lean#L1203) · [第 14 条 · 分项义务](条文补录301.lean#L1228) · [第 16 条 · 条件许可行为](条文补录901.lean#L311) · [第 17 条 · 义务](行为规范001.lean#L880) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 23 条 · 数量下限](条文补录101.lean#L656) · [第 27 条 · 列举情形之一](条文补录301.lean#L1253) · [第 28 条 · 阶段义务](条文补录501.lean#L431) · [第 30 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 34 条 · 分句条件义务](条文补录601.lean#L742) · [第 35 条 · 阶段义务](条文补录501.lean#L444) · [第 36 条 · 提前量](条文补录101.lean#L669) · [第 38 条 · 制定文件](条文补录1601.lean#L428) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 40 条 · 并列义务](条文补录401.lean#L782) · [第 41 条 · 分句条件义务](条文补录601.lean#L755) · [第 44 条 · 罚款区间](条文补录002.lean#L378) · [第 45 条 · 罚款区间](数值规则.lean#L494) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L520) · [第 47 条 · 施行日](条文补录14401.lean#L56) |
 | [淄博市陶瓷琉璃产业发展促进条例](原文/淄博市陶瓷琉璃产业发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f57e61327e64) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 并列原则核对](条文补录1401.lean#L312) · [第 4 条 · 加强工作](条文补录1701.lean#L142) · [第 5 条 · 依规办理核对](条文补录3801.lean#L166) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L392) · [第 7 条 · 义务](行为规范001.lean#L887) · [第 8 条 · 制定文件](条文补录1601.lean#L441) · [第 9 条 · 并列四项任务](条文补录1101.lean#L442) · [第 10 条 · 制定编制主体](条文补录2201.lean#L155) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L412) · [第 12 条 · 并列行为核对](条文补录2301.lean#L194) · [第 13 条 · 会同办理](条文补录1201.lean#L481) · [第 14 条 · 根据实际情况办理](条文补录1801.lean#L155) · [第 15 条 · 支持职责核对](条文补录2801.lean#L377) · [第 16 条 · 并列四项任务](条文补录1101.lean#L455) · [第 17 条 · 并列两项任务](条文补录1101.lean#L468) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 19 条 · 加强工作](条文补录1701.lean#L155) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 21 条 · 鼓励事项](条文补录1501.lean#L222) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L390) · [第 23 条 · 义务](行为规范001.lean#L891) · [第 24 条 · 并列两项任务](条文补录1101.lean#L481) · [第 25 条 · 会同办理](条文补录1201.lean#L494) · [第 26 条 · 并列三项任务](条文补录1101.lean#L494) · [第 27 条 · 施行日](条文补录002.lean#L399) |
 | [淄博市黄河水资源节约集约利用办法](原文/淄博市黄河水资源节约集约利用办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181869cda400186a1263921759f) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 明示途径核对](条文补录2701.lean#L168) · [第 4 条 · 直接负责事项](条文补录801.lean#L566) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L454) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [第 7 条 · 会同办理](条文补录1201.lean#L507) · [第 8 条 · 并列义务](条文补录401.lean#L795) · [第 9 条 · 分句条件义务](条文补录601.lean#L768) · [第 10 条 · 义务](行为规范001.lean#L898) · [第 11 条 · 并列三项任务](条文补录1101.lean#L507) · [第 12 条 · 实施事项](条文补录1701.lean#L168) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L403) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L432) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L467) · [第 16 条 · 组织开展职责核对](条文补录2801.lean#L416) · [第 17 条 · 并列两项任务](条文补录1101.lean#L520) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L480) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L533) · [第 20 条 · 施行日](条文补录002.lean#L412) |
 | [淄博市制定地方性法规条例](原文/淄博市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb61755c1e016178ac225d006c) | 待核 | — |

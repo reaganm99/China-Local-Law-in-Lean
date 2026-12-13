@@ -2,7 +2,7 @@
 
 [返回江西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **14 件**。其中 12 件合计 **399 条**，2 件条数待核。已开始 12 件，含 340 条规则和 11 条施行日。
+候选 **14 件**。其中 12 件合计 **399 条**，2 件条数待核。已开始 12 件，含 370 条规则和 12 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,121 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [萍乡市城市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b0170b50c14ad)
+
+索引公布日 2019-04-15，施行日 2019-07-01。
+
+> 第二条　本条例适用于本市城市规划区和县级以上人民政府划定并公布实施城市管理的区域。
+
+[第 2 条 · 条例地域范围 · 查看 Lean 形式化](萍乡市城市市容和环境卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条例地域范围。本市城市规划区适用，其他区域须由县级以上政府划定并公布实施城市管理 -/
+def ordinanceApplies (cityPlanningArea eligibleGovernment designated published : Bool) : Bool := cityPlanningArea || (eligibleGovernment && designated && published)
+theorem ordinanceAppliesPositive : ordinanceApplies false true true true = true := by decide
+example : ordinanceApplies false true true true = true := by decide
+example : ordinanceApplies false true true false = false := by decide
+```
+
+</details>
+
+> 第三条　城市市容和环境卫生管理遵循以人为本、政府主导、属地管理、公众参与的原则。
+
+[第 3 条 · 政府与公众原则 · 查看 Lean 形式化](萍乡市城市市容和环境卫生管理条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府与公众原则。城市市容和环境卫生管理遵循政府主导及公众参与原则 -/
+def managementPrinciples (governmentLeads publicParticipates : Bool) : Bool := governmentLeads && publicParticipates
+theorem managementPrinciplesPositive : managementPrinciples true true = true := by decide
+example : managementPrinciples true true = true := by decide
+example : managementPrinciples true false = false := by decide
+```
+
+</details>
+
+> 第十六条　临街商铺经营者不得超出其经营场地建（构）筑物外墙进行店外经营、作业或者堆放、晾晒物品，不得在城市道路路缘处设置接坡，不得在人行道上设置地锁、水泥墩、栅栏等障碍物。
+
+[第 16 条 · 临街店铺的店外经营 · 查看 Lean 形式化](萍乡市城市市容和环境卫生管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 临街店铺的店外经营。临街商铺经营者不得超出经营场地建构筑物外墙开展经营 -/
+def outsideTradeForbidden (streetfrontOperator beyondOuterWall conductsTrade : Bool) : Bool := streetfrontOperator && beyondOuterWall && conductsTrade
+theorem outsideTradeForbiddenPositive : outsideTradeForbidden true true true = true := by decide
+example : outsideTradeForbidden true true true = true := by decide
+example : outsideTradeForbidden true false true = false := by decide
+```
+
+</details>
+
+> 第四十八条　拒绝履行行政处罚决定或者一年以内受到同类行政处罚三次以上的，其违法信息应当纳入行业监管体系和社会信用体系，但是适用简易程序作出的行政处罚除外。
+
+[第 48 条 · 违法信息纳入监管及信用体系 · 查看 Lean 形式化](萍乡市城市市容和环境卫生管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法信息纳入监管及信用体系。拒绝履行行政处罚决定或一年内受到同类行政处罚至少三次时纳入，简易程序处罚除外 -/
+def recordViolation (refused simplified : Bool) (sameTypeWithinYear : Nat) : Bool :=
+  !simplified && (refused || decide (3 ≤ sameTypeWithinYear))
+theorem threePenaltiesReachThreshold : recordViolation false false 3 = true := by decide
+example : recordViolation false false 2 = false := by decide
+example : recordViolation true false 0 = true := by decide
+example : recordViolation true true 3 = false := by decide
+```
+
+</details>
+
+> 第五十条　本条例中下列用语的含义:
+> （一）城市公共场地，是指城市道路主次干道两侧、城市水域、人行天桥、地下通道、影剧院、体育场（馆）、公园、广场、车站、公共绿地、人防工程、城市空闲地等供公众从事社会活动的各类室外场所。
+> （二）城市公共设施，是指设置在城市道路和城市公共场地的交通、电力、通讯、邮政、消防、公益、环卫、生活服务、文体休闲等设施。
+> （三）海绵城市设施，是指为了落实海绵城市建设理念，在城市公共场地设置的具有对雨水的吸纳、渗蓄和缓释作用，能有效控制雨水径流，实现自然积存、自然渗透和自然净化的透水路面、下沉式绿地、蓄水池、植草沟、生物滞留设备、雨水罐、混凝土水池、绿化屋面、雨水湿地等设施。
+> （四）市容和环境卫生专项规划，是指环境卫生设施专项规划、停车设施设置专项规划、户外广告设施专项规划、城市照明专项规划、城市绿地专项规划、排水专项规划、地下综合管廊专项规划等。
+
+[第 50 条 · 第一项的公园实例 · 查看 Lean 形式化](萍乡市城市市容和环境卫生管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项的公园实例。供公众从事社会活动的室外公园归入城市公共场地 -/
+def parkPublicSite (isPark outdoors publicSocialUse : Bool) : Bool := isPark && outdoors && publicSocialUse
+theorem parkPublicSitePositive : parkPublicSite true true true = true := by decide
+example : parkPublicSite true true true = true := by decide
+example : parkPublicSite true true false = false := by decide
+```
+
+</details>
+
+> 第五十一条　本条例自2019年7月1日起施行。
+> — 2 —
+> — 3 —
+
+[第 51 条 · 施行日 · 查看 Lean 形式化](萍乡市城市市容和环境卫生管理条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。以 YYYYMMDD 自然数表示有效公历日期，施行起点为2019年7月1日。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def afterCommencement (date : Nat) : Bool := decide (20190701 ≤ date)
+theorem commencementBoundary :
+    afterCommencement 20190701 = true ∧ afterCommencement 20190630 = false := by decide
+example : afterCommencement 20190701 = true := by decide
+example : afterCommencement 20190630 = false := by decide
+```
+
+</details>
 
 ### [萍乡市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740e9048695480)
 
@@ -82,6 +197,184 @@ example : windowServiceDutiesSatisfied True True True True True := by
 example : ¬ windowServiceDutiesSatisfied True True True True False := by
   unfold windowServiceDutiesSatisfied
   decide
+```
+
+</details>
+
+### [萍乡市烟花爆竹燃放管理条例](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017ddbd1c3220150)
+
+索引公布日 2021-06-09，施行日 2021-09-01。
+
+> 第一条　为了加强烟花爆竹燃放管理，保护环境，保障公共安全和人身、财产安全，根据《中华人民共和国大气污染防治法》、国务院《烟花爆竹安全管理条例》和其他有关法律、法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 环境保护立法目的 · 查看 Lean 形式化](萍乡市烟花爆竹燃放管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 环境保护立法目的。以燃放管理和环境保护为本条目的的一个方面 -/
+def environmentalAim (regulatesDischarge protectsEnvironment : Bool) : Bool := regulatesDischarge && protectsEnvironment
+theorem environmentalAimPositive : environmentalAim true true = true := by decide
+example : environmentalAim true true = true := by decide
+example : environmentalAim true false = false := by decide
+```
+
+</details>
+
+> 第六条　鼓励研发低污染、低噪音、无人身危害的新型烟花爆竹产品，倡导使用安全、环保的烟花爆竹替代产品。
+
+[第 6 条 · 第二分句的倡导事项 · 查看 Lean 形式化](萍乡市烟花爆竹燃放管理条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二分句的倡导事项。倡导兼具安全及环保属性的替代产品 -/
+def recommendedAlternative (isAlternative safe ecoFriendly : Bool) : Bool := isAlternative && safe && ecoFriendly
+theorem recommendedAlternativePositive : recommendedAlternative true true true = true := by decide
+example : recommendedAlternative true true true = true := by decide
+example : recommendedAlternative true true false = false := by decide
+```
+
+</details>
+
+> 第七条　市人民政府应当依法确定禁止燃放烟花爆竹的区域并向社会公布。县（区）人民政府应当根据本辖区的实际情况依法确定禁止或者限制燃放烟花爆竹的时间、区域和种类，并向社会公布。
+
+[第 7 条 · 市级决定及公告程序 · 查看 Lean 形式化](萍乡市烟花爆竹燃放管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市级决定及公告程序。市政府依法确定禁放区域后应向社会公布 -/
+def cityPublicationRequired (cityGovernment lawfullyDesignated : Bool) : Bool := cityGovernment && lawfullyDesignated
+theorem cityPublicationRequiredPositive : cityPublicationRequired true true = true := by decide
+example : cityPublicationRequired true true = true := by decide
+example : cityPublicationRequired false true = false := by decide
+```
+
+</details>
+
+> 第八条　下列场所禁止燃放烟花爆竹：
+> （一）火车站、汽车站等交通枢纽以及铁路线路安全保护区内；
+> （二）超市、商场、集贸市场、公共文化体育场所、公共娱乐场所等人员密集场所；
+> （三）国家机关、医疗机构、幼儿园、学校、儿童福利院、敬（养）老院；
+> （四）山林、草甸等重点防火区，自然保护地，饮用水水源一级保护区；
+> （五）加油（气）站、瓶装液化石油气供应站（点）、煤气站及粮、油、棉、麻等易燃易爆物品生产、销售、储存、使用场所以及输气管道安全保护区范围，工厂、矿山内严禁烟火的场所；
+> （六）文物保护、保存单位，军事、输变电设施安全保护区内和架空电力、通讯设施及其线路附近；
+> （七）市、县（区）人民政府规定禁止燃放烟花爆竹的其他场所。
+
+[第 8 条 · 第二项的集贸市场 · 查看 Lean 形式化](萍乡市烟花爆竹燃放管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项的集贸市场。集贸市场属于禁止燃放场所 -/
+def marketDischargeProhibited (isMarket isDischarge : Bool) : Bool := isMarket && isDischarge
+theorem marketDischargeProhibitedPositive : marketDischargeProhibited true true = true := by decide
+example : marketDischargeProhibited true true = true := by decide
+example : marketDischargeProhibited false true = false := by decide
+```
+
+</details>
+
+> 第九条　重污染天气期间，本市行政区全域禁止燃放烟花爆竹。重污染天气预警信息和禁止燃放烟花爆竹的公告由市人民政府依法向社会发布。
+
+[第 9 条 · 第二句的公告主体及对象 · 查看 Lean 形式化](萍乡市烟花爆竹燃放管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二句的公告主体及对象。市政府依法向社会发布重污染天气预警及禁放公告 -/
+def pollutionPublicationComplete (cityGovernment warningPublished noticePublished : Bool) : Bool := cityGovernment && warningPublished && noticePublished
+theorem pollutionPublicationCompletePositive : pollutionPublicationComplete true true true = true := by decide
+example : pollutionPublicationComplete true true true = true := by decide
+example : pollutionPublicationComplete true true false = false := by decide
+```
+
+</details>
+
+> 第十三条　公安机关等部门及其工作人员在烟花爆竹燃放管理工作中有滥用职权、玩忽职守、徇私舞弊的，对直接负责的主管人员和其他直接责任人员依法给予处分。
+
+[第 13 条 · 处分对象 · 查看 Lean 形式化](萍乡市烟花爆竹燃放管理条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处分对象。有列举的履职过错且人员承担直接责任时依法处分 -/
+def directDiscipline (abuse neglect favoritism directlyResponsible : Bool) : Bool := (abuse || neglect || favoritism) && directlyResponsible
+theorem directDisciplinePositive : directDiscipline false true false true = true := by decide
+example : directDiscipline false true false true = true := by decide
+example : directDiscipline false true false false = false := by decide
+```
+
+</details>
+
+> 第十六条　萍乡经济技术开发区管理机构、萍乡武功山风景名胜区管理机构，按照本条例规定履行县级人民政府烟花爆竹燃放管理工作的职责。
+
+[第 16 条 · 办法规定的职责机关 · 查看 Lean 形式化](萍乡市烟花爆竹燃放管理条例.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 办法规定的职责机关。两个指定管理机构均按条例履行县级政府的管理职责 -/
+def countyDutiesApply (developmentZoneAuthority scenicAreaAuthority : Bool) : Bool := developmentZoneAuthority || scenicAreaAuthority
+theorem countyDutiesApplyPositive : countyDutiesApply false true = true := by decide
+example : countyDutiesApply false true = true := by decide
+example : countyDutiesApply false false = false := by decide
+```
+
+</details>
+
+### [萍乡市爱国卫生工作条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f577e52ec09a1)
+
+索引公布日 2024-04-08，施行日 2024-05-01。
+
+> 第一条　为了加强爱国卫生工作，改善人居环境，形成文明健康、绿色环保的生活方式，预防和控制疾病，提高人民健康水平，推进健康萍乡建设，根据有关法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 人居环境与生活方式目标 · 查看 Lean 形式化](萍乡市爱国卫生工作条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人居环境与生活方式目标。改善人居环境及推动文明健康绿色环保生活方式属于条例目的 -/
+def livingEnvironmentAim (improvesHabitat promotesGreenHealthyLiving : Bool) : Bool := improvesHabitat && promotesGreenHealthyLiving
+theorem livingEnvironmentAimPositive : livingEnvironmentAim true true = true := by decide
+example : livingEnvironmentAim true true = true := by decide
+example : livingEnvironmentAim false true = false := by decide
+```
+
+</details>
+
+> 第五条　市、县（区）人民政府爱国卫生运动委员会（以下简称爱卫会）在本级人民政府领导下，负责组织、协调本行政区域内的爱国卫生工作。其主要职责是：
+> （一）宣传贯彻执行有关爱国卫生工作法律、法规、规章和政策；
+> （二）制定本行政区域内爱国卫生工作规划、计划和措施；
+> （三）组织、协调、指导爱国卫生工作，开展爱国卫生工作监督检查和考核评比；
+> （四）组织动员全社会参加爱国卫生活动和开展全民健康教育活动；
+> （五）组织实施卫生城镇等创建活动；
+> （六）推进城乡环境卫生综合治理；
+> （七）组织开展病媒生物预防控制工作；
+> （八）完成本级人民政府交办的其他爱国卫生工作。
+> 爱卫会由本级人民政府有关部门和其他有关单位组成，实行成员单位分工负责制，各成员单位及其职责由本级人民政府确定。
+> 爱卫会办公室设在本级人民政府卫生健康主管部门，应当配备专职人员，负责爱卫会日常事务。
+
+[第 5 条 · 末款办公室的日常事务安排 · 查看 Lean 形式化](萍乡市爱国卫生工作条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 末款办公室的日常事务安排。办公室设于本级卫生健康主管部门并配备专职人员 -/
+def officeStaffing (withinHealthDepartment fullTimePersonnel : Bool) : Bool := withinHealthDepartment && fullTimePersonnel
+theorem officeStaffingPositive : officeStaffing true true = true := by decide
+example : officeStaffing true true = true := by decide
+example : officeStaffing true false = false := by decide
 ```
 
 </details>
@@ -184,6 +477,200 @@ example : ¬ parkingCondition True False False True := by
 
 </details>
 
+### [萍乡市雷电灾害防御条例](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b38aa2686391c)
+
+索引公布日 2023-08-03，施行日 2023-10-01。
+
+> 第一条　为了加强雷电灾害防御，避免和减轻雷电灾害造成的损失，保障人民群众生命财产和社会公共安全，根据有关法律法规，结合本市实际，制定本条例。
+
+[第 1 条 · 损失控制立法目的 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 损失控制立法目的。加强防御以及避免和减轻灾害损失属于条例目的 -/
+def lossPreventionAim (strengthensDefense reducesLoss : Bool) : Bool := strengthensDefense && reducesLoss
+theorem lossPreventionAimPositive : lossPreventionAim true true = true := by decide
+example : lossPreventionAim true true = true := by decide
+example : lossPreventionAim true false = false := by decide
+```
+
+</details>
+
+> 第三条　雷电灾害防御工作遵循以人为本、科学防御、政府主导、部门联动、社会参与的原则。
+
+[第 3 条 · 政府主导与社会参与原则 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府主导与社会参与原则。雷电灾害防御包含政府主导和社会参与两项原则 -/
+def governancePrinciples (governmentLeads societyParticipates : Bool) : Bool := governmentLeads && societyParticipates
+theorem governancePrinciplesPositive : governancePrinciples true true = true := by decide
+example : governancePrinciples true true = true := by decide
+example : governancePrinciples true false = false := by decide
+```
+
+</details>
+
+> 第九条　大型建设工程、重点工程、爆炸和火灾危险场所、有毒有害危险化学品生产和贮存场所、人员密集场所等建设项目，审批部门应当组织开展雷电灾害风险评估。雷电灾害风险评估结论作为建设项目可行性论证和设计的依据。
+
+[第 9 条 · 大型建设项目的审批程序 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 大型建设项目的审批程序。大型建设工程由审批部门组织风险评估 -/
+def largeProjectEvaluation (largeConstruction approvalDepartmentOrganizes : Bool) : Bool := largeConstruction && approvalDepartmentOrganizes
+theorem largeProjectEvaluationPositive : largeProjectEvaluation true true = true := by decide
+example : largeProjectEvaluation true true = true := by decide
+example : largeProjectEvaluation true false = false := by decide
+```
+
+</details>
+
+> 第十条　下列建（构）筑物、场所或者设施，应当按照国家技术标准和技术规范安装雷电防护装置：
+> （一）《建筑物防雷设计规范》规定的一、二、三类防雷建（构）筑物及其附属设施；
+> （二）石油、化工、燃气、烟花爆竹等易燃易爆物品生产或者贮存等场所和设施；
+> （三）煤炭、电力生产设施和输配电系统；
+> （四）邮电通信、广播电视、金融证券、计算机信息系统等设施；
+> （五）体育场馆、影剧院、商场、宾馆、医院、学校、车站、住宅小区等人员密集场所和露天的大型娱乐、游乐设施；
+> （六）雷电易发区的矿区、旅游景区的建（构）筑物和生产设施；
+> （七）不可移动易遭雷击的文物建筑，易遭雷击的古树名木；
+> （八）法律、法规规定应当安装雷电防护装置的其他场所和设施。
+
+[第 10 条 · 第五项的体育场馆 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五项的体育场馆。体育场馆应按照国家技术标准和规范安装雷电防护装置 -/
+def venueInstallation (sportsVenue installationMeetsNationalRequirements : Bool) : Bool := sportsVenue && installationMeetsNationalRequirements
+theorem venueInstallationPositive : venueInstallation true true = true := by decide
+example : venueInstallation true true = true := by decide
+example : venueInstallation true false = false := by decide
+```
+
+</details>
+
+> 第十一条　新建、改建、扩建建（构）筑物、场所和设施的雷电防护装置应当与主体工程同时设计、同时施工、同时投入使用。
+> 新建、改建、扩建建设工程雷电防护装置的设计、施工，可以由取得相应建设、公路、水路、铁路、民航、水利、电力、核电、通信等专业工程设计、施工资质的单位承担。
+
+[第 11 条 · 第一款的同步安排 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的同步安排。新建改建扩建时装置与主体工程同时设计施工并投用 -/
+def synchronizedWorks (coveredWorks sameDesignStage sameConstructionStage sameUseStage : Bool) : Bool := coveredWorks && sameDesignStage && sameConstructionStage && sameUseStage
+theorem synchronizedWorksPositive : synchronizedWorks true true true true = true := by decide
+example : synchronizedWorks true true true true = true := by decide
+example : synchronizedWorks true true true false = false := by decide
+```
+
+</details>
+
+> 第十二条　气象主管机构负责下列建设工程、场所的雷电防护装置设计审核、竣工验收：
+> （一）油库、气库、弹药库、化学品仓库和烟花爆竹、石化等易燃易爆建设工程和场所；
+> （二）雷电易发区内的矿区、旅游景点或者投入使用的建（构）筑物、设施等需要单独安装雷电防护装置的场所；
+> （三）雷电风险高且没有雷电灾害防御标准规范、需要进行特殊论证的大型项目。
+> 未经设计审核或者设计审核不合格的，不得施工；未经竣工验收或者竣工验收不合格的，不得交付使用。
+
+[第 12 条 · 竣工验收后交付的程序 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 竣工验收后交付的程序。在本条范围内未经合格验收不得交付使用 -/
+def deliveryBarred (withinArticle accepted passed : Bool) : Bool := withinArticle && !(accepted && passed)
+theorem deliveryBarredPositive : deliveryBarred true true false = true := by decide
+example : deliveryBarred true true false = true := by decide
+example : deliveryBarred true true true = false := by decide
+```
+
+</details>
+
+> 第十六条　已投入使用的雷电防护装置的所有权人或者管理人应当做好雷电防护装置日常维护工作。雷电防护装置存在隐患和故障，应当及时修复，并向具有雷电防护检测资质的单位申请检测。
+> 生产、贮存石油、化工、燃气、烟花爆竹等易燃易爆物品场所的雷电防护装置应当每半年检测一次，其他雷电防护装置应当每年检测一次。法律法规另有规定的，从其规定。
+
+[第 16 条 · 第一款的日常维护义务 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L84)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款的日常维护义务。已投用装置的所有权人或管理人负责日常维护 -/
+def maintenanceDuty (inUse owner manager : Bool) : Bool := inUse && (owner || manager)
+theorem maintenanceDutyPositive : maintenanceDuty true false true = true := by decide
+example : maintenanceDuty true false true = true := by decide
+example : maintenanceDuty false true false = false := by decide
+```
+
+</details>
+
+> 第十七条　从事雷电防护装置检测的单位，应当依法取得省级气象主管机构颁发的资质证书，并按照资质等级承担相应的雷电防护装置检测工作。
+> 从事电力、通信雷电防护装置检测的单位，应当依法取得国务院气象主管机构和国务院电力或者国务院通信主管部门共同颁发的资质证书。
+
+[第 17 条 · 第一款普通检测单位的资格 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L95)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款普通检测单位的资格。一般检测单位须有省级气象主管机构资质证书并按等级承担工作 -/
+def ordinaryInspectionQualified (provincialCertificate withinCertificateGrade : Bool) : Bool := provincialCertificate && withinCertificateGrade
+theorem ordinaryInspectionQualifiedPositive : ordinaryInspectionQualified true true = true := by decide
+example : ordinaryInspectionQualified true true = true := by decide
+example : ordinaryInspectionQualified true false = false := by decide
+```
+
+</details>
+
+> 第二十条　易燃易爆建设工程和场所，雷电易发区内的矿区、旅游景点、文物保护等雷电灾害防御重点单位，应当建立健全雷电灾害防御管理机制，在生产安全事故应急预案中明确雷电灾害防御相关内容，每年组织雷电灾害防御应急演练。
+
+[第 20 条 · 已确认重点单位的年度演练义务 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 已确认重点单位的年度演练义务。雷电灾害防御重点单位每年组织应急演练 -/
+def annualDrillCompliant (designatedKeyUnit drillHeldThisYear : Bool) : Bool := designatedKeyUnit && drillHeldThisYear
+theorem annualDrillCompliantPositive : annualDrillCompliant true true = true := by decide
+example : annualDrillCompliant true true = true := by decide
+example : annualDrillCompliant true false = false := by decide
+```
+
+</details>
+
+> 第二十二条　雷电天气发生时，有关单位应当根据实际情况，按照相应的防御指引或者标准规范，采取以下应急措施：
+> （一）发出警示信息；
+> （二）组织人员撤离、对留滞人员提供安全的雷电灾害防御避险场所；
+> （三）停止作业、切断危险源；
+> （四）停止营业、关闭相关区域；
+> （五）其他有效的应急措施。
+
+[第 22 条 · 第一项警示信息 · 查看 Lean 形式化](萍乡市雷电灾害防御条例.lean#L116)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项警示信息。雷电天气时有关单位根据实际情况及适用指引采取措施，包含发出警示信息 -/
+def warningRequired (lightningWeather responsibleUnit warningApplicable : Bool) : Bool := lightningWeather && responsibleUnit && warningApplicable
+theorem warningRequiredPositive : warningRequired true true true = true := by decide
+example : warningRequired true true true = true := by decide
+example : warningRequired true true false = false := by decide
+```
+
+</details>
+
 ### [萍乡市企业科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bd440300b68a6)
 
 索引公布日 2025-12-02。
@@ -215,17 +702,17 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [萍乡市文明行为促进条例](原文/萍乡市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740e9048695480) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L99) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 7 条 · 义务](行为规范001.lean#L89) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 9 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 11 条 · 分项义务](条文补录301.lean#L116) · [第 12 条 · 分项义务](条文补录301.lean#L137) · [第 13 条 · 分项义务](条文补录301.lean#L158) · [第 14 条 · 分项义务](条文补录301.lean#L177) · [第 15 条 · 分项义务](条文补录301.lean#L198) · [第 17 条 · 办理依据核对](条文补录3801.lean#L26) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [20](萍乡市文明行为促进条例.lean#L11) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L12) · [22](萍乡市文明行为促进条例.lean#L43) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 24 条 · 鼓励事项](条文补录1501.lean#L40) · [第 25 条 · 条件义务](条文补录401.lean#L54) · [第 26 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 27 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L11) · [第 28 条 · 罚款区间](数值规则.lean#L37) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 30 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 31 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 32 条 · 施行日](条文补录001.lean#L296) |
-| [萍乡市电动车管理条例](原文/萍乡市电动车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5e45018653ff6cd6450b) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 义务](行为规范001.lean#L149) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 5 条 · 并列行为核对](条文补录2301.lean#L40) · [第 6 条 · 禁止行为](条文补录001.lean#L444) · [7](萍乡市电动车管理条例.lean#L11) · [第 8 条 · 日数余量](条文补录001.lean#L461) · [第 9 条 · 义务](行为规范001.lean#L153) · [第 10 条 · 期限余量](数值规则.lean#L94) · [第 11 条 · 义务](行为规范001.lean#L157) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 13 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [17](萍乡市电动车管理条例.lean#L34) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 19 条 · 禁止行为](条文补录001.lean#L479) · [20](萍乡市电动车管理条例.lean#L56) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 23 条 · 阶段义务](条文补录501.lean#L80) · [第 24 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 25 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 26 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 27 条 · 任一情形](条文补录001.lean#L499) · [第 28 条 · 责令事项核对](条文补录2601.lean#L40) · [第 29 条 · 并列义务](条文补录401.lean#L93) · [第 31 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 32 条 · 施行日](条文补录001.lean#L520) |
+| [萍乡市城市市容和环境卫生管理条例](原文/萍乡市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b0170b50c14ad) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [2](萍乡市城市市容和环境卫生管理条例.lean#L11) · [3](萍乡市城市市容和环境卫生管理条例.lean#L21) · [第 4 条 · 清单义务适用](条文补录2001.lean#L13) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 制定编制主体](条文补录2201.lean#L25) · [第 7 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 12 条 · 两项禁止](条文补录601.lean#L14) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 15 条 · 并列行为核对](条文补录2301.lean#L12) · [16](萍乡市城市市容和环境卫生管理条例.lean#L31) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 18 条 · 两项禁止](条文补录601.lean#L40) · [第 19 条 · 免费办理](条文补录1201.lean#L13) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 21 条 · 工作日数余量](条文补录001.lean#L14) · [第 22 条 · 禁止行为](条文补录001.lean#L36) · [第 23 条 · 标准规范核对](条文补录1401.lean#L13) · [第 24 条 · 义务](行为规范001.lean#L16) · [第 25 条 · 义务](行为规范001.lean#L20) · [第 26 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 28 条 · 禁止行为](条文补录001.lean#L56) · [第 29 条 · 义务](行为规范001.lean#L24) · [第 30 条 · 义务](行为规范001.lean#L28) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 32 条 · 分项义务](条文补录301.lean#L30) · [第 33 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 34 条 · 罚款区间](条文补录001.lean#L74) · [第 35 条 · 罚款区间](条文补录001.lean#L89) · [第 36 条 · 罚款区间](条文补录001.lean#L102) · [第 37 条 · 罚款区间](数值规则.lean#L11) · [第 38 条 · 罚款区间](条文补录001.lean#L116) · [第 39 条 · 罚款区间](条文补录001.lean#L129) · [第 40 条 · 罚款区间](条文补录001.lean#L143) · [第 41 条 · 罚款区间](条文补录001.lean#L156) · [第 42 条 · 罚款区间](条文补录001.lean#L171) · [第 43 条 · 罚款区间](条文补录001.lean#L185) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 45 条 · 罚款区间](条文补录001.lean#L198) · [第 46 条 · 罚款区间](条文补录001.lean#L212) · [第 47 条 · 罚款区间](条文补录001.lean#L225) · [48](萍乡市城市市容和环境卫生管理条例.lean#L41) · [第 49 条 · 法律法规转致](条文补录1001.lean#L13) · [50](萍乡市城市市容和环境卫生管理条例.lean#L53) · [51](萍乡市城市市容和环境卫生管理条例.lean#L67) |
+| [萍乡市文明行为促进条例](原文/萍乡市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201740e9048695480) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L99) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 7 条 · 义务](行为规范001.lean#L89) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 9 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 11 条 · 分项义务](条文补录301.lean#L116) · [第 12 条 · 分项义务](条文补录301.lean#L137) · [第 13 条 · 分项义务](条文补录301.lean#L158) · [第 14 条 · 分项义务](条文补录301.lean#L177) · [第 15 条 · 分项义务](条文补录301.lean#L198) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 17 条 · 办理依据核对](条文补录3801.lean#L26) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [20](萍乡市文明行为促进条例.lean#L11) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L12) · [22](萍乡市文明行为促进条例.lean#L43) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 24 条 · 鼓励事项](条文补录1501.lean#L40) · [第 25 条 · 条件义务](条文补录401.lean#L54) · [第 26 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 27 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L11) · [第 28 条 · 罚款区间](数值规则.lean#L37) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 30 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 31 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 32 条 · 施行日](条文补录001.lean#L296) |
+| [萍乡市烟花爆竹燃放管理条例](原文/萍乡市烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017ddbd1c3220150) | 17 | [1](萍乡市烟花爆竹燃放管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L217) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 4 条 · 义务](行为规范001.lean#L96) · [第 5 条 · 义务](行为规范001.lean#L100) · [6](萍乡市烟花爆竹燃放管理条例.lean#L21) · [7](萍乡市烟花爆竹燃放管理条例.lean#L31) · [8](萍乡市烟花爆竹燃放管理条例.lean#L41) · [9](萍乡市烟花爆竹燃放管理条例.lean#L58) · [第 10 条 · 条件义务](条文补录401.lean#L67) · [第 11 条 · 禁止行为](条文补录001.lean#L309) · [第 12 条 · 主体权利行使](条文补录901.lean#L12) · [13](萍乡市烟花爆竹燃放管理条例.lean#L68) · [第 14 条 · 罚款区间](数值规则.lean#L54) · [第 15 条 · 另有规定援引核对](条文补录8001.lean#L71) · [16](萍乡市烟花爆竹燃放管理条例.lean#L78) · [第 17 条 · 施行日](条文补录001.lean#L326) |
+| [萍乡市爱国卫生工作条例](原文/萍乡市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f577e52ec09a1) | 22 | [1](萍乡市爱国卫生工作条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L252) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L130) · [5](萍乡市爱国卫生工作条例.lean#L21) · [第 6 条 · 并列四项任务](条文补录1101.lean#L104) · [第 7 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 9 条 · 阶段义务](条文补录501.lean#L67) · [第 10 条 · 义务](行为规范001.lean#L134) · [第 11 条 · 办理程度核对](条文补录2501.lean#L13) · [第 12 条 · 并列三项任务](条文补录1101.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L138) · [第 14 条 · 义务](行为规范001.lean#L142) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 17 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 18 条 · 罚款区间](数值规则.lean#L81) · [第 19 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 20 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 21 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 22 条 · 施行日](条文补录001.lean#L431) |
+| [萍乡市电动车管理条例](原文/萍乡市电动车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5e45018653ff6cd6450b) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 义务](行为规范001.lean#L149) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 5 条 · 并列行为核对](条文补录2301.lean#L40) · [第 6 条 · 禁止行为](条文补录001.lean#L444) · [7](萍乡市电动车管理条例.lean#L11) · [第 8 条 · 日数余量](条文补录001.lean#L461) · [第 9 条 · 义务](行为规范001.lean#L153) · [第 10 条 · 期限余量](数值规则.lean#L94) · [第 11 条 · 义务](行为规范001.lean#L157) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 13 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 15 条 · 按引导语核对前两项义务](条文补录16301.lean#L79) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [17](萍乡市电动车管理条例.lean#L34) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 19 条 · 禁止行为](条文补录001.lean#L479) · [20](萍乡市电动车管理条例.lean#L56) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 23 条 · 阶段义务](条文补录501.lean#L80) · [第 24 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 25 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 26 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 27 条 · 任一情形](条文补录001.lean#L499) · [第 28 条 · 责令事项核对](条文补录2601.lean#L40) · [第 29 条 · 并列义务](条文补录401.lean#L93) · [第 30 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 31 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 32 条 · 施行日](条文补录001.lean#L520) |
+| [萍乡市雷电灾害防御条例](原文/萍乡市雷电灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b38aa2686391c) | 30 | [1](萍乡市雷电灾害防御条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L284) · [3](萍乡市雷电灾害防御条例.lean#L21) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 各级职责](条文补录701.lean#L66) · [第 7 条 · 义务](行为规范001.lean#L190) · [第 8 条 · 两项禁止](条文补录601.lean#L105) · [9](萍乡市雷电灾害防御条例.lean#L31) · [10](萍乡市雷电灾害防御条例.lean#L41) · [11](萍乡市雷电灾害防御条例.lean#L59) · [12](萍乡市雷电灾害防御条例.lean#L70) · [第 13 条 · 指定主体实际经办的核对](条文补录14202.lean#L10) · [第 14 条 · 义务](行为规范001.lean#L194) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L78) · [16](萍乡市雷电灾害防御条例.lean#L84) · [17](萍乡市雷电灾害防御条例.lean#L95) · [第 18 条 · 禁止行为](条文补录001.lean#L560) · [第 19 条 · 义务](行为规范001.lean#L198) · [20](萍乡市雷电灾害防御条例.lean#L106) · [第 21 条 · 义务](行为规范001.lean#L202) · [22](萍乡市雷电灾害防御条例.lean#L116) · [第 23 条 · 并列义务](条文补录401.lean#L184) · [第 24 条 · 条件义务](条文补录401.lean#L197) · [第 25 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 26 条 · 罚款区间](条文补录001.lean#L579) · [第 27 条 · 罚款区间](数值规则.lean#L121) · [第 28 条 · 另有规定援引核对](条文补录8001.lean#L116) · [第 29 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 30 条 · 施行日](条文补录001.lean#L592) |
 | [萍乡市企业科技创新促进条例](原文/萍乡市企业科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bd440300b68a6) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 制定编制主体](条文补录2201.lean#L12) · [第 6 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 9 条 · 并列三项任务](条文补录1101.lean#L13) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 14 条 · 并列五项任务](条文补录1101.lean#L26) · [第 15 条 · 并列三项任务](条文补录1101.lean#L39) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 17 条 · 支持事项](条文补录1501.lean#L12) · [第 18 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 19 条 · 并列两项任务](条文补录1101.lean#L52) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 22 条 · 并列五项任务](条文补录1101.lean#L65) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L25) · [24](施行日期.lean#L1) |
-| [萍乡市城市市容和环境卫生管理条例](原文/萍乡市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b0170b50c14ad) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 4 条 · 清单义务适用](条文补录2001.lean#L13) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 制定编制主体](条文补录2201.lean#L25) · [第 7 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 12 条 · 两项禁止](条文补录601.lean#L14) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 15 条 · 并列行为核对](条文补录2301.lean#L12) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 18 条 · 两项禁止](条文补录601.lean#L40) · [第 19 条 · 免费办理](条文补录1201.lean#L13) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 21 条 · 工作日数余量](条文补录001.lean#L14) · [第 22 条 · 禁止行为](条文补录001.lean#L36) · [第 23 条 · 标准规范核对](条文补录1401.lean#L13) · [第 24 条 · 义务](行为规范001.lean#L16) · [第 25 条 · 义务](行为规范001.lean#L20) · [第 26 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 28 条 · 禁止行为](条文补录001.lean#L56) · [第 29 条 · 义务](行为规范001.lean#L24) · [第 30 条 · 义务](行为规范001.lean#L28) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 32 条 · 分项义务](条文补录301.lean#L30) · [第 33 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 34 条 · 罚款区间](条文补录001.lean#L74) · [第 35 条 · 罚款区间](条文补录001.lean#L89) · [第 36 条 · 罚款区间](条文补录001.lean#L102) · [第 37 条 · 罚款区间](数值规则.lean#L11) · [第 38 条 · 罚款区间](条文补录001.lean#L116) · [第 39 条 · 罚款区间](条文补录001.lean#L129) · [第 40 条 · 罚款区间](条文补录001.lean#L143) · [第 41 条 · 罚款区间](条文补录001.lean#L156) · [第 42 条 · 罚款区间](条文补录001.lean#L171) · [第 43 条 · 罚款区间](条文补录001.lean#L185) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 45 条 · 罚款区间](条文补录001.lean#L198) · [第 46 条 · 罚款区间](条文补录001.lean#L212) · [第 47 条 · 罚款区间](条文补录001.lean#L225) · [第 49 条 · 法律法规转致](条文补录1001.lean#L13) |
 | [萍乡市大气污染协同防治条例](原文/萍乡市大气污染协同防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601965605febe49fa) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 加强工作](条文补录1701.lean#L25) · [第 4 条 · 义务](行为规范001.lean#L35) · [第 5 条 · 征求职责核对](条文补录2801.lean#L13) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 7 条 · 义务](行为规范001.lean#L39) · [第 8 条 · 依指定依据办理](条文补录1201.lean#L26) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 10 条 · 义务](行为规范001.lean#L43) · [第 11 条 · 加强工作](条文补录1701.lean#L38) · [第 12 条 · 义务](行为规范001.lean#L47) · [第 13 条 · 会同办理](条文补录1201.lean#L39) · [第 14 条 · 义务](行为规范001.lean#L51) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 16 条 · 义务](行为规范001.lean#L55) · [第 17 条 · 义务](行为规范001.lean#L59) · [第 18 条 · 限期指令核对](条文补录2601.lean#L12) · [第 19 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 20 条 · 施行日](条文补录001.lean#L238) |
 | [萍乡市山口岩水库饮用水水源保护条例](原文/萍乡市山口岩水库饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192e55635136ed0) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 3 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L66) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 逐项分工核对](条文补录4301.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L70) · [第 8 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 9 条 · 义务](行为规范001.lean#L74) · [第 10 条 · 及时办理](条文补录1201.lean#L52) · [第 11 条 · 义务](行为规范001.lean#L78) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 14 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 16 条 · 分项禁止](条文补录301.lean#L54) · [第 17 条 · 分项禁止](条文补录301.lean#L79) · [第 18 条 · 禁止行为](条文补录001.lean#L251) · [第 19 条 · 条件义务](条文补录401.lean#L15) · [第 20 条 · 条件义务](条文补录401.lean#L28) · [第 21 条 · 条件义务](条文补录401.lean#L41) · [第 22 条 · 明示途径核对](条文补录2701.lean#L25) · [第 23 条 · 义务](行为规范001.lean#L82) · [第 24 条 · 并列三项任务](条文补录1101.lean#L78) · [第 25 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 26 条 · 罚款区间](数值规则.lean#L24) · [第 27 条 · 罚款区间](条文补录001.lean#L267) · [第 28 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 29 条 · 施行日](条文补录001.lean#L283) |
-| [萍乡市烟花爆竹燃放管理条例](原文/萍乡市烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017ddbd1c3220150) | 17 | [第 2 条 · 地域和事项](条文补录301.lean#L217) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 4 条 · 义务](行为规范001.lean#L96) · [第 5 条 · 义务](行为规范001.lean#L100) · [第 10 条 · 条件义务](条文补录401.lean#L67) · [第 11 条 · 禁止行为](条文补录001.lean#L309) · [第 12 条 · 主体权利行使](条文补录901.lean#L12) · [第 14 条 · 罚款区间](数值规则.lean#L54) · [第 15 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 17 条 · 施行日](条文补录001.lean#L326) |
-| [萍乡市燃气管理条例](原文/萍乡市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b2f490f017b32bec1a30413) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 6 条 · 并列两项任务](条文补录1101.lean#L91) · [第 7 条 · 周期办理](条文补录1201.lean#L65) · [第 8 条 · 分句条件义务](条文补录601.lean#L53) · [第 9 条 · 阶段义务](条文补录501.lean#L15) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 12 条 · 并列行为核对](条文补录2301.lean#L26) · [第 13 条 · 期限余量](数值规则.lean#L67) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 15 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 18 条 · 提前量](条文补录101.lean#L13) · [第 20 条 · 禁止](行为规范001.lean#L107) · [第 22 条 · 规定要求核对](条文补录1401.lean#L39) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 26 条 · 分项义务](条文补录301.lean#L233) · [第 27 条 · 条件义务](条文补录401.lean#L80) · [第 28 条 · 规定要求核对](条文补录1401.lean#L52) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 30 条 · 阶段义务](条文补录501.lean#L28) · [第 31 条 · 会同分工核对](条文补录4401.lean#L12) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 35 条 · 阶段义务](条文补录501.lean#L41) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 37 条 · 义务](行为规范001.lean#L111) · [第 38 条 · 义务](行为规范001.lean#L115) · [第 39 条 · 义务](行为规范001.lean#L119) · [第 40 条 · 义务](行为规范001.lean#L123) · [第 41 条 · 阶段义务](条文补录501.lean#L54) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L92) · [第 43 条 · 及时办理](条文补录1201.lean#L78) · [第 44 条 · 罚款区间](条文补录001.lean#L339) · [第 45 条 · 罚款区间](条文补录001.lean#L352) · [第 46 条 · 罚款区间](条文补录001.lean#L369) · [第 47 条 · 罚款区间](条文补录001.lean#L383) · [第 48 条 · 限期指令核对](条文补录2601.lean#L26) · [第 49 条 · 同版引条前件](条文补录10201.lean#L12) · [第 50 条 · 罚款上限](条文补录101.lean#L33) · [第 51 条 · 罚款区间](条文补录001.lean#L404) · [第 52 条 · 罚款区间](条文补录001.lean#L418) · [第 53 条 · 列举行为处分核对](条文补录3401.lean#L26) · [第 55 条 · 施行日](条文补录14201.lean#L14) |
-| [萍乡市爱国卫生工作条例](原文/萍乡市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f577e52ec09a1) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L252) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L130) · [第 6 条 · 并列四项任务](条文补录1101.lean#L104) · [第 7 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 9 条 · 阶段义务](条文补录501.lean#L67) · [第 10 条 · 义务](行为规范001.lean#L134) · [第 11 条 · 办理程度核对](条文补录2501.lean#L13) · [第 12 条 · 并列三项任务](条文补录1101.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L138) · [第 14 条 · 义务](行为规范001.lean#L142) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 17 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 18 条 · 罚款区间](数值规则.lean#L81) · [第 19 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 20 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 21 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 22 条 · 施行日](条文补录001.lean#L431) |
+| [萍乡市燃气管理条例](原文/萍乡市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b2f490f017b32bec1a30413) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 6 条 · 并列两项任务](条文补录1101.lean#L91) · [第 7 条 · 周期办理](条文补录1201.lean#L65) · [第 8 条 · 分句条件义务](条文补录601.lean#L53) · [第 9 条 · 阶段义务](条文补录501.lean#L15) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 12 条 · 并列行为核对](条文补录2301.lean#L26) · [第 13 条 · 期限余量](数值规则.lean#L67) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 15 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 18 条 · 提前量](条文补录101.lean#L13) · [第 20 条 · 禁止](行为规范001.lean#L107) · [第 22 条 · 规定要求核对](条文补录1401.lean#L39) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 26 条 · 分项义务](条文补录301.lean#L233) · [第 27 条 · 条件义务](条文补录401.lean#L80) · [第 28 条 · 规定要求核对](条文补录1401.lean#L52) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 30 条 · 阶段义务](条文补录501.lean#L28) · [第 31 条 · 会同分工核对](条文补录4401.lean#L12) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 34 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 35 条 · 阶段义务](条文补录501.lean#L41) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 37 条 · 义务](行为规范001.lean#L111) · [第 38 条 · 义务](行为规范001.lean#L115) · [第 39 条 · 义务](行为规范001.lean#L119) · [第 40 条 · 义务](行为规范001.lean#L123) · [第 41 条 · 阶段义务](条文补录501.lean#L54) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L92) · [第 43 条 · 及时办理](条文补录1201.lean#L78) · [第 44 条 · 罚款区间](条文补录001.lean#L339) · [第 45 条 · 罚款区间](条文补录001.lean#L352) · [第 46 条 · 罚款区间](条文补录001.lean#L369) · [第 47 条 · 罚款区间](条文补录001.lean#L383) · [第 48 条 · 限期指令核对](条文补录2601.lean#L26) · [第 49 条 · 同版引条前件](条文补录10201.lean#L12) · [第 50 条 · 罚款上限](条文补录101.lean#L33) · [第 51 条 · 罚款区间](条文补录001.lean#L404) · [第 52 条 · 罚款区间](条文补录001.lean#L418) · [第 53 条 · 列举行为处分核对](条文补录3401.lean#L26) · [第 54 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 55 条 · 施行日](条文补录14201.lean#L14) |
 | [萍乡市立法条例](原文/萍乡市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a4dbbe0660b36) | 71 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 5 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 8 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 9 条 · 主体许可行为](条文补录901.lean#L25) · [第 10 条 · 会同职责核对](条文补录2801.lean#L52) · [第 11 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 12 条 · 条件义务](条文补录401.lean#L106) · [第 13 条 · 行动时效性核对](条文补录2501.lean#L26) · [第 14 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [第 15 条 · 条件义务](条文补录401.lean#L119) · [第 16 条 · 条件义务](条文补录401.lean#L132) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 20 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 派员职责核对](条文补录2801.lean#L65) · [第 22 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 24 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 25 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 27 条 · 过半数](条文补录101.lean#L48) · [第 28 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 29 条 · 条件义务](条文补录401.lean#L145) · [第 30 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 31 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 33 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 34 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 35 条 · 条件义务](条文补录401.lean#L158) · [第 36 条 · 阶段义务](条文补录501.lean#L93) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 38 条 · 邀请职责核对](条文补录2801.lean#L78) · [第 39 条 · 报告报送要求](条文补录2401.lean#L11) · [第 40 条 · 数量下限](条文补录101.lean#L61) · [第 42 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 43 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 44 条 · 过半数](条文补录101.lean#L72) · [第 45 条 · 可选决策程序](条文补录3101.lean#L82) · [第 46 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 47 条 · 可选办理方式](条文补录3101.lean#L96) · [第 48 条 · 阶段义务](条文补录501.lean#L106) · [第 49 条 · 期限余量](数值规则.lean#L108) · [第 50 条 · 并列行为核对](条文补录2301.lean#L54) · [第 51 条 · 日数余量](条文补录001.lean#L533) · [第 52 条 · 阶段义务](条文补录501.lean#L119) · [第 53 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 54 条 · 义务](行为规范001.lean#L164) · [第 55 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 56 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 57 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 58 条 · 过半数](条文补录101.lean#L87) · [第 59 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 61 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 63 条 · 条件义务](条文补录401.lean#L171) · [第 64 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 65 条 · 义务](行为规范001.lean#L168) · [第 66 条 · 为字限定与同案行为核对](条文补录8101.lean#L26) · [第 67 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 68 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 69 条 · 主体许可行为](条文补录901.lean#L38) · [第 70 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 71 条 · 施行日](条文补录14401.lean#L14) |
 | [萍乡市萍水河—渌水流域协同保护条例](原文/萍乡市萍水河—渌水流域协同保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d6d9042018d730a4d881287) | 16 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L268) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 书面方式](条文补录1201.lean#L91) · [第 6 条 · 征求职责核对](条文补录2801.lean#L91) · [第 7 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 8 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 9 条 · 数量下限](条文补录101.lean#L101) · [第 10 条 · 及时办理](条文补录1201.lean#L104) · [第 11 条 · 义务](行为规范001.lean#L175) · [第 12 条 · 义务](行为规范001.lean#L179) · [第 13 条 · 层级履行核对](条文补录4701.lean#L43) · [第 14 条 · 义务](行为规范001.lean#L183) · [第 15 条 · 数量下限](条文补录101.lean#L112) · [第 16 条 · 施行日](条文补录001.lean#L547) |
-| [萍乡市雷电灾害防御条例](原文/萍乡市雷电灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b288414018b38aa2686391c) | 30 | [第 2 条 · 地域和事项](条文补录301.lean#L284) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 各级职责](条文补录701.lean#L66) · [第 7 条 · 义务](行为规范001.lean#L190) · [第 8 条 · 两项禁止](条文补录601.lean#L105) · [第 13 条 · 指定主体实际经办的核对](条文补录14202.lean#L10) · [第 14 条 · 义务](行为规范001.lean#L194) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 18 条 · 禁止行为](条文补录001.lean#L560) · [第 19 条 · 义务](行为规范001.lean#L198) · [第 21 条 · 义务](行为规范001.lean#L202) · [第 23 条 · 并列义务](条文补录401.lean#L184) · [第 24 条 · 条件义务](条文补录401.lean#L197) · [第 25 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 26 条 · 罚款区间](条文补录001.lean#L579) · [第 27 条 · 罚款区间](数值规则.lean#L121) · [第 28 条 · 另有规定援引核对](条文补录8001.lean#L116) · [第 29 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 30 条 · 施行日](条文补录001.lean#L592) |
 | [江西武功山风景名胜区——萍乡武功山景区条例](原文/江西武功山风景名胜区——萍乡武功山景区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d4c44fc017d4fc5c2310651) | 待核 | — |
 | [萍乡市城市公园和广场管理条例](原文/萍乡市城市公园和广场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181864a5e45018653f9423644b4) | 待核 | — |

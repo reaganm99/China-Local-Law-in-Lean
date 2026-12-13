@@ -1,0 +1,49 @@
+{
+  "title": "漳州市农用地土壤污染防治办法",
+  "authority": "漳州市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-15，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a047d5a1490f58",
+  "total": 28,
+  "articles": [
+    {
+      "number": 6,
+      "part": "供销合作社流通",
+      "rule": "发挥供销合作社流通主渠道作用并引导农民通过该渠道购买",
+      "claim": "完整体现所列措施须包含购买引导",
+      "theorem": "LocalLaw.«福建省».«漳州市».«漳州市农用地土壤污染防治办法».circulationProgramIncludesPurchasingGuidance",
+      "text": "第六条　发挥供销合作社农用物资流通主渠道作用，引导农民通过供销合作社购买农用物资。"
+    },
+    {
+      "number": 15,
+      "part": "超标污水污泥禁排",
+      "rule": "禁止向农用地排放污染物含量超标的污水污泥",
+      "claim": "在所建模的农用地污水污泥禁排分支，污染物含量须超标",
+      "theorem": "LocalLaw.«福建省».«漳州市».«漳州市农用地土壤污染防治办法».dischargeBanRequiresExcessPollutants",
+      "text": "第十五条　禁止向农用地排放重金属或者其他有毒有害物质含量超标的污水、污泥，以及可能造成土壤污染的清淤底泥、尾矿、矿渣等。"
+    },
+    {
+      "number": 20,
+      "part": "修复措施优先条件",
+      "rule": "优先措施须不影响农业生产且不降低土壤生产功能",
+      "claim": "满足所列生产约束须维持土壤生产功能",
+      "theorem": "LocalLaw.«福建省».«漳州市».«漳州市农用地土壤污染防治办法».priorityProductionCriteriaRequireSoilFunction",
+      "text": "第二十条　农用地土壤修复活动应当优先采取不影响农业生产、不降低土壤生产功能的生物修复措施，阻断或者减少污染物在生态环境中的迁移转化和进入农作物食用部分，防止生态环境和农产品污染。"
+    },
+    {
+      "number": 27,
+      "part": "开发区和投资区",
+      "rule": "有关县区人民政府职责的规定适用于市属开发区或投资区管委会",
+      "claim": "该条延伸适用的规定须涉及县区政府职责",
+      "theorem": "LocalLaw.«福建省».«漳州市».«漳州市农用地土壤污染防治办法».extensionConcernsCountyGovernmentDuties",
+      "text": "第二十七条　本办法关于县（区）人民政府职责的规定，适用于市属开发区（投资区）管理委员会。"
+    },
+    {
+      "number": 28,
+      "part": "施行日",
+      "rule": "以原文规定的施行日为起点。仅按档案正文的起点核对，不推断现行效力或修订起点。",
+      "claim": "原文施行日达到起点且前一天未达到",
+      "theorem": "LocalLaw.«福建省».«漳州市».«漳州市农用地土壤污染防治办法».originalCommencementBoundary",
+      "text": "第二十八条　本办法自2023年10月1日起施行。"
+    }
+  ]
+}

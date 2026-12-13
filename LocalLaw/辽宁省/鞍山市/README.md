@@ -2,7 +2,7 @@
 
 [返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **36 件**。其中 36 件合计 **1,390 条**，0 件条数待核。已开始 36 件，含 1235 条规则和 32 条施行日。
+候选 **36 件**。其中 36 件合计 **1,390 条**，0 件条数待核。已开始 36 件，含 1280 条规则和 35 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -91,6 +91,95 @@ theorem renewedRejectedCongressBillGoesToCongress (vote : PreviousVote)
 example : congressReviewRequiredOnRenewal .rejectedByCongress true true = true := by decide
 example : congressReviewRequiredOnRenewal .rejectedByStandingCommittee true true = false :=
   by decide
+```
+
+</details>
+
+### [鞍山市人民代表大会常务委员会讨论决定重大事项的规定](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612821c86b639a)
+
+索引公布日 2016-02-01，施行日 2016-03-01。
+
+> 第三条　下列重大事项，应当提请市人民代表大会常务委员会审议，并由市人民代表大会常务委员会作出相应的决议、决定：
+> （一）保证宪法、法律、法规和上级人民代表大会及其常务委员会以及本级人民代表大会决议、决定的遵守和执行的重大措施；
+> （二）推进依法治市，加强社会主义民主法制建设的重大部署及措施；
+> （三）维护公共安全和社会稳定的重大措施；
+> （四）区域发展总体规划及变更；
+> （五）人民代表大会交付审议并作出决议、决定的重大事项；
+> （六）市人民代表大会闭会期间，对市人民代表大会代表逮捕或者刑事审判以及采取法律规定的其他限制人身自由措施的事项；
+> （七）市人民政府、市中级人民法院、市人民检察院提请审议并作出决议、决定的其他重大事项；
+> （八）法律、法规规定应当由市人民代表大会常务委员会讨论、决定的其他重大事项。
+
+[第 3 条 · 第四项 · 查看 Lean 形式化](鞍山市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项。区域发展总体规划及其变更均属提请审议范围 -/
+def planningSubmission (overallPlan amendment : Bool) : Bool :=
+  overallPlan || amendment
+
+theorem planningSubmissionAccepts : planningSubmission false true = true := rfl
+
+example : planningSubmission false true = true := rfl
+example : planningSubmission false false = false := rfl
+```
+
+</details>
+
+> 第四条　下列重大事项，应当向市人民代表大会常务委员会报告，市人民代表大会常务委员会会议可以进行审议，并可以作出相应的决议、决定：
+> （一）由市本级财政性资金投入的单项投资金额较大的公共设施建设项目和对本市经济发展、环境资源保护有重大影响的工程项目的立项和建设情况；
+> （二）执行市人民代表大会及其常务委员会决议、决定的情况；
+> （三）办理市人民代表大会代表提出的议案、批评、意见和建议的情况；
+> （四）执行法律、行政法规、地方性法规和开展重要的执法检查的情况；
+> （五）重大突发事件、重大自然灾害、特大事故的处理情况；
+> （六）城市重要的公益设施、安全设施的建设保护情况，主要河流、土壤、空气等环境保护和矿产、森林、水等资源保护情况，市级以上风景名胜区、历史文物古迹、自然保护区和非物质文化遗产的保护情况；
+> （七）大宗土地出让；
+> （八）本地区重大发展战略的确定和实施情况；
+> （九）教育、科技、文化、卫生等社会事业发展的重大措施；
+> （十）民政、民族工作的重大措施；
+> （十一）市国有资产监督管理、保值增值、出让转让等重要情况；
+> （十二）同人民群众生产生活密切相关的教育、医疗、社会保障、公用事业、劳动就业等重大改革措施的方案以及重大民生工程实施；
+> （十三）与人民群众利益密切相关的水、燃气、供暖、公共交通、数字电视等影响广泛的公用事业服务价格调整的方案；
+> （十四）地方国家机关廉政建设情况以及对市人民代表大会及其常务委员会选举或者任命的国家机关工作人员违法、违纪的处理情况；
+> （十五）市人民政府、市中级人民法院和市人民检察院认为需要报告的其他重大事项；
+> （十六）市人民代表大会常务委员会认为应当听取报告并可以作出决议、决定的其他事项；
+> （十七）法律、法规规定应当向市人民代表大会常务委员会报告的其他重大事项。
+
+[第 4 条 · 第二、三、七项 · 查看 Lean 形式化](鞍山市人民代表大会常务委员会讨论决定重大事项的规定.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二、三、七项。决议执行、代表意见办理和大宗土地出让属于报告事项 -/
+def reportsDue (resolutionExecution representativeMatters bulkLandGrant : Bool) : Bool :=
+  resolutionExecution || representativeMatters || bulkLandGrant
+
+theorem reportsDueAccepts : reportsDue false false true = true := rfl
+
+example : reportsDue false false true = true := rfl
+example : reportsDue false false false = false := rfl
+```
+
+</details>
+
+> 第十九条　对应当报请市人民代表大会常务委员会讨论、决定的重大事项不报告或者越权作出决定的，或者对市人民代表大会常务委员会作出的决议、决定不执行的，市人民代表大会常务委员会组成人员可以依法提出询问、质询，必要时市人民代表大会常务委员会可以依法组织关于特定问题的调查委员会进行调查，可以根据具体情况责令变更、依法撤销有关机关越权作出的决定，或者在职权范围内依法作出相关决议、决定。
+
+[第 19 条 · 监督程序 · 查看 Lean 形式化](鞍山市人民代表大会常务委员会讨论决定重大事项的规定.lean#L62)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督程序。应报事项未报告、越权决定或不执行常委会决定时，组成人员可依法询问质询 -/
+def groundsForQuestioning (omittedRequiredReport exceededAuthority failedExecution : Bool) : Bool :=
+  omittedRequiredReport || exceededAuthority || failedExecution
+
+theorem groundsForQuestioningAccepts : groundsForQuestioning false false true = true := rfl
+
+example : groundsForQuestioning false false true = true := rfl
+example : groundsForQuestioning false false false = false := rfl
 ```
 
 </details>
@@ -512,6 +601,152 @@ example : listedWorkOrderFieldsComplete true true false true = false := by decid
 
 </details>
 
+### [鞍山市水土保持条例](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8d1762012fd)
+
+索引公布日 2023-01-04，施行日 2023-01-04。
+
+> 第一条　为了预防和治理水土流失，保护和合理利用水土资源，减轻水、旱、泥石流、风沙灾害，改善生态环境，促进生态文明建设，保障经济社会可持续发展，依据《中华人民共和国水土保持法》等有关法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](鞍山市水土保持条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。同时纳入防治流失与保护利用资源的目的 -/
+def resourcePurposes (prevention treatment conservation reasonableUse : Bool) : Bool :=
+  prevention && treatment && conservation && reasonableUse
+
+theorem resourcePurposesAccepts : resourcePurposes true true true true = true := rfl
+
+example : resourcePurposes true true true true = true := rfl
+example : resourcePurposes true true true false = false := rfl
+```
+
+</details>
+
+> 第八条　市、县水行政主管部门水土保持工作的职责：
+> （一）宣传贯彻水土保持法律、法规，查处违反水土保持法律、法规行为；
+> （二）组织编制、实施水土保持规划和年度计划；
+> （三）审批和监督实施水土保持方案，验收水土保持工程设施；
+> （四）组织研究、推广普及水土保持科学技术，培养水土保持专业人才,
+> 提高水土保持科技化应用水平；
+> （五）监测、报告水土流失状况及动态，建立健全水土保持档案；
+> （六）依法收缴水土保持补偿费；
+> （七）管理水土保持设备物资和资金使用。
+
+[第 8 条 · 第二项 · 查看 Lean 形式化](鞍山市水土保持条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项。主管部门组织编制并实施水土保持规划和年度计划 -/
+def planningDuty (planDraft planApply annualDraft annualApply : Bool) : Bool :=
+  planDraft && planApply && annualDraft && annualApply
+
+theorem planningDutyAccepts : planningDuty true true true true = true := rfl
+
+example : planningDuty true true true true = true := rfl
+example : planningDuty true true false true = false := rfl
+```
+
+</details>
+
+> 第十二条　禁止在下列区域从事取土、挖砂、采石等可能造成水土流失的活动：
+> （一）容易发生水土流失的沟壑边坡、沟头上部及山脊地带；
+> （二）水库库区周边地带；
+> （三）严重沙化区；
+> （四）崩塌、滑坡危险区及泥石流易发区；
+> （五）重大基础设施管理和保护范围；
+> （六）湿地区域;
+> （七）法律、法规规定的其他禁止区域。
+> 前款所列区域的具体范围，由县（市）区人民政府划定并公告。
+
+[第 12 条 · 第二款 · 查看 Lean 形式化](鞍山市水土保持条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。县（市）区人民政府划定并公告区域 -/
+def designatedAndAnnounced (localGovernment designated announced : Bool) : Bool :=
+  localGovernment && designated && announced
+
+theorem designatedAndAnnouncedAccepts : designatedAndAnnounced true true true = true := rfl
+
+example : designatedAndAnnounced true true true = true := rfl
+example : designatedAndAnnounced true true false = false := rfl
+```
+
+</details>
+
+> 第二十条　海城市东部山区和岫岩县以水源涵养、保土为主，加强坡耕地、蚕场、板栗园、参场、沟壑等治理，采取封育保护，严格控制矿山开发，采取预防保护、生态修复和综合治理措施。增强保持水土能力，加强沟头防护和治理，修筑各类工程和植物谷坊，稳坡阻滑，配套建设植物过滤带，推广沼气、太阳能综合利用等减少薪柴砍伐的新能源建设，控制泥石流灾害发生。
+
+[第 20 条 · 治理重点 · 查看 Lean 形式化](鞍山市水土保持条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 治理重点。条文列举海城东部山区和岫岩县作为治理地区 -/
+def priorityRegion (easternHaicheng xiuyan : Bool) : Bool :=
+  easternHaicheng || xiuyan
+
+theorem priorityRegionAccepts : priorityRegion false true = true := rfl
+
+example : priorityRegion false true = true := rfl
+example : priorityRegion false false = false := rfl
+```
+
+</details>
+
+> 第二十六条　违反本条例规定，在容易发生水土流失的沟壑边坡、沟头上部及山脊地带，水库库区周边地带，严重沙化区，崩塌、滑坡危险区及泥石流易发区等禁止区域内，从事取土、挖砂、采石等活动造成水土流失的，由水行政主管部门责令停止违法行为，限期采取补救措施，没收违法所得，并按照下列标准处罚：
+> （一）对个人取土、挖砂、采石二十立方米以下的处一千元罚款；超过二十立方米的处每立方米五十元罚款，罚款最高不得超过一万元；
+> （二）对单位取土、挖砂、采石二百立方米以下的处二万元罚款；超过二百立方米的处每立方米一百元罚款，罚款最高不得超过二十万元。
+
+[第 26 条 · 个人和单位罚款标准 · 查看 Lean 形式化](鞍山市水土保持条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 个人和单位罚款标准。按身份、体积分档并应用最高限额 -/
+def fine (individual : Bool) (volume : Nat) : Nat :=
+  if individual then
+    if volume ≤ 20 then 1000 else min (volume * 50) 10000
+  else
+    if volume ≤ 200 then 20000 else min (volume * 100) 200000
+
+theorem individualAboveThreshold : fine true 21 = 1050 := rfl
+
+example : fine true 20 = 1000 := rfl
+example : fine false 200 = 20000 := rfl
+example : fine true 300 = 10000 := rfl
+example : fine false 2500 = 200000 := rfl
+```
+
+</details>
+
+> 第二十九条　本条例自2016年1月1日起施行。1997年5月16日鞍山市第十一届人民代表大会常务委员会第三十一次会议通过，1997年7月26日辽宁省第八届人民代表大会常委会第二十九次会议批准的《鞍山市实施〈中华人民共和国水土保持法〉规定》同时废止。
+
+[第 29 条 · 施行日 · 查看 Lean 形式化](鞍山市水土保持条例.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。用年月日八位数比较原文施行起点。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def fromStart (date : Nat) : Bool := decide (20160101 ≤ date)
+
+theorem startsOnDate : fromStart 20160101 = true := rfl
+
+example : fromStart 20160101 = true := rfl
+example : fromStart 20151231 = false := rfl
+```
+
+</details>
+
 ### [鞍山市物业管理条例](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8bb4d9c1212)
 
 索引公布日 2022-12-29，施行日 2023-06-01。
@@ -619,6 +854,506 @@ example : restorationPlanMayProceed true true false true true = false := by deci
 
 </details>
 
+### [鞍山市社会治安综合治理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbe2593cd6)
+
+国家库快照版本 4028abcc61277793016127fbe2593cd6。
+
+> 第一条　为了加强社会治安综合治理，维护社会和谐稳定，强化社会建设和管理，保障和促进全市经济社会发展，根据《全国人民代表大会常务委员会关于加强社会治安综合治理的决定》和《辽宁省社会治安综合治理条例》等有关法律法规，结合我市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。纳入维护社会和谐稳定、强化社会建设和管理的目的 -/
+def governancePurposes (stability development management : Bool) : Bool :=
+  stability && development && management
+
+theorem governancePurposesAccepts : governancePurposes true true true = true := rfl
+
+example : governancePurposes true true true = true := rfl
+example : governancePurposes true true false = false := rfl
+```
+
+</details>
+
+> 第三条　社会治安综合治理是全社会长期的共同任务，应当动员和组织全社会的力量，运用政治、法律、行政、经济、文化、教育等多种手段，维护社会治安秩序，化解社会矛盾纠纷，预防和减少违法犯罪，促进社会建设和管理。
+
+[第 3 条 · 工作组织 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工作组织。认定全社会共同任务的范围和持续性 -/
+def commonTask (societyWide longTerm : Bool) : Bool :=
+  societyWide && longTerm
+
+theorem commonTaskAccepts : commonTask true true = true := rfl
+
+example : commonTask true true = true := rfl
+example : commonTask true false = false := rfl
+```
+
+</details>
+
+> 第四条　社会治安综合治理坚持打击和防范相结合、预防工作为主，专门机关和群众路线相结合、发动和依靠群众的方针，实行谁主管谁负责和属地管理原则。
+
+[第 4 条 · 管理原则 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。实行主管负责和属地管理 -/
+def managementPrinciples (responsibleAuthority territorial : Bool) : Bool :=
+  responsibleAuthority && territorial
+
+theorem managementPrinciplesAccepts : managementPrinciples true true = true := rfl
+
+example : managementPrinciples true true = true := rfl
+example : managementPrinciples false true = false := rfl
+```
+
+</details>
+
+> 第六条　社会治安综合治理实行领导责任制，本地区、本部门、本单位主要领导对社会治安综合治理工作负全面责任，主管领导负直接责任。
+
+[第 6 条 · 领导责任 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 领导责任。主要领导负全面责任，主管领导负直接责任 -/
+def leadersAssigned (principalOverall supervisingDirect : Bool) : Bool :=
+  principalOverall && supervisingDirect
+
+theorem leadersAssignedAccepts : leadersAssigned true true = true := rfl
+
+example : leadersAssigned true true = true := rfl
+example : leadersAssigned true false = false := rfl
+```
+
+</details>
+
+> 第七条　机关、团体、企事业单位以及其他组织各负其责、密切配合、共同参与，确保社会治安综合治理措施的落实。
+
+[第 7 条 · 组织协作 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织协作。组织各负其责、密切配合、共同参与 -/
+def participation (responsibility cooperation participation : Bool) : Bool :=
+  responsibility && cooperation && participation
+
+theorem participationAccepts : participation true true true = true := rfl
+
+example : participation true true true = true := rfl
+example : participation true true false = false := rfl
+```
+
+</details>
+
+> 第八条　社会治安综合治理的主要任务：
+> （一）打击各种危害社会的违法犯罪活动，依法惩处严重危害社会治安的刑事犯罪
+> 分子；
+> （二）加强社会治安综合治理基层基础建设，建立和完善治安防控体系，严密社会管理，预防和减少违法犯罪；
+> （三）建立健全人民调解、行政调解、司法调解、仲裁调解联动工作机制，加强矛盾纠纷排查调处工作，化解社会矛盾，消除不安定因素；
+> （四）依法推进流动人口服务和管理工作的规范化、信息化、社会化建设，保障流动人口的合法权益；
+> （五）教育、挽救和改造违法犯罪人员，做好刑满释放和解除劳动教养人员的帮教安置工作，预防和减少重新犯罪；
+> （六）加强法制宣传教育，强化对公民特别是青少年进行法制教育和行为规范教育，提高公民道德素质，增强法制观念；
+> （七）组织开展平安创建活动，奖励和保护见义勇为行为，营造维护治安人人有责的社会氛围；
+> （八）法律、法规规定的社会治安综合治理的其他任务。
+
+[第 8 条 · 第三项 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L76)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项。联动机制涵盖人民、行政、司法和仲裁调解 -/
+def mediationLinkage (people administrative judicial arbitration : Bool) : Bool :=
+  people && administrative && judicial && arbitration
+
+theorem mediationLinkageAccepts : mediationLinkage true true true true = true := rfl
+
+example : mediationLinkage true true true true = true := rfl
+example : mediationLinkage true true true false = false := rfl
+```
+
+</details>
+
+> 第十二条　机关、团体、企事业单位和其他组织应当设立社会治安综合治理机构或者指定具体部门负责，配备专职或者兼职工作人员，履行下列职责:
+> （一）宣传、贯彻社会治安综合治理的有关法律、法规和政策，开展对本单位人员的法制教育；
+> （二）协助司法机关、行政执法机关依法执行公务；
+> （三）加强治安防范，预防案件和事故的发生；
+> （四）排查调处矛盾纠纷，预防和减少矛盾纠纷的发生；
+> （五）对本单位违法犯罪人员的教育、挽救、改造工作；
+> （六）协助有关部门做好本单位的刑满释放人员和解除劳动教养人员教育、管理工作；
+> （七）参加所在地的社会治安综合治理；
+> （八）向所在地社会治安综合治理委员会报告社会治安综合治理工作，提出建议；
+> （九）参与所在地的平安建设。
+
+[第 12 条 · 组织和配员 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 组织和配员。机构可设立或指定，工作人员可专职或兼职 -/
+def staffedOrganization (established designated fullTime partTime : Bool) : Bool :=
+  (established || designated) && (fullTime || partTime)
+
+theorem staffedOrganizationAccepts : staffedOrganization false true false true = true := rfl
+
+example : staffedOrganization false true false true = true := rfl
+example : staffedOrganization true false false false = false := rfl
+```
+
+</details>
+
+> 第十三条　人民法院、人民检察院和公安、司法行政、国家安全等部门，除履行法律法规规定的职责外，在社会治安综合治理工作中还应当开展下列工作：
+> （一）本条例第十二条规定的有关工作；
+> （二）加强人民调解、行政调解、司法调解工作；
+> （三）结合办案对社会治安综合治理工作提出建议和意见，督促有关单位加强管理，消除隐患；
+> （四）制定应急预案，依法处置危害社会治安和社会稳定的突发性事件。
+
+[第 13 条 · 第二项 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L120)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项。应加强人民、行政、司法三类调解 -/
+def threeMediationDuties (people administrative judicial : Bool) : Bool :=
+  people && administrative && judicial
+
+theorem threeMediationDutiesAccepts : threeMediationDuties true true true = true := rfl
+
+example : threeMediationDuties true true true = true := rfl
+example : threeMediationDuties true false true = false := rfl
+```
+
+</details>
+
+> 第十四条　家庭有义务参与社会治安综合治理，处理好成员之间的关系和邻里关系，加强对未成年子女的思想道德教育、法制教育和安全教育，增强防范意识，提高防范能力。
+
+[第 14 条 · 关系处理 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L137)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 关系处理。处理家庭成员与邻里两类关系 -/
+def familyRelations (household neighborhood : Bool) : Bool :=
+  household && neighborhood
+
+theorem familyRelationsAccepts : familyRelations true true = true := rfl
+
+example : familyRelations true true = true := rfl
+example : familyRelations true false = false := rfl
+```
+
+</details>
+
+> 第十七条　机关、团体、企事业单位和其他组织应当对本单位的社会治安综合治理工作安排必要的经费。
+
+[第 17 条 · 经费安排 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L150)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经费安排。列举组织应对本单位工作安排必要经费 -/
+def budgetDuty (agency association enterpriseOrInstitution otherOrganization : Bool) : Bool :=
+  agency || association || enterpriseOrInstitution || otherOrganization
+
+theorem budgetDutyAccepts : budgetDuty false false false true = true := rfl
+
+example : budgetDuty false false false true = true := rfl
+example : budgetDuty false false false false = false := rfl
+```
+
+</details>
+
+> 第二十条　文化、新闻出版、广播电视等部门应当坚持正确的舆论导向，采取多种形式加强对社会治安综合治理和平安建设的宣传。
+
+[第 20 条 · 宣传对象 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L163)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宣传对象。宣传同时覆盖综合治理和平安建设 -/
+def publicityScope (governance peaceBuilding : Bool) : Bool :=
+  governance && peaceBuilding
+
+theorem publicityScopeAccepts : publicityScope true true = true := rfl
+
+example : publicityScope true true = true := rfl
+example : publicityScope true false = false := rfl
+```
+
+</details>
+
+> 第二十一条　社会治安综合治理工作实行奖惩制度和一票否决权制。各地区、机关、团体、企事业单位和其他组织将社会治安综合治理责任制落实情况作为单位评选综合性荣誉称号和主要领导、主管领导、治安责任人评选先进、晋职晋级的重要依据，并征求同级社会治安综合治理机构的意见。
+
+[第 21 条 · 评选程序 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L176)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 评选程序。考虑责任制落实情况并征求同级机构意见 -/
+def selectionProcedure (consideredImplementation consultedPeerBody : Bool) : Bool :=
+  consideredImplementation && consultedPeerBody
+
+theorem selectionProcedureAccepts : selectionProcedure true true = true := rfl
+
+example : selectionProcedure true true = true := rfl
+example : selectionProcedure true false = false := rfl
+```
+
+</details>
+
+> 第二十二条　在社会治安综合治理工作中成绩显著，符合下列条件之一的地区、单位及其主要领导、主管领导和治安责任人，由人民政府和社会治安综合治理委员会给予表彰和奖励：
+> （一）全面落实社会治安综合治理工作领导责任制和各项工作措施，工作成效显著的；
+> （二）在打击犯罪、治安防范、人民调解、法制宣传、治安管理和安置帮教等社会治安综合治理工作中，成绩突出的；
+> （三）本地区社会治安持续稳定，刑事案件发案率下降，没有发生重大恶性案件，社会丑恶现象得到遏制的；
+> （四）本单位坚持把社会治安综合治理工作制度化，内部治安秩序良好，没有发生刑事案件，干部职工没有违法犯罪的；
+> （五）在社会治安综合治理中做出其他突出贡献的。
+
+[第 22 条 · 显著成绩及条件 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L189)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 显著成绩及条件。成绩显著且符合任一列举条件时纳入表彰奖励范围 -/
+def recognitionCriteria (marked first second third fourth fifth : Bool) : Bool :=
+  marked && (first || second || third || fourth || fifth)
+
+theorem recognitionCriteriaAccepts : recognitionCriteria true false false false false true = true := rfl
+
+example : recognitionCriteria true false false false false true = true := rfl
+example : recognitionCriteria true false false false false false = false := rfl
+```
+
+</details>
+
+> 第二十三条　在社会治安综合治理工作中，有下列情况之一的地区和单位，经县级以上社会治安综合治理委员会决定，当年不得评选综合性荣誉称号；其主要领导、主管领导和治安责任人，当年不得评选先进、晋职晋级，并视情节由有关部门依照规定给予行政处分和行政处罚：
+> （一）因领导工作不力，社会治安综合治理组织机构不健全，造成本地区、本单位治安秩序严重混乱的；
+> （二）社会治安综合治理措施不落实，发生重大刑事案件或者重大治安灾害事故，致使国家、集体财产和人民群众的生命财产遭受重大损失的；
+> （三）本地区、本部门、本单位不履行社会治安综合治理工作职责，在当年社会治安综合治理工作考核不达标的；
+> （四）发生重大刑事案件或者重大治安灾害事故有意隐瞒不报、作虚假报告或者有其他弄虚作假行为的；
+> （五）其他不落实社会治安综合治理措施，造成严重后果的。
+> 机关、团体、企事业单位以及其他组织和公民在社会治安综合治理工作中弄虚作假、骗取荣誉的，由批准机关撤销荣誉称号，并追究有关责任人的责任。
+
+[第 23 条 · 撤销荣誉 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L207)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 撤销荣誉。综合治理工作中弄虚作假骗取荣誉，由批准机关撤销 -/
+def honorRevocation (falsehood obtainedHonor approvingBody : Bool) : Bool :=
+  falsehood && obtainedHonor && approvingBody
+
+theorem honorRevocationAccepts : honorRevocation true true true = true := rfl
+
+example : honorRevocation true true true = true := rfl
+example : honorRevocation true true false = false := rfl
+```
+
+</details>
+
+> 第二十四条　本条例自2011年5月1日起施行。
+
+[第 24 条 · 施行日 · 查看 Lean 形式化](鞍山市社会治安综合治理条例.lean#L226)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。用年月日八位数比较原文施行起点。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def fromStart (date : Nat) : Bool := decide (20110501 ≤ date)
+
+theorem startsOnDate : fromStart 20110501 = true := rfl
+
+example : fromStart 20110501 = true := rfl
+example : fromStart 20110430 = false := rfl
+```
+
+</details>
+
+### [鞍山市预防和制止家庭暴力办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280965474b47)
+
+索引公布日 2008-06-17。
+
+> 第一条　为了预防和制止家庭暴力，建立平等、和睦、文明的家庭关系，促进社会和谐，根据有关法律、法规，结合本市实际，制定本办法。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。家庭关系建设同时体现平等、和睦、文明 -/
+def familyRelationshipPurpose (equality harmony civility : Bool) : Bool :=
+  equality && harmony && civility
+
+theorem familyRelationshipPurposeAccepts : familyRelationshipPurpose true true true = true := rfl
+
+example : familyRelationshipPurpose true true true = true := rfl
+example : familyRelationshipPurpose true true false = false := rfl
+```
+
+</details>
+
+> 第五条　妇联、公安、民政、司法等部门应当相互配合，在各自的职责范围内做好预防和制止家庭暴力工作，化解家庭矛盾，为受害人提供必要的救助。
+
+[第 5 条 · 部门分工 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部门分工。部门在职责范围内相互配合 -/
+def coordinatedDuty (withinDuties cooperating : Bool) : Bool :=
+  withinDuties && cooperating
+
+theorem coordinatedDutyAccepts : coordinatedDuty true true = true := rfl
+
+example : coordinatedDuty true true = true := rfl
+example : coordinatedDuty false true = false := rfl
+```
+
+</details>
+
+> 第八条　公安派出所、基层妇联组织、司法所、村（居）民委员会、家庭暴力行为人所在单位、受害人所在单位对家庭暴力的投诉应当受理，保存证据；需要移送的应当移送，接收单位不得拒绝、推诿。
+
+[第 8 条 · 投诉移送 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 投诉移送。属于需要移送的投诉时应移送，接收单位不得拒绝或推诿 -/
+def transferHandled (needed transferred refused evaded : Bool) : Bool :=
+  !needed || (transferred && !refused && !evaded)
+
+theorem transferHandledAccepts : transferHandled true true false false = true := rfl
+
+example : transferHandled true true false false = true := rfl
+example : transferHandled true true false true = false := rfl
+```
+
+</details>
+
+> 第十一条　市、县（市）家庭暴力避救中心应当对遭受家庭暴力的受害人提出的避救申请进行审核，对确需避救的，应当提供食宿和必要的心理疏导、法律咨询等帮助，对受害人状况如实记录。
+
+[第 11 条 · 申请处理 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申请处理。避救中心审核申请并如实记录受害人状况 -/
+def applicationHandled (reviewed accuratelyRecorded : Bool) : Bool :=
+  reviewed && accuratelyRecorded
+
+theorem applicationHandledAccepts : applicationHandled true true = true := rfl
+
+example : applicationHandled true true = true := rfl
+example : applicationHandled true false = false := rfl
+```
+
+</details>
+
+> 第十二条　教育行政部门和学校、幼儿园、托儿所应当强化对未成年人监护的职责，开展预防和制止家庭暴力教育。
+> 未成年人遭受家庭暴力的，其所在学校、幼儿园、托儿所应当提供帮助、保护和心理疏导，对家庭暴力行为人进行劝阻和教育，必要时向公安机关报案。
+
+[第 12 条 · 教育工作 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 教育工作。教育行政部门及相关机构强化监护职责并开展教育 -/
+def educationDuty (guardianshipStrengthened educationProvided : Bool) : Bool :=
+  guardianshipStrengthened && educationProvided
+
+theorem educationDutyAccepts : educationDuty true true = true := rfl
+
+example : educationDuty true true = true := rfl
+example : educationDuty true false = false := rfl
+```
+
+</details>
+
+> 第十三条　司法所、基层妇联组织、村（居）民委员会、家庭暴力行为人所在单位、受害人所在单位，对家庭暴力的举报、控告和救助请求不及时处理，对家庭暴力行为不及时调解劝阻，或者应当向公安机关报告而不报告的，有关部门应当对责任人给予批评教育。
+
+[第 13 条 · 责任处理触发 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L77)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责任处理触发。三类履职缺失任一项触发批评教育 -/
+def criticismGround (lateRequest lateMediation omittedRequiredReport : Bool) : Bool :=
+  lateRequest || lateMediation || omittedRequiredReport
+
+theorem criticismGroundAccepts : criticismGround false false true = true := rfl
+
+example : criticismGround false false true = true := rfl
+example : criticismGround false false false = false := rfl
+```
+
+</details>
+
+> 第十四条　公安派出所家庭暴力投诉站对家庭暴力的投诉和举报不及时处理的，有关部门应当视情节轻重，给予责任人批评教育或者行政处分。
+
+[第 14 条 · 处理机关程序 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L90)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处理机关程序。投诉站不及时处理时，按情节选择批评教育或行政处分 -/
+def responseToDelay (late weighedSeverity criticism sanction : Bool) : Bool :=
+  late && weighedSeverity && (criticism || sanction)
+
+theorem responseToDelayAccepts : responseToDelay true true false true = true := rfl
+
+example : responseToDelay true true false true = true := rfl
+example : responseToDelay true false true false = false := rfl
+```
+
+</details>
+
+> 第十五条　本办法自2008年8月1日起施行。
+
+[第 15 条 · 施行日 · 查看 Lean 形式化](鞍山市预防和制止家庭暴力办法.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。用年月日八位数比较原文施行起点。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def fromStart (date : Nat) : Bool := decide (20080801 ≤ date)
+
+theorem startsOnDate : fromStart 20080801 = true := rfl
+
+example : fromStart 20080801 = true := rfl
+example : fromStart 20080731 = false := rfl
+```
+
+</details>
+
 ### [鞍山玉佛山风景名胜区条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6797b36d5)
 
 索引公布日 2008-10-15。
@@ -711,38 +1446,38 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [鞍山市人民代表大会及其常务委员会立法条例](原文/鞍山市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196b3fa230b590a) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L149) · [第 5 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 6 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 7 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [9](鞍山市人民代表大会及其常务委员会立法条例.lean#L11) · [第 10 条 · 按项核对地方立法事项](条文补录9301.lean#L12) · [第 11 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 12 条 · 条件义务](条文补录401.lean#L15) · [第 13 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 14 条 · 直接负责事项](条文补录801.lean#L11) · [第 15 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [16](鞍山市人民代表大会及其常务委员会立法条例.lean#L27) · [第 17 条 · 阶段义务](条文补录501.lean#L15) · [第 18 条 · 义务](行为规范001.lean#L153) · [第 19 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 23 条 · 征求职责核对](条文补录2801.lean#L13) · [第 24 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 28 条 · 派员职责核对](条文补录2801.lean#L26) · [第 29 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L40) · [第 32 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 33 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 34 条 · 过半数](条文补录101.lean#L13) · [第 35 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 36 条 · 条件义务](条文补录401.lean#L28) · [第 37 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 38 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 39 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 40 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 41 条 · 阶段义务](条文补录501.lean#L28) · [第 42 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 43 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 44 条 · 派员职责核对](条文补录2801.lean#L39) · [第 45 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 46 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 47 条 · 阶段义务](条文补录501.lean#L41) · [第 48 条 · 数量下限](条文补录101.lean#L26) · [第 49 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 50 条 · 事前授权分支核对](条文补录3701.lean#L26) · [第 51 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 52 条 · 过半数](条文补录101.lean#L41) · [第 53 条 · 可选决策程序](条文补录3101.lean#L68) · [第 54 条 · 可选办理方式](条文补录3101.lean#L82) · [第 55 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 56 条 · 期限余量](数值规则.lean#L11) · [第 57 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 58 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [59](鞍山市人民代表大会及其常务委员会立法条例.lean#L43) · [第 60 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 61 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 62 条 · 过半数](条文补录101.lean#L56) · [第 63 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 64 条 · 决定审批主体](条文补录2201.lean#L12) · [第 65 条 · 列举情形之一](条文补录301.lean#L14) · [第 66 条 · 日数余量](条文补录001.lean#L14) · [第 67 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 68 条 · 主体权利行使](条文补录901.lean#L12) · [第 69 条 · 条件义务](条文补录401.lean#L41) · [第 70 条 · 主体许可行为](条文补录901.lean#L25) · [第 71 条 · 施行日](条文补录14202.lean#L14) |
-| [鞍山市优化营商环境条例](原文/鞍山市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d3627c0cc33f3) | 70 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 履行双限定核对](条文补录6201.lean#L10) · [第 8 条 · 义务和禁令分句分别核对](条文补录10301.lean#L44) · [第 9 条 · 机构身份与应办事项记录](条文补录14803.lean#L10) · [第 10 条 · 数量上限](条文补录101.lean#L72) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 12 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 13 条 · 及时办理](条文补录1201.lean#L13) · [第 14 条 · 并列三项任务](条文补录1101.lean#L13) · [第 15 条 · 并列两项任务](条文补录1101.lean#L26) · [第 16 条 · 分项禁止](条文补录301.lean#L71) · [第 17 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 18 条 · 并列两项任务](条文补录1101.lean#L39) · [第 19 条 · 主体许可行为](条文补录901.lean#L64) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 21 条 · 并列两项任务](条文补录1101.lean#L52) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 24 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L160) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 27 条 · 两项禁止](条文补录601.lean#L27) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 29 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 30 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 31 条 · 阶段义务](条文补录501.lean#L54) · [第 32 条 · 并列行为核对](条文补录2301.lean#L12) · [第 33 条 · 期限余量](数值规则.lean#L29) · [第 34 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 35 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 36 条 · 条件义务](条文补录401.lean#L67) · [第 37 条 · 结合特定情况办理](条文补录1801.lean#L38) · [第 38 条 · 日数余量](条文补录001.lean#L27) · [第 39 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 40 条 · 分句条件义务](条文补录601.lean#L40) · [第 41 条 · 阶段义务](条文补录501.lean#L67) · [第 42 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 43 条 · 义务](行为规范001.lean#L164) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 45 条 · 分项禁止](条文补录301.lean#L89) · [第 46 条 · 按项核对可选方式](条文补录9301.lean#L63) · [第 47 条 · 加强工作](条文补录1701.lean#L12) · [第 48 条 · 义务](行为规范001.lean#L168) · [第 49 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 50 条 · 义务](行为规范001.lean#L172) · [第 51 条 · 并列两项任务](条文补录1101.lean#L65) · [第 52 条 · 阶段禁止](条文补录501.lean#L80) · [第 53 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 54 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 55 条 · 加强工作](条文补录1701.lean#L25) · [第 56 条 · 义务](行为规范001.lean#L176) · [第 57 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 58 条 · 并列三项任务](条文补录1101.lean#L78) · [第 59 条 · 义务](行为规范001.lean#L180) · [第 60 条 · 义务](行为规范001.lean#L184) · [第 61 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 62 条 · 加强工作](条文补录1701.lean#L38) · [第 64 条 · 触发事实下的可选路径记录](条文补录14204.lean#L13) · [65](鞍山市优化营商环境条例.lean#L11) · [66](鞍山市优化营商环境条例.lean#L41) · [第 67 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 68 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 69 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 70 条 · 施行日](条文补录001.lean#L43) |
+| [鞍山市人民代表大会常务委员会讨论决定重大事项的规定](原文/鞍山市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612821c86b639a) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [3](鞍山市人民代表大会常务委员会讨论决定重大事项的规定.lean#L11) · [4](鞍山市人民代表大会常务委员会讨论决定重大事项的规定.lean#L32) · [第 5 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 6 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 8 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 9 条 · 可选申请及提议](条文补录3101.lean#L96) · [第 10 条 · 分项义务](条文补录301.lean#L35) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 13 条 · 可选行为记录](条文补录9901.lean#L12) · [第 14 条 · 义务和选项分句分别核对](条文补录10301.lean#L28) · [第 15 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 18 条 · 主体许可行为](条文补录901.lean#L38) · [19](鞍山市人民代表大会常务委员会讨论决定重大事项的规定.lean#L62) · [第 20 条 · 条件许可行为](条文补录901.lean#L51) · [第 21 条 · 可选参照与事项核对](条文补录8501.lean#L11) · [第 22 条 · 施行日](条文补录14202.lean#L28) |
+| [鞍山市优化营商环境条例](原文/鞍山市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d3627c0cc33f3) | 70 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L54) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 6 条 · 层级履行核对](条文补录4701.lean#L13) · [第 7 条 · 履行双限定核对](条文补录6201.lean#L10) · [第 8 条 · 义务和禁令分句分别核对](条文补录10301.lean#L44) · [第 9 条 · 机构身份与应办事项记录](条文补录14803.lean#L10) · [第 10 条 · 数量上限](条文补录101.lean#L72) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 12 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 13 条 · 及时办理](条文补录1201.lean#L13) · [第 14 条 · 并列三项任务](条文补录1101.lean#L13) · [第 15 条 · 并列两项任务](条文补录1101.lean#L26) · [第 16 条 · 分项禁止](条文补录301.lean#L71) · [第 17 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 18 条 · 并列两项任务](条文补录1101.lean#L39) · [第 19 条 · 主体许可行为](条文补录901.lean#L64) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 21 条 · 并列两项任务](条文补录1101.lean#L52) · [第 22 条 · 条件义务](条文补录401.lean#L54) · [第 23 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 24 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L160) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 27 条 · 两项禁止](条文补录601.lean#L27) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 29 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 30 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 31 条 · 阶段义务](条文补录501.lean#L54) · [第 32 条 · 并列行为核对](条文补录2301.lean#L12) · [第 33 条 · 期限余量](数值规则.lean#L29) · [第 34 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 35 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 36 条 · 条件义务](条文补录401.lean#L67) · [第 37 条 · 结合特定情况办理](条文补录1801.lean#L38) · [第 38 条 · 日数余量](条文补录001.lean#L27) · [第 39 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 40 条 · 分句条件义务](条文补录601.lean#L40) · [第 41 条 · 阶段义务](条文补录501.lean#L67) · [第 42 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 43 条 · 义务](行为规范001.lean#L164) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L25) · [第 45 条 · 分项禁止](条文补录301.lean#L89) · [第 46 条 · 按项核对可选方式](条文补录9301.lean#L63) · [第 47 条 · 加强工作](条文补录1701.lean#L12) · [第 48 条 · 义务](行为规范001.lean#L168) · [第 49 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 50 条 · 义务](行为规范001.lean#L172) · [第 51 条 · 并列两项任务](条文补录1101.lean#L65) · [第 52 条 · 阶段禁止](条文补录501.lean#L80) · [第 53 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 54 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 55 条 · 加强工作](条文补录1701.lean#L25) · [第 56 条 · 义务](行为规范001.lean#L176) · [第 57 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 58 条 · 并列三项任务](条文补录1101.lean#L78) · [第 59 条 · 义务](行为规范001.lean#L180) · [第 60 条 · 义务](行为规范001.lean#L184) · [第 61 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 62 条 · 加强工作](条文补录1701.lean#L38) · [第 63 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 64 条 · 触发事实下的可选路径记录](条文补录14204.lean#L13) · [65](鞍山市优化营商环境条例.lean#L11) · [66](鞍山市优化营商环境条例.lean#L41) · [第 67 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 68 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 69 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 70 条 · 施行日](条文补录001.lean#L43) |
 | [鞍山市住房公积金管理条例](原文/鞍山市住房公积金管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8cad0fa12b0) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L120) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [4](鞍山市住房公积金管理条例.lean#L11) · [第 6 条 · 比例下限](条文补录101.lean#L85) · [第 7 条 · 分项义务](条文补录301.lean#L136) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 9 条 · 主体权利行使](条文补录901.lean#L77) · [第 10 条 · 义务](行为规范001.lean#L191) · [第 11 条 · 日数余量](条文补录001.lean#L56) · [第 12 条 · 日数余量](条文补录001.lean#L69) · [第 13 条 · 日数余量](条文补录001.lean#L82) · [第 14 条 · 日数余量](条文补录001.lean#L95) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 17 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L13) · [第 21 条 · 日数余量](条文补录001.lean#L109) · [第 22 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 23 条 · 及时办理](条文补录1201.lean#L26) · [第 24 条 · 期限余量](数值规则.lean#L43) · [第 25 条 · 择一事由和适用性核对](条文补录7901.lean#L28) · [第 26 条 · 日数余量](条文补录001.lean#L123) · [第 27 条 · 日数余量](条文补录001.lean#L136) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 29 条 · 并列行动分别核对](条文补录6001.lean#L70) · [第 30 条 · 可选办理方式](条文补录3101.lean#L110) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 32 条 · 会同分工核对](条文补录4401.lean#L12) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 34 条 · 逐年办理](条文补录1201.lean#L39) · [第 35 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 36 条 · 义务](行为规范001.lean#L195) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 38 条 · 罚款区间](条文补录001.lean#L150) · [第 39 条 · 罚款区间](条文补录001.lean#L163) · [第 41 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 42 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 43 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 44 条 · 追责前提及认定核对](条文补录13701.lean#L11) · [第 45 条 · 施行日](条文补录14202.lean#L42) |
-| [鞍山市城乡规划条例](原文/鞍山市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdbf513ecd) | 60 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 制定编制主体](条文补录2201.lean#L38) · [第 6 条 · 层级履行核对](条文补录4701.lean#L73) · [第 8 条 · 各级职责](条文补录701.lean#L27) · [第 9 条 · 规划方案核对](条文补录1401.lean#L26) · [第 10 条 · 清单义务适用](条文补录2001.lean#L13) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 12 条 · 组织实施主体](条文补录2201.lean#L51) · [第 13 条 · 日数余量](条文补录001.lean#L332) · [第 14 条 · 条件义务](条文补录401.lean#L184) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 16 条 · 义务](行为规范001.lean#L228) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 18 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 19 条 · 清单义务适用](条文补录2001.lean#L27) · [第 20 条 · 标准规范核对](条文补录1401.lean#L39) · [第 21 条 · 并列行为核对](条文补录2301.lean#L68) · [第 22 条 · 规定要求核对](条文补录1401.lean#L52) · [第 23 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 24 条 · 任一情形](条文补录001.lean#L347) · [第 25 条 · 日数余量](条文补录001.lean#L369) · [第 26 条 · 规划方案核对](条文补录1401.lean#L65) · [第 27 条 · 事前履责分支核对](条文补录3701.lean#L68) · [第 28 条 · 义务](行为规范001.lean#L232) · [第 29 条 · 遵照依据核对](条文补录14801.lean#L12) · [第 30 条 · 工作日数余量](条文补录001.lean#L383) · [第 31 条 · 数量下限](条文补录101.lean#L118) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 33 条 · 工作日数余量](条文补录001.lean#L400) · [第 34 条 · 日数余量](条文补录001.lean#L422) · [第 35 条 · 依规办理核对](条文补录3801.lean#L26) · [第 37 条 · 条件义务](条文补录401.lean#L197) · [第 38 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 39 条 · 日数余量](条文补录001.lean#L437) · [第 40 条 · 工作日数余量](条文补录001.lean#L450) · [第 41 条 · 日数余量](条文补录001.lean#L466) · [42](鞍山市城乡规划条例.lean#L11) · [第 43 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 44 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 45 条 · 义务](行为规范001.lean#L236) · [第 46 条 · 层级履行核对](条文补录4701.lean#L88) · [第 47 条 · 义务与禁止](条文补录601.lean#L131) · [第 48 条 · 义务与禁止](条文补录601.lean#L144) · [第 49 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 51 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 53 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L47) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 55 条 · 期限余量](数值规则.lean#L96) · [第 56 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 57 条 · 责令事项及前提核对](条文补录14201.lean#L11) · [第 58 条 · 条件义务](条文补录401.lean#L210) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 60 条 · 施行日](条文补录14202.lean#L70) |
+| [鞍山市城乡规划条例](原文/鞍山市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdbf513ecd) | 60 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L56) · [第 5 条 · 制定编制主体](条文补录2201.lean#L38) · [第 6 条 · 层级履行核对](条文补录4701.lean#L73) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 8 条 · 各级职责](条文补录701.lean#L27) · [第 9 条 · 规划方案核对](条文补录1401.lean#L26) · [第 10 条 · 清单义务适用](条文补录2001.lean#L13) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 12 条 · 组织实施主体](条文补录2201.lean#L51) · [第 13 条 · 日数余量](条文补录001.lean#L332) · [第 14 条 · 条件义务](条文补录401.lean#L184) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 16 条 · 义务](行为规范001.lean#L228) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 18 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 19 条 · 清单义务适用](条文补录2001.lean#L27) · [第 20 条 · 标准规范核对](条文补录1401.lean#L39) · [第 21 条 · 并列行为核对](条文补录2301.lean#L68) · [第 22 条 · 规定要求核对](条文补录1401.lean#L52) · [第 23 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 24 条 · 任一情形](条文补录001.lean#L347) · [第 25 条 · 日数余量](条文补录001.lean#L369) · [第 26 条 · 规划方案核对](条文补录1401.lean#L65) · [第 27 条 · 事前履责分支核对](条文补录3701.lean#L68) · [第 28 条 · 义务](行为规范001.lean#L232) · [第 29 条 · 遵照依据核对](条文补录14801.lean#L12) · [第 30 条 · 工作日数余量](条文补录001.lean#L383) · [第 31 条 · 数量下限](条文补录101.lean#L118) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 33 条 · 工作日数余量](条文补录001.lean#L400) · [第 34 条 · 日数余量](条文补录001.lean#L422) · [第 35 条 · 依规办理核对](条文补录3801.lean#L26) · [第 37 条 · 条件义务](条文补录401.lean#L197) · [第 38 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 39 条 · 日数余量](条文补录001.lean#L437) · [第 40 条 · 工作日数余量](条文补录001.lean#L450) · [第 41 条 · 日数余量](条文补录001.lean#L466) · [42](鞍山市城乡规划条例.lean#L11) · [第 43 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 44 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 45 条 · 义务](行为规范001.lean#L236) · [第 46 条 · 层级履行核对](条文补录4701.lean#L88) · [第 47 条 · 义务与禁止](条文补录601.lean#L131) · [第 48 条 · 义务与禁止](条文补录601.lean#L144) · [第 49 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 51 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 53 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L47) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 55 条 · 期限余量](数值规则.lean#L96) · [第 56 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 57 条 · 责令事项及前提核对](条文补录14201.lean#L11) · [第 58 条 · 条件义务](条文补录401.lean#L210) · [第 59 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 60 条 · 施行日](条文补录14202.lean#L70) |
 | [鞍山市城市供热条例](原文/鞍山市城市供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818fe2c50201900a50b5f40f43) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 地域和事项](条文补录301.lean#L217) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 两项措施逐项核对](条文补录15001.lean#L12) · [第 6 条 · 分句条件义务](条文补录601.lean#L170) · [第 7 条 · 条件禁止](条文补录401.lean#L223) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 9 条 · 条件义务](条文补录401.lean#L236) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 11 条 · 批准或同意等前提](条文补录501.lean#L119) · [12](鞍山市城市供热条例.lean#L11) · [第 13 条 · 阶段义务](条文补录501.lean#L132) · [第 14 条 · 禁止行为](条文补录001.lean#L486) · [第 15 条 · 日数余量](条文补录001.lean#L505) · [第 16 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 17 条 · 条件义务](条文补录401.lean#L249) · [第 18 条 · 数量下限](条文补录101.lean#L132) · [第 19 条 · 清单义务适用](条文补录2001.lean#L41) · [第 20 条 · 禁止行为](条文补录001.lean#L520) · [第 21 条 · 可选事项正反记录核对](条文补录9701.lean#L152) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 23 条 · 分项禁止](条文补录301.lean#L233) · [第 24 条 · 义务](行为规范001.lean#L243) · [第 25 条 · 组织实施主体](条文补录2201.lean#L64) · [第 26 条 · 可选委托记录](条文补录9901.lean#L69) · [第 27 条 · 条件义务](条文补录401.lean#L262) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 29 条 · 普遍禁止](条文补录701.lean#L40) · [第 31 条 · 触发事实下的义务记录](条文补录12301.lean#L30) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 33 条 · 义务](行为规范001.lean#L247) · [第 34 条 · 列举情形之一](条文补录301.lean#L255) · [第 35 条 · 日数余量](条文补录001.lean#L539) · [第 36 条 · 法律法规转致](条文补录1001.lean#L65) · [第 37 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L80) · [第 38 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 39 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 40 条 · 限期指令核对](条文补录2601.lean#L12) · [第 42 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 43 条 · 施行日](条文补录001.lean#L552) |
-| [鞍山市城市市容和环境卫生管理条例](原文/鞍山市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8c64af41285) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 8 条 · 必经手续要求](条文补录3501.lean#L13) · [第 9 条 · 禁止](行为规范001.lean#L254) · [第 10 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 11 条 · 及时办理](条文补录1201.lean#L104) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L78) · [13](鞍山市城市市容和环境卫生管理条例.lean#L11) · [第 14 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 17 条 · 事前手续条件分支](条文补录3501.lean#L27) · [第 19 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 21 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 23 条 · 逐项履行和适用性核对](条文补录7901.lean#L51) · [第 24 条 · 并列行为核对](条文补录2301.lean#L82) · [27](鞍山市城市市容和环境卫生管理条例.lean#L28) · [第 28 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 29 条 · 数量下限](条文补录101.lean#L145) · [第 30 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 31 条 · 办理管理主体](条文补录2201.lean#L77) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 35 条 · 禁止](行为规范001.lean#L258) · [第 36 条 · 任一情形](条文补录001.lean#L565) · [第 37 条 · 任一情形](条文补录001.lean#L584) · [第 38 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 42 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 44 条 · 同版引款前件](条文补录10201.lean#L12) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 48 条 · 施行日](条文补录14202.lean#L84) |
-| [鞍山市城市房产管理条例](原文/鞍山市城市房产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa61f03b2a) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 规定要求核对](条文补录1401.lean#L91) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 6 条 · 并列两项任务](条文补录1101.lean#L104) · [第 7 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 9 条 · 及时办理](条文补录1201.lean#L117) · [第 10 条 · 条件义务](条文补录401.lean#L275) · [第 11 条 · 可选申请及提议](条文补录3101.lean#L166) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 13 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 14 条 · 普遍禁止](条文补录701.lean#L53) · [第 15 条 · 任一情形](条文补录001.lean#L602) · [16](鞍山市城市房产管理条例.lean#L11) · [第 19 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [21](鞍山市城市房产管理条例.lean#L30) · [第 22 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 24 条 · 赔偿和致损归属核对](条文补录13701.lean#L47) · [第 25 条 · 赔偿和致损归属核对](条文补录13701.lean#L65) · [第 26 条 · 登记备案要求](条文补录2401.lean#L11) · [第 27 条 · 义务](行为规范001.lean#L265) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 29 条 · 主体许可行为](条文补录901.lean#L129) · [第 30 条 · 条件禁令分支核对](条文补录3701.lean#L96) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 32 条 · 罚款区间](数值规则.lean#L109) · [第 33 条 · 同版引条前件](条文补录10201.lean#L30) · [第 34 条 · 罚款区间](条文补录001.lean#L624) · [第 35 条 · 罚款区间](条文补录001.lean#L637) · [第 36 条 · 罚款上限](条文补录101.lean#L158) · [第 37 条 · 追责前提及认定核对](条文补录13701.lean#L83) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 40 条 · 罚款区间](条文补录001.lean#L651) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 43 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 45 条 · 施行日](条文补录14202.lean#L101) |
-| [鞍山市城镇燃气管理条例](原文/鞍山市城镇燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2ae250179caf1c98c11b0) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 3 条 · 加强工作](条文补录1701.lean#L90) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 5 条 · 并列义务](条文补录401.lean#L314) · [第 6 条 · 并列原则核对](条文补录1401.lean#L104) · [第 7 条 · 加强工作](条文补录1701.lean#L103) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 9 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 10 条 · 依规办理核对](条文补录3801.lean#L68) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 12 条 · 规定要求核对](条文补录1401.lean#L117) · [第 13 条 · 期限余量](数值规则.lean#L122) · [第 14 条 · 明示办理依据核对](条文补录6301.lean#L10) · [15](鞍山市城镇燃气管理条例.lean#L11) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 17 条 · 义务](行为规范001.lean#L291) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 20 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 21 条 · 条件义务](条文补录401.lean#L327) · [第 22 条 · 义务](行为规范001.lean#L295) · [第 23 条 · 义务](行为规范001.lean#L299) · [第 24 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 25 条 · 义务](行为规范001.lean#L303) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 27 条 · 提前量](条文补录101.lean#L209) · [第 28 条 · 义务](行为规范001.lean#L307) · [第 29 条 · 逐项履行和适用性核对](条文补录7901.lean#L84) · [第 30 条 · 义务](行为规范001.lean#L311) · [第 31 条 · 并列两项任务](条文补录1101.lean#L117) · [第 32 条 · 分项义务](条文补录301.lean#L298) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 34 条 · 条件义务](条文补录401.lean#L340) · [第 35 条 · 工作日数余量](条文补录001.lean#L693) · [第 36 条 · 义务](行为规范001.lean#L315) · [第 37 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 39 条 · 条件义务](条文补录401.lean#L353) · [第 40 条 · 阶段义务](条文补录501.lean#L171) · [第 41 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 42 条 · 分项义务](条文补录301.lean#L318) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 44 条 · 义务](行为规范001.lean#L319) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 46 条 · 义务](行为规范001.lean#L323) · [第 47 条 · 两项禁止](条文补录601.lean#L248) · [第 48 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 49 条 · 条件义务](条文补录401.lean#L366) · [第 50 条 · 制定文件](条文补录1601.lean#L155) · [第 51 条 · 义务](行为规范001.lean#L327) · [第 52 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 53 条 · 立即办理](条文补录1201.lean#L156) · [第 55 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 56 条 · 罚款区间](条文补录001.lean#L707) · [第 57 条 · 罚款上限](条文补录101.lean#L222) · [第 58 条 · 法律法规转致](条文补录1001.lean#L143) · [第 60 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 61 条 · 施行日](条文补录14202.lean#L115) |
-| [鞍山市大气污染防治条例](原文/鞍山市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a613018114312cf417a8) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L337) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 义务](行为规范001.lean#L38) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 8 条 · 条件禁止](条文补录401.lean#L431) · [第 9 条 · 标准规范核对](条文补录1401.lean#L130) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 11 条 · 层级履行核对](条文补录4701.lean#L118) · [第 12 条 · 义务](行为规范001.lean#L42) · [第 13 条 · 逐年办理](条文补录1201.lean#L195) · [第 14 条 · 义务](行为规范001.lean#L46) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 16 条 · 社会公开](条文补录1201.lean#L208) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 18 条 · 义务](行为规范001.lean#L50) · [第 19 条 · 义务](行为规范001.lean#L54) · [第 20 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L114) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 25 条 · 提前量](条文补录101.lean#L250) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 27 条 · 主体许可行为](条文补录901.lean#L168) · [第 29 条 · 标准规范核对](条文补录1401.lean#L143) · [第 30 条 · 层级履行核对](条文补录4701.lean#L133) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 33 条 · 及时办理](条文补录1201.lean#L221) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 35 条 · 层级履行核对](条文补录4701.lean#L148) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 37 条 · 义务](行为规范001.lean#L58) · [第 38 条 · 并列义务](条文补录401.lean#L444) · [39](鞍山市大气污染防治条例.lean#L11) · [第 41 条 · 施行日](条文补录14202.lean#L129) |
-| [鞍山市扬尘污染防治条例](原文/鞍山市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a0c2bb0fbc1759) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L353) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 5 条 · 层级职责核对](条文补录4701.lean#L178) · [第 6 条 · 指定主体实际经办的核对](条文补录14206.lean#L10) · [第 7 条 · 公示公开要求](条文补录2401.lean#L24) · [第 8 条 · 义务](行为规范001.lean#L353) · [第 9 条 · 义务](行为规范001.lean#L357) · [第 10 条 · 义务](行为规范001.lean#L361) · [第 11 条 · 并列公开核对](条文补录2301.lean#L124) · [第 12 条 · 条件禁令分支核对](条文补录3701.lean#L124) · [第 13 条 · 义务](行为规范001.lean#L365) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 15 条 · 义务](行为规范001.lean#L369) · [第 16 条 · 分项义务](条文补录301.lean#L369) · [第 17 条 · 分项义务](条文补录301.lean#L389) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L160) · [第 20 条 · 阶段义务](条文补录501.lean#L262) · [第 21 条 · 数量下限](条文补录101.lean#L262) · [22](鞍山市扬尘污染防治条例.lean#L11) · [第 23 条 · 清单义务适用](条文补录2001.lean#L69) · [第 24 条 · 清单义务适用](条文补录2001.lean#L83) · [第 25 条 · 分句条件义务](条文补录601.lean#L313) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 28 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L131) · [第 29 条 · 清单义务适用](条文补录2001.lean#L97) · [第 30 条 · 罚款区间](条文补录001.lean#L809) · [第 31 条 · 罚款区间](条文补录001.lean#L823) · [第 32 条 · 罚款区间](条文补录001.lean#L836) · [第 33 条 · 罚款区间](条文补录001.lean#L849) · [第 34 条 · 罚款区间](条文补录001.lean#L863) · [第 35 条 · 限期指令核对](条文补录2601.lean#L40) · [第 36 条 · 罚款区间](条文补录001.lean#L876) · [第 37 条 · 限期指令核对](条文补录2601.lean#L54) · [第 38 条 · 罚款区间](数值规则.lean#L151) · [第 39 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 40 条 · 列举情形择一核对](条文补录4201.lean#L81) · [第 41 条 · 法律法规转致](条文补录1001.lean#L169) · [第 43 条 · 施行日](条文补录14202.lean#L143) |
-| [鞍山市政务服务便民热线条例](原文/鞍山市政务服务便民热线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bab0bdc350fe8) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 4 条 · 层级职责核对](条文补录4701.lean#L193) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 7 条 · 加强工作](条文补录1701.lean#L129) · [第 8 条 · 明示途径核对](条文补录2701.lean#L51) · [第 9 条 · 适用语境与选择办理](条文补录13801.lean#L96) · [第 10 条 · 如实提供](条文补录1201.lean#L286) · [第 11 条 · 条件义务](条文补录401.lean#L457) · [13](鞍山市政务服务便民热线条例.lean#L11) · [第 14 条 · 分句条件义务](条文补录601.lean#L339) · [第 16 条 · 清单义务适用](条文补录2001.lean#L111) · [第 17 条 · 数量上限](条文补录101.lean#L283) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 19 条 · 义务](行为规范001.lean#L387) · [第 20 条 · 任一情形](条文补录001.lean#L907) · [第 21 条 · 义务](行为规范001.lean#L391) · [第 22 条 · 与字限定与同案行为核对](条文补录8101.lean#L101) · [第 23 条 · 义务](行为规范001.lean#L395) · [第 24 条 · 义务](行为规范001.lean#L399) · [第 25 条 · 义务](行为规范001.lean#L403) · [第 26 条 · 义务](行为规范001.lean#L407) · [第 27 条 · 义务](行为规范001.lean#L411) · [第 28 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 30 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 31 条 · 任一情形](条文补录001.lean#L925) · [第 32 条 · 施行日](条文补录14202.lean#L171) |
-| [鞍山市物业管理条例](原文/鞍山市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8bb4d9c1212) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 3 条 · 并列原则核对](条文补录1401.lean#L156) · [第 4 条 · 并列依据核对](条文补录2301.lean#L152) · [第 5 条 · 并列三项任务](条文补录1101.lean#L156) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L147) · [第 8 条 · 清单义务适用](条文补录2001.lean#L125) · [第 9 条 · 鼓励事项](条文补录1501.lean#L236) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 11 条 · 义务](行为规范001.lean#L444) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 13 条 · 逐项权利核对](条文补录4301.lean#L28) · [第 14 条 · 清单义务适用](条文补录2001.lean#L139) · [第 15 条 · 日数余量](条文补录001.lean#L970) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L175) · [第 17 条 · 按项核对审议与决定事项](条文补录9301.lean#L216) · [第 18 条 · 数量上限](条文补录101.lean#L321) · [第 19 条 · 分项禁止](条文补录301.lean#L663) · [第 20 条 · 期限余量](数值规则.lean#L193) · [第 21 条 · 数量下限](条文补录101.lean#L344) · [第 22 条 · 列举情形之一](条文补录301.lean#L684) · [第 23 条 · 列举情形择一核对](条文补录4201.lean#L137) · [第 24 条 · 日数余量](条文补录001.lean#L987) · [第 25 条 · 日数余量](条文补录001.lean#L1003) · [第 26 条 · 制定编制主体](条文补录2201.lean#L129) · [第 27 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 28 条 · 条件禁止](条文补录401.lean#L522) · [第 29 条 · 鼓励事项](条文补录1501.lean#L250) · [第 30 条 · 条件许可行为](条文补录901.lean#L181) · [第 32 条 · 数量下限](条文补录101.lean#L364) · [第 33 条 · 分项禁止](条文补录301.lean#L704) · [第 34 条 · 阶段禁止](条文补录501.lean#L275) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 36 条 · 数量上限](条文补录101.lean#L387) · [37](鞍山市物业管理条例.lean#L11) · [第 38 条 · 分项禁止](条文补录301.lean#L731) · [第 39 条 · 义务](行为规范001.lean#L448) · [第 40 条 · 义务](行为规范001.lean#L452) · [第 41 条 · 制定编制主体](条文补录2201.lean#L142) · [第 42 条 · 并列行为核对](条文补录2301.lean#L166) · [第 43 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 44 条 · 并列两项任务](条文补录1101.lean#L169) · [第 45 条 · 鼓励事项](条文补录1501.lean#L264) · [第 46 条 · 并列三项任务](条文补录1101.lean#L182) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L208) · [48](鞍山市物业管理条例.lean#L29) · [第 49 条 · 限期指令核对](条文补录2601.lean#L68) · [第 52 条 · 参照依据与可比性记录](条文补录14205.lean#L10) |
+| [鞍山市城市市容和环境卫生管理条例](原文/鞍山市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8c64af41285) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 6 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 8 条 · 必经手续要求](条文补录3501.lean#L13) · [第 9 条 · 禁止](行为规范001.lean#L254) · [第 10 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 11 条 · 及时办理](条文补录1201.lean#L104) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L78) · [13](鞍山市城市市容和环境卫生管理条例.lean#L11) · [第 14 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 17 条 · 事前手续条件分支](条文补录3501.lean#L27) · [第 19 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 21 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 23 条 · 逐项履行和适用性核对](条文补录7901.lean#L51) · [第 24 条 · 并列行为核对](条文补录2301.lean#L82) · [第 25 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L28) · [27](鞍山市城市市容和环境卫生管理条例.lean#L28) · [第 28 条 · 按项核对办理规定](条文补录9301.lean#L131) · [第 29 条 · 数量下限](条文补录101.lean#L145) · [第 30 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 31 条 · 办理管理主体](条文补录2201.lean#L77) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 35 条 · 禁止](行为规范001.lean#L258) · [第 36 条 · 任一情形](条文补录001.lean#L565) · [第 37 条 · 任一情形](条文补录001.lean#L584) · [第 38 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 42 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 44 条 · 同版引款前件](条文补录10201.lean#L12) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 48 条 · 施行日](条文补录14202.lean#L84) |
+| [鞍山市城市房产管理条例](原文/鞍山市城市房产管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fa61f03b2a) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 3 条 · 规定要求核对](条文补录1401.lean#L91) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 6 条 · 并列两项任务](条文补录1101.lean#L104) · [第 7 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 9 条 · 及时办理](条文补录1201.lean#L117) · [第 10 条 · 条件义务](条文补录401.lean#L275) · [第 11 条 · 可选申请及提议](条文补录3101.lean#L166) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 13 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 14 条 · 普遍禁止](条文补录701.lean#L53) · [第 15 条 · 任一情形](条文补录001.lean#L602) · [16](鞍山市城市房产管理条例.lean#L11) · [第 18 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L45) · [第 19 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [21](鞍山市城市房产管理条例.lean#L30) · [第 22 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 24 条 · 赔偿和致损归属核对](条文补录13701.lean#L47) · [第 25 条 · 赔偿和致损归属核对](条文补录13701.lean#L65) · [第 26 条 · 登记备案要求](条文补录2401.lean#L11) · [第 27 条 · 义务](行为规范001.lean#L265) · [第 28 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 29 条 · 主体许可行为](条文补录901.lean#L129) · [第 30 条 · 条件禁令分支核对](条文补录3701.lean#L96) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 32 条 · 罚款区间](数值规则.lean#L109) · [第 33 条 · 同版引条前件](条文补录10201.lean#L30) · [第 34 条 · 罚款区间](条文补录001.lean#L624) · [第 35 条 · 罚款区间](条文补录001.lean#L637) · [第 36 条 · 罚款上限](条文补录101.lean#L158) · [第 37 条 · 追责前提及认定核对](条文补录13701.lean#L83) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 40 条 · 罚款区间](条文补录001.lean#L651) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 43 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 45 条 · 施行日](条文补录14202.lean#L101) |
+| [鞍山市城镇燃气管理条例](原文/鞍山市城镇燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179b2ae250179caf1c98c11b0) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 3 条 · 加强工作](条文补录1701.lean#L90) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 5 条 · 并列义务](条文补录401.lean#L314) · [第 6 条 · 并列原则核对](条文补录1401.lean#L104) · [第 7 条 · 加强工作](条文补录1701.lean#L103) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 9 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 10 条 · 依规办理核对](条文补录3801.lean#L68) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 12 条 · 规定要求核对](条文补录1401.lean#L117) · [第 13 条 · 期限余量](数值规则.lean#L122) · [第 14 条 · 明示办理依据核对](条文补录6301.lean#L10) · [15](鞍山市城镇燃气管理条例.lean#L11) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 17 条 · 义务](行为规范001.lean#L291) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 20 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 21 条 · 条件义务](条文补录401.lean#L327) · [第 22 条 · 义务](行为规范001.lean#L295) · [第 23 条 · 义务](行为规范001.lean#L299) · [第 24 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 25 条 · 义务](行为规范001.lean#L303) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 27 条 · 提前量](条文补录101.lean#L209) · [第 28 条 · 义务](行为规范001.lean#L307) · [第 29 条 · 逐项履行和适用性核对](条文补录7901.lean#L84) · [第 30 条 · 义务](行为规范001.lean#L311) · [第 31 条 · 并列两项任务](条文补录1101.lean#L117) · [第 32 条 · 分项义务](条文补录301.lean#L298) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 34 条 · 条件义务](条文补录401.lean#L340) · [第 35 条 · 工作日数余量](条文补录001.lean#L693) · [第 36 条 · 义务](行为规范001.lean#L315) · [第 37 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 39 条 · 条件义务](条文补录401.lean#L353) · [第 40 条 · 阶段义务](条文补录501.lean#L171) · [第 41 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 42 条 · 分项义务](条文补录301.lean#L318) · [第 43 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 44 条 · 义务](行为规范001.lean#L319) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 46 条 · 义务](行为规范001.lean#L323) · [第 47 条 · 两项禁止](条文补录601.lean#L248) · [第 48 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 49 条 · 条件义务](条文补录401.lean#L366) · [第 50 条 · 制定文件](条文补录1601.lean#L155) · [第 51 条 · 义务](行为规范001.lean#L327) · [第 52 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 53 条 · 立即办理](条文补录1201.lean#L156) · [第 55 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 56 条 · 罚款区间](条文补录001.lean#L707) · [第 57 条 · 罚款上限](条文补录101.lean#L222) · [第 58 条 · 法律法规转致](条文补录1001.lean#L143) · [第 59 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 60 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 61 条 · 施行日](条文补录14202.lean#L115) |
+| [鞍山市大气污染防治条例](原文/鞍山市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a613018114312cf417a8) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L337) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 义务](行为规范001.lean#L38) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 8 条 · 条件禁止](条文补录401.lean#L431) · [第 9 条 · 标准规范核对](条文补录1401.lean#L130) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 11 条 · 层级履行核对](条文补录4701.lean#L118) · [第 12 条 · 义务](行为规范001.lean#L42) · [第 13 条 · 逐年办理](条文补录1201.lean#L195) · [第 14 条 · 义务](行为规范001.lean#L46) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 16 条 · 社会公开](条文补录1201.lean#L208) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 18 条 · 义务](行为规范001.lean#L50) · [第 19 条 · 义务](行为规范001.lean#L54) · [第 20 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L114) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 24 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 25 条 · 提前量](条文补录101.lean#L250) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 27 条 · 主体许可行为](条文补录901.lean#L168) · [第 29 条 · 标准规范核对](条文补录1401.lean#L143) · [第 30 条 · 层级履行核对](条文补录4701.lean#L133) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 33 条 · 及时办理](条文补录1201.lean#L221) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 35 条 · 层级履行核对](条文补录4701.lean#L148) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 37 条 · 义务](行为规范001.lean#L58) · [第 38 条 · 并列义务](条文补录401.lean#L444) · [39](鞍山市大气污染防治条例.lean#L11) · [第 41 条 · 施行日](条文补录14202.lean#L129) |
+| [鞍山市扬尘污染防治条例](原文/鞍山市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a0c2bb0fbc1759) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L353) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 5 条 · 层级职责核对](条文补录4701.lean#L178) · [第 6 条 · 指定主体实际经办的核对](条文补录14206.lean#L10) · [第 7 条 · 公示公开要求](条文补录2401.lean#L24) · [第 8 条 · 义务](行为规范001.lean#L353) · [第 9 条 · 义务](行为规范001.lean#L357) · [第 10 条 · 义务](行为规范001.lean#L361) · [第 11 条 · 并列公开核对](条文补录2301.lean#L124) · [第 12 条 · 条件禁令分支核对](条文补录3701.lean#L124) · [第 13 条 · 义务](行为规范001.lean#L365) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 15 条 · 义务](行为规范001.lean#L369) · [第 16 条 · 分项义务](条文补录301.lean#L369) · [第 17 条 · 分项义务](条文补录301.lean#L389) · [第 18 条 · 纳入或列入事项](条文补录1601.lean#L246) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L160) · [第 20 条 · 阶段义务](条文补录501.lean#L262) · [第 21 条 · 数量下限](条文补录101.lean#L262) · [22](鞍山市扬尘污染防治条例.lean#L11) · [第 23 条 · 清单义务适用](条文补录2001.lean#L69) · [第 24 条 · 清单义务适用](条文补录2001.lean#L83) · [第 25 条 · 分句条件义务](条文补录601.lean#L313) · [第 26 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L326) · [第 28 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L131) · [第 29 条 · 清单义务适用](条文补录2001.lean#L97) · [第 30 条 · 罚款区间](条文补录001.lean#L809) · [第 31 条 · 罚款区间](条文补录001.lean#L823) · [第 32 条 · 罚款区间](条文补录001.lean#L836) · [第 33 条 · 罚款区间](条文补录001.lean#L849) · [第 34 条 · 罚款区间](条文补录001.lean#L863) · [第 35 条 · 限期指令核对](条文补录2601.lean#L40) · [第 36 条 · 罚款区间](条文补录001.lean#L876) · [第 37 条 · 限期指令核对](条文补录2601.lean#L54) · [第 38 条 · 罚款区间](数值规则.lean#L151) · [第 39 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 40 条 · 列举情形择一核对](条文补录4201.lean#L81) · [第 41 条 · 法律法规转致](条文补录1001.lean#L169) · [第 43 条 · 施行日](条文补录14202.lean#L143) |
+| [鞍山市政务服务便民热线条例](原文/鞍山市政务服务便民热线条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019bab0bdc350fe8) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 4 条 · 层级职责核对](条文补录4701.lean#L193) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 7 条 · 加强工作](条文补录1701.lean#L129) · [第 8 条 · 明示途径核对](条文补录2701.lean#L51) · [第 9 条 · 适用语境与选择办理](条文补录13801.lean#L96) · [第 10 条 · 如实提供](条文补录1201.lean#L286) · [第 11 条 · 条件义务](条文补录401.lean#L457) · [13](鞍山市政务服务便民热线条例.lean#L11) · [第 14 条 · 分句条件义务](条文补录601.lean#L339) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 16 条 · 清单义务适用](条文补录2001.lean#L111) · [第 17 条 · 数量上限](条文补录101.lean#L283) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L259) · [第 19 条 · 义务](行为规范001.lean#L387) · [第 20 条 · 任一情形](条文补录001.lean#L907) · [第 21 条 · 义务](行为规范001.lean#L391) · [第 22 条 · 与字限定与同案行为核对](条文补录8101.lean#L101) · [第 23 条 · 义务](行为规范001.lean#L395) · [第 24 条 · 义务](行为规范001.lean#L399) · [第 25 条 · 义务](行为规范001.lean#L403) · [第 26 条 · 义务](行为规范001.lean#L407) · [第 27 条 · 义务](行为规范001.lean#L411) · [第 28 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 30 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 31 条 · 任一情形](条文补录001.lean#L925) · [第 32 条 · 施行日](条文补录14202.lean#L171) |
+| [鞍山市水土保持条例](原文/鞍山市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8d1762012fd) | 29 | [1](鞍山市水土保持条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L110) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 义务](行为规范001.lean#L80) · [第 5 条 · 义务](行为规范001.lean#L84) · [第 6 条 · 办理管理主体](条文补录2201.lean#L116) · [第 7 条 · 职责分工事项](条文补录801.lean#L236) · [8](鞍山市水土保持条例.lean#L24) · [第 9 条 · 义务](行为规范001.lean#L88) · [第 10 条 · 条件义务](条文补录401.lean#L509) · [第 11 条 · 义务](行为规范001.lean#L92) · [12](鞍山市水土保持条例.lean#L45) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 14 条 · 数量上限](条文补录101.lean#L308) · [第 15 条 · 分项义务](条文补录301.lean#L645) · [第 16 条 · 并列行为核对](条文补录2301.lean#L138) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 18 条 · 义务](行为规范001.lean#L96) · [第 19 条 · 义务](行为规范001.lean#L100) · [20](鞍山市水土保持条例.lean#L66) · [第 21 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 22 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 23 条 · 义务](行为规范001.lean#L104) · [第 24 条 · 开展活动](条文补录1701.lean#L194) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [26](鞍山市水土保持条例.lean#L79) · [第 27 条 · 列举行为择一核对](条文补录4201.lean#L123) · [第 28 条 · 列举行为行政处分核对](条文补录3401.lean#L40) · [29](鞍山市水土保持条例.lean#L99) |
+| [鞍山市物业管理条例](原文/鞍山市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8bb4d9c1212) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 3 条 · 并列原则核对](条文补录1401.lean#L156) · [第 4 条 · 并列依据核对](条文补录2301.lean#L152) · [第 5 条 · 并列三项任务](条文补录1101.lean#L156) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L147) · [第 8 条 · 清单义务适用](条文补录2001.lean#L125) · [第 9 条 · 鼓励事项](条文补录1501.lean#L236) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 11 条 · 义务](行为规范001.lean#L444) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 13 条 · 逐项权利核对](条文补录4301.lean#L28) · [第 14 条 · 清单义务适用](条文补录2001.lean#L139) · [第 15 条 · 日数余量](条文补录001.lean#L970) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L175) · [第 17 条 · 按项核对审议与决定事项](条文补录9301.lean#L216) · [第 18 条 · 数量上限](条文补录101.lean#L321) · [第 19 条 · 分项禁止](条文补录301.lean#L663) · [第 20 条 · 期限余量](数值规则.lean#L193) · [第 21 条 · 数量下限](条文补录101.lean#L344) · [第 22 条 · 列举情形之一](条文补录301.lean#L684) · [第 23 条 · 列举情形择一核对](条文补录4201.lean#L137) · [第 24 条 · 日数余量](条文补录001.lean#L987) · [第 25 条 · 日数余量](条文补录001.lean#L1003) · [第 26 条 · 制定编制主体](条文补录2201.lean#L129) · [第 27 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 28 条 · 条件禁止](条文补录401.lean#L522) · [第 29 条 · 鼓励事项](条文补录1501.lean#L250) · [第 30 条 · 条件许可行为](条文补录901.lean#L181) · [第 31 条 · 按引导语核对前两项义务](条文补录16301.lean#L147) · [第 32 条 · 数量下限](条文补录101.lean#L364) · [第 33 条 · 分项禁止](条文补录301.lean#L704) · [第 34 条 · 阶段禁止](条文补录501.lean#L275) · [第 35 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 36 条 · 数量上限](条文补录101.lean#L387) · [37](鞍山市物业管理条例.lean#L11) · [第 38 条 · 分项禁止](条文补录301.lean#L731) · [第 39 条 · 义务](行为规范001.lean#L448) · [第 40 条 · 义务](行为规范001.lean#L452) · [第 41 条 · 制定编制主体](条文补录2201.lean#L142) · [第 42 条 · 并列行为核对](条文补录2301.lean#L166) · [第 43 条 · 建立或设立事项](条文补录1601.lean#L324) · [第 44 条 · 并列两项任务](条文补录1101.lean#L169) · [第 45 条 · 鼓励事项](条文补录1501.lean#L264) · [第 46 条 · 并列三项任务](条文补录1101.lean#L182) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L208) · [48](鞍山市物业管理条例.lean#L29) · [第 49 条 · 限期指令核对](条文补录2601.lean#L68) · [第 52 条 · 参照依据与可比性记录](条文补录14205.lean#L10) |
 | [鞍山市矿山地质环境治理恢复条例](原文/鞍山市矿山地质环境治理恢复条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171e912a73a1750) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 3 条 · 地域和事项](条文补录301.lean#L826) · [4](鞍山市矿山地质环境治理恢复条例.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L513) · [第 7 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 9 条 · 加强工作](条文补录1701.lean#L220) · [10](鞍山市矿山地质环境治理恢复条例.lean#L27) · [第 11 条 · 规划方案核对](条文补录1401.lean#L182) · [第 12 条 · 完整前件与指定办理分支](条文补录13201.lean#L28) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L417) · [第 14 条 · 义务](行为规范001.lean#L517) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L233) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 18 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 19 条 · 纳入或列入事项](条文补录1601.lean#L389) · [第 20 条 · 条件许可行为](条文补录901.lean#L194) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 24 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 25 条 · 报告报送要求](条文补录2401.lean#L50) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 27 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 29 条 · 罚款上限](条文补录101.lean#L400) · [第 30 条 · 限期指令核对](条文补录2601.lean#L82) · [第 31 条 · 罚款上限](条文补录101.lean#L411) · [第 32 条 · 罚款区间](数值规则.lean#L235) · [第 33 条 · 施行日](条文补录14202.lean#L213) |
-| [鞍山玉佛山风景名胜区条例](原文/鞍山玉佛山风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6797b36d5) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 4 条 · 依规办理核对](条文补录3801.lean#L138) · [第 5 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L42) · [第 6 条 · 条件义务](条文补录401.lean#L613) · [第 7 条 · 义务](行为规范001.lean#L584) · [第 8 条 · 同句分段核对禁止与义务](条文补录13001.lean#L30) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 10 条 · 及时办理](条文补录1201.lean#L403) · [第 11 条 · 适用语境与履行义务](条文补录14207.lean#L11) · [第 12 条 · 制定文件](条文补录1601.lean#L441) · [第 13 条 · 义务限定核对·共同参与](条文补录10001.lean#L75) · [第 14 条 · 条件义务](条文补录401.lean#L626) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L250) · [第 17 条 · 依规办理核对](条文补录3801.lean#L152) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 20 条 · 规定要求核对](条文补录1401.lean#L195) · [第 21 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [23](鞍山玉佛山风景名胜区条例.lean#L11) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 25 条 · 罚款区间](条文补录001.lean#L1156) · [第 26 条 · 罚款区间](数值规则.lean#L278) · [第 27 条 · 罚款区间](条文补录001.lean#L1169) · [第 28 条 · 罚款区间](条文补录001.lean#L1186) · [第 30 条 · 罚款区间](条文补录001.lean#L1199) · [第 31 条 · 施行日](条文补录14202.lean#L269) |
-| [鞍山高新技术产业开发区管理条例](原文/鞍山高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128592929188b) | 27 | [第 4 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [13](鞍山高新技术产业开发区管理条例.lean#L11) · [第 14 条 · 阶段义务](条文补录501.lean#L288) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 16 条 · 期限余量](数值规则.lean#L291) · [第 17 条 · 前件合读与行使权利](条文补录15301.lean#L155) · [第 18 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 20 条 · 鼓励事项](条文补录1501.lean#L320) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 25 条 · 条件许可行为](条文补录901.lean#L207) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 27 条 · 施行日](条文补录14202.lean#L283) |
-| [鞍山市人民代表大会常务委员会讨论决定重大事项的规定](原文/鞍山市人民代表大会常务委员会讨论决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612821c86b639a) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 5 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 6 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 8 条 · 选项和义务分句分别核对](条文补录10301.lean#L12) · [第 9 条 · 可选申请及提议](条文补录3101.lean#L96) · [第 10 条 · 分项义务](条文补录301.lean#L35) · [第 11 条 · 义务](行为规范001.lean#L12) · [第 12 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 13 条 · 可选行为记录](条文补录9901.lean#L12) · [第 14 条 · 义务和选项分句分别核对](条文补录10301.lean#L28) · [第 15 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 18 条 · 主体许可行为](条文补录901.lean#L38) · [第 20 条 · 条件许可行为](条文补录901.lean#L51) · [第 21 条 · 可选参照与事项核对](条文补录8501.lean#L11) · [第 22 条 · 施行日](条文补录14202.lean#L28) |
+| [鞍山市社会治安综合治理条例](原文/鞍山市社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbe2593cd6) | 24 | [1](鞍山市社会治安综合治理条例.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [3](鞍山市社会治安综合治理条例.lean#L24) · [4](鞍山市社会治安综合治理条例.lean#L37) · [第 5 条 · 义务](行为规范001.lean#L111) · [6](鞍山市社会治安综合治理条例.lean#L50) · [7](鞍山市社会治安综合治理条例.lean#L63) · [8](鞍山市社会治安综合治理条例.lean#L76) · [第 9 条 · 分项义务](条文补录301.lean#L859) · [第 10 条 · 分项义务](条文补录301.lean#L881) · [第 11 条 · 分项义务](条文补录301.lean#L906) · [12](鞍山市社会治安综合治理条例.lean#L98) · [13](鞍山市社会治安综合治理条例.lean#L120) · [14](鞍山市社会治安综合治理条例.lean#L137) · [第 15 条 · 义务](行为规范001.lean#L115) · [第 16 条 · 义务](行为规范001.lean#L119) · [17](鞍山市社会治安综合治理条例.lean#L150) · [第 18 条 · 逐年办理](条文补录1201.lean#L377) · [第 19 条 · 义务](行为规范001.lean#L123) · [20](鞍山市社会治安综合治理条例.lean#L163) · [21](鞍山市社会治安综合治理条例.lean#L176) · [22](鞍山市社会治安综合治理条例.lean#L189) · [23](鞍山市社会治安综合治理条例.lean#L207) · [24](鞍山市社会治安综合治理条例.lean#L226) |
+| [鞍山市预防和制止家庭暴力办法](原文/鞍山市预防和制止家庭暴力办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280965474b47) | 15 | [1](鞍山市预防和制止家庭暴力办法.lean#L11) · [第 2 条 · 直接负责事项](条文补录801.lean#L356) · [第 3 条 · 并列义务](条文补录401.lean#L600) · [第 4 条 · 义务](行为规范001.lean#L130) · [5](鞍山市预防和制止家庭暴力办法.lean#L24) · [第 6 条 · 义务](行为规范001.lean#L134) · [第 7 条 · 义务](行为规范001.lean#L138) · [8](鞍山市预防和制止家庭暴力办法.lean#L37) · [第 9 条 · 分句条件义务](条文补录601.lean#L469) · [第 10 条 · 义务](行为规范001.lean#L142) · [11](鞍山市预防和制止家庭暴力办法.lean#L50) · [12](鞍山市预防和制止家庭暴力办法.lean#L63) · [13](鞍山市预防和制止家庭暴力办法.lean#L77) · [14](鞍山市预防和制止家庭暴力办法.lean#L90) · [15](鞍山市预防和制止家庭暴力办法.lean#L103) |
+| [鞍山玉佛山风景名胜区条例](原文/鞍山玉佛山风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f6797b36d5) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 4 条 · 依规办理核对](条文补录3801.lean#L138) · [第 5 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L42) · [第 6 条 · 条件义务](条文补录401.lean#L613) · [第 7 条 · 义务](行为规范001.lean#L584) · [第 8 条 · 同句分段核对禁止与义务](条文补录13001.lean#L30) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 10 条 · 及时办理](条文补录1201.lean#L403) · [第 11 条 · 适用语境与履行义务](条文补录14207.lean#L11) · [第 12 条 · 制定文件](条文补录1601.lean#L441) · [第 13 条 · 义务限定核对·共同参与](条文补录10001.lean#L75) · [第 14 条 · 条件义务](条文补录401.lean#L626) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L250) · [第 17 条 · 依规办理核对](条文补录3801.lean#L152) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 20 条 · 规定要求核对](条文补录1401.lean#L195) · [第 21 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 22 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L181) · [23](鞍山玉佛山风景名胜区条例.lean#L11) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 25 条 · 罚款区间](条文补录001.lean#L1156) · [第 26 条 · 罚款区间](数值规则.lean#L278) · [第 27 条 · 罚款区间](条文补录001.lean#L1169) · [第 28 条 · 罚款区间](条文补录001.lean#L1186) · [第 30 条 · 罚款区间](条文补录001.lean#L1199) · [第 31 条 · 施行日](条文补录14202.lean#L269) |
+| [鞍山高新技术产业开发区管理条例](原文/鞍山高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128592929188b) | 27 | [第 4 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L198) · [13](鞍山高新技术产业开发区管理条例.lean#L11) · [第 14 条 · 阶段义务](条文补录501.lean#L288) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 16 条 · 期限余量](数值规则.lean#L291) · [第 17 条 · 前件合读与行使权利](条文补录15301.lean#L155) · [第 18 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 20 条 · 鼓励事项](条文补录1501.lean#L320) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 24 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 25 条 · 条件许可行为](条文补录901.lean#L207) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L266) · [第 27 条 · 施行日](条文补录14202.lean#L283) |
 | [鞍山市促进中小企业发展条例](原文/鞍山市促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c455590185c8cec2552329) | 36 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 层级履行核对](条文补录4701.lean#L28) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 5 条 · 推进职责核对](条文补录2801.lean#L78) · [第 6 条 · 办理程度核对](条文补录2501.lean#L39) · [第 7 条 · 层级履行核对](条文补录4701.lean#L43) · [第 8 条 · 制定编制主体](条文补录2201.lean#L25) · [第 9 条 · 在字限定与同案行为核对](条文补录8101.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L19) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 12 条 · 义务](行为规范001.lean#L23) · [第 13 条 · 鼓励事项](条文补录1501.lean#L12) · [第 15 条 · 可选行为记录](条文补录9901.lean#L31) · [第 16 条 · 主体许可行为](条文补录901.lean#L90) · [第 17 条 · 及时办理](条文补录1201.lean#L52) · [第 18 条 · 鼓励事项](条文补录1501.lean#L26) · [第 19 条 · 并列行为核对](条文补录2301.lean#L26) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 22 条 · 并列两项任务](条文补录1101.lean#L91) · [第 23 条 · 条件义务](条文补录401.lean#L80) · [第 24 条 · 层级履行核对](条文补录4701.lean#L58) · [第 25 条 · 义务](行为规范001.lean#L27) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 27 条 · 义务](行为规范001.lean#L31) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 29 条 · 加强工作](条文补录1701.lean#L51) · [第 30 条 · 办理程度核对](条文补录2501.lean#L52) · [第 31 条 · 鼓励事项](条文补录1501.lean#L54) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L77) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 35 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 36 条 · 施行日](条文补录14202.lean#L56) |
-| [鞍山市劳动争议调解条例](原文/鞍山市劳动争议调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbf4b83ce8) | 29 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 4 条 · 分项义务](条文补录301.lean#L161) · [第 5 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 7 条 · 按项核对可选方式](条文补录9301.lean#L80) · [第 8 条 · 条件许可行为](条文补录901.lean#L103) · [第 10 条 · 分项义务](条文补录301.lean#L179) · [第 11 条 · 义务限定核对·实施方](条文补录10001.lean#L12) · [第 12 条 · 周期办理](条文补录1201.lean#L65) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 工作日数余量](条文补录001.lean#L176) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 16 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 17 条 · 可选承办与办理环节](条文补录6501.lean#L26) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 19 条 · 列举情形之一](条文补录301.lean#L198) · [第 20 条 · 办理程度核对](条文补录2501.lean#L65) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 22 条 · 及时办理](条文补录1201.lean#L78) · [第 23 条 · 期限余量](数值规则.lean#L56) · [第 24 条 · 如实提供](条文补录1201.lean#L91) · [第 25 条 · 条件义务](条文补录401.lean#L106) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 28 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 29 条 · 施行日](条文补录14401.lean#L14) |
+| [鞍山市劳动争议调解条例](原文/鞍山市劳动争议调解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbf4b83ce8) | 29 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 4 条 · 分项义务](条文补录301.lean#L161) · [第 5 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 7 条 · 按项核对可选方式](条文补录9301.lean#L80) · [第 8 条 · 条件许可行为](条文补录901.lean#L103) · [第 10 条 · 分项义务](条文补录301.lean#L179) · [第 11 条 · 义务限定核对·实施方](条文补录10001.lean#L12) · [第 12 条 · 周期办理](条文补录1201.lean#L65) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 工作日数余量](条文补录001.lean#L176) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 16 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 17 条 · 可选承办与办理环节](条文补录6501.lean#L26) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 19 条 · 列举情形之一](条文补录301.lean#L198) · [第 20 条 · 办理程度核对](条文补录2501.lean#L65) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 22 条 · 及时办理](条文补录1201.lean#L78) · [第 23 条 · 期限余量](数值规则.lean#L56) · [第 24 条 · 如实提供](条文补录1201.lean#L91) · [第 25 条 · 条件义务](条文补录401.lean#L106) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 27 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L11) · [第 28 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 29 条 · 施行日](条文补录14401.lean#L14) |
 | [鞍山市古树名木保护条例](原文/鞍山市古树名木保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dff0c1b80c31) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L202) · [第 7 条 · 可选办理方式](条文补录3101.lean#L152) · [第 8 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 9 条 · 义务](行为规范001.lean#L206) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 11 条 · 条件义务](条文补录401.lean#L119) · [第 12 条 · 主体许可行为](条文补录901.lean#L116) · [第 13 条 · 并列行为核对](条文补录2301.lean#L40) · [第 14 条 · 条件禁止](条文补录401.lean#L132) · [第 15 条 · 义务](行为规范001.lean#L210) · [第 16 条 · 普遍禁止](条文补录701.lean#L14) · [第 18 条 · 阶段义务](条文补录501.lean#L93) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 20 条 · 义务](行为规范001.lean#L214) · [第 21 条 · 罚款区间](数值规则.lean#L69) · [第 22 条 · 罚款区间](条文补录001.lean#L192) · [第 23 条 · 分句条件义务](条文补录601.lean#L92) · [第 24 条 · 罚款区间](条文补录001.lean#L205) · [第 25 条 · 罚款区间](条文补录001.lean#L221) · [第 26 条 · 罚款区间](条文补录001.lean#L237) · [第 27 条 · 分句条件义务](条文补录601.lean#L105) · [第 28 条 · 罚款区间](条文补录001.lean#L250) · [第 29 条 · 任一情形](条文补录001.lean#L263) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 31 条 · 施行日](条文补录001.lean#L280) |
 | [鞍山市地方铁路管理条例](原文/鞍山市地方铁路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24da9e018cf85926d21f71) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 直接负责事项](条文补录801.lean#L41) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 5 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 6 条 · 阶段义务](条文补录501.lean#L106) · [第 7 条 · 并列义务](条文补录401.lean#L145) · [第 8 条 · 期限余量](数值规则.lean#L82) · [第 9 条 · 条件义务](条文补录401.lean#L158) · [第 10 条 · 并列行为核对](条文补录2301.lean#L54) · [第 11 条 · 可选行为记录](条文补录9901.lean#L50) · [第 12 条 · 条件义务](条文补录401.lean#L171) · [第 13 条 · 禁止](行为规范001.lean#L221) · [第 14 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 16 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 18 条 · 规定要求核对](条文补录1401.lean#L13) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 20 条 · 条件下的义务与禁止](条文补录601.lean#L118) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 22 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 24 条 · 罚款上限](条文补录101.lean#L106) · [第 25 条 · 罚款区间](条文补录001.lean#L293) · [第 26 条 · 罚款区间](条文补录001.lean#L306) · [第 27 条 · 施行日](条文补录001.lean#L319) |
 | [鞍山市城市道路挖掘管理条例](原文/鞍山市城市道路挖掘管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019baafd172609c2) | 33 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 职责分工事项](条文补录801.lean#L116) · [第 5 条 · 义务](行为规范001.lean#L272) · [第 6 条 · 阶段义务](条文补录501.lean#L145) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 8 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 9 条 · 工作日数余量](条文补录001.lean#L664) · [第 10 条 · 工作日数余量](条文补录001.lean#L679) · [第 11 条 · 义务](行为规范001.lean#L276) · [第 12 条 · 分句条件义务](条文补录601.lean#L222) · [第 13 条 · 列举情形之一](条文补录301.lean#L278) · [第 14 条 · 条件义务](条文补录401.lean#L288) · [第 15 条 · 阶段义务](条文补录501.lean#L158) · [第 16 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 17 条 · 清单义务适用](条文补录2001.lean#L55) · [第 18 条 · 逐项履行和适用性核对](条文补录7901.lean#L68) · [第 19 条 · 立即办理](条文补录1201.lean#L130) · [第 20 条 · 及时办理](条文补录1201.lean#L143) · [第 21 条 · 数量下限](条文补录101.lean#L169) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 23 条 · 义务](行为规范001.lean#L280) · [第 24 条 · 义务](行为规范001.lean#L284) · [第 25 条 · 主体权利行使](条文补录901.lean#L142) · [第 26 条 · 加强工作](条文补录1701.lean#L77) · [第 27 条 · 条件义务](条文补录401.lean#L301) · [第 28 条 · 罚款上限](条文补录101.lean#L182) · [第 29 条 · 罚款上限](条文补录101.lean#L198) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 31 条 · 法律法规转致](条文补录1001.lean#L130) · [第 32 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [33](施行日期.lean#L1) |
-| [鞍山市城镇绿化条例](原文/鞍山市城镇绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d40168833c2caf18c9) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L65) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 6 条 · 鼓励支持职责核对](条文补录2801.lean#L91) · [第 7 条 · 主体许可行为](条文补录901.lean#L155) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 并列义务](条文补录401.lean#L379) · [第 10 条 · 会同办理](条文补录1201.lean#L169) · [第 11 条 · 条件义务](条文补录401.lean#L392) · [第 12 条 · 阶段义务](条文补录501.lean#L184) · [第 13 条 · 征求职责核对](条文补录2801.lean#L104) · [第 14 条 · 阶段义务](条文补录501.lean#L197) · [第 15 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 16 条 · 期限余量](数值规则.lean#L136) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 19 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 20 条 · 鼓励事项](条文补录1501.lean#L68) · [第 21 条 · 层级履行核对](条文补录4701.lean#L103) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 23 条 · 办理管理主体](条文补录2201.lean#L90) · [第 24 条 · 并列义务](条文补录401.lean#L405) · [第 25 条 · 禁止](行为规范001.lean#L334) · [第 26 条 · 禁止](行为规范001.lean#L338) · [第 27 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 28 条 · 禁止](行为规范001.lean#L342) · [第 29 条 · 书面方式](条文补录1201.lean#L182) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 32 条 · 义务和义务分句分别核对](条文补录10301.lean#L60) · [第 33 条 · 禁止行为](条文补录001.lean#L724) · [第 34 条 · 条件义务](条文补录401.lean#L418) · [第 35 条 · 加强工作](条文补录1701.lean#L116) · [第 36 条 · 义务](行为规范001.lean#L346) · [第 38 条 · 限期指令核对](条文补录2601.lean#L26) · [第 39 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 40 条 · 分句条件义务](条文补录601.lean#L274) · [第 41 条 · 罚款区间](条文补录001.lean#L744) · [第 42 条 · 倍数罚款](条文补录101.lean#L236) · [第 43 条 · 同版引条前件](条文补录10201.lean#L48) · [第 44 条 · 任一情形](条文补录001.lean#L757) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 47 条 · 施行日](条文补录14401.lean#L28) |
-| [鞍山市工业遗产保护条例](原文/鞍山市工业遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179c55214eb0488) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 原则适用核对](条文补录3801.lean#L82) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 鼓励事项](条文补录1501.lean#L82) · [第 7 条 · 鼓励事项](条文补录1501.lean#L96) · [第 8 条 · 会同办理](条文补录1201.lean#L234) · [第 9 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 10 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 11 条 · 分句条件义务](条文补录601.lean#L287) · [第 12 条 · 触发事实下的义务记录](条文补录12301.lean#L47) · [第 13 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 15 条 · 适用语境与选择办理](条文补录13801.lean#L62) · [第 16 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 17 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 19 条 · 在字限定与同案行为核对](条文补录8101.lean#L71) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 22 条 · 禁止行为](条文补录001.lean#L777) · [第 23 条 · 并列行为核对](条文补录2301.lean#L96) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L130) · [第 25 条 · 及时办理](条文补录1201.lean#L247) · [第 26 条 · 阶段义务](条文补录501.lean#L210) · [第 27 条 · 阶段义务](条文补录501.lean#L223) · [第 28 条 · 层级履行核对](条文补录4701.lean#L163) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 30 条 · 鼓励事项](条文补录1501.lean#L110) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 32 条 · 鼓励事项](条文补录1501.lean#L124) · [第 33 条 · 机构身份与应办事项记录](条文补录14803.lean#L28) · [第 34 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 35 条 · 列举行为处分核对](条文补录3401.lean#L26) · [第 36 条 · 施行日](条文补录001.lean#L796) |
-| [鞍山市志愿服务条例](原文/鞍山市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172980eed381208) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 并列行为核对](条文补录2301.lean#L110) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L180) · [第 11 条 · 及时办理](条文补录1201.lean#L260) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 13 条 · 义务](行为规范001.lean#L65) · [第 14 条 · 义务](行为规范001.lean#L69) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 16 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 18 条 · 鼓励事项](条文补录1501.lean#L138) · [第 19 条 · 适应关系核对](条文补录2701.lean#L38) · [第 20 条 · 普遍禁止](条文补录701.lean#L92) · [第 21 条 · 按项核对择一事由](条文补录9301.lean#L148) · [第 22 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 23 条 · 阶段义务](条文补录501.lean#L236) · [第 24 条 · 同案两步履行核对](条文补录6001.lean#L145) · [第 25 条 · 阶段义务](条文补录501.lean#L249) · [第 26 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 27 条 · 禁止](行为规范001.lean#L73) · [第 28 条 · 行动优先性核对](条文补录2501.lean#L78) · [第 29 条 · 鼓励事项](条文补录1501.lean#L152) · [第 30 条 · 社会公开](条文补录1201.lean#L273) · [第 32 条 · 将字限定与同案行为核对](条文补录8101.lean#L86) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 34 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 37 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 38 条 · 施行日](条文补录14401.lean#L42) |
+| [鞍山市城镇绿化条例](原文/鞍山市城镇绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d40168833c2caf18c9) | 47 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L65) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 6 条 · 鼓励支持职责核对](条文补录2801.lean#L91) · [第 7 条 · 主体许可行为](条文补录901.lean#L155) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 并列义务](条文补录401.lean#L379) · [第 10 条 · 会同办理](条文补录1201.lean#L169) · [第 11 条 · 条件义务](条文补录401.lean#L392) · [第 12 条 · 阶段义务](条文补录501.lean#L184) · [第 13 条 · 征求职责核对](条文补录2801.lean#L104) · [第 14 条 · 阶段义务](条文补录501.lean#L197) · [第 15 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 16 条 · 期限余量](数值规则.lean#L136) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 19 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L33) · [第 20 条 · 鼓励事项](条文补录1501.lean#L68) · [第 21 条 · 层级履行核对](条文补录4701.lean#L103) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 23 条 · 办理管理主体](条文补录2201.lean#L90) · [第 24 条 · 并列义务](条文补录401.lean#L405) · [第 25 条 · 禁止](行为规范001.lean#L334) · [第 26 条 · 禁止](行为规范001.lean#L338) · [第 27 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 28 条 · 禁止](行为规范001.lean#L342) · [第 29 条 · 书面方式](条文补录1201.lean#L182) · [第 31 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 32 条 · 义务和义务分句分别核对](条文补录10301.lean#L60) · [第 33 条 · 禁止行为](条文补录001.lean#L724) · [第 34 条 · 条件义务](条文补录401.lean#L418) · [第 35 条 · 加强工作](条文补录1701.lean#L116) · [第 36 条 · 义务](行为规范001.lean#L346) · [第 38 条 · 限期指令核对](条文补录2601.lean#L26) · [第 39 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 40 条 · 分句条件义务](条文补录601.lean#L274) · [第 41 条 · 罚款区间](条文补录001.lean#L744) · [第 42 条 · 倍数罚款](条文补录101.lean#L236) · [第 43 条 · 同版引条前件](条文补录10201.lean#L48) · [第 44 条 · 任一情形](条文补录001.lean#L757) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 46 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 47 条 · 施行日](条文补录14401.lean#L28) |
+| [鞍山市工业遗产保护条例](原文/鞍山市工业遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179c55214eb0488) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 原则适用核对](条文补录3801.lean#L82) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 鼓励事项](条文补录1501.lean#L82) · [第 7 条 · 鼓励事项](条文补录1501.lean#L96) · [第 8 条 · 会同办理](条文补录1201.lean#L234) · [第 9 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 10 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 11 条 · 分句条件义务](条文补录601.lean#L287) · [第 12 条 · 触发事实下的义务记录](条文补录12301.lean#L47) · [第 13 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [第 14 条 · 分句明示条件·完整前件与禁止分支](条文补录16101.lean#L62) · [第 15 条 · 适用语境与选择办理](条文补录13801.lean#L62) · [第 16 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 17 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L300) · [第 19 条 · 在字限定与同案行为核对](条文补录8101.lean#L71) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 22 条 · 禁止行为](条文补录001.lean#L777) · [第 23 条 · 并列行为核对](条文补录2301.lean#L96) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L130) · [第 25 条 · 及时办理](条文补录1201.lean#L247) · [第 26 条 · 阶段义务](条文补录501.lean#L210) · [第 27 条 · 阶段义务](条文补录501.lean#L223) · [第 28 条 · 层级履行核对](条文补录4701.lean#L163) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 30 条 · 鼓励事项](条文补录1501.lean#L110) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 32 条 · 鼓励事项](条文补录1501.lean#L124) · [第 33 条 · 机构身份与应办事项记录](条文补录14803.lean#L28) · [第 34 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 35 条 · 列举行为处分核对](条文补录3401.lean#L26) · [第 36 条 · 施行日](条文补录001.lean#L796) |
+| [鞍山市志愿服务条例](原文/鞍山市志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172980eed381208) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 9 条 · 并列行为核对](条文补录2301.lean#L110) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L180) · [第 11 条 · 及时办理](条文补录1201.lean#L260) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 13 条 · 义务](行为规范001.lean#L65) · [第 14 条 · 义务](行为规范001.lean#L69) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 16 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 18 条 · 鼓励事项](条文补录1501.lean#L138) · [第 19 条 · 适应关系核对](条文补录2701.lean#L38) · [第 20 条 · 普遍禁止](条文补录701.lean#L92) · [第 21 条 · 按项核对择一事由](条文补录9301.lean#L148) · [第 22 条 · 按项核对办理要求](条文补录9301.lean#L165) · [第 23 条 · 阶段义务](条文补录501.lean#L236) · [第 24 条 · 同案两步履行核对](条文补录6001.lean#L145) · [第 25 条 · 阶段义务](条文补录501.lean#L249) · [第 26 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 27 条 · 禁止](行为规范001.lean#L73) · [第 28 条 · 行动优先性核对](条文补录2501.lean#L78) · [第 29 条 · 鼓励事项](条文补录1501.lean#L152) · [第 30 条 · 社会公开](条文补录1201.lean#L273) · [第 32 条 · 将字限定与同案行为核对](条文补录8101.lean#L86) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 34 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 37 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 38 条 · 施行日](条文补录14401.lean#L42) |
 | [鞍山市技术市场促进条例](原文/鞍山市技术市场促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8cce00512d2) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 职责分工事项](条文补录801.lean#L176) · [第 4 条 · 并列三项任务](条文补录1101.lean#L130) · [第 5 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 6 条 · 禁止行为](条文补录001.lean#L889) · [第 7 条 · 签署事项核对](条文补录3001.lean#L12) · [第 8 条 · 直接负责事项](条文补录801.lean#L191) · [第 9 条 · 报告报送要求](条文补录2401.lean#L37) · [第 10 条 · 义务](行为规范001.lean#L376) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 13 条 · 可选办理依据核对](条文补录6301.lean#L42) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 15 条 · 期限余量](数值规则.lean#L164) · [第 16 条 · 可选办理依据核对](条文补录6301.lean#L58) · [第 17 条 · 适用语境与选择办理](条文补录13801.lean#L79) · [第 18 条 · 可选办理方式](条文补录3101.lean#L194) · [第 19 条 · 制定编制主体](条文补录2201.lean#L103) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 22 条 · 鼓励事项](条文补录1501.lean#L166) · [第 23 条 · 鼓励事项](条文补录1501.lean#L180) · [第 24 条 · 可选行为记录](条文补录9901.lean#L88) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 26 条 · 义务](行为规范001.lean#L380) · [第 27 条 · 同版引条前件](条文补录10201.lean#L66) · [第 28 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 30 条 · 施行日](条文补录14202.lean#L157) |
 | [鞍山市文明行为促进条例](原文/鞍山市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d83e4a0176dff6340c0c6f) | 50 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L83) · [第 2 条 · 地域和事项](条文补录301.lean#L407) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 7 条 · 义务](行为规范001.lean#L418) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 10 条 · 分项义务](条文补录301.lean#L423) · [第 11 条 · 分项义务](条文补录301.lean#L444) · [第 12 条 · 分项义务](条文补录301.lean#L472) · [第 13 条 · 分项义务](条文补录301.lean#L495) · [第 14 条 · 分项义务](条文补录301.lean#L520) · [第 15 条 · 分项义务](条文补录301.lean#L544) · [第 16 条 · 分项义务](条文补录301.lean#L564) · [第 17 条 · 分项义务](条文补录301.lean#L585) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 19 条 · 鼓励事项](条文补录1501.lean#L194) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 22 条 · 鼓励事项](条文补录1501.lean#L208) · [第 23 条 · 机构身份与应办事项记录](条文补录14803.lean#L46) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 25 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 30 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 31 条 · 义务](行为规范001.lean#L422) · [第 32 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 33 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 34 条 · 义务](行为规范001.lean#L426) · [第 35 条 · 义务](行为规范001.lean#L430) · [第 36 条 · 办理要求中的列举方式核对](条文补录9001.lean#L26) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 38 条 · 根据实际情况办理](条文补录1801.lean#L77) · [第 39 条 · 主语或事项与履行记录](条文补录14802.lean#L12) · [第 40 条 · 条件下的两项义务](条文补录601.lean#L352) · [第 41 条 · 办理依据核对](条文补录3801.lean#L96) · [第 42 条 · 适用语境与履行义务](条文补录13801.lean#L113) · [第 43 条 · 可选委托、授权及邀请](条文补录3101.lean#L208) · [第 45 条 · 并列义务](条文补录401.lean#L470) · [第 46 条 · 会同办理](条文补录1201.lean#L299) · [第 47 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 49 条 · 列举行为择一核对](条文补录4201.lean#L95) · [第 50 条 · 施行日](条文补录001.lean#L944) |
 | [鞍山市气象灾害防御条例](原文/鞍山市气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194ed7da0532dc7) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L604) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 7 条 · 并列三项任务](条文补录1101.lean#L143) · [第 8 条 · 加强工作](条文补录1701.lean#L142) · [第 9 条 · 层级履行核对](条文补录4701.lean#L208) · [第 10 条 · 组织活动](条文补录1701.lean#L155) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L130) · [第 12 条 · 分项义务](条文补录301.lean#L622) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L199) · [第 14 条 · 制定文件](条文补录1601.lean#L285) · [第 15 条 · 并列义务](条文补录401.lean#L483) · [第 16 条 · 期限余量](数值规则.lean#L179) · [第 17 条 · 加强工作](条文补录1701.lean#L168) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 20 条 · 及时办理](条文补录1201.lean#L312) · [第 22 条 · 并列义务](条文补录401.lean#L496) · [第 23 条 · 及时办理](条文补录1201.lean#L325) · [第 24 条 · 分句条件义务](条文补录601.lean#L365) · [第 25 条 · 组织活动](条文补录1701.lean#L181) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L298) · [第 27 条 · 义务与禁止](条文补录601.lean#L378) · [第 28 条 · 鼓励事项](条文补录1501.lean#L222) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 30 条 · 义务](行为规范001.lean#L437) · [第 31 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 32 条 · 罚款上限](条文补录101.lean#L294) · [第 33 条 · 列举行为择一核对](条文补录4201.lean#L109) · [第 34 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 35 条 · 施行日](条文补录001.lean#L957) |
-| [鞍山市水土保持条例](原文/鞍山市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c453880185c8d1762012fd) | 29 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L110) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 义务](行为规范001.lean#L80) · [第 5 条 · 义务](行为规范001.lean#L84) · [第 6 条 · 办理管理主体](条文补录2201.lean#L116) · [第 7 条 · 职责分工事项](条文补录801.lean#L236) · [第 9 条 · 义务](行为规范001.lean#L88) · [第 10 条 · 条件义务](条文补录401.lean#L509) · [第 11 条 · 义务](行为规范001.lean#L92) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 14 条 · 数量上限](条文补录101.lean#L308) · [第 15 条 · 分项义务](条文补录301.lean#L645) · [第 16 条 · 并列行为核对](条文补录2301.lean#L138) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 18 条 · 义务](行为规范001.lean#L96) · [第 19 条 · 义务](行为规范001.lean#L100) · [第 21 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 22 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 23 条 · 义务](行为规范001.lean#L104) · [第 24 条 · 开展活动](条文补录1701.lean#L194) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 27 条 · 列举行为择一核对](条文补录4201.lean#L123) · [第 28 条 · 列举行为行政处分核对](条文补录3401.lean#L40) |
 | [鞍山市生活垃圾分类管理条例](原文/鞍山市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0c2bc858f20b1) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 依指定依据办理](条文补录1201.lean#L338) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 6 条 · 义务](行为规范001.lean#L459) · [第 7 条 · 直接负责事项](条文补录801.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L463) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L130) · [第 10 条 · 鼓励事项](条文补录1501.lean#L278) · [第 11 条 · 制定编制主体](条文补录2201.lean#L155) · [第 12 条 · 经准许或通过后的事项时序](条文补录11201.lean#L66) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 14 条 · 义务](行为规范001.lean#L467) · [第 15 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 16 条 · 禁止](行为规范001.lean#L471) · [第 17 条 · 并列两项任务](条文补录1101.lean#L195) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 19 条 · 条件义务](条文补录401.lean#L535) · [第 20 条 · 义务与禁止](条文补录601.lean#L391) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 22 条 · 加强工作](条文补录1701.lean#L207) · [第 23 条 · 义务](行为规范001.lean#L475) · [第 24 条 · 义务](行为规范001.lean#L479) · [第 25 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 26 条 · 分项义务](条文补录301.lean#L763) · [第 27 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 28 条 · 适用语境与履行义务](条文补录13801.lean#L164) · [第 29 条 · 分项义务](条文补录301.lean#L783) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 31 条 · 分项义务](条文补录301.lean#L806) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L337) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 35 条 · 义务](行为规范001.lean#L483) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 37 条 · 法律法规转致](条文补录1001.lean#L221) · [第 38 条 · 罚款区间](数值规则.lean#L206) · [第 39 条 · 罚款区间](条文补录001.lean#L1018) · [第 40 条 · 罚款区间](条文补录001.lean#L1032) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 42 条 · 施行日](条文补录14202.lean#L185) |
-| [鞍山市矿产资源保护条例](原文/鞍山市矿产资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182f7fdc40182fd5686a80e62) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 3 条 · 规定要求核对](条文补录1401.lean#L169) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 办理管理主体](条文补录2201.lean#L168) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L364) · [第 8 条 · 并列行为核对](条文补录2301.lean#L180) · [第 9 条 · 义务](行为规范001.lean#L490) · [第 10 条 · 分句条件义务](条文补录601.lean#L404) · [第 11 条 · 条件义务](条文补录401.lean#L548) · [第 12 条 · 条件义务](条文补录401.lean#L561) · [第 13 条 · 条件义务](条文补录401.lean#L574) · [第 14 条 · 期限余量](数值规则.lean#L219) · [第 16 条 · 义务](行为规范001.lean#L494) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 19 条 · 组织实施主体](条文补录2201.lean#L181) · [第 21 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 22 条 · 层级履行核对](条文补录4701.lean#L223) · [第 23 条 · 义务](行为规范001.lean#L498) · [第 24 条 · 义务](行为规范001.lean#L502) · [第 25 条 · 义务](行为规范001.lean#L506) · [第 26 条 · 并列三项任务](条文补录1101.lean#L208) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 28 条 · 组织实施主体](条文补录2201.lean#L194) · [第 29 条 · 列举行为行政处分核对](条文补录3401.lean#L54) · [第 30 条 · 法律法规转致](条文补录1001.lean#L247) · [第 31 条 · 施行日](条文补录14202.lean#L199) |
+| [鞍山市矿产资源保护条例](原文/鞍山市矿产资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818182f7fdc40182fd5686a80e62) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 3 条 · 规定要求核对](条文补录1401.lean#L169) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L143) · [第 5 条 · 直接负责事项](条文补录801.lean#L266) · [第 6 条 · 办理管理主体](条文补录2201.lean#L168) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L364) · [第 8 条 · 并列行为核对](条文补录2301.lean#L180) · [第 9 条 · 义务](行为规范001.lean#L490) · [第 10 条 · 分句条件义务](条文补录601.lean#L404) · [第 11 条 · 条件义务](条文补录401.lean#L548) · [第 12 条 · 条件义务](条文补录401.lean#L561) · [第 13 条 · 条件义务](条文补录401.lean#L574) · [第 14 条 · 期限余量](数值规则.lean#L219) · [第 16 条 · 义务](行为规范001.lean#L494) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 19 条 · 组织实施主体](条文补录2201.lean#L181) · [第 20 条 · 按引导语核对前两项义务](条文补录16301.lean#L164) · [第 21 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 22 条 · 层级履行核对](条文补录4701.lean#L223) · [第 23 条 · 义务](行为规范001.lean#L498) · [第 24 条 · 义务](行为规范001.lean#L502) · [第 25 条 · 义务](行为规范001.lean#L506) · [第 26 条 · 并列三项任务](条文补录1101.lean#L208) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 28 条 · 组织实施主体](条文补录2201.lean#L194) · [第 29 条 · 列举行为行政处分核对](条文补录3401.lean#L54) · [第 30 条 · 法律法规转致](条文补录1001.lean#L247) · [第 31 条 · 施行日](条文补录14202.lean#L199) |
 | [鞍山市矿山扬尘污染防治规定](原文/鞍山市矿山扬尘污染防治规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150415e0191a765ff230c45) | 14 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L842) · [第 3 条 · 直接负责事项](条文补录801.lean#L281) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L116) · [第 6 条 · 义务](行为规范001.lean#L524) · [第 7 条 · 义务](行为规范001.lean#L528) · [第 8 条 · 分句条件义务](条文补录601.lean#L430) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L443) · [第 10 条 · 依法履行事项核对](条文补录5501.lean#L26) · [第 11 条 · 义务](行为规范001.lean#L532) · [第 12 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 14 条 · 施行日](条文补录001.lean#L1045) |
-| [鞍山市社会治安综合治理条例](原文/鞍山市社会治安综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fbe2593cd6) | 24 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 5 条 · 义务](行为规范001.lean#L111) · [第 9 条 · 分项义务](条文补录301.lean#L859) · [第 10 条 · 分项义务](条文补录301.lean#L881) · [第 11 条 · 分项义务](条文补录301.lean#L906) · [第 15 条 · 义务](行为规范001.lean#L115) · [第 16 条 · 义务](行为规范001.lean#L119) · [第 18 条 · 逐年办理](条文补录1201.lean#L377) · [第 19 条 · 义务](行为规范001.lean#L123) |
 | [鞍山市科学技术进步条例](原文/鞍山市科学技术进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fb73e73c5e) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L926) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 并列两项任务](条文补录1101.lean#L221) · [第 6 条 · 层级履行核对](条文补录4701.lean#L238) · [第 7 条 · 并列五项任务](条文补录1101.lean#L234) · [第 8 条 · 制度建设动作核对](条文补录7201.lean#L101) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 10 条 · 组织活动](条文补录1701.lean#L233) · [第 11 条 · 支持职责核对](条文补录2801.lean#L156) · [第 12 条 · 层级履行核对](条文补录4701.lean#L253) · [第 13 条 · 义务](行为规范001.lean#L539) · [第 14 条 · 鼓励职责核对](条文补录2801.lean#L169) · [第 15 条 · 并列两项任务](条文补录1101.lean#L247) · [第 16 条 · 鼓励事项](条文补录1501.lean#L292) · [第 17 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 19 条 · 并列两项任务](条文补录1101.lean#L260) · [第 20 条 · 并列三项任务](条文补录1101.lean#L273) · [第 22 条 · 办理管理主体](条文补录2201.lean#L207) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 24 条 · 义务](行为规范001.lean#L543) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 27 条 · 并列四项任务](条文补录1101.lean#L286) · [第 28 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L402) · [第 30 条 · 义务](行为规范001.lean#L547) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L415) · [第 32 条 · 鼓励与支持事项](条文补录1501.lean#L306) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 34 条 · 根据实际情况办理](条文补录1801.lean#L129) · [第 35 条 · 鼓励支持职责核对](条文补录2801.lean#L182) · [第 36 条 · 明示途径核对](条文补录2701.lean#L64) · [第 37 条 · 为字限定与同案行为核对](条文补录8101.lean#L116) · [第 38 条 · 并列义务](条文补录401.lean#L587) · [第 39 条 · 层级履行核对](条文补录4701.lean#L268) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 41 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 42 条 · 层级履行核对](条文补录4701.lean#L283) · [第 43 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 45 条 · 分项义务](条文补录301.lean#L942) · [第 46 条 · 普遍禁止](条文补录701.lean#L144) · [第 47 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 48 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 49 条 · 建立与健全事项](条文补录1601.lean#L428) · [第 50 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 52 条 · 任一情形](条文补录001.lean#L1058) · [第 53 条 · 施行日](条文补录14202.lean#L227) |
 | [鞍山市节约用水条例](原文/鞍山市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280752464923) | 36 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L964) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 义务](行为规范001.lean#L554) · [第 5 条 · 直接负责事项](条文补录801.lean#L311) · [第 6 条 · 义务](行为规范001.lean#L558) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L116) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 9 条 · 期限余量](数值规则.lean#L248) · [第 10 条 · 同案两步履行核对](条文补录6001.lean#L190) · [第 11 条 · 并列两项任务](条文补录1101.lean#L299) · [第 12 条 · 清单义务适用](条文补录2001.lean#L153) · [第 13 条 · 擅自行为限制](条文补录1301.lean#L221) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 15 条 · 并列行为核对](条文补录2301.lean#L194) · [第 16 条 · 周期办理](条文补录1201.lean#L390) · [第 17 条 · 明示途径核对](条文补录2701.lean#L103) · [第 19 条 · 办理程度核对](条文补录2501.lean#L130) · [第 20 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 21 条 · 对字限定与同案行为核对](条文补录8101.lean#L131) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 23 条 · 并列两项任务](条文补录1101.lean#L312) · [第 24 条 · 层级履行核对](条文补录4701.lean#L298) · [第 25 条 · 行动优先性核对](条文补录2501.lean#L143) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 30 条 · 任一情形](条文补录001.lean#L1075) · [第 31 条 · 罚款区间](条文补录001.lean#L1091) · [第 32 条 · 罚款区间](条文补录001.lean#L1104) · [第 33 条 · 罚款区间](条文补录001.lean#L1117) · [第 34 条 · 罚款区间](条文补录001.lean#L1130) · [第 35 条 · 罚款区间](条文补录001.lean#L1143) · [第 36 条 · 施行日](条文补录14202.lean#L241) |
 | [鞍山市节约能源条例](原文/鞍山市节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c455590185c8c9e79a22de) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L980) · [第 3 条 · 依明示要求办理](条文补录1801.lean#L142) · [第 4 条 · 直接负责事项](条文补录801.lean#L326) · [第 5 条 · 职责分工事项](条文补录801.lean#L341) · [第 6 条 · 分句条件禁止](条文补录601.lean#L456) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 8 条 · 义务](行为规范001.lean#L565) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 10 条 · 义务](行为规范001.lean#L569) · [第 11 条 · 办理程度核对](条文补录2501.lean#L156) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 13 条 · 义务限定核对·所涉对象](条文补录10001.lean#L54) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L116) · [第 16 条 · 报告报送要求](条文补录2401.lean#L63) · [第 17 条 · 对字限定与同案行为核对](条文补录8101.lean#L146) · [第 18 条 · 义务](行为规范001.lean#L573) · [第 19 条 · 义务](行为规范001.lean#L577) · [第 20 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 21 条 · 同版引条前件](条文补录10201.lean#L84) · [第 22 条 · 责令事项核对](条文补录2601.lean#L96) · [第 23 条 · 同版引条前件](条文补录10201.lean#L102) · [第 24 条 · 责令事项核对](条文补录2601.lean#L110) · [第 25 条 · 罚款区间](数值规则.lean#L265) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L250) · [第 27 条 · 责令事项及前提核对](条文补录13701.lean#L101) · [第 28 条 · 处罚条件及认定核对](条文补录13701.lean#L119) · [第 29 条 · 追责前提及认定核对](条文补录13701.lean#L137) · [第 30 条 · 施行日](条文补录14202.lean#L255) |
-| [鞍山市预防和制止家庭暴力办法](原文/鞍山市预防和制止家庭暴力办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280965474b47) | 15 | [第 2 条 · 直接负责事项](条文补录801.lean#L356) · [第 3 条 · 并列义务](条文补录401.lean#L600) · [第 4 条 · 义务](行为规范001.lean#L130) · [第 6 条 · 义务](行为规范001.lean#L134) · [第 7 条 · 义务](行为规范001.lean#L138) · [第 9 条 · 分句条件义务](条文补录601.lean#L469) · [第 10 条 · 义务](行为规范001.lean#L142) |

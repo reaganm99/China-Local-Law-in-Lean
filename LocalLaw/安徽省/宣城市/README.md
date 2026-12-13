@@ -2,7 +2,7 @@
 
 [返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **13 件**。其中 13 件合计 **481 条**，0 件条数待核。已开始 13 件，含 433 条规则和 11 条施行日。
+候选 **13 件**。其中 13 件合计 **481 条**，0 件条数待核。已开始 13 件，含 456 条规则和 13 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -226,6 +226,70 @@ example : ¬ householdDogLimitCompliant true 2 := by
 
 </details>
 
+### [宣城市居家养老服务条例](https://flk.npc.gov.cn/detail?id=ff808181844232f7018560dd979f3f61)
+
+索引公布日 2022-11-30，施行日 2023-03-01。
+
+> 第三条　居家养老服务坚持政府主导、家庭尽责、社会参与，坚持城乡统筹、保障基本、适度普惠。
+
+[第 3 条 · 居家养老服务原则 · 查看 Lean 形式化](宣城市居家养老服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居家养老服务原则。政府主导和社会参与均属于居家养老服务原则。 -/
+def governmentAndSociety (governmentLeadership socialParticipation : Bool) : Bool := governmentLeadership && socialParticipation
+theorem governmentAndSociety_rule (governmentLeadership socialParticipation : Bool) : governmentAndSociety governmentLeadership socialParticipation = true ↔ governmentLeadership = true ∧ socialParticipation = true := by simp [governmentAndSociety]
+example : governmentAndSociety true true = true := by decide
+example : governmentAndSociety true false = false := by decide
+```
+
+</details>
+
+> 第四条　市、县（市、区）人民政府负责做好下列工作：
+> （一）将居家养老服务工作纳入本区域国民经济和社会发展规划、政府年度工作计划；
+> （二）建立与人口老龄化和经济社会发展水平相适应的居家养老财政保障机制；
+> （三）将居家养老服务纳入政府购买服务指导性目录，制定并公布居家养老服务清单；
+> （四）统筹规划并按标准配建居家养老服务设施；
+> （五）完善扶持政策，培育养老服务产业，引导支持社会力量参与居家养老服务；
+> （六）建立居家老年人特别是特殊困难老年人居家养老服务保障动态监测体系；
+> （七）引导和支持企事业单位、社会组织和个人参与居家养老服务，支持养老机构开展嵌入式居家养老服务；
+> （八）法律、法规规定的其他居家养老服务工作。
+> 建立健全居家养老服务工作协调机制，研究解决居家养老服务重大问题。
+
+[第 4 条 · 服务清单职责 · 查看 Lean 形式化](宣城市居家养老服务条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 服务清单职责。市县政府应制定并公布居家养老服务清单。 -/
+def serviceListCompleted (listPrepared listPublished : Bool) : Bool := listPrepared && listPublished
+theorem serviceListCompleted_rule (listPrepared listPublished : Bool) : serviceListCompleted listPrepared listPublished = true ↔ listPrepared = true ∧ listPublished = true := by simp [serviceListCompleted]
+example : serviceListCompleted true true = true := by decide
+example : serviceListCompleted true false = false := by decide
+```
+
+</details>
+
+> 第二十六条　在老年人失能或者患病住院治疗期间，鼓励用人单位给予老年人子女以及其他依法负有赡养、扶养义务的人，一定的护理照料时间或者采取弹性工时、线上工作等方式，为照料老年人提供便利。
+
+[第 26 条 · 用人单位提供照料便利 · 查看 Lean 形式化](宣城市居家养老服务条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 用人单位提供照料便利。在老年人失能或住院期间，鼓励用人单位为适格照料人员提供便利。 -/
+def employerAccommodationEncouraged (qualifyingPeriod eligibleCaregiver : Bool) : Bool := qualifyingPeriod && eligibleCaregiver
+theorem employerAccommodationEncouraged_rule (qualifyingPeriod eligibleCaregiver : Bool) : employerAccommodationEncouraged qualifyingPeriod eligibleCaregiver = true ↔ qualifyingPeriod = true ∧ eligibleCaregiver = true := by simp [employerAccommodationEncouraged]
+example : employerAccommodationEncouraged true true = true := by decide
+example : employerAccommodationEncouraged true false = false := by decide
+```
+
+</details>
+
 ### [宣城市敬亭山风景名胜区条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0164cf30b55f074b)
 
 索引公布日 2018-06-29，施行日 2018-06-29。
@@ -309,6 +373,252 @@ example : art42CreditEntry true false true = false := rfl
 
 </details>
 
+### [宣城市民宿促进条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b2251dc65e0)
+
+索引公布日 2024-12-03，施行日 2025-03-01。
+
+> 第十三条　市、县（市、区）有关主管部门应当优化民宿开办流程，提高办事效率，除国家和省有关规定外，不得增设开办民宿限制性条件。
+
+[第 13 条 · 开办限制性条件的增设 · 查看 Lean 形式化](宣城市民宿促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开办限制性条件的增设。国家和省有关规定以外的民宿开办限制性条件不得增设。 -/
+def newRestrictionProhibited (added nationalBasis provincialBasis : Bool) : Bool := added && !nationalBasis && !provincialBasis
+theorem newRestrictionProhibited_rule (added nationalBasis provincialBasis : Bool) : newRestrictionProhibited added nationalBasis provincialBasis = true ↔ (added = true ∧ nationalBasis = false) ∧ provincialBasis = false := by simp [newRestrictionProhibited]
+example : newRestrictionProhibited true false false = true := by decide
+example : newRestrictionProhibited true false true = false := by decide
+```
+
+</details>
+
+### [宣城市燃放烟花爆竹管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e700f33130b93)
+
+索引公布日 2022-01-05，施行日 2022-05-01。
+
+> 第一条　为了加强燃放烟花爆竹管理，保障公共安全和人身、财产安全，减少环境污染，根据《中华人民共和国大气污染防治法》《烟花爆竹安全管理条例》和有关法律、行政法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。所选目的同时包括保障安全与减少环境污染。 -/
+def purpose (protectSafety reducePollution : Bool) : Bool := protectSafety && reducePollution
+theorem purpose_rule (protectSafety reducePollution : Bool) : purpose protectSafety reducePollution = true ↔ protectSafety = true ∧ reducePollution = true := by simp [purpose]
+example : purpose true true = true := by decide
+example : purpose true false = false := by decide
+```
+
+</details>
+
+> 第三条　市、县（市、区）城市建成区内禁止燃放烟花爆竹，具体范围由市、县（市、区）人民政府划定并公告。
+> 市、县（市、区）人民政府根据需要，可以划定其他禁止燃放烟花爆竹的区域并公告。
+
+[第 3 条 · 其他禁放区域划定程序 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 其他禁放区域划定程序。市县政府划定的其他禁放区域应当公告。 -/
+def designatedAndAnnounced (designated announced : Bool) : Bool := designated && announced
+theorem designatedAndAnnounced_rule (designated announced : Bool) : designatedAndAnnounced designated announced = true ↔ designated = true ∧ announced = true := by simp [designatedAndAnnounced]
+example : designatedAndAnnounced true true = true := by decide
+example : designatedAndAnnounced true false = false := by decide
+```
+
+</details>
+
+> 第四条　在禁止燃放区域外，下列地点禁止燃放烟花爆竹：
+> （一）文物保护单位；
+> （二）车站、码头、机场等交通枢纽及铁路线路安全保护区内；
+> （三）易燃易爆物品生产、储存、经营单位；
+> （四）输变电设施安全保护区内；
+> （五）托育机构、幼儿园、学校及其他教育机构、医疗机构、养老机构；
+> （六）殡仪馆、经营性公墓、公益性公墓；
+> （七）文化馆、博物馆、图书馆、体育馆等公共文体活动场所；
+> （八）风景名胜区、山林等重点防火区；
+> （九）军事设施安全保护区；
+> （十）法律、法规以及县级以上人民政府规定的禁止燃放烟花爆竹的其他地点。
+> 禁止燃放烟花爆竹的地点，其所有权人、使用权人或者管理单位应当设置禁止燃放警示标识，做好安全提示和防范工作。
+
+[第 4 条 · 警示标识设置责任 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 警示标识设置责任。禁止地点的所有权人、使用权人或管理单位须设置警示标识。 -/
+def mustPostWarning (prohibitedLocation responsibleParty : Bool) : Bool := prohibitedLocation && responsibleParty
+theorem mustPostWarning_rule (prohibitedLocation responsibleParty : Bool) : mustPostWarning prohibitedLocation responsibleParty = true ↔ prohibitedLocation = true ∧ responsibleParty = true := by simp [mustPostWarning]
+example : mustPostWarning true true = true := by decide
+example : mustPostWarning true false = false := by decide
+```
+
+</details>
+
+> 第五条　在禁止燃放烟花爆竹的区域和地点，不得销售烟花爆竹。
+
+[第 5 条 · 销售限制 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 销售限制。在禁止区域或者禁止地点不得销售。 -/
+def saleProhibited (area location : Bool) : Bool := area || location
+theorem saleProhibited_rule (area location : Bool) : saleProhibited area location = true ↔ area = true ∨ location = true := by simp [saleProhibited]
+example : saleProhibited false true = true := by decide
+example : saleProhibited false false = false := by decide
+```
+
+</details>
+
+> 第六条　重污染天气预警期间，本市行政区域内全面禁止燃放烟花爆竹。
+> 市人民政府应当通过新闻媒体等及时向社会发布重污染天气预警信息和禁止燃放烟花爆竹公告。
+
+[第 6 条 · 市政府公告内容 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L63)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市政府公告内容。重污染天气公告义务包括发布预警信息和禁放公告。 -/
+def bothNoticesPublished (warningPublished banPublished : Bool) : Bool := warningPublished && banPublished
+theorem bothNoticesPublished_rule (warningPublished banPublished : Bool) : bothNoticesPublished warningPublished banPublished = true ↔ warningPublished = true ∧ banPublished = true := by simp [bothNoticesPublished]
+example : bothNoticesPublished true true = true := by decide
+example : bothNoticesPublished true false = false := by decide
+```
+
+</details>
+
+> 第八条　在禁止燃放烟花爆竹的区域、地点外，不得采取危害公共安全和人身、财产安全的方式燃放烟花爆竹；倡导少放或者不放烟花爆竹。
+
+[第 8 条 · 禁止地点外的安全约束 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L74)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止地点外的安全约束。处于禁止区域和地点外且行为危害安全时适用本条禁止。 -/
+def outsideSafetyProhibition (outsideProhibitedSites endangersSafety : Bool) : Bool := outsideProhibitedSites && endangersSafety
+theorem outsideSafetyProhibition_rule (outsideProhibitedSites endangersSafety : Bool) : outsideSafetyProhibition outsideProhibitedSites endangersSafety = true ↔ outsideProhibitedSites = true ∧ endangersSafety = true := by simp [outsideSafetyProhibition]
+example : outsideSafetyProhibition true true = true := by decide
+example : outsideSafetyProhibition true false = false := by decide
+```
+
+</details>
+
+> 第十一条　村民委员会、居民委员会、业主委员会、物业服务企业应当配合有关部门、乡镇人民政府、街道办事处做好日常宣传、引导和监督工作，及时劝阻、报告违反规定燃放烟花爆竹行为。
+> 鼓励村民委员会、居民委员会、业主委员会依法将燃放烟花爆竹的相关内容纳入村规民约、居民公约、业主管理规约。
+
+[第 11 条 · 社区组织及物业服务企业职责 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L84)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 社区组织及物业服务企业职责。列举主体应及时劝阻和报告违法燃放。 -/
+def communityResponseRequired (coveredBody violationObserved : Bool) : Bool := coveredBody && violationObserved
+theorem communityResponseRequired_rule (coveredBody violationObserved : Bool) : communityResponseRequired coveredBody violationObserved = true ↔ coveredBody = true ∧ violationObserved = true := by simp [communityResponseRequired]
+example : communityResponseRequired true true = true := by decide
+example : communityResponseRequired true false = false := by decide
+```
+
+</details>
+
+> 第十四条　在禁止燃放烟花爆竹的区域内，庆典、婚庆、殡仪等服务经营者和物业服务企业、酒店、宾馆等单位，应当严格遵守禁止燃放烟花爆竹的规定，不得向服务对象提供代为购买、燃放烟花爆竹的服务，告知服务对象禁止燃放烟花爆竹，对违法燃放烟花爆竹的行为予以劝阻，劝阻无效的应当及时向公安机关报告。
+
+[第 14 条 · 向公安机关报告 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L95)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向公安机关报告。禁放区内列举服务单位劝阻无效时须及时报告。 -/
+def mustReportAfterWarning (coveredProviderInArea warningFailed : Bool) : Bool := coveredProviderInArea && warningFailed
+theorem mustReportAfterWarning_rule (coveredProviderInArea warningFailed : Bool) : mustReportAfterWarning coveredProviderInArea warningFailed = true ↔ coveredProviderInArea = true ∧ warningFailed = true := by simp [mustReportAfterWarning]
+example : mustReportAfterWarning true true = true := by decide
+example : mustReportAfterWarning true false = false := by decide
+```
+
+</details>
+
+> 第十五条　违反本条例规定，在禁止燃放烟花爆竹的区域和地点燃放烟花爆竹，或者以危害公共安全和人身、财产安全的方式燃放烟花爆竹的，由公安机关责令停止燃放，处二百元以上五百元以下的罚款；构成违反治安管理行为的，依法给予治安管理处罚。
+> 违反本条例规定，在禁止燃放烟花爆竹的区域内，庆典、婚庆、殡仪等服务经营者和物业服务企业、酒店、宾馆等单位对违法燃放烟花爆竹的行为不劝阻或者劝阻无效后不报告的，由公安机关给予二百元以上五百元以下的罚款。
+
+[第 15 条 · 罚款幅度 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 罚款幅度。罚款数额为二百元以上五百元以下。 -/
+def fineInRange (yuan : Nat) : Bool := decide (200 ≤ yuan ∧ yuan ≤ 500)
+theorem fineInRange_rule (yuan : Nat) : fineInRange yuan = true ↔ 200 ≤ yuan ∧ yuan ≤ 500 := by simp [fineInRange]
+example : fineInRange 200 = true := by decide
+example : fineInRange 501 = false := by decide
+```
+
+</details>
+
+> 第十六条　在禁止燃放烟花爆竹的区域和地点，施放混合气体礼炮、电子鞭炮、电子礼炮，危害公共安全或者造成环境噪声污染的，依照有关法律、法规予以处罚。
+
+[第 16 条 · 环境噪声污染的处罚转致 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L116)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 环境噪声污染的处罚转致。本条所列行为在禁止区位造成环境噪声污染时，依有关法律法规处罚。 -/
+def noiseSanctionReferral (listedConductInProhibitedSite noisePollution : Bool) : Bool := listedConductInProhibitedSite && noisePollution
+theorem noiseSanctionReferral_rule (listedConductInProhibitedSite noisePollution : Bool) : noiseSanctionReferral listedConductInProhibitedSite noisePollution = true ↔ listedConductInProhibitedSite = true ∧ noisePollution = true := by simp [noiseSanctionReferral]
+example : noiseSanctionReferral true true = true := by decide
+example : noiseSanctionReferral true false = false := by decide
+```
+
+</details>
+
+> 第十七条　负有燃放烟花爆竹管理职责的部门及其工作人员在燃放烟花爆竹管理工作中玩忽职守、滥用职权、徇私舞弊的，对直接负责的主管人员和其他直接责任人员，依法给予处分。
+
+[第 17 条 · 处分责任 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L126)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处分责任。存在所列管理失职违法情形时，对直接责任人员依法给予处分。 -/
+def disciplinaryActionRequired (directlyResponsible coveredMisconduct : Bool) : Bool := directlyResponsible && coveredMisconduct
+theorem disciplinaryActionRequired_rule (directlyResponsible coveredMisconduct : Bool) : disciplinaryActionRequired directlyResponsible coveredMisconduct = true ↔ directlyResponsible = true ∧ coveredMisconduct = true := by simp [disciplinaryActionRequired]
+example : disciplinaryActionRequired true true = true := by decide
+example : disciplinaryActionRequired true false = false := by decide
+```
+
+</details>
+
+> 第十九条　本条例自2022年5月1日起施行。
+> PAGE
+> — 6 —
+
+[第 19 条 · 施行日 · 查看 Lean 形式化](宣城市燃放烟花爆竹管理条例.lean#L136)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。所查日期须在原文施行日或之后。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def effectiveFrom (date : Nat) : Bool := decide (20220501 ≤ date)
+theorem effectiveFrom_rule (date : Nat) : effectiveFrom date = true ↔ 20220501 ≤ date := by simp [effectiveFrom]
+example : effectiveFrom 20220501 = true := by decide
+example : effectiveFrom 20220430 = false := by decide
+```
+
+</details>
+
 ### [宣城市电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff8081819b697220019ba08333c74eed)
 
 国家库镜像公布日 2025-12-10，施行日 2026-03-01。
@@ -369,6 +679,70 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 </details>
 
+### [宣城市青弋江灌区管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282180936347)
+
+索引公布日 2017-08-17，施行日 2018-01-01。
+
+> 第一条　为了加强青弋江灌区的建设、管理和保护，合理配置和高效利用水资源，发挥水利工程的社会效益和经济效益，根据《中华人民共和国水法》《中华人民共和国防洪法》《中华人民共和国河道管理条例》等有关法律、行政法规，结合青弋江灌区实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](宣城市青弋江灌区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。所选目的包括加强灌区建设管理保护和合理高效利用水资源。 -/
+def irrigationAndWaterObjectives (strengthenDistrictStewardship rationalEfficientWaterUse : Bool) : Bool := strengthenDistrictStewardship && rationalEfficientWaterUse
+theorem irrigationAndWaterObjectives_rule (strengthenDistrictStewardship rationalEfficientWaterUse : Bool) : irrigationAndWaterObjectives strengthenDistrictStewardship rationalEfficientWaterUse = true ↔ strengthenDistrictStewardship = true ∧ rationalEfficientWaterUse = true := by simp [irrigationAndWaterObjectives]
+example : irrigationAndWaterObjectives true true = true := by decide
+example : irrigationAndWaterObjectives true false = false := by decide
+```
+
+</details>
+
+> 第十七条　禁止在灌区水利工程管理范围内从事下列活动：
+> （一）在河道、渠道、水库内设置影响行洪和输水的物体或者种植林木及高秆作物或者在堤身种树；
+> （二）倾倒、堆放、排放影响水利工程安全运行或者污染水体的废弃物；
+> （三）在堤身、护堤地和水库大坝、渠道、水闸、电站管理范围内建房、放牧、开渠、打井、爆破、挖窖、挖塘、葬坟、采石、取土、扒口、开采地下资源以及开展集市贸易；
+> （四）向水库倾倒垃圾或者渣土，在水库内筑坝拦汊或者填占水库；
+> （五）损毁、破坏水利工程设施及其附属设施和设备；
+> （六）其他影响水利工程效益发挥、有碍水利工程安全运行的活动。
+> 在灌区水利工程保护范围内，不得从事影响水利工程运行和危害水利工程安全的爆破、打井、采石、取土等活动。
+
+[第 17 条 · 水库垃圾倾倒 · 查看 Lean 形式化](宣城市青弋江灌区管理条例.lean#L21)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水库垃圾倾倒。管理范围内向水库倾倒垃圾属于禁止情形。 -/
+def reservoirDumpingProhibited (inManagementScope dumpingGarbageIntoReservoir : Bool) : Bool := inManagementScope && dumpingGarbageIntoReservoir
+theorem reservoirDumpingProhibited_rule (inManagementScope dumpingGarbageIntoReservoir : Bool) : reservoirDumpingProhibited inManagementScope dumpingGarbageIntoReservoir = true ↔ inManagementScope = true ∧ dumpingGarbageIntoReservoir = true := by simp [reservoirDumpingProhibited]
+example : reservoirDumpingProhibited true true = true := by decide
+example : reservoirDumpingProhibited true false = false := by decide
+```
+
+</details>
+
+> 第三十三条　本条例自2018年1月1日起施行。
+> PAGE
+> — 10 —
+
+[第 33 条 · 施行日 · 查看 Lean 形式化](宣城市青弋江灌区管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。所查日期须在原文施行日或之后。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def effectiveFrom (date : Nat) : Bool := decide (20180101 ≤ date)
+theorem effectiveFrom_rule (date : Nat) : effectiveFrom date = true ↔ 20180101 ≤ date := by simp [effectiveFrom]
+example : effectiveFrom 20180101 = true := by decide
+example : effectiveFrom 20171231 = false := by decide
+```
+
+</details>
+
 ### [宣纸保护和发展条例](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01632382915e41b8)
 
 索引公布日 2018-04-20，施行日 2018-10-01。
@@ -417,15 +791,15 @@ example : ¬ inferiorOrFakeGoodsFineAmountCompliant 100 49 ∧
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [宣城市人民代表大会及其常务委员会立法程序规定](原文/宣城市人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d170251112) | 32 | [第 3 条 · 报告报送要求](条文补录2401.lean#L11) · [第 4 条 · 组织实施主体](条文补录2201.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 7 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 12 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 13 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 14 条 · 决定审批主体](条文补录2201.lean#L25) · [第 15 条 · 过半数](条文补录101.lean#L13) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 18 条 · 过半数](条文补录101.lean#L26) · [第 19 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [20](宣城市人民代表大会及其常务委员会立法程序规定.lean#L11) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 23 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 24 条 · 期限余量](数值规则.lean#L11) · [第 25 条 · 日数余量](条文补录001.lean#L14) · [第 26 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 27 条 · 决定审批主体](条文补录2201.lean#L38) · [第 28 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 29 条 · 过半数](条文补录101.lean#L42) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 31 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 32 条 · 施行日](条文补录001.lean#L28) |
-| [宣城市传统村落保护条例](原文/宣城市传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176cc5b163244ef) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 12 条 · 期限余量](数值规则.lean#L24) · [第 13 条 · 并列两项任务](条文补录1101.lean#L13) · [第 14 条 · 普遍禁止](条文补录701.lean#L14) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [17](宣城市传统村落保护条例.lean#L11) · [第 18 条 · 分项义务](条文补录301.lean#L31) · [第 19 条 · 禁止行为](条文补录001.lean#L41) · [20](宣城市传统村落保护条例.lean#L30) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 23 条 · 并列行为核对](条文补录2301.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L27) · [第 25 条 · 并列两项任务](条文补录1101.lean#L26) · [第 26 条 · 条件许可行为](条文补录901.lean#L12) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 28 条 · 条件义务](条文补录401.lean#L41) · [第 29 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L31) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 32 条 · 罚款区间](条文补录001.lean#L62) · [第 33 条 · 罚款区间](条文补录001.lean#L75) · [第 34 条 · 罚款区间](条文补录001.lean#L88) · [第 35 条 · 任一情形](条文补录001.lean#L102) · [第 36 条 · 条件义务](条文补录401.lean#L54) · [第 37 条 · 本法规术语与完整定义的双向比对](条文补录14202.lean#L12) · [第 38 条 · 施行日](条文补录14201.lean#L14) |
+| [宣城市传统村落保护条例](原文/宣城市传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176cc5b163244ef) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 7 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 9 条 · 义务](行为规范001.lean#L19) · [第 10 条 · 义务](行为规范001.lean#L23) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 12 条 · 期限余量](数值规则.lean#L24) · [第 13 条 · 并列两项任务](条文补录1101.lean#L13) · [第 14 条 · 普遍禁止](条文补录701.lean#L14) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [17](宣城市传统村落保护条例.lean#L11) · [第 18 条 · 分项义务](条文补录301.lean#L31) · [第 19 条 · 禁止行为](条文补录001.lean#L41) · [20](宣城市传统村落保护条例.lean#L30) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 23 条 · 并列行为核对](条文补录2301.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L27) · [第 25 条 · 并列两项任务](条文补录1101.lean#L26) · [第 26 条 · 条件许可行为](条文补录901.lean#L12) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 28 条 · 条件义务](条文补录401.lean#L41) · [第 29 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L31) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 32 条 · 罚款区间](条文补录001.lean#L62) · [第 33 条 · 罚款区间](条文补录001.lean#L75) · [第 34 条 · 罚款区间](条文补录001.lean#L88) · [第 35 条 · 任一情形](条文补录001.lean#L102) · [第 36 条 · 条件义务](条文补录401.lean#L54) · [第 37 条 · 本法规术语与完整定义的双向比对](条文补录14202.lean#L12) · [第 38 条 · 施行日](条文补录14201.lean#L14) |
 | [宣城市住宅小区物业管理条例](原文/宣城市住宅小区物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b554aad692151) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L48) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 并列三项任务](条文补录1101.lean#L39) · [第 5 条 · 分项义务](条文补录301.lean#L64) · [第 6 条 · 分项义务](条文补录301.lean#L85) · [第 7 条 · 职责分工事项](条文补录801.lean#L26) · [第 8 条 · 分项义务](条文补录301.lean#L107) · [第 9 条 · 并列五项任务](条文补录1101.lean#L52) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 12 条 · 清单义务适用](条文补录2001.lean#L13) · [第 13 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 14 条 · 办理管理主体](条文补录2201.lean#L51) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 16 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 17 条 · 全部条件](条文补录001.lean#L119) · [第 18 条 · 期限余量](数值规则.lean#L41) · [第 19 条 · 义务](行为规范001.lean#L38) · [第 20 条 · 义务](行为规范001.lean#L42) · [第 21 条 · 条件义务](条文补录401.lean#L67) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L54) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 24 条 · 将字限定与同案行为核对](条文补录8101.lean#L26) · [第 25 条 · 工作日数余量](条文补录001.lean#L138) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [28](宣城市住宅小区物业管理条例.lean#L11) · [第 29 条 · 组织实施主体](条文补录2201.lean#L64) · [第 30 条 · 义务](行为规范001.lean#L46) · [第 31 条 · 义务](行为规范001.lean#L50) · [第 32 条 · 阶段义务](条文补录501.lean#L28) · [第 33 条 · 书面方式](条文补录1201.lean#L13) · [第 34 条 · 登记备案要求](条文补录2401.lean#L24) · [第 35 条 · 禁止行为](条文补录001.lean#L152) · [第 36 条 · 数量下限](条文补录101.lean#L55) · [第 37 条 · 条件义务](条文补录401.lean#L80) · [第 38 条 · 条件许可行为](条文补录901.lean#L25) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 40 条 · 条件义务](条文补录401.lean#L93) · [第 41 条 · 义务](行为规范001.lean#L54) · [42](宣城市住宅小区物业管理条例.lean#L29) · [第 43 条 · 阶段义务](条文补录501.lean#L41) · [第 44 条 · 条件义务](条文补录401.lean#L106) · [第 45 条 · 适用语境与禁止行为](条文补录13801.lean#L28) · [第 46 条 · 数量上限](条文补录101.lean#L67) · [第 47 条 · 条件义务](条文补录401.lean#L119) · [第 48 条 · 义务](行为规范001.lean#L58) · [第 49 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 50 条 · 数量下限](条文补录101.lean#L80) · [第 51 条 · 及时办理](条文补录1201.lean#L26) · [第 52 条 · 可选办理方式](条文补录3101.lean#L26) · [第 53 条 · 工作日数余量](条文补录001.lean#L173) · [第 54 条 · 并列两项任务](条文补录1101.lean#L65) · [第 55 条 · 工作日数余量](条文补录001.lean#L196) · [第 56 条 · 罚款区间](条文补录001.lean#L211) · [第 57 条 · 罚款区间](条文补录001.lean#L224) · [第 58 条 · 罚款区间](条文补录001.lean#L237) · [第 59 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 60 条 · 罚款区间](条文补录001.lean#L250) · [第 61 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 62 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 63 条 · 施行日](条文补录001.lean#L263) |
-| [宣城市养犬管理条例](原文/宣城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8a35315953e7) | 23 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 3 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 4 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 7 条 · 协助职责核对](条文补录2801.lean#L13) · [第 8 条 · 明示途径核对](条文补录2701.lean#L12) · [9](宣城市养犬管理条例.lean#L11) · [10](宣城市养犬管理条例.lean#L33) · [第 11 条 · 清单义务适用](条文补录2001.lean#L27) · [第 13 条 · 日数余量](条文补录001.lean#L276) · [第 14 条 · 期限余量](数值规则.lean#L61) · [第 15 条 · 分项义务](条文补录301.lean#L128) · [第 16 条 · 条件义务](条文补录401.lean#L132) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 18 条 · 条件义务](条文补录401.lean#L145) · [第 19 条 · 任一情形](条文补录001.lean#L292) · [第 20 条 · 任一情形](条文补录001.lean#L309) · [第 21 条 · 法律法规转致](条文补录1001.lean#L39) · [第 22 条 · 日数余量](条文补录001.lean#L326) · [第 23 条 · 施行日](条文补录001.lean#L340) |
+| [宣城市养犬管理条例](原文/宣城市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8a35315953e7) | 23 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 3 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 4 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 6 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 7 条 · 协助职责核对](条文补录2801.lean#L13) · [第 8 条 · 明示途径核对](条文补录2701.lean#L12) · [9](宣城市养犬管理条例.lean#L11) · [10](宣城市养犬管理条例.lean#L33) · [第 11 条 · 清单义务适用](条文补录2001.lean#L27) · [第 13 条 · 日数余量](条文补录001.lean#L276) · [第 14 条 · 期限余量](数值规则.lean#L61) · [第 15 条 · 分项义务](条文补录301.lean#L128) · [第 16 条 · 条件义务](条文补录401.lean#L132) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 18 条 · 条件义务](条文补录401.lean#L145) · [第 19 条 · 任一情形](条文补录001.lean#L292) · [第 20 条 · 任一情形](条文补录001.lean#L309) · [第 21 条 · 法律法规转致](条文补录1001.lean#L39) · [第 22 条 · 日数余量](条文补录001.lean#L326) · [第 23 条 · 施行日](条文补录001.lean#L340) |
+| [宣城市居家养老服务条例](原文/宣城市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018560dd979f3f61) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L372) · [3](宣城市居家养老服务条例.lean#L11) · [4](宣城市居家养老服务条例.lean#L21) · [第 5 条 · 未满周岁](条文补录101.lean#L93) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 8 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 9 条 · 义务](行为规范001.lean#L96) · [第 10 条 · 条件许可行为](条文补录901.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L100) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 13 条 · 条件义务](条文补录401.lean#L197) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 15 条 · 规定要求核对](条文补录1401.lean#L26) · [第 16 条 · 阶段义务](条文补录501.lean#L54) · [第 17 条 · 支持事项](条文补录1501.lean#L12) · [第 18 条 · 并列两项任务](条文补录1101.lean#L78) · [第 19 条 · 鼓励事项](条文补录1501.lean#L26) · [第 20 条 · 鼓励事项](条文补录1501.lean#L40) · [第 21 条 · 鼓励事项](条文补录1501.lean#L54) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 24 条 · 鼓励事项](条文补录1501.lean#L68) · [第 25 条 · 清单权利适用](条文补录2001.lean#L41) · [26](宣城市居家养老服务条例.lean#L40) · [第 27 条 · 义务](行为规范001.lean#L104) · [第 28 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 29 条 · 法律法规转致](条文补录1001.lean#L65) · [第 30 条 · 施行日](条文补录001.lean#L494) |
 | [宣城市敬亭山风景名胜区条例](原文/宣城市敬亭山风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a0164cf30b55f074b) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 3 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L111) · [第 6 条 · 分项义务](条文补录301.lean#L396) · [第 7 条 · 义务](行为规范001.lean#L115) · [第 8 条 · 制定编制主体](条文补录2201.lean#L77) · [第 9 条 · 分句条件义务](条文补录601.lean#L40) · [第 10 条 · 阶段义务](条文补录501.lean#L67) · [第 11 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 14 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 15 条 · 义务](行为规范001.lean#L119) · [第 16 条 · 普遍禁止](条文补录701.lean#L79) · [第 17 条 · 义务](行为规范001.lean#L123) · [第 18 条 · 义务](行为规范001.lean#L127) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 21 条 · 转引依据与办理记录](条文补录14203.lean#L10) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 24 条 · 义务](行为规范001.lean#L131) · [第 25 条 · 擅自行为限制](条文补录1301.lean#L39) · [第 26 条 · 分项禁止](条文补录301.lean#L420) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 28 条 · 分句条件义务](条文补录601.lean#L66) · [第 29 条 · 罚款区间](条文补录001.lean#L507) · [第 30 条 · 任一情形](条文补录001.lean#L520) · [第 31 条 · 罚款区间](数值规则.lean#L91) · [第 32 条 · 罚款区间](条文补录001.lean#L535) · [第 33 条 · 罚款区间](条文补录001.lean#L548) · [第 34 条 · 罚款区间](条文补录001.lean#L564) · [第 35 条 · 罚款区间](条文补录001.lean#L581) · [第 36 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 37 条 · 列举情形择一核对](条文补录4201.lean#L25) · [38](宣城市敬亭山风景名胜区条例.lean#L11) · [第 39 条 · 施行日](条文补录14201.lean#L28) |
-| [宣城市文明行为促进条例](原文/宣城市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166f620219c12d2) | 46 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L448) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 机构身份与应办事项记录](条文补录14801.lean#L10) · [第 9 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 11 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 13 条 · 列举前两项分别核对](条文补录6101.lean#L96) · [第 14 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 17 条 · 义务](行为规范001.lean#L138) · [第 19 条 · 鼓励事项](条文补录1501.lean#L82) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 22 条 · 条件义务](条文补录401.lean#L210) · [第 23 条 · 鼓励事项](条文补录1501.lean#L96) · [第 25 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 26 条 · 鼓励事项](条文补录1501.lean#L124) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 28 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 35 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [37](宣城市文明行为促进条例.lean#L11) · [第 38 条 · 并列三项任务](条文补录1101.lean#L91) · [第 39 条 · 罚款区间](条文补录001.lean#L594) · [第 40 条 · 罚款区间](数值规则.lean#L104) · [42](宣城市文明行为促进条例.lean#L26) · [第 43 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 45 条 · 可选组织及规划](条文补录3101.lean#L40) · [第 46 条 · 施行日](条文补录14201.lean#L42) |
+| [宣城市文明行为促进条例](原文/宣城市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166f620219c12d2) | 46 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L448) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 机构身份与应办事项记录](条文补录14801.lean#L10) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 9 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 11 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L79) · [第 13 条 · 列举前两项分别核对](条文补录6101.lean#L96) · [第 14 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 17 条 · 义务](行为规范001.lean#L138) · [第 19 条 · 鼓励事项](条文补录1501.lean#L82) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 22 条 · 条件义务](条文补录401.lean#L210) · [第 23 条 · 鼓励事项](条文补录1501.lean#L96) · [第 25 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 26 条 · 鼓励事项](条文补录1501.lean#L124) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 28 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 30 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 35 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [37](宣城市文明行为促进条例.lean#L11) · [第 38 条 · 并列三项任务](条文补录1101.lean#L91) · [第 39 条 · 罚款区间](条文补录001.lean#L594) · [第 40 条 · 罚款区间](数值规则.lean#L104) · [第 41 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [42](宣城市文明行为促进条例.lean#L26) · [第 43 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 45 条 · 可选组织及规划](条文补录3101.lean#L40) · [第 46 条 · 施行日](条文补录14201.lean#L42) |
+| [宣城市民宿促进条例](原文/宣城市民宿促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b2251dc65e0) | 22 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L464) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 职责分工事项](条文补录801.lean#L101) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 9 条 · 层级履行核对](条文补录4701.lean#L13) · [第 10 条 · 加强工作](条文补录1701.lean#L12) · [第 11 条 · 主体许可行为](条文补录901.lean#L90) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L129) · [13](宣城市民宿促进条例.lean#L11) · [第 14 条 · 主体许可行为](条文补录901.lean#L103) · [第 15 条 · 并列两项任务](条文补录1101.lean#L104) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 17 条 · 并列三项任务](条文补录1101.lean#L117) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 19 条 · 规定要求核对](条文补录1401.lean#L39) · [第 20 条 · 分项义务](条文补录301.lean#L480) · [第 21 条 · 法律法规转致](条文补录1001.lean#L91) · [第 22 条 · 施行日](条文补录001.lean#L609) |
+| [宣城市燃放烟花爆竹管理条例](原文/宣城市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e700f33130b93) | 19 | [1](宣城市燃放烟花爆竹管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L502) · [3](宣城市燃放烟花爆竹管理条例.lean#L21) · [4](宣城市燃放烟花爆竹管理条例.lean#L32) · [5](宣城市燃放烟花爆竹管理条例.lean#L53) · [6](宣城市燃放烟花爆竹管理条例.lean#L63) · [第 7 条 · 条件义务](条文补录401.lean#L223) · [8](宣城市燃放烟花爆竹管理条例.lean#L74) · [第 9 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 10 条 · 直接负责事项](条文补录801.lean#L116) · [11](宣城市燃放烟花爆竹管理条例.lean#L84) · [第 12 条 · 并列义务](条文补录401.lean#L236) · [第 13 条 · 义务](行为规范001.lean#L12) · [14](宣城市燃放烟花爆竹管理条例.lean#L95) · [15](宣城市燃放烟花爆竹管理条例.lean#L105) · [16](宣城市燃放烟花爆竹管理条例.lean#L116) · [17](宣城市燃放烟花爆竹管理条例.lean#L126) · [第 18 条 · 法律法规转致](条文补录1001.lean#L104) · [19](宣城市燃放烟花爆竹管理条例.lean#L136) |
 | [宣城市电梯安全管理条例](原文/宣城市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697220019ba08333c74eed) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L518) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 加强工作](条文补录1701.lean#L25) · [第 6 条 · 并列两项任务](条文补录1101.lean#L130) · [第 7 条 · 数量下限](条文补录101.lean#L114) · [第 8 条 · 义务](行为规范001.lean#L145) · [第 9 条 · 数量下限](条文补录101.lean#L131) · [第 10 条 · 数量下限](条文补录101.lean#L148) · [第 11 条 · 禁止事项正反记录核对](条文补录9701.lean#L72) · [第 12 条 · 条件义务](条文补录401.lean#L249) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 14 条 · 条件履责分支核对](条文补录3701.lean#L82) · [15](宣城市电梯安全管理条例.lean#L13) · [第 16 条 · 条件许可行为](条文补录901.lean#L116) · [第 17 条 · 分项义务](条文补录301.lean#L535) · [第 18 条 · 分项禁止](条文补录301.lean#L555) · [第 19 条 · 罚款区间](条文补录001.lean#L622) · [第 20 条 · 罚款区间](条文补录001.lean#L635) · [第 21 条 · 罚款区间](条文补录001.lean#L648) · [第 22 条 · 责任转致核对](条文补录3301.lean#L12) · [23](施行日期.lean#L1) |
+| [宣城市青弋江灌区管理条例](原文/宣城市青弋江灌区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282180936347) | 33 | [1](宣城市青弋江灌区管理条例.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 明确事项核对](条文补录3001.lean#L25) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 义务](行为规范001.lean#L152) · [第 6 条 · 义务](行为规范001.lean#L156) · [第 7 条 · 义务](行为规范001.lean#L160) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 分句条件义务](条文补录601.lean#L79) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L262) · [第 12 条 · 办理管理主体](条文补录2201.lean#L90) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 14 条 · 条件义务](条文补录401.lean#L275) · [第 15 条 · 义务](行为规范001.lean#L164) · [第 16 条 · 义务](行为规范001.lean#L168) · [17](宣城市青弋江灌区管理条例.lean#L21) · [第 18 条 · 禁止行为](条文补录001.lean#L661) · [第 19 条 · 禁止](行为规范001.lean#L172) · [第 20 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 21 条 · 条件义务](条文补录401.lean#L288) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 23 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 24 条 · 分句条件义务](条文补录601.lean#L92) · [第 25 条 · 阶段禁止](条文补录501.lean#L80) · [第 26 条 · 罚款区间](数值规则.lean#L117) · [第 27 条 · 罚款区间](条文补录001.lean#L677) · [第 28 条 · 罚款区间](条文补录001.lean#L690) · [第 29 条 · 罚款区间](条文补录001.lean#L704) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 32 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) · [33](宣城市青弋江灌区管理条例.lean#L38) |
 | [宣纸保护和发展条例](原文/宣纸保护和发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01632382915e41b8) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L179) · [第 5 条 · 义务](行为规范001.lean#L183) · [第 6 条 · 组织及个人监督权核对](条文补录4001.lean#L11) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 8 条 · 义务](行为规范001.lean#L187) · [第 9 条 · 直接负责事项](条文补录801.lean#L161) · [第 10 条 · 分项义务](条文补录301.lean#L580) · [第 11 条 · 义务](行为规范001.lean#L191) · [第 12 条 · 分项义务](条文补录301.lean#L599) · [第 13 条 · 义务](行为规范001.lean#L195) · [第 14 条 · 义务](行为规范001.lean#L199) · [第 15 条 · 清单义务适用](条文补录2001.lean#L55) · [第 16 条 · 禁止行为](条文补录001.lean#L717) · [第 17 条 · 义务](行为规范001.lean#L203) · [第 18 条 · 主体许可行为](条文补录901.lean#L129) · [第 19 条 · 分项义务](条文补录301.lean#L618) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 21 条 · 并列两项任务](条文补录1101.lean#L143) · [第 22 条 · 义务](行为规范001.lean#L207) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 24 条 · 义务](行为规范001.lean#L211) · [第 25 条 · 义务](行为规范001.lean#L215) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L155) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 29 条 · 并列两项任务](条文补录1101.lean#L156) · [第 30 条 · 义务](行为规范001.lean#L219) · [第 32 条 · 义务](行为规范001.lean#L223) · [第 33 条 · 义务](行为规范001.lean#L227) · [第 34 条 · 任一情形](条文补录001.lean#L736) · [第 35 条 · 禁止行为](条文补录001.lean#L754) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 37 条 · 工作日数余量](条文补录001.lean#L772) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 40 条 · 罚款区间](数值规则.lean#L130) · [第 41 条 · 责令改正事项核对](条文补录8901.lean#L26) · [42](宣纸保护和发展条例.lean#L11) · [第 43 条 · 任一情形](条文补录001.lean#L785) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 45 条 · 施行日](条文补录14201.lean#L56) |
-| [宣城市城市管理条例](原文/宣城市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a3bda035ae6) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 并列义务](条文补录401.lean#L158) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 5 条 · 村居委员会职责](条文补录701.lean#L40) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 9 条 · 义务](行为规范001.lean#L65) · [第 10 条 · 义务](行为规范001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L73) · [第 12 条 · 义务](行为规范001.lean#L77) · [第 13 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 14 条 · 分项义务](条文补录301.lean#L152) · [第 15 条 · 分项义务](条文补录301.lean#L170) · [第 16 条 · 普遍禁止](条文补录701.lean#L53) · [第 17 条 · 分项义务](条文补录301.lean#L189) · [第 18 条 · 分项禁止](条文补录301.lean#L211) · [第 19 条 · 规划方案核对](条文补录1401.lean#L13) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 21 条 · 分项义务](条文补录301.lean#L230) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 23 条 · 禁止](行为规范001.lean#L81) · [第 24 条 · 分项禁止](条文补录301.lean#L249) · [第 25 条 · 分项义务](条文补录301.lean#L270) · [第 26 条 · 分项义务](条文补录301.lean#L290) · [第 27 条 · 分项义务](条文补录301.lean#L309) · [第 28 条 · 分项义务](条文补录301.lean#L329) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 30 条 · 分项义务](条文补录301.lean#L348) · [第 32 条 · 会同办理](条文补录1201.lean#L39) · [第 33 条 · 直接负责事项](条文补录801.lean#L41) · [第 34 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 35 条 · 分句条件义务](条文补录601.lean#L27) · [第 36 条 · 直接负责事项](条文补录801.lean#L56) · [第 37 条 · 条件义务](条文补录401.lean#L171) · [第 38 条 · 各级职责](条文补录701.lean#L66) · [第 39 条 · 义务](行为规范001.lean#L85) · [第 40 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 42 条 · 并列义务](条文补录401.lean#L184) · [第 43 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 44 条 · 主体许可行为](条文补录901.lean#L38) · [第 45 条 · 条件许可行为](条文补录901.lean#L51) · [第 46 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 47 条 · 期限余量](数值规则.lean#L75) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 49 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 50 条 · 义务](行为规范001.lean#L89) · [第 51 条 · 条件权利行使](条文补录901.lean#L64) · [第 52 条 · 罚款区间](条文补录001.lean#L353) · [第 53 条 · 罚款区间](条文补录001.lean#L366) · [第 54 条 · 责令事项核对](条文补录2601.lean#L12) · [第 55 条 · 罚款区间](条文补录001.lean#L380) · [第 56 条 · 罚款区间](条文补录001.lean#L394) · [第 57 条 · 罚款区间](条文补录001.lean#L407) · [第 58 条 · 罚款区间](条文补录001.lean#L420) · [第 59 条 · 任一情形](条文补录001.lean#L433) · [第 60 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 61 条 · 罚款区间](条文补录001.lean#L451) · [第 62 条 · 罚款区间](条文补录001.lean#L466) · [第 63 条 · 罚款区间](条文补录001.lean#L480) · [第 64 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 65 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 66 条 · 法律法规转致](条文补录1001.lean#L52) · [第 67 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 68 条 · 施行日](条文补录14401.lean#L14) |
-| [宣城市居家养老服务条例](原文/宣城市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f7018560dd979f3f61) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L372) · [第 5 条 · 未满周岁](条文补录101.lean#L93) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 8 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 9 条 · 义务](行为规范001.lean#L96) · [第 10 条 · 条件许可行为](条文补录901.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L100) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 13 条 · 条件义务](条文补录401.lean#L197) · [第 14 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 15 条 · 规定要求核对](条文补录1401.lean#L26) · [第 16 条 · 阶段义务](条文补录501.lean#L54) · [第 17 条 · 支持事项](条文补录1501.lean#L12) · [第 18 条 · 并列两项任务](条文补录1101.lean#L78) · [第 19 条 · 鼓励事项](条文补录1501.lean#L26) · [第 20 条 · 鼓励事项](条文补录1501.lean#L40) · [第 21 条 · 鼓励事项](条文补录1501.lean#L54) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 23 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 24 条 · 鼓励事项](条文补录1501.lean#L68) · [第 25 条 · 清单权利适用](条文补录2001.lean#L41) · [第 27 条 · 义务](行为规范001.lean#L104) · [第 28 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 29 条 · 法律法规转致](条文补录1001.lean#L65) · [第 30 条 · 施行日](条文补录001.lean#L494) |
-| [宣城市民宿促进条例](原文/宣城市民宿促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01941b2251dc65e0) | 22 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L464) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 职责分工事项](条文补录801.lean#L101) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 9 条 · 层级履行核对](条文补录4701.lean#L13) · [第 10 条 · 加强工作](条文补录1701.lean#L12) · [第 11 条 · 主体许可行为](条文补录901.lean#L90) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 14 条 · 主体许可行为](条文补录901.lean#L103) · [第 15 条 · 并列两项任务](条文补录1101.lean#L104) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 17 条 · 并列三项任务](条文补录1101.lean#L117) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 19 条 · 规定要求核对](条文补录1401.lean#L39) · [第 20 条 · 分项义务](条文补录301.lean#L480) · [第 21 条 · 法律法规转致](条文补录1001.lean#L91) · [第 22 条 · 施行日](条文补录001.lean#L609) |
-| [宣城市燃放烟花爆竹管理条例](原文/宣城市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e700f33130b93) | 19 | [第 2 条 · 地域和事项](条文补录301.lean#L502) · [第 7 条 · 条件义务](条文补录401.lean#L223) · [第 9 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 10 条 · 直接负责事项](条文补录801.lean#L116) · [第 12 条 · 并列义务](条文补录401.lean#L236) · [第 13 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 法律法规转致](条文补录1001.lean#L104) |
-| [宣城市青弋江灌区管理条例](原文/宣城市青弋江灌区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282180936347) | 33 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 明确事项核对](条文补录3001.lean#L25) · [第 4 条 · 直接负责事项](条文补录801.lean#L146) · [第 5 条 · 义务](行为规范001.lean#L152) · [第 6 条 · 义务](行为规范001.lean#L156) · [第 7 条 · 义务](行为规范001.lean#L160) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 分句条件义务](条文补录601.lean#L79) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L262) · [第 12 条 · 办理管理主体](条文补录2201.lean#L90) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 14 条 · 条件义务](条文补录401.lean#L275) · [第 15 条 · 义务](行为规范001.lean#L164) · [第 16 条 · 义务](行为规范001.lean#L168) · [第 18 条 · 禁止行为](条文补录001.lean#L661) · [第 19 条 · 禁止](行为规范001.lean#L172) · [第 20 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 21 条 · 条件义务](条文补录401.lean#L288) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 23 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 24 条 · 分句条件义务](条文补录601.lean#L92) · [第 25 条 · 阶段禁止](条文补录501.lean#L80) · [第 26 条 · 罚款区间](数值规则.lean#L117) · [第 27 条 · 罚款区间](条文补录001.lean#L677) · [第 28 条 · 罚款区间](条文补录001.lean#L690) · [第 29 条 · 罚款区间](条文补录001.lean#L704) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 32 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) |
+| [宣城市城市管理条例](原文/宣城市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a3bda035ae6) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 并列义务](条文补录401.lean#L158) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 5 条 · 村居委员会职责](条文补录701.lean#L40) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 9 条 · 义务](行为规范001.lean#L65) · [第 10 条 · 义务](行为规范001.lean#L69) · [第 11 条 · 义务](行为规范001.lean#L73) · [第 12 条 · 义务](行为规范001.lean#L77) · [第 13 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 14 条 · 分项义务](条文补录301.lean#L152) · [第 15 条 · 分项义务](条文补录301.lean#L170) · [第 16 条 · 普遍禁止](条文补录701.lean#L53) · [第 17 条 · 分项义务](条文补录301.lean#L189) · [第 18 条 · 分项禁止](条文补录301.lean#L211) · [第 19 条 · 规划方案核对](条文补录1401.lean#L13) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 21 条 · 分项义务](条文补录301.lean#L230) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 23 条 · 禁止](行为规范001.lean#L81) · [第 24 条 · 分项禁止](条文补录301.lean#L249) · [第 25 条 · 分项义务](条文补录301.lean#L270) · [第 26 条 · 分项义务](条文补录301.lean#L290) · [第 27 条 · 分项义务](条文补录301.lean#L309) · [第 28 条 · 分项义务](条文补录301.lean#L329) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 30 条 · 分项义务](条文补录301.lean#L348) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 32 条 · 会同办理](条文补录1201.lean#L39) · [第 33 条 · 直接负责事项](条文补录801.lean#L41) · [第 34 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 35 条 · 分句条件义务](条文补录601.lean#L27) · [第 36 条 · 直接负责事项](条文补录801.lean#L56) · [第 37 条 · 条件义务](条文补录401.lean#L171) · [第 38 条 · 各级职责](条文补录701.lean#L66) · [第 39 条 · 义务](行为规范001.lean#L85) · [第 40 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 42 条 · 并列义务](条文补录401.lean#L184) · [第 43 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 44 条 · 主体许可行为](条文补录901.lean#L38) · [第 45 条 · 条件许可行为](条文补录901.lean#L51) · [第 46 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 47 条 · 期限余量](数值规则.lean#L75) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 49 条 · 参照事件与行动次序核对](条文补录8201.lean#L11) · [第 50 条 · 义务](行为规范001.lean#L89) · [第 51 条 · 条件权利行使](条文补录901.lean#L64) · [第 52 条 · 罚款区间](条文补录001.lean#L353) · [第 53 条 · 罚款区间](条文补录001.lean#L366) · [第 54 条 · 责令事项核对](条文补录2601.lean#L12) · [第 55 条 · 罚款区间](条文补录001.lean#L380) · [第 56 条 · 罚款区间](条文补录001.lean#L394) · [第 57 条 · 罚款区间](条文补录001.lean#L407) · [第 58 条 · 罚款区间](条文补录001.lean#L420) · [第 59 条 · 任一情形](条文补录001.lean#L433) · [第 60 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 61 条 · 罚款区间](条文补录001.lean#L451) · [第 62 条 · 罚款区间](条文补录001.lean#L466) · [第 63 条 · 罚款区间](条文补录001.lean#L480) · [第 64 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 65 条 · 列举行为行政处分核对](条文补录3401.lean#L12) · [第 66 条 · 法律法规转致](条文补录1001.lean#L52) · [第 67 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 68 条 · 施行日](条文补录14401.lean#L14) |

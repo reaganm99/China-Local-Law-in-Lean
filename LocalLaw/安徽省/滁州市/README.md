@@ -2,7 +2,7 @@
 
 [返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 17 件合计 **561 条**，0 件条数待核。已开始 17 件，含 507 条规则和 16 条施行日。
+候选 **17 件**。其中 17 件合计 **561 条**，0 件条数待核。已开始 17 件，含 530 条规则和 17 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,76 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [滁州市人民代表大会及其常务委员会立法程序规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e421a52326)
+
+施行日 2016-05-01。
+
+> 第一条　根据《中华人民共和国立法法》、《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》和《安徽省人民代表大会及其常务委员会立法条例》，结合本市实际，制定本规定。
+
+[第 1 条 · 制定依据 · 查看 Lean 形式化](滁州市人民代表大会及其常务委员会立法程序规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定依据。记录三项制定依据与本市实际。 -/
+def localContextRequiredRule (legislation organization provincial localContext : Bool) : Bool :=
+  legislation && organization && provincial && localContext
+
+theorem localContextRequired (a b c : Bool) :
+    localContextRequiredRule a b c false = false := by
+  simp [localContextRequiredRule]
+
+example : localContextRequiredRule true true true true = true := by decide
+example : localContextRequiredRule true false true true = false := by decide
+```
+
+</details>
+
+> 第二条　本规定适用于市人民代表大会及其常务委员会制定、修改、解释和废止法规的活动。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](滁州市人民代表大会及其常务委员会立法程序规定.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。市人大或其常委会进行法规制定、修改、解释、废止时纳入适用。 -/
+def specifiedBodyRequiredRule (specifiedBody enact amend interpret repeal : Bool) : Bool :=
+  specifiedBody && (enact || amend || interpret || repeal)
+
+theorem specifiedBodyRequired (a b c d : Bool) :
+    specifiedBodyRequiredRule false a b c d = false := by
+  simp [specifiedBodyRequiredRule]
+
+example : specifiedBodyRequiredRule true false false false true = true := by decide
+example : specifiedBodyRequiredRule true false false false false = false := by decide
+```
+
+</details>
+
+> 第二十条　常务委员会分组审议法规案时，应全文宣读法规草案或法规草案修改文本；提交常务委员会表决的法规草案表决稿，在表决前应在全体会议上全文宣读。
+
+[第 20 条 · 全文宣读 · 查看 Lean 形式化](滁州市人民代表大会及其常务委员会立法程序规定.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全文宣读。分组审议环节与全体会议表决前分别核对全文宣读。 -/
+def preVoteReadingRequiredRule (groupReview submitted groupRead plenaryReadBeforeVote : Bool) : Bool :=
+  (!groupReview || groupRead) && (!submitted || plenaryReadBeforeVote)
+
+theorem preVoteReadingRequired (read : Bool) :
+    preVoteReadingRequiredRule true true read false = false := by
+  simp [preVoteReadingRequiredRule]
+
+example : preVoteReadingRequiredRule true true true true = true := by decide
+example : preVoteReadingRequiredRule true true false true = false := by decide
+```
+
+</details>
 
 ### [滁州市优化营商环境条例](https://flk.npc.gov.cn/detail?id=ff8081817dc2b0a3017dc62941790842)
 
@@ -297,6 +367,315 @@ example : smokingIsGovernancePriority true false false = false := rfl
 
 </details>
 
+### [滁州市燃放烟花爆竹管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176cc4955c84473)
+
+索引公布日 2020-12-02，施行日 2021-01-01。
+
+> 第一条　为加强对燃放烟花爆竹的管理，保障公共安全和人身、财产安全，减少环境污染，倡导健康文明生活方式，根据国务院《烟花爆竹安全管理条例》和有关法律、行政法规的规定，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。核对管理、安全、污染减量和生活方式四项目的。 -/
+def pollutionPurposeRequiredRule (management safety pollution healthyLiving : Bool) : Bool :=
+  management && safety && pollution && healthyLiving
+
+theorem pollutionPurposeRequired (a b c : Bool) :
+    pollutionPurposeRequiredRule a b false c = false := by
+  simp [pollutionPurposeRequiredRule]
+
+example : pollutionPurposeRequiredRule true true true true = true := by decide
+example : pollutionPurposeRequiredRule false true true true = false := by decide
+```
+
+</details>
+
+> 第三条　燃放烟花爆竹遵循禁限结合、教育引导和安全文明的原则。
+
+[第 3 条 · 管理原则 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管理原则。同时体现禁限结合、教育引导和安全文明。 -/
+def civilSafetyPrincipleRequiredRule (combined education civilSafety : Bool) : Bool :=
+  combined && education && civilSafety
+
+theorem civilSafetyPrincipleRequired (a b : Bool) :
+    civilSafetyPrincipleRequiredRule a b false = false := by
+  simp [civilSafetyPrincipleRequiredRule]
+
+example : civilSafetyPrincipleRequiredRule true true true = true := by decide
+example : civilSafetyPrincipleRequiredRule true false true = false := by decide
+```
+
+</details>
+
+> 第四条　市、县（市、区）城市建成区内禁止燃放烟花爆竹，具体范围由市、县（市、区）人民政府根据实际确定并向社会公布。
+> 市、县（市、区）人民政府根据需要可以划定其他禁止燃放烟花爆竹的区域，并向社会公布。
+
+[第 4 条 · 划定和公布 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 划定和公布。建成区具体范围由市、县级人民政府依实际确定并公布，其他区域也须公布。 -/
+def areaPublicationRequiredRule (competentGovernment determined published : Bool) : Bool :=
+  competentGovernment && determined && published
+
+theorem areaPublicationRequired (a b : Bool) :
+    areaPublicationRequiredRule a b false = false := by
+  simp [areaPublicationRequiredRule]
+
+example : areaPublicationRequiredRule true true true = true := by decide
+example : areaPublicationRequiredRule true true false = false := by decide
+```
+
+</details>
+
+> 第五条　禁止在下列地点燃放烟花爆竹：
+> （一）文物保护单位、国家机关、幼儿园、学校、医疗机构、养老机构；
+> （二）车站、码头、机场等交通枢纽，高速公路、隧道、高架路、立交桥等交通设施以及铁路线路安全保护区内；
+> （三）易燃易爆物品生产、储存、销售场所及其周边安全范围内；
+> （四）输变电设施安全保护区内；
+> （五）展览馆、博物馆、图书馆、档案馆等公共文化场所；
+> （六）风景名胜区、山林、草场、苗圃等重点防火区以及工厂、矿山内严禁烟火的场所；
+> （七）重要军事设施保护区；
+> （八）监狱、看守所、拘留所等监管场所及其周边；
+> （九）商场、集贸市场、体育场馆、公共娱乐场所等人员密集的场所；
+> （十）法律、法规规定的其他禁止燃放烟花爆竹的地点。
+> 禁止燃放烟花爆竹的地点，其所有权人、使用权人或者管理单位应当设置禁止燃放烟花爆竹警示标识，并负责管理和维护。
+
+[第 5 条 · 警示标识管理 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 警示标识管理。禁放地点的所有权人、使用权人或者管理单位负有标识设置、管理及维护义务。 -/
+def signMaintenanceRequiredRule (coveredActor installed managed maintained : Bool) : Bool :=
+  !coveredActor || (installed && managed && maintained)
+
+theorem signMaintenanceRequired (a b : Bool) :
+    signMaintenanceRequiredRule true a b false = false := by
+  simp [signMaintenanceRequiredRule]
+
+example : signMaintenanceRequiredRule true true true true = true := by decide
+example : signMaintenanceRequiredRule true true false true = false := by decide
+```
+
+</details>
+
+> 第六条　禁止燃放烟花爆竹区域以外的乡镇人民政府所在地建成区内限制燃放烟花爆竹，具体范围由县（市、区）人民政府根据实际确定，并向社会公布。
+> 在限制燃放烟花爆竹的区域内，除农历除夕至正月初三以及正月十五全天允许燃放烟花爆竹以外，其他时间每日二十二时至次日五时禁止燃放烟花爆竹。
+
+[第 6 条 · 限放范围公告 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 限放范围公告。禁放区域外的乡镇驻地建成区限放范围由县级人民政府根据实际确定并公布。 -/
+def townshipRangePublishedRule (countyGovernment actualConditions published : Bool) : Bool :=
+  countyGovernment && actualConditions && published
+
+theorem townshipRangePublished (a : Bool) :
+    townshipRangePublishedRule true a false = false := by
+  simp [townshipRangePublishedRule]
+
+example : townshipRangePublishedRule true true true = true := by decide
+example : townshipRangePublishedRule false true true = false := by decide
+```
+
+</details>
+
+> 第七条　黄色及以上等级重污染天气预警期间，本市行政区域内全面禁止燃放烟花爆竹。重污染天气预警信息由市人民政府按照规定程序向社会公布。
+
+[第 7 条 · 预警信息公告 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L99)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预警信息公告。市人民政府按照规定程序向社会公布预警信息。 -/
+def alertProcedureRequiredRule (municipalGovernment prescribedProcedure published : Bool) : Bool :=
+  municipalGovernment && prescribedProcedure && published
+
+theorem alertProcedureRequired (a : Bool) :
+    alertProcedureRequiredRule true false a = false := by
+  simp [alertProcedureRequiredRule]
+
+example : alertProcedureRequiredRule true true true = true := by decide
+example : alertProcedureRequiredRule true true false = false := by decide
+```
+
+</details>
+
+> 第九条　在禁止燃放烟花爆竹的区域外，燃放烟花爆竹应当遵守下列安全要求：
+> （一）不得在建筑物走廊、楼梯、屋顶、阳台、窗口燃放烟花爆竹；
+> （二）不得向行人、车辆、建（构）筑物、公共绿地、地下管网等投掷烟花爆竹；
+> （三）不得妨碍行人、车辆安全通行和影响交通秩序；
+> （四）不得采用其他危害公共安全和人身、财产安全的方式。
+
+[第 9 条 · 交通秩序 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L114)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 交通秩序。对禁放区外情形核对行人和车辆通行及交通秩序。 -/
+def vehiclePassageRequiredRule (pedestrianBlocked vehicleBlocked trafficDisrupted : Bool) : Bool :=
+  !pedestrianBlocked && !vehicleBlocked && !trafficDisrupted
+
+theorem vehiclePassageRequired (a b : Bool) :
+    vehiclePassageRequiredRule a true b = false := by
+  simp [vehiclePassageRequiredRule]
+
+example : vehiclePassageRequiredRule false false false = true := by decide
+example : vehiclePassageRequiredRule false false true = false := by decide
+```
+
+</details>
+
+> 第十四条　鼓励单位和个人对违反本条例规定的行为进行劝阻、举报；公安机关、应急管理等部门接到举报后应当及时查处，并对举报人信息予以保密；经查证属实的，给予举报人奖励。举报和奖励办法由县级以上人民政府另行制定。
+
+[第 14 条 · 举报处理 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L133)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报处理。收到举报时核对及时查处、保密和查证属实后的奖励。 -/
+def verifiedReportRewardRequiredRule (received timely confidential verified rewarded : Bool) : Bool :=
+  !received || (timely && confidential && (!verified || rewarded))
+
+theorem verifiedReportRewardRequired (a b : Bool) :
+    verifiedReportRewardRequiredRule true a b true false = false := by
+  simp [verifiedReportRewardRequiredRule]
+
+example : verifiedReportRewardRequiredRule true true true false false = true := by decide
+example : verifiedReportRewardRequiredRule true true false true true = false := by decide
+```
+
+</details>
+
+> 第十五条　在禁止燃放烟花爆竹的区域、时间内，从事物业服务、婚丧喜庆服务以及酒店、宾馆等的经营者，应当提前告知服务对象禁止燃放烟花爆竹的规定；对违法燃放烟花爆竹的行为予以劝阻，劝阻无效的应当及时向公安机关报告。
+
+[第 15 条 · 服务经营者义务 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L148)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 服务经营者义务。适用时核对事前告知，发生违法时劝阻，劝阻无效时及时报告。 -/
+def failedDiscouragementRequiresReportRule (covered notified violation discouraged failed reported : Bool) : Bool :=
+  !covered || (notified && (!violation || (discouraged && (!failed || reported))))
+
+theorem failedDiscouragementRequiresReport (a b : Bool) :
+    failedDiscouragementRequiresReportRule true a true b true false = false := by
+  simp [failedDiscouragementRequiresReportRule]
+
+example : failedDiscouragementRequiresReportRule true true true true true true = true := by decide
+example : failedDiscouragementRequiresReportRule true false false false false false = false := by decide
+```
+
+</details>
+
+> 第十六条　市、县（市、区）人民政府确定的重大公共活动，确需在禁止燃放烟花爆竹区域、地点、时间内举办焰火晚会或者其他大型焰火燃放活动的，主办单位应当按照分级管理的规定向公安机关提出申请。
+
+[第 16 条 · 申请程序 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L163)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申请程序。对政府确定的重大公共活动，在禁放范围内确有举办大型活动需要时产生主办单位申请义务。 -/
+def applicationRequiresNecessityRule (governmentDesignated restricted largeEvent necessary : Bool) : Bool :=
+  governmentDesignated && restricted && largeEvent && necessary
+
+theorem applicationRequiresNecessity (a b c : Bool) :
+    applicationRequiresNecessityRule a b c false = false := by
+  simp [applicationRequiresNecessityRule]
+
+example : applicationRequiresNecessityRule true true true true = true := by decide
+example : applicationRequiresNecessityRule true false true true = false := by decide
+```
+
+</details>
+
+> 第十九条　有关主管部门及其工作人员违反本条例规定，在燃放烟花爆竹管理工作中玩忽职守、滥用职权、徇私舞弊的，由有关机关按照管理权限对直接负责的主管人员和其他直接责任人员，依法给予处分。
+
+[第 19 条 · 依法处分 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L178)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法处分。符合失职等违规条件的直接负责人员由有管理权限的机关依法处分。 -/
+def disciplinaryAuthorityRequiredRule (misconduct directlyResponsible competent lawful : Bool) : Bool :=
+  misconduct && directlyResponsible && competent && lawful
+
+theorem disciplinaryAuthorityRequired (a b c : Bool) :
+    disciplinaryAuthorityRequiredRule a b false c = false := by
+  simp [disciplinaryAuthorityRequiredRule]
+
+example : disciplinaryAuthorityRequiredRule true true true true = true := by decide
+example : disciplinaryAuthorityRequiredRule true false true true = false := by decide
+```
+
+</details>
+
+> 第二十条　在禁止燃放烟花爆竹的区域、地点、时间内，施放电子礼炮等烟花爆竹替代物品，造成环境污染的，依照有关法律、法规的规定处罚。
+
+[第 20 条 · 替代品污染处罚转介 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L193)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 替代品污染处罚转介。禁放范围内施放替代品造成污染时，依有关法律、法规处理。 -/
+def pollutionRequiredForReferralRule (restricted substitute pollution : Bool) : Bool :=
+  restricted && substitute && pollution
+
+theorem pollutionRequiredForReferral (a b : Bool) :
+    pollutionRequiredForReferralRule a b false = false := by
+  simp [pollutionRequiredForReferralRule]
+
+example : pollutionRequiredForReferralRule true true true = true := by decide
+example : pollutionRequiredForReferralRule false true true = false := by decide
+```
+
+</details>
+
+> 第二十二条　本条例自2021年1月1日起施行。
+> PAGE
+> — 2 —
+
+[第 22 条 · 施行日 · 查看 Lean 形式化](滁州市燃放烟花爆竹管理条例.lean#L208)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。用年月日整数比较原文施行起点与给定日期。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def effectiveStartIncludedRule (date : Nat) : Bool :=
+  decide (20210101 ≤ date)
+
+theorem effectiveStartIncluded  :
+    effectiveStartIncludedRule 20210101 = true := by
+  simp [effectiveStartIncludedRule]
+
+example : effectiveStartIncludedRule 20210101 = true := by decide
+example : effectiveStartIncludedRule 20201231 = false := by decide
+```
+
+</details>
+
 ### [滁州市琅琊山风景名胜区条例](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010164cf25506c6f65)
 
 索引公布日 2018-07-02，施行日 2018-07-02。
@@ -393,9 +772,102 @@ example : ¬ admissionProhibitedByCapacity 10 1 11 := by
 
 </details>
 
+### [滁州市非物质文化遗产保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f435060b2)
+
+索引公布日 2017-09-29，施行日 2018-01-01。
+
+> 第四条　非物质文化遗产保护工作应当贯彻保护为主、抢救第一、合理利用、传承发展的方针，坚持政府主导、部门负责、社会参与的原则。
+
+[第 4 条 · 保护工作原则 · 查看 Lean 形式化](滁州市非物质文化遗产保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护工作原则。核对政府主导、部门负责和社会参与。 -/
+def socialParticipationRequiredRule (governmentLead departmentResponsibility participation : Bool) : Bool :=
+  governmentLead && departmentResponsibility && participation
+
+theorem socialParticipationRequired (a b : Bool) :
+    socialParticipationRequiredRule a b false = false := by
+  simp [socialParticipationRequiredRule]
+
+example : socialParticipationRequiredRule true true true = true := by decide
+example : socialParticipationRequiredRule true false true = false := by decide
+```
+
+</details>
+
+> 第二十五条　在有效保护的基础上，鼓励和支持公民、法人和其他组织合理利用非物质文化遗产资源，开发具有地方特色的传统文化产品、服务和旅游项目。
+
+[第 25 条 · 开发利用支持条件 · 查看 Lean 形式化](滁州市非物质文化遗产保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发利用支持条件。有效保护基础上的合理利用及地方特色开发属于本条鼓励支持范围。 -/
+def effectiveProtectionRequiredRule (underProtection reasonable localCharacter : Bool) : Bool :=
+  underProtection && reasonable && localCharacter
+
+theorem effectiveProtectionRequired (a b : Bool) :
+    effectiveProtectionRequiredRule false a b = false := by
+  simp [effectiveProtectionRequiredRule]
+
+example : effectiveProtectionRequiredRule true true true = true := by decide
+example : effectiveProtectionRequiredRule true false true = false := by decide
+```
+
+</details>
+
 ### [滁州市高标准农田建设和保护条例](https://flk.npc.gov.cn/detail?id=ff8081819c230ff2019c4552fa917ddc)
 
-索引公布日 2026-01-12。
+索引公布日 2026-01-12，施行日 2026-02-01。
+
+> 第五条　县（市、区）人民政府应当优先把具备条件的永久基本农田和灌溉条件好、粮食产量高、增产潜力大的耕地规划建设成高标准农田。
+> 禁止在25度以上坡耕地、严格管控类耕地、生态保护红线（红线内集中连片梯田或与保护对象共生的连片耕地除外）、退耕还林还草还湖还牧区域、城镇规划区范围内等开展高标准农田建设。
+
+[第 5 条 · 规划优先对象 · 查看 Lean 形式化](滁州市高标准农田建设和保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划优先对象。具备条件的永久基本农田，或者同时具有三项所列条件的耕地属于本条优先规划对象。 -/
+def qualifiedPermanentFarmlandPriorityRule (qualifiedPermanent goodIrrigation highYield growthPotential : Bool) : Bool :=
+  qualifiedPermanent || (goodIrrigation && highYield && growthPotential)
+
+theorem qualifiedPermanentFarmlandPriority (a b c : Bool) :
+    qualifiedPermanentFarmlandPriorityRule true a b c = true := by
+  simp [qualifiedPermanentFarmlandPriorityRule]
+
+example : qualifiedPermanentFarmlandPriorityRule false true true true = true := by decide
+example : qualifiedPermanentFarmlandPriorityRule false true true false = false := by decide
+```
+
+</details>
+
+> 第六条　市、县（市、区）人民政府农业农村主管部门应当会同发展改革、自然资源、水行政、文物、林业等部门，遵循国土空间规划，衔接耕地保护、生态保护、水利资源利用等有关规划，广泛征求社会意见，组织编制本行政区域高标准农田建设方案，经本级人民政府批准后组织实施。
+
+[第 6 条 · 实施前批准 · 查看 Lean 形式化](滁州市高标准农田建设和保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 实施前批准。以本级政府批准作为建设方案组织实施的程序条件。 -/
+def sameLevelApprovalRequiredRule (jointPreparation planningCoordination publicConsultation sameLevelApproval : Bool) : Bool :=
+  jointPreparation && planningCoordination && publicConsultation && sameLevelApproval
+
+theorem sameLevelApprovalRequired (a b c : Bool) :
+    sameLevelApprovalRequiredRule a b c false = false := by
+  simp [sameLevelApprovalRequiredRule]
+
+example : sameLevelApprovalRequiredRule true true true true = true := by decide
+example : sameLevelApprovalRequiredRule true true false true = false := by decide
+```
+
+</details>
 
 > 第二十二条　本条例自2026年2月1日起施行。
 
@@ -424,20 +896,20 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [滁州市人民代表大会及其常务委员会立法程序规定](原文/滁州市人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e421a52326) | 32 | [1](滁州市人民代表大会及其常务委员会立法程序规定.lean#L11) · [2](滁州市人民代表大会及其常务委员会立法程序规定.lean#L26) · [第 3 条 · 报告报送要求](条文补录2401.lean#L11) · [第 4 条 · 组织实施主体](条文补录2201.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 7 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L54) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 12 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 13 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 14 条 · 决定审批主体](条文补录2201.lean#L25) · [第 15 条 · 过半数](条文补录101.lean#L13) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L67) · [第 18 条 · 过半数](条文补录101.lean#L26) · [第 19 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [20](滁州市人民代表大会及其常务委员会立法程序规定.lean#L41) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 23 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 24 条 · 期限余量](数值规则.lean#L24) · [第 25 条 · 日数余量](条文补录001.lean#L62) · [第 26 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 27 条 · 决定审批主体](条文补录2201.lean#L38) · [第 28 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 29 条 · 过半数](条文补录101.lean#L42) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 31 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 32 条 · 施行日](条文补录001.lean#L76) |
 | [滁州市优化营商环境条例](原文/滁州市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817dc2b0a3017dc62941790842) | 50 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 并列四项任务](条文补录1101.lean#L91) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 8 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L61) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 11 条 · 支持事项](条文补录1501.lean#L40) · [第 12 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 13 条 · 期限余量](数值规则.lean#L37) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 15 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 16 条 · 并列四项任务](条文补录1101.lean#L104) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 19 条 · 并列三项任务](条文补录1101.lean#L117) · [第 20 条 · 义务](行为规范001.lean#L65) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 24 条 · 及时办理](条文补录1201.lean#L26) · [25](滁州市优化营商环境条例.lean#L11) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 27 条 · 工作日数余量](条文补录001.lean#L89) · [第 28 条 · 条件义务](条文补录401.lean#L80) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 30 条 · 义务](行为规范001.lean#L69) · [第 31 条 · 层级履行核对](条文补录4701.lean#L58) · [第 32 条 · 义务](行为规范001.lean#L73) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 34 条 · 公示公开要求](条文补录2401.lean#L24) · [第 35 条 · 义务](行为规范001.lean#L77) · [第 36 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 37 条 · 并列两项任务](条文补录1101.lean#L130) · [第 38 条 · 义务](行为规范001.lean#L81) · [第 40 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 41 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 42 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 43 条 · 条件下的义务与禁止](条文补录601.lean#L40) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 45 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [第 46 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 47 条 · 许可条件与方式](条文补录2101.lean#L25) · [第 48 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 49 条 · 法律行政法规转致](条文补录1001.lean#L39) · [第 50 条 · 施行日](条文补录001.lean#L103) |
 | [滁州市住宅小区物业管理条例](原文/滁州市住宅小区物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019081b6508934ff) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L46) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 分项义务](条文补录301.lean#L62) · [第 6 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 村居委员会职责](条文补录701.lean#L40) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 9 条 · 义务](行为规范001.lean#L88) · [第 10 条 · 日数余量](条文补录001.lean#L116) · [第 11 条 · 阶段义务](条文补录501.lean#L15) · [第 12 条 · 分句条件义务](条文补录601.lean#L53) · [第 13 条 · 阶段义务](条文补录501.lean#L28) · [第 14 条 · 鼓励事项](条文补录1501.lean#L54) · [第 15 条 · 分句条件义务](条文补录601.lean#L66) · [第 16 条 · 分项禁止](条文补录301.lean#L87) · [第 17 条 · 日数余量](条文补录001.lean#L130) · [第 18 条 · 日数余量](条文补录001.lean#L148) · [第 19 条 · 可选办理方式](条文补录3101.lean#L26) · [第 20 条 · 义务中的两个备选分支](条文补录15001.lean#L12) · [21](滁州市住宅小区物业管理条例.lean#L12) · [第 22 条 · 分项禁止](条文补录301.lean#L110) · [第 23 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 24 条 · 义务](行为规范001.lean#L92) · [第 26 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 28 条 · 会同办理](条文补录1201.lean#L39) · [第 29 条 · 分句条件义务](条文补录601.lean#L79) · [第 30 条 · 并列行为核对](条文补录2301.lean#L12) · [第 31 条 · 适用语境与履行义务](条文补录14803.lean#L11) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 33 条 · 分项禁止](条文补录301.lean#L136) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 35 条 · 鼓励事项](条文补录1501.lean#L68) · [第 36 条 · 任一情形](条文补录001.lean#L163) · [第 37 条 · 罚款区间](条文补录001.lean#L178) · [第 38 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 39 条 · 法律法规转致](条文补录1001.lean#L52) · [第 40 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 41 条 · 施行日](条文补录001.lean#L194) |
 | [滁州市养老服务促进条例](原文/滁州市养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b8973019752275c352a6f) | 30 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L182) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 4 条 · 比例下限](条文补录101.lean#L55) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 义务](行为规范001.lean#L106) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L145) · [第 9 条 · 制定文件](条文补录1601.lean#L90) · [第 10 条 · 会同办理](条文补录1201.lean#L52) · [第 11 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 12 条 · 条件义务](条文补录401.lean#L93) · [第 13 条 · 义务](行为规范001.lean#L110) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L12) · [16](滁州市养老服务促进条例.lean#L11) · [第 17 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 18 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 19 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L103) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 22 条 · 并列两项任务](条文补录1101.lean#L169) · [第 23 条 · 义务](行为规范001.lean#L114) · [第 24 条 · 义务](行为规范001.lean#L118) · [第 25 条 · 层级履行核对](条文补录4701.lean#L88) · [第 26 条 · 社会公开](条文补录1201.lean#L65) · [第 27 条 · 并列四项任务](条文补录1101.lean#L182) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L164) · [第 30 条 · 施行日](条文补录001.lean#L220) |
-| [滁州市历史文化名城保护条例](原文/滁州市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b81a500018b82d166a20a62) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 层级职责核对](条文补录4701.lean#L103) · [第 5 条 · 指定主体共同办理的核对](条文补录14204.lean#L10) · [第 6 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 10 条 · 数量下限](条文补录101.lean#L72) · [第 11 条 · 并列义务](条文补录401.lean#L106) · [第 12 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [14](滁州市历史文化名城保护条例.lean#L11) · [第 15 条 · 规划方案核对](条文补录1401.lean#L65) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 普遍禁止](条文补录701.lean#L66) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 20 条 · 逐项履行核对](条文补录4301.lean#L28) · [21](滁州市历史文化名城保护条例.lean#L40) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 23 条 · 按项核对可选方式](条文补录9301.lean#L46) · [第 25 条 · 法律法规转致](条文补录1001.lean#L65) · [第 26 条 · 施行日](条文补录001.lean#L233) |
+| [滁州市历史文化名城保护条例](原文/滁州市历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b81a500018b82d166a20a62) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 层级职责核对](条文补录4701.lean#L103) · [第 5 条 · 指定主体共同办理的核对](条文补录14204.lean#L10) · [第 6 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 10 条 · 数量下限](条文补录101.lean#L72) · [第 11 条 · 并列义务](条文补录401.lean#L106) · [第 12 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 13 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [14](滁州市历史文化名城保护条例.lean#L11) · [第 15 条 · 规划方案核对](条文补录1401.lean#L65) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 普遍禁止](条文补录701.lean#L66) · [第 18 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 20 条 · 逐项履行核对](条文补录4301.lean#L28) · [21](滁州市历史文化名城保护条例.lean#L40) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 23 条 · 按项核对可选方式](条文补录9301.lean#L46) · [第 24 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 25 条 · 法律法规转致](条文补录1001.lean#L65) · [第 26 条 · 施行日](条文补录001.lean#L233) |
 | [滁州市市区饮用水水源保护条例](原文/滁州市市区饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eaf7552a81) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 4 条 · 村居委员会职责](条文补录701.lean#L79) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 7 条 · 并列两项任务](条文补录1101.lean#L195) · [8](滁州市市区饮用水水源保护条例.lean#L11) · [第 9 条 · 制定编制主体](条文补录2201.lean#L51) · [10](滁州市市区饮用水水源保护条例.lean#L31) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 14 条 · 分项禁止](条文补录301.lean#L215) · [第 15 条 · 分项禁止](条文补录301.lean#L236) · [第 17 条 · 并列行为核对](条文补录2301.lean#L40) · [第 18 条 · 及时办理](条文补录1201.lean#L91) · [第 19 条 · 加强工作](条文补录1701.lean#L51) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 21 条 · 加强工作](条文补录1701.lean#L64) · [第 22 条 · 制定文件](条文补录1601.lean#L155) · [第 23 条 · 行动合法性核对](条文补录2501.lean#L65) · [第 24 条 · 加强工作](条文补录1701.lean#L77) · [第 25 条 · 并列行为核对](条文补录2301.lean#L54) · [第 26 条 · 并列三项任务](条文补录1101.lean#L208) · [第 27 条 · 罚款区间](数值规则.lean#L64) · [第 28 条 · 处罚条件及认定核对](条文补录14201.lean#L11) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 30 条 · 施行日](条文补录001.lean#L324) |
 | [滁州市文明行为促进条例](原文/滁州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcb1e1dc21a32) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L276) · [第 4 条 · 职责分工事项](条文补录801.lean#L131) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 并列两项任务](条文补录1101.lean#L221) · [第 7 条 · 办理程度核对](条文补录2501.lean#L78) · [第 8 条 · 义务](行为规范001.lean#L171) · [第 9 条 · 适用语境与选择办理](条文补录14205.lean#L11) · [10](滁州市文明行为促进条例.lean#L11) · [第 11 条 · 制定文件](条文补录1601.lean#L194) · [第 12 条 · 条件许可行为](条文补录901.lean#L12) · [第 13 条 · 并列两项任务](条文补录1101.lean#L234) · [第 14 条 · 加强工作](条文补录1701.lean#L90) · [第 15 条 · 组织开展活动](条文补录1701.lean#L103) · [第 16 条 · 义务](行为规范001.lean#L175) · [第 17 条 · 义务](行为规范001.lean#L179) · [第 18 条 · 义务](行为规范001.lean#L183) · [第 19 条 · 并列三项任务](条文补录1101.lean#L247) · [第 20 条 · 及时办理](条文补录1201.lean#L104) · [第 21 条 · 制定文件](条文补录1601.lean#L207) · [第 22 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 23 条 · 义务](行为规范001.lean#L187) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 25 条 · 条件许可行为](条文补录901.lean#L25) · [第 26 条 · 鼓励事项](条文补录1501.lean#L124) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 28 条 · 罚款区间](数值规则.lean#L90) · [第 29 条 · 罚款区间](条文补录001.lean#L376) · [第 31 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 32 条 · 法律法规转致](条文补录1001.lean#L130) · [第 33 条 · 施行日](条文补录14202.lean#L14) |
+| [滁州市燃放烟花爆竹管理条例](原文/滁州市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176cc4955c84473) | 22 | [1](滁州市燃放烟花爆竹管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L293) · [3](滁州市燃放烟花爆竹管理条例.lean#L26) · [4](滁州市燃放烟花爆竹管理条例.lean#L41) · [5](滁州市燃放烟花爆竹管理条例.lean#L57) · [6](滁州市燃放烟花爆竹管理条例.lean#L83) · [7](滁州市燃放烟花爆竹管理条例.lean#L99) · [第 8 条 · 条件义务](条文补录401.lean#L184) · [9](滁州市燃放烟花爆竹管理条例.lean#L114) · [第 10 条 · 禁止行为](条文补录001.lean#L389) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 12 条 · 直接负责事项](条文补录801.lean#L161) · [第 13 条 · 并列义务](条文补录401.lean#L197) · [14](滁州市燃放烟花爆竹管理条例.lean#L133) · [15](滁州市燃放烟花爆竹管理条例.lean#L148) · [16](滁州市燃放烟花爆竹管理条例.lean#L163) · [第 17 条 · 罚款区间](条文补录001.lean#L405) · [第 18 条 · 罚款区间](数值规则.lean#L103) · [19](滁州市燃放烟花爆竹管理条例.lean#L178) · [20](滁州市燃放烟花爆竹管理条例.lean#L193) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L143) · [22](滁州市燃放烟花爆竹管理条例.lean#L208) |
 | [滁州市琅琊山风景名胜区条例](原文/滁州市琅琊山风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010164cf25506c6f65) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 7 条 · 义务](行为规范001.lean#L194) · [第 8 条 · 职责分工事项](条文补录801.lean#L176) · [第 9 条 · 可选行为记录](条文补录9901.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 11 条 · 分句条件义务](条文补录601.lean#L157) · [第 12 条 · 条件义务](条文补录401.lean#L210) · [第 13 条 · 义务](行为规范001.lean#L198) · [第 14 条 · 书面方式](条文补录1201.lean#L117) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 16 条 · 协调关系核对](条文补录2701.lean#L51) · [第 17 条 · 分句条件义务](条文补录601.lean#L170) · [第 18 条 · 分句条件义务](条文补录601.lean#L183) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 22 条 · 义务](行为规范001.lean#L202) · [第 23 条 · 分句条件义务](条文补录601.lean#L209) · [第 24 条 · 义务和禁令分句分别核对](条文补录10301.lean#L12) · [25](滁州市琅琊山风景名胜区条例.lean#L11) · [第 26 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [27](滁州市琅琊山风景名胜区条例.lean#L33) · [第 28 条 · 禁止行为](条文补录001.lean#L418) · [第 29 条 · 禁止行为](条文补录001.lean#L442) · [30](滁州市琅琊山风景名胜区条例.lean#L56) · [第 31 条 · 义务](行为规范001.lean#L206) · [第 32 条 · 义务](行为规范001.lean#L210) · [第 33 条 · 必经手续要求](条文补录14801.lean#L13) · [第 34 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 35 条 · 罚款区间](数值规则.lean#L116) · [第 36 条 · 罚款区间](条文补录001.lean#L461) · [第 37 条 · 罚款区间](条文补录001.lean#L477) · [第 38 条 · 处理依据转引核对](条文补录13701.lean#L29) · [第 39 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 41 条 · 施行日](条文补录14202.lean#L28) |
-| [凤阳明中都城和明皇陵遗址保护条例](原文/凤阳明中都城和明皇陵遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b5e8676017b60f91d730101) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L31) · [第 7 条 · 直接负责事项](条文补录801.lean#L11) · [第 8 条 · 并列义务](条文补录401.lean#L15) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 12 条 · 禁止行为](条文补录001.lean#L14) · [第 14 条 · 条件义务](条文补录401.lean#L28) · [第 15 条 · 规定要求核对](条文补录1401.lean#L13) · [第 16 条 · 规划方案核对](条文补录1401.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L39) · [第 18 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 19 条 · 分句条件义务](条文补录601.lean#L14) · [第 20 条 · 层级履行核对](条文补录4701.lean#L13) · [第 21 条 · 规划方案核对](条文补录1401.lean#L39) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 23 条 · 并列两项任务](条文补录1101.lean#L13) · [第 24 条 · 罚款区间](数值规则.lean#L11) · [第 25 条 · 罚款区间](条文补录001.lean#L36) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 27 条 · 法律法规转致](条文补录1001.lean#L13) · [第 28 条 · 施行日](条文补录14401.lean#L14) |
+| [滁州市非物质文化遗产保护条例](原文/滁州市非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f435060b2) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L309) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [4](滁州市非物质文化遗产保护条例.lean#L11) · [第 5 条 · 加强工作](条文补录1701.lean#L116) · [第 6 条 · 层级履行核对](条文补录4701.lean#L133) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L77) · [第 8 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 9 条 · 制定文件](条文补录1601.lean#L233) · [第 10 条 · 并列三项任务](条文补录1101.lean#L260) · [第 11 条 · 会同办理](条文补录1201.lean#L130) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 13 条 · 层级履行核对](条文补录4701.lean#L148) · [第 14 条 · 会同办理](条文补录1201.lean#L143) · [第 15 条 · 会同办理](条文补录1201.lean#L156) · [第 16 条 · 条件义务](条文补录401.lean#L223) · [第 17 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L16) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 20 条 · 并列两项任务](条文补录1101.lean#L273) · [第 21 条 · 统筹职责核对](条文补录2801.lean#L26) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 23 条 · 义务](行为规范001.lean#L20) · [第 24 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [25](滁州市非物质文化遗产保护条例.lean#L26) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 27 条 · 条件禁止](条文补录401.lean#L236) · [第 28 条 · 义务](行为规范001.lean#L24) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 31 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 32 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 33 条 · 施行日](条文补录14202.lean#L42) |
+| [滁州市高标准农田建设和保护条例](原文/滁州市高标准农田建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230ff2019c4552fa917ddc) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L387) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [5](滁州市高标准农田建设和保护条例.lean#L11) · [6](滁州市高标准农田建设和保护条例.lean#L27) · [第 7 条 · 组织活动](条文补录1701.lean#L142) · [第 8 条 · 政策表述与资格](条文补录1901.lean#L237) · [第 9 条 · 并列原则核对](条文补录1401.lean#L91) · [第 10 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 11 条 · 事后履责分支核对](条文补录3701.lean#L54) · [第 12 条 · 并列义务](条文补录401.lean#L249) · [第 13 条 · 周期办理](条文补录1201.lean#L195) · [第 14 条 · 职责分工事项](条文补录801.lean#L221) · [第 15 条 · 层级履行核对](条文补录4701.lean#L163) · [第 16 条 · 层级履行核对](条文补录4701.lean#L178) · [第 17 条 · 加强工作](条文补录1701.lean#L155) · [第 18 条 · 层级履行核对](条文补录4701.lean#L193) · [第 19 条 · 禁止行为](条文补录001.lean#L508) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 21 条 · 法律法规转致](条文补录1001.lean#L195) · [22](施行日期.lean#L1) |
+| [凤阳明中都城和明皇陵遗址保护条例](原文/凤阳明中都城和明皇陵遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b5e8676017b60f91d730101) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L31) · [第 7 条 · 直接负责事项](条文补录801.lean#L11) · [第 8 条 · 并列义务](条文补录401.lean#L15) · [第 9 条 · 义务](行为规范001.lean#L35) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 12 条 · 禁止行为](条文补录001.lean#L14) · [第 14 条 · 条件义务](条文补录401.lean#L28) · [第 15 条 · 规定要求核对](条文补录1401.lean#L13) · [第 16 条 · 规划方案核对](条文补录1401.lean#L26) · [第 17 条 · 义务](行为规范001.lean#L39) · [第 18 条 · 行动与明示依据核对](条文补录2501.lean#L13) · [第 19 条 · 分句条件义务](条文补录601.lean#L14) · [第 20 条 · 层级履行核对](条文补录4701.lean#L13) · [第 21 条 · 规划方案核对](条文补录1401.lean#L39) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 23 条 · 并列两项任务](条文补录1101.lean#L13) · [第 24 条 · 罚款区间](数值规则.lean#L11) · [第 25 条 · 罚款区间](条文补录001.lean#L36) · [第 26 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 27 条 · 法律法规转致](条文补录1001.lean#L13) · [第 28 条 · 施行日](条文补录14401.lean#L14) |
 | [滁州市乡村旅游促进条例](原文/滁州市乡村旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c01844fa8c5956fbe) | 30 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 义务](行为规范001.lean#L46) · [第 7 条 · 义务](行为规范001.lean#L50) · [第 8 条 · 组织活动](条文补录1701.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L54) · [第 10 条 · 并列两项任务](条文补录1101.lean#L26) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 14 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 15 条 · 并列两项任务](条文补录1101.lean#L39) · [第 16 条 · 条件义务](条文补录401.lean#L41) · [第 17 条 · 并列两项任务](条文补录1101.lean#L52) · [第 18 条 · 鼓励事项](条文补录1501.lean#L26) · [第 19 条 · 并列三项任务](条文补录1101.lean#L65) · [第 20 条 · 层级履行核对](条文补录4701.lean#L28) · [第 21 条 · 层级履行核对](条文补录4701.lean#L43) · [第 22 条 · 会同办理](条文补录1201.lean#L13) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 24 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 25 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 26 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 27 条 · 并列两项任务](条文补录1101.lean#L78) · [第 28 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L12) · [第 29 条 · 法律行政法规转致](条文补录1001.lean#L26) · [第 30 条 · 施行日](条文补录001.lean#L49) |
-| [滁州市人民代表大会及其常务委员会立法程序规定](原文/滁州市人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e421a52326) | 32 | [第 3 条 · 报告报送要求](条文补录2401.lean#L11) · [第 4 条 · 组织实施主体](条文补录2201.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 6 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 7 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L54) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 11 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 12 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 13 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 14 条 · 决定审批主体](条文补录2201.lean#L25) · [第 15 条 · 过半数](条文补录101.lean#L13) · [第 16 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 17 条 · 条件义务](条文补录401.lean#L67) · [第 18 条 · 过半数](条文补录101.lean#L26) · [第 19 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 22 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 23 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 24 条 · 期限余量](数值规则.lean#L24) · [第 25 条 · 日数余量](条文补录001.lean#L62) · [第 26 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 27 条 · 决定审批主体](条文补录2201.lean#L38) · [第 28 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 29 条 · 过半数](条文补录101.lean#L42) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 31 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 32 条 · 施行日](条文补录001.lean#L76) |
-| [滁州市促进光伏产业高质量发展条例](原文/滁州市促进光伏产业高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101941b0ffb0768a7) | 34 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L166) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 4 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 职责分工事项](条文补录801.lean#L56) · [第 6 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 8 条 · 并列五项任务](条文补录1101.lean#L143) · [第 9 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 12 条 · 支持事项](条文补录1501.lean#L82) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 14 条 · 支持职责核对](条文补录2801.lean#L13) · [第 17 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 20 条 · 并列五项任务](条文补录1101.lean#L156) · [第 21 条 · 鼓励事项](条文补录1501.lean#L96) · [第 22 条 · 鼓励事项](条文补录1501.lean#L110) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 25 条 · 加强工作](条文补录1701.lean#L38) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 27 条 · 义务](行为规范001.lean#L99) · [第 28 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 31 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 32 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 33 条 · 层级履行核对](条文补录4701.lean#L73) · [第 34 条 · 施行日](条文补录001.lean#L207) |
+| [滁州市促进光伏产业高质量发展条例](原文/滁州市促进光伏产业高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f093101941b0ffb0768a7) | 34 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L166) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 4 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 职责分工事项](条文补录801.lean#L56) · [第 6 条 · 两项措施逐项核对](条文补录10401.lean#L31) · [第 7 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 8 条 · 并列五项任务](条文补录1101.lean#L143) · [第 9 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 12 条 · 支持事项](条文补录1501.lean#L82) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 14 条 · 支持职责核对](条文补录2801.lean#L13) · [第 15 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 17 条 · 指定主体共同办理的核对](条文补录13901.lean#L27) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 20 条 · 并列五项任务](条文补录1101.lean#L156) · [第 21 条 · 鼓励事项](条文补录1501.lean#L96) · [第 22 条 · 鼓励事项](条文补录1501.lean#L110) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 25 条 · 加强工作](条文补录1701.lean#L38) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 27 条 · 义务](行为规范001.lean#L99) · [第 28 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 31 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 32 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 33 条 · 层级履行核对](条文补录4701.lean#L73) · [第 34 条 · 施行日](条文补录001.lean#L207) |
 | [滁州市城市绿化条例](原文/滁州市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cdb00ddba4eda) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L199) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L27) · [第 8 条 · 办理程度核对](条文补录2501.lean#L39) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 10 条 · 条件义务](条文补录401.lean#L119) · [第 11 条 · 比例下限](条文补录101.lean#L86) · [第 12 条 · 数量下限](条文补录101.lean#L102) · [第 13 条 · 阶段义务](条文补录501.lean#L41) · [第 14 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 15 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 16 条 · 比例下限](条文补录101.lean#L119) · [第 17 条 · 转引依据与办理记录](条文补录14802.lean#L10) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 19 条 · 条件下的义务与禁止](条文补录601.lean#L92) · [第 20 条 · 并列行为核对](条文补录2301.lean#L26) · [第 21 条 · 日数余量](条文补录001.lean#L246) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 23 条 · 并列义务](条文补录401.lean#L132) · [第 24 条 · 条件义务](条文补录401.lean#L145) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 27 条 · 禁止](行为规范001.lean#L125) · [第 28 条 · 条件义务](条文补录401.lean#L158) · [第 29 条 · 禁止行为](条文补录001.lean#L262) · [第 30 条 · 义务](行为规范001.lean#L129) · [第 31 条 · 义务](行为规范001.lean#L133) · [第 32 条 · 义务](行为规范001.lean#L137) · [第 33 条 · 义务](行为规范001.lean#L141) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 35 条 · 同版引款前件](条文补录10201.lean#L12) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 37 条 · 罚款区间](条文补录001.lean#L284) · [第 38 条 · 罚款区间](数值规则.lean#L51) · [第 39 条 · 罚款区间](条文补录001.lean#L297) · [第 40 条 · 罚款区间](条文补录001.lean#L310) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 43 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 44 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 45 条 · 施行日](条文补录14401.lean#L28) |
 | [滁州市扬尘污染防治条例](原文/滁州市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167e316ae3c4590) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L260) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 5 条 · 义务](行为规范001.lean#L148) · [第 6 条 · 义务](行为规范001.lean#L152) · [第 7 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 8 条 · 直接负责事项](条文补录801.lean#L116) · [第 9 条 · 义务](行为规范001.lean#L156) · [第 10 条 · 并列行为核对](条文补录2301.lean#L68) · [第 12 条 · 清单义务适用](条文补录2001.lean#L13) · [第 13 条 · 清单义务适用](条文补录2001.lean#L27) · [第 14 条 · 清单义务适用](条文补录2001.lean#L41) · [第 15 条 · 清单义务适用](条文补录2001.lean#L55) · [第 16 条 · 清单义务适用](条文补录2001.lean#L69) · [第 17 条 · 逐项履行和适用性核对](条文补录7901.lean#L45) · [第 18 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 22 条 · 清单义务适用](条文补录2001.lean#L83) · [第 23 条 · 分句条件义务](条文补录601.lean#L131) · [第 24 条 · 层级履行核对](条文补录4701.lean#L118) · [第 25 条 · 分句条件义务](条文补录601.lean#L144) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 27 条 · 义务](行为规范001.lean#L160) · [第 28 条 · 义务](行为规范001.lean#L164) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 30 条 · 条件义务](条文补录401.lean#L171) · [第 31 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 32 条 · 罚款区间](条文补录001.lean#L337) · [第 33 条 · 罚款区间](条文补录001.lean#L350) · [第 34 条 · 罚款区间](数值规则.lean#L77) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 36 条 · 罚款区间](条文补录001.lean#L363) · [第 37 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 39 条 · 施行日](条文补录14401.lean#L42) |
-| [滁州市燃放烟花爆竹管理条例](原文/滁州市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176cc4955c84473) | 22 | [第 2 条 · 地域和事项](条文补录301.lean#L293) · [第 8 条 · 条件义务](条文补录401.lean#L184) · [第 10 条 · 禁止行为](条文补录001.lean#L389) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 12 条 · 直接负责事项](条文补录801.lean#L161) · [第 13 条 · 并列义务](条文补录401.lean#L197) · [第 17 条 · 罚款区间](条文补录001.lean#L405) · [第 18 条 · 罚款区间](数值规则.lean#L103) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L143) |
-| [滁州市非物质文化遗产保护条例](原文/滁州市非物质文化遗产保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f435060b2) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L309) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 5 条 · 加强工作](条文补录1701.lean#L116) · [第 6 条 · 层级履行核对](条文补录4701.lean#L133) · [第 7 条 · 根据实际情况办理](条文补录1801.lean#L77) · [第 8 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 9 条 · 制定文件](条文补录1601.lean#L233) · [第 10 条 · 并列三项任务](条文补录1101.lean#L260) · [第 11 条 · 会同办理](条文补录1201.lean#L130) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 13 条 · 层级履行核对](条文补录4701.lean#L148) · [第 14 条 · 会同办理](条文补录1201.lean#L143) · [第 15 条 · 会同办理](条文补录1201.lean#L156) · [第 16 条 · 条件义务](条文补录401.lean#L223) · [第 17 条 · 义务](行为规范001.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L16) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 20 条 · 并列两项任务](条文补录1101.lean#L273) · [第 21 条 · 统筹职责核对](条文补录2801.lean#L26) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 23 条 · 义务](行为规范001.lean#L20) · [第 24 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 27 条 · 条件禁止](条文补录401.lean#L236) · [第 28 条 · 义务](行为规范001.lean#L24) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 30 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 31 条 · 处理依据转引核对](条文补录13701.lean#L47) · [第 32 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 33 条 · 施行日](条文补录14202.lean#L42) |
 | [滁州市餐厨垃圾管理条例](原文/滁州市餐厨垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a169b8f58f4) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 加强工作](条文补录1701.lean#L129) · [第 4 条 · 直接负责事项](条文补录801.lean#L191) · [第 5 条 · 义务](行为规范001.lean#L217) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L259) · [第 8 条 · 数量下限](条文补录101.lean#L133) · [第 9 条 · 会同办理](条文补录1201.lean#L169) · [第 10 条 · 会同办理](条文补录1201.lean#L182) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 12 条 · 明示途径核对](条文补录2701.lean#L64) · [第 13 条 · 分项义务](条文补录301.lean#L325) · [第 14 条 · 分项义务](条文补录301.lean#L343) · [第 15 条 · 分项义务](条文补录301.lean#L365) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 18 条 · 主体权利行使](条文补录901.lean#L38) · [第 19 条 · 罚款区间](数值规则.lean#L129) · [第 20 条 · 罚款区间](条文补录001.lean#L494) · [第 21 条 · 法律法规转致](条文补录1001.lean#L169) · [第 22 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 23 条 · 义务](行为规范001.lean#L221) · [第 24 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 25 条 · 施行日](条文补录14202.lean#L56) |
-| [滁州市高标准农田建设和保护条例](原文/滁州市高标准农田建设和保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230ff2019c4552fa917ddc) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L387) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 7 条 · 组织活动](条文补录1701.lean#L142) · [第 8 条 · 政策表述与资格](条文补录1901.lean#L237) · [第 9 条 · 并列原则核对](条文补录1401.lean#L91) · [第 10 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 11 条 · 事后履责分支核对](条文补录3701.lean#L54) · [第 12 条 · 并列义务](条文补录401.lean#L249) · [第 13 条 · 周期办理](条文补录1201.lean#L195) · [第 14 条 · 职责分工事项](条文补录801.lean#L221) · [第 15 条 · 层级履行核对](条文补录4701.lean#L163) · [第 16 条 · 层级履行核对](条文补录4701.lean#L178) · [第 17 条 · 加强工作](条文补录1701.lean#L155) · [第 18 条 · 层级履行核对](条文补录4701.lean#L193) · [第 19 条 · 禁止行为](条文补录001.lean#L508) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 21 条 · 法律法规转致](条文补录1001.lean#L195) · [22](施行日期.lean#L1) |

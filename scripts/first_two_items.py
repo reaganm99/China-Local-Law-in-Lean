@@ -36,6 +36,55 @@ def select(text):
         info=parse(q)
         if info and x.count(q)==1:return [info[0],q,list(map(len,info[1:4]))]
 
+# 逐项处理列举的前两项。条件、外部转引和但书不在本段内补写。
+ITEM_LABEL={'must':'按引导语核对前两项义务','ban':'按引导语核对前两项禁止事项','member':'按引导语核对前两项的归属'}
+ITEM_KINDS=set(ITEM_LABEL.values())
+KINDS.update(ITEM_KINDS)
+ITEM_NUM=re.compile(r'（([一二三四五六七八九十百]+)）|\(([一二三四五六七八九十百]+)\)')
+ITEM_BLOCK=re.compile(
+    r'军事|军用|部队|警务|军队|危害.*设施|破坏.*设施|危害.*飞行安全|防爆|干扰.*信号|窃取|防暴|火控|猎具|弹弓|火药|野生动物捕|猎捕|威胁|机场净空|重大事故|安全防范|防护装备|炸药|警用|武力|隐蔽|打击|铁路安全|军民|有害生物|试剂|生物制品|病害|防疫|繁殖技术|标本|病理|农药使用技术|传染|有毒有害|射击|专用装备|枪械|武装|防护|安保|安全技术|消防设施|消防通道|消防设备|疏散|作业规程|危险物品|监视|检查站|巡逻|值守|核设施|'
+    r'样品采集|标本|有害生物|人工繁殖|繁育|药物|疾病防治|采血|血小板|病虫|药品生产|药品研制|预警系统|监测设备|防治技术|放射源|'
+    r'危化|安保|传染|安全防范|设施安装|病媒|遗传|配备.*器材|应急救援装备|消杀|染疫|检验方法|技术操作|动植物检|防控技术|种质|养殖技术|配方')
+def pair_parse(q):
+    from scoped_acts import plain_clause
+    from enumerated_tests import group_mode
+    marks=list(ITEM_NUM.finditer(q))
+    if len(marks)!=2 or (marks[0][1] or marks[0][2])!='一' or (marks[1][1] or marks[1][2])!='二':return
+    heading=q[:marks[0].start()]
+    one=q[marks[0].end():marks[1].start()]
+    two=q[marks[1].end():]
+    if len(heading)<4 or heading[-1] not in '：:' or len(heading)>235 or re.search('[：:]',heading[:-1]):return
+    if not 3<=len(one)<=335 or not 3<=len(two)<=335 or one[-1] not in '；;。' or two[-1] not in '；;。':return
+    if ITEM_BLOCK.search(q) or not all(plain_clause('分项文字'+s) for s in (heading,one,two)):return
+    if re.search('本条第|前项|前款|上述|上述各项|下列各款|前两项|前述|另有解释|上述各款|以下各项中|上款|本款|违反前|前条|上述行为',q):return
+    if re.match('^(?:其中|或者|但是|并且|此前|上述|其余|其他情形|后者|另有规定的|前者|本项)',heading):return
+    if re.search('^(?:以及|或者|其中|和|但|另有|上述|前者)|[，、]$|下列|如下|[:：]',one[:-1]) or re.search('^(?:以及|或者|其中|和|但|另有|上述|前者)|[，、]$|下列|如下|[:：]',two[:-1]):return
+    if one[:-1]==two[:-1]:return
+    route=group_mode(heading) if not re.search('[;；]',heading) else None
+    # 先判断引导语本身的强制性。分别核对归属时不自动确认处罚或授权。
+    if route=='prohibited' and not re.search('免除|除.*外|除外|例外|但|不在此限|主要是|情形之一的除外',heading):mode='ban'
+    elif (route in ('role','duty') and not re.search(
+            '任选|至少一|以下任一|选择|之一|可以|择一|应当鼓励|指导|支持|或有|有权|不得|禁止|但|条件的|违反|不遵守|未履行|免除|除外|不适用',heading)
+          and not re.search('不得|禁止|选择一项|不必|无须|任选|择一|可以不|选取一种|免于',one+two)):mode='must'
+    elif route or re.search('下列|以下|如下|包括|条件|范围|依据|主要有|来源|职责|标准|含义|事项|规定|内容|程序|对象|任务|权利|义务|方式|职权|用语|认定|情形|分为|行为|要求',heading):
+        mode='member'
+    else:return
+    return ITEM_LABEL[mode],heading[:-1],one[:-1],two[:-1],mode
+
+def pair_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if '（一）' not in x and '(一)' not in x:return
+    marks=list(ITEM_NUM.finditer(x))
+    for i,m in enumerate(marks[:-1]):
+        if (m[1] or m[2])!='一' or (marks[i+1][1] or marks[i+1][2])!='二':continue
+        start=x.rfind('。',0,m.start())+1
+        end=marks[i+2].start() if i+2<len(marks) and (marks[i+2][1] or marks[i+2][2])=='三' else x.find('。',marks[i+1].end())+1
+        if not end:continue
+        q=x[start:end].lstrip('\\\ue004')
+        if x.count(q)!=1:continue
+        r=pair_parse(q)
+        if r:return [r[0],q,list(map(len,r[1:4]))]
+
 INTRO='''import LocalLaw.FirstTwoItems
 
 /- 限于第（一）、（二）项，列举归类、履行要求、禁止事项分别处理。
@@ -49,7 +98,7 @@ open LocalLaw.FirstTwoItems
 '''
 
 def render_clause(tag,kind,quote):
-    label,pre,a,b,mode=parse(quote)
+    label,pre,a,b,mode=pair_parse(quote) if kind in ITEM_KINDS else parse(quote)
     assert kind==label
     pos,neg={'ban':('.prohibited','.clear'),'member':('.listed','.noMatch'),
              'must':('.fulfilled','.missing')}[mode]

@@ -8,6 +8,7 @@ import LocalLaw.«上海市».«本级».«上海市人口与计划生育条例�
 import LocalLaw.«上海市».«本级».«上海市人民代表大会专门委员会工作条例»
 import LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会主任会议议事规则»
 import LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会任免国家机关工作人员条例»
+import LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会关于区和乡镇人民代表大会工作的若干规定»
 import LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会规范性文件备案审查条例»
 import LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会讨论、决定重大事项的规定»
 import LocalLaw.«上海市».«本级».«上海市人民代表大会常务委员会议事规则»
@@ -29,11 +30,14 @@ import LocalLaw.«上海市».«本级».«上海市促进长三角生态绿色�
 import LocalLaw.«上海市».«本级».«上海市信访条例»
 import LocalLaw.«上海市».«本级».«上海市公共卫生应急管理条例»
 import LocalLaw.«上海市».«本级».«上海市公共文化服务保障与促进条例»
+import LocalLaw.«上海市».«本级».«上海市公共汽车和电车客运管理条例»
 import LocalLaw.«上海市».«本级».«上海市公园管理条例»
+import LocalLaw.«上海市».«本级».«上海市公安机关警务辅助人员管理条例»
 import LocalLaw.«上海市».«本级».«上海市公路管理条例»
 import LocalLaw.«上海市».«本级».«上海市养犬管理条例»
 import LocalLaw.«上海市».«本级».«上海市养老服务条例»
 import LocalLaw.«上海市».«本级».«上海市制定地方性法规条例»
+import LocalLaw.«上海市».«本级».«上海市动物防疫条例»
 import LocalLaw.«上海市».«本级».«上海市劳动合同条例»
 import LocalLaw.«上海市».«本级».«上海市区人民代表大会常务委员会街道工作委员会工作条例»
 import LocalLaw.«上海市».«本级».«上海市区和乡镇人民代表大会代表直接选举实施细则»
@@ -202,6 +206,11 @@ import LocalLaw.«上海市».«本级».«条文补录15501»
 import LocalLaw.«上海市».«本级».«条文补录15601»
 import LocalLaw.«上海市».«本级».«条文补录1601»
 import LocalLaw.«上海市».«本级».«条文补录1602»
+import LocalLaw.«上海市».«本级».«条文补录16101»
+import LocalLaw.«上海市».«本级».«条文补录16201»
+import LocalLaw.«上海市».«本级».«条文补录16301»
+import LocalLaw.«上海市».«本级».«条文补录16401»
+import LocalLaw.«上海市».«本级».«条文补录16601»
 import LocalLaw.«上海市».«本级».«条文补录1701»
 import LocalLaw.«上海市».«本级».«条文补录1801»
 import LocalLaw.«上海市».«本级».«条文补录1901»

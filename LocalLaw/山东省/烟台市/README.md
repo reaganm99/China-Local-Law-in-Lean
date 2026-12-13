@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **27 件**。其中 26 件合计 **1,023 条**，1 件条数待核。已开始 26 件，含 915 条规则和 25 条施行日。
+候选 **27 件**。其中 26 件合计 **1,023 条**，1 件条数待核。已开始 26 件，含 953 条规则和 26 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -38,6 +38,121 @@ example : meetsFreeParkingMinimum 1800 true false := by unfold meetsFreeParkingM
 example : ¬ meetsFreeParkingMinimum 1799 true false := by unfold meetsFreeParkingMinimum; decide
 example : meetsFreeParkingMinimum 1799 true true := by unfold meetsFreeParkingMinimum; decide
 example : meetsFreeParkingMinimum 1799 false false := by unfold meetsFreeParkingMinimum; decide
+```
+
+</details>
+
+### [烟台市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081817d2837d2017d36570fc33f08)
+
+索引公布日 2021-09-30，施行日 2022-01-01。
+
+> 第七条　任何单位和个人有权劝阻、监督或者通过12345、110电话和政务服务平台举报违反本条例的行为。
+> 受理举报的部门应当对举报人信息予以保密，保护举报人的合法权益。
+
+[第 7 条 · 举报渠道 · 查看 Lean 形式化](烟台市养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报渠道。单位和个人可通过12345、110电话和政务服务平台举报。 -/
+def listedReportingChannel (channel : Nat) : Bool := channel == 12345 || channel == 110 || channel == 0
+theorem governmentPlatformSupportsReporting : listedReportingChannel 0 = true := by decide
+example : listedReportingChannel 12345 = true := by decide
+example : listedReportingChannel 119 = false := by decide
+```
+
+</details>
+
+> 第十条　在重点管理区内养犬的，每户限养一只。
+> 重点管理区内，除本条例第二条第二款所列情形外，其他单位不得养犬。
+
+[第 10 条 · 重点管理区住户数量 · 查看 Lean 形式化](烟台市养犬管理条例.lean#L22)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点管理区住户数量。重点管理区每户限养一只。 -/
+def exceedsHouseholdLimit (keyArea : Bool) (dogs : Nat) : Bool := keyArea && 1 < dogs
+theorem twoDogsExceedHouseholdLimit : exceedsHouseholdLimit true 2 = true := by decide
+example : exceedsHouseholdLimit true 3 = true := by decide
+example : exceedsHouseholdLimit true 1 = false := by decide
+```
+
+</details>
+
+> 第十四条　养犬登记证的有效期为一年。期满需要继续养犬的，在有效期届满前三十日内，养犬人应当凭犬只狂犬病免疫证明和养犬登记证，办理犬只续养手续。
+
+[第 14 条 · 换证申请时段 · 查看 Lean 形式化](烟台市养犬管理条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 换证申请时段。期满继续养犬的，办理犬只续养手续的期间为有效期届满前三十日内。 -/
+def renewalWindow (daysBeforeExpiry : Nat) : Bool := 0 < daysBeforeExpiry && daysBeforeExpiry ≤ 30
+theorem thirtyDaysBeforeExpiryInWindow : renewalWindow 30 = true := by decide
+example : renewalWindow 1 = true := by decide
+example : renewalWindow 31 = false := by decide
+```
+
+</details>
+
+> 第十五条　在重点管理区内，养犬登记和办理犬只续养手续应当向公安机关交纳养犬管理服务费。养犬管理服务费的收取按照有关规定报省有关部门批准后执行。
+
+[第 15 条 · 服务费收取程序 · 查看 Lean 形式化](烟台市养犬管理条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 服务费收取程序。养犬管理服务费的收取须经省有关部门批准后执行。 -/
+def feeCollectionProcedureSatisfied (applicationFiled provincialApproval : Bool) : Bool := applicationFiled && provincialApproval
+theorem approvalRequiredBeforeFeeCollection (filed : Bool) : feeCollectionProcedureSatisfied filed false = false := by cases filed <;> rfl
+example : feeCollectionProcedureSatisfied true true = true := by decide
+example : feeCollectionProcedureSatisfied true false = false := by decide
+```
+
+</details>
+
+> 第十七条　下列场所，除专门为犬只提供服务的区域外，禁止饲养犬只和携犬进入：
+> （一）机关办公、医疗保健、教育培训、金融机构、烈士陵园等；
+> （二）图书馆、博物馆、体育场馆、纪念馆、科技馆、美术馆、少年宫、文化宫、影剧院、会展中心、海水浴场等；
+> （三）饭店、宾馆、商场、超市等；
+> （四）除出租车以外的公共交通工具，候车（机、船）室；
+> （五）法律、法规规定的其他场所。
+> 前款规定场所的经营管理者，应当设置禁止携犬进入的明显标识。其他场所的经营管理者，可以禁止携犬进入。
+> 盲人携带导盲犬不受第一款、第二款的限制。
+
+[第 17 条 · 场所管理者设置标识 · 查看 Lean 形式化](烟台市养犬管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 场所管理者设置标识。所列场所的经营管理者设置禁止携犬进入的明显标识，专为犬只提供服务的区域除外。 -/
+def mustDisplayDogEntrySign (listedPremises dogServiceArea : Bool) : Bool := listedPremises && !dogServiceArea
+theorem dogServiceAreaExemptFromSignRule (listed : Bool) : mustDisplayDogEntrySign listed true = false := by cases listed <;> rfl
+example : mustDisplayDogEntrySign true false = true := by decide
+example : mustDisplayDogEntrySign false false = false := by decide
+```
+
+</details>
+
+> 第二十九条　本条例规定的行政处罚，按照相对集中行政处罚权的有关规定，应当由综合行政执法部门处罚的，依照其规定。
+
+[第 29 条 · 处罚权相对集中 · 查看 Lean 形式化](烟台市养犬管理条例.lean#L70)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚权相对集中。有关规定将行政处罚权相对集中至综合行政执法部门的，依照相应规定。 -/
+def applyConcentratedEnforcement (ordinancePenalty centralizedAssignment : Bool) : Bool := ordinancePenalty && centralizedAssignment
+theorem centralizedAssignmentApplies : applyConcentratedEnforcement true true = true := by decide
+example : applyConcentratedEnforcement true true = true := by decide
+example : applyConcentratedEnforcement true false = false := by decide
 ```
 
 </details>
@@ -199,6 +314,45 @@ example : meetsWeatherProcedure false true false true = false := rfl
 
 </details>
 
+### [烟台市客运出租汽车管理若干规定](https://flk.npc.gov.cn/detail?id=ff8081819150458d019153d5e661040e)
+
+索引公布日 2024-07-25，施行日 2024-07-25。
+
+> 第五条　从事客运出租汽车经营的车辆应当安装符合国家和行业标准的具有行驶记录功能的卫星定位装置、应急报警装置，并根据交通运输主管部门的相关要求安装车内监控等信息化设备。
+> 前款信息化装置和设备使用过程中涉及的个人信息数据的处理，应当遵守数据安全和个人信息保护等有关法律、法规。
+
+[第 5 条 · 第二款数据处理 · 查看 Lean 形式化](烟台市客运出租汽车管理若干规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款数据处理。设备使用中涉及的个人信息数据处理应遵守数据安全和个人信息保护等规定。 -/
+def taxiDataCompliance (dataSecurity personalInformationProtection : Bool) : Bool := dataSecurity && personalInformationProtection
+theorem personalInformationComplianceRequired (dataSecurity : Bool) : taxiDataCompliance dataSecurity false = false := by cases dataSecurity <;> rfl
+example : taxiDataCompliance true true = true := by decide
+example : taxiDataCompliance true false = false := by decide
+```
+
+</details>
+
+> 第十一条　客运出租汽车驾驶员利用客运出租汽车从事违法活动或者在经营活动中以侮辱、殴打等方式侵害他人合法权益，受到行政拘留处罚或者刑事处罚的，由交通运输主管部门吊销客运出租汽车驾驶员从业资格证件。
+
+[第 11 条 · 从业资格吊销 · 查看 Lean 形式化](烟台市客运出租汽车管理若干规定.lean#L22)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 从业资格吊销。驾驶员实施条列行为并受到行政拘留或刑事处罚，由交通运输主管部门吊销从业资格。 -/
+def transportAuthorityRevokes (listedConduct administrativeDetention criminalPunishment : Bool) : Bool := listedConduct && (administrativeDetention || criminalPunishment)
+theorem qualifyingMisconductRequired (detention punishment : Bool) : transportAuthorityRevokes false detention punishment = false := rfl
+example : transportAuthorityRevokes true false true = true := by decide
+example : transportAuthorityRevokes true false false = false := by decide
+```
+
+</details>
+
 ### [烟台市房屋使用安全管理条例](https://flk.npc.gov.cn/detail?id=ff808181862eda2a01863534b74f26a5)
 
 索引公布日 2022-12-21，施行日 2023-01-01。
@@ -295,6 +449,321 @@ example : leashFineInRange false true false 50 = false := by decide
 
 </details>
 
+### [烟台市海洋生态环境保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d3ff8b5eea)
+
+索引公布日 2026-07-24，施行日 2026-08-15。
+
+> 第四条　生态环境部门负责本行政区域内海洋生态环境监督管理工作，负责组织海洋生态环境调查、监测、监视、评价和科学研究，并负责本行政区域内防治陆源污染物以及海岸工程、海洋工程建设项目、海洋倾倒废弃物对海洋污染损害的生态环境保护工作。
+> 自然资源和规划部门负责组织划定生态保护红线，负责本市行政区域内各类自然保护地、湿地的保护、修复和监督管理工作。
+> 海洋发展和渔业部门对本行政区域内的海岸带保护工作实施指导、协调和监督，组织实施海域、海岛、海岸线的保护、修复与管理工作，负责渔港水域内非军事船舶和渔港水域外渔业船舶污染海洋环境的监督管理，负责保护海洋渔业水域生态环境工作和海水养殖造成海洋环境污染防治工作，并按照职责调查处理渔业污染事故。
+> 发展改革、财政、城市管理、交通运输、水利、农业农村、应急、海事、海警等部门和单位应当依法按照各自职责，相互配合，共同做好海洋生态环境保护相关工作。
+
+[第 4 条 · 前两款职责分工 · 查看 Lean 形式化](烟台市海洋生态环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 前两款职责分工。生态环境部门负责海洋生态环境监督管理，自然资源和规划部门负责组织划定生态保护红线。 -/
+def firstTwoDepartments (task : Nat) : Option Nat := if task == 0 then some 0 else if task == 1 then some 1 else none
+theorem planningHandlesEcologicalRedLine : firstTwoDepartments 1 = some 1 := by decide
+example : firstTwoDepartments 0 = some 0 := by decide
+example : firstTwoDepartments 1 ≠ some 0 := by decide
+```
+
+</details>
+
+> 第三十条　海水养殖应当按照养殖水域滩涂规划划定的养殖区域，科学确定养殖密度和养殖规模，合理投饵、投饲、投药，及时规范收集处理固体废物，防止造成海洋生态环境的损害。
+
+[第 30 条 · 规划区域要求 · 查看 Lean 形式化](烟台市海洋生态环境保护条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 规划区域要求。海水养殖应当位于养殖水域滩涂规划划定的养殖区域。 -/
+def meetsAquacultureAreaRequirement (zone designatedZone : Nat) : Bool := zone == designatedZone
+theorem cultureOutsidePlannedZonesFails : meetsAquacultureAreaRequirement 1 2 = false := by decide
+example : meetsAquacultureAreaRequirement 2 2 = true := by decide
+example : meetsAquacultureAreaRequirement 3 2 = false := by decide
+```
+
+</details>
+
+> 第四十二条　船舶发生海难事故，造成或者可能造成海洋环境重大污染损害的，由海事管理机构依法采取强制清除、打捞或者拖航等应急处置措施，避免或者减少污染损害。属于渔港水域内非军事船舶和渔港水域外渔业船舶的，由海洋发展和渔业部门依法进行处理。
+> 因处理海难事故产生的费用，依法应当由肇事船舶所有者或者经营者承担的，船舶所有者或者经营者应当及时缴清；未缴清或者未提供相应担保的，不得开航。
+
+[第 42 条 · 第一款处理机关 · 查看 Lean 形式化](烟台市海洋生态环境保护条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款处理机关。渔港内非军事船舶和渔港外渔业船舶在符合重大污染损害条件时由海洋发展和渔业部门处理。 -/
+def incidentAuthority (majorPollution inFishingPort nonMilitary fishingVessel : Bool) : Option Nat := if majorPollution then if (inFishingPort && nonMilitary) || (!inFishingPort && fishingVessel) then some 1 else some 0 else none
+theorem fisheryAgencyHandlesFishingVesselOutsidePort : incidentAuthority true false true true = some 1 := by decide
+example : incidentAuthority true true true false = some 1 := by decide
+example : incidentAuthority false true true false = none := by decide
+```
+
+</details>
+
+### [烟台市燃放烟花爆竹管理条例](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a71d8ac2662)
+
+索引公布日 2021-12-08，施行日 2021-12-08。
+
+> 第一条　为了加强燃放烟花爆竹管理，保障公共安全和人身、财产的安全，减少环境污染，维护社会秩序，根据《烟花爆竹安全管理条例》和有关法律、法规，结合本市实际，制定本条例。
+
+[第 1 条 · 立法目的 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法目的。立法目的为加强管理、保障公共安全及人身财产安全、减少环境污染和维护社会秩序。 -/
+inductive FireworksObjective where
+  | strengthenManagement
+  | protectPublicSafety
+  | protectPersonsAndProperty
+  | reduceEnvironmentalPollution
+  | maintainSocialOrder
+  | raiseRevenue
+
+def recognizedObjective : FireworksObjective → Bool
+  | .raiseRevenue => false
+  | _ => true
+
+theorem pollutionIsAnObjective : recognizedObjective .reduceEnvironmentalPollution = true := rfl
+example : recognizedObjective .maintainSocialOrder = true := by decide
+example : recognizedObjective .raiseRevenue = false := by decide
+```
+
+</details>
+
+> 第三条　本市燃放烟花爆竹管理分为禁止燃放区和一般管理区。
+
+[第 3 条 · 分区 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 分区。管理区域分为禁止燃放区和一般管理区。 -/
+def recognizedZone (zone : Nat) : Bool := zone == 0 || zone == 1
+theorem prohibitionIsManagementZone : recognizedZone 0 = true := by decide
+example : recognizedZone 1 = true := by decide
+example : recognizedZone 2 = false := by decide
+```
+
+</details>
+
+> 第四条　禁止燃放区范围内，禁止销售、储存、燃放烟花爆竹。
+> 禁止燃放区为：
+> （一）芝罘区、福山区、莱山区、牟平区、蓬莱区、烟台经济技术开发区、烟台高新技术产业开发区、长岛海洋生态文明综合试验区、昆嵛山国家级自然保护区；
+> （二）海阳市、莱阳市、栖霞市、龙口市、招远市、莱州市的建成区。建成区的具体范围由各市人民政府划定，并向社会公布。
+
+[第 4 条 · 第二款第二项 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款第二项。六市建成区的具体范围由各市人民政府划定并公布。 -/
+def builtUpAreaProcedure (delineatedByCity published : Bool) : Bool := delineatedByCity && published
+theorem publicationRequiredForDelineation (delineatedByCity : Bool) : builtUpAreaProcedure delineatedByCity false = false := by cases delineatedByCity <;> rfl
+example : builtUpAreaProcedure true true = true := by decide
+example : builtUpAreaProcedure true false = false := by decide
+```
+
+</details>
+
+> 第五条　禁止燃放区以外的区域为一般管理区。
+> 一般管理区内，禁止在下列区域或者场所燃放烟花爆竹：
+> （一）文物保护单位、党政机关、医疗机构、民政服务机构、幼儿园、中小学校;
+> （二）高架路、过街天桥、立交桥、隧道、地下管道、窨井、建筑施工工地;
+> （三）民用建筑的公共走廊、楼梯、屋顶、阳台、窗口；
+> （四）车站、码头、飞机场、宾馆、酒店、商场、集贸市场、公共文化设施、宗教活动场所;
+> （五）输变电、燃气、燃油等能源设施安全保护区内;
+> （六）大型仓库、停车场；
+> （七）景区、林地、绿地；
+> （八）法律、法规规定的其他区域或者场所。
+> 有关单位可以在前款规定的禁止燃放烟花爆竹区域或者场所，设置警示标志，并做好防护工作。
+
+[第 5 条 · 第一款 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。一般管理区为禁止燃放区外的区域。 -/
+def generalManagementArea (inProhibitedZone : Bool) : Bool := !inProhibitedZone
+theorem prohibitedZoneExcludedFromGeneral : generalManagementArea true = false := by decide
+example : generalManagementArea false = true := by decide
+example : generalManagementArea true = false := by decide
+```
+
+</details>
+
+> 第八条　市、区（市）人民政府应当加强依法燃放烟花爆竹的宣传教育。
+> 广播、电视、报刊、网络等新闻媒体，应当做好依法燃放烟花爆竹的公益宣传。
+
+[第 8 条 · 宣传义务 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 宣传义务。市政府及区市政府负责宣传教育，新闻媒体负责公益宣传。 -/
+def publicityDuty (actor : Nat) : Bool := actor == 0 || actor == 1 || actor == 2
+theorem mediaHasPublicityDuty : publicityDuty 2 = true := by decide
+example : publicityDuty 1 = true := by decide
+example : publicityDuty 3 = false := by decide
+```
+
+</details>
+
+> 第九条　重污染天气禁止燃放烟花爆竹。
+
+[第 9 条 · 重污染天气 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L86)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重污染天气。重污染天气适用本条禁止规定。 -/
+def heavyPollutionRestriction (weatherClass : Nat) : Bool := weatherClass == 2
+theorem heavyPollutionRuleNotTriggered : heavyPollutionRestriction 1 = false := by decide
+example : heavyPollutionRestriction 2 = true := by decide
+example : heavyPollutionRestriction 0 = false := by decide
+```
+
+</details>
+
+> 第十条　重大节庆活动需举办焰火晚会的，主办单位应当向区（市）公安机关提出申请，经区（市）公安机关审核批准后，在指定的时间、地点燃放。
+
+[第 10 条 · 申请和审批 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L96)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 申请和审批。主办单位向区市公安机关申请，由该机关审核批准。 -/
+def festivalApprovalProcedure (filedWithLocalPolice approvedByLocalPolice : Bool) : Bool := filedWithLocalPolice && approvedByLocalPolice
+theorem localApplicationRequired (approved : Bool) : festivalApprovalProcedure false approved = false := rfl
+example : festivalApprovalProcedure true true = true := by decide
+example : festivalApprovalProcedure false true = false := by decide
+```
+
+</details>
+
+> 第十一条　燃放烟花爆竹不得有下列行为：
+> （一）向人群、车辆、建筑物抛掷;
+> （二）在建筑物内、屋顶、阳台向外抛掷;
+> （三）妨碍行人、车辆安全通行;
+> （四）其他危害公共安全和他人人身、财产安全的行为。
+> 限制民事行为能力人和无民事行为能力人燃放烟花爆竹，应当在监护人监护下进行。
+
+[第 11 条 · 第二款监护义务 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款监护义务。限制民事行为能力人和无民事行为能力人在监护人监护下进行。 -/
+def guardianRequired (capacity : Nat) : Bool := capacity == 0 || capacity == 1
+theorem limitedCapacityRequiresGuardian : guardianRequired 1 = true := by decide
+example : guardianRequired 0 = true := by decide
+example : guardianRequired 2 = false := by decide
+```
+
+</details>
+
+> 第十二条　从事烟花爆竹批发经营，应当按照国家有关规定，取得《烟花爆竹经营（批发）许可证》。
+> 从事烟花爆竹零售经营，应当按照国家有关规定，取得《烟花爆竹经营（零售）许可证》。
+
+[第 12 条 · 经营许可证 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L121)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经营许可证。批发经营和零售经营分别取得对应许可证。 -/
+def matchingLicense (business license : Nat) : Bool := business ≤ 1 && business == license
+theorem wholesaleLicenseDoesNotCoverRetail : matchingLicense 1 0 = false := by decide
+example : matchingLicense 1 1 = true := by decide
+example : matchingLicense 0 1 = false := by decide
+```
+
+</details>
+
+> 第十三条　一般管理区内，村民委员会、居民委员会、业主委员会和物业服务企业，可以在属地管理或者责任范围内划定安全燃放烟花爆竹的地点，并制定公约，组织监督实施。
+
+[第 13 条 · 公约制定主体 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L132)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公约制定主体。村民委员会、居民委员会、业主委员会和物业服务企业在一般管理区及各自范围内可制定公约。 -/
+def conventionAuthorized (actor : Nat) (generalArea withinJurisdiction : Bool) : Bool := actor ≤ 3 && generalArea && withinJurisdiction
+theorem conventionRequiresJurisdiction (actor : Nat) (generalArea : Bool) : conventionAuthorized actor generalArea false = false := by simp [conventionAuthorized]
+example : conventionAuthorized 3 true true = true := by decide
+example : conventionAuthorized 3 true false = false := by decide
+```
+
+</details>
+
+> 第十五条　对违反本条例第四条第一款、第五条第二款、第十一条第一款规定，违法燃放烟花爆竹的，由公安机关责令停止燃放，处五百元的罚款；构成违反治安管理行为的，依法给予治安管理处罚。
+
+[第 15 条 · 责令停止和罚款 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L142)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责令停止和罚款。第四条第一款、第五条第二款、第十一条第一款所指违法燃放，由公安机关责令停止并罚款五百元。 -/
+def specifiedDischargeFine (article paragraph : Nat) : Option Nat := if (article == 4 && paragraph == 1) || (article == 5 && paragraph == 2) || (article == 11 && paragraph == 1) then some 500 else none
+theorem listedViolationFine : specifiedDischargeFine 5 2 = some 500 := by decide
+example : specifiedDischargeFine 11 1 = some 500 := by decide
+example : specifiedDischargeFine 11 2 = none := by decide
+```
+
+</details>
+
+> 第十八条　教育、公安、民政、生态环境、城管、应急、市场监管等部门的工作人员，在燃放烟花爆竹管理工作中滥用职权、玩忽职守、徇私舞弊的，依法追究相关责任。
+
+[第 18 条 · 履职责任 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L152)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 履职责任。相关部门工作人员在管理工作中滥用职权、玩忽职守或徇私舞弊，依法追责。 -/
+def accountabilityTriggered (duringManagement : Bool) (conduct : Nat) : Bool := duringManagement && conduct ≤ 2
+theorem neglectTriggersAccountability : accountabilityTriggered true 1 = true := by decide
+example : accountabilityTriggered true 2 = true := by decide
+example : accountabilityTriggered false 1 = false := by decide
+```
+
+</details>
+
+> 第十九条　本条例自公布之日起施行。
+
+[第 19 条 · 施行日 · 查看 Lean 形式化](烟台市燃放烟花爆竹管理条例.lean#L162)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施行日。原文题注载明原条例于2017年1月18日公告公布施行，第十九条规定自公布之日起施行。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def atOrAfterPublication (date : Nat) : Bool := 20170118 ≤ date
+theorem startsOnPublicationDate : atOrAfterPublication 20170118 = true := by decide
+example : atOrAfterPublication 20170119 = true := by decide
+example : atOrAfterPublication 20170117 = false := by decide
+```
+
+</details>
+
 ### [烟台市海上交通安全条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b356fe1980955)
 
 索引公布日 2025-11-21。
@@ -327,29 +796,29 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [烟台市停车管理条例](原文/烟台市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a102fafd52d38) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 3 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L13) · [第 5 条 · 并列三项任务](条文补录1101.lean#L26) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L39) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L56) · [第 11 条 · 义务](行为规范001.lean#L60) · [第 12 条 · 义务](行为规范001.lean#L64) · [第 13 条 · 任一情形](条文补录001.lean#L27) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 15 条 · 鼓励事项](条文补录1501.lean#L26) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 18 条 · 统筹职责核对](条文补录2801.lean#L52) · [第 19 条 · 制定文件](条文补录1601.lean#L38) · [第 20 条 · 条件许可行为](条文补录901.lean#L12) · [第 21 条 · 全部条件](条文补录001.lean#L48) · [第 22 条 · 义务](行为规范001.lean#L68) · [第 23 条 · 义务](行为规范001.lean#L72) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 25 条 · 并列五项任务](条文补录1101.lean#L52) · [第 26 条 · 会同职责核对](条文补录2801.lean#L65) · [第 27 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 28 条 · 工作日数余量](条文补录001.lean#L69) · [第 29 条 · 分项义务](条文补录301.lean#L14) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 31 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 32 条 · 并列原则核对](条文补录1401.lean#L26) · [第 33 条 · 鼓励事项](条文补录1501.lean#L40) · [第 34 条 · 义务](行为规范001.lean#L76) · [第 35 条 · 分项义务](条文补录301.lean#L36) · [第 36 条 · 条件义务](条文补录401.lean#L15) · [第 37 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [38](烟台市停车管理条例.lean#L16) · [第 39 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 40 条 · 禁止](行为规范001.lean#L80) · [第 42 条 · 义务](行为规范001.lean#L84) · [第 43 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 44 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 45 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 46 条 · 限期指令核对](条文补录2601.lean#L12) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 49 条 · 施行日](条文补录001.lean#L89) |
+| [烟台市养犬管理条例](原文/烟台市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d2837d2017d36570fc33f08) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 并列义务](条文补录401.lean#L28) · [第 6 条 · 义务](行为规范001.lean#L91) · [7](烟台市养犬管理条例.lean#L11) · [第 8 条 · 日数余量](条文补录001.lean#L115) · [第 9 条 · 日数余量](条文补录001.lean#L133) · [10](烟台市养犬管理条例.lean#L22) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 12 条 · 日数余量](条文补录001.lean#L155) · [第 13 条 · 日数余量](条文补录001.lean#L169) · [14](烟台市养犬管理条例.lean#L33) · [15](烟台市养犬管理条例.lean#L43) · [第 16 条 · 分项义务](条文补录301.lean#L75) · [17](烟台市养犬管理条例.lean#L53) · [第 18 条 · 分项义务](条文补录301.lean#L97) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 20 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L12) · [第 21 条 · 立即办理](条文补录1201.lean#L52) · [第 22 条 · 分项义务](条文补录301.lean#L117) · [第 23 条 · 鼓励事项](条文补录1501.lean#L124) · [第 24 条 · 义务限定核对·处置对象](条文补录10001.lean#L12) · [第 25 条 · 期限余量](数值规则.lean#L11) · [第 26 条 · 任一情形](条文补录001.lean#L182) · [第 27 条 · 罚款区间](条文补录001.lean#L202) · [第 28 条 · 罚款区间](条文补录001.lean#L215) · [29](烟台市养犬管理条例.lean#L70) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L228) |
 | [烟台市养马岛生态环境保护条例](原文/烟台市养马岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d644825ef4) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 组织实施主体](条文补录2201.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L71) · [第 6 条 · 并列两项任务](条文补录1101.lean#L130) · [第 7 条 · 并列两项任务](条文补录1101.lean#L143) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 10 条 · 明示办理依据和办理记录](条文补录10901.lean#L12) · [第 12 条 · 鼓励事项](条文补录1501.lean#L152) · [13](烟台市养马岛生态环境保护条例.lean#L11) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 17 条 · 办理程度核对](条文补录2501.lean#L39) · [19](烟台市养马岛生态环境保护条例.lean#L27) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 23 条 · 编制文件](条文补录1601.lean#L103) · [第 24 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 26 条 · 施行日](条文补录14202.lean#L14) |
 | [烟台市制定地方性法规条例](原文/烟台市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e793f026c3) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 机关边界与适用事项比对](条文补录14205.lean#L11) · [第 3 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 9 条 · 办理程度核对](条文补录2501.lean#L52) · [第 10 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 11 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 12 条 · 义务](行为规范001.lean#L12) · [第 13 条 · 明确事项核对](条文补录3001.lean#L38) · [第 14 条 · 决定审批主体](条文补录2201.lean#L25) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 18 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 19 条 · 指定主体实际经办的核对](条文补录14804.lean#L10) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 会议议程入口核对](条文补录14802.lean#L12) · [第 22 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 23 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 24 条 · 提请决定与决定记录](条文补录14805.lean#L13) · [第 25 条 · 过半数](条文补录101.lean#L24) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 27 条 · 条件义务](条文补录401.lean#L67) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 29 条 · 可选议事与提交程序](条文补录3101.lean#L68) · [第 30 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 31 条 · 适用语境与履行义务](条文补录14807.lean#L11) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 33 条 · 适用语境与履行义务](条文补录14807.lean#L28) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 35 条 · 阶段义务](条文补录501.lean#L15) · [第 36 条 · 报告报送要求](条文补录2401.lean#L11) · [第 37 条 · 数量下限](条文补录101.lean#L37) · [第 38 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 39 条 · 事前授权分支核对](条文补录3701.lean#L68) · [第 40 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 41 条 · 过半数](条文补录101.lean#L48) · [第 42 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 43 条 · 可选办理方式](条文补录3101.lean#L82) · [44](烟台市制定地方性法规条例.lean#L11) · [第 45 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [46](烟台市制定地方性法规条例.lean#L24) · [第 47 条 · 行动时效性核对](条文补录2501.lean#L65) · [第 48 条 · 可选申请及提议](条文补录3101.lean#L96) · [第 49 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 50 条 · 适用语境与行使权利](条文补录14206.lean#L11) · [第 52 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 53 条 · 主体许可行为](条文补录901.lean#L25) · [第 54 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 56 条 · 决定审批主体](条文补录2201.lean#L38) · [第 57 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 58 条 · 指定事件之后的办理记录](条文补录14203.lean#L10) · [第 59 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 60 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 62 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 63 条 · 指定主体作出决定的核对](条文补录14804.lean#L27) · [第 64 条 · 指定主体实际经办的核对](条文补录14804.lean#L44) · [第 65 条 · 过半数](条文补录101.lean#L63) · [第 67 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 68 条 · 施行日](条文补录14202.lean#L28) |
-| [烟台市安全生产监督管理条例](原文/烟台市安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183ea35db2f1223) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 3 条 · 适用语境与履行义务](条文补录14206.lean#L28) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 6 条 · 指定主体实际经办的核对](条文补录14204.lean#L10) · [第 7 条 · 职责分工事项](条文补录801.lean#L101) · [第 8 条 · 指定主体实际经办的核对](条文补录14204.lean#L27) · [第 9 条 · 并列行为核对](条文补录2301.lean#L68) · [第 10 条 · 分句条件禁止](条文补录601.lean#L92) · [第 11 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [第 12 条 · 清单义务适用](条文补录2001.lean#L27) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L129) · [14](烟台市安全生产监督管理条例.lean#L11) · [第 15 条 · 数量下限](条文补录101.lean#L102) · [第 16 条 · 义务](行为规范001.lean#L188) · [第 17 条 · 并列两项任务](条文补录1101.lean#L169) · [第 18 条 · 义务](行为规范001.lean#L192) · [19](烟台市安全生产监督管理条例.lean#L26) · [第 20 条 · 禁止](行为规范001.lean#L196) · [第 21 条 · 义务](行为规范001.lean#L200) · [第 22 条 · 组织职责核对](条文补录2801.lean#L130) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 25 条 · 义务](行为规范001.lean#L204) · [第 26 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 27 条 · 义务](行为规范001.lean#L208) · [第 28 条 · 制定文件](条文补录1601.lean#L142) · [第 29 条 · 分项义务](条文补录301.lean#L170) · [第 30 条 · 阶段义务](条文补录501.lean#L54) · [第 31 条 · 阶段义务](条文补录501.lean#L67) · [第 32 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 33 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 35 条 · 罚款区间](条文补录001.lean#L305) · [第 36 条 · 罚款区间](条文补录001.lean#L318) · [第 37 条 · 罚款区间](数值规则.lean#L53) · [第 38 条 · 罚款区间](条文补录001.lean#L331) · [第 40 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 42 条 · 施行日](条文补录001.lean#L345) |
+| [烟台市安全生产监督管理条例](原文/烟台市安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183ea35db2f1223) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 3 条 · 适用语境与履行义务](条文补录14206.lean#L28) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 5 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 6 条 · 指定主体实际经办的核对](条文补录14204.lean#L10) · [第 7 条 · 职责分工事项](条文补录801.lean#L101) · [第 8 条 · 指定主体实际经办的核对](条文补录14204.lean#L27) · [第 9 条 · 并列行为核对](条文补录2301.lean#L68) · [第 10 条 · 分句条件禁止](条文补录601.lean#L92) · [第 11 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [第 12 条 · 清单义务适用](条文补录2001.lean#L27) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L129) · [14](烟台市安全生产监督管理条例.lean#L11) · [第 15 条 · 数量下限](条文补录101.lean#L102) · [第 16 条 · 义务](行为规范001.lean#L188) · [第 17 条 · 并列两项任务](条文补录1101.lean#L169) · [第 18 条 · 义务](行为规范001.lean#L192) · [19](烟台市安全生产监督管理条例.lean#L26) · [第 20 条 · 禁止](行为规范001.lean#L196) · [第 21 条 · 义务](行为规范001.lean#L200) · [第 22 条 · 组织职责核对](条文补录2801.lean#L130) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 25 条 · 义务](行为规范001.lean#L204) · [第 26 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 27 条 · 义务](行为规范001.lean#L208) · [第 28 条 · 制定文件](条文补录1601.lean#L142) · [第 29 条 · 分项义务](条文补录301.lean#L170) · [第 30 条 · 阶段义务](条文补录501.lean#L54) · [第 31 条 · 阶段义务](条文补录501.lean#L67) · [第 32 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 33 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 35 条 · 罚款区间](条文补录001.lean#L305) · [第 36 条 · 罚款区间](条文补录001.lean#L318) · [第 37 条 · 罚款区间](数值规则.lean#L53) · [第 38 条 · 罚款区间](条文补录001.lean#L331) · [第 39 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 40 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 41 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L45) · [第 42 条 · 施行日](条文补录001.lean#L345) |
+| [烟台市客运出租汽车管理若干规定](原文/烟台市客运出租汽车管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019153d5e661040e) | 13 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 3 条 · 义务](行为规范001.lean#L215) · [第 4 条 · 分项义务](条文补录301.lean#L191) · [5](烟台市客运出租汽车管理若干规定.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L219) · [第 7 条 · 义务](行为规范001.lean#L223) · [第 8 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 9 条 · 禁止行为](条文补录001.lean#L358) · [第 10 条 · 禁止](行为规范001.lean#L227) · [11](烟台市客运出租汽车管理若干规定.lean#L22) · [第 12 条 · 任一情形](条文补录001.lean#L377) · [第 13 条 · 施行日](条文补录14202.lean#L59) |
 | [烟台市房屋使用安全管理条例](原文/烟台市房屋使用安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862eda2a01863534b74f26a5) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 5 条 · 职责分工事项](条文补录801.lean#L131) · [第 6 条 · 义务](行为规范001.lean#L234) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 两处明示条件及对应事项核对](条文补录14201.lean#L12) · [第 9 条 · 清单义务适用](条文补录2001.lean#L41) · [第 10 条 · 义务](行为规范001.lean#L238) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L117) · [第 12 条 · 条件义务](条文补录401.lean#L106) · [第 13 条 · 阶段义务](条文补录501.lean#L93) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [15](烟台市房屋使用安全管理条例.lean#L11) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 18 条 · 义务](行为规范001.lean#L242) · [第 19 条 · 列举情形之一](条文补录301.lean#L255) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 22 条 · 规定要求核对](条文补录1401.lean#L104) · [第 23 条 · 义务](行为规范001.lean#L246) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 25 条 · 明示记载内容核对](条文补录3001.lean#L77) · [第 26 条 · 组织活动](条文补录1701.lean#L64) · [第 27 条 · 义务](行为规范001.lean#L250) · [第 28 条 · 条件义务](条文补录401.lean#L119) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L110) · [30](烟台市房屋使用安全管理条例.lean#L24) · [第 31 条 · 期限余量](数值规则.lean#L79) · [第 33 条 · 条件许可行为](条文补录901.lean#L51) · [第 34 条 · 条件许可行为](条文补录901.lean#L64) · [第 36 条 · 立即办理](条文补录1201.lean#L130) · [第 37 条 · 立即办理](条文补录1201.lean#L143) · [第 38 条 · 并列两项任务](条文补录1101.lean#L195) · [第 39 条 · 义务](行为规范001.lean#L254) · [第 40 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 41 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 43 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 44 条 · 罚款区间](条文补录001.lean#L406) · [第 45 条 · 罚款区间](条文补录001.lean#L419) · [第 46 条 · 明示条件分句·追责前提及认定核对](条文补录15501.lean#L47) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 50 条 · 施行日](条文补录001.lean#L432) |
-| [烟台市文明行为促进条例](原文/烟台市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d52bae5ef2) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L278) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 统筹推进职责核对](条文补录2801.lean#L286) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 9 条 · 办理程度核对](条文补录2501.lean#L169) · [第 10 条 · 权利和选项分句分别核对](条文补录10301.lean#L60) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 12 条 · 义务](行为规范001.lean#L19) · [第 15 条 · 分句条件义务](条文补录601.lean#L157) · [第 16 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 18 条 · 直接禁止行为](条文补录14806.lean#L13) · [19](烟台市文明行为促进条例.lean#L11) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 24 条 · 开展活动](条文补录1701.lean#L90) · [第 25 条 · 并列两项任务](条文补录1101.lean#L429) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L299) · [第 27 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 30 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 32 条 · 鼓励事项](条文补录1501.lean#L180) · [第 33 条 · 鼓励事项](条文补录1501.lean#L194) · [第 34 条 · 鼓励事项](条文补录1501.lean#L208) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 37 条 · 加强工作](条文补录1701.lean#L103) · [第 38 条 · 鼓励事项](条文补录1501.lean#L222) · [第 40 条 · 有外部责任规定时转引](条文补录10501.lean#L50) · [42](烟台市文明行为促进条例.lean#L29) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 45 条 · 施行日](条文补录14202.lean#L76) |
-| [烟台市优化营商环境条例](原文/烟台市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a5f6acd25d0) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 加强工作](条文补录1701.lean#L12) · [第 4 条 · 并列四项任务](条文补录1101.lean#L13) · [第 5 条 · 义务分支的明文例外](条文补录11501.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L33) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L37) · [第 9 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 10 条 · 健全或完善事项](条文补录1601.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 12 条 · 义务](行为规范001.lean#L41) · [第 13 条 · 支持事项](条文补录1501.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L45) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 16 条 · 及时办理](条文补录1201.lean#L13) · [第 17 条 · 层级履行核对](条文补录4701.lean#L13) · [第 18 条 · 义务](行为规范001.lean#L49) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 23 条 · 施行日](条文补录001.lean#L14) |
+| [烟台市文明行为促进条例](原文/烟台市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d52bae5ef2) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L278) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 统筹推进职责核对](条文补录2801.lean#L286) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 9 条 · 办理程度核对](条文补录2501.lean#L169) · [第 10 条 · 权利和选项分句分别核对](条文补录10301.lean#L60) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 12 条 · 义务](行为规范001.lean#L19) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 14 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 15 条 · 分句条件义务](条文补录601.lean#L157) · [第 16 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 18 条 · 直接禁止行为](条文补录14806.lean#L13) · [19](烟台市文明行为促进条例.lean#L11) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 21 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 24 条 · 开展活动](条文补录1701.lean#L90) · [第 25 条 · 并列两项任务](条文补录1101.lean#L429) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L299) · [第 27 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 30 条 · 两类引用要求核对](条文补录5201.lean#L42) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 32 条 · 鼓励事项](条文补录1501.lean#L180) · [第 33 条 · 鼓励事项](条文补录1501.lean#L194) · [第 34 条 · 鼓励事项](条文补录1501.lean#L208) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 37 条 · 加强工作](条文补录1701.lean#L103) · [第 38 条 · 鼓励事项](条文补录1501.lean#L222) · [第 40 条 · 有外部责任规定时转引](条文补录10501.lean#L50) · [42](烟台市文明行为促进条例.lean#L29) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 45 条 · 施行日](条文补录14202.lean#L76) |
+| [烟台市海洋生态环境保护条例](原文/烟台市海洋生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d3ff8b5eea) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L68) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L272) · [4](烟台市海洋生态环境保护条例.lean#L11) · [第 5 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L306) · [第 7 条 · 义务](行为规范001.lean#L388) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 9 条 · 义务](行为规范001.lean#L392) · [第 10 条 · 组织实施主体](条文补录2201.lean#L64) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 12 条 · 并列三项任务](条文补录1101.lean#L507) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 14 条 · 普遍禁止](条文补录701.lean#L170) · [第 15 条 · 义务](行为规范001.lean#L396) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 17 条 · 条件下的义务与禁止](条文补录601.lean#L222) · [第 18 条 · 鼓励事项](条文补录1501.lean#L320) · [第 19 条 · 结合特定情况办理](条文补录1801.lean#L103) · [第 20 条 · 办理程度核对](条文补录2501.lean#L208) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 22 条 · 组织职责核对](条文补录2801.lean#L338) · [第 23 条 · 期限余量](数值规则.lean#L121) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 25 条 · 并列义务](条文补录401.lean#L171) · [第 26 条 · 义务](行为规范001.lean#L400) · [第 27 条 · 义务](行为规范001.lean#L404) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 29 条 · 义务](行为规范001.lean#L408) · [30](烟台市海洋生态环境保护条例.lean#L24) · [第 31 条 · 标准规范核对](条文补录1401.lean#L156) · [第 32 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [第 33 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 34 条 · 义务](行为规范001.lean#L412) · [第 35 条 · 并列两项任务](条文补录1101.lean#L520) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 38 条 · 并列义务](条文补录401.lean#L184) · [第 39 条 · 条件义务](条文补录401.lean#L197) · [第 40 条 · 并列两项任务](条文补录1101.lean#L533) · [第 41 条 · 义务](行为规范001.lean#L416) · [42](烟台市海洋生态环境保护条例.lean#L34) · [第 43 条 · 健全或完善事项](条文补录1601.lean#L285) · [第 44 条 · 法律法规转致](条文补录1001.lean#L195) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 46 条 · 施行日](条文补录14202.lean#L90) |
+| [烟台市燃放烟花爆竹管理条例](原文/烟台市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a71d8ac2662) | 19 | [1](烟台市燃放烟花爆竹管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L443) · [3](烟台市燃放烟花爆竹管理条例.lean#L32) · [4](烟台市燃放烟花爆竹管理条例.lean#L42) · [5](烟台市燃放烟花爆竹管理条例.lean#L55) · [第 6 条 · 职责分工事项](条文补录801.lean#L206) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L196) · [8](烟台市燃放烟花爆竹管理条例.lean#L75) · [9](烟台市燃放烟花爆竹管理条例.lean#L86) · [10](烟台市燃放烟花爆竹管理条例.lean#L96) · [11](烟台市燃放烟花爆竹管理条例.lean#L106) · [12](烟台市燃放烟花爆竹管理条例.lean#L121) · [13](烟台市燃放烟花爆竹管理条例.lean#L132) · [第 14 条 · 分句条件义务](条文补录601.lean#L261) · [15](烟台市燃放烟花爆竹管理条例.lean#L142) · [第 16 条 · 罚款区间](数值规则.lean#L152) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L234) · [18](烟台市燃放烟花爆竹管理条例.lean#L152) · [19](烟台市燃放烟花爆竹管理条例.lean#L162) |
+| [烟台市优化营商环境条例](原文/烟台市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a5f6acd25d0) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 加强工作](条文补录1701.lean#L12) · [第 4 条 · 并列四项任务](条文补录1101.lean#L13) · [第 5 条 · 义务分支的明文例外](条文补录11501.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L33) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L37) · [第 9 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 10 条 · 健全或完善事项](条文补录1601.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 12 条 · 义务](行为规范001.lean#L41) · [第 13 条 · 支持事项](条文补录1501.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L45) · [第 15 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 16 条 · 及时办理](条文补录1201.lean#L13) · [第 17 条 · 层级履行核对](条文补录4701.lean#L13) · [第 18 条 · 义务](行为规范001.lean#L49) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 21 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L11) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 23 条 · 施行日](条文补录001.lean#L14) |
 | [烟台市全民阅读促进条例](原文/烟台市全民阅读促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb692e8155016979f0406f635e) | 50 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L59) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 并列三项任务](条文补录1101.lean#L65) · [第 6 条 · 职责分工事项](条文补录801.lean#L26) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 8 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 9 条 · 并列行为核对](条文补录2301.lean#L12) · [第 10 条 · 标准规范核对](条文补录1401.lean#L39) · [第 11 条 · 层级履行核对](条文补录4701.lean#L28) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 13 条 · 并列行为核对](条文补录2301.lean#L26) · [第 14 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 15 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 16 条 · 明确事项核对](条文补录3001.lean#L12) · [第 17 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 20 条 · 加强工作力度核对](条文补录2801.lean#L91) · [第 21 条 · 办理场合与履行记录](条文补录10701.lean#L30) · [第 22 条 · 周期办理](条文补录1201.lean#L26) · [第 23 条 · 周期办理](条文补录1201.lean#L39) · [第 24 条 · 并列时效核对](条文补录2301.lean#L40) · [第 25 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 26 条 · 可选行为逐份记录核对](条文补录9101.lean#L12) · [第 27 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 29 条 · 指导职责核对](条文补录2801.lean#L104) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 32 条 · 为字限定与同案行为核对](条文补录8101.lean#L11) · [第 33 条 · 为字限定与同案行为核对](条文补录8101.lean#L26) · [第 34 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L90) · [第 37 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 38 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 39 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 40 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 41 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 42 条 · 规定要求核对](条文补录1401.lean#L52) · [第 43 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 45 条 · 明示途径核对](条文补录2701.lean#L25) · [第 46 条 · 两项禁止](条文补录601.lean#L14) · [第 47 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 48 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 50 条 · 施行日](条文补录001.lean#L102) |
-| [烟台市养犬管理条例](原文/烟台市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d2837d2017d36570fc33f08) | 32 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 并列义务](条文补录401.lean#L28) · [第 6 条 · 义务](行为规范001.lean#L91) · [第 8 条 · 日数余量](条文补录001.lean#L115) · [第 9 条 · 日数余量](条文补录001.lean#L133) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 12 条 · 日数余量](条文补录001.lean#L155) · [第 13 条 · 日数余量](条文补录001.lean#L169) · [第 16 条 · 分项义务](条文补录301.lean#L75) · [第 18 条 · 分项义务](条文补录301.lean#L97) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 20 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L12) · [第 21 条 · 立即办理](条文补录1201.lean#L52) · [第 22 条 · 分项义务](条文补录301.lean#L117) · [第 23 条 · 鼓励事项](条文补录1501.lean#L124) · [第 24 条 · 义务限定核对·处置对象](条文补录10001.lean#L12) · [第 25 条 · 期限余量](数值规则.lean#L11) · [第 26 条 · 任一情形](条文补录001.lean#L182) · [第 27 条 · 罚款区间](条文补录001.lean#L202) · [第 28 条 · 罚款区间](条文补录001.lean#L215) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L228) |
 | [烟台市养老服务条例](原文/烟台市养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cafb96e4f08b3) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L137) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L25) · [第 5 条 · 并列四项任务](条文补录1101.lean#L78) · [第 6 条 · 职责分工事项](条文补录801.lean#L56) · [第 7 条 · 村居委员会职责](条文补录701.lean#L27) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 9 条 · 义务](行为规范001.lean#L98) · [第 10 条 · 分句条件义务](条文补录601.lean#L27) · [第 11 条 · 条件禁令分支核对](条文补录3701.lean#L26) · [第 12 条 · 分句条件义务](条文补录601.lean#L40) · [第 13 条 · 事前履责分支核对](条文补录3701.lean#L40) · [第 14 条 · 义务](行为规范001.lean#L102) · [第 15 条 · 标准规范核对](条文补录1401.lean#L65) · [第 16 条 · 并列两项任务](条文补录1101.lean#L91) · [第 17 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 18 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 19 条 · 层级履行核对](条文补录4701.lean#L43) · [第 20 条 · 义务](行为规范001.lean#L106) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 24 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 25 条 · 义务](行为规范001.lean#L110) · [第 26 条 · 依规办理核对](条文补录3801.lean#L26) · [第 27 条 · 义务](行为规范001.lean#L114) · [第 28 条 · 义务](行为规范001.lean#L118) · [第 29 条 · 义务](行为规范001.lean#L122) · [第 30 条 · 周期办理](条文补录1201.lean#L65) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 32 条 · 分句条件义务](条文补录601.lean#L53) · [第 33 条 · 并列两项任务](条文补录1101.lean#L104) · [第 34 条 · 义务](行为规范001.lean#L126) · [第 35 条 · 义务](行为规范001.lean#L130) · [第 36 条 · 义务](行为规范001.lean#L134) · [第 37 条 · 义务](行为规范001.lean#L138) · [第 38 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 40 条 · 加强工作](条文补录1701.lean#L38) · [第 41 条 · 并列义务](条文补录401.lean#L41) · [第 42 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 43 条 · 义务](行为规范001.lean#L142) · [第 44 条 · 开展活动](条文补录1701.lean#L51) · [第 45 条 · 许可条件与方式](条文补录2101.lean#L25) · [第 46 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 47 条 · 义务](行为规范001.lean#L146) · [第 48 条 · 并列义务](条文补录401.lean#L54) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 51 条 · 并列三项任务](条文补录1101.lean#L117) · [第 52 条 · 义务](行为规范001.lean#L150) · [第 53 条 · 义务](行为规范001.lean#L154) · [第 54 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 55 条 · 义务](行为规范001.lean#L158) · [第 56 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 57 条 · 期限余量](数值规则.lean#L25) · [第 58 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 59 条 · 罚款上限](条文补录101.lean#L13) · [第 60 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 62 条 · 施行日](条文补录001.lean#L241) |
 | [烟台市城市供水条例](原文/烟台市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b6f72978f0e22) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L154) · [第 3 条 · 并列原则核对](条文补录1401.lean#L91) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 7 条 · 并列依据核对](条文补录2301.lean#L54) · [第 8 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 9 条 · 办理程度核对](条文补录2501.lean#L78) · [第 10 条 · 分句条件义务](条文补录601.lean#L66) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 13 条 · 义务](行为规范001.lean#L165) · [第 14 条 · 明列经办方与办理记录](条文补录14801.lean#L12) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 18 条 · 阶段义务](条文补录501.lean#L28) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 20 条 · 提前量](条文补录101.lean#L77) · [第 21 条 · 义务](行为规范001.lean#L169) · [第 22 条 · 期限余量](数值规则.lean#L39) · [第 23 条 · 条件义务](条文补录401.lean#L80) · [第 24 条 · 义务](行为规范001.lean#L173) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 26 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 27 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 28 条 · 符合要求核对](条文补录3801.lean#L40) · [第 29 条 · 并列两项任务](条文补录1101.lean#L156) · [第 30 条 · 立即办理](条文补录1201.lean#L78) · [第 31 条 · 义务](行为规范001.lean#L177) · [第 32 条 · 并列义务](条文补录401.lean#L93) · [第 33 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 34 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录14803.lean#L12) · [第 36 条 · 阶段义务](条文补录501.lean#L41) · [第 37 条 · 提前量](条文补录101.lean#L90) · [第 38 条 · 义务](行为规范001.lean#L181) · [第 39 条 · 罚款区间](条文补录001.lean#L254) · [第 40 条 · 罚款区间](条文补录001.lean#L272) · [第 41 条 · 罚款区间](条文补录001.lean#L292) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 44 条 · 施行日](条文补录14202.lean#L45) |
-| [烟台市客运出租汽车管理若干规定](原文/烟台市客运出租汽车管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d019153d5e661040e) | 13 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 3 条 · 义务](行为规范001.lean#L215) · [第 4 条 · 分项义务](条文补录301.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L219) · [第 7 条 · 义务](行为规范001.lean#L223) · [第 8 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 9 条 · 禁止行为](条文补录001.lean#L358) · [第 10 条 · 禁止](行为规范001.lean#L227) · [第 12 条 · 任一情形](条文补录001.lean#L377) · [第 13 条 · 施行日](条文补录14202.lean#L59) |
 | [烟台市山体保护条例](原文/烟台市山体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c4f3285530c) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L212) · [第 3 条 · 原则适用核对](条文补录3801.lean#L54) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 制定编制主体](条文补录2201.lean#L51) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 7 条 · 报告报送要求](条文补录2401.lean#L24) · [第 8 条 · 直接负责事项](条文补录801.lean#L116) · [第 9 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 10 条 · 并列公开核对](条文补录2301.lean#L82) · [第 11 条 · 列举条件择一核对](条文补录4201.lean#L39) · [第 12 条 · 会同办理](条文补录1201.lean#L91) · [第 13 条 · 明确事项核对](条文补录3001.lean#L64) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 16 条 · 普遍禁止](条文补录701.lean#L66) · [第 17 条 · 分项禁止](条文补录301.lean#L229) · [第 18 条 · 制定文件](条文补录1601.lean#L168) · [第 19 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L28) · [第 20 条 · 协调关系核对](条文补录2701.lean#L51) · [第 21 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 22 条 · 并列三项任务](条文补录1101.lean#L182) · [第 23 条 · 及时办理](条文补录1201.lean#L104) · [第 24 条 · 阶段禁止](条文补录501.lean#L80) · [第 25 条 · 并列行为核对](条文补录2301.lean#L96) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 27 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 28 条 · 条件许可行为](条文补录901.lean#L38) · [第 29 条 · 责任转致核对](条文补录3301.lean#L26) · [第 30 条 · 罚款区间](数值规则.lean#L66) · [第 31 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 32 条 · 可选申请及提议](条文补录3101.lean#L110) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 34 条 · 施行日](条文补录001.lean#L393) |
 | [烟台市数字经济促进条例](原文/烟台市数字经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193f7b5454e5edf) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L261) · [第 5 条 · 加强工作](条文补录1701.lean#L77) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 7 条 · 层级履行核对](条文补录4701.lean#L58) · [第 8 条 · 义务](行为规范001.lean#L265) · [第 9 条 · 并列两项任务](条文补录1101.lean#L208) · [第 10 条 · 并列三项任务](条文补录1101.lean#L221) · [第 11 条 · 并列四项任务](条文补录1101.lean#L234) · [第 12 条 · 并列两项任务](条文补录1101.lean#L247) · [第 13 条 · 义务](行为规范001.lean#L269) · [第 14 条 · 义务](行为规范001.lean#L273) · [第 15 条 · 鼓励支持职责核对](条文补录2801.lean#L143) · [第 16 条 · 义务](行为规范001.lean#L277) · [第 17 条 · 义务](行为规范001.lean#L281) · [第 18 条 · 义务](行为规范001.lean#L285) · [第 19 条 · 并列六项任务](条文补录1101.lean#L260) · [第 20 条 · 义务](行为规范001.lean#L289) · [第 21 条 · 义务](行为规范001.lean#L293) · [第 22 条 · 并列四项任务](条文补录1101.lean#L273) · [第 23 条 · 并列五项任务](条文补录1101.lean#L286) · [第 24 条 · 支持职责核对](条文补录2801.lean#L156) · [第 25 条 · 层级履行核对](条文补录4701.lean#L73) · [第 26 条 · 义务](行为规范001.lean#L297) · [第 27 条 · 并列两项任务](条文补录1101.lean#L299) · [第 28 条 · 制定文件](条文补录1601.lean#L181) · [第 29 条 · 鼓励职责核对](条文补录2801.lean#L169) · [第 30 条 · 推动职责核对](条文补录2801.lean#L182) · [第 31 条 · 并列三项任务](条文补录1101.lean#L312) · [第 32 条 · 层级履行核对](条文补录4701.lean#L88) · [第 33 条 · 并列三项任务](条文补录1101.lean#L325) · [第 34 条 · 义务](行为规范001.lean#L301) · [第 35 条 · 并列四项任务](条文补录1101.lean#L338) · [第 36 条 · 并列两项任务](条文补录1101.lean#L351) · [第 37 条 · 推动职责核对](条文补录2801.lean#L195) · [第 38 条 · 办理程度核对](条文补录2501.lean#L130) · [第 39 条 · 鼓励与支持事项](条文补录1501.lean#L166) · [第 40 条 · 支持职责核对](条文补录2801.lean#L208) · [第 41 条 · 鼓励职责核对](条文补录2801.lean#L221) · [第 42 条 · 鼓励职责核对](条文补录2801.lean#L234) · [第 43 条 · 支持职责核对](条文补录2801.lean#L247) · [第 44 条 · 并列四项任务](条文补录1101.lean#L364) · [第 45 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 46 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 47 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L44) · [第 48 条 · 并列三项任务](条文补录1101.lean#L377) · [第 49 条 · 行动与明示依据核对](条文补录2501.lean#L156) · [第 50 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 51 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 52 条 · 并列三项任务](条文补录1101.lean#L390) · [第 53 条 · 并列四项任务](条文补录1101.lean#L403) · [第 54 条 · 并列三项任务](条文补录1101.lean#L416) · [第 56 条 · 支持职责核对](条文补录2801.lean#L260) · [第 57 条 · 支持职责核对](条文补录2801.lean#L273) · [第 58 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 59 条 · 义务](行为规范001.lean#L305) · [第 60 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 62 条 · 施行日](条文补录001.lean#L445) |
 | [烟台市民营经济促进条例](原文/烟台市民营经济促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1017075bb7c147be0) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L294) · [第 3 条 · 并列原则核对](条文补录1401.lean#L117) · [第 4 条 · 加强工作](条文补录1701.lean#L116) · [第 5 条 · 直接负责事项](条文补录801.lean#L146) · [第 6 条 · 层级履行核对](条文补录4701.lean#L103) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 8 条 · 义务与禁止](条文补录601.lean#L170) · [第 9 条 · 阶段禁止](条文补录501.lean#L106) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 13 条 · 义务](行为规范001.lean#L312) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L207) · [第 15 条 · 加强工作](条文补录1701.lean#L129) · [第 16 条 · 并列两项任务](条文补录1101.lean#L442) · [第 17 条 · 鼓励与支持事项](条文补录1501.lean#L236) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L220) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L250) · [第 20 条 · 支持职责核对](条文补录2801.lean#L312) · [第 21 条 · 条件义务](条文补录401.lean#L132) · [第 22 条 · 可选办理方式](条文补录3101.lean#L124) · [第 23 条 · 开展活动](条文补录1701.lean#L142) · [第 24 条 · 并列两项任务](条文补录1101.lean#L455) · [第 25 条 · 普遍禁止](条文补录701.lean#L131) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 27 条 · 义务](行为规范001.lean#L316) · [第 28 条 · 分句条件义务](条文补录601.lean#L183) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 30 条 · 施行日](条文补录001.lean#L458) |
-| [烟台市海上交通安全条例](原文/烟台市海上交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b356fe1980955) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 义务](行为规范001.lean#L323) · [第 7 条 · 并列两项任务](条文补录1101.lean#L468) · [第 8 条 · 义务](行为规范001.lean#L327) · [第 9 条 · 并列行为核对](条文补录2301.lean#L110) · [第 10 条 · 及时办理](条文补录1201.lean#L182) · [第 11 条 · 义务](行为规范001.lean#L331) · [第 12 条 · 条件义务](条文补录401.lean#L145) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 16 条 · 禁止](行为规范001.lean#L335) · [第 17 条 · 禁止行为](条文补录001.lean#L471) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 19 条 · 明示途径核对](条文补录2701.lean#L77) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L182) · [第 21 条 · 并列行为核对](条文补录2301.lean#L124) · [第 22 条 · 阶段义务](条文补录501.lean#L119) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 24 条 · 事前履责分支核对](条文补录3701.lean#L138) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 26 条 · 义务](行为规范001.lean#L339) · [第 28 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 30 条 · 分项义务](条文补录301.lean#L310) · [第 31 条 · 分项义务](条文补录301.lean#L330) · [第 32 条 · 如实提供](条文补录1201.lean#L195) · [第 33 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 35 条 · 当时履责分支核对](条文补录3701.lean#L152) · [第 36 条 · 清单义务适用](条文补录2001.lean#L55) · [第 37 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 38 条 · 加强工作](条文补录1701.lean#L155) · [第 39 条 · 义务](行为规范001.lean#L343) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 42 条 · 义务](行为规范001.lean#L347) · [第 43 条 · 并列两项任务](条文补录1101.lean#L481) · [第 45 条 · 任一情形](条文补录001.lean#L488) · [第 46 条 · 普遍禁止](条文补录701.lean#L157) · [第 47 条 · 鼓励事项](条文补录1501.lean#L278) · [第 48 条 · 责任转致核对](条文补录3301.lean#L54) · [第 49 条 · 罚款区间](条文补录001.lean#L506) · [第 50 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 51 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L169) · [55](施行日期.lean#L1) |
-| [烟台市海岸带保护条例](原文/烟台市海岸带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c5ac0a85339) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L349) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 加强工作](条文补录1701.lean#L168) · [第 5 条 · 职责分工事项](条文补录801.lean#L176) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L325) · [第 7 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 表彰奖励适用对象核对](条文补录4801.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L354) · [第 11 条 · 办理程度核对](条文补录2501.lean#L195) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 14 条 · 并列行为核对](条文补录2301.lean#L138) · [第 15 条 · 义务](行为规范001.lean#L358) · [第 16 条 · 适用语境与履行义务](条文补录15001.lean#L11) · [第 17 条 · 义务](行为规范001.lean#L362) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 19 条 · 禁止](行为规范001.lean#L366) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 25 条 · 并列四项任务](条文补录1101.lean#L494) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 27 条 · 罚款区间](数值规则.lean#L93) · [第 28 条 · 罚款区间](条文补录001.lean#L519) · [第 29 条 · 倍数罚款](条文补录101.lean#L114) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 32 条 · 责任转致核对](条文补录3301.lean#L68) · [第 34 条 · 施行日](条文补录001.lean#L534) |
-| [烟台市海洋牧场管理条例](原文/烟台市海洋牧场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f214a63017f24df89a81fe8) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L367) · [第 3 条 · 并列原则核对](条文补录1401.lean#L143) · [第 4 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L373) · [第 9 条 · 条件义务](条文补录401.lean#L158) · [第 10 条 · 鼓励事项](条文补录1501.lean#L292) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 13 条 · 分项义务](条文补录301.lean#L385) · [第 14 条 · 分项义务](条文补录301.lean#L406) · [第 16 条 · 义务](行为规范001.lean#L377) · [第 17 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L259) · [第 21 条 · 义务](行为规范001.lean#L381) · [第 22 条 · 责任转致核对](条文补录3301.lean#L82) · [第 23 条 · 罚款区间](条文补录001.lean#L547) · [第 24 条 · 罚款区间](数值规则.lean#L108) · [第 25 条 · 施行日](条文补录001.lean#L561) |
-| [烟台市海洋生态环境保护条例](原文/烟台市海洋生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d3ff8b5eea) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L68) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 5 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L306) · [第 7 条 · 义务](行为规范001.lean#L388) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 9 条 · 义务](行为规范001.lean#L392) · [第 10 条 · 组织实施主体](条文补录2201.lean#L64) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 12 条 · 并列三项任务](条文补录1101.lean#L507) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L174) · [第 14 条 · 普遍禁止](条文补录701.lean#L170) · [第 15 条 · 义务](行为规范001.lean#L396) · [第 16 条 · 普遍禁止](条文补录701.lean#L183) · [第 17 条 · 条件下的义务与禁止](条文补录601.lean#L222) · [第 18 条 · 鼓励事项](条文补录1501.lean#L320) · [第 19 条 · 结合特定情况办理](条文补录1801.lean#L103) · [第 20 条 · 办理程度核对](条文补录2501.lean#L208) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L192) · [第 22 条 · 组织职责核对](条文补录2801.lean#L338) · [第 23 条 · 期限余量](数值规则.lean#L121) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 25 条 · 并列义务](条文补录401.lean#L171) · [第 26 条 · 义务](行为规范001.lean#L400) · [第 27 条 · 义务](行为规范001.lean#L404) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 29 条 · 义务](行为规范001.lean#L408) · [第 31 条 · 标准规范核对](条文补录1401.lean#L156) · [第 32 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [第 33 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 34 条 · 义务](行为规范001.lean#L412) · [第 35 条 · 并列两项任务](条文补录1101.lean#L520) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L235) · [第 38 条 · 并列义务](条文补录401.lean#L184) · [第 39 条 · 条件义务](条文补录401.lean#L197) · [第 40 条 · 并列两项任务](条文补录1101.lean#L533) · [第 41 条 · 义务](行为规范001.lean#L416) · [第 43 条 · 健全或完善事项](条文补录1601.lean#L285) · [第 44 条 · 法律法规转致](条文补录1001.lean#L195) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 46 条 · 施行日](条文补录14202.lean#L90) |
-| [烟台市海绵城市建设管理条例](原文/烟台市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b6f6e0fdd0d81) | 27 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L426) · [第 3 条 · 原则适用核对](条文补录3801.lean#L82) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L298) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 6 条 · 并列两项任务](条文补录1101.lean#L546) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 义务](行为规范001.lean#L423) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 12 条 · 明确事项核对](条文补录3001.lean#L90) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 14 条 · 分句条件义务](条文补录601.lean#L248) · [第 15 条 · 事后授权分支核对](条文补录3701.lean#L166) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 17 条 · 并列义务](条文补录401.lean#L210) · [第 18 条 · 期限余量](数值规则.lean#L137) · [第 19 条 · 办理管理主体](条文补录2201.lean#L77) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 22 条 · 禁止](行为规范001.lean#L427) · [第 23 条 · 义务](行为规范001.lean#L431) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 26 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 27 条 · 施行日](条文补录001.lean#L574) |
-| [烟台市燃放烟花爆竹管理条例](原文/烟台市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0a71d8ac2662) | 19 | [第 2 条 · 地域和事项](条文补录301.lean#L443) · [第 6 条 · 职责分工事项](条文补录801.lean#L206) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 14 条 · 分句条件义务](条文补录601.lean#L261) · [第 16 条 · 罚款区间](数值规则.lean#L152) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L234) |
+| [烟台市海上交通安全条例](原文/烟台市海上交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b356fe1980955) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 义务](行为规范001.lean#L323) · [第 7 条 · 并列两项任务](条文补录1101.lean#L468) · [第 8 条 · 义务](行为规范001.lean#L327) · [第 9 条 · 并列行为核对](条文补录2301.lean#L110) · [第 10 条 · 及时办理](条文补录1201.lean#L182) · [第 11 条 · 义务](行为规范001.lean#L331) · [第 12 条 · 条件义务](条文补录401.lean#L145) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 16 条 · 禁止](行为规范001.lean#L335) · [第 17 条 · 禁止行为](条文补录001.lean#L471) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 19 条 · 明示途径核对](条文补录2701.lean#L77) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L182) · [第 21 条 · 并列行为核对](条文补录2301.lean#L124) · [第 22 条 · 阶段义务](条文补录501.lean#L119) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 24 条 · 事前履责分支核对](条文补录3701.lean#L138) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 26 条 · 义务](行为规范001.lean#L339) · [第 27 条 · 按引导语核对前两项义务](条文补录16301.lean#L62) · [第 28 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 30 条 · 分项义务](条文补录301.lean#L310) · [第 31 条 · 分项义务](条文补录301.lean#L330) · [第 32 条 · 如实提供](条文补录1201.lean#L195) · [第 33 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 35 条 · 当时履责分支核对](条文补录3701.lean#L152) · [第 36 条 · 清单义务适用](条文补录2001.lean#L55) · [第 37 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L29) · [第 38 条 · 加强工作](条文补录1701.lean#L155) · [第 39 条 · 义务](行为规范001.lean#L343) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 42 条 · 义务](行为规范001.lean#L347) · [第 43 条 · 并列两项任务](条文补录1101.lean#L481) · [第 45 条 · 任一情形](条文补录001.lean#L488) · [第 46 条 · 普遍禁止](条文补录701.lean#L157) · [第 47 条 · 鼓励事项](条文补录1501.lean#L278) · [第 48 条 · 责任转致核对](条文补录3301.lean#L54) · [第 49 条 · 罚款区间](条文补录001.lean#L506) · [第 50 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 51 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 53 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [55](施行日期.lean#L1) |
+| [烟台市海岸带保护条例](原文/烟台市海岸带保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c5ac0a85339) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L349) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 加强工作](条文补录1701.lean#L168) · [第 5 条 · 职责分工事项](条文补录801.lean#L176) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L325) · [第 7 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 8 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 9 条 · 表彰奖励适用对象核对](条文补录4801.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L354) · [第 11 条 · 办理程度核对](条文补录2501.lean#L195) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 14 条 · 并列行为核对](条文补录2301.lean#L138) · [第 15 条 · 义务](行为规范001.lean#L358) · [第 16 条 · 适用语境与履行义务](条文补录15001.lean#L11) · [第 17 条 · 义务](行为规范001.lean#L362) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 19 条 · 禁止](行为规范001.lean#L366) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 23 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 25 条 · 并列四项任务](条文补录1101.lean#L494) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 27 条 · 罚款区间](数值规则.lean#L93) · [第 28 条 · 罚款区间](条文补录001.lean#L519) · [第 29 条 · 倍数罚款](条文补录101.lean#L114) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 32 条 · 责任转致核对](条文补录3301.lean#L68) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 34 条 · 施行日](条文补录001.lean#L534) |
+| [烟台市海洋牧场管理条例](原文/烟台市海洋牧场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f214a63017f24df89a81fe8) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L367) · [第 3 条 · 并列原则核对](条文补录1401.lean#L143) · [第 4 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L373) · [第 9 条 · 条件义务](条文补录401.lean#L158) · [第 10 条 · 鼓励事项](条文补录1501.lean#L292) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 13 条 · 分项义务](条文补录301.lean#L385) · [第 14 条 · 分项义务](条文补录301.lean#L406) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 16 条 · 义务](行为规范001.lean#L377) · [第 17 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 20 条 · 建立或设立事项](条文补录1601.lean#L259) · [第 21 条 · 义务](行为规范001.lean#L381) · [第 22 条 · 责任转致核对](条文补录3301.lean#L82) · [第 23 条 · 罚款区间](条文补录001.lean#L547) · [第 24 条 · 罚款区间](数值规则.lean#L108) · [第 25 条 · 施行日](条文补录001.lean#L561) |
+| [烟台市海绵城市建设管理条例](原文/烟台市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b6f6e0fdd0d81) | 27 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L426) · [第 3 条 · 原则适用核对](条文补录3801.lean#L82) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L298) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 6 条 · 并列两项任务](条文补录1101.lean#L546) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 义务](行为规范001.lean#L423) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L210) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 11 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 12 条 · 明确事项核对](条文补录3001.lean#L90) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 14 条 · 分句条件义务](条文补录601.lean#L248) · [第 15 条 · 事后授权分支核对](条文补录3701.lean#L166) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 17 条 · 并列义务](条文补录401.lean#L210) · [第 18 条 · 期限余量](数值规则.lean#L137) · [第 19 条 · 办理管理主体](条文补录2201.lean#L77) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [第 22 条 · 禁止](行为规范001.lean#L427) · [第 23 条 · 义务](行为规范001.lean#L431) · [第 24 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 26 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 27 条 · 施行日](条文补录001.lean#L574) |
 | [烟台市科技创新促进条例](原文/烟台市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198f58517892869) | 70 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域和事项](条文补录301.lean#L459) · [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L33) · [第 4 条 · 加强工作](条文补录1701.lean#L194) · [第 5 条 · 层级职责核对](条文补录4701.lean#L118) · [第 6 条 · 义务](行为规范001.lean#L438) · [第 7 条 · 并列两项任务](条文补录1101.lean#L559) · [第 8 条 · 并列五项任务](条文补录1101.lean#L572) · [第 9 条 · 层级履行核对](条文补录4701.lean#L133) · [第 10 条 · 鼓励事项](条文补录1501.lean#L334) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 12 条 · 义务](行为规范001.lean#L442) · [第 13 条 · 适用语境与履行义务](条文补录13801.lean#L62) · [第 14 条 · 可选办理方式](条文补录3101.lean#L138) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L311) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 17 条 · 并列三项任务](条文补录1101.lean#L585) · [第 18 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 19 条 · 两项措施逐项核对](条文补录10401.lean#L126) · [第 20 条 · 并列义务](条文补录401.lean#L223) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 23 条 · 条件许可行为](条文补录901.lean#L77) · [第 24 条 · 引导职责核对](条文补录2801.lean#L351) · [第 25 条 · 并列四项任务](条文补录1101.lean#L598) · [第 26 条 · 鼓励事项](条文补录1501.lean#L348) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L145) · [第 28 条 · 主体许可行为](条文补录901.lean#L90) · [第 29 条 · 义务](行为规范001.lean#L446) · [第 30 条 · 义务](行为规范001.lean#L450) · [第 31 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 33 条 · 层级履行核对](条文补录4701.lean#L148) · [第 34 条 · 并列两项任务](条文补录1101.lean#L611) · [第 35 条 · 义务](行为规范001.lean#L454) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 37 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 38 条 · 义务](行为规范001.lean#L458) · [第 39 条 · 统筹职责核对](条文补录2801.lean#L364) · [第 40 条 · 鼓励事项](条文补录1501.lean#L362) · [第 41 条 · 鼓励事项](条文补录1501.lean#L376) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 43 条 · 层级履行核对](条文补录4701.lean#L163) · [第 44 条 · 条件许可行为](条文补录901.lean#L103) · [第 45 条 · 健全或完善事项](条文补录1601.lean#L337) · [第 46 条 · 义务](行为规范001.lean#L462) · [第 47 条 · 加强工作力度核对](条文补录2801.lean#L377) · [第 48 条 · 并列四项任务](条文补录1101.lean#L624) · [第 49 条 · 义务](行为规范001.lean#L466) · [第 50 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 51 条 · 并列四项任务](条文补录1101.lean#L637) · [第 52 条 · 层级履行核对](条文补录4701.lean#L178) · [第 53 条 · 并列三项任务](条文补录1101.lean#L650) · [第 54 条 · 工作措施与目标分列核对](条文补录10401.lean#L164) · [第 55 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 56 条 · 会同办理](条文补录1201.lean#L208) · [第 57 条 · 并列两项任务](条文补录1101.lean#L663) · [第 58 条 · 层级履行核对](条文补录4701.lean#L193) · [第 59 条 · 义务](行为规范001.lean#L470) · [第 60 条 · 加强工作](条文补录1701.lean#L207) · [第 61 条 · 加强工作](条文补录1701.lean#L220) · [第 62 条 · 会同办理](条文补录1201.lean#L221) · [第 63 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 64 条 · 工作措施与目标分列核对](条文补录10401.lean#L183) · [第 65 条 · 义务](行为规范001.lean#L474) · [第 66 条 · 并列三项任务](条文补录1101.lean#L676) · [第 67 条 · 并列两项任务](条文补录1101.lean#L689) · [第 68 条 · 义务](行为规范001.lean#L478) · [第 70 条 · 施行日](条文补录001.lean#L587) |
-| [烟台市节约用水条例](原文/烟台市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f7b154b752a3) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L475) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 加强工作](条文补录1701.lean#L233) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L390) · [第 7 条 · 明确事项核对](条文补录3001.lean#L103) · [第 9 条 · 制定编制主体](条文补录2201.lean#L90) · [第 10 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L234) · [第 12 条 · 条件许可行为](条文补录901.lean#L116) · [第 13 条 · 义务与禁止](条文补录601.lean#L274) · [第 14 条 · 义务](行为规范001.lean#L485) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 16 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 17 条 · 条件下的义务与禁止](条文补录601.lean#L287) · [第 18 条 · 推进职责核对](条文补录2801.lean#L403) · [第 19 条 · 并列义务](条文补录401.lean#L236) · [第 20 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 21 条 · 义务](行为规范001.lean#L489) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L116) · [第 23 条 · 并列两项任务](条文补录1101.lean#L702) · [第 24 条 · 义务](行为规范001.lean#L493) · [第 25 条 · 分句条件义务](条文补录601.lean#L300) · [第 26 条 · 周期办理](条文补录1201.lean#L247) · [第 27 条 · 义务](行为规范001.lean#L497) · [第 28 条 · 义务](行为规范001.lean#L501) · [第 29 条 · 并列三项任务](条文补录1101.lean#L715) · [第 30 条 · 并列三项任务](条文补录1101.lean#L728) · [第 31 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 33 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 34 条 · 有外部责任规定时转引](条文补录10501.lean#L69) · [第 35 条 · 罚款区间](数值规则.lean#L165) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 38 条 · 施行日](条文补录001.lean#L600) |
-| [烟台市芝罘岛生态环境保护条例](原文/烟台市芝罘岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a023d7c924681e) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 组织实施主体](条文补录2201.lean#L103) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 6 条 · 并列两项任务](条文补录1101.lean#L741) · [第 7 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 8 条 · 并列两项任务](条文补录1101.lean#L754) · [第 10 条 · 办理程度核对](条文补录2501.lean#L234) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L169) · [第 16 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 17 条 · 义务](行为规范001.lean#L26) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 19 条 · 并列两项任务](条文补录1101.lean#L767) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 22 条 · 编制文件](条文补录1601.lean#L376) · [第 23 条 · 有外部责任规定时转引](条文补录10501.lean#L88) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 25 条 · 施行日](条文补录14202.lean#L104) |
+| [烟台市节约用水条例](原文/烟台市节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193f7b154b752a3) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L475) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 加强工作](条文补录1701.lean#L233) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L209) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L390) · [第 7 条 · 明确事项核对](条文补录3001.lean#L103) · [第 8 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 9 条 · 制定编制主体](条文补录2201.lean#L90) · [第 10 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L234) · [第 12 条 · 条件许可行为](条文补录901.lean#L116) · [第 13 条 · 义务与禁止](条文补录601.lean#L274) · [第 14 条 · 义务](行为规范001.lean#L485) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 16 条 · 建立与健全事项](条文补录1601.lean#L363) · [第 17 条 · 条件下的义务与禁止](条文补录601.lean#L287) · [第 18 条 · 推进职责核对](条文补录2801.lean#L403) · [第 19 条 · 并列义务](条文补录401.lean#L236) · [第 20 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 21 条 · 义务](行为规范001.lean#L489) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L116) · [第 23 条 · 并列两项任务](条文补录1101.lean#L702) · [第 24 条 · 义务](行为规范001.lean#L493) · [第 25 条 · 分句条件义务](条文补录601.lean#L300) · [第 26 条 · 周期办理](条文补录1201.lean#L247) · [第 27 条 · 义务](行为规范001.lean#L497) · [第 28 条 · 义务](行为规范001.lean#L501) · [第 29 条 · 并列三项任务](条文补录1101.lean#L715) · [第 30 条 · 并列三项任务](条文补录1101.lean#L728) · [第 31 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L129) · [第 33 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 34 条 · 有外部责任规定时转引](条文补录10501.lean#L69) · [第 35 条 · 罚款区间](数值规则.lean#L165) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L247) · [第 38 条 · 施行日](条文补录001.lean#L600) |
+| [烟台市芝罘岛生态环境保护条例](原文/烟台市芝罘岛生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a023d7c924681e) | 25 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 组织实施主体](条文补录2201.lean#L103) · [第 5 条 · 职责分工事项](条文补录801.lean#L221) · [第 6 条 · 并列两项任务](条文补录1101.lean#L741) · [第 7 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 8 条 · 并列两项任务](条文补录1101.lean#L754) · [第 9 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 10 条 · 办理程度核对](条文补录2501.lean#L234) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L335) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L169) · [第 16 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 17 条 · 义务](行为规范001.lean#L26) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 19 条 · 并列两项任务](条文补录1101.lean#L767) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L107) · [第 22 条 · 编制文件](条文补录1601.lean#L376) · [第 23 条 · 有外部责任规定时转引](条文补录10501.lean#L88) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 25 条 · 施行日](条文补录14202.lean#L104) |
 | [烟台市饮用水水源保护条例](原文/烟台市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d7058c5ef6) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L42) · [第 3 条 · 原则适用核对](条文补录3801.lean#L96) · [第 4 条 · 可选行为记录](条文补录9901.lean#L12) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L389) · [第 6 条 · 义务](行为规范001.lean#L508) · [第 7 条 · 义务](行为规范001.lean#L512) · [第 8 条 · 直接负责事项](条文补录801.lean#L236) · [第 9 条 · 义务](行为规范001.lean#L516) · [第 10 条 · 乡镇和街道职责](条文补录701.lean#L222) · [第 11 条 · 普遍禁止](条文补录701.lean#L235) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 13 条 · 分项禁止](条文补录301.lean#L491) · [第 14 条 · 分项禁止](条文补录301.lean#L519) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 16 条 · 根据实际情况办理](条文补录1801.lean#L142) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L260) · [第 18 条 · 有外部责任规定时转引](条文补录10501.lean#L107) · [第 19 条 · 罚款区间](条文补录001.lean#L613) · [第 20 条 · 罚款区间](条文补录001.lean#L629) · [第 21 条 · 罚款区间](数值规则.lean#L178) · [第 22 条 · 罚款区间](条文补录001.lean#L642) · [第 23 条 · 罚款区间](条文补录001.lean#L655) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 26 条 · 施行日](条文补录14202.lean#L118) |
 | [烟台葡萄酒产区保护条例](原文/烟台葡萄酒产区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176b7fe16a84b5b) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L539) · [第 3 条 · 直接负责事项](条文补录801.lean#L251) · [第 4 条 · 义务](行为规范001.lean#L523) · [第 5 条 · 义务](行为规范001.lean#L527) · [第 6 条 · 并列两项任务](条文补录1101.lean#L780) · [第 7 条 · 可选办理方式](条文补录3101.lean#L152) · [第 8 条 · 会同办理](条文补录1201.lean#L273) · [第 9 条 · 禁止行为](条文补录001.lean#L668) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 12 条 · 禁止行为](条文补录001.lean#L685) · [第 13 条 · 数量下限](条文补录101.lean#L130) · [第 14 条 · 会同办理义务核对](条文补录4401.lean#L28) · [第 15 条 · 义务与禁止](条文补录601.lean#L313) · [第 16 条 · 义务](行为规范001.lean#L531) · [第 17 条 · 义务](行为规范001.lean#L535) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 19 条 · 义务](行为规范001.lean#L539) · [第 20 条 · 可选申请及提议](条文补录3101.lean#L166) · [第 21 条 · 分项义务](条文补录301.lean#L558) · [第 22 条 · 分项禁止](条文补录301.lean#L578) · [第 23 条 · 并列主体的权利行使](条文补录13101.lean#L11) · [第 24 条 · 责任转致核对](条文补录3301.lean#L96) · [第 25 条 · 责令事项核对](条文补录2601.lean#L26) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 28 条 · 施行日](条文补录001.lean#L702) |
 | [烟台市森林防火条例](原文/烟台市森林防火条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb3dca0b91) | 待核 | — |

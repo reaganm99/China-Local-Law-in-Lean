@@ -59,6 +59,52 @@ def select(text):
         q=sentence+'。'
         r=parse(q)
         if r and x.count(q)==1:return [r[0],q,list(map(len,r[2:]))]
+# 在分句内按“的，”分开前提和办理分支，不把同条的其他分支一并套用。
+CASE_LABEL={m:'分句明示条件·'+v for m,v in LABEL.items()}
+CASE_KINDS=set(CASE_LABEL.values())
+KINDS.update(CASE_KINDS)
+def case_parse(q):
+    from scoped_acts import plain_clause, balanced
+    if q[-1] not in '。；' or not plain_clause(q) or q.count('的，')!=1:return
+    cond,_,ans=q[:-1].partition('的，')
+    cond+='的'
+    if not 3<=len(cond)<=196 or not 3<=len(ans)<=185 or not balanced(cond) or not balanced(ans):return
+    if re.search('但书|本条所称|前条|依照前|上述|前项|本款|前款|事项之一|其中之一|是否|除外|其中的|另有规定的除外|依据前|依照本项|称为|前两款|'
+                 '警用|警械|部队|设防|预警|疏散|装备|防护|消防器材|施救|突发事件处置|危害国家|危险物品|化工|技术措施|现场查验|设施安装|急救|生命体征|'
+                 '繁殖|品种选育|检验方法|试剂|化验|培养物|采集血|血小板|医学检查|血站|采集样|有害物种|养殖技术|采血|检验操作|医疗操作|病媒|'
+                 '工作秘密|依照本条第|所称的|所指的|是指|比照上述|不是指|规定的，.*规定的，',q):return
+    if re.search('应当|必须|不得|有权(?!人|属|利)|可以|严禁|不一定|不同意的|决定是否|依照前|不符合本项|^(?:除|但|以及|并且|又|有的|其中|属于前)',cond):return
+    if re.search('(?:的|时|前|后|为止|期间|或|和|应当|其中|为准的|情形之一)$|未履行|是否|但|除外|并可|，由|，如|，若|，则|，应|，当事人|'
+                 '，其他|，还|，不|，再|，另|，各|，可以|，以外|，且由|另有|不应当|不得不|可以不|免予|未按照|不可以|不承担|犯罪|刑事|逾期|'
+                 '责令.*不改正|逾期未|有权利|，造成|，责任|，因|，按照前|，否则|无需|不必|不需要|免除|应当.*前，|但是|未经.*批准，|，其|，有权',ans):return
+    if re.search('^除|^且|^并|^或|^的|^要求|^认为|^对其.{1,15}的|^经.*同意的',ans):return
+    ms=list(re.finditer(r'应当|必须|不得|可以|有权(?!利|人|属|机关|单位|部门|组织)|严禁|不予|不再|不适用|不纳入|不列入|不受理',ans))
+    if len(ms)==1:
+        op=ms[0]
+        who,act=ans[:op.start()],ans[op.end():]
+        if len(who)>65 or not balanced(who) or not balanced(act) or re.search('要求|是否|规定|决定|认为|表明|建议|涉及|依据|属于|说明|按照|依照|通过|批准|告知|适用|是指|以.*为由|[，、]$|[不未无所且在为并能或将受由应的]$',who):return
+        if len(act)<2 and op[0]!='不受理':return
+        if re.match(r'[的，、或和及]|^(人|部门|机构|机关|利|证书)',act):return
+        mode=MODES[op[0]]
+    elif ms:return
+    elif re.match('(?:可依法|可向|可由|可采取|可申请|可按|可给予|可处以|可依照|可参照|可予以|可分别|可要求|可通过)',ans):
+        mode='option'
+    elif re.match('(?:应依法|应及时|应予以|应按照|应由|应在|应予|应当|应向|应依照|应办理|应承担)',ans):
+        mode='duty'
+    elif re.match('^(?:由|交由|依法由|分别由|统一由|委托).{1,120}(?:部门|政府|单位|组织|机关|机构|委员会|法院|当事人|企业|权利人|责任人|经营者|申请人|主管机关|基金|所有人|代表大会|主席团|办事处|街道|乡镇|所有权人|本人|管理人|负责人|业主|权利人|公安|学校|公司|当事人|工会|承包人|代表团|管理者|办事机构|鉴定人|所有者|负责人|使用人|经营人|建设方|家庭|所在组织).{2,}',ans):
+        mode='assignment'
+    elif re.search('^(?:从其规定|从其约定|依其规定|依其约定|适用|比照|参照|依照|按照|根据|遵照|按|执行|依据|依).*(?:其规定|规定|标准|法律|条例|规则|规章|办法|要求|条|约定|执行|章程|》)',ans):
+        mode='referral'
+    elif re.match('^享有.{1,45}(?:权利|权|待遇|权益)',ans):mode='right'
+    else:return
+    return CASE_LABEL[mode],mode,cond,ans
+
+def case_select(text):
+    from scoped_acts import lead_pieces
+    for q in lead_pieces(text):
+        r=case_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ConditionalRoutes
 
 /- 仅判断完整条件成立时是否进入相应后件。前件内的否定、并列、择一、期限和交叉引用须整体核实。
@@ -71,8 +117,8 @@ open LocalLaw.ConditionalRoutes
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,left,right=parse(quote)
-    assert typ==kind and quote==left+'，'+right+'。'
+    typ,mode,left,right=case_parse(quote) if kind in CASE_KINDS else parse(quote)
+    assert typ==kind and quote==left+'，'+right+quote[-1] and quote[-1] in '。；'
     ans=OUT[mode]
     return f'''def check_{tag} : Rule :=
   ⟨"{left}", "{right}", .{mode}⟩
