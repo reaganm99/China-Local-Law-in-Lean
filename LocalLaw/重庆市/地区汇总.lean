@@ -48,6 +48,10 @@ import LocalLaw.«重庆市».«本级».«条文补录13201»
 import LocalLaw.«重庆市».«本级».«条文补录13301»
 import LocalLaw.«重庆市».«本级».«条文补录13401»
 import LocalLaw.«重庆市».«本级».«条文补录13501»
+import LocalLaw.«重庆市».«本级».«条文补录13601»
+import LocalLaw.«重庆市».«本级».«条文补录13701»
+import LocalLaw.«重庆市».«本级».«条文补录13801»
+import LocalLaw.«重庆市».«本级».«条文补录13901»
 import LocalLaw.«重庆市».«本级».«条文补录1401»
 import LocalLaw.«重庆市».«本级».«条文补录1501»
 import LocalLaw.«重庆市».«本级».«条文补录1502»
@@ -173,6 +177,7 @@ import LocalLaw.«重庆市».«本级».«重庆市公路管理条例»
 import LocalLaw.«重庆市».«本级».«重庆市养犬管理条例»
 import LocalLaw.«重庆市».«本级».«重庆市农村初级卫生保健条例»
 import LocalLaw.«重庆市».«本级».«重庆市区县（自治县）人民代表大会常务委员会街道工作委员会工作条例»
+import LocalLaw.«重庆市».«本级».«重庆市历史文化名城名镇名村保护条例»
 import LocalLaw.«重庆市».«本级».«重庆市台湾同胞投资促进条例»
 import LocalLaw.«重庆市».«本级».«重庆市各级人民代表大会常务委员会人事任免工作条例»
 import LocalLaw.«重庆市».«本级».«重庆市国家教育考试条例»

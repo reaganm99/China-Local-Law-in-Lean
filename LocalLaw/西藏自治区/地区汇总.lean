@@ -23,6 +23,8 @@ import LocalLaw.«西藏自治区».«山南市».«条文补录12801»
 import LocalLaw.«西藏自治区».«山南市».«条文补录1301»
 import LocalLaw.«西藏自治区».«山南市».«条文补录13401»
 import LocalLaw.«西藏自治区».«山南市».«条文补录13501»
+import LocalLaw.«西藏自治区».«山南市».«条文补录13701»
+import LocalLaw.«西藏自治区».«山南市».«条文补录13801»
 import LocalLaw.«西藏自治区».«山南市».«条文补录1401»
 import LocalLaw.«西藏自治区».«山南市».«条文补录1501»
 import LocalLaw.«西藏自治区».«山南市».«条文补录1601»
@@ -123,6 +125,10 @@ import LocalLaw.«西藏自治区».«拉萨市».«条文补录1301»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录13201»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录13401»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录13501»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录13601»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录13701»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录13801»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录13901»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录1401»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录1501»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录1601»
@@ -231,6 +237,9 @@ import LocalLaw.«西藏自治区».«日喀则市».«条文补录13001»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录1301»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录13201»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录13301»
+import LocalLaw.«西藏自治区».«日喀则市».«条文补录13601»
+import LocalLaw.«西藏自治区».«日喀则市».«条文补录13801»
+import LocalLaw.«西藏自治区».«日喀则市».«条文补录13901»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录1401»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录1501»
 import LocalLaw.«西藏自治区».«日喀则市».«条文补录1601»
@@ -321,6 +330,9 @@ import LocalLaw.«西藏自治区».«昌都市».«条文补录12801»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1301»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录13201»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录13401»
+import LocalLaw.«西藏自治区».«昌都市».«条文补录13701»
+import LocalLaw.«西藏自治区».«昌都市».«条文补录13801»
+import LocalLaw.«西藏自治区».«昌都市».«条文补录13901»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1401»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1501»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1601»
@@ -420,6 +432,10 @@ import LocalLaw.«西藏自治区».«本级».«条文补录13201»
 import LocalLaw.«西藏自治区».«本级».«条文补录13301»
 import LocalLaw.«西藏自治区».«本级».«条文补录13401»
 import LocalLaw.«西藏自治区».«本级».«条文补录13501»
+import LocalLaw.«西藏自治区».«本级».«条文补录13601»
+import LocalLaw.«西藏自治区».«本级».«条文补录13701»
+import LocalLaw.«西藏自治区».«本级».«条文补录13801»
+import LocalLaw.«西藏自治区».«本级».«条文补录13901»
 import LocalLaw.«西藏自治区».«本级».«条文补录1401»
 import LocalLaw.«西藏自治区».«本级».«条文补录1501»
 import LocalLaw.«西藏自治区».«本级».«条文补录1601»
@@ -546,6 +562,9 @@ import LocalLaw.«西藏自治区».«林芝市».«条文补录1301»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录13201»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录13301»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录13501»
+import LocalLaw.«西藏自治区».«林芝市».«条文补录13601»
+import LocalLaw.«西藏自治区».«林芝市».«条文补录13701»
+import LocalLaw.«西藏自治区».«林芝市».«条文补录13801»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录1401»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录1501»
 import LocalLaw.«西藏自治区».«林芝市».«条文补录1601»
@@ -628,6 +647,9 @@ import LocalLaw.«西藏自治区».«那曲市».«条文补录12801»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录1301»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录13301»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录13501»
+import LocalLaw.«西藏自治区».«那曲市».«条文补录13701»
+import LocalLaw.«西藏自治区».«那曲市».«条文补录13801»
+import LocalLaw.«西藏自治区».«那曲市».«条文补录13901»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录1401»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录1501»
 import LocalLaw.«西藏自治区».«那曲市».«条文补录1601»

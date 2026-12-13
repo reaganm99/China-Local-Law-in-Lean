@@ -1,0 +1,17 @@
+{
+  "title": "松原市城市建筑垃圾管理条例",
+  "authority": "松原市人民代表大会常务委员会",
+  "version": "索引公布日 2025-12-10，施行日 2025-12-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819b697220019b6e3d7e792297",
+  "total": 30,
+  "articles": [
+    {
+      "number": 8,
+      "part": "第八条第一、第二项禁止行为",
+      "rule": "禁止随意倾倒、抛撒或者堆放建筑垃圾，也禁止将建筑垃圾混入生活垃圾",
+      "claim": "在建筑垃圾混入生活垃圾时，无论是否另有随意倾倒、抛撒或者堆放行为，均触发本条所列禁止",
+      "theorem": "LocalLaw.«吉林省».«松原市».«松原市城市建筑垃圾管理条例».constructionWasteMixedIntoHouseholdWasteProhibited",
+      "text": "第八条　任何单位和个人不得随意倾倒、抛撒或者堆放建筑垃圾，不得将建筑垃圾混入生活垃圾，不得将危险废物混入建筑垃圾。"
+    }
+  ]
+}

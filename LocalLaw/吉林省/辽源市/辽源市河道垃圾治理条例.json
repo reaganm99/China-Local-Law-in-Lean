@@ -1,0 +1,17 @@
+{
+  "title": "辽源市河道垃圾治理条例",
+  "authority": "辽源市人民代表大会常务委员会",
+  "version": "索引公布日 2026-10-14，施行日 2026-10-14",
+  "source": "https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a175fcd7ca5504",
+  "total": 24,
+  "articles": [
+    {
+      "number": 23,
+      "part": "违反条例并造成污染时的生态环境主管部门处罚管辖",
+      "rule": "仅刻画本条对违反条例并造成水污染或环境污染的案件指定的部门、层级及对有关法律法规的引用。",
+      "claim": "违反本条例并造成水污染或者环境污染时，本条指向县级以上人民政府的生态环境主管部门依有关法律法规予以处罚。",
+      "theorem": "LocalLaw.«吉林省».«辽源市».«辽源市河道垃圾治理条例».violation_causing_pollution_triggers_environmental_penalty_referral",
+      "text": "第二十三条　违反本条例规定，造成水污染或者环境污染的，由县级以上人民政府生态环境主管部门根据有关法律、法规予以处罚。"
+    }
+  ]
+}

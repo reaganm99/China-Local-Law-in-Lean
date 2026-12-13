@@ -34,7 +34,9 @@ import LocalLaw.«上海市».«本级».«上海市公路管理条例»
 import LocalLaw.«上海市».«本级».«上海市养犬管理条例»
 import LocalLaw.«上海市».«本级».«上海市养老服务条例»
 import LocalLaw.«上海市».«本级».«上海市制定地方性法规条例»
+import LocalLaw.«上海市».«本级».«上海市劳动合同条例»
 import LocalLaw.«上海市».«本级».«上海市区人民代表大会常务委员会街道工作委员会工作条例»
+import LocalLaw.«上海市».«本级».«上海市区和乡镇人民代表大会代表直接选举实施细则»
 import LocalLaw.«上海市».«本级».«上海市华侨权益保护条例»
 import LocalLaw.«上海市».«本级».«上海市历史文化名镇保护条例»
 import LocalLaw.«上海市».«本级».«上海市反不正当竞争条例»
@@ -139,6 +141,10 @@ import LocalLaw.«上海市».«本级».«条文补录13201»
 import LocalLaw.«上海市».«本级».«条文补录13301»
 import LocalLaw.«上海市».«本级».«条文补录13401»
 import LocalLaw.«上海市».«本级».«条文补录13501»
+import LocalLaw.«上海市».«本级».«条文补录13601»
+import LocalLaw.«上海市».«本级».«条文补录13701»
+import LocalLaw.«上海市».«本级».«条文补录13801»
+import LocalLaw.«上海市».«本级».«条文补录13901»
 import LocalLaw.«上海市».«本级».«条文补录1401»
 import LocalLaw.«上海市».«本级».«条文补录1501»
 import LocalLaw.«上海市».«本级».«条文补录1502»

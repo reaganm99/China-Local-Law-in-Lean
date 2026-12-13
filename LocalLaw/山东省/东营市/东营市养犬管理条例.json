@@ -1,0 +1,25 @@
+{
+  "title": "东营市养犬管理条例",
+  "authority": "东营市人民代表大会常务委员会",
+  "version": "索引公布日 2017-10-11，施行日 2018-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161282ceeab7016",
+  "total": 42,
+  "articles": [
+    {
+      "number": 23,
+      "part": "临时养犬登记",
+      "rule": "外来犬只进入重点管理区并自进入日起停留十五日以上，须办理临时登记",
+      "claim": "进入重点管理区的外来犬只在第十五日达到临时登记的停留门槛",
+      "theorem": "LocalLaw.«山东省».«东营市».«东营市养犬管理条例».temporaryDogRegistrationAtFifteenDays",
+      "text": "第二十三条　携带外来犬只进入重点管理区的，应当遵守重点管理区的养犬规定，自进入之日起停留十五日以上的，应当办理临时养犬登记。 "
+    },
+    {
+      "number": 37,
+      "part": "没收后的证件注销和申办限制",
+      "rule": "因违反本条例而被没收犬只的，登记机关注销证件，养犬人在一年内不得申办",
+      "claim": "处于没收后一年内的养犬人同时适用注销及申办限制",
+      "theorem": "LocalLaw.«山东省».«东营市».«东营市养犬管理条例».confiscationTriggersCancellationAndFirstYearBar",
+      "text": "第三十七条　养犬人因违反本条例规定被没收犬只的，由登记机关注销其养犬登记证，并在一年内不得申请办理养犬登记证。"
+    }
+  ]
+}

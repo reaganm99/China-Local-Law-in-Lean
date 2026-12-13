@@ -1,0 +1,82 @@
+"""从地方条文中抽取第一项明示处置分支。回溯共同前提，保留其余分支的原文。"""
+import re
+from conditional_routes import SKIP,EXTRA,FILTER,HAZARDS,STOP,UNSAFE,SPECIAL,EXCEPTION
+LABEL={'rectify':'责令事项及前提核对','compensate':'赔偿和致损归属核对','discipline':'处分对象及认定核对','refer':'处理依据转引核对','impose':'处罚条件及认定核对','liability':'追责前提及认定核对'}
+KINDS=set(LABEL.values())
+PROTECTED=re.compile('实战|危险|伤害|枪|刀具|防卫|威胁|化学|防护|专用设备|治安|消防|公安|拘留|反恐|警|军事|侦查|爆|生化|动植物|传染|抗病|药|培养|火灾|病原|疫情|疫|感染|病毒|医疗|自杀|安检|警报|杀伤|暴力|攻击|安防|防盗|作战|试验|动员|狩猎|国防|易燃|事故|军|警务|作业规程|检测|检验|应急|菌|毒|秘密|网络安全|设施安全|安全检查|技术防范|遗传|林业有害|防治技术|消毒|牲畜|生物|野生动物|排爆|窃取|监控|设施防范|危害国家|技术侦察|起爆|武装|侵入|强制隔离')
+def source(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if len(x)>1050 or not x.endswith('。') or any(w in x for w in ('/-','-/','http',chr(96)*3,'�')):return ''
+    if any(p.search(x) for p in (SKIP,FILTER,EXTRA,EXCEPTION)):return ''
+    return x
+def balanced(q):
+    return all(q.count(a)==q.count(b) for a,b in [('（','）'),('(',')'),('《','》'),('“','”')])
+def ordinary(q):
+    return (q.endswith('。') and q.count('。')==1 and 8<=len(q)<=320 and balanced(q)
+            and not any(p.search(q) for p in (HAZARDS,STOP,UNSAFE,SPECIAL,PROTECTED,EXCEPTION)))
+BAD=re.compile('但|例外|不予|免予|不再|不适用|不承担|无需|不需要|不能|不得|免于|不追究|不处罚|不予以|减轻|从轻|从重|免除|除外|免罚|可以不|不作为|构成犯罪的除外|不受|另有约定|未依法处理|不服|情形之一|下列|[：:]|（一）|以上行为|前款|前项|上款|上述|前条|前两款|视为|定义|所称|按照本款|本条第')
+MATCH=re.compile('赔偿|处分|处罚|责令|罚款|追究|法律责任|处理|改正|赔付')
+REFERENCE=re.compile('^(?:应当|依法)?(?:依照|按照|按|依据|根据|适用|从其|执行|参照|遵照).*(?:规定|处罚|处理|法律|条例|规章|条|》|执行)')
+def parse(q):
+    if not ordinary(q) or BAD.search(q) or not MATCH.search(q):return
+    first,_,tail=q[:-1].partition('；')
+    if ';' in first or first.count('的，')>1:return
+    if '的，' in first:
+        i=first.index('的，')+1
+    elif '，' in first:
+        i=first.index('，')
+        if not re.search('违反|违法|擅自|侵害|侵占|未按照|未依法|拒绝|拒不|不履行|损害|违反.*规定',first[:i]):return
+    else:return
+    left,right=first[:i],first[i+1:]
+    if not (4<=len(left)<=165 and 3<=len(right)<=160 and balanced(left) and balanced(right)):return
+    if left.startswith(('或者','并','另','其中','对于其他','以及','同时','可以','应当','由','但','以上','依照前','本条','各项','因而','对上述','据此')):return
+    if re.search('可处|应当|可以|责令.*(?:并处|并可)|不得|有权|应由|并处|给予处分|决定是否|以.*为目的|按照下列|应处|为主的',left):return
+    if right.startswith(('或者','并且','的','再','并','及','或','同时','且','尚未','应予以减轻','除','如','对其违法','未进行','是否')):return
+    if right.endswith(('的','等','时','后','以上','以下','除','为止','期间','之日起','规定的期限','不履行','不能','的情形')):return
+    if not re.search('违反|侵害|损害|损失|违背|构成|造成|拒绝|拒不|不履行|滥用|徇私|违法|擅自|逾期|玩忽|情节|违法行为|冒用|未按|未依|非法|过错|侵占|损坏|未能|违纪|有.*处罚规定|未实施|不按|违反.*规定|不符合|妨碍|规定.*责任|故意|骗取|禁止|妨害|未予|未取得|给予.*处罚|未.*义务|利用.*便利|有.*规定|失职|越权|未.*办理|延误|未.*履行|未.*执行|违规|责令|造成.*后果',left):return
+    if re.search('不履行|尚未构成|造成损失的|已经处理|不承担|应当依法予以赔偿的|不改正的|拒不|经责令|逾期|受到|的，|未按|未依|不依法|拒绝|不符合|擅自|违反本|仍未|如果|未.*履行|尚不构成|构成犯罪|情节|再次|给予.*后|或者由|从其规定，|不予|是否|不足以',right):return
+    if REFERENCE.match(right) and re.search('处罚|处分|赔偿|法律责任|追究|处理',first):
+        mode='refer'
+    elif re.search('责令(?:其|限期|立即|当场|停止|改正|退还|赔偿|恢复|整改|纠正|办理|返还|拆除|补偿|关闭|消除|暂停|清除|退回|赔付|缴纳|退赔|更正|提供|补办|撤销|撤回|重新|履行|改正|限时|有关|限令|退|清理|补缴|限日|予以|承担|支付|补交)',right):
+        mode='rectify'
+    elif re.search('赔偿|赔付',right) and re.search('致使|造成|损失|损坏|损害|毁损|侵害',left):
+        mode='compensate'
+    elif re.search('给予[^。；，]{0,22}处分|予以[^。；，]{0,20}处分|依法处分|处以行政处分|受到行政处分|给予相应的行政处分|行政处分|纪律处分|政务处分',right):mode='discipline'
+    elif re.search('追究.{0,19}责任|依法承担.{0,12}责任',right):mode='liability'
+    elif re.search('给予[^，]{0,20}处罚|依法处罚|予以处罚|处以|罚款|给予行政处罚|依法予以行政处罚|依法进行处罚|依法予以处罚|行政处罚|规定处罚|实施处罚|作出处罚|依法作出处理',right):mode='impose'
+    else:return
+    if not re.match('由|依法|按照|依照|根据|依据|给予|处以|按|予以|责令|应当|其|处|并处|赔偿|可以|应|追究|承担|对|参照|执行|适用|从|相关|依|视|要|报|县|市|省|区|设区|乡|街道|有权|主管|劳动|有关|当事|本级|作出|所在|直接|各级|行政|原|负责|国家|财政|交通|人民|民政|城市|建设|教育|行业|自然资源|工商|执法|生态|环境|水行政|城管|林业|物业|价格|规划|房屋|市场|单位|组织|经营|该|赔付|属',right):return
+    return LABEL[mode],mode,left,right,tail
+def select(text):
+    if not MATCH.search(text):return
+    x=source(text)
+    for s in x[:-1].split('。'):
+        q=s+'。'
+        r=parse(q)
+        if r and x.count(q)==1:return [r[0],q,list(map(len,r[2:]))]
+INTRO='''import LocalLaw.ConsequenceChecks
+
+/- 只核实地方条文首个分支的办理记录。分号以后的其他分支留原文供另查。
+前件中的行为、主体、引文和因果关系按整体核实。后件的适用条件、例外和裁量须另外确认。
+处分、处罚和追责均以有权机关已核实的事实为前提。资料不足不作肯定判断。
+不计算金额，不认定违法或犯罪，不推导其他文件的实体规则。自动节选，待人工复核。 -/
+
+namespace LocalLaw.Supplement
+open LocalLaw.ConsequenceChecks
+
+'''
+def render_clause(tag,kind,quote):
+    typ,mode,left,right,tail=parse(quote)
+    assert typ==kind and quote==left+'，'+right+('；'+tail if tail else '')+'。'
+    rest=', '.join('.pending' if mode in modes else '.documented' for modes in (('refer',),('compensate',),('discipline','impose','liability')))
+    return f'''def check_{tag} : Rule :=
+  ⟨"{left}", "{right}", .{mode}⟩
+theorem rule_{tag} (e : Evidence) :
+    inspectCase check_{tag} e = .documented ↔ e.sameMatter = true ∧
+    e.facts check_{tag}.situation = .yes ∧ e.responseScope check_{tag}.response = .yes ∧
+    e.exceptionApplies = .no ∧ additional check_{tag}.branch e = .yes ∧
+    e.record check_{tag}.branch check_{tag}.response = .yes :=
+  documented_iff check_{tag} e
+example : tests check_{tag} =
+    [.documented, .otherCase, .notTriggered, .pending, .otherCase, .pending,
+     .exception, .pending, .unrecorded, .pending, {rest}] := by rfl'''

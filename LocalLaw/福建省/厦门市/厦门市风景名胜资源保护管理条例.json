@@ -1,0 +1,17 @@
+{
+  "title": "厦门市风景名胜资源保护管理条例",
+  "authority": "厦门市人民代表大会常务委员会",
+  "version": "索引公布日 2018-10-15，施行日 2018-11-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff5234a64e8",
+  "total": 31,
+  "articles": [
+    {
+      "number": 25,
+      "part": "圈占景物向自行拍摄游客收费",
+      "rule": "保护范围内的景物未被规定禁止拍摄时，单位和个人不得圈占景物向自行拍摄游客收费",
+      "claim": "保护范围和游客自行拍摄条件成立时，本条禁止情形以有无规定禁拍为界",
+      "theorem": "LocalLaw.«福建省».«厦门市».«厦门市风景名胜资源保护管理条例».chargingBanDependsOnPhotographyRestriction",
+      "text": "第二十五条　风景名胜资源保护范围内的景物除按照规定禁止拍摄的以外，任何单位和个人不得圈占景物，向自行拍摄的游客收费。"
+    }
+  ]
+}
