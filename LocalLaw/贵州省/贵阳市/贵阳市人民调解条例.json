@@ -1,0 +1,25 @@
+{
+  "title": "贵阳市人民调解条例",
+  "authority": "贵阳市人民代表大会常务委员会",
+  "version": "索引公布日 2021-06-07，施行日 2021-06-07",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183c9d2603f713f",
+  "total": 33,
+  "articles": [
+    {
+      "number": 4,
+      "part": "三类调解衔接",
+      "rule": "建立并完善人民调解、行政调解与司法调解相衔接的工作机制",
+      "claim": "缺少司法调解衔接的机制不能满足本条",
+      "theorem": "LocalLaw.«贵州省».«贵阳市».«贵阳市人民调解条例».coordination_requires_judicial_mediation",
+      "text": "第四条　建立、完善人民调解、行政调解、司法调解相衔接的工作机制。"
+    },
+    {
+      "number": 5,
+      "part": "人民调解免费",
+      "rule": "人民调解委员会调解民间纠纷不得收费",
+      "claim": "人民调解委员会调解民间纠纷时收费违反本条",
+      "theorem": "LocalLaw.«贵州省».«贵阳市».«贵阳市人民调解条例».civil_mediation_charge_violates_rule",
+      "text": "第五条　人民调解委员会调解民间纠纷不收费。"
+    }
+  ]
+}

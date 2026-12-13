@@ -1,0 +1,25 @@
+{
+  "title": "广州市社会医疗保险条例",
+  "authority": "广州市人民代表大会常务委员会",
+  "version": "索引公布日 2018-12-21，施行日 2018-12-21",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfde3ab75f12",
+  "total": 65,
+  "articles": [
+    {
+      "number": 3,
+      "part": "基本医疗保险制度建设",
+      "rule": "社会医疗保险制度应兼顾经济社会发展、参保人员的基本医疗需求及资金、待遇、城乡和可持续性要求。",
+      "claim": "socialInsuranceDesignRule matchesDevelopment matchesBasicNeeds multipleFundingSources tieredBenefits urbanRuralIntegration sustainable = true ↔ matchesDevelopment = true ∧ matchesBasicNeeds = true ∧ multipleFundingSources = true ∧ tieredBenefits = true ∧ urbanRuralIntegration = true ∧ sustainable = true",
+      "theorem": "LocalLaw.«广东省».«广州市».«广州市社会医疗保险条例».socialInsuranceDesign",
+      "text": "第三条　本市建立与经济社会发展水平及参保人员基本医疗需求相适应、资金来源多渠道、待遇水平多层次、城乡一体化、可持续的社会医疗保险制度。"
+    },
+    {
+      "number": 4,
+      "part": "补充医疗保险制度",
+      "rule": "建立完善涵盖大病医疗保险的补充制度，以满足多层次保障需求。",
+      "claim": "supplementalInsuranceDesignRule establishedAndImproved includesCatastrophicCoverage addressesTieredNeeds = true ↔ establishedAndImproved = true ∧ includesCatastrophicCoverage = true ∧ addressesTieredNeeds = true",
+      "theorem": "LocalLaw.«广东省».«广州市».«广州市社会医疗保险条例».supplementalInsuranceDesign",
+      "text": "第四条　本市建立、完善包括大病医疗保险在内的补充医疗保险制度，满足参保人员多层次的医疗保障需求。"
+    }
+  ]
+}

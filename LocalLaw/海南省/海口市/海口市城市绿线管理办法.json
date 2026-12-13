@@ -1,0 +1,17 @@
+{
+  "title": "海口市城市绿线管理办法",
+  "authority": "海口市人民代表大会常务委员会",
+  "version": "索引公布日 2011-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc612777930161280fd8095042",
+  "total": 27,
+  "articles": [
+    {
+      "number": 11,
+      "part": "道路、海岸带防护、江河两岸、水库周边等绿地",
+      "rule": "具体划线标准依照国家、省、市各层级相关规定执行。",
+      "claim": "对有相关省级规定的划线事项，未遵守该规定时整体标准要求未满足。",
+      "theorem": "LocalLaw.«海南省».«海口市».«海口市城市绿线管理办法».green_line_requires_applicable_provincial_rules",
+      "text": "第十一条　道路绿地、海岸带防护绿地、江河两岸绿地和水库周边绿地等划定绿线的具体标准，按照国家及省、市相关规定执行。"
+    }
+  ]
+}

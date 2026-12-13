@@ -122,15 +122,19 @@ import LocalLaw.«西藏自治区».«山南市».«条文补录9801»
 import LocalLaw.«西藏自治区».«山南市».«行为规范001»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市中心城区水系保护条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会代表工作条例»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会常务委员会任免国家机关工作人员条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会常务委员会议事规则»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会议事规则»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市养犬管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市城乡规划条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市塑料购物袋管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市市容环境卫生管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市拉鲁湿地国家级自然保护区管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市拉鲁湿地管理条例»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市文明行为促进条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市机动车停车场条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市民族团结进步条例»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市水利工程管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市爱国卫生管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市网格化服务管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«数值规则»
@@ -301,6 +305,7 @@ import LocalLaw.«西藏自治区».«日喀则市».«日喀则市人民代表�
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市人民代表大会常务委员会议事规则»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市人民代表大会议事规则»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市城乡规划条例»
+import LocalLaw.«西藏自治区».«日喀则市».«日喀则市城市管理条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市城镇供水用水条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市城镇排水与污水处理条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市文明行为促进条例»
@@ -478,6 +483,7 @@ import LocalLaw.«西藏自治区».«昌都市».«条文补录2201»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录2301»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录2401»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录2501»
+import LocalLaw.«西藏自治区».«昌都市».«条文补录25501»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录2601»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录2701»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录2801»
@@ -675,6 +681,10 @@ import LocalLaw.«西藏自治区».«本级».«条文补录24001»
 import LocalLaw.«西藏自治区».«本级».«条文补录2401»
 import LocalLaw.«西藏自治区».«本级».«条文补录24101»
 import LocalLaw.«西藏自治区».«本级».«条文补录2501»
+import LocalLaw.«西藏自治区».«本级».«条文补录25101»
+import LocalLaw.«西藏自治区».«本级».«条文补录25301»
+import LocalLaw.«西藏自治区».«本级».«条文补录25401»
+import LocalLaw.«西藏自治区».«本级».«条文补录25501»
 import LocalLaw.«西藏自治区».«本级».«条文补录2601»
 import LocalLaw.«西藏自治区».«本级».«条文补录2701»
 import LocalLaw.«西藏自治区».«本级».«条文补录2801»

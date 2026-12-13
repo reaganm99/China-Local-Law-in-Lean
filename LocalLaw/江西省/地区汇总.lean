@@ -63,6 +63,7 @@ import LocalLaw.«江西省».«上饶市».«条文补录23501»
 import LocalLaw.«江西省».«上饶市».«条文补录24001»
 import LocalLaw.«江西省».«上饶市».«条文补录2401»
 import LocalLaw.«江西省».«上饶市».«条文补录2501»
+import LocalLaw.«江西省».«上饶市».«条文补录25301»
 import LocalLaw.«江西省».«上饶市».«条文补录2701»
 import LocalLaw.«江西省».«上饶市».«条文补录2801»
 import LocalLaw.«江西省».«上饶市».«条文补录2901»
@@ -241,16 +242,20 @@ import LocalLaw.«江西省».«南昌市».«南昌市军山湖保护条例»
 import LocalLaw.«江西省».«南昌市».«南昌市国有企业法定代表人任期经济责任审计条例»
 import LocalLaw.«江西省».«南昌市».«南昌市城乡建设档案管理条例»
 import LocalLaw.«江西省».«南昌市».«南昌市城市防洪条例»
+import LocalLaw.«江西省».«南昌市».«南昌市实施《中华人民共和国集会游行示威法》若干规定»
 import LocalLaw.«江西省».«南昌市».«南昌市居家养老服务条例»
 import LocalLaw.«江西省».«南昌市».«南昌市工业节约能源监察条例»
+import LocalLaw.«江西省».«南昌市».«南昌市市政工程设施管理条例»
 import LocalLaw.«江西省».«南昌市».«南昌市拥军优属条例»
 import LocalLaw.«江西省».«南昌市».«南昌市森林公园管理条例»
+import LocalLaw.«江西省».«南昌市».«南昌市消防条例»
 import LocalLaw.«江西省».«南昌市».«南昌市滕王阁名胜区保护条例»
 import LocalLaw.«江西省».«南昌市».«南昌市爱国卫生工作条例»
 import LocalLaw.«江西省».«南昌市».«南昌市电梯安全管理条例»
 import LocalLaw.«江西省».«南昌市».«南昌市禁止燃放烟花爆竹规定»
 import LocalLaw.«江西省».«南昌市».«南昌市青山湖保护条例»
 import LocalLaw.«江西省».«南昌市».«南昌经济技术开发区条例»
+import LocalLaw.«江西省».«南昌市».«南昌高新技术产业开发区条例»
 import LocalLaw.«江西省».«南昌市».«数值规则»
 import LocalLaw.«江西省».«南昌市».«施行日期»
 import LocalLaw.«江西省».«南昌市».«条文补录001»
@@ -416,6 +421,7 @@ import LocalLaw.«江西省».«南昌市».«条文补录23901»
 import LocalLaw.«江西省».«南昌市».«条文补录24001»
 import LocalLaw.«江西省».«南昌市».«条文补录2401»
 import LocalLaw.«江西省».«南昌市».«条文补录2501»
+import LocalLaw.«江西省».«南昌市».«条文补录25301»
 import LocalLaw.«江西省».«南昌市».«条文补录2601»
 import LocalLaw.«江西省».«南昌市».«条文补录2701»
 import LocalLaw.«江西省».«南昌市».«条文补录2801»
@@ -1170,6 +1176,10 @@ import LocalLaw.«江西省».«本级».«条文补录23901»
 import LocalLaw.«江西省».«本级».«条文补录24001»
 import LocalLaw.«江西省».«本级».«条文补录2401»
 import LocalLaw.«江西省».«本级».«条文补录2501»
+import LocalLaw.«江西省».«本级».«条文补录25101»
+import LocalLaw.«江西省».«本级».«条文补录25301»
+import LocalLaw.«江西省».«本级».«条文补录25401»
+import LocalLaw.«江西省».«本级».«条文补录25501»
 import LocalLaw.«江西省».«本级».«条文补录2601»
 import LocalLaw.«江西省».«本级».«条文补录2701»
 import LocalLaw.«江西省».«本级».«条文补录2801»
@@ -1432,6 +1442,7 @@ import LocalLaw.«江西省».«赣州市».«条文补录23301»
 import LocalLaw.«江西省».«赣州市».«条文补录23701»
 import LocalLaw.«江西省».«赣州市».«条文补录2401»
 import LocalLaw.«江西省».«赣州市».«条文补录2501»
+import LocalLaw.«江西省».«赣州市».«条文补录25301»
 import LocalLaw.«江西省».«赣州市».«条文补录2601»
 import LocalLaw.«江西省».«赣州市».«条文补录2701»
 import LocalLaw.«江西省».«赣州市».«条文补录2801»

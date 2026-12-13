@@ -214,6 +214,7 @@ import LocalLaw.«安徽省».«合肥市».«合肥市人民代表大会及其�
 import LocalLaw.«安徽省».«合肥市».«合肥市优化投资环境条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市全民健身场地设施条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市养犬管理条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市地下管线条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市城市管理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市城市轨道交通条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市市区义务教育阶段学校规划建设的规定»
@@ -221,9 +222,12 @@ import LocalLaw.«安徽省».«合肥市».«合肥市市政设施管理条例�
 import LocalLaw.«安徽省».«合肥市».«合肥市市直机关公务员转任办法»
 import LocalLaw.«安徽省».«合肥市».«合肥市拥军优属条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市控制义务教育阶段学生非正常辍学的规定»
+import LocalLaw.«安徽省».«合肥市».«合肥市智能网联汽车应用促进条例»
+import LocalLaw.«安徽省».«合肥市».«合肥市机动车和非道路移动机械排放污染防治条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市民兵预备役工作条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市水工程管理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市燃放烟花爆竹管理规定»
+import LocalLaw.«安徽省».«合肥市».«合肥市燃气管理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市献血条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市社会治安综合治理条例»
 import LocalLaw.«安徽省».«合肥市».«合肥市科技创新条例»
@@ -329,6 +333,8 @@ import LocalLaw.«安徽省».«合肥市».«条文补录23501»
 import LocalLaw.«安徽省».«合肥市».«条文补录23601»
 import LocalLaw.«安徽省».«合肥市».«条文补录2401»
 import LocalLaw.«安徽省».«合肥市».«条文补录2501»
+import LocalLaw.«安徽省».«合肥市».«条文补录25301»
+import LocalLaw.«安徽省».«合肥市».«条文补录25501»
 import LocalLaw.«安徽省».«合肥市».«条文补录2601»
 import LocalLaw.«安徽省».«合肥市».«条文补录2701»
 import LocalLaw.«安徽省».«合肥市».«条文补录2801»
@@ -466,6 +472,8 @@ import LocalLaw.«安徽省».«安庆市».«条文补录2201»
 import LocalLaw.«安徽省».«安庆市».«条文补录2301»
 import LocalLaw.«安徽省».«安庆市».«条文补录2401»
 import LocalLaw.«安徽省».«安庆市».«条文补录2501»
+import LocalLaw.«安徽省».«安庆市».«条文补录25301»
+import LocalLaw.«安徽省».«安庆市».«条文补录25401»
 import LocalLaw.«安徽省».«安庆市».«条文补录2601»
 import LocalLaw.«安徽省».«安庆市».«条文补录2701»
 import LocalLaw.«安徽省».«安庆市».«条文补录2801»
@@ -566,6 +574,7 @@ import LocalLaw.«安徽省».«宣城市».«条文补录2201»
 import LocalLaw.«安徽省».«宣城市».«条文补录2301»
 import LocalLaw.«安徽省».«宣城市».«条文补录2401»
 import LocalLaw.«安徽省».«宣城市».«条文补录2501»
+import LocalLaw.«安徽省».«宣城市».«条文补录25101»
 import LocalLaw.«安徽省».«宣城市».«条文补录2601»
 import LocalLaw.«安徽省».«宣城市».«条文补录2701»
 import LocalLaw.«安徽省».«宣城市».«条文补录2801»
@@ -909,6 +918,11 @@ import LocalLaw.«安徽省».«本级».«条文补录23901»
 import LocalLaw.«安徽省».«本级».«条文补录24001»
 import LocalLaw.«安徽省».«本级».«条文补录2401»
 import LocalLaw.«安徽省».«本级».«条文补录2501»
+import LocalLaw.«安徽省».«本级».«条文补录25101»
+import LocalLaw.«安徽省».«本级».«条文补录25201»
+import LocalLaw.«安徽省».«本级».«条文补录25301»
+import LocalLaw.«安徽省».«本级».«条文补录25401»
+import LocalLaw.«安徽省».«本级».«条文补录25501»
 import LocalLaw.«安徽省».«本级».«条文补录2601»
 import LocalLaw.«安徽省».«本级».«条文补录2701»
 import LocalLaw.«安徽省».«本级».«条文补录2801»
@@ -1173,6 +1187,7 @@ import LocalLaw.«安徽省».«淮北市».«条文补录2201»
 import LocalLaw.«安徽省».«淮北市».«条文补录2301»
 import LocalLaw.«安徽省».«淮北市».«条文补录23501»
 import LocalLaw.«安徽省».«淮北市».«条文补录2501»
+import LocalLaw.«安徽省».«淮北市».«条文补录25301»
 import LocalLaw.«安徽省».«淮北市».«条文补录2601»
 import LocalLaw.«安徽省».«淮北市».«条文补录2701»
 import LocalLaw.«安徽省».«淮北市».«条文补录2801»
@@ -1397,13 +1412,17 @@ import LocalLaw.«安徽省».«淮南市».«条文补录9601»
 import LocalLaw.«安徽省».«淮南市».«条文补录9701»
 import LocalLaw.«安徽省».«淮南市».«条文补录9901»
 import LocalLaw.«安徽省».«淮南市».«淮南市中小学校学生人身伤害事故预防与处理条例»
+import LocalLaw.«安徽省».«淮南市».«淮南市产品质量促进条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市保护和奖励见义勇为人员条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市停车场建设管理条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市公共资源交易管理条例»
+import LocalLaw.«安徽省».«淮南市».«淮南市公园管理条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市养犬管理条例»
+import LocalLaw.«安徽省».«淮南市».«淮南市地名管理条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市城市建设档案管理条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市城市管理条例»
+import LocalLaw.«安徽省».«淮南市».«淮南市寿州古城保护条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市拥军优属条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市文明行为促进条例»
 import LocalLaw.«安徽省».«淮南市».«淮南市机动车和非道路移动机械排放污染防治条例»

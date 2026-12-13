@@ -254,6 +254,30 @@ def measure_select(text):
         z=measure_parse(q)
         if z:return [z[0],q,list(map(len,z[1:]))]
 
+MECHANISM={'建立':'制度建立的事项与责任范围','建立健全':'制度建立健全的事项与责任范围','健全':'制度健全的事项与责任范围','完善':'制度完善的事项与责任范围','实行':'制度实行的事项与前提','实施':'制度实施的事项与前提'}
+MECHANISM_KINDS=set(MECHANISM.values())
+KINDS.update(MECHANISM_KINDS)
+def mechanism_parse(q):
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,EXTRA,FILTER
+    if any(f.search(q) for f in (SKIP,EXTRA,FILTER)) or re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff{}\[\]]|探索|推动|报警|应当与|统筹协调社会治安|保卫|危险|警戒|技术处理|安检|生物|国防|军|枪|化学品|防爆|战备|袭击|警报|防空|武器|攻击|处置方法|传染|有毒|疫病|疫苗|检疫|防疫|监控|毒品|危险品|暴力|监视|免疫|基因|侦查|反恐|毒株|病原|安防|放射|爆|实验|侦测|技术规程|高危|技术防范|处置预案|安全检查|安全防范|打击|生命科学|接触者|消毒|检测技术|生化|预警系统|保密|渗透|警戒|病毒|注射|武装|防护设施|养殖技术|网络安全|标本|涉密|易燃|动植物防治|刺杀|泄露|救治技术|戒毒|样品|受伤|救护技术|采集血|血液|临床|无人机|病理|野生动物疫|救治操作|病虫|鉴定方法|毒物|处方|救援操作|遗传|侦察|驻军|空袭|战时|调查方法|火工|病害|救护车通行方案|防卫|治疗|剂量|狩猎|监测技术|分级保护|检测标准|制备|安保',q):return
+    m=re.fullmatch(r'([^：，。；;]{2,95}?)(建立健全|建立|健全|完善|实行|实施)([^。，：；;]{2,70}?(?:机制|制度|责任制|考核制|备案制|登记制|问责制|聘任制|报告制|审查制|许可制|核准制|补偿制|审批制|确认制|联席会议制|首问负责制|追究制|公示制|追溯制|巡查制|保证金制|服务制|保障体系))([，,].*)?[。；;]',q)
+    if not m:return
+    head,verb,field,tail=m.groups('')
+    if not all(balanced(x) for x in (head,field,tail)):return
+    if re.search('下列|但|除外|例外|另有|原则上|一般|另行|是否|可以|不得|禁止|未按|不予|不应|违反|追究.*责任的|应当.*应当|未能|处罚|规定的除外|免予|不再|暂不|要求.*，|未依法|免于|免除|可以不|严禁|不符合|没有|支持|鼓励|之一|劝阻|视为|为主的|参照|所称|是指|执行情况|监督检查.*情况|不受|无需|按照前款|本条规定|依照前款|不履行|提出建议|起施行|有权',q):return
+    if not re.search('政府|委员会|部门|本省|本市|本县|本区|本州|自治区|自治州|本特区|试验区|自贸区|本自治区|本自治县|会议|理事会|机关|单位|企业|组织|机构|行业|学校|社区|审计|职工|中心|工会|监督|责任|管理|工作|建设|活动|申请|人员|团体|医院|运营|经营者|街道办事处|项目|公司|大会|合作社|协会|园区|人员|服务|行政|经营|从业|权利|财政|生产|区域|区内|全省|全市',head):return
+    if re.search('^（|^([0-9一二三四五六七八九十]+)[.、]|^(为了|需要|监督|禁止|经|责令|在|根据|按照|加强|促进|鼓励|未|属于|作为|应当|从|对.*的|督促|组织.*开展|协助|由|县级以上.*规定|指导|采取|成立|完成|推进|完善)|依照|监督.*情况|、对|本条例.*的|(?:应予|必须经|尚|是|部分|不|未|正在|向|需要|或|与|将|可|则|依法应当|已|被|需|于|后|对|情况|为|同时|建议|应当由|条件下|按|负责|以及|要在|通过|拟|经|及|组织实施|新|进行|，|要求|依照|拟定|开展|规定|推动|参加|支持|期间|强制|方面|批准|有权|积极|尚未|依法不|做好|包括|已经|登记的|、|再)$|不履行|未按|规定应当|办理.*手续|生产的|^本.*施行|试行.*的|设立.*，|分级审批|对.*实施',head):return
+    if re.search('^(?:的|和|与|及|或|并|后|在|前|期间|经|是|、|对|于|其他|需要|人员|有权)|另行|不予|，|实施细则|制定实施|按照|根据|须|；|依法应当|应当|，由|许可事项|规定的|由.*负责|相关法律',field):return
+    if re.search('^[，,](?:但|除|否则|可以不|而不|由于|原则上|遇有|所在|经批准|未|外|确定后|需要|方可|以上|适用)|依.*予以处罚|责令|罚款|没收|追究|移送|作为.*的依据|，有.*的|不予|尚未|，应当先|有下列|不具有|不同意|，按照.*处理|拒绝',tail):return
+    return MECHANISM[verb],head,verb,'','',field,tail
+def mechanism_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if x.count(q)!=1 or not re.search('制|体系',q):continue
+        z=mechanism_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
 INTRO='''import LocalLaw.PolicyMeasures
 
 /- 只核对明列的工作措施。主体省略时，结合完整条文核实主体、权限、条件和例外。
@@ -268,8 +292,8 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    if kind in GUIDE_KINDS:
-        typ,head,verb,link,second,act,tail=guide_parse(quote)
+    if kind in GUIDE_KINDS|MECHANISM_KINDS:
+        typ,head,verb,link,second,act,tail=mechanism_parse(quote) if kind in MECHANISM_KINDS else guide_parse(quote)
         assert head+verb+act+tail+quote[-1]==quote
         head=head or '按原文核实本地适用主体、条件及例外'
     else:

@@ -354,6 +354,11 @@ import LocalLaw.«贵州省».«本级».«条文补录23701»
 import LocalLaw.«贵州省».«本级».«条文补录24001»
 import LocalLaw.«贵州省».«本级».«条文补录2401»
 import LocalLaw.«贵州省».«本级».«条文补录2501»
+import LocalLaw.«贵州省».«本级».«条文补录25101»
+import LocalLaw.«贵州省».«本级».«条文补录25201»
+import LocalLaw.«贵州省».«本级».«条文补录25301»
+import LocalLaw.«贵州省».«本级».«条文补录25401»
+import LocalLaw.«贵州省».«本级».«条文补录25501»
 import LocalLaw.«贵州省».«本级».«条文补录2601»
 import LocalLaw.«贵州省».«本级».«条文补录2701»
 import LocalLaw.«贵州省».«本级».«条文补录2801»
@@ -552,6 +557,7 @@ import LocalLaw.«贵州省».«毕节市».«条文补录9701»
 import LocalLaw.«贵州省».«毕节市».«条文补录9801»
 import LocalLaw.«贵州省».«毕节市».«条文补录9901»
 import LocalLaw.«贵州省».«毕节市».«毕节市优化营商环境条例»
+import LocalLaw.«贵州省».«毕节市».«毕节市体育设施建设和管理条例»
 import LocalLaw.«贵州省».«毕节市».«毕节市地方立法条例»
 import LocalLaw.«贵州省».«毕节市».«毕节市城市公园和广场管理条例»
 import LocalLaw.«贵州省».«毕节市».«毕节市城市园林绿化条例»
@@ -664,6 +670,7 @@ import LocalLaw.«贵州省».«贵阳市».«条文补录23601»
 import LocalLaw.«贵州省».«贵阳市».«条文补录23801»
 import LocalLaw.«贵州省».«贵阳市».«条文补录2401»
 import LocalLaw.«贵州省».«贵阳市».«条文补录2501»
+import LocalLaw.«贵州省».«贵阳市».«条文补录25501»
 import LocalLaw.«贵州省».«贵阳市».«条文补录2601»
 import LocalLaw.«贵州省».«贵阳市».«条文补录2701»
 import LocalLaw.«贵州省».«贵阳市».«条文补录2801»
@@ -734,6 +741,7 @@ import LocalLaw.«贵州省».«贵阳市».«条文补录9801»
 import LocalLaw.«贵州省».«贵阳市».«条文补录9901»
 import LocalLaw.«贵州省».«贵阳市».«行为规范001»
 import LocalLaw.«贵州省».«贵阳市».«行为规范002»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市人民调解条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市人民防空工程建设管理办法»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市停车场条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市健康医疗大数据应用发展条例»
@@ -741,12 +749,15 @@ import LocalLaw.«贵州省».«贵阳市».«贵阳市农村公路养护管理�
 import LocalLaw.«贵州省».«贵阳市».«贵阳市农村生活垃圾治理条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市医疗急救条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市城市市容和环境卫生管理办法»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市城市节约用水管理条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市大数据安全管理条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市实施《中华人民共和国国家通用语言文字法》办法»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市市政设施管理办法»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市政府数据共享开放条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市消防条例»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市物业管理规定»
 import LocalLaw.«贵州省».«贵阳市».«贵阳市生态公益林补偿办法»
+import LocalLaw.«贵州省».«贵阳市».«贵阳市社区戒毒康复条例»
 import LocalLaw.«贵州省».«遵义市».«数值规则»
 import LocalLaw.«贵州省».«遵义市».«施行日期»
 import LocalLaw.«贵州省».«遵义市».«条文补录001»
@@ -1029,6 +1040,8 @@ import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录2
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录23501»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录2401»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录2501»
+import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录25401»
+import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录25501»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录2801»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录3101»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«条文补录3201»

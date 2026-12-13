@@ -694,6 +694,12 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = scoped_acts.RELATION_INTRO
     if model is conditional_routes and all(r[2] in conditional_routes.PREREQ_KINDS for r in records):
         intro = conditional_routes.PREREQ_INTRO
+    if model is office_remits and all(r[2] in office_remits.LEVEL_KINDS for r in records):
+        intro = office_remits.LEVEL_INTRO
+    if model is scoped_acts and all(r[2] in scoped_acts.HOLDERS_KINDS for r in records):
+        intro = scoped_acts.HOLDERS_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.BASIS_KINDS for r in records):
+        intro = local_referrals.BASIS_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -831,6 +837,16 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = local_definitions.gloss_select(text)
         elif model is policy_measures and kind in policy_measures.MEASURE_KINDS:
             found = policy_measures.measure_select(text)
+        elif model is principle_records and kind in principle_records.PUBLIC_PRINCIPLE_KINDS:
+            found = principle_records.principle_select(text)
+        elif model is policy_measures and kind in policy_measures.MECHANISM_KINDS:
+            found = policy_measures.mechanism_select(text)
+        elif model is office_remits and kind in office_remits.LEVEL_KINDS:
+            found = office_remits.level_select(text)
+        elif model is scoped_acts and kind in scoped_acts.HOLDERS_KINDS:
+            found = scoped_acts.holder_select(text)
+        elif model is local_referrals and kind in local_referrals.BASIS_KINDS:
+            found = local_referrals.basis_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

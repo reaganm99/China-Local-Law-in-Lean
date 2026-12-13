@@ -1,0 +1,41 @@
+{
+  "title": "广州市南沙新区条例",
+  "authority": "广州市人民代表大会常务委员会",
+  "version": "索引公布日 2014-08-01",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e652cf2572",
+  "total": 77,
+  "articles": [
+    {
+      "number": 3,
+      "part": "战略定位",
+      "rule": "将优质生活圈、新型城市化、现代产业、综合枢纽、社会管理服务创新及全面合作示范分别纳入战略定位。",
+      "claim": "strategicPositioningRule qualityLiving urbanization producerServices advancedHub socialInnovation cooperation = true ↔ qualityLiving = true ∧ urbanization = true ∧ producerServices = true ∧ advancedHub = true ∧ socialInnovation = true ∧ cooperation = true",
+      "theorem": "LocalLaw.«广东省».«广州市».«广州市南沙新区条例».strategicPositioning",
+      "text": "第三条　南沙新区的战略定位是建设粤港澳优质生活圈、新型城市化典范、以生产性服务业为主导的现代产业新高地、具有世界先进水平的综合服务枢纽和社会管理服务创新试验区，打造粤港澳全面合作示范区。"
+    },
+    {
+      "number": 49,
+      "part": "企业行政审批收费",
+      "rule": "在市级审批权限内对企业实行零收费，资源补偿、环境保护和国际对等类行政事业性收费除外。",
+      "claim": "enterpriseZeroFeeRule enterprise municipalApproval notResourceCompensation notEnvironmentalProtection notInternationalReciprocity = true ↔ enterprise = true ∧ municipalApproval = true ∧ notResourceCompensation = true ∧ notEnvironmentalProtection = true ∧ notInternationalReciprocity = true",
+      "theorem": "LocalLaw.«广东省».«广州市».«广州市南沙新区条例».enterpriseZeroFee",
+      "text": "第四十九条　南沙新区在市级行政审批管理权限范围内对企业实行行政审批零收费制度，但资源补偿、环境保护和国际对等类行政事业性收费除外。"
+    },
+    {
+      "number": 75,
+      "part": "实施措施与公布",
+      "rule": "市人民政府、管理机构应在实施细则或其他规范性文件中明确鼓励、支持措施，并公布。",
+      "claim": "publishSpecificMeasuresRule responsibleAuthority implementingRulesOrNormativeDocument specificMeasures publiclyPublished = true ↔ responsibleAuthority = true ∧ implementingRulesOrNormativeDocument = true ∧ specificMeasures = true ∧ publiclyPublished = true",
+      "theorem": "LocalLaw.«广东省».«广州市».«广州市南沙新区条例».publishSpecificMeasures",
+      "text": "第七十五条　市人民政府、南沙新区管理机构应当在本条例的实施细则或者其他规范性文件中，对本条例的\"鼓励\"、\"支持\"条款明确具体的鼓励、支持措施，并向社会公布。"
+    },
+    {
+      "number": 76,
+      "part": "优惠政策适用",
+      "rule": "优惠政策覆盖新区内经开区、保税港区和高新技术产业园区。",
+      "claim": "preferentialPolicyCoverageRule withinNansha economicTech bondedPort highTech = true ↔ withinNansha = true ∧ (economicTech = true ∨ bondedPort = true ∨ highTech = true)",
+      "theorem": "LocalLaw.«广东省».«广州市».«广州市南沙新区条例».preferentialPolicyCoverage",
+      "text": "第七十六条　南沙新区获得的优惠政策适用于南沙新区范围内的经济技术开发区、保税港区和高新技术产业园区。"
+    }
+  ]
+}

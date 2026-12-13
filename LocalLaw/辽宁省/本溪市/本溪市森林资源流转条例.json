@@ -1,0 +1,17 @@
+{
+  "title": "本溪市森林资源流转条例",
+  "authority": "本溪市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc61277793016127f42891343a",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f42891343a",
+  "total": 24,
+  "articles": [
+    {
+      "number": 18,
+      "part": "森林资源流转",
+      "rule": "法律、法规规定的保护义务与责任均随森林资源流转同时转移。",
+      "claim": "资源发生流转时，法定保护义务和责任均在同一时点移转。",
+      "theorem": "LocalLaw.«辽宁省».«本溪市».«本溪市森林资源流转条例».statutoryProtectionTransfersTogether",
+      "text": "第十八条　法律、法规规定的森林资源保护义务和责任在森林资源流转时同时转移。"
+    }
+  ]
+}

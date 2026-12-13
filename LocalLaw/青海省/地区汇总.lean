@@ -165,6 +165,9 @@ import LocalLaw.«青海省».«本级».«条文补录24001»
 import LocalLaw.«青海省».«本级».«条文补录2401»
 import LocalLaw.«青海省».«本级».«条文补录24101»
 import LocalLaw.«青海省».«本级».«条文补录2501»
+import LocalLaw.«青海省».«本级».«条文补录25101»
+import LocalLaw.«青海省».«本级».«条文补录25301»
+import LocalLaw.«青海省».«本级».«条文补录25501»
 import LocalLaw.«青海省».«本级».«条文补录2601»
 import LocalLaw.«青海省».«本级».«条文补录2701»
 import LocalLaw.«青海省».«本级».«条文补录2801»
@@ -308,6 +311,7 @@ import LocalLaw.«青海省».«果洛藏族自治州».«条文补录21601»
 import LocalLaw.«青海省».«果洛藏族自治州».«条文补录2301»
 import LocalLaw.«青海省».«果洛藏族自治州».«条文补录2401»
 import LocalLaw.«青海省».«果洛藏族自治州».«条文补录2501»
+import LocalLaw.«青海省».«果洛藏族自治州».«条文补录25301»
 import LocalLaw.«青海省».«果洛藏族自治州».«条文补录2701»
 import LocalLaw.«青海省».«果洛藏族自治州».«条文补录2801»
 import LocalLaw.«青海省».«果洛藏族自治州».«条文补录2901»
@@ -388,6 +392,8 @@ import LocalLaw.«青海省».«海东市».«条文补录2301»
 import LocalLaw.«青海省».«海东市».«条文补录23801»
 import LocalLaw.«青海省».«海东市».«条文补录2401»
 import LocalLaw.«青海省».«海东市».«条文补录2501»
+import LocalLaw.«青海省».«海东市».«条文补录25301»
+import LocalLaw.«青海省».«海东市».«条文补录25501»
 import LocalLaw.«青海省».«海东市».«条文补录2601»
 import LocalLaw.«青海省».«海东市».«条文补录2701»
 import LocalLaw.«青海省».«海东市».«条文补录2801»
@@ -798,6 +804,7 @@ import LocalLaw.«青海省».«玉树藏族自治州».«条文补录21601»
 import LocalLaw.«青海省».«玉树藏族自治州».«条文补录2301»
 import LocalLaw.«青海省».«玉树藏族自治州».«条文补录23701»
 import LocalLaw.«青海省».«玉树藏族自治州».«条文补录2401»
+import LocalLaw.«青海省».«玉树藏族自治州».«条文补录25301»
 import LocalLaw.«青海省».«玉树藏族自治州».«条文补录2701»
 import LocalLaw.«青海省».«玉树藏族自治州».«条文补录2801»
 import LocalLaw.«青海省».«玉树藏族自治州».«条文补录3001»
@@ -924,6 +931,7 @@ import LocalLaw.«青海省».«西宁市».«条文补录2301»
 import LocalLaw.«青海省».«西宁市».«条文补录23501»
 import LocalLaw.«青海省».«西宁市».«条文补录2401»
 import LocalLaw.«青海省».«西宁市».«条文补录2501»
+import LocalLaw.«青海省».«西宁市».«条文补录25301»
 import LocalLaw.«青海省».«西宁市».«条文补录2601»
 import LocalLaw.«青海省».«西宁市».«条文补录2701»
 import LocalLaw.«青海省».«西宁市».«条文补录2801»
@@ -990,18 +998,22 @@ import LocalLaw.«青海省».«西宁市».«条文补录9401»
 import LocalLaw.«青海省».«西宁市».«条文补录9701»
 import LocalLaw.«青海省».«西宁市».«条文补录9801»
 import LocalLaw.«青海省».«西宁市».«行为规范001»
+import LocalLaw.«青海省».«西宁市».«西宁市全民义务植树条例»
 import LocalLaw.«青海省».«西宁市».«西宁市养犬管理条例»
 import LocalLaw.«青海省».«西宁市».«西宁市城市建设档案管理条例»
 import LocalLaw.«青海省».«西宁市».«西宁市大气污染防治条例»
 import LocalLaw.«青海省».«西宁市».«西宁市市容环境卫生管理条例»
 import LocalLaw.«青海省».«西宁市».«西宁市市政设施管理条例»
 import LocalLaw.«青海省».«西宁市».«西宁市建设工程抗震设防要求和地震安全性评价管理条例»
+import LocalLaw.«青海省».«西宁市».«西宁市建设绿色发展样板城市促进条例»
 import LocalLaw.«青海省».«西宁市».«西宁市有诉必应马上办工作条例»
 import LocalLaw.«青海省».«西宁市».«西宁市服务行业环境保护管理条例»
+import LocalLaw.«青海省».«西宁市».«西宁市殡葬管理条例»
 import LocalLaw.«青海省».«西宁市».«西宁市水资源管理条例»
 import LocalLaw.«青海省».«西宁市».«西宁市消防条例»
 import LocalLaw.«青海省».«西宁市».«西宁市社会治安综合治理条例»
 import LocalLaw.«青海省».«西宁市».«西宁市节约用水条例»
+import LocalLaw.«青海省».«西宁市».«西宁市防御雷电灾害条例»
 import LocalLaw.«青海省».«西宁市».«西宁市餐厨垃圾管理条例»
 import LocalLaw.«青海省».«黄南藏族自治州».«数值规则»
 import LocalLaw.«青海省».«黄南藏族自治州».«施行日期»
@@ -1088,6 +1100,7 @@ import LocalLaw.«青海省».«黄南藏族自治州».«条文补录2301»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录23701»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录2401»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录2501»
+import LocalLaw.«青海省».«黄南藏族自治州».«条文补录25501»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录2701»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录2801»
 import LocalLaw.«青海省».«黄南藏族自治州».«条文补录2901»

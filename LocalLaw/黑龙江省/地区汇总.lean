@@ -260,6 +260,8 @@ import LocalLaw.«黑龙江省».«佳木斯市».«条文补录2301»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录23701»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录2401»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录2501»
+import LocalLaw.«黑龙江省».«佳木斯市».«条文补录25301»
+import LocalLaw.«黑龙江省».«佳木斯市».«条文补录25501»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录2701»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录2801»
 import LocalLaw.«黑龙江省».«佳木斯市».«条文补录2901»
@@ -414,7 +416,9 @@ import LocalLaw.«黑龙江省».«双鸭山市».«行为规范001»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市中央大街步行街区条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市人工影响天气管理条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市侵华日军第七三一部队旧址保护条例»
+import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市养犬管理条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市农村环境卫生条例»
+import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市历史文化名城保护条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城乡容貌和环境卫生条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城乡规划条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市公共汽车电车轮渡船客运管理条例»
@@ -425,6 +429,7 @@ import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市道路机�
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市道路管理条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市城市道路限制交通若干规定»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市妇女权益保障条例»
+import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市学生身心健康促进条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市房屋使用安全管理条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市技术市场条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市机动车停车场管理条例»
@@ -434,6 +439,7 @@ import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市电梯安全管�
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市磨盘山水库饮用水水源保护条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市立法听证规定»
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市雷电灾害防御条例»
+import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市高水平开放促进条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«数值规则»
 import LocalLaw.«黑龙江省».«哈尔滨市».«施行日期»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录001»
@@ -537,6 +543,7 @@ import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录23801»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录24001»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录2401»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录2501»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录25501»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录2601»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录2701»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录2801»
@@ -916,6 +923,9 @@ import LocalLaw.«黑龙江省».«本级».«条文补录23901»
 import LocalLaw.«黑龙江省».«本级».«条文补录24001»
 import LocalLaw.«黑龙江省».«本级».«条文补录2401»
 import LocalLaw.«黑龙江省».«本级».«条文补录2501»
+import LocalLaw.«黑龙江省».«本级».«条文补录25301»
+import LocalLaw.«黑龙江省».«本级».«条文补录25401»
+import LocalLaw.«黑龙江省».«本级».«条文补录25501»
 import LocalLaw.«黑龙江省».«本级».«条文补录2601»
 import LocalLaw.«黑龙江省».«本级».«条文补录2701»
 import LocalLaw.«黑龙江省».«本级».«条文补录2801»

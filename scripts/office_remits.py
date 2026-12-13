@@ -331,6 +331,103 @@ example : tests check_{tag} =
      .outside, .pending, .outside, .pending] := by rfl
 example (e : Evidence) : applies_{tag} (fun _ => false) e = false := rfl'''
 
+LEVEL_TITLES={'duty':'按属地及机关层级核对义务主体','discretion':'按属地及机关层级核对可选权限主体','remit':'按属地及机关层级核对办理主体','ban':'按属地及机关层级核对限制对象'}
+LEVEL_KINDS=set(LEVEL_TITLES.values())
+KINDS.update(LEVEL_KINDS)
+LEVEL_INTRO='''import Std
+
+/- 只判断被核对机关能否落入本条所摘的主体分支。地域、事项、身份和共同前提先依原条核实。
+areaLevel 使用条文列明的地方建制类别。“县级以上”在本地事项中按县级、地级、省级编码，旗县级按县级编码。
+同名市的层级、自治地方对应关系及本条限定的机关类型须先确认。office 使用节选中机关或部门的完整称谓。
+列明联合主体时，单方命中只表示其在主体范围内。未命中不排除其他款项。未翻译的后续条件、履职方式和实际结果另核。
+-/
+namespace LocalLaw.Supplement
+
+'''
+LEVELS={'县级以上':('县级','地级','省级'),'县级以上地方':('县级','地级','省级'),'旗县级以上':('县级','地级','省级'),
+'县级及以上':('县级','地级','省级'),'设区的市级以上':('设区的市级','省级'),'乡（镇）':('乡','镇'),'乡镇':('乡','镇'),
+'市、县（市、区）':('市','县','县级市','区'),'市、县（区）':('市','县','区'),'省、市、县':('省','市','县'),
+'市、县（市）':('市','县','县级市'),'市、县（市）区':('市','县','县级市','区'),
+'省、市、县（市、区）':('省','市','县','县级市','区'),'市、县（区、市）':('市','县','区','县级市'),
+'市、区县（自治县）':('市','区','县','自治县'),'市、区县':('市','区','县'),'市、县级':('市级','县级'),
+'市、县、区':('市','县','区'),'市、旗县级':('市级','旗县级'),'市、区':('市','区'),'市、县':('市','县'),
+'市和区':('市','区'),'市、区（县）':('市','区','县'),'设区的市、县（市、区）':('设区的市','县','县级市','区'),
+'县（市、区）':('县','县级市','区'),'县（市）':('县','县级市'),'县（区）':('县','区'),
+'市、县级市（区）':('市','县级市','区'),'设区的市、县级':('设区的市级','县级'),
+'市（州）、县（市、区）':('市','州','县','县级市','区'),'市（州）':('市','州'),
+'自治州、县（市）':('自治州','县','县级市'),'州、县（市）':('州','县','县级市'),
+'省、设区的市':('省','设区的市'),'自治州、县':('自治州','县'),'设区的市、自治州、县（市、区）':('设区的市','自治州','县','县级市','区')}
+LEVELS.update({s:(s,) for s in '省 市 区 县 州 盟 旗 自治区 自治州 自治县 县级 市级 乡级 乡 镇 省级 设区的市 副省级市 本级 同级'.split()})
+LEVEL_PATTERN='(?:'+'|'.join(map(re.escape,sorted(LEVELS,key=len,reverse=True)))+')'
+LEVEL_AGENCY=r'(?:有关部门|公安机关(?:交通管理部门)?|司法行政部门|民政部门|财政部门|发展改革部门|发展和改革部门|教育部门|消防救援机构|市场监督管理部门|卫生健康部门|农业农村部门|林业部门|水行政主管部门|主管部门|[一-龥、]{1,26}(?:行政主管部门|主管部门|行政管理部门|监督管理部门|工作部门|行政部门|管理机构|工作机构|主管机关|管理部门|行政机关|行政执法部门|监督机构|行政管理机关|管理机关|委员会))'
+LEVEL_VERB=r'应当|必须|不得|可以|负责(?!人|制)|主管(?!机关|机构|部门)|组织实施'
+LEVEL_MATCH=re.compile('^('+LEVEL_PATTERN+r')((?:人民政府)?'+LEVEL_AGENCY+r'|人民政府)(，?)('+LEVEL_VERB+')')
+def level_prefix(q):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    m=LEVEL_MATCH.match(q)
+    if not m or any(x.search(q) for x in (SKIP,FILTER,EXTRA)):return
+    area,org,sep,v=m.groups()
+    tail=org.removeprefix('人民政府')
+    if re.search('或者|负责|达到|决定|设立|需要|以及|应当|有权|同级|乡镇|下级|依法|会同|及其|协助|委托|有关的|同意|处于|下设|所属|设在|以上|规定|对|为|其他|[其与]|制定|管理的|派出|^在|^和|^及|按照|批准|设立的|部门的|机构的|人民政府|从事|可以|明确|指导|由|及有关|主管部门、|机关、|管理部门、|设区|下列|军事|武装|部队|军队|反恐|疾病控制|安防|保密|民兵|军工|战备|公安机关和|部门和|专业技术|统一|涉及|定期|分工|指定|^[、和]|、$',tail):return
+    if area=='市' and org.startswith('场'):return
+    if tail in ('主管部门','行政主管部门','管理部门','机构') and not org.startswith('人民政府'):return
+    if tail and re.search('^(?:机关|部门|组织|会同|授权|人民|应|县|市|乡|镇|有关单位)',tail):return
+    role='duty' if v in ('应当','必须') else 'discretion' if v=='可以' else 'ban' if v=='不得' else 'remit'
+    return LEVEL_TITLES[role],area,org,v
+# 优先保留完整行政分句。遇到操作性内容只保留主体、层级和权限词。
+def role_excerpt(segment,start):
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,EXTRA,FILTER
+    for q in (segment,segment.split('，',1)[0]):
+        if not q.startswith(start) or not 2<=len(q)-len(start)<=160 or not balanced(q):continue
+        if any(p.search(q) for p in (SKIP,EXTRA,FILTER)):continue
+        if re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff{}\[\]]|实验|菌|基因|动植物|种质|引种|育种|物种|繁育|繁殖|培育|养殖|病原|疫情|疫病|疫源|畜禽|野生动物|疫苗|病害|防疫|遗传|样本|感染|防治|病毒|检疫|化验|标本|检验方法|医疗技术|临床|用药|治疗|剂量|毒品|采血|献血|血液|消毒|病虫|疾病|生物|制备|有毒|爆|枪|毒剂|警戒|武器|军|放射|涉密|实战|危险物品|应急处置|防空|安检|安防|技术防范|监控|侦查|安全防范|武装|部队|战备|入侵|防护装置|网络安全|技术措施|化学|演练|袭击|暴力|核事故|毒物|反恐|操作|管控措施|抢救|警报|预警系统|炮|现场处置|防盗|设备配置|应急救援|入侵|漏洞|防卫|生化|隔离|下列|：|(?:的|与|和|为|或|以及|、|之一|应当|负责|可以|的规定|支持和)$',q):continue
+        return q
+    return start
+def level_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for segment in re.split('[。；;]',body):
+        m=LEVEL_MATCH.match(segment)
+        if not m or body.count(m[0])!=1:continue
+        rest=segment[m.end():]
+        if len(rest)<2 or re.search('^(?:的|人|，|、|或|和|及|之一|性|制，|所|履行的|应当|可以|不得不|部门|负责的)|^(?:负责|承担|提出|组织|批准|主管|指定|办理|出具|提交|提供|行使|实施|审查|管理)的|^人[，、]|^制[，。]|^人$|^制$|^的其他|^予以.*的，|(?:的|情形|行为的|之一|情况)$',rest):continue
+        if m[4]=='负责' and re.search('^(?:的|人|制|管理的|组织的|指导的|实施的|.*?的(?:机构|部门|单位|组织|职责)[，、])',rest):continue
+        z=level_prefix(m[0])
+        if z:
+            q=role_excerpt(segment,m[0])
+            return [z[0],q,[len(z[1]),len(z[2]),len(LEVELS[z[1]]),len(z[3]),len(q)-len(m[0])]]
+def level_render(tag,kind,quote):
+    label,area,office,verb=level_prefix(quote)
+    assert label==kind
+    xs=LEVELS[area]
+    levels='['+', '.join('"'+x+'"' for x in xs)+']'
+    cases={'duty':('有履职记录','未见履职记录'),'discretion':('已行使选择权','未行使选择权'),'remit':('有办理记录','无办理记录'),'ban':('命中限制行为','未命中限制行为')}
+    yes,no=next(cases[k] for k,v in LEVEL_TITLES.items() if v==kind)
+    return f'''-- 只检查这项“{verb}”规定的地方机关条件，其他机关及联合办理另核。
+def check_{tag} (areaLevel office : String) (inJurisdiction applicable exempt : Bool) : Bool :=
+  inJurisdiction && applicable && !exempt &&
+    {levels}.contains areaLevel && (office == "{office}")
+
+-- observed 依本条具体事项核实，不以节选代替全条。超出范围、有例外时均不作判断。
+def result_{tag} (level org : String) (j a ex observed : Bool) : Option String :=
+  if check_{tag} level org j a ex then
+    some (if observed then "{yes}" else "{no}")
+  else none
+
+theorem rule_{tag} (level office : String) (j a ex : Bool) :
+    check_{tag} level office j a ex = true ↔
+    j = true ∧ a = true ∧ ex = false ∧ level ∈ {levels} ∧ office = "{office}" := by
+  simp [check_{tag}, Bool.and_eq_true, and_assoc]
+
+example : result_{tag} "{xs[0]}" "{office}" true true false true = some "{yes}" := rfl
+example : result_{tag} "{xs[0]}" "{office}" true true false false = some "{no}" := rfl
+example : result_{tag} "{xs[0]}" "{office}" true false false true = none := rfl
+example : check_{tag} "{xs[-1]}" "{office}" true true false = true := rfl
+example : check_{tag} "非列明层级" "{office}" true true false = false := rfl
+example : check_{tag} "{xs[0]}" "其他机关" true true false = false := rfl
+example : check_{tag} "{xs[0]}" "{office}" false true false = false := rfl
+example : check_{tag} "{xs[0]}" "{office}" true true true = false := rfl'''
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -342,6 +439,7 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in LEVEL_KINDS:return level_render(tag,kind,quote)
     if kind in ALLOCATION_KINDS:return allocation_render(tag,kind,quote)
     if kind in MANDATE_KINDS|PORTFOLIO_KINDS:return mandate_render(tag,kind,quote)
     if kind in OFFICIAL_KINDS:

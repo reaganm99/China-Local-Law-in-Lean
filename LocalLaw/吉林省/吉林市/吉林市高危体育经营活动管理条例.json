@@ -1,0 +1,17 @@
+{
+  "title": "吉林市高危体育经营活动管理条例",
+  "authority": "吉林市人民代表大会常务委员会",
+  "version": "索引公布日 2023-06-28，施行日 2023-08-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189bf93fbe02134",
+  "total": 17,
+  "articles": [
+    {
+      "number": 13,
+      "part": "列举违法的处罚衔接",
+      "rule": "违反第九条第三款、第十条第一项或第二项的，由公安、卫生健康、生态环境等部门按有关规定处罚",
+      "claim": "不违反所列三项时，本条列举的处罚衔接条件不成立",
+      "theorem": "LocalLaw.«吉林省».«吉林市».«吉林市高危体育经营活动管理条例».enumeratedPenaltyRequiresListedViolation",
+      "text": "第十三条　违反第九条第三款、第十条第（一）项、第（二）项规定的，由公安、卫生健康、生态环境等部门按照有关规定予以处罚。"
+    }
+  ]
+}

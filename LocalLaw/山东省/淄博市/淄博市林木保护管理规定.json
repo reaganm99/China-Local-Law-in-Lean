@@ -1,0 +1,17 @@
+{
+  "title": "淄博市林木保护管理规定",
+  "authority": "淄博市人民代表大会常务委员会",
+  "version": "索引公布日 2018-09-25，施行日 2018-09-25",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec08173bd004b",
+  "total": 33,
+  "articles": [
+    {
+      "number": 7,
+      "part": "林权登记发证",
+      "rule": "区、县以上人民政府登记造册并核发林权证书，确认对应所有权或使用权",
+      "claim": "个人使用林地且机关达到法定级别时应办理登记发证",
+      "theorem": "LocalLaw.«山东省».«淄博市».«淄博市林木保护管理规定».individualForestLandUseIsRegistrable",
+      "text": "第七条　国有和集体所有的林木林地，个人所有的林木和使用的林地，由区、县以上人民政府登记造册，核发林权证书，确认所有权或者使用权。"
+    }
+  ]
+}

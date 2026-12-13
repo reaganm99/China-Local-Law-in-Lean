@@ -2,7 +2,7 @@
 
 [返回西藏自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **33 件**。其中 32 件合计 **1,336 条**，1 件条数待核。已开始 32 件，含 1277 条规则和 30 条施行日。
+候选 **33 件**。其中 32 件合计 **1,336 条**，1 件条数待核。已开始 32 件，含 1293 条规则和 30 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -256,6 +256,43 @@ example : countyDelegateSupport true false true true = false := by decide
 
 </details>
 
+### [拉萨市人民代表大会常务委员会任免国家机关工作人员条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811e3df5267)
+
+索引公布日 2004-11-26。
+
+> 第六条　市人大常委会任免本市国家审判机关下列人员：市中级人民法院副院长、庭长、副庭长、审判委员会委员、审判员。
+
+[第 6 条 · 市人大常委会任免本市国家审判机关人员 · 查看 Lean 形式化](拉萨市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人大常委会任免本市国家审判机关人员。枚举市中级人民法院五类任免岗位。 -/
+inductive StandingCommitteeAppointsCourtOfficerCase where
+  | vicePresident
+  | divisionChief
+  | deputyDivisionChief
+  | adjudicationCommitteeMember
+  | judge
+  | courtClerk
+
+def standingCommitteeAppointsCourtOfficer : StandingCommitteeAppointsCourtOfficerCase → Bool
+  | .vicePresident => true
+  | .divisionChief => true
+  | .deputyDivisionChief => true
+  | .adjudicationCommitteeMember => true
+  | .judge => true
+  | .courtClerk => false
+
+theorem standingCommitteeAppointsCourtOfficerIncludesVicePresident : standingCommitteeAppointsCourtOfficer .vicePresident = true := rfl
+
+example : standingCommitteeAppointsCourtOfficer .judge = true := rfl
+example : standingCommitteeAppointsCourtOfficer .courtClerk = false := rfl
+```
+
+</details>
+
 ### [拉萨市人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801790744a8d75ecc)
 
 索引公布日 2021-04-02，施行日 2021-04-02。
@@ -426,6 +463,213 @@ theorem assemblyActivityProtectedApplies : assemblyActivityProtected true true "
 
 example : assemblyActivityProtected true true "表决" = true := by decide
 example : assemblyActivityProtected true false "发言" = false := by decide
+```
+
+</details>
+
+### [拉萨市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff8081817cdb024e017cdeacde241570)
+
+索引公布日 2021-09-08，施行日 2021-09-08。
+
+> 第十二条　禁止养犬区不得饲养、繁殖、经营任何犬只。盲人、肢体重残人士等携带导盲犬等扶助犬的除外。
+
+[第 12 条 · 禁止养犬区 · 查看 Lean 形式化](拉萨市养犬管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁止养犬区。饲养、繁殖、经营与符合规定的携带扶助犬情形分别处理。 -/
+inductive ProhibitedAreaActivity where
+  | keeping | breeding | business | carryingQualifyingAssistanceDog
+
+def prohibitedDogAreaViolation (inProhibitedArea : Bool) : ProhibitedAreaActivity → Bool
+  | .keeping | .breeding | .business => inProhibitedArea
+  | .carryingQualifyingAssistanceDog => false
+
+theorem qualifyingAssistanceDogExempt :
+    prohibitedDogAreaViolation true .carryingQualifyingAssistanceDog = false := rfl
+example : prohibitedDogAreaViolation true .breeding = true := rfl
+example : prohibitedDogAreaViolation false .keeping = false := rfl
+```
+
+</details>
+
+> 第十三条　重点管理区实行犬只狂犬病强制免疫和养犬登记制度。一般管理区实行犬只狂犬病强制免疫制度。
+
+[第 13 条 · 重点管理区与一般管理区 · 查看 Lean 形式化](拉萨市养犬管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 重点管理区与一般管理区。区分强制免疫制度的地域适用范围和养犬登记制度的地域适用范围。 -/
+inductive DogManagementArea where | key | ordinary | other
+
+def mandatoryDogImmunizationRegime : DogManagementArea → Bool
+  | .key | .ordinary => true
+  | .other => false
+
+def dogRegistrationRegime : DogManagementArea → Bool
+  | .key => true
+  | _ => false
+
+theorem keyAreaHasBothRegimes :
+    mandatoryDogImmunizationRegime .key = true ∧ dogRegistrationRegime .key = true := ⟨rfl, rfl⟩
+example : mandatoryDogImmunizationRegime .ordinary = true := rfl
+example : dogRegistrationRegime .ordinary = false := rfl
+```
+
+</details>
+
+> 第十六条　养犬人应当在犬只出生满三个月起十五日内，携带犬只至农业农村部门设置或者委托的免疫点注射狂犬病疫苗，取得犬类免疫证明；已取得犬类免疫证明的，养犬人应当在免疫有效期届满前，再次对犬只进行免疫。
+> 鼓励养犬人为犬只按期服用预防寄生虫类药物。
+
+[第 16 条 · 办理犬类免疫证明涉及的地点指定 · 查看 Lean 形式化](拉萨市养犬管理条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 办理犬类免疫证明涉及的地点指定。仅辨认农业农村部门设置或委托的免疫点。 -/
+inductive RecognizedDogDocumentationSiteCase where
+  | establishedByAgricultureDepartment
+  | entrustedByAgricultureDepartment
+  | neitherEstablishedNorEntrusted
+
+def recognizedDogDocumentationSite : RecognizedDogDocumentationSiteCase → Bool
+  | .establishedByAgricultureDepartment => true
+  | .entrustedByAgricultureDepartment => true
+  | .neitherEstablishedNorEntrusted => false
+
+theorem recognizedDogDocumentationSiteIncludesEstablishedByAgricultureDepartment : recognizedDogDocumentationSite .establishedByAgricultureDepartment = true := rfl
+
+example : recognizedDogDocumentationSite .entrustedByAgricultureDepartment = true := rfl
+example : recognizedDogDocumentationSite .neitherEstablishedNorEntrusted = false := rfl
+```
+
+</details>
+
+> 第十八条　个人申请养犬，应当符合下列条件：
+> 1.  有合法身份证明；
+> 2.  有完全民事行为能力；
+> 3.  有固定住所；
+> （四）饲养区域、饲养犬只的品种符合相关规定。
+
+[第 18 条 · 个人申请养犬 · 查看 Lean 形式化](拉萨市养犬管理条例.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 个人申请养犬。将合法身份证明、完全民事行为能力、固定住所及区域和品种合规作为累计条件。 -/
+def individualDogApplicationEligible
+    (lawfulIdentity fullCivilCapacity fixedResidence compliantArea compliantBreed : Bool) : Bool :=
+  lawfulIdentity && fullCivilCapacity && fixedResidence && compliantArea && compliantBreed
+
+theorem allIndividualDogApplicationConditions : individualDogApplicationEligible true true true true true = true := rfl
+example : individualDogApplicationEligible true true false true true = false := rfl
+example : individualDogApplicationEligible true true true false true = false := rfl
+```
+
+</details>
+
+> 第二十一条　养犬登记证有效期为一年。期满后需要继续养犬的，养犬人应当在期满前三十日内，持犬只免疫证明和养犬登记证到公安机关办理养犬登记延续手续。
+
+[第 21 条 · 养犬登记证有效期和继续养犬的延续手续 · 查看 Lean 形式化](拉萨市养犬管理条例.lean#L86)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 养犬登记证有效期和继续养犬的延续手续。有效期一年，延续由公安机关办理，使用距届满尚余日数表示届满前窗口。 -/
+def dogRegistrationValidityYears : Nat := 1
+
+def dogRenewalRequirements
+    (daysUntilExpiry : Nat) (continuesKeeping immunizationCertificate registrationCertificate atPolice : Bool) : Bool :=
+  continuesKeeping && decide (0 < daysUntilExpiry ∧ daysUntilExpiry ≤ 30) &&
+    immunizationCertificate && registrationCertificate && atPolice
+
+theorem dayThirtyWithinDogRenewalWindow : dogRenewalRequirements 30 true true true true = true := rfl
+example : dogRenewalRequirements 1 true true true true = true := rfl
+example : dogRenewalRequirements 31 true true true true = false := rfl
+example : dogRenewalRequirements 0 true true true true = false := rfl
+```
+
+</details>
+
+> 第二十四条　养犬人应当依法养犬、文明养犬、不得有下列行为：
+> 1.  在住宅共用区域饲养犬只；
+> 2.  干扰他人正常工作生活；
+> 3.  放任、驱使犬只恐吓、伤害他人；
+> 4.  影响公共卫生环境；
+> 5.  虐待、遗弃犬只；
+> 6.  擅自掩埋或者随意抛弃犬只尸体；
+> 7.  伪造、变造、买卖养犬有关证件；
+> 8.  法律、法规禁止的其他行为。
+> 犬只因病死亡或者死因不明的，应当按照动物防疫相关规定处理。
+
+[第 24 条 · 依法文明养犬的可独立确认的禁止行为 · 查看 Lean 形式化](拉萨市养犬管理条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 依法文明养犬的可独立确认的禁止行为。枚举住宅共用区域饲养、生活工作干扰、使犬恐吓或伤人、影响公共卫生、虐待遗弃及证件管理等禁止行为。 -/
+inductive ListedProhibitedDogKeepingConductCase where
+  | keepInSharedResidentialArea
+  | disruptOrdinaryWorkOrLife
+  | allowOrDirectDogToIntimidateOrHarm
+  | affectPublicHygiene
+  | abuseOrAbandonDog
+  | buryWithoutApprovalOrDiscardCarcass
+  | forgeAlterOrTradeDogDocumentation
+  | otherwiseProhibitedByLaw
+  | keepInPermittedArea
+
+def listedProhibitedDogKeepingConduct : ListedProhibitedDogKeepingConductCase → Bool
+  | .keepInSharedResidentialArea => true
+  | .disruptOrdinaryWorkOrLife => true
+  | .allowOrDirectDogToIntimidateOrHarm => true
+  | .affectPublicHygiene => true
+  | .abuseOrAbandonDog => true
+  | .buryWithoutApprovalOrDiscardCarcass => true
+  | .forgeAlterOrTradeDogDocumentation => true
+  | .otherwiseProhibitedByLaw => true
+  | .keepInPermittedArea => false
+
+theorem listedProhibitedDogKeepingConductIncludesKeepInSharedResidentialArea : listedProhibitedDogKeepingConduct .keepInSharedResidentialArea = true := rfl
+
+example : listedProhibitedDogKeepingConduct .otherwiseProhibitedByLaw = true := rfl
+example : listedProhibitedDogKeepingConduct .keepInPermittedArea = false := rfl
+```
+
+</details>
+
+> 第二十六条　禁止携犬进入下列场所和区域，盲人携带导盲犬和肢体重残人士携带扶助犬的除外：
+> 1.  本条例规定的禁止养犬区；
+> （二）图书馆、博物馆、纪念馆、体育场馆等公共文化体育场所。
+> 前款规定以外其他场所的经营管理者，可以禁止携犬进入其经营管理场所，但应当设置明显标识。
+
+[第 26 条 · 携犬进入受限场所 · 查看 Lean 形式化](拉萨市养犬管理条例.lean#L144)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 携犬进入受限场所。禁养区和公共文体场所适用法定限制及指定扶助犬例外，其他场所采用管理决定和明显标识条件。 -/
+inductive DogEntryVenue where | prohibitedDogArea | publicCulturalOrSportsVenue | other
+
+def dogEntryProhibited (venue : DogEntryVenue)
+    (qualifyingAssistanceDog operatorProhibits prominentSign : Bool) : Bool :=
+  match venue with
+  | .prohibitedDogArea | .publicCulturalOrSportsVenue => !qualifyingAssistanceDog
+  | .other => operatorProhibits && prominentSign
+
+theorem assistanceDogPublicVenueException :
+    dogEntryProhibited .publicCulturalOrSportsVenue true false false = false := rfl
+example : dogEntryProhibited .prohibitedDogArea false false false = true := rfl
+example : dogEntryProhibited .other false true false = false := rfl
 ```
 
 </details>
@@ -816,6 +1060,164 @@ example : wetlandInForceFrom 2010 8 31 = false := by decide
 
 </details>
 
+### [拉萨市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ee2d3a8527507)
+
+索引公布日 2022-01-25，施行日 2022-01-25。
+
+> 第十条　在维护公共场所秩序方面，应当遵守下列文明行为规范：
+> 1.  着装得体整洁，不在公共场所赤膊；
+> ```{=html}
+> <!-- --
+> ```
+> 2.  等候服务依次排队，主动礼让老、弱、病、残、
+> 孕、幼；
+> （三）在公共场所和公共交通工具内合理设置电子设备音量；
+> （四）不在公共场所躺卧、踩踏座椅，不以言语和举止侮辱、挑衅他人；
+> （五）维护市容整洁，不违规占道经营、摆摊设点；
+> （六）其他维护公共场所秩序的行为规范。
+
+[第 10 条 · 维护公共场所秩序 · 查看 Lean 形式化](拉萨市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 维护公共场所秩序。标记明确列举的违规行为，保留其他规范的适用空间。 -/
+inductive ListedPublicOrderViolationCase where
+  | publicShirtlessness
+  | queueJumping
+  | failureToYieldToListedPerson
+  | unreasonableDeviceVolumeInPublicOrTransit
+  | lyingInPublic
+  | steppingOnSeatInPublic
+  | insultingOrProvokingOthers
+  | unlawfulRoadsideBusinessOrStall
+  | waitingInOrder
+
+def listedPublicOrderViolation : ListedPublicOrderViolationCase → Bool
+  | .publicShirtlessness => true
+  | .queueJumping => true
+  | .failureToYieldToListedPerson => true
+  | .unreasonableDeviceVolumeInPublicOrTransit => true
+  | .lyingInPublic => true
+  | .steppingOnSeatInPublic => true
+  | .insultingOrProvokingOthers => true
+  | .unlawfulRoadsideBusinessOrStall => true
+  | .waitingInOrder => false
+
+theorem listedPublicOrderViolationIncludesPublicShirtlessness : listedPublicOrderViolation .publicShirtlessness = true := rfl
+
+example : listedPublicOrderViolation .unlawfulRoadsideBusinessOrStall = true := rfl
+example : listedPublicOrderViolation .waitingInOrder = false := rfl
+```
+
+</details>
+
+> 第十八条　在维护餐饮文明方面，应当遵守下列文明行为规范:
+> （一）杜绝食品浪费，践行"光盘行动"；
+> （二）推行分餐制，使用公筷公勺；
+> （三）不酗酒喧哗；
+> （四）其他维护餐饮文明的行为规范。
+
+[第 18 条 · 维护餐饮文明 · 查看 Lean 形式化](拉萨市文明行为促进条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 维护餐饮文明。标记明确列举的文明餐饮行为。 -/
+inductive ListedDiningPracticeCase where
+  | preventFoodWasteAndClearPlate
+  | serveSeparatePortionsAndUseCommunalUtensils
+  | avoidDrunkenNoise
+  | wasteFood
+
+def listedDiningPractice : ListedDiningPracticeCase → Bool
+  | .preventFoodWasteAndClearPlate => true
+  | .serveSeparatePortionsAndUseCommunalUtensils => true
+  | .avoidDrunkenNoise => true
+  | .wasteFood => false
+
+theorem listedDiningPracticeIncludesPreventFoodWasteAndClearPlate : listedDiningPractice .preventFoodWasteAndClearPlate = true := rfl
+
+example : listedDiningPractice .avoidDrunkenNoise = true := rfl
+example : listedDiningPractice .wasteFood = false := rfl
+```
+
+</details>
+
+> 第十九条　本市倡导下列文明行为：
+> （一）无偿献血、自愿捐献造血干细胞、人体组织和器官；
+> （二）具备急救技能的公民，对需要急救的人员实施紧急现场救护；
+> （三）积极参与扶老救孤、济困赈灾、助学助残、扶贫帮困、医疗救助等公益活动；
+> （四）践行节约适度、绿色低碳、文明健康的生产生活和消费方式；
+> （五）文明节俭操办婚丧嫁娶和节庆等事宜；
+> （六）文明、理性煨桑，不乱挂经幡。
+
+[第 19 条 · 本市文明行为倡导中可独立确认的非医疗事项 · 查看 Lean 形式化](拉萨市文明行为促进条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本市文明行为倡导中可独立确认的非医疗事项。对应第三项中的非医疗公益活动和第四至第六项。 -/
+inductive ListedNonmedicalCivicPracticeCase where
+  | careForElderlyAndOrphans
+  | disasterAndHardshipRelief
+  | educationalAndDisabilityAssistance
+  | povertyAndHardshipAssistance
+  | frugalGreenHealthyProductionLivingAndConsumption
+  | frugalCivilCeremoniesAndFestivities
+  | civilRationalSangOfferingAndOrderlyPrayerFlags
+  | wastefulCelebration
+
+def listedNonmedicalCivicPractice : ListedNonmedicalCivicPracticeCase → Bool
+  | .careForElderlyAndOrphans => true
+  | .disasterAndHardshipRelief => true
+  | .educationalAndDisabilityAssistance => true
+  | .povertyAndHardshipAssistance => true
+  | .frugalGreenHealthyProductionLivingAndConsumption => true
+  | .frugalCivilCeremoniesAndFestivities => true
+  | .civilRationalSangOfferingAndOrderlyPrayerFlags => true
+  | .wastefulCelebration => false
+
+theorem listedNonmedicalCivicPracticeIncludesCareForElderlyAndOrphans : listedNonmedicalCivicPractice .careForElderlyAndOrphans = true := rfl
+
+example : listedNonmedicalCivicPractice .civilRationalSangOfferingAndOrderlyPrayerFlags = true := rfl
+example : listedNonmedicalCivicPractice .wastefulCelebration = false := rfl
+```
+
+</details>
+
+> 第二十五条　市精神文明建设指导机构和有关部门应当定期组织开展"道德模范"等文明行为先进人物推选活动，举办各类对文明行为促进有示范作用的典型发布会和人物故事分享会等宣传活动。
+
+[第 25 条 · 市精神文明建设指导机构和有关部门的定期组织事项 · 查看 Lean 形式化](拉萨市文明行为促进条例.lean#L115)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市精神文明建设指导机构和有关部门的定期组织事项。区分先进人物推选、示范性的典型发布和人物故事分享。 -/
+inductive ListedPeriodicCivicPromotionCase where
+  | roleModelSelection
+  | exemplaryPracticePresentation
+  | roleModelStorySharing
+  | unrelatedEvent
+
+def listedPeriodicCivicPromotion : ListedPeriodicCivicPromotionCase → Bool
+  | .roleModelSelection => true
+  | .exemplaryPracticePresentation => true
+  | .roleModelStorySharing => true
+  | .unrelatedEvent => false
+
+theorem listedPeriodicCivicPromotionIncludesRoleModelSelection : listedPeriodicCivicPromotion .roleModelSelection = true := rfl
+
+example : listedPeriodicCivicPromotion .roleModelStorySharing = true := rfl
+example : listedPeriodicCivicPromotion .unrelatedEvent = false := rfl
+```
+
+</details>
+
 ### [拉萨市机动车停车场条例](https://flk.npc.gov.cn/detail?id=ff808181907351a5019149acc64b11a6)
 
 2024年7月24日通过，2024年7月31日西藏自治区人大常委会批准。
@@ -906,6 +1308,143 @@ theorem ordinaryCommendationInterval : commendationSchedule 3 = true := by decid
 
 example : commendationEligible "集体" true = true := by decide
 example : commendationEligible "个人" false = false := by decide
+```
+
+</details>
+
+### [拉萨市水利工程管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b897301977c118dc35cb5)
+
+索引公布日 2025-04-02，施行日 2025-04-02。
+
+> 第十条　河道、湖泊、沼泽管理范围的划定：
+> 有堤防的河道，其管理范围为两堤之间的水域、沙洲、滩地（包括可耕地）、行洪区、滞洪区、两岸堤防及护堤地。无堤防的河道，其管理范围为水域、沙洲、滩地及根据历史最高洪水位或设计洪水位确定。
+> 湖泊、沼泽的管理范围为湖泊、沼泽的水域、蓄洪区、滞洪区。
+
+[第 10 条 · 河道、湖泊和沼泽管理范围 · 查看 Lean 形式化](拉萨市水利工程管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 河道、湖泊和沼泽管理范围。按水体类别、堤防及无堤防河段的获认定洪水位边界区分管理范围。 -/
+inductive WaterBody where
+  | embankedRiver | unembankedRiver | lake | marsh
+
+inductive ManagedFeature where
+  | water | sandbank | beach | floodConveyance | floodDetention
+  | embankment | embankmentProtection | floodStorage | floodLevelArea
+
+def managedWaterArea : WaterBody → ManagedFeature → Bool → Bool → Bool
+  | .embankedRiver, .water, betweenDikes, _
+  | .embankedRiver, .sandbank, betweenDikes, _
+  | .embankedRiver, .beach, betweenDikes, _ => betweenDikes
+  | .embankedRiver, .floodConveyance, _, _
+  | .embankedRiver, .floodDetention, _, _
+  | .embankedRiver, .embankment, _, _
+  | .embankedRiver, .embankmentProtection, _, _ => true
+  | .unembankedRiver, .water, _, _
+  | .unembankedRiver, .sandbank, _, _
+  | .unembankedRiver, .beach, _, _ => true
+  | .unembankedRiver, .floodLevelArea, _, withinEstablishedFloodLevel => withinEstablishedFloodLevel
+  | .lake, .water, _, _
+  | .lake, .floodStorage, _, _
+  | .lake, .floodDetention, _, _
+  | .marsh, .water, _, _
+  | .marsh, .floodStorage, _, _
+  | .marsh, .floodDetention, _, _ => true
+  | _, _, _, _ => false
+
+theorem unembankedFloodBoundary : managedWaterArea .unembankedRiver .floodLevelArea false true = true := rfl
+example : managedWaterArea .embankedRiver .beach true false = true := rfl
+example : managedWaterArea .embankedRiver .beach false false = false := rfl
+```
+
+</details>
+
+> 第二十八条　在水利工程防洪、排涝范围内直接受益的单位和个人，根据受益大小，按规定向水利工程管理单位缴纳水利工程维护管理费。
+> 水利工程维护管理费及水费主要用于水利工程的养护、维修及更新。
+
+[第 28 条 · 在水利工程防洪、排涝范围内直接受益的单位与个人 · 查看 Lean 形式化](拉萨市水利工程管理条例.lean#L49)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 在水利工程防洪、排涝范围内直接受益的单位与个人。表示缴费适用条件及维护管理费和水费的主要用途。 -/
+def paysMaintenanceFee (inFloodProtectionOrDrainageArea directlyBenefits : Bool) : Bool :=
+  inFloodProtectionOrDrainageArea && directlyBenefits
+
+inductive WaterFeeUse where
+  | upkeep | repair | renewal | unrelated
+
+def principalWaterFeeUse : WaterFeeUse → Bool
+  | .upkeep | .repair | .renewal => true
+  | .unrelated => false
+
+theorem directBeneficiaryPaysMaintenanceFee : paysMaintenanceFee true true = true := rfl
+example : principalWaterFeeUse .renewal = true := rfl
+example : paysMaintenanceFee true false = false := rfl
+```
+
+</details>
+
+> 第二十九条　违反本条例第二十五条规定的，由水行政主管部门责令其停止违法行为，限期排除阻碍或采取其他补救措施，并按以下标准罚款：
+> （一）违反本条例第二十五条第（一）项规定的，处以2000元以下的罚款；
+> （二）违反本条例第二十五条第（二）、（三）项规定的，处以3000元以上8000元以下的罚款；
+> （三）违反本条例第二十五条第（四）项规定，有违法所得的，除没收违法所得外，处以5000元以上10000元以下的罚款；
+> （四）违反本条例第二十五条第（五）、（六）、（七）项规定的，处以5000元以上10000元以下的罚款；
+
+[第 29 条 · 违反第二十五条列举事项的处理 · 查看 Lean 形式化](拉萨市水利工程管理条例.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反第二十五条列举事项的处理。区分水行政主管部门责令事项、罚款区间和第四项有违法所得时的没收。 -/
+def waterAuthorityOrdersCessationAndRemedy (item : Nat) : Bool :=
+  1 ≤ item && item ≤ 7
+
+def waterViolationFineRange (item : Nat) (unlawfulProceeds : Bool) : Option (Nat × Nat) :=
+  match item with
+  | 1 => some (0, 2000)
+  | 2 | 3 => some (3000, 8000)
+  | 4 => if unlawfulProceeds then some (5000, 10000) else none
+  | 5 | 6 | 7 => some (5000, 10000)
+  | _ => none
+
+def waterViolationConfiscation (item : Nat) (unlawfulProceeds : Bool) : Bool :=
+  item == 4 && unlawfulProceeds
+
+theorem fourthItemWithProceeds :
+    waterViolationFineRange 4 true = some (5000, 10000) ∧ waterViolationConfiscation 4 true = true :=
+  ⟨rfl, rfl⟩
+example : waterAuthorityOrdersCessationAndRemedy 7 = true := rfl
+example : waterViolationFineRange 4 false = none := rfl
+```
+
+</details>
+
+> 第三十二条　在水利工程管理范围内从事生产经营活动的单位和个人，违反本条例第二十一条规定，危害防洪滞洪功能正常发挥的，责令其纠正违法行为，采取补救措施，赔偿损失，有违法所得的，没收违法所得。
+
+[第 32 条 · 水利工程管理范围内从事生产经营的单位和个人 · 查看 Lean 形式化](拉萨市水利工程管理条例.lean#L98)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水利工程管理范围内从事生产经营的单位和个人。适用纠正、补救和赔偿须同时满足第二十一条违反与防洪滞洪功能受危害，另据违法所得决定没收。 -/
+def ordersCorrectionRemedyAndCompensation
+    (inManagedArea businessActivity violatesArticle21 impairsFloodFunction : Bool) : Bool :=
+  inManagedArea && businessActivity && violatesArticle21 && impairsFloodFunction
+
+def confiscatesBusinessProceeds
+    (inManagedArea businessActivity violatesArticle21 impairsFloodFunction unlawfulProceeds : Bool) : Bool :=
+  ordersCorrectionRemedyAndCompensation inManagedArea businessActivity violatesArticle21 impairsFloodFunction &&
+    unlawfulProceeds
+
+theorem confiscationForObstructiveBusiness : confiscatesBusinessProceeds true true true true true = true := rfl
+example : ordersCorrectionRemedyAndCompensation true true true true = true := rfl
+example : confiscatesBusinessProceeds true true true false true = false := rfl
 ```
 
 </details>
@@ -1185,21 +1724,23 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [拉萨市中心城区水系保护条例](原文/拉萨市中心城区水系保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c8506580d68a2) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [6](拉萨市中心城区水系保护条例.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L60) · [第 8 条 · 并列两项任务](条文补录1101.lean#L13) · [第 9 条 · 鼓励事项](条文补录1501.lean#L12) · [第 10 条 · 主体权利行使](条文补录901.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L64) · [第 12 条 · 规划方案核对](条文补录1401.lean#L13) · [第 13 条 · 办理程度核对](条文补录2501.lean#L13) · [第 14 条 · 禁止](行为规范001.lean#L68) · [第 15 条 · 义务](行为规范001.lean#L72) · [第 16 条 · 征求职责核对](条文补录2801.lean#L13) · [第 17 条 · 义务](行为规范001.lean#L76) · [第 18 条 · 并列义务](条文补录401.lean#L15) · [第 19 条 · 普遍禁止](条文补录701.lean#L14) · [第 20 条 · 禁止行为](条文补录001.lean#L14) · [第 21 条 · 加强工作](条文补录1701.lean#L12) · [第 22 条 · 责令事项核对](条文补录2601.lean#L12) · [第 23 条 · 责令事项核对](条文补录2601.lean#L26) · [第 24 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 25 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 26 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 27 条 · 施行日](条文补录14201.lean#L14) |
 | [拉萨市人民代表大会代表工作条例](原文/拉萨市人民代表大会代表工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f609563654) | 60 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [3](拉萨市人民代表大会代表工作条例.lean#L11) · [第 4 条 · 为字限定与同案行为核对](条文补录8101.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L83) · [6](拉萨市人民代表大会代表工作条例.lean#L23) · [第 7 条 · 完整引文语境下的行使权利](条文补录17801.lean#L11) · [8](拉萨市人民代表大会代表工作条例.lean#L35) · [第 9 条 · 可选申请及提议](条文补录3101.lean#L12) · [第 10 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 11 条 · 可选申请及提议](条文补录3101.lean#L40) · [第 12 条 · 适用语境与选择办理](条文补录14404.lean#L11) · [第 13 条 · 数量下限](条文补录101.lean#L13) · [14](拉萨市人民代表大会代表工作条例.lean#L48) · [15](拉萨市人民代表大会代表工作条例.lean#L60) · [第 16 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 17 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 18 条 · 义务](行为规范001.lean#L87) · [第 19 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 20 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 21 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 22 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 23 条 · 当时授权分支核对](条文补录3701.lean#L12) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 25 条 · 全部条件](条文补录001.lean#L35) · [第 26 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 27 条 · 完整引文语境下的选择办理](条文补录17801.lean#L29) · [第 28 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 29 条 · 并列行为核对](条文补录2301.lean#L12) · [第 30 条 · 过半数](条文补录101.lean#L25) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 32 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 33 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L12) · [第 34 条 · 义务](行为规范001.lean#L91) · [第 35 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 36 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 37 条 · 义务中的两项关联记录](条文补录11901.lean#L12) · [38](拉萨市人民代表大会代表工作条例.lean#L72) · [第 39 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 40 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L95) · [42](拉萨市人民代表大会代表工作条例.lean#L84) · [第 43 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L14) · [45](拉萨市人民代表大会代表工作条例.lean#L99) · [第 46 条 · 并列两项任务](条文补录1101.lean#L26) · [第 47 条 · 并列两项任务](条文补录1101.lean#L39) · [48](拉萨市人民代表大会代表工作条例.lean#L111) · [第 49 条 · 可选行为记录](条文补录9901.lean#L12) · [50](拉萨市人民代表大会代表工作条例.lean#L123) · [第 51 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 52 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [53](拉萨市人民代表大会代表工作条例.lean#L135) · [第 54 条 · 处分对象及认定核对](条文补录14401.lean#L11) · [第 55 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 56 条 · 指定主体实际经办的核对](条文补录14403.lean#L10) · [第 57 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 58 条 · 主体许可行为](条文补录901.lean#L25) · [第 59 条 · 适用语境与选择办理](条文补录14404.lean#L28) · [第 60 条 · 施行日](条文补录14402.lean#L14) |
+| [拉萨市人民代表大会常务委员会任免国家机关工作人员条例](原文/拉萨市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811e3df5267) | 35 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 义务](行为规范001.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 5 条 · 首项核对列明范围](条文补录17501.lean#L12) · [6](拉萨市人民代表大会常务委员会任免国家机关工作人员条例.lean#L11) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 9 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 10 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 11 条 · 报请批准或通过与结果记录](条文补录11601.lean#L30) · [第 12 条 · 报请批准或通过与结果记录](条文补录11601.lean#L47) · [第 13 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 14 条 · 在字限定与同案行为核对](条文补录8101.lean#L26) · [第 15 条 · 前件和对应事项之同时办理](条文补录19501.lean#L8) · [第 16 条 · 过半数](条文补录101.lean#L39) · [第 17 条 · 过半数](条文补录101.lean#L53) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 19 条 · 办理管理主体](条文补录2201.lean#L12) · [第 20 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L12) · [第 21 条 · 并列行为核对](条文补录2301.lean#L26) · [第 22 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 23 条 · 条件义务](条文补录401.lean#L28) · [第 24 条 · 过半数](条文补录101.lean#L68) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 26 条 · 禁止行为与对象同案核对](条文补录7601.lean#L28) · [第 27 条 · 过半数](条文补录101.lean#L83) · [第 28 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 29 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 30 条 · 条件许可行为](条文补录901.lean#L38) · [第 31 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 32 条 · 决定审批主体](条文补录2201.lean#L25) · [第 33 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 35 条 · 施行日](条文补录14201.lean#L31) |
 | [拉萨市人民代表大会常务委员会议事规则](原文/拉萨市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808177e75f8801790744a8d75ecc) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 义务](行为规范001.lean#L102) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L106) · [5](拉萨市人民代表大会常务委员会议事规则.lean#L11) · [第 6 条 · 决定审批主体](条文补录2201.lean#L38) · [第 7 条 · 过半数](条文补录101.lean#L96) · [第 8 条 · 制定编制主体](条文补录2201.lean#L51) · [第 9 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 10 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 11 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 13 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 14 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 15 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 16 条 · 派员职责核对](条文补录2801.lean#L26) · [第 17 条 · 可选行为记录](条文补录9901.lean#L31) · [第 18 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 19 条 · 条件许可行为](条文补录901.lean#L51) · [第 20 条 · 可选申请及提议](条文补录3101.lean#L96) · [第 21 条 · 条件义务](条文补录401.lean#L41) · [第 22 条 · 阶段义务](条文补录501.lean#L15) · [第 23 条 · 可选委托记录](条文补录9901.lean#L50) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 26 条 · 及时办理](条文补录1201.lean#L13) · [第 27 条 · 及时办理](条文补录1201.lean#L26) · [第 28 条 · 期限余量](数值规则.lean#L11) · [第 29 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 30 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 31 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 32 条 · 条件义务](条文补录401.lean#L54) · [第 33 条 · 可选申请及提议](条文补录3101.lean#L110) · [第 34 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [第 35 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L11) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 37 条 · 条件义务](条文补录401.lean#L67) · [第 38 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 39 条 · 过半数](条文补录101.lean#L111) · [40](拉萨市人民代表大会常务委员会议事规则.lean#L24) · [第 41 条 · 可选行为记录](条文补录9901.lean#L69) · [第 42 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 43 条 · 并列行为核对](条文补录2301.lean#L40) · [第 44 条 · 办理管理主体](条文补录2201.lean#L64) · [第 45 条 · 办理管理主体](条文补录2201.lean#L77) · [第 46 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 47 条 · 决定审批主体](条文补录2201.lean#L90) · [48](拉萨市人民代表大会常务委员会议事规则.lean#L41) · [第 49 条 · 施行日](条文补录14201.lean#L48) |
 | [拉萨市人民代表大会议事规则](原文/拉萨市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b018942acb4bf050e) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](拉萨市人民代表大会议事规则.lean#L11) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 4 条 · 义务](行为规范001.lean#L19) · [第 5 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 6 条 · 决定审批主体](条文补录2201.lean#L103) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 8 条 · 比例下限](条文补录101.lean#L124) · [第 9 条 · 清单义务适用](条文补录2001.lean#L13) · [第 10 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [第 11 条 · 办理程度核对](条文补录2501.lean#L26) · [第 12 条 · 指定事件之前的办理记录](条文补录13601.lean#L10) · [第 13 条 · 可选行为记录](条文补录9901.lean#L88) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 15 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 16 条 · 过半数](条文补录101.lean#L138) · [第 17 条 · 职责清单中适用项目的记录](条文补录12801.lean#L46) · [18](拉萨市人民代表大会议事规则.lean#L24) · [第 19 条 · 职责清单中适用项目的记录](条文补录12801.lean#L63) · [第 20 条 · 决定审批主体](条文补录2201.lean#L116) · [第 21 条 · 可选行为记录](条文补录9901.lean#L107) · [第 22 条 · 条件义务](条文补录401.lean#L80) · [第 23 条 · 会议信息公开项目核对](条文补录11401.lean#L11) · [24](拉萨市人民代表大会议事规则.lean#L46) · [第 25 条 · 决定审批主体](条文补录2201.lean#L129) · [第 26 条 · 办理程度核对](条文补录2501.lean#L39) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 28 条 · 并列行为核对](条文补录2301.lean#L54) · [第 29 条 · 过半数](条文补录101.lean#L151) · [第 30 条 · 数量下限](条文补录101.lean#L167) · [第 31 条 · 数量上限](条文补录101.lean#L179) · [第 32 条 · 报告报送要求](条文补录2401.lean#L11) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 34 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 35 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 36 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 37 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 38 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 39 条 · 公示公开要求](条文补录2401.lean#L24) · [第 40 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 41 条 · 条件义务](条文补录401.lean#L93) · [第 42 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 43 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 44 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 45 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 46 条 · 条件义务](条文补录401.lean#L106) · [第 47 条 · 可选行为记录](条文补录9901.lean#L126) · [第 48 条 · 主体许可行为](条文补录901.lean#L64) · [第 49 条 · 条件义务](条文补录401.lean#L119) · [第 50 条 · 可选决策程序](条文补录3101.lean#L138) · [51](拉萨市人民代表大会议事规则.lean#L66) · [第 52 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 53 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 55 条 · 过半数](条文补录101.lean#L190) · [第 56 条 · 及时办理](条文补录1201.lean#L39) · [第 57 条 · 施行日](条文补录14201.lean#L65) |
+| [拉萨市养犬管理条例](原文/拉萨市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cdb024e017cdeacde241570) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 4 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 5 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 7 条 · 并列两项任务](条文补录1101.lean#L195) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 10 条 · 鼓励事项](条文补录1501.lean#L40) · [第 11 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [12](拉萨市养犬管理条例.lean#L11) · [13](拉萨市养犬管理条例.lean#L28) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 15 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [16](拉萨市养犬管理条例.lean#L48) · [第 17 条 · 期限余量](数值规则.lean#L28) · [18](拉萨市养犬管理条例.lean#L69) · [第 19 条 · 明确要求的前件与履行记录](条文补录17201.lean#L12) · [第 20 条 · 分句条件义务](条文补录601.lean#L53) · [21](拉萨市养犬管理条例.lean#L86) · [第 22 条 · 日数余量](条文补录001.lean#L98) · [第 23 条 · 分句条件义务](条文补录601.lean#L66) · [24](拉萨市养犬管理条例.lean#L103) · [第 25 条 · 条件或办理时点对应的完整前件与应办分支](条文补录17401.lean#L11) · [26](拉萨市养犬管理条例.lean#L144) · [第 27 条 · 立即办理](条文补录1201.lean#L78) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 29 条 · 可选组织及规划](条文补录3101.lean#L152) · [第 30 条 · 事项及完整规范内容核对·履行义务](条文补录15201.lean#L11) · [第 31 条 · 条件义务](条文补录401.lean#L132) · [第 32 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 33 条 · 主体许可行为](条文补录901.lean#L77) · [第 34 条 · 可选组织及规划](条文补录3101.lean#L166) · [第 35 条 · 条件义务](条文补录401.lean#L145) · [第 36 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 37 条 · 明列前提下的责令事项及前提核对](条文补录17101.lean#L11) · [第 38 条 · 罚款上限](条文补录101.lean#L203) · [第 39 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 40 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L29) · [第 41 条 · 罚款上限](条文补录101.lean#L214) · [第 42 条 · 责令事项及前提核对](条文补录14401.lean#L47) · [第 43 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L10) · [第 44 条 · 可选行为逐份记录核对](条文补录9101.lean#L84) · [第 45 条 · 施行日](条文补录14402.lean#L28) |
 | [拉萨市城乡规划条例](原文/拉萨市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab01977c1d706a67b1) | 78 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 并列义务](条文补录401.lean#L223) · [5](拉萨市城乡规划条例.lean#L11) · [第 6 条 · 条件义务](条文补录401.lean#L236) · [第 7 条 · 及时办理](条文补录1201.lean#L91) · [第 8 条 · 职责分工事项](条文补录801.lean#L41) · [第 9 条 · 明确事项核对](条文补录3001.lean#L38) · [10](拉萨市城乡规划条例.lean#L35) · [第 11 条 · 组织实施主体](条文补录2201.lean#L194) · [第 12 条 · 阶段义务](条文补录501.lean#L28) · [13](拉萨市城乡规划条例.lean#L51) · [第 14 条 · 阶段义务](条文补录501.lean#L41) · [第 15 条 · 义务](行为规范001.lean#L176) · [第 16 条 · 组织实施主体](条文补录2201.lean#L207) · [第 17 条 · 主体许可行为](条文补录901.lean#L90) · [第 18 条 · 义务](行为规范001.lean#L180) · [第 19 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 20 条 · 数量下限](条文补录101.lean#L290) · [第 21 条 · 阶段义务](条文补录501.lean#L54) · [第 22 条 · 义务](行为规范001.lean#L184) · [第 23 条 · 规划方案核对](条文补录1401.lean#L65) · [第 24 条 · 日数余量](条文补录001.lean#L167) · [第 25 条 · 日数余量](条文补录001.lean#L187) · [第 26 条 · 报告报送要求](条文补录2401.lean#L76) · [第 27 条 · 阶段禁止](条文补录501.lean#L67) · [第 28 条 · 分句条件义务](条文补录601.lean#L92) · [第 29 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 30 条 · 日数余量](条文补录001.lean#L206) · [第 31 条 · 任一情形](条文补录001.lean#L221) · [第 32 条 · 条件义务](条文补录401.lean#L249) · [第 33 条 · 条件义务](条文补录401.lean#L262) · [第 34 条 · 阶段义务](条文补录501.lean#L80) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 36 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 38 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 39 条 · 日数余量](条文补录001.lean#L244) · [第 40 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L80) · [第 41 条 · 日数余量](条文补录001.lean#L257) · [第 42 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L44) · [第 43 条 · 义务](行为规范001.lean#L188) · [第 44 条 · 阶段义务](条文补录501.lean#L93) · [第 45 条 · 期限余量](数值规则.lean#L83) · [第 46 条 · 日数余量](条文补录001.lean#L272) · [第 47 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 48 条 · 条件义务](条文补录401.lean#L275) · [第 49 条 · 条件义务](条文补录401.lean#L288) · [第 50 条 · 阶段义务](条文补录501.lean#L106) · [第 51 条 · 条件义务](条文补录401.lean#L301) · [第 52 条 · 列举情形之一](条文补录301.lean#L151) · [第 53 条 · 条件义务](条文补录401.lean#L314) · [第 54 条 · 列举情形之一](条文补录301.lean#L173) · [第 55 条 · 日数余量](条文补录001.lean#L287) · [第 56 条 · 条件义务](条文补录401.lean#L327) · [第 57 条 · 数量下限](条文补录101.lean#L302) · [第 58 条 · 条件义务](条文补录401.lean#L340) · [第 59 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 60 条 · 义务](行为规范001.lean#L192) · [第 61 条 · 义务](行为规范001.lean#L196) · [第 62 条 · 加强工作](条文补录1701.lean#L90) · [第 63 条 · 日数余量](条文补录001.lean#L300) · [第 64 条 · 任一情形](条文补录001.lean#L313) · [第 65 条 · 义务与禁止](条文补录601.lean#L105) · [第 66 条 · 按条内指引核对完整前件与应办分支](条文补录18501.lean#L45) · [第 67 条 · 责令事项及前提核对](条文补录13701.lean#L47) · [第 68 条 · 倍数罚款](条文补录101.lean#L317) · [第 69 条 · 责令改正主体](条文补录2201.lean#L220) · [第 70 条 · 责令事项核对](条文补录2601.lean#L82) · [第 71 条 · 任一情形](条文补录001.lean#L331) · [第 72 条 · 罚款区间](条文补录001.lean#L347) · [第 73 条 · 罚款区间](条文补录001.lean#L360) · [第 74 条 · 罚款区间](条文补录001.lean#L373) · [第 75 条 · 罚款区间](条文补录001.lean#L386) · [第 76 条 · 日数余量](条文补录001.lean#L400) · [第 77 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 78 条 · 施行日](条文补录14201.lean#L127) |
 | [拉萨市塑料购物袋管理条例](原文/拉萨市塑料购物袋管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cdb024e017cdeb5f8ea15fb) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L26) · [3](拉萨市塑料购物袋管理条例.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L86) · [第 5 条 · 层级履行核对](条文补录4701.lean#L88) · [第 6 条 · 并列两项任务](条文补录1101.lean#L299) · [第 7 条 · 禁止](行为规范001.lean#L26) · [第 8 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 10 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 12 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 13 条 · 按项核对可选方式](条文补录9301.lean#L63) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [15](拉萨市塑料购物袋管理条例.lean#L23) · [第 16 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 17 条 · 罚款上限](条文补录101.lean#L370) · [第 18 条 · 罚款上限](条文补录101.lean#L381) · [第 19 条 · 罚款上限](条文补录101.lean#L392) · [第 20 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 23 条 · 可选行为逐份记录核对](条文补录9101.lean#L102) · [第 24 条 · 施行日](条文补录14201.lean#L141) |
 | [拉萨市市容环境卫生管理条例](原文/拉萨市市容环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019657bdba8a5808) | 74 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [3](拉萨市市容环境卫生管理条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [5](拉萨市市容环境卫生管理条例.lean#L23) · [第 6 条 · 职责分工事项](条文补录801.lean#L116) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L130) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 9 条 · 单独分句中的禁止行为](条文补录16401.lean#L47) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 11 条 · 工作日数余量](条文补录001.lean#L570) · [第 12 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 13 条 · 清单义务适用](条文补录2001.lean#L83) · [第 14 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 16 条 · 列举事项的分项归属](条文补录12801.lean#L97) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 18 条 · 义务](行为规范001.lean#L264) · [第 19 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 20 条 · 分句条件义务](条文补录601.lean#L183) · [第 21 条 · 分句条件义务](条文补录601.lean#L196) · [第 22 条 · 条件义务](条文补录401.lean#L444) · [第 23 条 · 禁止](行为规范001.lean#L268) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 25 条 · 须事先取得批准](条文补录1301.lean#L143) · [第 26 条 · 清单义务适用](条文补录2001.lean#L97) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 28 条 · 条件义务](条文补录401.lean#L457) · [第 29 条 · 未办手续禁止分支](条文补录3501.lean#L27) · [第 30 条 · 义务](行为规范001.lean#L272) · [第 31 条 · 行动与明示依据核对](条文补录2501.lean#L130) · [第 32 条 · 条件义务](条文补录401.lean#L470) · [第 33 条 · 义务](行为规范001.lean#L276) · [第 34 条 · 阶段义务](条文补录501.lean#L145) · [第 35 条 · 同案履行及禁止核对](条文补录6001.lean#L85) · [第 36 条 · 条件义务](条文补录401.lean#L483) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 38 条 · 义务与禁止](条文补录601.lean#L209) · [第 39 条 · 清单禁止适用](条文补录2001.lean#L111) · [第 40 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 41 条 · 并列主体义务核对](条文补录5401.lean#L25) · [第 42 条 · 同案履行及禁止核对](条文补录6001.lean#L100) · [第 43 条 · 规定要求核对](条文补录1401.lean#L117) · [44](拉萨市市容环境卫生管理条例.lean#L35) · [第 45 条 · 及时办理](条文补录1201.lean#L117) · [第 46 条 · 行动与明示依据核对](条文补录2501.lean#L143) · [第 47 条 · 标准规范核对](条文补录1401.lean#L130) · [第 48 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 49 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 50 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 51 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 52 条 · 义务](行为规范001.lean#L280) · [第 53 条 · 普遍禁止](条文补录701.lean#L92) · [第 54 条 · 罚款区间](条文补录001.lean#L584) · [第 55 条 · 罚款区间](条文补录001.lean#L597) · [第 56 条 · 罚款区间](条文补录001.lean#L610) · [第 57 条 · 罚款区间](条文补录001.lean#L624) · [第 58 条 · 罚款区间](条文补录001.lean#L638) · [第 59 条 · 罚款区间](条文补录001.lean#L651) · [第 60 条 · 罚款区间](条文补录001.lean#L664) · [第 61 条 · 罚款区间](条文补录001.lean#L678) · [第 62 条 · 罚款区间](条文补录001.lean#L691) · [第 63 条 · 罚款区间](条文补录001.lean#L704) · [第 64 条 · 罚款区间](条文补录001.lean#L717) · [第 65 条 · 罚款区间](条文补录001.lean#L730) · [第 66 条 · 罚款区间](条文补录001.lean#L743) · [第 67 条 · 罚款区间](条文补录001.lean#L756) · [第 68 条 · 罚款区间](条文补录001.lean#L769) · [第 69 条 · 罚款区间](条文补录001.lean#L782) · [第 70 条 · 罚款区间](条文补录001.lean#L795) · [第 71 条 · 罚款区间](数值规则.lean#L110) · [第 72 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 73 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 74 条 · 施行日](条文补录14201.lean#L158) |
 | [拉萨市拉鲁湿地国家级自然保护区管理条例](原文/拉萨市拉鲁湿地国家级自然保护区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171f78a1f1a23a2) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [3](拉萨市拉鲁湿地国家级自然保护区管理条例.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L156) · [第 5 条 · 义务](行为规范001.lean#L302) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L100) · [第 7 条 · 并列主体义务核对](条文补录5401.lean#L39) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 11 条 · 制定编制主体](条文补录2201.lean#L246) · [第 12 条 · 规定要求核对](条文补录1401.lean#L169) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 14 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 15 条 · 罚款区间](数值规则.lean#L138) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 17 条 · 列举行为处分核对](条文补录3401.lean#L96) · [第 18 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 19 条 · 施行日](条文补录14201.lean#L172) |
 | [拉萨市拉鲁湿地管理条例](原文/拉萨市拉鲁湿地管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612813fede5498) | 22 | [1](拉萨市拉鲁湿地管理条例.lean#L11) · [2](拉萨市拉鲁湿地管理条例.lean#L24) · [3](拉萨市拉鲁湿地管理条例.lean#L37) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L309) · [第 6 条 · 同案两步履行核对](条文补录6001.lean#L130) · [7](拉萨市拉鲁湿地管理条例.lean#L50) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 9 条 · 报请批准或通过与结果记录](条文补录11601.lean#L81) · [第 10 条 · 向字限定与同案行为核对](条文补录8101.lean#L116) · [第 11 条 · 义务接收对象核对](条文补录2901.lean#L96) · [第 12 条 · 前一环节结束后的事项时序](条文补录11201.lean#L66) · [第 13 条 · 报告报送要求](条文补录2401.lean#L89) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 15 条 · 禁止行为](条文补录001.lean#L875) · [16](拉萨市拉鲁湿地管理条例.lean#L63) · [第 17 条 · 罚款区间](数值规则.lean#L153) · [18](拉萨市拉鲁湿地管理条例.lean#L89) · [19](拉萨市拉鲁湿地管理条例.lean#L102) · [第 20 条 · 履职行为行政处分核对](条文补录3401.lean#L110) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L117) · [22](拉萨市拉鲁湿地管理条例.lean#L115) |
+| [拉萨市文明行为促进条例](原文/拉萨市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ee2d3a8527507) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 4 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 义务](行为规范001.lean#L33) · [第 7 条 · 办理程度核对](条文补录2501.lean#L156) · [第 8 条 · 义务](行为规范001.lean#L37) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [10](拉萨市文明行为促进条例.lean#L11) · [第 11 条 · 分项义务](条文补录301.lean#L290) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 15 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L97) · [第 17 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L114) · [18](拉萨市文明行为促进条例.lean#L53) · [19](拉萨市文明行为促进条例.lean#L79) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 22 条 · 义务](行为规范001.lean#L41) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 24 条 · 义务](行为规范001.lean#L45) · [25](拉萨市文明行为促进条例.lean#L115) · [第 26 条 · 义务](行为规范001.lean#L49) · [第 27 条 · 阶段义务](条文补录501.lean#L158) · [第 28 条 · 义务](行为规范001.lean#L53) · [第 29 条 · 加强工作](条文补录1701.lean#L116) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 33 条 · 处理依据转引核对](条文补录14401.lean#L65) · [第 34 条 · 条件或办理时点对应的完整前件与排除分支](条文补录17401.lean#L62) · [第 35 条 · 责令改正事项核对](条文补录8901.lean#L11) · [第 36 条 · 施行日](条文补录14402.lean#L45) |
 | [拉萨市机动车停车场条例](原文/拉萨市机动车停车场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a5019149acc64b11a6) | 32 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L311) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L68) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 6 条 · 直接负责事项](条文补录801.lean#L161) · [7](拉萨市机动车停车场条例.lean#L15) · [第 8 条 · 义务](行为规范001.lean#L316) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 10 条 · 标准规范核对](条文补录1401.lean#L182) · [第 11 条 · 义务](行为规范001.lean#L320) · [第 12 条 · 逐项权限核对](条文补录4301.lean#L92) · [第 13 条 · 义务](行为规范001.lean#L324) · [第 14 条 · 标准规范核对](条文补录1401.lean#L195) · [第 15 条 · 条件义务](条文补录401.lean#L509) · [第 16 条 · 单独分句中的选择办理](条文补录16401.lean#L65) · [第 17 条 · 工作日数余量](条文补录001.lean#L898) · [第 18 条 · 日数余量](条文补录001.lean#L918) · [第 19 条 · 数量下限](条文补录101.lean#L414) · [第 20 条 · 分项义务](条文补录301.lean#L327) · [第 21 条 · 禁止行为](条文补录001.lean#L932) · [第 22 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 23 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 24 条 · 义务限定核对·接收方](条文补录10001.lean#L33) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 26 条 · 罚款区间](条文补录001.lean#L948) · [第 27 条 · 罚款区间](条文补录001.lean#L961) · [第 28 条 · 赔偿和致损归属核对](条文补录13701.lean#L119) · [第 29 条 · 履职行为处分核对](条文补录3401.lean#L124) · [第 30 条 · 处理依据转引核对](条文补录13701.lean#L137) · [第 31 条 · 分工和明示地域核对](条文补录6801.lean#L115) · [第 32 条 · 施行日](条文补录001.lean#L976) |
 | [拉萨市民族团结进步条例](原文/拉萨市民族团结进步条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018b134d27a44b89) | 28 | [1](拉萨市民族团结进步条例.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [5](拉萨市民族团结进步条例.lean#L24) · [第 6 条 · 直接负责事项](条文补录801.lean#L191) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [10](拉萨市民族团结进步条例.lean#L37) · [第 11 条 · 加强工作](条文补录1701.lean#L129) · [第 12 条 · 开展活动](条文补录1701.lean#L142) · [第 13 条 · 并列五项任务](条文补录1101.lean#L312) · [第 14 条 · 层级履行核对](条文补录4701.lean#L118) · [第 15 条 · 开展活动](条文补录1701.lean#L155) · [第 16 条 · 并列两项任务](条文补录1101.lean#L325) · [第 17 条 · 层级履行核对](条文补录4701.lean#L133) · [第 18 条 · 层级履行核对](条文补录4701.lean#L148) · [第 19 条 · 推进职责核对](条文补录2801.lean#L143) · [第 20 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 21 条 · 建立与健全事项](条文补录1601.lean#L181) · [第 22 条 · 加强工作](条文补录1701.lean#L168) · [第 23 条 · 层级履行核对](条文补录4701.lean#L163) · [第 24 条 · 禁止行为](条文补录001.lean#L1017) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 27 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 28 条 · 施行日](条文补录001.lean#L1035) |
+| [拉萨市水利工程管理条例](原文/拉萨市水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301977c118dc35cb5) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L96) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 6 条 · 义务](行为规范001.lean#L354) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L72) · [第 9 条 · 制定编制主体](条文补录2201.lean#L259) · [10](拉萨市水利工程管理条例.lean#L11) · [第 11 条 · 数量下限](条文补录101.lean#L435) · [第 12 条 · 数量下限](条文补录101.lean#L450) · [第 13 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 14 条 · 办理管理主体](条文补录2201.lean#L272) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 16 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L9) · [第 17 条 · 职责分配中的具体承办事项](条文补录21501.lean#L9) · [第 18 条 · 分句条件义务](条文补录601.lean#L235) · [第 19 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 22 条 · 阶段禁止](条文补录501.lean#L171) · [第 23 条 · 组织实施主体](条文补录2201.lean#L285) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 25 条 · 禁止行为](条文补录001.lean#L1048) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L264) · [第 27 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [28](拉萨市水利工程管理条例.lean#L49) · [29](拉萨市水利工程管理条例.lean#L69) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 31 条 · 罚款区间](数值规则.lean#L187) · [32](拉萨市水利工程管理条例.lean#L98) · [第 33 条 · 同版引款前件](条文补录10201.lean#L48) · [第 34 条 · 条件权利行使](条文补录901.lean#L142) · [第 35 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 39 条 · 施行日](条文补录14201.lean#L200) |
 | [拉萨市爱国卫生管理条例](原文/拉萨市爱国卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193bed196a812ba) | 33 | [1](拉萨市爱国卫生管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L400) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 加强工作](条文补录1701.lean#L181) · [第 5 条 · 村居委员会职责](条文补录701.lean#L144) · [6](拉萨市爱国卫生管理条例.lean#L24) · [第 7 条 · 明示途径核对](条文补录2701.lean#L103) · [第 8 条 · 义务](行为规范001.lean#L379) · [第 9 条 · 办理程度核对](条文补录2501.lean#L208) · [第 10 条 · 义务](行为规范001.lean#L383) · [第 11 条 · 推进职责核对](条文补录2801.lean#L156) · [第 12 条 · 加强工作](条文补录1701.lean#L194) · [第 13 条 · 加强工作](条文补录1701.lean#L207) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [第 15 条 · 鼓励事项](条文补录1501.lean#L96) · [第 16 条 · 标准规范核对](条文补录1401.lean#L234) · [第 17 条 · 层级履行核对](条文补录4701.lean#L178) · [18](拉萨市爱国卫生管理条例.lean#L37) · [第 19 条 · 制定文件](条文补录1601.lean#L194) · [20](拉萨市爱国卫生管理条例.lean#L51) · [21](拉萨市爱国卫生管理条例.lean#L71) · [第 22 条 · 并列五项任务](条文补录1101.lean#L390) · [第 23 条 · 并列两项任务](条文补录1101.lean#L403) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L234) · [25](拉萨市爱国卫生管理条例.lean#L88) · [26](拉萨市爱国卫生管理条例.lean#L101) · [第 27 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 29 条 · 履职行为处分核对](条文补录3401.lean#L166) · [第 30 条 · 处理依据转引核对](条文补录13701.lean#L173) · [第 31 条 · 分工和明示地域核对](条文补录6801.lean#L160) · [第 33 条 · 施行日](条文补录001.lean#L1132) |
 | [拉萨市网格化服务管理条例](原文/拉萨市网格化服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818ada9fbf018b1348b7c9588b) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L529) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [4](拉萨市网格化服务管理条例.lean#L11) · [第 5 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 7 条 · 并列两项任务](条文补录1101.lean#L429) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 9 条 · 分句明示机构与承办事项](条文补录16201.lean#L28) · [10](拉萨市网格化服务管理条例.lean#L26) · [第 11 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 12 条 · 义务与禁止](条文补录601.lean#L352) · [第 13 条 · 制定编制主体](条文补录2201.lean#L324) · [第 14 条 · 义务](行为规范001.lean#L416) · [15](拉萨市网格化服务管理条例.lean#L54) · [第 16 条 · 义务](行为规范001.lean#L420) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 18 条 · 义务与禁止](条文补录601.lean#L365) · [第 19 条 · 禁止行为](条文补录001.lean#L1377) · [第 20 条 · 义务](行为规范001.lean#L424) · [第 21 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 22 条 · 条件禁止](条文补录401.lean#L652) · [第 23 条 · 并列行为核对](条文补录2301.lean#L124) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 25 条 · 义务](行为规范001.lean#L428) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 27 条 · 履职行为处分核对](条文补录3401.lean#L180) · [第 28 条 · 制定编制主体](条文补录2201.lean#L337) · [第 29 条 · 施行日](条文补录001.lean#L1395) |
-| [拉萨市人民代表大会常务委员会任免国家机关工作人员条例](原文/拉萨市人民代表大会常务委员会任免国家机关工作人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612811e3df5267) | 35 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 义务](行为规范001.lean#L12) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 5 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 8 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 9 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 10 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 11 条 · 报请批准或通过与结果记录](条文补录11601.lean#L30) · [第 12 条 · 报请批准或通过与结果记录](条文补录11601.lean#L47) · [第 13 条 · 明列事项的承办核对](条文补录10601.lean#L63) · [第 14 条 · 在字限定与同案行为核对](条文补录8101.lean#L26) · [第 15 条 · 前件和对应事项之同时办理](条文补录19501.lean#L8) · [第 16 条 · 过半数](条文补录101.lean#L39) · [第 17 条 · 过半数](条文补录101.lean#L53) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 19 条 · 办理管理主体](条文补录2201.lean#L12) · [第 20 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L12) · [第 21 条 · 并列行为核对](条文补录2301.lean#L26) · [第 22 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 23 条 · 条件义务](条文补录401.lean#L28) · [第 24 条 · 过半数](条文补录101.lean#L68) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 26 条 · 禁止行为与对象同案核对](条文补录7601.lean#L28) · [第 27 条 · 过半数](条文补录101.lean#L83) · [第 28 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 29 条 · 按项核对可选方式](条文补录9301.lean#L12) · [第 30 条 · 条件许可行为](条文补录901.lean#L38) · [第 31 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 32 条 · 决定审批主体](条文补录2201.lean#L25) · [第 33 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 35 条 · 施行日](条文补录14201.lean#L31) |
 | [拉萨市优化营商环境条例](原文/拉萨市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181989c88400198a79975c1054a) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 并列三项任务](条文补录1101.lean#L52) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 6 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 7 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 8 条 · 推动职责核对](条文补录2801.lean#L52) · [第 9 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 10 条 · 层级履行核对](条文补录4701.lean#L13) · [第 11 条 · 两项禁止](条文补录601.lean#L27) · [第 12 条 · 并列两项任务](条文补录1101.lean#L65) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 14 条 · 并列三项任务](条文补录1101.lean#L78) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 16 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 17 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L28) · [第 18 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L63) · [第 19 条 · 并列三项任务](条文补录1101.lean#L91) · [第 20 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 21 条 · 加强工作](条文补录1701.lean#L25) · [第 22 条 · 层级权限核对](条文补录4701.lean#L28) · [第 23 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L113) · [第 25 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 26 条 · 支持职责核对](条文补录2801.lean#L65) · [第 27 条 · 并列三项任务](条文补录1101.lean#L104) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 29 条 · 并列两项任务](条文补录1101.lean#L117) · [第 30 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 31 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 32 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 33 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 34 条 · 层级履行核对](条文补录4701.lean#L43) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 36 条 · 与字限定与同案行为核对](条文补录8101.lean#L56) · [第 37 条 · 层级履行核对](条文补录4701.lean#L58) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 40 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 41 条 · 责令事项核对](条文补录2601.lean#L40) · [第 42 条 · 分工和明示地域核对](条文补录6801.lean#L25) · [第 43 条 · 施行日](条文补录001.lean#L51) |
 | [拉萨市全域旅游发展促进条例](原文/拉萨市全域旅游发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301977cc3900061e4) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 直接负责事项](条文补录801.lean#L11) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 7 条 · 并列两项任务](条文补录1101.lean#L130) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L26) · [第 9 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 10 条 · 并列两项任务](条文补录1101.lean#L143) · [第 11 条 · 并列原则核对](条文补录1401.lean#L26) · [第 12 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 13 条 · 并列依据核对](条文补录2301.lean#L68) · [第 14 条 · 并列两项任务](条文补录1101.lean#L156) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 16 条 · 健全或完善事项](条文补录1601.lean#L38) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 18 条 · 层级履行核对](条文补录4701.lean#L73) · [第 19 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 21 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 22 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L12) · [第 23 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 24 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L31) · [第 26 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 28 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 31 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 32 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 33 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 34 条 · 会同办理](条文补录1201.lean#L52) · [第 35 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 36 条 · 两项措施逐项核对](条文补录10401.lean#L145) · [第 37 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 38 条 · 并列三项任务](条文补录1101.lean#L169) · [第 39 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 40 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 41 条 · 并列两项任务](条文补录1101.lean#L182) · [第 42 条 · 义务](行为规范001.lean#L120) · [第 43 条 · 义务](行为规范001.lean#L124) · [第 44 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 45 条 · 加强工作](条文补录1701.lean#L38) · [第 46 条 · 分句条件义务](条文补录601.lean#L40) · [第 47 条 · 义务](行为规范001.lean#L128) · [第 48 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 49 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 50 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 51 条 · 禁止行为](条文补录001.lean#L64) · [第 52 条 · 分项义务](条文补录301.lean#L47) · [第 53 条 · 处理依据转引核对](条文补录14401.lean#L29) · [第 54 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 55 条 · 分工和明示地域核对](条文补录6801.lean#L40) · [第 56 条 · 施行日](条文补录001.lean#L85) |
-| [拉萨市养犬管理条例](原文/拉萨市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cdb024e017cdeacde241570) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 4 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 5 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 7 条 · 并列两项任务](条文补录1101.lean#L195) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 10 条 · 鼓励事项](条文补录1501.lean#L40) · [第 11 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 15 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 17 条 · 期限余量](数值规则.lean#L28) · [第 19 条 · 明确要求的前件与履行记录](条文补录17201.lean#L12) · [第 20 条 · 分句条件义务](条文补录601.lean#L53) · [第 22 条 · 日数余量](条文补录001.lean#L98) · [第 23 条 · 分句条件义务](条文补录601.lean#L66) · [第 25 条 · 条件或办理时点对应的完整前件与应办分支](条文补录17401.lean#L11) · [第 27 条 · 立即办理](条文补录1201.lean#L78) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 29 条 · 可选组织及规划](条文补录3101.lean#L152) · [第 30 条 · 事项及完整规范内容核对·履行义务](条文补录15201.lean#L11) · [第 31 条 · 条件义务](条文补录401.lean#L132) · [第 32 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 33 条 · 主体许可行为](条文补录901.lean#L77) · [第 34 条 · 可选组织及规划](条文补录3101.lean#L166) · [第 35 条 · 条件义务](条文补录401.lean#L145) · [第 36 条 · 处罚转致核对](条文补录3301.lean#L12) · [第 37 条 · 明列前提下的责令事项及前提核对](条文补录17101.lean#L11) · [第 38 条 · 罚款上限](条文补录101.lean#L203) · [第 39 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 40 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L29) · [第 41 条 · 罚款上限](条文补录101.lean#L214) · [第 42 条 · 责令事项及前提核对](条文补录14401.lean#L47) · [第 43 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L10) · [第 44 条 · 可选行为逐份记录核对](条文补录9101.lean#L84) · [第 45 条 · 施行日](条文补录14402.lean#L28) |
 | [拉萨市制定地方性法规条例](原文/拉萨市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197a0f4bb2d61c7) | 71 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 逐项要求的履行记录](条文补录12801.lean#L80) · [第 5 条 · 并列四项任务](条文补录1101.lean#L208) · [第 6 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 7 条 · 列举情形之一](条文补录301.lean#L68) · [第 8 条 · 组织实施主体](条文补录2201.lean#L142) · [第 9 条 · 并列主体许可核对](条文补录5401.lean#L11) · [第 10 条 · 明确要求的前件与履行记录](条文补录17201.lean#L30) · [第 11 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 12 条 · 条件义务](条文补录401.lean#L158) · [第 13 条 · 衔接关系核对](条文补录2701.lean#L25) · [第 14 条 · 可选办理依据核对](条文补录6301.lean#L10) · [第 15 条 · 加强工作](条文补录1701.lean#L51) · [第 16 条 · 行动时效性核对](条文补录2501.lean#L78) · [第 17 条 · 并列行为核对](条文补录2301.lean#L82) · [第 18 条 · 事项及完整规范内容核对·履行义务](条文补录15201.lean#L29) · [第 19 条 · 完整前件与应办分支](条文补录13201.lean#L11) · [第 20 条 · 事前履责分支核对](条文补录3701.lean#L68) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 23 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 24 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 25 条 · 派员职责核对](条文补录2801.lean#L91) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 28 条 · 可选议事与提交程序](条文补录3101.lean#L180) · [第 29 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L194) · [第 31 条 · 过半数](条文补录101.lean#L226) · [第 32 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 33 条 · 条件义务](条文补录401.lean#L171) · [第 34 条 · 日数提前量核对](条文补录3201.lean#L54) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 36 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 37 条 · 可选议事与提交程序](条文补录3101.lean#L208) · [第 38 条 · 派员职责核对](条文补录2801.lean#L104) · [第 39 条 · 条件义务](条文补录401.lean#L184) · [第 40 条 · 过半数](条文补录101.lean#L239) · [第 41 条 · 数量下限](条文补录101.lean#L253) · [第 42 条 · 会议议程入口核对](条文补录5101.lean#L82) · [第 43 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 44 条 · 报告报送要求](条文补录2401.lean#L37) · [第 45 条 · 指定事件之前的办理记录](条文补录13601.lean#L26) · [第 46 条 · 议程及表决前阶段核对](条文补录5101.lean#L96) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 48 条 · 过半数](条文补录101.lean#L264) · [第 49 条 · 可选决策程序](条文补录3101.lean#L222) · [第 50 条 · 可选办理方式](条文补录3101.lean#L236) · [第 51 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 52 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 53 条 · 可选程序对象核对](条文补录2901.lean#L68) · [第 54 条 · 决定审批主体](条文补录2201.lean#L155) · [第 55 条 · 交付表决与表决记录](条文补录11601.lean#L64) · [第 56 条 · 过半数](条文补录101.lean#L277) · [第 57 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 58 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 59 条 · 公告发布主体](条文补录2201.lean#L168) · [第 60 条 · 期限余量](数值规则.lean#L41) · [第 61 条 · 对字限定与同案行为核对](条文补录8101.lean#L86) · [第 62 条 · 日数余量](条文补录001.lean#L115) · [第 63 条 · 条件义务](条文补录401.lean#L197) · [第 64 条 · 报告报送要求](条文补录2401.lean#L50) · [第 65 条 · 义务](行为规范001.lean#L135) · [第 66 条 · 加强工作](条文补录1701.lean#L64) · [第 67 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 68 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 69 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 70 条 · 报告报送要求](条文补录2401.lean#L63) · [第 71 条 · 施行日](条文补录14201.lean#L82) |
 | [拉萨市南北山绿化管理条例](原文/拉萨市南北山绿化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181669d2401816a967b3d1717) | 22 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 5 条 · 分项义务](条文补录301.lean#L87) · [第 6 条 · 表彰适用对象核对](条文补录4801.lean#L27) · [第 7 条 · 义务](行为规范001.lean#L142) · [第 8 条 · 分项义务](条文补录301.lean#L109) · [第 9 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 11 条 · 办理管理主体](条文补录2201.lean#L181) · [第 12 条 · 并列义务](条文补录401.lean#L210) · [第 13 条 · 禁止行为](条文补录001.lean#L129) · [第 14 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 16 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 17 条 · 责令事项核对](条文补录2601.lean#L54) · [第 18 条 · 罚款区间](数值规则.lean#L56) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 21 条 · 法律法规转致](条文补录1001.lean#L39) · [第 22 条 · 施行日](条文补录14201.lean#L96) |
 | [拉萨市古村落保护条例](原文/拉萨市古村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810172019c85522d1a) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 全部条件](条文补录001.lean#L149) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 5 条 · 义务](行为规范001.lean#L149) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 8 条 · 清单职责适用](条文补录2001.lean#L27) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 10 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L42) · [第 11 条 · 分项义务](条文补录301.lean#L129) · [第 12 条 · 义务](行为规范001.lean#L153) · [第 13 条 · 清单义务适用](条文补录2001.lean#L41) · [第 14 条 · 期限余量](数值规则.lean#L69) · [第 15 条 · 规划方案核对](条文补录1401.lean#L39) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 18 条 · 义务](行为规范001.lean#L157) · [第 19 条 · 前件合读与选择办理](条文补录15301.lean#L83) · [第 20 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 21 条 · 义务](行为规范001.lean#L161) · [第 22 条 · 可选行为记录](条文补录9901.lean#L145) · [第 23 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 24 条 · 义务](行为规范001.lean#L165) · [第 25 条 · 鼓励事项](条文补录1501.lean#L54) · [第 26 条 · 加强工作](条文补录1701.lean#L77) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 28 条 · 同版引条前件](条文补录10201.lean#L12) · [第 29 条 · 责令事项核对](条文补录2601.lean#L68) · [第 30 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 31 条 · 已有规定转致核对](条文补录3301.lean#L40) · [第 32 条 · 义务](行为规范001.lean#L169) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 34 条 · 施行日](条文补录14201.lean#L113) |
@@ -1207,9 +1748,7 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [拉萨市城市管理条例](原文/拉萨市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d869d6986021b) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 6 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 并列四项任务](条文补录1101.lean#L247) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 9 条 · 分句条件义务](条文补录601.lean#L144) · [第 10 条 · 并列三项任务](条文补录1101.lean#L260) · [第 11 条 · 阶段义务](条文补录501.lean#L132) · [第 12 条 · 分句条件义务](条文补录601.lean#L157) · [第 13 条 · 义务](行为规范001.lean#L238) · [第 14 条 · 周期办理](条文补录1201.lean#L104) · [第 15 条 · 分句条件义务](条文补录601.lean#L170) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 18 条 · 普遍禁止](条文补录701.lean#L66) · [第 19 条 · 禁止分支的明文例外](条文补录11501.lean#L12) · [第 20 条 · 普遍禁止](条文补录701.lean#L79) · [第 21 条 · 并列三项任务](条文补录1101.lean#L273) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 23 条 · 并列两项任务](条文补录1101.lean#L286) · [第 24 条 · 分项义务](条文补录301.lean#L210) · [第 25 条 · 义务](行为规范001.lean#L242) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 28 条 · 规定要求核对](条文补录1401.lean#L104) · [第 29 条 · 条件义务](条文补录401.lean#L405) · [第 30 条 · 并列义务](条文补录401.lean#L418) · [第 31 条 · 义务](行为规范001.lean#L246) · [第 32 条 · 禁止行为](条文补录001.lean#L482) · [第 33 条 · 清单许可适用](条文补录2001.lean#L69) · [第 34 条 · 工作日数余量](条文补录001.lean#L500) · [第 35 条 · 工作日数余量](条文补录001.lean#L513) · [第 36 条 · 罚款区间](条文补录001.lean#L527) · [第 37 条 · 罚款区间](条文补录001.lean#L540) · [第 38 条 · 履职行为处分核对](条文补录3401.lean#L68) · [第 39 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 40 条 · 分工和明示地域核对](条文补录6801.lean#L70) · [41](施行日期.lean#L1) |
 | [拉萨市实施《中华人民共和国集会游行示威法》办法](原文/拉萨市实施《中华人民共和国集会游行示威法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017201bee76d2e7e) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 义务](行为规范001.lean#L253) · [第 4 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 6 条 · 义务接收对象核对](条文补录2901.lean#L82) · [第 7 条 · 主语或事项与履行记录](条文补录14801.lean#L12) · [第 8 条 · 同案两步履行核对](条文补录6001.lean#L70) · [第 9 条 · 条件义务](条文补录401.lean#L431) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 11 条 · 可选决策程序](条文补录3101.lean#L250) · [第 12 条 · 任一情形](条文补录001.lean#L553) · [第 13 条 · 期限余量](数值规则.lean#L97) · [第 14 条 · 条件许可行为](条文补录901.lean#L103) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 16 条 · 禁止](行为规范001.lean#L257) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 18 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 19 条 · 同一事项的主体范围与禁止行为](条文补录23501.lean#L11) · [第 21 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 22 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [第 23 条 · 列举情形之一](条文补录301.lean#L231) · [第 24 条 · 条件或办理时点对应的完整前件与应办分支](条文补录17401.lean#L45) · [第 25 条 · 明示同意或批准门槛核对](条文补录6901.lean#L10) · [第 26 条 · 办理管理主体](条文补录2201.lean#L233) · [第 27 条 · 经准许或通过后的事项时序](条文补录14202.lean#L12) |
 | [拉萨市建筑垃圾管理条例](原文/拉萨市建筑垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192b7766fef31ad) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L253) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14802.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 层级履行核对](条文补录4701.lean#L103) · [第 8 条 · 同案两步履行核对](条文补录6001.lean#L115) · [第 9 条 · 主体权利行使](条文补录901.lean#L116) · [第 10 条 · 鼓励事项](条文补录1501.lean#L68) · [第 11 条 · 普遍禁止](条文补录701.lean#L105) · [第 12 条 · 义务](行为规范001.lean#L287) · [第 13 条 · 义务](行为规范001.lean#L291) · [第 14 条 · 明示途径核对](条文补录2701.lean#L38) · [第 15 条 · 期限余量](数值规则.lean#L123) · [第 16 条 · 按项核对办理要求](条文补录9301.lean#L80) · [第 17 条 · 分句条件义务](条文补录601.lean#L222) · [第 18 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 19 条 · 条件义务](条文补录401.lean#L496) · [第 20 条 · 标准规范核对](条文补录1401.lean#L143) · [第 21 条 · 义务](行为规范001.lean#L295) · [第 22 条 · 日数余量](条文补录001.lean#L808) · [第 23 条 · 分项义务](条文补录301.lean#L269) · [第 24 条 · 提前量](条文补录101.lean#L403) · [第 25 条 · 会同办理](条文补录1201.lean#L143) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 27 条 · 会同办理](条文补录1201.lean#L156) · [第 28 条 · 罚款区间](条文补录001.lean#L823) · [第 29 条 · 罚款区间](条文补录001.lean#L836) · [第 30 条 · 罚款区间](条文补录001.lean#L849) · [第 31 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 32 条 · 处理依据转引核对](条文补录13701.lean#L101) · [第 33 条 · 分工和明示地域核对](条文补录6801.lean#L85) · [第 34 条 · 施行日](条文补录001.lean#L862) |
-| [拉萨市文明行为促进条例](原文/拉萨市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b1ec8017ee2d3a8527507) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 4 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 5 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 义务](行为规范001.lean#L33) · [第 7 条 · 办理程度核对](条文补录2501.lean#L156) · [第 8 条 · 义务](行为规范001.lean#L37) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 11 条 · 分项义务](条文补录301.lean#L290) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 15 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 16 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L97) · [第 17 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L114) · [第 20 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 22 条 · 义务](行为规范001.lean#L41) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 24 条 · 义务](行为规范001.lean#L45) · [第 26 条 · 义务](行为规范001.lean#L49) · [第 27 条 · 阶段义务](条文补录501.lean#L158) · [第 28 条 · 义务](行为规范001.lean#L53) · [第 29 条 · 加强工作](条文补录1701.lean#L116) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 33 条 · 处理依据转引核对](条文补录14401.lean#L65) · [第 34 条 · 条件或办理时点对应的完整前件与排除分支](条文补录17401.lean#L62) · [第 35 条 · 责令改正事项核对](条文补录8901.lean#L11) · [第 36 条 · 施行日](条文补录14402.lean#L45) |
 | [拉萨市村庄规划建设管理条例](原文/拉萨市村庄规划建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017201a887112dc3) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L39) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 7 条 · 逐项履行核对](条文补录4301.lean#L108) · [第 8 条 · 规划方案核对](条文补录1401.lean#L208) · [第 9 条 · 明确事项核对](条文补录3001.lean#L51) · [第 10 条 · 工作日数余量](条文补录001.lean#L989) · [第 11 条 · 各级职责](条文补录701.lean#L131) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 13 条 · 无偿办理](条文补录1201.lean#L169) · [第 14 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 16 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 17 条 · 连续编号分项核对·择一事由的触发](条文补录15401.lean#L131) · [第 18 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L522) · [第 20 条 · 期限余量](数值规则.lean#L173) · [第 21 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 22 条 · 条件许可行为](条文补录901.lean#L129) · [第 23 条 · 必经手续要求](条文补录3501.lean#L55) · [第 24 条 · 条件义务](条文补录401.lean#L535) · [第 25 条 · 条件义务](条文补录401.lean#L548) · [第 26 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 27 条 · 义务](行为规范001.lean#L331) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 29 条 · 办理程度核对](条文补录2501.lean#L169) · [第 30 条 · 办理程度核对](条文补录2501.lean#L182) · [第 31 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 32 条 · 清单职责适用](条文补录2001.lean#L125) · [第 33 条 · 义务](行为规范001.lean#L335) · [第 34 条 · 义务](行为规范001.lean#L339) · [第 35 条 · 义务](行为规范001.lean#L343) · [第 36 条 · 义务](行为规范001.lean#L347) · [第 37 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 38 条 · 同版引条前件](条文补录10201.lean#L30) · [第 39 条 · 罚款区间](条文补录001.lean#L1004) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 43 条 · 施行日](条文补录14201.lean#L186) |
-| [拉萨市水利工程管理条例](原文/拉萨市水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301977c118dc35cb5) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L96) · [第 4 条 · 直接负责事项](条文补录801.lean#L206) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L45) · [第 6 条 · 义务](行为规范001.lean#L354) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 8 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L72) · [第 9 条 · 制定编制主体](条文补录2201.lean#L259) · [第 11 条 · 数量下限](条文补录101.lean#L435) · [第 12 条 · 数量下限](条文补录101.lean#L450) · [第 13 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 14 条 · 办理管理主体](条文补录2201.lean#L272) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 16 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L9) · [第 17 条 · 职责分配中的具体承办事项](条文补录21501.lean#L9) · [第 18 条 · 分句条件义务](条文补录601.lean#L235) · [第 19 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L110) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 22 条 · 阶段禁止](条文补录501.lean#L171) · [第 23 条 · 组织实施主体](条文补录2201.lean#L285) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 25 条 · 禁止行为](条文补录001.lean#L1048) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L264) · [第 27 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 30 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 31 条 · 罚款区间](数值规则.lean#L187) · [第 33 条 · 同版引款前件](条文补录10201.lean#L48) · [第 34 条 · 条件权利行使](条文补录901.lean#L142) · [第 35 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 39 条 · 施行日](条文补录14201.lean#L200) |
 | [拉萨市水资源条例](原文/拉萨市水资源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f1276019657baeac76cf0) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L347) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 4 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 5 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 6 条 · 直接负责事项](条文补录801.lean#L221) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 8 条 · 并列主体义务核对](条文补录5401.lean#L53) · [第 9 条 · 行动优先性核对](条文补录2501.lean#L195) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 11 条 · 义务](行为规范001.lean#L361) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 13 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L208) · [第 15 条 · 明示途径核对](条文补录2701.lean#L64) · [第 16 条 · 明示途径核对](条文补录2701.lean#L77) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L182) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 19 条 · 义务](行为规范001.lean#L365) · [第 20 条 · 条件义务](条文补录401.lean#L561) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 22 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L121) · [第 24 条 · 义务和禁令分句分别核对](条文补录10301.lean#L60) · [第 25 条 · 并列义务](条文补录401.lean#L574) · [第 26 条 · 罚款区间](数值规则.lean#L200) · [第 27 条 · 倍数罚款](条文补录101.lean#L465) · [第 28 条 · 罚款区间](条文补录001.lean#L1069) · [第 29 条 · 罚款区间](条文补录001.lean#L1087) · [第 30 条 · 任一情形](条文补录001.lean#L1102) · [第 31 条 · 履职行为行政处分核对](条文补录3401.lean#L138) · [第 32 条 · 可选行为逐份记录核对](条文补录9101.lean#L174) · [第 33 条 · 施行日](条文补录14201.lean#L214) |
 | [拉萨市海绵城市建设管理条例](原文/拉萨市海绵城市建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192b756bd6e3ee2) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L364) · [第 3 条 · 原则适用核对](条文补录3801.lean#L110) · [第 4 条 · 并列两项任务](条文补录1101.lean#L338) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L130) · [第 6 条 · 并列两项任务](条文补录1101.lean#L351) · [第 7 条 · 规划方案核对](条文补录1401.lean#L221) · [第 8 条 · 衔接关系核对](条文补录2701.lean#L90) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 10 条 · 义务](行为规范001.lean#L372) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 12 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 13 条 · 办理场合与履行记录](条文补录10701.lean#L139) · [第 14 条 · 条件下的两项义务](条文补录601.lean#L261) · [第 15 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 16 条 · 相邻行为分别核对禁止与禁止](条文补录17701.lean#L30) · [第 17 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 19 条 · 会同办理](条文补录1201.lean#L195) · [第 20 条 · 登记备案要求](条文补录2401.lean#L102) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L274) · [第 22 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 23 条 · 分项义务](条文补录301.lean#L381) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 25 条 · 分句条件义务](条文补录601.lean#L287) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 27 条 · 并列两项任务](条文补录1101.lean#L364) · [第 28 条 · 及时办理](条文补录1201.lean#L208) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 30 条 · 依法履行事项核对](条文补录5501.lean#L26) · [第 31 条 · 并列两项任务](条文补录1101.lean#L377) · [第 32 条 · 履职行为处分核对](条文补录3401.lean#L152) · [第 33 条 · 处理依据转引核对](条文补录13701.lean#L155) · [第 34 条 · 分工和明示地域核对](条文补录6801.lean#L145) · [第 35 条 · 施行日](条文补录001.lean#L1119) |
 | [拉萨市物业管理条例](原文/拉萨市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188d322d5018942d0b48d4a21) | 79 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L416) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L390) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 8 条 · 规定要求核对](条文补录1401.lean#L247) · [第 9 条 · 阶段义务](条文补录501.lean#L184) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 11 条 · 办理场合下的义务记录](条文补录12301.lean#L13) · [第 12 条 · 配合职责核对](条文补录2801.lean#L169) · [第 13 条 · 标准规范核对](条文补录1401.lean#L260) · [第 14 条 · 条内完整释义与用语一致性](条文补录19401.lean#L30) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L148) · [第 16 条 · 清单义务适用](条文补录2001.lean#L139) · [第 17 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 18 条 · 条件许可行为](条文补录901.lean#L155) · [第 19 条 · 日数余量](条文补录001.lean#L1145) · [第 20 条 · 日数余量](条文补录001.lean#L1158) · [第 21 条 · 分项义务](条文补录301.lean#L432) · [第 22 条 · 分项义务](条文补录301.lean#L454) · [第 23 条 · 日数余量](条文补录001.lean#L1172) · [第 24 条 · 可选议事与提交程序](条文补录3101.lean#L278) · [第 25 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 26 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L165) · [第 27 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L182) · [第 28 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 29 条 · 日数余量](条文补录001.lean#L1189) · [第 30 条 · 义务限定核对·行为方式](条文补录10001.lean#L54) · [第 31 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 32 条 · 日数余量](条文补录001.lean#L1203) · [第 33 条 · 分项义务](条文补录301.lean#L477) · [第 34 条 · 清单义务适用](条文补录2001.lean#L153) · [第 35 条 · 期限余量](数值规则.lean#L213) · [第 36 条 · 日数余量](条文补录001.lean#L1218) · [第 37 条 · 日数余量](条文补录001.lean#L1236) · [第 38 条 · 按项核对可选方式](条文补录9301.lean#L165) · [第 39 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L79) · [第 40 条 · 明示途径核对](条文补录2701.lean#L116) · [第 41 条 · 阶段义务](条文补录501.lean#L197) · [第 42 条 · 前件和对应事项之事实前提](条文补录19501.lean#L62) · [第 43 条 · 日数余量](条文补录001.lean#L1250) · [第 44 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 45 条 · 条件义务](条文补录401.lean#L587) · [第 46 条 · 列举前两项分别核对](条文补录6101.lean#L62) · [第 47 条 · 办理管理主体](条文补录2201.lean#L298) · [第 49 条 · 并列义务](条文补录401.lean#L600) · [第 50 条 · 日数余量](条文补录001.lean#L1269) · [第 51 条 · 会同机构与办理环节](条文补录7501.lean#L41) · [第 52 条 · 提前量](条文补录101.lean#L479) · [第 53 条 · 清单义务适用](条文补录2001.lean#L167) · [第 54 条 · 及时办理](条文补录1201.lean#L221) · [第 55 条 · 原则适用核对](条文补录3801.lean#L124) · [第 56 条 · 日数余量](条文补录001.lean#L1284) · [第 57 条 · 义务](行为规范001.lean#L394) · [第 58 条 · 分项禁止](条文补录301.lean#L502) · [第 59 条 · 分句条件义务](条文补录601.lean#L300) · [第 60 条 · 条件下的两项义务](条文补录601.lean#L313) · [第 61 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L48) · [第 62 条 · 阶段义务](条文补录501.lean#L210) · [第 63 条 · 条件义务](条文补录401.lean#L613) · [第 64 条 · 条件许可行为](条文补录901.lean#L168) · [第 65 条 · 义务](行为规范001.lean#L398) · [第 66 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 67 条 · 普遍禁止](条文补录701.lean#L157) · [第 68 条 · 主体许可行为](条文补录901.lean#L181) · [第 69 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 70 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 71 条 · 罚款区间](条文补录001.lean#L1298) · [第 72 条 · 罚款区间](条文补录001.lean#L1311) · [第 73 条 · 责令改正事项核对](条文补录8901.lean#L26) · [第 74 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 75 条 · 处理依据转引核对](条文补录13701.lean#L191) · [第 76 条 · 分工和明示地域核对](条文补录6801.lean#L175) · [第 77 条 · 制定编制主体](条文补录2201.lean#L311) · [第 78 条 · 前件和对应事项之事后办理](条文补录19501.lean#L80) · [第 79 条 · 施行日](条文补录001.lean#L1324) |

@@ -65,6 +65,54 @@ def cite_select(text):
         z=cite_parse(q)
         if z:return [z[0],q,list(map(len,z[2:]))]
 
+BASIS_DUTY={'依从':'明示依据与义务适用事项','符合':'明确适用的标准或规范','遵守':'明示的遵守事项与依据'}
+BASIS_KINDS=set(BASIS_DUTY.values())
+KINDS.update(BASIS_KINDS)
+BASIS_INTRO='''import LocalLaw.LocalReferrals
+
+/- 只针对本地规定援引的依据，外部逐项确认版本、适用范围、行为与依据对应及遵循记录。
+引文可能止于“规定”“标准”等，后一部分的具体行为须从本条核实。共同条件、例外、援引文件内容与效力另核。
+有多份依据时按原文整体确认，不把提供其中一项视为全部。结果只反映材料是否齐全。 -/
+namespace LocalLaw.Supplement
+open LocalLaw.LocalReferrals
+
+'''
+BASIS_OP=re.compile(r'^(?P<head>[^：；;]{2,117}?)(?P<modal>应当|必须)(?P<require>严格|依法|同时|分别)?(?P<verb>按照|依照|遵照|遵守|执行|符合|根据)(?P<body>.+)$')
+BASIS_TERM=re.compile(r'([^；，,。：;]{0,82}?(?:本办法|本条例|本规定|本规则|本章|本法|本实施办法|《[^》]{2,55}》|(?:法律、)?(?:行政)?法规|法律法规|技术规范|行业规范|国家规范|有关规范|管理规范|规章|标准|各自(?:的)?职责|职责分工|有关要求|法定程序|有关程序|程序规定|规定))(?:的(?:相关|有关)?(?:规定|程序|要求|期限|时限|标准|条件|权限|职责|范围|程序和期限|权限和程序|规定和标准))?')
+def basis_safe(q):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    from scoped_acts import balanced
+    if not balanced(q) or any(p.search(q) for p in (SKIP,FILTER,EXTRA)):return False
+    return not re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff{}\[\]]|反恐|武装|排爆|反间谍|安防技术|核事故|爆炸|武器|战斗|侦察|秘密|警报|防空|武警|实战|枪|应急操作|防护装备|生化|作战|战时|生物技术|射击|病原|遗传|生物安全|微生物|动物病|病毒|防疫|传染病|检疫|毒品|病虫害|疫情|致病|临床用|繁育|剂量|菌|基因|疫病|免疫|消毒|疫苗|病毒|人体|病媒|危险化学|药物|取样|毒剂|使用方法|用药|试剂|配制|制备|种质|病害|样本|标本|检测方法|污染物处理|入侵|网络攻防|生物制剂|病死|组织培养|监控设备|侦查|技术防范|攻击|泄露|放射性|防盗|安全检查技术|核材料|隔离治疗|操作规程|采供血|献血者|采集血|血液|输血|试验室|涉密|试验操作|病理|安全防范设施|抢救措施|技防|特种设备作业|药品使用|危险品运输|控制技术|武术|雷管|警械|军事',q)
+def basis_parse(q):
+    m=BASIS_OP.fullmatch(q)
+    if not m or not basis_safe(q):return
+    who=m['head'];rule=m['modal']+(m['require'] or '')+m['verb'];body=m['body']
+    if re.search('不应|无需|另有|规定应当|依法应当|应当.*应当|必须.*必须|未依法|免于|责任的|除外|除.*外|，但|无须|所称|是指|是否|不予|不再|下列|之一|属于|违反|未按|原则上|一般|规定的其他|不得|不必|或者可以|拒绝|不履行|，应当.*的，|构成犯罪|不适用|不符合|处罚|责令|情形之一|视为|关于.*的规定|尚未|前款所指|不能|没有|另行规定|以下条件|明知|应当承担的|应当具备的|明令|擅自|违法|前款规定的|申请.*不予|本应|前款.*的除外',q):return
+    if re.search('^(?:为使|为了|凡是|设立.*制度的|其他|法律规定|监督|加强|具体|本条例所称|未|有下列|任何.*违反)|(?:不|有|和|或|未|与|需要|要求|按照|达到|在|建议|可|等其他|应|法律规定|内容|依据|无|属|属于|规定|其他|以及|明确|提出|受|除|非|对|所有|承担|、|向|及|否|给予|认为|包括|依法|不予|前述|确定|将|是否|使|是|其他依法|负责实施)$',who):return
+    if re.search('^(?:下列|的|或|采用|本条规定的其他|有关法律.*的除外)|[、及和与或]$|未按|的情形|之一的|^规定$|^有关$|^要求$|^[，、]|[《]$|^(?:省|本省|国家|自治区)要求$|以上的|依法.*的，|不符合|如下|[：；]|应当|必须',body):return
+    v=BASIS_TERM.match(body)
+    if not v:return
+    ref=v[0]
+    if len(ref)<3 or not basis_safe(ref) or not basis_safe(who):return
+    if not re.search('《|相关|国家|省|国务院|本市|本区|本条例|本办法|本规定|本实施办法|有关|法律|法规|规章|行政|技术|法定|各自|职责分工|管理|行业|本章|本规则|标准|地方|自治区|本地区|市级|法》|人民政府|本级|设区|本县',ref):return
+    if re.search('^.*?(?:执行|报请|应当|有权|主管部门的职责|提供|遵守|严格按照|采取|按照|经批准|依照|遵循|根据|履行|建立|履行.*义务|提出|符合|等其他)|[、和与及或的]$|^(?:符合|应|制定|适用|可以)|的其他|未履行|以上人民政府.*工作职责',ref):return
+    which='遵守' if m['verb']=='遵守' else '符合' if m['verb']=='符合' else '依从'
+    return BASIS_DUTY[which],'direct',who,rule,ref,rule
+def basis_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for s in re.split('[。；;]',x):
+        m=BASIS_OP.fullmatch(s)
+        if not m:continue
+        b=BASIS_TERM.match(m['body'])
+        if not b:continue
+        tail=m['body'][b.end():]
+        if re.match('^(?:第|配套|中规定|、|或|以及|和|与|及|另|所指|的(?:除外|其他|有关规定|要求的|规定的|有关条件)|其他|，但|，除|，否则|，尚|，或者|，有下列|，未按|，如|，经批准|，有权|，可不|，依法免)',tail) or re.search('的除外|另有规定|另行规定|例外|，但|未遵守|违反规定|[^，]的，.*处罚|之一的|的情形|申请的材料|条件之一|规定的其他|下列情形|应当.*的行为|规定的其他|的其他要求',s):continue
+        q=m[0][:m.start('body')]+b[0]
+        if x.count(q)!=1:continue
+        z=basis_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
 INTRO='''import LocalLaw.LocalReferrals
 
 /- 只核对本地转引事项的办理记录。事项的条件、主体、例外和程序均应按原文另核。
@@ -76,8 +124,10 @@ open LocalLaw.LocalReferrals
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,who,link,basis,act=cite_parse(quote) if kind in CITE_KINDS else parse(quote)
-    assert typ==kind and quote[:-1] in (who+link+basis+act,who+link+basis+'，'+act)
+    typ,mode,who,link,basis,act=basis_parse(quote) if kind in BASIS_KINDS else cite_parse(quote) if kind in CITE_KINDS else parse(quote)
+    assert typ==kind
+    if kind in BASIS_KINDS:assert quote==who+link+basis
+    else:assert quote[:-1] in (who+link+basis+act,who+link+basis+'，'+act)
     g=str(mode!='gap').lower()
     a=str(mode!='reference').lower()
     return f'''def check_{tag} : Rule :=

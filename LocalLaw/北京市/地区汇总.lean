@@ -310,6 +310,10 @@ import LocalLaw.«北京市».«本级».«条文补录23901»
 import LocalLaw.«北京市».«本级».«条文补录24001»
 import LocalLaw.«北京市».«本级».«条文补录2401»
 import LocalLaw.«北京市».«本级».«条文补录2501»
+import LocalLaw.«北京市».«本级».«条文补录25101»
+import LocalLaw.«北京市».«本级».«条文补录25301»
+import LocalLaw.«北京市».«本级».«条文补录25401»
+import LocalLaw.«北京市».«本级».«条文补录25501»
 import LocalLaw.«北京市».«本级».«条文补录2601»
 import LocalLaw.«北京市».«本级».«条文补录2701»
 import LocalLaw.«北京市».«本级».«条文补录2801»

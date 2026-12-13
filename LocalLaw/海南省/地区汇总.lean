@@ -1,4 +1,5 @@
 import LocalLaw.«海南省».«三亚市».«三亚市中小学校幼儿园规划建设条例»
+import LocalLaw.«海南省».«三亚市».«三亚市乡村民宿促进和管理条例»
 import LocalLaw.«海南省».«三亚市».«三亚市公园条例»
 import LocalLaw.«海南省».«三亚市».«三亚市制定地方性法规条例»
 import LocalLaw.«海南省».«三亚市».«三亚市历史文化名镇名村保护条例»
@@ -400,6 +401,9 @@ import LocalLaw.«海南省».«本级».«条文补录24001»
 import LocalLaw.«海南省».«本级».«条文补录2401»
 import LocalLaw.«海南省».«本级».«条文补录24101»
 import LocalLaw.«海南省».«本级».«条文补录2501»
+import LocalLaw.«海南省».«本级».«条文补录25101»
+import LocalLaw.«海南省».«本级».«条文补录25301»
+import LocalLaw.«海南省».«本级».«条文补录25501»
 import LocalLaw.«海南省».«本级».«条文补录2601»
 import LocalLaw.«海南省».«本级».«条文补录2701»
 import LocalLaw.«海南省».«本级».«条文补录2801»
@@ -596,6 +600,7 @@ import LocalLaw.«海南省».«海口市».«条文补录23301»
 import LocalLaw.«海南省».«海口市».«条文补录23501»
 import LocalLaw.«海南省».«海口市».«条文补录2401»
 import LocalLaw.«海南省».«海口市».«条文补录2501»
+import LocalLaw.«海南省».«海口市».«条文补录25501»
 import LocalLaw.«海南省».«海口市».«条文补录2601»
 import LocalLaw.«海南省».«海口市».«条文补录2701»
 import LocalLaw.«海南省».«海口市».«条文补录2801»
@@ -672,14 +677,18 @@ import LocalLaw.«海南省».«海口市».«海口市人民代表大会常务�
 import LocalLaw.«海南省».«海口市».«海口市人民代表大会议事规则»
 import LocalLaw.«海南省».«海口市».«海口市公园条例»
 import LocalLaw.«海南省».«海口市».«海口市养犬管理条例»
+import LocalLaw.«海南省».«海口市».«海口市噪声污染防治办法»
 import LocalLaw.«海南省».«海口市».«海口市城市供水排水节约用水管理条例»
 import LocalLaw.«海南省».«海口市».«海口市城市环境卫生管理办法»
 import LocalLaw.«海南省».«海口市».«海口市城市管理综合行政执法条例»
+import LocalLaw.«海南省».«海口市».«海口市城市绿线管理办法»
 import LocalLaw.«海南省».«海口市».«海口市房屋安全管理条例»
+import LocalLaw.«海南省».«海口市».«海口市智慧城市促进条例»
 import LocalLaw.«海南省».«海口市».«海口市民办教育促进和管理办法»
 import LocalLaw.«海南省».«海口市».«海口市湾长制规定»
 import LocalLaw.«海南省».«海口市».«海口市湿地保护若干规定»
 import LocalLaw.«海南省».«海口市».«海口市烟花爆竹管理若干规定»
 import LocalLaw.«海南省».«海口市».«海口市病媒生物预防控制管理办法»
 import LocalLaw.«海南省».«海口市».«海口市非物质文化遗产保护规定»
+import LocalLaw.«海南省».«海口市».«海口市革命历史文化保护传承条例»
 import LocalLaw.«海南省».«海口市».«行为规范001»

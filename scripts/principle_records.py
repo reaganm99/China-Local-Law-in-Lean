@@ -61,6 +61,37 @@ def select(text):
         if r and x.count(q)==1:
             typ,mode,lead,op,items,end,rest=r
             return [typ,q,[len(lead),len(op),len(items),*map(len,items),len(end),len(rest)]]
+PUBLIC_PRINCIPLES={'plain':'明示工作方针与并列要求','link':'明示工作方针与协调关系','first':'明示工作方针与排序关系','series':'陈述事项逐项核实'}
+PUBLIC_PRINCIPLE_KINDS=set(PUBLIC_PRINCIPLES.values())
+KINDS.update(PUBLIC_PRINCIPLE_KINDS)
+def principle_clause(q):
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,EXTRA,FILTER
+    if any(r.search(q) for r in (SKIP,EXTRA,FILTER)) or re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff{}\[\]]|驯养繁殖|人工养殖|国家标准|行业标准|进货查验等|谁经营、谁负责|谁主管、谁负责|繁殖|侦查|反恐|武装|枪|军|暴力|警报|防空|武器|防爆|攻击|物防|技术防范|战备|爆破|病原|微生物|生物技术|生物安全|毒品|毒株|疫苗|细菌|传染|操作技术|实验|样本|防疫|涉密|射击|配制|分离培养|疫病|网络安全|侦测|灭活|病媒|调查技术|消毒|培育|遗传|应急救援技术|检测方法|治疗技术|基因|抗菌|物种|剂量|化学品|外来生物|医疗技术|生物制品|生物防治|应当.*应当|是否|未能|未按|不按|不得|有权|可以|应否|但|除外|另有|违反|不履行|拒绝|不应|按照前|禁止|或者|例外|所称|未坚持|不坚持|不再|视为|下列|是指|也就是说|不能|未依|行为的|之一|（一）|经.*批准|不适用|不予|涉及.*规定的|依法追究|不符合|需经|不属于|有下列|鼓励|程序的|原则上|一般|方可|是否',q):return
+    m=re.fullmatch(r'([^；：]{0,117}?)(坚持|遵循|遵守|实行|贯彻落实|贯彻|遵照|本着|执行|落实|采取|实施|按照|建立|健全)([^，：；。]{5,150}?)(的(?:基本|工作|总体|重要)?(?:原则|方针|要求|准则|机制|格局|制度|体系|体制|模式|工作方式))([，,].*)?[。；;]',q)
+    if not m:return
+    before,op,core,end,tail=m.groups('')
+    if not balanced(before) or re.search('不$|未$|认为|没有|无须|不必|[^，]可$|^根据.*的|有义务的|^为了|^为.*的，|应当遵循|遵循|条件下|以外，|尚未|责令|追究|按照.*规定的|国务院规定|与其|以其|不要求|是由|导致|除.*外|未执行|主体是|表现为|没有|不是|不宜|属于|承担|本条例规定|提出|有下列|申请|的规定$|或者|列入',before):return
+    if re.search('^(?:、|的|，)|.*[以及与或和、]$|按照|坚持|实行|以.*为|法律|法规|相关规定|依据|根据|依照|前款|应当|必须|或者|可以|建设项目|有下列|主要是|下列|[0-9：，；《》“”()（）]|无效|贯彻|负责的|有关的|依据|以下|决定|有下列|处理的|有关事项|对此|不得',core):return
+    if re.search('，(?:但|如|否则|必要时|根据需要|遇有|除|不|视情况|是否|另行)',tail):return
+    items=core.split('、')
+    if not 2<=len(items)<=14 or len(set(items))!=len(items):return
+    if any(not 2<=len(s)<=30 or not balanced(s) or re.search('^[与及和或、]|[和或与及的]$',s) for s in items):return
+    joined=bool(re.search('相结合|相统一|协调发展|相适应|相衔接|协同推进|密切配合|相促进|相融合|相协调|相配合|相辅相成|有机结合|并重|并行|并举|统筹推进|紧密结合|互相配合|同步推进|结合$',core))
+    ordered=bool(re.search('先.{1,14}后|先行后|先.*再|后.*先',core))
+    if joined and ordered:return
+    mode='link' if joined else 'first' if ordered else 'plain' if end.endswith(('原则','方针','要求','准则')) else 'series'
+    return PUBLIC_PRINCIPLES[mode],mode,before,op,items,end,tail
+
+def principle_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if '、' not in q or x.count(q)!=1:continue
+        r=principle_clause(q)
+        if r:
+            name,mode,before,op,items,end,tail=r
+            return [name,q,[len(before),len(op),len(items),*map(len,items),len(end),len(tail)]]
+
 INTRO='''import LocalLaw.PrincipleRecords
 
 /- 原文按顿号分组，保留每项内的连词和限定。适用范围、实际语义及例外由外部核实。
@@ -75,7 +106,7 @@ open LocalLaw.Conditional (Fact)
 '''
 
 def render_clause(tag,kind,quote):
-    typ,mode,lead,op,items,end,rest=parse(quote)
+    typ,mode,lead,op,items,end,rest=principle_clause(quote) if kind in PUBLIC_PRINCIPLE_KINDS else parse(quote)
     assert kind==typ
     labels=', '.join('"'+x+'"' for x in items)
     a,b=('wrongRelation','pending') if mode=='link' else ('recorded','recorded')

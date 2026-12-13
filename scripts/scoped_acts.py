@@ -686,6 +686,72 @@ def public_select(text):
         z=public_parse(q)
         if z:return [z[0],q,list(map(len,z[2:]))]
 
+PAIR_HOLDERS={'duty':'组织与个人的义务适用及履行','ban':'组织与个人的行为限制及命中','right':'组织与个人的权利适用及行使','choice':'组织与个人的可选办理与采纳'}
+HOLDERS_KINDS=set(PAIR_HOLDERS.values())
+KINDS.update(HOLDERS_KINDS)
+HOLDERS_INTRO='''import Std
+
+/- 只翻译明示主体的类别、前置限定和该分句列明的行为类别。按原文分别核实其适用前提及例外。
+holder 使用“单位”“组织”“个人”等原文称谓。即使数类主体并列，仍须在同一事件下按各自资格判断。
+事项目的、前款、但书、期限和技术条件由外部核实。行为事实须对应所引分支，节选可能止于规范词。
+none 只表示不按此分支判断。缺少事实时不作输入。未行使权利或未采纳可选措施不表示违反义务。 -/
+namespace LocalLaw.Supplement
+
+'''
+HOLDER_HEAD=re.compile(r'^([^。；：]{0,68}?)(单位|组织)(和|与|或者|或|及|、)个人(，?)(均|都|皆|也|一律|均应予)?(应当|必须|有义务|不得|有权|可以)(?!利|属|人|无须|不再|的|不予|已)')
+def holder_parse(q):
+    from consequence_checks import SKIP,EXTRA,FILTER
+    from scoped_acts import balanced
+    from office_remits import role_excerpt
+    if not q or any(p.search(q) for p in (SKIP,EXTRA,FILTER)):return
+    m=HOLDER_HEAD.match(q)
+    if not m:return
+    prefix,org,connector,sep,each,op=m.groups('')
+    if prefix not in ('任何','各','所有','一切','有关','相关','其他','','任何有关','各类'):
+        if not re.search(r'(?:的|有关|相关|任何|，|其他|经营|管理|用水|使用|建设|生产|排污|责任|经营管理|从业|经营者|用地|作业|实施|养护|销售|施工|维护|运输|产权|所有权|经营性)$',prefix):return
+        if re.search('(?:下列|其他.*应|机关、|个人|有权|不得|组织和|单位、|责令|应当|必须|给予|可以|单位和|属于|监督|没有|不予|，由|告知|委托|或者其他|要求|严禁|任何其他|不再|^[一二三四五六七八九十]|^（|^鼓励|^对.*作出|^对.*成绩|^由于|^经.*同意|^经.*许可|对.*贡献|^(?:支持|引导|禁止|帮助|指导|未经|奖励|查处)|^(?:和|与|及|、)|[、及或和与]$)',prefix):return
+    if not balanced(prefix) or role_excerpt(m[0],'')!=m[0]:return
+    body=q[m.end():]
+    if re.search(r'^(?:不|的|由.*的，|履行的|承担的|符合的|提供的|采取的|依法享有的|受到的|知道|，|、|以外)|的除外|要求.*的行为|的情形|依法应当|不得已|，但|，否则|，除.*外|之一的|是否|例外|另有规定|除非|不受.*限制|(?:的|情况|情形|之一)$',body):return
+    if not body and prefix in ('任何','所有','一切',''):return
+    mode='duty' if op in ('应当','必须','有义务') else 'ban' if op=='不得' else 'right' if op=='有权' else 'choice'
+    return PAIR_HOLDERS[mode],mode,prefix,org,m[0],body
+def holder_select(text):
+    from office_remits import role_excerpt
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',body):
+        m=HOLDER_HEAD.match(seg)
+        if not m or len(seg)-m.end()<2 or body.count(m[0])!=1:continue
+        if re.search(r'^(?:依法不|不|无须|其他|已经|以外|提出的|的|，)|(?:的|情形|情况|之一)$',seg[m.end():]):continue
+        q=role_excerpt(seg,m[0])
+        if q.endswith(('不得违反法律、法规规定','不得违反规定')):continue
+        tail=q[len(m[0]):]
+        if re.search('，[^，]{0,36}(?:应当|有义务|有权|须要|必须|不得|可以)',tail):
+            tail=re.split('，(?=[^，]{0,36}(?:应当|有义务|有权|须要|必须|不得|可以))',tail)[0]
+            q=m[0]+tail
+        if q==m[0] and (m[1] in ('其他任何','其他有关','任何有关') or not m[1] or m[1] in ('任何','一切','所有','其他','有关','相关')):continue
+        r=holder_parse(q)
+        if r:return [r[0],q,[len(x) for x in r[2:]]]
+def holder_render(tag,kind,quote):
+    label,mode,pre,org,header,action=holder_parse(quote)
+    assert kind==label and quote==header+action
+    positive,negative={'duty':('已履行该义务','未履行该义务'),'ban':('命中本项禁止行为','未见本项禁止行为'),'choice':('采纳本选项','未采纳本选项'),'right':('行使本项权利','未行使本项权利')}[mode]
+    return f'''-- 主体前提和行为分别按本条完整分句确认。
+def check_{tag} (holder : String) (qualifies sameEvent exempt didAct : Bool) : Option String :=
+  if (holder = "{org}" ∨ holder = "个人") ∧ qualifies = true ∧ sameEvent = true ∧ exempt = false then
+    some (if didAct then "{positive}" else "{negative}")
+  else none
+theorem rule_{tag} (holder : String) (a s x d : Bool) :
+    (check_{tag} holder a s x d).isSome = true ↔
+    (holder = "{org}" ∨ holder = "个人") ∧ a = true ∧ s = true ∧ x = false := by
+  unfold check_{tag}
+  split <;> simp_all
+example : check_{tag} "{org}" true true false true = some "{positive}" := by decide
+example : check_{tag} "个人" true true false false = some "{negative}" := by decide
+example : check_{tag} "不属列明类别" true true false true = none := by decide
+example : check_{tag} "个人" false true false true = none := by decide
+example : check_{tag} "{org}" true true true true = none := by decide'''
+
 INTRO='''import LocalLaw.ScopedActs
 
 /- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
@@ -698,6 +764,7 @@ open LocalLaw.ScopedActs
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in HOLDERS_KINDS:return holder_render(tag,kind,quote)
     suffix=''
     if kind in RELATION_KINDS:return relation_render(tag,kind,quote)
     if kind in PUBLIC_KINDS:

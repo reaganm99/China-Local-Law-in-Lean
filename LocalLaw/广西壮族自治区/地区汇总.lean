@@ -127,9 +127,13 @@ import LocalLaw.«广西壮族自治区».«南宁市».«南宁市市政设施�
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁市昆仑关保护管理条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁市殡葬管理条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁市水库管理条例»
+import LocalLaw.«广西壮族自治区».«南宁市».«南宁市消防条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁市献血条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁市社会急救医疗管理条例»
+import LocalLaw.«广西壮族自治区».«南宁市».«南宁市科技创新促进规定»
+import LocalLaw.«广西壮族自治区».«南宁市».«南宁市违法建设查处条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁市道路交通安全条例»
+import LocalLaw.«广西壮族自治区».«南宁市».«南宁市饮用水水源保护条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁经济技术开发区条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«数值规则»
 import LocalLaw.«广西壮族自治区».«南宁市».«施行日期»
@@ -906,6 +910,9 @@ import LocalLaw.«广西壮族自治区».«本级».«条文补录23901»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2401»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录24101»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2501»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录25101»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录25301»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录25501»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2701»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2801»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2901»
@@ -1110,6 +1117,7 @@ import LocalLaw.«广西壮族自治区».«柳州市».«条文补录2201»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录2301»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录2401»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录2501»
+import LocalLaw.«广西壮族自治区».«柳州市».«条文补录25501»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录2601»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录2701»
 import LocalLaw.«广西壮族自治区».«柳州市».«条文补录2801»

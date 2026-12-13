@@ -177,6 +177,7 @@ import LocalLaw.«陕西省».«商洛市».«条文补录2301»
 import LocalLaw.«陕西省».«商洛市».«条文补录23301»
 import LocalLaw.«陕西省».«商洛市».«条文补录2401»
 import LocalLaw.«陕西省».«商洛市».«条文补录2501»
+import LocalLaw.«陕西省».«商洛市».«条文补录25501»
 import LocalLaw.«陕西省».«商洛市».«条文补录2601»
 import LocalLaw.«陕西省».«商洛市».«条文补录2701»
 import LocalLaw.«陕西省».«商洛市».«条文补录2801»
@@ -235,7 +236,10 @@ import LocalLaw.«陕西省».«安康市».«安康市暴雨灾害预警与响�
 import LocalLaw.«陕西省».«安康市».«安康市汉江水质保护条例»
 import LocalLaw.«陕西省».«安康市».«安康市汉阴凤堰梯田保护与利用条例»
 import LocalLaw.«陕西省».«安康市».«安康市烟花爆竹燃放管理条例»
+import LocalLaw.«陕西省».«安康市».«安康市物业服务与管理条例»
+import LocalLaw.«陕西省».«安康市».«安康市生态文明建设促进条例»
 import LocalLaw.«陕西省».«安康市».«安康市生态旅游促进条例»
+import LocalLaw.«陕西省».«安康市».«安康市红色文化遗存保护利用条例»
 import LocalLaw.«陕西省».«安康市».«安康市街道居民议事工作规定»
 import LocalLaw.«陕西省».«安康市».«安康市陕南民歌保护传承发展条例»
 import LocalLaw.«陕西省».«安康市».«数值规则»
@@ -780,6 +784,11 @@ import LocalLaw.«陕西省».«本级».«条文补录23901»
 import LocalLaw.«陕西省».«本级».«条文补录24001»
 import LocalLaw.«陕西省».«本级».«条文补录2401»
 import LocalLaw.«陕西省».«本级».«条文补录2501»
+import LocalLaw.«陕西省».«本级».«条文补录25101»
+import LocalLaw.«陕西省».«本级».«条文补录25201»
+import LocalLaw.«陕西省».«本级».«条文补录25301»
+import LocalLaw.«陕西省».«本级».«条文补录25401»
+import LocalLaw.«陕西省».«本级».«条文补录25501»
 import LocalLaw.«陕西省».«本级».«条文补录2601»
 import LocalLaw.«陕西省».«本级».«条文补录2701»
 import LocalLaw.«陕西省».«本级».«条文补录2801»
@@ -1099,6 +1108,7 @@ import LocalLaw.«陕西省».«汉中市».«条文补录9701»
 import LocalLaw.«陕西省».«汉中市».«条文补录9801»
 import LocalLaw.«陕西省».«汉中市».«条文补录9901»
 import LocalLaw.«陕西省».«汉中市».«汉中市住宅小区物业服务监督条例»
+import LocalLaw.«陕西省».«汉中市».«汉中市养犬管理条例»
 import LocalLaw.«陕西省».«汉中市».«汉中市农村供水用水条例»
 import LocalLaw.«陕西省».«汉中市».«汉中市地方立法条例»
 import LocalLaw.«陕西省».«汉中市».«汉中市大气污染防治条例»
@@ -1342,6 +1352,7 @@ import LocalLaw.«陕西省».«西安市».«条文补录23501»
 import LocalLaw.«陕西省».«西安市».«条文补录23601»
 import LocalLaw.«陕西省».«西安市».«条文补录2401»
 import LocalLaw.«陕西省».«西安市».«条文补录2501»
+import LocalLaw.«陕西省».«西安市».«条文补录25501»
 import LocalLaw.«陕西省».«西安市».«条文补录2601»
 import LocalLaw.«陕西省».«西安市».«条文补录2701»
 import LocalLaw.«陕西省».«西安市».«条文补录2801»
@@ -1429,7 +1440,11 @@ import LocalLaw.«陕西省».«西安市».«西安市公共汽车客运条例�
 import LocalLaw.«陕西省».«西安市».«西安市古树名木保护条例»
 import LocalLaw.«陕西省».«西安市».«西安市周丰镐、秦阿房宫、汉长安城和唐大明宫遗址保护管理条例»
 import LocalLaw.«陕西省».«西安市».«西安市城市管理综合行政执法条例»
+import LocalLaw.«陕西省».«西安市».«西安市城市绿化条例»
+import LocalLaw.«陕西省».«西安市».«西安市城市饮用水源污染防治管理条例»
+import LocalLaw.«陕西省».«西安市».«西安市开发区条例»
 import LocalLaw.«陕西省».«西安市».«西安市湿地保护条例»
+import LocalLaw.«陕西省».«西安市».«西安市特种行业治安管理条例»
 import LocalLaw.«陕西省».«西安市».«西安市献血条例»
 import LocalLaw.«陕西省».«西安市».«西安市社会急救医疗条例»
 import LocalLaw.«陕西省».«西安市».«西安市销售燃放烟花爆竹安全管理条例»

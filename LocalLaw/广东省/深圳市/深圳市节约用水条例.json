@@ -1,0 +1,17 @@
+{
+  "title": "深圳市节约用水条例",
+  "authority": "深圳市人民代表大会常务委员会",
+  "version": "索引公布日 2024-06-11，施行日 2024-06-11",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819014e99a01905cce5fc526e4",
+  "total": 52,
+  "articles": [
+    {
+      "number": 17,
+      "part": "新建、扩建、改建项目首次用水计划的核定",
+      "rule": "节水设施验收合格后，按照设计用水量核定首次用水计划。",
+      "claim": "改建项目验收合格后首次计划取设计用水量。",
+      "theorem": "LocalLaw.«广东省».«深圳市».«深圳市节约用水条例».accepted_renovation_uses_design_water_volume",
+      "text": "第十七条　新建、扩建、改建建设项目的首次用水计划，在节约用水设施验收合格后按照设计用水量核定。"
+    }
+  ]
+}

@@ -109,6 +109,8 @@ import LocalLaw.«山西省».«临汾市».«条文补录23501»
 import LocalLaw.«山西省».«临汾市».«条文补录2401»
 import LocalLaw.«山西省».«临汾市».«条文补录24101»
 import LocalLaw.«山西省».«临汾市».«条文补录2501»
+import LocalLaw.«山西省».«临汾市».«条文补录25101»
+import LocalLaw.«山西省».«临汾市».«条文补录25301»
 import LocalLaw.«山西省».«临汾市».«条文补录2601»
 import LocalLaw.«山西省».«临汾市».«条文补录2701»
 import LocalLaw.«山西省».«临汾市».«条文补录2801»
@@ -259,6 +261,7 @@ import LocalLaw.«山西省».«吕梁市».«条文补录2201»
 import LocalLaw.«山西省».«吕梁市».«条文补录2301»
 import LocalLaw.«山西省».«吕梁市».«条文补录2401»
 import LocalLaw.«山西省».«吕梁市».«条文补录2501»
+import LocalLaw.«山西省».«吕梁市».«条文补录25301»
 import LocalLaw.«山西省».«吕梁市».«条文补录2601»
 import LocalLaw.«山西省».«吕梁市».«条文补录2701»
 import LocalLaw.«山西省».«吕梁市».«条文补录2801»
@@ -489,6 +492,7 @@ import LocalLaw.«山西省».«大同市».«条文补录23501»
 import LocalLaw.«山西省».«大同市».«条文补录24001»
 import LocalLaw.«山西省».«大同市».«条文补录2401»
 import LocalLaw.«山西省».«大同市».«条文补录2501»
+import LocalLaw.«山西省».«大同市».«条文补录25501»
 import LocalLaw.«山西省».«大同市».«条文补录2601»
 import LocalLaw.«山西省».«大同市».«条文补录2701»
 import LocalLaw.«山西省».«大同市».«条文补录2801»
@@ -753,6 +757,8 @@ import LocalLaw.«山西省».«太原市».«条文补录23601»
 import LocalLaw.«山西省».«太原市».«条文补录23701»
 import LocalLaw.«山西省».«太原市».«条文补录2401»
 import LocalLaw.«山西省».«太原市».«条文补录2501»
+import LocalLaw.«山西省».«太原市».«条文补录25301»
+import LocalLaw.«山西省».«太原市».«条文补录25501»
 import LocalLaw.«山西省».«太原市».«条文补录2601»
 import LocalLaw.«山西省».«太原市».«条文补录2701»
 import LocalLaw.«山西省».«太原市».«条文补录2801»
@@ -1066,6 +1072,7 @@ import LocalLaw.«山西省».«晋中市».«条文补录23501»
 import LocalLaw.«山西省».«晋中市».«条文补录23601»
 import LocalLaw.«山西省».«晋中市».«条文补录2401»
 import LocalLaw.«山西省».«晋中市».«条文补录2501»
+import LocalLaw.«山西省».«晋中市».«条文补录25401»
 import LocalLaw.«山西省».«晋中市».«条文补录2601»
 import LocalLaw.«山西省».«晋中市».«条文补录2701»
 import LocalLaw.«山西省».«晋中市».«条文补录2801»
@@ -1214,6 +1221,8 @@ import LocalLaw.«山西省».«晋城市».«条文补录2201»
 import LocalLaw.«山西省».«晋城市».«条文补录2301»
 import LocalLaw.«山西省».«晋城市».«条文补录2401»
 import LocalLaw.«山西省».«晋城市».«条文补录2501»
+import LocalLaw.«山西省».«晋城市».«条文补录25301»
+import LocalLaw.«山西省».«晋城市».«条文补录25501»
 import LocalLaw.«山西省».«晋城市».«条文补录2601»
 import LocalLaw.«山西省».«晋城市».«条文补录2701»
 import LocalLaw.«山西省».«晋城市».«条文补录2801»
@@ -1373,6 +1382,8 @@ import LocalLaw.«山西省».«朔州市».«条文补录23501»
 import LocalLaw.«山西省».«朔州市».«条文补录23701»
 import LocalLaw.«山西省».«朔州市».«条文补录2401»
 import LocalLaw.«山西省».«朔州市».«条文补录2501»
+import LocalLaw.«山西省».«朔州市».«条文补录25101»
+import LocalLaw.«山西省».«朔州市».«条文补录25301»
 import LocalLaw.«山西省».«朔州市».«条文补录2601»
 import LocalLaw.«山西省».«朔州市».«条文补录2701»
 import LocalLaw.«山西省».«朔州市».«条文补录2801»
@@ -1789,6 +1800,10 @@ import LocalLaw.«山西省».«本级».«条文补录23901»
 import LocalLaw.«山西省».«本级».«条文补录2401»
 import LocalLaw.«山西省».«本级».«条文补录24101»
 import LocalLaw.«山西省».«本级».«条文补录2501»
+import LocalLaw.«山西省».«本级».«条文补录25101»
+import LocalLaw.«山西省».«本级».«条文补录25301»
+import LocalLaw.«山西省».«本级».«条文补录25401»
+import LocalLaw.«山西省».«本级».«条文补录25501»
 import LocalLaw.«山西省».«本级».«条文补录2601»
 import LocalLaw.«山西省».«本级».«条文补录2701»
 import LocalLaw.«山西省».«本级».«条文补录2801»
@@ -2063,6 +2078,8 @@ import LocalLaw.«山西省».«长治市».«条文补录2201»
 import LocalLaw.«山西省».«长治市».«条文补录2301»
 import LocalLaw.«山西省».«长治市».«条文补录2401»
 import LocalLaw.«山西省».«长治市».«条文补录2501»
+import LocalLaw.«山西省».«长治市».«条文补录25301»
+import LocalLaw.«山西省».«长治市».«条文补录25401»
 import LocalLaw.«山西省».«长治市».«条文补录2601»
 import LocalLaw.«山西省».«长治市».«条文补录2701»
 import LocalLaw.«山西省».«长治市».«条文补录2801»
