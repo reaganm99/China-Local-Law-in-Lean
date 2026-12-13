@@ -1,0 +1,26 @@
+[
+ [
+  "ff8080816f21a161016f225200b60429",
+  16,
+  "两句规范的审查对象",
+  "实验动物的饲育室和实验室应当……。……不同品种、品系、等级和不同实验目的的实验动物，应当……",
+  [
+   "dual",
+   "facilityMatter animalMatter",
+   "facilityReview animalReview",
+   "首句以所列场所为规范对象，后句以具有所列区别的动物为对象。仅核对本案涉及的各项是否分别有肯定结论，前一项不能代替后一项。"
+  ]
+ ],
+ [
+  "ff8080816f21a161016f225200b60429",
+  17,
+  "运输事项和两个要求",
+  "运输实验动物时，使用的笼器具、运输工具应当符合安全和微生物控制等级要求……",
+  [
+   "enum",
+   "duringTransport enclosure vehicle safetyConfirmed gradeConfirmed",
+   "duringTransport AND (enclosure OR vehicle) AND safetyConfirmed AND gradeConfirmed",
+   "只译前一分句。以一件实际使用的列举对象为单位，分别核对两项外部结论是否均为肯定，后续禁止事项另核。"
+  ]
+ ]
+]

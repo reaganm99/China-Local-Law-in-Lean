@@ -1,0 +1,26 @@
+[
+ [
+  "4028abcc612777930161280dd4aa4e42",
+  13,
+  "储备工程的用途和物资范围",
+  "为战时储备粮食、医药、油料和其他必需物资的工程，应当……",
+  [
+   "enum",
+   "warReserve grain medicine fuel otherEssential",
+   "warReserve AND (grain OR medicine OR fuel OR otherEssential)",
+   "限所列用途的工程。物资可以是列举的三类之一，也可以是经认定的其他必需物资。只判断该句的适用范围。"
+  ]
+ ],
+ [
+  "ff8081817b39d2f9017b3e9258f106de",
+  26,
+  "两项事务的分别审查",
+  "实验动物的预防免疫和检疫，应当结合实验动物的特殊要求办理。",
+  [
+   "dual",
+   "prevention quarantine",
+   "preventionReview quarantineReview",
+   "第一句列出两项事务。按实际涉及的事项分别核对是否考虑对应的特殊要求，一项的肯定记录不能替另一项作答。其余句另核。"
+  ]
+ ]
+]

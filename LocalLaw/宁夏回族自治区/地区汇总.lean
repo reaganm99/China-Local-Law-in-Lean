@@ -948,6 +948,7 @@ import LocalLaw.«宁夏回族自治区».«本级».«条文补录47101»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录47102»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录47103»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录4801»
+import LocalLaw.«宁夏回族自治区».«本级».«条文补录48103»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录5001»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录501»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录5101»

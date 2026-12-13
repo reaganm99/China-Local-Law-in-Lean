@@ -1,0 +1,26 @@
+[
+ [
+  "ff808181927f12760192940b6a7d3a87",
+  14,
+  "列举与兜底的范围",
+  "不同来源、品种、品系，不同实验目的及其他可能相互影响的实验动物，应当……",
+  [
+   "enum",
+   "listedCase otherCase possibleInteraction",
+   "listedCase OR (otherCase AND possibleInteraction)",
+   "只译首句的范围。列举情形是否成立由外部认定。其他情形须另有可能相互影响这一限定，不能仅凭未被列举而纳入。"
+  ]
+ ],
+ [
+  "ff808181927f12760192940b6a7d3a87",
+  23,
+  "两类独立前提",
+  "实验动物的预防免疫，应当结合实验动物的不同使用要求进行。……使用野生动物的，应当……",
+  [
+   "dual",
+   "prevention wildlifeUse",
+   "purposeReview separateReview",
+   "首句核对是否考虑不同使用要求，第二句有独立的适用前提。两句均适用时分别核对，未把第二句理解成第一句的例外。"
+  ]
+ ]
+]

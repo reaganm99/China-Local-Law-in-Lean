@@ -865,6 +865,198 @@ example : ¬ check_{tag} true 9 8 10 5 8 := by unfold check_{tag}; decide"""
 
 
 
+# 这些节选只处理规范主体、适用范围和审查结论，不据此推断未节选的事实。
+# 校验摘要包括原条文本和整条 JSON 记录，不能将条件移植到其他版本。
+SCOPE_DIGESTS = {
+    ('4028abcc612777930161280dd4aa4e42', 13): '6ba4ff809cc4ff1da3d495cfa127c6c3bca8b22ca34cd7b7d3c96c552c44f5ae',
+    ('ff8081817b39d2f9017b3e9258f106de', 26): '97b36c87e68b1a82931448c85e4c686713c3a02986623ec6fa42dcd4e44094e8',
+    ('4028abcc61277793016127f72f6337a7', 23): 'e89035d64e9f8e8bd49869a4fc5cfb76675f221d44dd2dd4958e3b15cee94334',
+    ('ff8081819ff541ea01a05acda9da5ccc', 22): '7c45aec1f6dee2599b1f0aea1955d3ce7076f1a6460a12f6772bc96168607b95',
+    ('4028abcc61277793016127ffa32440dd', 31): '06aa1dd63036b0359bc1dc637e82cc60cd7e92a392436e8aef76344716e18ea5',
+    ('ff808181927f1276019666e2240101f2', 35): '12a9d0879530af1428259b2a4281dc254d0b5e425de85c59ef2a9252f45c8ebc',
+    ('ff80808175265dd401762662951f4823', 14): '23eee5ca3a315c509462bf518dc1f44e8eb4083189fa7890b537011ceaa91633',
+    ('ff8081818160c15201816122854802d6', 17): 'f7ec49c4884b7a0a0571e709f22eeb708be534198df2bad37ef6caa75eccfe8b',
+    ('ff8081818160c15201816122854802d6', 22): '74aed8100d618e3c18d24a2c07f1b43232092d7e4f96c37f0d2e5a25be52a93e',
+    ('ff80808175265dd40176939d11351844', 24): '2f13c88f27c4cb1a1c59b60c2ee0f7b35fb706250697756bc07d6b476ded5df0',
+    ('ff8080816f21a161016f225200b60429', 16): '9bc74085c8fcf0ac5891747ca24b904d18b69a450c9aa6a58e4916430f8048b8',
+    ('ff8080816f21a161016f225200b60429', 17): '621d86cd9fbd9b44ad111cb6be1becc6eaffd3d4261c31a2a2aacc44eb5fac16',
+    ('ff808181927f12760192940b6a7d3a87', 14): '6f80a8636dec3c7ddae48a6a6c975dc40376e508078118772edf1e1e232ee958',
+    ('ff808181927f12760192940b6a7d3a87', 23): '175a3a2e0c8cfc7199c189339d02c3dde92caa3ae7414c25f04bfca6db9bf4fa',
+    ('4028abcc612777930161283a2598798c', 19): '64cfe874c6dd37e1b6676496f955ff9fc97cc6709fff8645a77d08841dc12250',
+}
+
+
+def scope_segment(uid, k, title, text, record, tag):
+    ident, number, kind, quote, data = record
+    shape, names, context, note = data
+    digest = hashlib.sha256((text + '\n' + json.dumps(record, ensure_ascii=False)).encode()).hexdigest()
+    if (ident, number) != (uid, k) or SCOPE_DIGESTS.get((uid, k)) != digest:
+        raise ValueError((uid, k, '归档或适用范围登记已变更'))
+    pos = 0
+    for part in quote.split('……'):
+        if part:
+            pos = text.index(part, pos) + len(part)
+    excerpt = '第' + cn(k) + '条（节选）　' + quote
+    f = 'check_' + tag
+    th = 'rule_' + tag
+    header = (f'/- 《{title}》\nhttps://flk.npc.gov.cn/detail?id={uid}\n'
+              f'原文节选\n{excerpt}\n{kind}\n{note}\n-/\n')
+    if shape == 'enum':
+        # 穷举逐一翻转每个决定性事实形成的正反例。
+        import itertools
+        fields = names.split()
+        formula = {
+            'warReserve': '(warReserve && (grain || (medicine || (fuel || otherEssential))))',
+            'duringTransport': '(duringTransport && ((enclosure || vehicle) && (safetyConfirmed && gradeConfirmed)))',
+            'listedCase': '(listedCase || (otherCase && possibleInteraction))',
+            'militaryOffice': '((militaryOffice || grassrootsOffice) && (improved && implemented))',
+        }[fields[0]]
+        if formula.replace('&&', 'AND').replace('||', 'OR').translate(str.maketrans('', '', '()')) != context.translate(str.maketrans('', '', '()')):
+            raise ValueError((uid, k, '条件顺序须与登记一致'))
+        meaning = re.sub(r'[A-Za-z]+', lambda m: m[0]+' = true', formula).replace('&&', '∧').replace('||', '∨')
+        signature = f'({names} : Bool)'
+        code = (f'def {f} {signature} : Bool :=\n  {formula}\n\n'
+                f'theorem {th} {signature} :\n    {f} {names} = true ↔\n      {meaning} := by\n  simp [{f}]\n')
+        # 样例的预期值按每条独立写出，避免复用被测试表达式求值。
+        expected = {
+            'warReserve': lambda xs: xs[0] and any(xs[1:]),
+            'duringTransport': lambda xs: xs[0] and any(xs[1:3]) and all(xs[3:]),
+            'listedCase': lambda xs: xs[0] or all(xs[1:]),
+            'militaryOffice': lambda xs: any(xs[:2]) and all(xs[2:]),
+        }[fields[0]]
+        tests = {}
+        for j in range(len(fields)):
+            for xs in itertools.product([False, True], repeat=len(fields)):
+                ys = xs[:j] + (not xs[j],) + xs[j+1:]
+                if expected(xs) and not expected(ys):
+                    tests[xs] = True
+                    tests[ys] = False
+                    break
+            else:
+                raise ValueError((uid, k, fields[j]))
+        examples = [(' '.join(str(x).lower() for x in xs), str(y).lower()) for xs,y in tests.items()]
+    elif shape == 'dual':
+        a, b = names.split()
+        x, y = context.split()
+        sig = f'({names} : Bool) ({context} : Option Bool)'
+        code = f"""-- none 表示结论缺失。false 只表示未证成本项，不能推出违法。
+def {f} {sig} : Bool :=
+  ({a} || {b}) && ((!{a} || ({x} == some true)) && (!{b} || ({y} == some true)))
+
+theorem {th} {sig} :
+    {f} {names} {context} = true ↔
+      ({a} = true ∨ {b} = true) ∧
+      ({a} = false ∨ {x} = some true) ∧
+      ({b} = false ∨ {y} = some true) := by
+  simp [{f}]
+"""
+        examples = [('true false (some true) none','true'),('false true none (some true)','true'),
+                    ('true true (some true) (some true)','true'),('true true (some true) none','false'),
+                    ('true true (some false) (some true)','false'),('false false none none','false')]
+    elif shape == 'ref':
+        fields = names.split()
+        subject = ' || '.join(fields)
+        covers = ' ∨ '.join(x+' = true' for x in fields)
+        sig = f'({names} : Bool) ({context} : Nat) (basis : Option Nat) (finding : Option Bool)'
+        code = f"""-- 编号仅用于比对同一依据。none 表示没有提供记录，false 仅表示未证成。
+def {f} {sig} : Bool :=
+  ({subject}) && ((basis == some {context}) && (finding == some true))
+
+theorem {th} {sig} :
+    {f} {names} {context} basis finding = true ↔
+      ({covers}) ∧ basis = some {context} ∧ finding = some true := by
+  simp [{f}]
+"""
+        first = 'true' if len(fields) == 1 else 'true false'
+        examples = [(first+' 3 (some 3) (some true)','true'),(first+' 3 (some 4) (some true)','false'),
+                    (first+' 3 none (some true)','false'),(first+' 3 (some 3) none','false'),
+                    (first+' 3 (some 3) (some false)','false'),(' '.join(['false']*len(fields))+' 3 (some 3) (some true)','false')]
+        if len(fields) == 2:
+            examples.append(('false true 3 (some 3) (some true)','true'))
+    elif shape == 'branches':
+        code = f"""def {f} (covered township town subdistrict enterprise : Bool) : Bool × Bool :=
+  (covered && (township || (town || subdistrict)), covered && enterprise)
+
+theorem {th} (covered township town subdistrict enterprise : Bool) :
+    let result := {f} covered township town subdistrict enterprise
+    (result.1 = true ↔ covered = true ∧ (township = true ∨ town = true ∨ subdistrict = true)) ∧
+    (result.2 = true ↔ covered = true ∧ enterprise = true) := by
+  simp [{f}]
+"""
+        examples = [('true true false false false','(true, false)'),('true false true false false','(true, false)'),
+                    ('true false false true false','(true, false)'),('true false false false true','(false, true)'),
+                    ('false true false false true','(false, false)'),('true false false false false','(false, false)')]
+    elif shape == 'terms':
+        code = f"""inductive Term_{tag} where
+  | land | safety
+deriving DecidableEq
+
+inductive Area_{tag} where
+  | urban | fringe
+deriving DecidableEq
+
+-- 仅在已确认属于上述两类的材料中比对概念与地域，两者均须一致。
+def {f} (query record : Term_{tag}) (place cited : Area_{tag}) : Bool :=
+  decide (query = record ∧ place = cited)
+
+theorem {th} (query record : Term_{tag}) (place cited : Area_{tag}) :
+    {f} query record place cited = true ↔ query = record ∧ place = cited := by
+  simp [{f}]
+"""
+        examples = [('.land .land .urban .urban','true'),('.safety .safety .fringe .fringe','true'),
+                    ('.land .safety .urban .urban','false'),('.safety .safety .urban .fringe','false')]
+    elif shape == 'three':
+        code = f"""def {f} (a b c : Option Bool) : Option Bool :=
+  if a = some false ∨ b = some false ∨ c = some false then some false
+  else if a = some true ∧ b = some true ∧ c = some true then some true
+  else none
+
+theorem {th} (a b c : Option Bool) :
+    ({f} a b c = some true ↔ a = some true ∧ b = some true ∧ c = some true) ∧
+    ({f} a b c = some false ↔ a = some false ∨ b = some false ∨ c = some false) := by
+  constructor
+  · constructor
+    · intro h
+      unfold {f} at h
+      split at h
+      · contradiction
+      · split at h
+        · assumption
+        · contradiction
+    · rintro ⟨rfl, rfl, rfl⟩
+      decide
+  · unfold {f}
+    split
+    · simp_all
+    · split <;> simp_all
+"""
+        examples = [('(some true) (some true) (some true)','some true'),('(some true) none (some true)','none'),
+                    ('none (some false) (some true)','some false'),('(some false) none none','some false'),
+                    ('(some true) (some true) (some false)','some false')]
+    elif shape == 'local':
+        code = f"""-- 仅在两类活动中才需要认定本地发生事实。none 单列为待核。
+def {f} (trial research : Bool) (occurredLocally : Option Bool) : Option Bool :=
+  if trial || research then occurredLocally.map Bool.not else some false
+
+theorem {th} (trial research : Bool) (occurredLocally : Option Bool) :
+    ({f} trial research occurredLocally = some true ↔
+      (trial = true ∨ research = true) ∧ occurredLocally = some false) ∧
+    ({f} trial research occurredLocally = none ↔
+      (trial = true ∨ research = true) ∧ occurredLocally = none) := by
+  cases occurredLocally with
+  | none => cases trial <;> cases research <;> decide
+  | some b => cases b <;> cases trial <;> cases research <;> decide
+"""
+        examples = [('true false (some false)','some true'),('false true (some false)','some true'),
+                    ('true false none','none'),('false false none','some false'),('true true (some true)','some false')]
+    else:
+        raise ValueError((uid, k, shape))
+    for args, answer in examples:
+        code += f'example : {f} {args} = {answer} := by decide\n'
+    return kind, header + code + '\n'
+
+
+
 def generate(file, city, inv, ids, names, out, imports, module):
     records = json.loads(file.read_text())
     # 单一规则族保留原来的文件和行号。多种规则族并存时，各类仍各自校对原文和生成定理。
@@ -1040,6 +1232,10 @@ def _generate_group(file, records, city, inv, ids, names, out, imports, module):
         intro = meeting_terms.WELFARE_TESTS_INTRO
     if model is meeting_terms and all(r[2] in meeting_terms.RANGE_AND_TIME_KINDS for r in records):
         intro = meeting_terms.RANGE_AND_TIME_INTRO
+    if records and all((r[0], r[1]) in SCOPE_DIGESTS for r in records):
+        intro = ('import Std\n\n/- 条文只译明示的法律条件。适用事实与专业结论由外部提供。\n'
+                 '省略号标明未引录部分。示例只测试所述分支，不作个案认定。 -/\n\n'
+                 'namespace LocalLaw.Supplement\n\n')
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -1055,12 +1251,15 @@ def _generate_group(file, records, city, inv, ids, names, out, imports, module):
         text = article(raw,marks,k)
         if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
-        if kind in ERRATA_KINDS:
+        if kind in ERRATA_KINDS or (uid, k) in SCOPE_DIGESTS:
             tag = hashlib.sha256(uid.encode()).hexdigest()[:12]+'_'+str(k)
             name = 'LocalLaw.Supplement.rule_'+tag
             if name in names:
                 raise ValueError(name)
-            label, segment = reviewed_segment(uid, k, title, text, kind, quote, values, tag, render)
+            if (uid, k) in SCOPE_DIGESTS:
+                label, segment = scope_segment(uid, k, title, text, [uid, k, kind, quote, values], tag)
+            else:
+                label, segment = reviewed_segment(uid, k, title, text, kind, quote, values, tag, render)
             names.add(name)
             law['model'][k] = (path,text,label,line)
             code.append(segment)

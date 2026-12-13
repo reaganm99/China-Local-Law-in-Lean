@@ -1,0 +1,14 @@
+[
+ [
+  "4028abcc612777930161283a2598798c",
+  19,
+  "主体及健全、落实两项要求",
+  "各级军事机关和基层人民武装部应当健全和落实……",
+  [
+   "enum",
+   "militaryOffice grassrootsOffice improved implemented",
+   "(militaryOffice OR grassrootsOffice) AND improved AND implemented",
+   "对所列任一机构分别审查，健全与落实两项均应有肯定结论。只核对两项关系，不推断具体管理措施。"
+  ]
+ ]
+]
