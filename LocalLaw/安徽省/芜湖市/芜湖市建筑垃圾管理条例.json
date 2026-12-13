@@ -1,0 +1,17 @@
+{
+  "title": "芜湖市建筑垃圾管理条例",
+  "authority": "芜湖市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-12，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08a329e43364f",
+  "total": 32,
+  "articles": [
+    {
+      "number": 31,
+      "part": "建筑垃圾中危险废物管理的规范选择",
+      "rule": "有关法律、法规另有规定时，适用该规定。",
+      "claim": "建筑垃圾中危险废物的管理已有相关法律或法规另行规定时，适用另行规定。",
+      "theorem": "LocalLaw.«安徽省».«芜湖市».«芜湖市建筑垃圾管理条例».separate_provision_governs_hazardous_waste",
+      "text": "第三十一条　建筑垃圾中危险废物的管理，有关法律、法规另有规定的，从其规定。"
+    }
+  ]
+}

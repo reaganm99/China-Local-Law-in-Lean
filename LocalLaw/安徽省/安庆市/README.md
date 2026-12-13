@@ -2,7 +2,7 @@
 
 [返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 16 件合计 **569 条**，1 件条数待核。已开始 16 件，含 538 条规则和 16 条施行日。
+候选 **17 件**。其中 16 件合计 **569 条**，1 件条数待核。已开始 16 件，含 545 条规则和 16 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -802,6 +802,110 @@ example : policyViolation true true false false = false := by decide
 
 </details>
 
+### [安庆市无废城市建设条例](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01932d79550f0321)
+
+索引公布日 2024-10-15，施行日 2025-03-30。
+
+> 第二十九条　市、县（市、区）人民政府及其有关部门应当在工厂、园区、乡村、学校、医院、工地、场馆、小区、城市公园、商场、饭店、机关、矿山等社会组成单元，开展“无废细胞”建设活动，培育无废城市建设的典型，发挥示范引领作用。
+
+[第 29 条 · 市、县级政府及有关部门推进无废细胞建设 · 查看 Lean 形式化](安庆市无废城市建设条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市、县级政府及有关部门推进无废细胞建设。在社会组成单元开展建设活动、培育典型并发挥示范引领作用 -/
+def wasteFreeCellProgram (activities modelDevelopment demonstration : Bool) : Bool :=
+  activities && modelDevelopment && demonstration
+theorem model_development_required (activities demonstration : Bool) :
+    wasteFreeCellProgram activities false demonstration = false := by
+  simp [wasteFreeCellProgram]
+example : wasteFreeCellProgram true true true = true := rfl
+example : wasteFreeCellProgram true true false = false := rfl
+```
+
+</details>
+
+> 第三十五条　本条例下列用语的含义：
+> （一）无废城市，是指以创新、协调、绿色、开放、共享的新发展理念为引领，统筹城市发展与固体废物管理，通过推动形成绿色发展方式和生活方式，持续推进固体废物源头减量和资源化利用，最大限度减少填埋量，将固体废物环境影响降至最低的城市发展模式。
+> （二）“无废细胞”，是指在固体废物源头减量、资源化利用和无害化处置等方面表现突出的社会生产生活各类社会组成单元，是践行无废城市建设理念，促进形成资源节约集约利用、环境友好生产方式和简约适度、绿色低碳生活方式的重要载体。
+> （三）一般工业固体废物，是指企业在工业生产过程中产生且不属于危险废物的工业固体废物。
+
+[第 35 条 · 无废城市、无废细胞和一般工业固体废物 · 查看 Lean 形式化](安庆市无废城市建设条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 无废城市、无废细胞和一般工业固体废物。按条文列明的模式、组成单元和工业生产来源界定三术语 -/
+def wasteFreeCityMode (developmentPrinciples integratedManagement greenProductionAndLife
+    reductionAndRecovery minimizedLandfill minimizedImpact : Bool) : Bool :=
+  developmentPrinciples && integratedManagement && greenProductionAndLife &&
+    reductionAndRecovery && minimizedLandfill && minimizedImpact
+def wasteFreeCell (socialUnit outstandingWastePerformance : Bool) : Bool :=
+  socialUnit && outstandingWastePerformance
+def generalIndustrialSolidWaste (enterpriseProduction industrialSolidWaste hazardous : Bool) : Bool :=
+  enterpriseProduction && industrialSolidWaste && !hazardous
+theorem hazardous_waste_excluded (enterprise industrial : Bool) :
+    generalIndustrialSolidWaste enterprise industrial true = false := by
+  simp [generalIndustrialSolidWaste]
+example : generalIndustrialSolidWaste true true false = true := rfl
+example : wasteFreeCityMode true true true true true true = true := rfl
+example : wasteFreeCell true false = false := rfl
+example : wasteFreeCityMode true true true true false true = false := rfl
+```
+
+</details>
+
+### [安庆市机动车船和非道路移动机械排气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019ba086d20a4f05)
+
+索引公布日 2025-12-12，施行日 2026-06-05。
+
+> 第二十九条　农业机械以及因国防、应急救援等公共利益需要使用的机动车船和非道路移动机械，适用国家有关规定。
+
+[第 29 条 · 农业机械及因公共利益需要使用的有关车辆、船舶和机械 · 查看 Lean 形式化](安庆市机动车船和非道路移动机械排气污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农业机械及因公共利益需要使用的有关车辆、船舶和机械。农业机械，或者因公共利益需要使用的机动车船或非道路移动机械，适用国家有关规定 -/
+inductive EmissionEquipment where
+  | agriculturalMachinery | motorVehicle | vessel | nonRoadMobileMachinery | other
+def nationalEmissionRulesApply (equipment : EmissionEquipment) (publicInterestUse : Bool) : Bool :=
+  match equipment with
+  | .agriculturalMachinery => true
+  | .motorVehicle | .vessel | .nonRoadMobileMachinery => publicInterestUse
+  | .other => false
+theorem agricultural_machinery_national_rules (publicInterestUse : Bool) :
+    nationalEmissionRulesApply .agriculturalMachinery publicInterestUse = true := rfl
+example : nationalEmissionRulesApply .vessel true = true := rfl
+example : nationalEmissionRulesApply .vessel false = false := rfl
+```
+
+</details>
+
+> 第三十条　本条例自2026年6月5日起施行。
+
+[第 30 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
+def started (day : Nat) : Prop := reached 20260605 day
+
+theorem boundary : ¬ started 20260604 ∧ started 20260605 := by
+  unfold started reached
+  decide
+
+example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
+  reached_later ha hab
+```
+
+</details>
+
 ### [安庆市燃放烟花爆竹管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301761ce1e0d147df)
 
 索引公布日 2020-10-29，施行日 2021-01-01。
@@ -1037,6 +1141,83 @@ example : article22Rule 20171231 = false := by decide
 
 </details>
 
+### [安庆市花亭湖风景名胜区条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08a5696b44fe4)
+
+索引公布日 2026-08-11，施行日 2026-08-15。
+
+> 第二十条　在风景区内禁止进行下列活动：
+> （一）开山、采石、开矿、开荒、烧砖瓦、烧石灰、修坟立碑或者损毁园林建筑、雕塑等破坏景观、植被和地形地貌的活动；
+> （二）修建储存爆炸性、易燃性、放射性、毒害性、腐蚀性物品的设施；
+> （三）向水体排放、倾倒未经处理或者处理后未达标的污水；排放有毒有害气体或者倾倒其他污染物；
+> （四）擅自倾倒、堆放、丢弃、抛撒、遗撒或者焚烧垃圾以及其他固体废物；
+> （五）在道路、水上运输易飘洒散装货物不采取密闭或者其他措施防止物料遗撒；
+> （六）在景物、设施上刻划、涂污；
+> （七）损毁标界、标牌、座椅、垃圾箱等公共设施；
+> （八）攀折林木，损坏绿地，擅自采摘采挖野生花果、药材等；
+> （九）在非指定区域吸烟、烧香燃烛；
+> （十）捕猎野生动物，破坏水生植物；
+> （十一）在风景区内的航道、码头附近水域游泳、垂钓；
+> （十二）法律法规禁止的其他破坏风景名胜资源和公共设施的行为。
+
+[第 20 条 · 风景区内的禁止行为，建模第一项及第三至十二项 · 查看 Lean 形式化](安庆市花亭湖风景名胜区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 风景区内的禁止行为，建模第一项及第三至十二项。根据区内地点和所列活动判断禁止，未形式化第二项 -/
+inductive ScenicConduct where
+  | landscapeDamage | unlawfulDischarge | unauthorizedSolidWasteDisposal
+  | bulkTransport (spillPrevention : Bool)
+  | defacement | publicFacilityDamage | vegetationDamageOrUnauthorizedPicking
+  | smokingOrFlame (designated : Bool)
+  | huntingOrAquaticPlantDamage
+  | swimmingOrFishing (nearWaterwayOrWharf : Bool)
+  | otherLegallyProhibitedDamage | other
+def listedScenicConduct : ScenicConduct → Bool
+  | .landscapeDamage | .unlawfulDischarge | .unauthorizedSolidWasteDisposal
+  | .defacement | .publicFacilityDamage | .vegetationDamageOrUnauthorizedPicking
+  | .huntingOrAquaticPlantDamage | .otherLegallyProhibitedDamage => true
+  | .bulkTransport prevention => !prevention
+  | .smokingOrFlame designated => !designated
+  | .swimmingOrFishing near => near
+  | .other => false
+def scenicProhibition (inside : Bool) (conduct : ScenicConduct) : Bool :=
+  inside && listedScenicConduct conduct
+theorem unprotected_bulk_transport_prohibited :
+    scenicProhibition true (.bulkTransport false) = true := rfl
+example : scenicProhibition true .defacement = true := rfl
+example : scenicProhibition true (.bulkTransport true) = false := rfl
+example : scenicProhibition false .defacement = false := rfl
+```
+
+</details>
+
+> 第二十二条　在风景区内从事本条例第十三条、第二十条禁止范围以外的建设活动，应当经风景区管理机构审核同意后，依照有关法律、法规的规定办理审批手续。
+
+[第 22 条 · 风景区内未落入第十三条和第二十条禁止范围的建设 · 查看 Lean 形式化](安庆市花亭湖风景名胜区条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 风景区内未落入第十三条和第二十条禁止范围的建设。先经管理机构审核同意，再依法办理审批 -/
+def constructionReviewApplies (inside construction barred13 barred20 : Bool) : Bool :=
+  inside && construction && !barred13 && !barred20
+def orderedConstructionApproval (consent approval : Option Nat) : Bool :=
+  match consent, approval with
+  | some consentOrder, some approvalOrder => decide (consentOrder < approvalOrder)
+  | _, _ => false
+theorem approval_must_follow_consent (consent approval : Nat) :
+    orderedConstructionApproval (some consent) (some approval) = true ↔ consent < approval := by
+  simp [orderedConstructionApproval]
+example : orderedConstructionApproval (some 1) (some 2) = true := rfl
+example : orderedConstructionApproval none (some 2) = false := rfl
+example : constructionReviewApplies true true false true = false := rfl
+```
+
+</details>
+
 ### [安庆市菱湖风景区条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a56da7a5c95)
 
 索引公布日 2026-08-11，施行日 2026-08-15。
@@ -1214,27 +1395,60 @@ example : article23Rule 20201231 = false := by decide
 
 </details>
 
-### [安庆市机动车船和非道路移动机械排气污染防治条例](https://flk.npc.gov.cn/detail?id=ff8081819b697249019ba086d20a4f05)
+### [安庆市黄梅戏保护传承条例](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e7012ebc90bda)
 
-索引公布日 2025-12-12。
+索引公布日 2021-12-24，施行日 2022-06-01。
 
-> 第三十条　本条例自2026年6月5日起施行。
+> 第十七条　黄梅戏保护传承经费，主要用于：
+> （一）黄梅戏资源的普查、挖掘、整理、研究；
+> （二）黄梅戏相关资料、实物的征集和保存；
+> （三）黄梅戏艺术创作生产；
+> （四）黄梅戏宣传、普及和推广；
+> （五）黄梅戏人才的保护和培养；
+> （六）黄梅戏重大活动及对外交流；
+> （七）黄梅戏演出、展示等场所、设施的建设和维护；
+> （八）中小学黄梅戏教学研学活动；
+> （九）黄梅戏保护传承的其他事项。
 
-[第 30 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
+[第 17 条 · 黄梅戏保护传承经费的主要用途 · 查看 Lean 形式化](安庆市黄梅戏保护传承条例.lean#L11)
 
 <details>
 <summary>展开本条 Lean 代码</summary>
 
 ```lean
-/-- 只判断所列起始日是否已到。不推断此后是否修订、废止或适用于个案。 -/
-def started (day : Nat) : Prop := reached 20260605 day
+/- 黄梅戏保护传承经费的主要用途。九项用途包括场所设施和中小学教学研学，并保留其他保护传承事项 -/
+inductive FundingUse where
+  | resourceResearch | collectionAndPreservation | artisticProduction
+  | publicityAndPromotion | talentDevelopment | majorEventsAndExchange
+  | venueConstructionAndMaintenance | primarySecondaryStudy
+  | otherPreservation | unrelated
+def principalFundingUse : FundingUse → Bool
+  | .unrelated => false
+  | _ => true
+theorem venue_and_school_are_principal_uses :
+    principalFundingUse .venueConstructionAndMaintenance = true ∧
+    principalFundingUse .primarySecondaryStudy = true := by decide
+example : principalFundingUse .otherPreservation = true := rfl
+example : principalFundingUse .unrelated = false := rfl
+```
 
-theorem boundary : ¬ started 20260604 ∧ started 20260605 := by
-  unfold started reached
-  decide
+</details>
 
-example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
-  reached_later ha hab
+> 第十八条　将黄梅戏演出纳入基本公共文化服务目录，通过政府补贴等方式，繁荣戏曲演出市场，培育戏曲消费群体。
+
+[第 18 条 · 黄梅戏演出的基本公共文化服务 · 查看 Lean 形式化](安庆市黄梅戏保护传承条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 黄梅戏演出的基本公共文化服务。纳入目录，并通过政府补贴等方式促进市场和培育消费群体 -/
+def performanceService (listed subsidy otherSupport marketGoal audienceGoal : Bool) : Bool :=
+  listed && (subsidy || otherSupport) && marketGoal && audienceGoal
+theorem alternative_support_requires_listing :
+    performanceService false false true true true = false := rfl
+example : performanceService true false true true true = true := rfl
+example : performanceService true true false true false = false := rfl
 ```
 
 </details>
@@ -1253,12 +1467,12 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [安庆市城市管理条例](原文/安庆市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08a55d0ba4fc0) | 59 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 决定审批主体](条文补录2201.lean#L12) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [6](安庆市城市管理条例.lean#L11) · [第 7 条 · 并列两项任务](条文补录1101.lean#L39) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 10 条 · 分句条件义务](条文补录601.lean#L144) · [第 11 条 · 办理程度核对](条文补录2501.lean#L39) · [第 12 条 · 分句条件禁止](条文补录601.lean#L157) · [第 13 条 · 分项义务](条文补录301.lean#L149) · [第 14 条 · 分项义务](条文补录301.lean#L168) · [第 15 条 · 并列原则核对](条文补录1401.lean#L52) · [第 16 条 · 分项义务](条文补录301.lean#L190) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 18 条 · 分项义务](条文补录301.lean#L210) · [第 19 条 · 分项义务](条文补录301.lean#L229) · [第 20 条 · 分句条件义务](条文补录601.lean#L170) · [第 21 条 · 禁止](行为规范001.lean#L106) · [第 22 条 · 分项义务](条文补录301.lean#L247) · [第 23 条 · 分项义务](条文补录301.lean#L267) · [第 24 条 · 分项义务](条文补录301.lean#L287) · [第 25 条 · 分项义务](条文补录301.lean#L311) · [第 27 条 · 分项义务](条文补录301.lean#L329) · [第 28 条 · 分项禁止](条文补录301.lean#L350) · [第 29 条 · 并列两项任务](条文补录1101.lean#L52) · [第 30 条 · 适用语境与履行义务](条文补录14203.lean#L11) · [第 31 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 32 条 · 主体许可行为](条文补录901.lean#L25) · [第 33 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 35 条 · 义务](行为规范001.lean#L110) · [第 36 条 · 工作日数余量](条文补录001.lean#L194) · [第 37 条 · 工作日数余量](条文补录001.lean#L207) · [第 38 条 · 及时办理](条文补录1201.lean#L78) · [第 39 条 · 条件义务](条文补录401.lean#L80) · [第 40 条 · 条件许可行为](条文补录901.lean#L38) · [第 41 条 · 期限余量](数值规则.lean#L54) · [第 42 条 · 许可条件与方式](条文补录2101.lean#L38) · [第 43 条 · 任一情形](条文补录001.lean#L224) · [第 44 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 45 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [第 46 条 · 罚款区间](条文补录001.lean#L241) · [第 47 条 · 罚款区间](条文补录001.lean#L254) · [第 48 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 49 条 · 责令事项核对](条文补录2601.lean#L12) · [第 50 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L29) · [第 51 条 · 罚款区间](条文补录001.lean#L268) · [第 52 条 · 罚款区间](条文补录001.lean#L281) · [第 53 条 · 罚款区间](条文补录001.lean#L295) · [第 54 条 · 罚款区间](条文补录001.lean#L308) · [第 55 条 · 罚款区间](条文补录001.lean#L321) · [第 56 条 · 罚款区间](条文补录001.lean#L335) · [第 57 条 · 罚款区间](条文补录001.lean#L348) · [第 58 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 59 条 · 施行日](条文补录14201.lean#L42) |
 | [安庆市天柱山风景名胜区条例](原文/安庆市天柱山风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08a56544038ce) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 实际情况和需要核对](条文补录7401.lean#L26) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 6 条 · 职责分工事项](条文补录801.lean#L71) · [第 7 条 · 义务](行为规范001.lean#L117) · [8](安庆市天柱山风景名胜区条例.lean#L11) · [第 9 条 · 可选行为记录](条文补录9901.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 12 条 · 分句条件义务](条文补录601.lean#L183) · [第 13 条 · 义务](行为规范001.lean#L121) · [第 14 条 · 书面方式](条文补录1201.lean#L91) · [第 15 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 17 条 · 义务和禁令分句分别核对](条文补录10301.lean#L12) · [第 18 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L126) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 21 条 · 禁止行为](条文补录001.lean#L362) · [第 22 条 · 义务](行为规范001.lean#L125) · [第 23 条 · 规划方案核对](条文补录1401.lean#L65) · [第 24 条 · 分句条件义务](条文补录601.lean#L196) · [第 25 条 · 及时办理](条文补录1201.lean#L104) · [第 26 条 · 条件下的两项义务](条文补录601.lean#L209) · [第 27 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 28 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 29 条 · 义务](行为规范001.lean#L129) · [30](安庆市天柱山风景名胜区条例.lean#L29) · [第 31 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 32 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 33 条 · 条件义务](条文补录401.lean#L93) · [第 34 条 · 义务](行为规范001.lean#L133) · [第 35 条 · 义务](行为规范001.lean#L137) · [第 36 条 · 许可条件与依据](条文补录2101.lean#L51) · [第 37 条 · 规定要求核对](条文补录1401.lean#L78) · [第 38 条 · 罚款区间](条文补录001.lean#L386) · [第 39 条 · 罚款区间](数值规则.lean#L69) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 41 条 · 罚款区间](条文补录001.lean#L404) · [第 42 条 · 任一情形](条文补录001.lean#L417) · [第 43 条 · 法律法规转致](条文补录1001.lean#L117) · [第 44 条 · 施行日](条文补录14201.lean#L56) |
 | [安庆市文明行为促进条例](原文/安庆市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01844fc8f1d53294) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L379) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 7 条 · 结合情形核对](条文补录2701.lean#L38) · [第 8 条 · 办理程度核对](条文补录2501.lean#L65) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L144) · [第 11 条 · 清单义务适用](条文补录2001.lean#L97) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 14 条 · 两项禁止](条文补录601.lean#L222) · [第 15 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 18 条 · 按引导语核对前两项义务](条文补录16301.lean#L79) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 20 条 · 并列义务](条文补录401.lean#L106) · [第 21 条 · 清单义务适用](条文补录2001.lean#L111) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L145) · [24](安庆市文明行为促进条例.lean#L11) · [第 25 条 · 并列两项任务](条文补录1101.lean#L65) · [第 26 条 · 义务](行为规范001.lean#L148) · [第 27 条 · 义务](行为规范001.lean#L152) · [第 28 条 · 义务](行为规范001.lean#L156) · [第 29 条 · 义务](行为规范001.lean#L160) · [第 30 条 · 义务](行为规范001.lean#L164) · [第 31 条 · 并列两项任务](条文补录1101.lean#L78) · [第 32 条 · 鼓励事项](条文补录1501.lean#L82) · [第 33 条 · 公示公开要求](条文补录2401.lean#L11) · [第 34 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 35 条 · 健全或完善事项](条文补录1601.lean#L64) · [第 36 条 · 并列两项任务](条文补录1101.lean#L91) · [第 37 条 · 加强工作](条文补录1701.lean#L51) · [第 38 条 · 加强工作](条文补录1701.lean#L64) · [39](安庆市文明行为促进条例.lean#L29) · [第 40 条 · 任一情形](条文补录001.lean#L437) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 42 条 · 施行日](条文补录001.lean#L454) |
+| [安庆市无废城市建设条例](原文/安庆市无废城市建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01932d79550f0321) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L395) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 办理程度核对](条文补录2501.lean#L78) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 会同办理](条文补录1201.lean#L117) · [第 7 条 · 明示途径核对](条文补录2701.lean#L51) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L164) · [第 9 条 · 加强工作](条文补录1701.lean#L77) · [第 10 条 · 支持事项](条文补录1501.lean#L96) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 12 条 · 义务](行为规范001.lean#L171) · [第 13 条 · 义务](行为规范001.lean#L175) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 16 条 · 职责分工事项](条文补录801.lean#L86) · [第 17 条 · 普遍义务](条文补录701.lean#L105) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 19 条 · 义务](行为规范001.lean#L179) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 21 条 · 鼓励事项](条文补录1501.lean#L110) · [第 22 条 · 义务](行为规范001.lean#L183) · [第 23 条 · 鼓励事项](条文补录1501.lean#L124) · [第 24 条 · 普遍禁止](条文补录701.lean#L118) · [第 25 条 · 义务](行为规范001.lean#L187) · [第 26 条 · 统筹职责核对](条文补录2801.lean#L91) · [第 27 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 28 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [29](安庆市无废城市建设条例.lean#L11) · [第 30 条 · 会同办理](条文补录1201.lean#L130) · [第 31 条 · 层级履行核对](条文补录4701.lean#L43) · [第 32 条 · 条件义务](条文补录401.lean#L119) · [第 33 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 34 条 · 法律法规转致](条文补录1001.lean#L143) · [35](安庆市无废城市建设条例.lean#L24) · [第 36 条 · 施行日](条文补录001.lean#L467) |
+| [安庆市机动车船和非道路移动机械排气污染防治条例](原文/安庆市机动车船和非道路移动机械排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019ba086d20a4f05) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L411) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 层级履行核对](条文补录4701.lean#L58) · [第 6 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 7 条 · 标准规范核对](条文补录1401.lean#L91) · [第 8 条 · 并列两项任务](条文补录1101.lean#L104) · [第 9 条 · 层级权限核对](条文补录4701.lean#L73) · [第 10 条 · 义务](行为规范001.lean#L194) · [第 11 条 · 义务](行为规范001.lean#L198) · [第 12 条 · 义务与禁止](条文补录601.lean#L235) · [第 13 条 · 并列义务](条文补录401.lean#L132) · [第 14 条 · 分项义务](条文补录301.lean#L427) · [第 15 条 · 义务](行为规范001.lean#L202) · [第 16 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 17 条 · 义务](行为规范001.lean#L206) · [第 18 条 · 并列义务](条文补录401.lean#L145) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 20 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 21 条 · 并列行为核对](条文补录2301.lean#L26) · [第 22 条 · 并列两项任务](条文补录1101.lean#L117) · [第 23 条 · 责令事项核对](条文补录2601.lean#L26) · [第 24 条 · 罚款区间](条文补录001.lean#L480) · [第 25 条 · 罚款区间](条文补录001.lean#L496) · [第 26 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 27 条 · 罚款区间](条文补录001.lean#L509) · [第 28 条 · 法律行政法规转致](条文补录1001.lean#L156) · [29](安庆市机动车船和非道路移动机械排气污染防治条例.lean#L11) · [30](施行日期.lean#L1) |
 | [安庆市燃放烟花爆竹管理条例](原文/安庆市燃放烟花爆竹管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301761ce1e0d147df) | 22 | [1](安庆市燃放烟花爆竹管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L445) · [3](安庆市燃放烟花爆竹管理条例.lean#L21) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 指定主体作出决定的核对](条文补录13901.lean#L27) · [7](安庆市燃放烟花爆竹管理条例.lean#L31) · [8](安庆市燃放烟花爆竹管理条例.lean#L52) · [9](安庆市燃放烟花爆竹管理条例.lean#L63) · [10](安庆市燃放烟花爆竹管理条例.lean#L78) · [11](安庆市燃放烟花爆竹管理条例.lean#L89) · [12](安庆市燃放烟花爆竹管理条例.lean#L100) · [第 13 条 · 阶段义务](条文补录501.lean#L15) · [第 14 条 · 罚款区间](条文补录001.lean#L524) · [第 15 条 · 罚款区间](数值规则.lean#L82) · [第 16 条 · 罚款区间](条文补录001.lean#L537) · [第 17 条 · 罚款区间](条文补录001.lean#L551) · [18](安庆市燃放烟花爆竹管理条例.lean#L111) · [19](安庆市燃放烟花爆竹管理条例.lean#L126) · [20](安庆市燃放烟花爆竹管理条例.lean#L136) · [第 21 条 · 法律法规转致](条文补录1001.lean#L169) · [22](安庆市燃放烟花爆竹管理条例.lean#L146) |
+| [安庆市花亭湖风景名胜区条例](原文/安庆市花亭湖风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08a5696b44fe4) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 加强工作](条文补录1701.lean#L90) · [第 6 条 · 职责分工事项](条文补录801.lean#L131) · [第 7 条 · 义务](行为规范001.lean#L213) · [第 8 条 · 同一记录可选事项核对](条文补录6701.lean#L43) · [第 9 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 11 条 · 分句条件义务](条文补录601.lean#L248) · [第 12 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 13 条 · 分句条件义务](条文补录601.lean#L261) · [第 14 条 · 义务](行为规范001.lean#L217) · [第 15 条 · 协调关系核对](条文补录2701.lean#L64) · [第 16 条 · 规定要求核对](条文补录1401.lean#L104) · [第 17 条 · 义务](行为规范001.lean#L221) · [第 18 条 · 义务](行为规范001.lean#L225) · [第 19 条 · 及时办理](条文补录1201.lean#L156) · [20](安庆市花亭湖风景名胜区条例.lean#L11) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [22](安庆市花亭湖风景名胜区条例.lean#L52) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 24 条 · 义务](行为规范001.lean#L229) · [第 25 条 · 义务](行为规范001.lean#L233) · [第 26 条 · 义务](行为规范001.lean#L237) · [第 27 条 · 义务](行为规范001.lean#L241) · [第 28 条 · 制定编制主体](条文补录2201.lean#L25) · [第 29 条 · 义务](行为规范001.lean#L245) · [第 30 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 31 条 · 义务](行为规范001.lean#L249) · [第 32 条 · 擅自行为限制](条文补录1301.lean#L39) · [第 33 条 · 禁止行为](条文补录001.lean#L564) · [第 34 条 · 办理管理主体](条文补录2201.lean#L38) · [第 35 条 · 规定要求核对](条文补录1401.lean#L117) · [第 36 条 · 罚款区间](条文补录001.lean#L580) · [第 37 条 · 罚款区间](数值规则.lean#L95) · [第 38 条 · 罚款区间](条文补录001.lean#L600) · [第 39 条 · 罚款区间](条文补录001.lean#L613) · [第 40 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 41 条 · 日数余量](条文补录001.lean#L626) · [第 42 条 · 法律法规转致](条文补录1001.lean#L182) · [第 43 条 · 施行日](条文补录14401.lean#L14) |
 | [安庆市菱湖风景区条例](原文/安庆市菱湖风景区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a56da7a5c95) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [2](安庆市菱湖风景区条例.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 6 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 7 条 · 条件义务](条文补录401.lean#L158) · [第 8 条 · 义务](行为规范001.lean#L256) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L91) · [第 11 条 · 义务](行为规范001.lean#L260) · [第 12 条 · 禁止行为](条文补录001.lean#L639) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 14 条 · 协调关系核对](条文补录2701.lean#L77) · [第 15 条 · 规定要求核对](条文补录1401.lean#L130) · [第 16 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 17 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 18 条 · 义务](行为规范001.lean#L264) · [第 19 条 · 义务](行为规范001.lean#L268) · [20](安庆市菱湖风景区条例.lean#L23) · [第 21 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 22 条 · 并列时效核对](条文补录2301.lean#L40) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L104) · [第 24 条 · 义务](行为规范001.lean#L272) · [第 25 条 · 义务](行为规范001.lean#L276) · [26](安庆市菱湖风景区条例.lean#L34) · [第 27 条 · 罚款区间](数值规则.lean#L108) · [第 28 条 · 罚款区间](条文补录001.lean#L661) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 31 条 · 法律法规转致](条文补录1001.lean#L208) · [第 32 条 · 施行日](条文补录14201.lean#L70) |
 | [安庆市长江江豚保护条例](原文/安庆市长江江豚保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d430176cc65f77e5394) | 23 | [1](安庆市长江江豚保护条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L461) · [第 3 条 · 原则的逐项及关联记录](条文补录11101.lean#L29) · [第 4 条 · 义务](行为规范001.lean#L283) · [第 5 条 · 职责分工事项](条文补录801.lean#L161) · [第 6 条 · 鼓励事项](条文补录1501.lean#L152) · [7](安庆市长江江豚保护条例.lean#L21) · [第 8 条 · 义务](行为规范001.lean#L287) · [第 9 条 · 清单义务适用](条文补录2001.lean#L125) · [第 10 条 · 义务](行为规范001.lean#L291) · [11](安庆市长江江豚保护条例.lean#L31) · [12](安庆市长江江豚保护条例.lean#L44) · [第 13 条 · 条件义务](条文补录401.lean#L171) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 15 条 · 条件义务](条文补录401.lean#L184) · [第 16 条 · 阶段义务](条文补录501.lean#L41) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L12) · [18](安庆市长江江豚保护条例.lean#L58) · [第 19 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 20 条 · 列举情形择一核对](条文补录4201.lean#L53) · [第 21 条 · 任一情形](条文补录001.lean#L675) · [第 22 条 · 法律法规转致](条文补录1001.lean#L221) · [23](安庆市长江江豚保护条例.lean#L72) |
+| [安庆市黄梅戏保护传承条例](原文/安庆市黄梅戏保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e7012ebc90bda) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L477) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 加强工作](条文补录1701.lean#L103) · [第 6 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 9 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 12 条 · 支持事项](条文补录1501.lean#L166) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 14 条 · 义务](行为规范001.lean#L20) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [17](安庆市黄梅戏保护传承条例.lean#L11) · [18](安庆市黄梅戏保护传承条例.lean#L39) · [第 19 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 20 条 · 处罚转致核对](条文补录3301.lean#L26) · [第 21 条 · 义务](行为规范001.lean#L24) · [第 22 条 · 施行日](条文补录14401.lean#L28) |
 | [安庆市传统村落保护条例](原文/安庆市传统村落保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818194a5cf290194da30b39748f0) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L66) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 4 条 · 层级职责核对](条文补录4701.lean#L13) · [第 5 条 · 清单职责适用](条文补录2001.lean#L13) · [第 6 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L12) · [第 7 条 · 鼓励事项](条文补录1501.lean#L40) · [第 8 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 9 条 · 会同办理](条文补录1201.lean#L13) · [第 10 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 12 条 · 普遍禁止](条文补录701.lean#L27) · [第 13 条 · 禁止行为](条文补录001.lean#L44) · [第 14 条 · 规划方案核对](条文补录1401.lean#L13) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 16 条 · 触发事实下的可选路径记录](条文补录12301.lean#L13) · [第 17 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 18 条 · 并列义务](条文补录401.lean#L28) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 23 条 · 层级履行核对](条文补录4701.lean#L28) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 26 条 · 完整前件与适用依据分支](条文补录13201.lean#L28) · [第 27 条 · 法律法规转致](条文补录1001.lean#L39) · [第 28 条 · 完整前件与适用依据分支](条文补录13201.lean#L45) · [第 29 条 · 施行日](条文补录001.lean#L65) |
-| [安庆市无废城市建设条例](原文/安庆市无废城市建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01932d79550f0321) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L395) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 办理程度核对](条文补录2501.lean#L78) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 会同办理](条文补录1201.lean#L117) · [第 7 条 · 明示途径核对](条文补录2701.lean#L51) · [第 8 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L164) · [第 9 条 · 加强工作](条文补录1701.lean#L77) · [第 10 条 · 支持事项](条文补录1501.lean#L96) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 12 条 · 义务](行为规范001.lean#L171) · [第 13 条 · 义务](行为规范001.lean#L175) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 16 条 · 职责分工事项](条文补录801.lean#L86) · [第 17 条 · 普遍义务](条文补录701.lean#L105) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 19 条 · 义务](行为规范001.lean#L179) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 21 条 · 鼓励事项](条文补录1501.lean#L110) · [第 22 条 · 义务](行为规范001.lean#L183) · [第 23 条 · 鼓励事项](条文补录1501.lean#L124) · [第 24 条 · 普遍禁止](条文补录701.lean#L118) · [第 25 条 · 义务](行为规范001.lean#L187) · [第 26 条 · 统筹职责核对](条文补录2801.lean#L91) · [第 27 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 28 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 30 条 · 会同办理](条文补录1201.lean#L130) · [第 31 条 · 层级履行核对](条文补录4701.lean#L43) · [第 32 条 · 条件义务](条文补录401.lean#L119) · [第 33 条 · 鼓励与支持事项](条文补录1501.lean#L138) · [第 34 条 · 法律法规转致](条文补录1001.lean#L143) · [第 36 条 · 施行日](条文补录001.lean#L467) |
-| [安庆市机动车船和非道路移动机械排气污染防治条例](原文/安庆市机动车船和非道路移动机械排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819b697249019ba086d20a4f05) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L411) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 层级履行核对](条文补录4701.lean#L58) · [第 6 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 7 条 · 标准规范核对](条文补录1401.lean#L91) · [第 8 条 · 并列两项任务](条文补录1101.lean#L104) · [第 9 条 · 层级权限核对](条文补录4701.lean#L73) · [第 10 条 · 义务](行为规范001.lean#L194) · [第 11 条 · 义务](行为规范001.lean#L198) · [第 12 条 · 义务与禁止](条文补录601.lean#L235) · [第 13 条 · 并列义务](条文补录401.lean#L132) · [第 14 条 · 分项义务](条文补录301.lean#L427) · [第 15 条 · 义务](行为规范001.lean#L202) · [第 16 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 17 条 · 义务](行为规范001.lean#L206) · [第 18 条 · 并列义务](条文补录401.lean#L145) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 20 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 21 条 · 并列行为核对](条文补录2301.lean#L26) · [第 22 条 · 并列两项任务](条文补录1101.lean#L117) · [第 23 条 · 责令事项核对](条文补录2601.lean#L26) · [第 24 条 · 罚款区间](条文补录001.lean#L480) · [第 25 条 · 罚款区间](条文补录001.lean#L496) · [第 26 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 27 条 · 罚款区间](条文补录001.lean#L509) · [第 28 条 · 法律行政法规转致](条文补录1001.lean#L156) · [30](施行日期.lean#L1) |
-| [安庆市花亭湖风景名胜区条例](原文/安庆市花亭湖风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08a5696b44fe4) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 加强工作](条文补录1701.lean#L90) · [第 6 条 · 职责分工事项](条文补录801.lean#L131) · [第 7 条 · 义务](行为规范001.lean#L213) · [第 8 条 · 同一记录可选事项核对](条文补录6701.lean#L43) · [第 9 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 11 条 · 分句条件义务](条文补录601.lean#L248) · [第 12 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 13 条 · 分句条件义务](条文补录601.lean#L261) · [第 14 条 · 义务](行为规范001.lean#L217) · [第 15 条 · 协调关系核对](条文补录2701.lean#L64) · [第 16 条 · 规定要求核对](条文补录1401.lean#L104) · [第 17 条 · 义务](行为规范001.lean#L221) · [第 18 条 · 义务](行为规范001.lean#L225) · [第 19 条 · 及时办理](条文补录1201.lean#L156) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 24 条 · 义务](行为规范001.lean#L229) · [第 25 条 · 义务](行为规范001.lean#L233) · [第 26 条 · 义务](行为规范001.lean#L237) · [第 27 条 · 义务](行为规范001.lean#L241) · [第 28 条 · 制定编制主体](条文补录2201.lean#L25) · [第 29 条 · 义务](行为规范001.lean#L245) · [第 30 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 31 条 · 义务](行为规范001.lean#L249) · [第 32 条 · 擅自行为限制](条文补录1301.lean#L39) · [第 33 条 · 禁止行为](条文补录001.lean#L564) · [第 34 条 · 办理管理主体](条文补录2201.lean#L38) · [第 35 条 · 规定要求核对](条文补录1401.lean#L117) · [第 36 条 · 罚款区间](条文补录001.lean#L580) · [第 37 条 · 罚款区间](数值规则.lean#L95) · [第 38 条 · 罚款区间](条文补录001.lean#L600) · [第 39 条 · 罚款区间](条文补录001.lean#L613) · [第 40 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 41 条 · 日数余量](条文补录001.lean#L626) · [第 42 条 · 法律法规转致](条文补录1001.lean#L182) · [第 43 条 · 施行日](条文补录14401.lean#L14) |
-| [安庆市黄梅戏保护传承条例](原文/安庆市黄梅戏保护传承条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e7012ebc90bda) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L477) · [第 3 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 5 条 · 加强工作](条文补录1701.lean#L103) · [第 6 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 9 条 · 义务](行为规范001.lean#L12) · [第 10 条 · 义务](行为规范001.lean#L16) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 12 条 · 支持事项](条文补录1501.lean#L166) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L63) · [第 14 条 · 义务](行为规范001.lean#L20) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 19 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 20 条 · 处罚转致核对](条文补录3301.lean#L26) · [第 21 条 · 义务](行为规范001.lean#L24) · [第 22 条 · 施行日](条文补录14401.lean#L28) |
 | [安庆市实施林长制条例](原文/安庆市实施林长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f4113b51b15a5) | 待核 | — |

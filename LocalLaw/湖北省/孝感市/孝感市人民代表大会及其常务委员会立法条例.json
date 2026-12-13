@@ -1,0 +1,17 @@
+{
+  "title": "孝感市人民代表大会及其常务委员会立法条例",
+  "authority": "孝感市人民代表大会",
+  "version": "索引公布日 2025-12-04，施行日 2025-12-04",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b59f348111ecc",
+  "total": 64,
+  "articles": [
+    {
+      "number": 52,
+      "part": "法规案撤回",
+      "rule": "向市人民代表大会或其常务委员会提出的法规案，提案人可在列入会议议程前以书面形式撤回。",
+      "claim": "法规案已列入会议议程时，书面申请不能满足本条的撤回条件。",
+      "theorem": "LocalLaw.«湖北省».«孝感市».«孝感市人民代表大会及其常务委员会立法条例».agendaEntryPrecludesWithdrawalUnderArticle",
+      "text": "第五十二条　向市人民代表大会或者常务委员会提出的法规案，在列入会议议程前，提案人有权撤回，但应当以书面形式提出。"
+    }
+  ]
+}

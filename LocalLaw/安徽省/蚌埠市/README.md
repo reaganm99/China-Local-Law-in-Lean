@@ -2,7 +2,7 @@
 
 [返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **21 件**。其中 21 件合计 **728 条**，0 件条数待核。已开始 21 件，含 685 条规则和 21 条施行日。
+候选 **21 件**。其中 21 件合计 **728 条**，0 件条数待核。已开始 21 件，含 698 条规则和 21 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -867,6 +867,241 @@ example : decideAfterInvestigation .factsNotEstablished ≠ .imposePenalty := by
 
 </details>
 
+### [蚌埠市城市管理条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0853ce9a02d7f)
+
+索引公布日 2026-08-12，施行日 2026-08-15。
+
+> 第三条　城市管理坚持以人为本、服务优先、疏管结合、权责一致、公众参与的原则。
+
+[第 3 条 · 城市管理原则 · 查看 Lean 形式化](蚌埠市城市管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市管理原则。原则同时包括公众参与和服务优先等五项要求。 -/
+def managementPrinciples (people service guidance accountability publicParticipation : Bool) : Bool :=
+  people && service && guidance && accountability && publicParticipation
+theorem withoutPublicParticipation (people service guidance accountability : Bool) :
+    managementPrinciples people service guidance accountability false = false := by
+  simp [managementPrinciples]
+example : managementPrinciples true true true true true = true := by decide
+example : managementPrinciples true false true true true = false := by decide
+```
+
+</details>
+
+> 第四条　城市管理由市人民政府统一领导，实行以市人民政府有关部门和县（区）人民政府为主，乡镇人民政府、街道办事处和社区为基础，属地管理、部门联动、综合执法的管理体制。
+
+[第 4 条 · 城市管理体制 · 查看 Lean 形式化](蚌埠市城市管理条例.lean#L24)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市管理体制。市人民政府统一领导。以有关市级部门和县区政府为主，以乡镇、街道和社区为基础。 -/
+def managementStructure (municipalLeadership mainBodies localFoundation territorialManagement jointAction integratedEnforcement : Bool) : Bool :=
+  municipalLeadership && mainBodies && localFoundation && territorialManagement &&
+    jointAction && integratedEnforcement
+theorem requiresUnifiedMunicipalLeadership (mainBodies localFoundation territorialManagement jointAction integratedEnforcement : Bool) :
+    managementStructure false mainBodies localFoundation territorialManagement jointAction integratedEnforcement = false := by
+  simp [managementStructure]
+example : managementStructure true true true true true true = true := by decide
+example : managementStructure true true true true false true = false := by decide
+```
+
+</details>
+
+> 第七条　市、县（区）人民政府城市管理行政执法部门相对集中行使城市管理行政处罚权。
+> 高新技术产业开发区管理委员会、经济开发区管理委员会的城市管理行政执法机构，在其区域内集中行使城市管理行政处罚权。
+> 自然资源和规划、住房和城乡建设、生态环境、公安、交通运输、市场监管、民政、农业农村、卫生健康、文化体育旅游等相关行政管理部门，按照各自职责，做好城市管理工作，行使城市管理相关行政处罚权。
+
+[第 7 条 · 开发区行政处罚权的区域限制 · 查看 Lean 形式化](蚌埠市城市管理条例.lean#L38)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 开发区行政处罚权的区域限制。高新区、经开区管委会的城市管理行政执法机构在本区域内集中行使城市管理行政处罚权。 -/
+def zonePenaltyAuthority (listedEnforcementBody withinZone : Bool) : Bool :=
+  listedEnforcementBody && withinZone
+theorem outsideDevelopmentZone (listedEnforcementBody : Bool) :
+    zonePenaltyAuthority listedEnforcementBody false = false := by simp [zonePenaltyAuthority]
+example : zonePenaltyAuthority true true = true := by decide
+example : zonePenaltyAuthority false true = false := by decide
+```
+
+</details>
+
+> 第三十三条　噪声敏感建筑物集中区域不得在午间（中午十二时至十四时）和夜间（晚二十二时至晨六时）施工，抢修、抢险或者特殊需要必须连续作业的除外。
+
+[第 33 条 · 噪声敏感建筑物集中区域的午间及夜间施工 · 查看 Lean 形式化](蚌埠市城市管理条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 噪声敏感建筑物集中区域的午间及夜间施工。以当日分钟表示午间及跨午夜夜间。抢修、抢险和因特殊需要必须连续作业为例外。 -/
+def constructionProhibited (sensitiveArea emergencyRepair emergencyResponse necessaryContinuousWork : Bool)
+    (minuteOfDay : Fin 1440) : Bool :=
+  sensitiveArea &&
+    (decide (720 ≤ minuteOfDay.val ∧ minuteOfDay.val < 840) ||
+     decide (1320 ≤ minuteOfDay.val ∨ minuteOfDay.val < 360)) &&
+    !(emergencyRepair || emergencyResponse || necessaryContinuousWork)
+theorem continuousWorkException (sensitiveArea emergencyRepair emergencyResponse : Bool) (minute : Fin 1440) :
+    constructionProhibited sensitiveArea emergencyRepair emergencyResponse true minute = false := by
+  simp [constructionProhibited]
+example : constructionProhibited true false false false 720 = true := by decide
+example : constructionProhibited true false false false 840 = false := by decide
+example : constructionProhibited true false false false 359 = true := by decide
+example : constructionProhibited true false false false 360 = false := by decide
+```
+
+</details>
+
+> 第四十三条　禁止在市、县人民政府划定的禁放区域内出售、燃放烟花爆竹。
+
+[第 43 条 · 政府划定禁放区域的销售禁令 · 查看 Lean 形式化](蚌埠市城市管理条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府划定禁放区域的销售禁令。以市、县政府是否划定该区域为前提，表达烟花爆竹销售禁令的适用范围。 -/
+def saleProhibited (governmentDesignatedArea sellingFireworks : Bool) : Bool :=
+  governmentDesignatedArea && sellingFireworks
+theorem saleInDesignatedArea :
+    saleProhibited true true = true := by decide
+example : saleProhibited true true = true := by decide
+example : saleProhibited false true = false := by decide
+```
+
+</details>
+
+### [蚌埠市城镇绿化条例](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0e9df981713)
+
+索引公布日 2018-07-02，施行日 2018-07-02。
+
+> 第五条　市、县（区）人民政府应当加强和扶持城镇绿化的科学研究，推广生物防治病虫害、环保等先进技术，推进海绵型公园和绿地建设，提高城镇绿化水平。
+
+[第 5 条 · 政府推进海绵型公园和绿地建设 · 查看 Lean 形式化](蚌埠市城镇绿化条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 政府推进海绵型公园和绿地建设。义务主体包括市、县及区人民政府。 -/
+inductive GreeningConstructionActor where
+  | cityGovernment | countyGovernment | districtGovernment | other
+def mustPromoteSpongeLandscapes (actor : GreeningConstructionActor) : Bool :=
+  match actor with
+  | .cityGovernment | .countyGovernment | .districtGovernment => true
+  | .other => false
+theorem districtGovernmentIncluded :
+    mustPromoteSpongeLandscapes .districtGovernment = true := by decide
+example : mustPromoteSpongeLandscapes .countyGovernment = true := by decide
+example : mustPromoteSpongeLandscapes .other = false := by decide
+```
+
+</details>
+
+> 第三十三条　市、县（区）城镇绿化主管部门应当建立植物疫情监测预报网络，编制绿化防灾应急预案，健全有害生物预防预警控制体系。
+
+[第 33 条 · 编制绿化防灾应急预案 · 查看 Lean 形式化](蚌埠市城镇绿化条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 编制绿化防灾应急预案。市、县及区的城镇绿化主管部门负有编制预案的义务。 -/
+inductive GreeningPlanActor where
+  | cityGreeningDepartment | countyGreeningDepartment | districtGreeningDepartment | other
+def mustPrepareGreeningDisasterPlan (actor : GreeningPlanActor) : Bool :=
+  match actor with
+  | .cityGreeningDepartment | .countyGreeningDepartment | .districtGreeningDepartment => true
+  | .other => false
+theorem countyGreeningDepartmentIncluded :
+    mustPrepareGreeningDisasterPlan .countyGreeningDepartment = true := by decide
+example : mustPrepareGreeningDisasterPlan .districtGreeningDepartment = true := by decide
+example : mustPrepareGreeningDisasterPlan .other = false := by decide
+```
+
+</details>
+
+> 第三十七条
+> 本条例所指城镇绿地，是指以自然植被和人工植被为主要存在形态的城镇用地，包括公园绿地、居住区绿地、
+> 防护绿地、附属绿地、生产绿地、风景林地和其他绿地。
+
+[第 37 条 · 城镇绿地定义 · 查看 Lean 形式化](蚌埠市城镇绿化条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城镇绿地定义。城镇用地以自然植被或人工植被为主要存在形态时满足定义的基本条件。 -/
+def qualifiesAsUrbanGreenSpace (urbanLand vegetationIsPrimary : Bool) : Bool :=
+  urbanLand && vegetationIsPrimary
+theorem requiresUrbanLand (vegetationIsPrimary : Bool) :
+    qualifiesAsUrbanGreenSpace false vegetationIsPrimary = false := by simp [qualifiesAsUrbanGreenSpace]
+example : qualifiesAsUrbanGreenSpace true true = true := by decide
+example : qualifiesAsUrbanGreenSpace true false = false := by decide
+```
+
+</details>
+
+> 第三十九条　本条例所称城镇绿化设施，是指城镇绿地内的亭、台、楼、廊、假山、花坛、景石、雕塑、桥、广场、亮化照明设施、监控设施、音乐设施、道路、护栏、座椅、标识牌等园林建筑物、构筑物以及健身和服务设施等。
+
+[第 39 条 · 城镇绿化设施定义中的区位要求 · 查看 Lean 形式化](蚌埠市城镇绿化条例.lean#L57)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城镇绿化设施定义中的区位要求。对属于本条列举或涵盖的设施，还要求位于城镇绿地内。 -/
+def qualifiesAsUrbanGreeningFacility (inUrbanGreenSpace coveredFacility : Bool) : Bool :=
+  inUrbanGreenSpace && coveredFacility
+theorem requiresGreenSpaceLocation (coveredFacility : Bool) :
+    qualifiesAsUrbanGreeningFacility false coveredFacility = false := by
+  simp [qualifiesAsUrbanGreeningFacility]
+example : qualifiesAsUrbanGreeningFacility true true = true := by decide
+example : qualifiesAsUrbanGreeningFacility true false = false := by decide
+```
+
+</details>
+
+### [蚌埠市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0853d46172d80)
+
+索引公布日 2026-08-12，施行日 2026-08-15。
+
+> 第三十七条　任何单位和个人都有权对文明行为促进工作提出意见和建议，对不文明行为予以批评、劝阻、投诉、举报，对有关部门和单位及其工作人员文明执法、文明办事、文明服务情况进行监督。
+
+[第 37 条 · 单位和个人提出建议以及投诉举报的权利 · 查看 Lean 形式化](蚌埠市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 单位和个人提出建议以及投诉举报的权利。单位和个人均可就文明行为促进工作提出建议，也可就不文明行为投诉和举报。 -/
+inductive CivilConductParticipant where
+  | individual | organization
+inductive CivilConductSubject where
+  | promotionWork | uncivilConduct | other
+inductive CivilConductAction where
+  | suggest | complain | report
+def exercisesArticle37Right (_participant : CivilConductParticipant)
+    (subject : CivilConductSubject) (action : CivilConductAction) : Bool :=
+  match subject, action with
+  | .promotionWork, .suggest => true
+  | .uncivilConduct, .complain | .uncivilConduct, .report => true
+  | _, _ => false
+theorem individualsAndOrganizationsMayReport (participant : CivilConductParticipant) :
+    exercisesArticle37Right participant .uncivilConduct .report = true := by rfl
+example : exercisesArticle37Right .organization .promotionWork .suggest = true := by decide
+example : exercisesArticle37Right .individual .other .report = false := by decide
+```
+
+</details>
+
 ### [蚌埠市电动自行车管理规定](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b8481307152d7)
 
 2023年8月31日通过，2023年9月22日安徽省人大常委会批准，2023年10月9日公布。
@@ -1219,6 +1454,56 @@ example : AmbulanceParkingFeeMatches .unrelatedPrivateTrip = false := by decide
 
 </details>
 
+### [蚌埠市非物质文化遗产条例](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01681bc14eb80258)
+
+索引公布日 2018-12-27，施行日 2019-03-01。
+
+> 第三条　本条例所称非物质文化遗产，是指本市各族人民世代相传并视为其文化遗产组成部分的各种传统文化表现形式，以及与传统文化表现形式相关的实物和场所。包括：
+> （一）传统口头文学以及作为其载体的语言；
+> （二）传统美术、书法、音乐、舞蹈、戏剧、曲艺和杂技；
+> （三）传统技艺、医药和历法；
+> （四）传统礼仪、节庆等民俗；
+> （五）传统体育和游艺；
+> （六）其他非物质文化遗产。
+
+[第 3 条 · 非物质文化遗产定义中的传统文化表现形式 · 查看 Lean 形式化](蚌埠市非物质文化遗产条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 非物质文化遗产定义中的传统文化表现形式。以本市各族人民世代相传且将该表现形式视为文化遗产组成部分为条件，表达传统文化表现形式这一分支。 -/
+def isTraditionalHeritageExpression (traditionalExpression locallyTransmitted recognizedAsHeritage : Bool) : Bool :=
+  traditionalExpression && locallyTransmitted && recognizedAsHeritage
+theorem requiresHeritageRecognition (traditionalExpression locallyTransmitted : Bool) :
+    isTraditionalHeritageExpression traditionalExpression locallyTransmitted false = false := by
+  simp [isTraditionalHeritageExpression]
+example : isTraditionalHeritageExpression true true true = true := by decide
+example : isTraditionalHeritageExpression true false true = false := by decide
+```
+
+</details>
+
+> 第十条　市、县、区人民政府文化行政主管部门应当会同本级经济和信息化、商务等部门，对本地传统工艺美术、老字号传统技艺的存续状态开展调查，对符合条件的，应当按照规定程序评审，报本级人民政府认定，列入本级非物质文化遗产代表性项目名录。
+
+[第 10 条 · 符合条件项目的同级名录认定程序 · 查看 Lean 形式化](蚌埠市非物质文化遗产条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 符合条件项目的同级名录认定程序。对符合条件的项目依规定程序评审，并报本级政府认定后列入本级名录。 -/
+def listingProcedureComplete (qualified reviewedAsPrescribed recognizedBySameLevelGovernment : Bool) : Bool :=
+  qualified && reviewedAsPrescribed && recognizedBySameLevelGovernment
+theorem requiresGovernmentRecognition (qualified reviewedAsPrescribed : Bool) :
+    listingProcedureComplete qualified reviewedAsPrescribed false = false := by
+  simp [listingProcedureComplete]
+example : listingProcedureComplete true true true = true := by decide
+example : listingProcedureComplete true false true = false := by decide
+```
+
+</details>
+
 ### [蚌埠市龙子湖景区条例](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0853cafb23a2d)
 
 索引公布日 2026-08-12，施行日 2026-08-15。
@@ -1341,18 +1626,18 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [蚌埠市农药包装废弃物回收处置条例](原文/蚌埠市农药包装废弃物回收处置条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0853dc4ae3a44) | 24 | [1](蚌埠市农药包装废弃物回收处置条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L344) · [3](蚌埠市农药包装废弃物回收处置条例.lean#L30) · [第 4 条 · 并列四项任务](条文补录1101.lean#L208) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [6](蚌埠市农药包装废弃物回收处置条例.lean#L50) · [7](蚌埠市农药包装废弃物回收处置条例.lean#L70) · [第 8 条 · 及时办理](条文补录1201.lean#L104) · [9](蚌埠市农药包装废弃物回收处置条例.lean#L93) · [第 10 条 · 义务](行为规范001.lean#L64) · [11](蚌埠市农药包装废弃物回收处置条例.lean#L110) · [第 12 条 · 数量上限](条文补录101.lean#L146) · [第 13 条 · 普遍禁止](条文补录701.lean#L27) · [14](蚌埠市农药包装废弃物回收处置条例.lean#L132) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L38) · [16](蚌埠市农药包装废弃物回收处置条例.lean#L151) · [第 17 条 · 义务](行为规范001.lean#L68) · [18](蚌埠市农药包装废弃物回收处置条例.lean#L171) · [第 19 条 · 罚款区间](条文补录001.lean#L345) · [第 20 条 · 罚款区间](数值规则.lean#L100) · [21](蚌埠市农药包装废弃物回收处置条例.lean#L189) · [第 22 条 · 法律行政法规转致](条文补录1001.lean#L52) · [23](蚌埠市农药包装废弃物回收处置条例.lean#L207) · [24](蚌埠市农药包装废弃物回收处置条例.lean#L227) |
 | [蚌埠市医疗废物管理条例](原文/蚌埠市医疗废物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0853d88363a3d) | 27 | [1](蚌埠市医疗废物管理条例.lean#L11) · [2](蚌埠市医疗废物管理条例.lean#L29) · [3](蚌埠市医疗废物管理条例.lean#L52) · [第 4 条 · 义务](行为规范001.lean#L75) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 义务](行为规范001.lean#L79) · [7](蚌埠市医疗废物管理条例.lean#L70) · [第 8 条 · 义务](行为规范001.lean#L83) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 10 条 · 义务](行为规范001.lean#L87) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 12 条 · 阶段义务](条文补录501.lean#L80) · [第 13 条 · 义务](行为规范001.lean#L91) · [第 14 条 · 义务](行为规范001.lean#L95) · [第 15 条 · 义务](行为规范001.lean#L99) · [16](蚌埠市医疗废物管理条例.lean#L88) · [第 17 条 · 义务](行为规范001.lean#L103) · [18](蚌埠市医疗废物管理条例.lean#L101) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 20 条 · 主体权利行使](条文补录901.lean#L64) · [21](蚌埠市医疗废物管理条例.lean#L125) · [22](蚌埠市医疗废物管理条例.lean#L145) · [第 23 条 · 罚款区间](数值规则.lean#L113) · [第 24 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 26 条 · 义务](行为规范001.lean#L107) · [27](蚌埠市医疗废物管理条例.lean#L165) |
 | [蚌埠市城市生活垃圾管理条例](原文/蚌埠市城市生活垃圾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301761ce63b5847f2) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L361) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 7 条 · 直接负责事项](条文补录801.lean#L101) · [第 8 条 · 义务](行为规范001.lean#L114) · [第 9 条 · 鼓励事项](条文补录1501.lean#L68) · [第 10 条 · 会同办理](条文补录1201.lean#L117) · [第 11 条 · 条件义务](条文补录401.lean#L119) · [第 12 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 13 条 · 禁止](行为规范001.lean#L118) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 18 条 · 鼓励事项](条文补录1501.lean#L82) · [第 19 条 · 义务](行为规范001.lean#L122) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 22 条 · 明示前提的承办核对](条文补录10601.lean#L12) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L131) · [26](蚌埠市城市生活垃圾管理条例.lean#L11) · [第 27 条 · 数量上限](条文补录101.lean#L159) · [第 28 条 · 条件与行为同案核对](条文补录14801.lean#L11) · [第 30 条 · 提前量](条文补录101.lean#L173) · [第 31 条 · 并列四项任务](条文补录1101.lean#L221) · [第 32 条 · 并列义务](条文补录401.lean#L132) · [第 33 条 · 义务](行为规范001.lean#L126) · [第 34 条 · 义务](行为规范001.lean#L130) · [第 35 条 · 义务](行为规范001.lean#L134) · [36](蚌埠市城市生活垃圾管理条例.lean#L30) · [第 37 条 · 罚款区间](数值规则.lean#L131) · [第 38 条 · 罚款区间](条文补录001.lean#L359) · [第 39 条 · 责令事项核对](条文补录2601.lean#L12) · [第 40 条 · 任一情形](条文补录001.lean#L372) · [第 41 条 · 任一情形](条文补录001.lean#L389) · [第 42 条 · 罚款区间](条文补录001.lean#L406) · [第 43 条 · 任一情形](条文补录001.lean#L419) · [第 44 条 · 责任转致核对](条文补录3301.lean#L12) · [第 46 条 · 施行日](条文补录14202.lean#L42) |
-| [蚌埠市城市管理执法条例](原文/蚌埠市城市管理执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba613c839601614621a1330016) | 32 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 完整前件与适用依据分支](条文补录14201.lean#L11) · [第 3 条 · 直接负责事项](条文补录801.lean#L116) · [第 4 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [6](蚌埠市城市管理执法条例.lean#L11) · [第 7 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [第 9 条 · 办理管理主体](条文补录2201.lean#L64) · [第 10 条 · 义务](行为规范001.lean#L141) · [第 11 条 · 分句条件义务](条文补录601.lean#L144) · [第 12 条 · 条件义务](条文补录401.lean#L145) · [第 13 条 · 分句条件义务](条文补录601.lean#L157) · [14](蚌埠市城市管理执法条例.lean#L30) · [第 15 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 17 条 · 并列两项任务](条文补录1101.lean#L234) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 20 条 · 及时办理](条文补录1201.lean#L130) · [第 21 条 · 期限余量](数值规则.lean#L144) · [第 22 条 · 义务](行为规范001.lean#L145) · [第 23 条 · 及时办理](条文补录1201.lean#L143) · [第 24 条 · 加强工作](条文补录1701.lean#L51) · [第 25 条 · 分句条件义务](条文补录601.lean#L170) · [第 26 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 27 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 28 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 29 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 31 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [第 32 条 · 施行日](条文补录14202.lean#L56) |
+| [蚌埠市城市管理执法条例](原文/蚌埠市城市管理执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba613c839601614621a1330016) | 32 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 完整前件与适用依据分支](条文补录14201.lean#L11) · [第 3 条 · 直接负责事项](条文补录801.lean#L116) · [第 4 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [6](蚌埠市城市管理执法条例.lean#L11) · [第 7 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [第 8 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 9 条 · 办理管理主体](条文补录2201.lean#L64) · [第 10 条 · 义务](行为规范001.lean#L141) · [第 11 条 · 分句条件义务](条文补录601.lean#L144) · [第 12 条 · 条件义务](条文补录401.lean#L145) · [第 13 条 · 分句条件义务](条文补录601.lean#L157) · [14](蚌埠市城市管理执法条例.lean#L30) · [第 15 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 17 条 · 并列两项任务](条文补录1101.lean#L234) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 20 条 · 及时办理](条文补录1201.lean#L130) · [第 21 条 · 期限余量](数值规则.lean#L144) · [第 22 条 · 义务](行为规范001.lean#L145) · [第 23 条 · 及时办理](条文补录1201.lean#L143) · [第 24 条 · 加强工作](条文补录1701.lean#L51) · [第 25 条 · 分句条件义务](条文补录601.lean#L170) · [第 26 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 27 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 28 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 29 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 31 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L11) · [第 32 条 · 施行日](条文补录14202.lean#L56) |
+| [蚌埠市城市管理条例](原文/蚌埠市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0853ce9a02d7f) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [3](蚌埠市城市管理条例.lean#L11) · [4](蚌埠市城市管理条例.lean#L24) · [第 5 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 6 条 · 并列义务](条文补录401.lean#L158) · [7](蚌埠市城市管理条例.lean#L38) · [第 8 条 · 条件义务](条文补录401.lean#L171) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 10 条 · 罚款区间](条文补录001.lean#L436) · [第 11 条 · 罚款区间](条文补录001.lean#L453) · [第 12 条 · 并列三项任务](条文补录1101.lean#L247) · [第 13 条 · 罚款区间](条文补录001.lean#L471) · [第 14 条 · 条件禁止](条文补录401.lean#L184) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 16 条 · 鼓励事项](条文补录1501.lean#L96) · [第 17 条 · 罚款区间](条文补录001.lean#L486) · [第 18 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 19 条 · 直接负责事项](条文补录801.lean#L131) · [第 20 条 · 罚款区间](条文补录001.lean#L505) · [第 21 条 · 分项义务](条文补录301.lean#L377) · [第 22 条 · 罚款区间](条文补录001.lean#L525) · [第 23 条 · 周期办理](条文补录1201.lean#L156) · [第 24 条 · 分项义务](条文补录301.lean#L396) · [第 25 条 · 分项义务](条文补录301.lean#L416) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 27 条 · 罚款区间](条文补录001.lean#L544) · [第 28 条 · 罚款区间](条文补录001.lean#L562) · [第 29 条 · 罚款区间](条文补录001.lean#L577) · [第 30 条 · 罚款区间](条文补录001.lean#L592) · [第 31 条 · 罚款区间](条文补录001.lean#L606) · [第 32 条 · 罚款区间](数值规则.lean#L162) · [33](蚌埠市城市管理条例.lean#L52) · [第 34 条 · 条件义务](条文补录401.lean#L197) · [第 35 条 · 罚款区间](条文补录001.lean#L621) · [第 36 条 · 罚款区间](条文补录001.lean#L637) · [第 37 条 · 罚款区间](条文补录001.lean#L655) · [第 38 条 · 分项义务](条文补录301.lean#L435) · [第 39 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 40 条 · 层级履行核对](条文补录4701.lean#L73) · [第 41 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L91) · [43](蚌埠市城市管理条例.lean#L71) · [第 44 条 · 表彰适用对象核对](条文补录4801.lean#L12) · [第 45 条 · 层级职责核对](条文补录4701.lean#L88) · [第 46 条 · 义务](行为规范001.lean#L152) · [第 47 条 · 任一情形](条文补录001.lean#L672) · [第 48 条 · 法律法规转致](条文补录1001.lean#L78) · [第 49 条 · 施行日](条文补录14401.lean#L14) |
+| [蚌埠市城镇绿化条例](原文/蚌埠市城镇绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0e9df981713) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [5](蚌埠市城镇绿化条例.lean#L11) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 7 条 · 主体许可行为](条文补录901.lean#L77) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 组织活动](条文补录1701.lean#L64) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 11 条 · 会同办理](条文补录1201.lean#L182) · [第 12 条 · 义务](行为规范001.lean#L159) · [第 13 条 · 数量下限](条文补录101.lean#L185) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 15 条 · 比例下限](条文补录101.lean#L203) · [第 16 条 · 数量上限](条文补录101.lean#L218) · [第 17 条 · 督促职责核对](条文补录2801.lean#L52) · [第 18 条 · 通知告知要求](条文补录2401.lean#L24) · [第 19 条 · 比例下限](条文补录101.lean#L234) · [第 20 条 · 条件下的义务与禁止](条文补录601.lean#L183) · [第 21 条 · 条件义务](条文补录401.lean#L210) · [第 22 条 · 工作日数余量](条文补录001.lean#L691) · [第 23 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 24 条 · 办理程度核对](条文补录2501.lean#L78) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 26 条 · 禁止](行为规范001.lean#L163) · [第 27 条 · 普遍禁止](条文补录701.lean#L40) · [第 28 条 · 禁止](行为规范001.lean#L167) · [第 29 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L171) · [第 31 条 · 禁止行为](条文补录001.lean#L705) · [第 32 条 · 并列三项任务](条文补录1101.lean#L260) · [33](蚌埠市城镇绿化条例.lean#L27) · [第 34 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 35 条 · 罚款区间](数值规则.lean#L176) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L91) · [37](蚌埠市城镇绿化条例.lean#L43) · [第 38 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [39](蚌埠市城镇绿化条例.lean#L57) · [第 40 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 41 条 · 义务](行为规范001.lean#L175) · [第 42 条 · 施行日](条文补录14401.lean#L28) |
+| [蚌埠市文明行为促进条例](原文/蚌埠市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0853d46172d80) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L532) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 8 条 · 分项义务](条文补录301.lean#L549) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 10 条 · 禁止行为](条文补录001.lean#L769) · [第 11 条 · 禁止行为](条文补录001.lean#L787) · [第 12 条 · 禁止行为](条文补录001.lean#L809) · [第 13 条 · 禁止行为](条文补录001.lean#L833) · [第 14 条 · 禁止行为](条文补录001.lean#L854) · [第 15 条 · 禁止行为](条文补录001.lean#L872) · [第 16 条 · 义务](行为规范001.lean#L212) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 18 条 · 并列三项任务](条文补录1101.lean#L299) · [第 19 条 · 并列两项任务](条文补录1101.lean#L312) · [第 20 条 · 并列两项任务](条文补录1101.lean#L325) · [第 21 条 · 义务](行为规范001.lean#L216) · [第 22 条 · 义务](行为规范001.lean#L220) · [第 23 条 · 义务](行为规范001.lean#L224) · [第 24 条 · 义务](行为规范001.lean#L228) · [第 25 条 · 义务](行为规范001.lean#L232) · [第 26 条 · 义务](行为规范001.lean#L236) · [第 27 条 · 义务](行为规范001.lean#L240) · [第 28 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 29 条 · 分句条件义务](条文补录601.lean#L196) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 31 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 32 条 · 鼓励事项](条文补录1501.lean#L152) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 34 条 · 义务](行为规范001.lean#L244) · [第 35 条 · 鼓励事项](条文补录1501.lean#L166) · [第 36 条 · 建立与健全事项](条文补录1601.lean#L129) · [37](蚌埠市文明行为促进条例.lean#L11) · [第 38 条 · 责任转致核对](条文补录3301.lean#L26) · [第 39 条 · 列举行为处分核对](条文补录3401.lean#L54) · [第 40 条 · 施行日](条文补录14202.lean#L84) |
 | [蚌埠市电动自行车管理规定](原文/蚌埠市电动自行车管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b8481307152d7) | 19 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L577) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 4 条 · 直接负责事项](条文补录801.lean#L176) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 7 条 · 条件义务](条文补录401.lean#L275) · [第 8 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L28) · [第 10 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 11 条 · 按引导语核对前两项义务](条文补录16301.lean#L79) · [第 12 条 · 分项禁止](条文补录301.lean#L593) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [14](蚌埠市电动自行车管理规定.lean#L16) · [第 15 条 · 法律法规转致](条文补录1001.lean#L130) · [第 16 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 17 条 · 列举行为处分核对](条文补录3401.lean#L68) · [第 18 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 19 条 · 施行日](条文补录001.lean#L891) |
 | [蚌埠市院前医疗急救条例](原文/蚌埠市院前医疗急救条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819878641401987e4f01a72efe) | 45 | [1](蚌埠市院前医疗急救条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L615) · [3](蚌埠市院前医疗急救条例.lean#L32) · [第 4 条 · 加强工作](条文补录1701.lean#L90) · [第 5 条 · 分项义务](条文补录301.lean#L631) · [第 6 条 · 分项义务](条文补录301.lean#L653) · [第 7 条 · 义务](行为规范001.lean#L251) · [第 8 条 · 义务](行为规范001.lean#L255) · [第 9 条 · 分项义务](条文补录301.lean#L675) · [第 10 条 · 分项义务](条文补录301.lean#L696) · [第 11 条 · 并列时效核对](条文补录2301.lean#L40) · [第 12 条 · 义务](行为规范001.lean#L259) · [13](蚌埠市院前医疗急救条例.lean#L55) · [14](蚌埠市院前医疗急救条例.lean#L70) · [第 15 条 · 条件义务](条文补录401.lean#L288) · [16](蚌埠市院前医疗急救条例.lean#L88) · [第 17 条 · 并列四项任务](条文补录1101.lean#L338) · [18](蚌埠市院前医疗急救条例.lean#L106) · [第 19 条 · 义务](行为规范001.lean#L263) · [20](蚌埠市院前医疗急救条例.lean#L120) · [第 21 条 · 阶段义务](条文补录501.lean#L93) · [第 22 条 · 条件许可行为](条文补录901.lean#L90) · [第 23 条 · 条件义务](条文补录401.lean#L301) · [第 24 条 · 任一情形](条文补录001.lean#L904) · [第 25 条 · 立即办理](条文补录1201.lean#L221) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L103) · [第 27 条 · 义务](行为规范001.lean#L267) · [第 28 条 · 义务](行为规范001.lean#L271) · [29](蚌埠市院前医疗急救条例.lean#L138) · [第 30 条 · 鼓励事项](条文补录1501.lean#L180) · [第 31 条 · 义务](行为规范001.lean#L275) · [32](蚌埠市院前医疗急救条例.lean#L154) · [33](蚌埠市院前医疗急救条例.lean#L182) · [第 34 条 · 制定编制主体](条文补录2201.lean#L77) · [35](蚌埠市院前医疗急救条例.lean#L208) · [第 36 条 · 条件许可行为](条文补录901.lean#L103) · [第 37 条 · 周期办理](条文补录1201.lean#L234) · [第 38 条 · 明示途径核对](条文补录2701.lean#L64) · [第 39 条 · 义务](行为规范001.lean#L279) · [第 40 条 · 法律法规转致](条文补录1001.lean#L143) · [第 41 条 · 罚款区间](条文补录001.lean#L922) · [第 42 条 · 罚款区间](数值规则.lean#L225) · [第 43 条 · 罚款区间](条文补录001.lean#L935) · [第 44 条 · 履职行为处分核对](条文补录3401.lean#L82) · [第 45 条 · 施行日](条文补录001.lean#L948) |
+| [蚌埠市非物质文化遗产条例](原文/蚌埠市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01681bc14eb80258) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L716) · [3](蚌埠市非物质文化遗产条例.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L191) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 6 条 · 分项义务](条文补录301.lean#L732) · [第 7 条 · 按项核对政策支持](条文补录9301.lean#L63) · [第 8 条 · 期限余量](数值规则.lean#L238) · [第 9 条 · 主体许可行为](条文补录901.lean#L116) · [10](蚌埠市非物质文化遗产条例.lean#L30) · [第 11 条 · 按项核对权利行使](条文补录9301.lean#L80) · [第 12 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 14 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 15 条 · 按项核对权利行使](条文补录9301.lean#L114) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 17 条 · 层级履行核对](条文补录4701.lean#L133) · [第 18 条 · 支持事项](条文补录1501.lean#L194) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 21 条 · 实际情况和需要核对](条文补录7401.lean#L26) · [第 22 条 · 层级履行核对](条文补录4701.lean#L148) · [第 23 条 · 政策表述与资格](条文补录1901.lean#L167) · [第 24 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 27 条 · 任一情形](条文补录001.lean#L961) · [第 28 条 · 责令事项核对](条文补录2601.lean#L26) · [第 29 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 30 条 · 法律法规转致](条文补录1001.lean#L156) · [第 31 条 · 并列分句核对义务与可选行为](条文补录16501.lean#L12) · [第 32 条 · 施行日](条文补录14401.lean#L42) |
 | [蚌埠市龙子湖景区条例](原文/蚌埠市龙子湖景区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0853cafb23a2d) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 4 条 · 义务](行为规范001.lean#L286) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 8 条 · 条件义务](条文补录401.lean#L314) · [第 9 条 · 分句条件义务](条文补录601.lean#L209) · [第 10 条 · 义务](行为规范001.lean#L290) · [第 11 条 · 协调关系核对](条文补录2701.lean#L77) · [第 12 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L294) · [第 14 条 · 义务](行为规范001.lean#L298) · [第 15 条 · 义务](行为规范001.lean#L302) · [16](蚌埠市龙子湖景区条例.lean#L11) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 18 条 · 普遍禁止](条文补录701.lean#L157) · [第 20 条 · 周期办理](条文补录1201.lean#L247) · [第 21 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L96) · [第 22 条 · 分项禁止](条文补录301.lean#L757) · [第 23 条 · 义务](行为规范001.lean#L306) · [第 24 条 · 义务](行为规范001.lean#L310) · [第 25 条 · 义务](行为规范001.lean#L314) · [第 26 条 · 条件义务](条文补录401.lean#L327) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 28 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 29 条 · 义务](行为规范001.lean#L318) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 32 条 · 罚款区间](数值规则.lean#L258) · [第 33 条 · 罚款区间](条文补录001.lean#L979) · [第 34 条 · 罚款区间](条文补录001.lean#L992) · [第 35 条 · 罚款区间](条文补录001.lean#L1008) · [第 36 条 · 罚款区间](条文补录001.lean#L1021) · [第 37 条 · 罚款区间](条文补录001.lean#L1039) · [第 38 条 · 罚款区间](条文补录001.lean#L1066) · [第 39 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L169) · [41](蚌埠市龙子湖景区条例.lean#L44) · [第 42 条 · 责任转致核对](条文补录3301.lean#L40) · [第 43 条 · 施行日](条文补录14202.lean#L98) |
 | [蚌埠市优化营商环境条例](原文/蚌埠市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c8a2ed4380704) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 义务](行为规范001.lean#L12) · [第 4 条 · 并列四项任务](条文补录1101.lean#L13) · [第 5 条 · 义务](行为规范001.lean#L16) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 9 条 · 加强工作](条文补录1701.lean#L12) · [第 10 条 · 期限余量](数值规则.lean#L24) · [第 11 条 · 条件义务](条文补录401.lean#L41) · [第 12 条 · 统筹职责核对](条文补录2801.lean#L13) · [第 13 条 · 办理程度核对](条文补录2501.lean#L13) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 15 条 · 并列三项任务](条文补录1101.lean#L26) · [第 16 条 · 并列两项任务](条文补录1101.lean#L39) · [第 17 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 20 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 21 条 · 依规办理核对](条文补录3801.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L20) · [第 23 条 · 及时办理](条文补录1201.lean#L13) · [第 24 条 · 并列三项任务](条文补录1101.lean#L52) · [第 25 条 · 及时办理](条文补录1201.lean#L26) · [第 26 条 · 并列两项任务](条文补录1101.lean#L65) · [第 27 条 · 义务](行为规范001.lean#L24) · [第 28 条 · 与字限定与同案行为核对](条文补录8101.lean#L41) · [第 29 条 · 层级履行核对](条文补录4701.lean#L13) · [第 30 条 · 许可条件与方式](条文补录2101.lean#L12) · [第 31 条 · 程度条件与前段情形分开核对](条文补录12501.lean#L12) · [第 32 条 · 施行日](条文补录001.lean#L41) |
 | [蚌埠市住宅物业管理条例](原文/蚌埠市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf01975223de4d316e) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 5 条 · 分项义务](条文补录301.lean#L46) · [第 6 条 · 分项义务](条文补录301.lean#L72) · [第 7 条 · 村居委员会职责](条文补录701.lean#L14) · [第 8 条 · 加强工作](条文补录1701.lean#L25) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L39) · [第 10 条 · 义务](行为规范001.lean#L31) · [第 11 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 12 条 · 清单义务适用](条文补录2001.lean#L13) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 14 条 · 条件许可行为](条文补录901.lean#L25) · [第 15 条 · 分句条件义务](条文补录601.lean#L14) · [第 16 条 · 鼓励事项](条文补录1501.lean#L12) · [第 17 条 · 数量下限](条文补录101.lean#L55) · [第 18 条 · 可选决策程序](条文补录3101.lean#L40) · [第 19 条 · 分项禁止](条文补录301.lean#L97) · [第 20 条 · 数量上限](条文补录101.lean#L76) · [第 21 条 · 并列义务](条文补录401.lean#L54) · [第 22 条 · 数量上限](条文补录101.lean#L88) · [第 23 条 · 业主参与及过半同意](条文补录201.lean#L13) · [第 24 条 · 义务](行为规范001.lean#L35) · [第 25 条 · 并列四项任务](条文补录1101.lean#L78) · [第 26 条 · 阶段义务](条文补录501.lean#L28) · [第 27 条 · 分句条件义务](条文补录601.lean#L27) · [第 28 条 · 办理管理主体](条文补录2201.lean#L38) · [第 29 条 · 条件许可行为](条文补录901.lean#L38) · [第 30 条 · 分项义务](条文补录301.lean#L124) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 32 条 · 条件许可行为](条文补录901.lean#L51) · [第 33 条 · 义务](行为规范001.lean#L39) · [第 34 条 · 分项禁止](条文补录301.lean#L147) · [第 35 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 36 条 · 分项禁止](条文补录301.lean#L175) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 38 条 · 阶段义务](条文补录501.lean#L41) · [第 39 条 · 可选办理方式](条文补录3101.lean#L54) · [第 40 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 41 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 42 条 · 分句条件义务](条文补录601.lean#L53) · [第 43 条 · 会同办理](条文补录1201.lean#L52) · [第 44 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 46 条 · 并列五项任务](条文补录1101.lean#L91) · [第 47 条 · 法律法规转致](条文补录1001.lean#L13) · [第 48 条 · 罚款上限](条文补录101.lean#L105) · [第 49 条 · 罚款区间](数值规则.lean#L38) · [第 50 条 · 罚款区间](条文补录001.lean#L54) · [第 51 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 52 条 · 施行日](条文补录001.lean#L67) |
 | [蚌埠市促进智能传感产业发展条例](原文/蚌埠市促进智能传感产业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819c230ff2019c4546f07e7c9d) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L207) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L46) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 7 条 · 层级履行核对](条文补录4701.lean#L28) · [第 8 条 · 并列三项任务](条文补录1101.lean#L104) · [第 9 条 · 层级履行核对](条文补录4701.lean#L43) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 11 条 · 并列四项任务](条文补录1101.lean#L117) · [第 12 条 · 并列四项任务](条文补录1101.lean#L130) · [第 13 条 · 促进职责核对](条文补录2801.lean#L39) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 15 条 · 义务](行为规范001.lean#L50) · [第 16 条 · 并列三项任务](条文补录1101.lean#L143) · [第 17 条 · 层级履行核对](条文补录4701.lean#L58) · [第 18 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 19 条 · 另有规定援引核对](条文补录8001.lean#L11) · [20](施行日期.lean#L1) |
 | [蚌埠市停车管理条例](原文/蚌埠市停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e581772017e6ffca5a80b39) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L224) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 5 条 · 并列四项任务](条文补录1101.lean#L156) · [第 6 条 · 直接负责事项](条文补录801.lean#L41) · [第 7 条 · 办理程度核对](条文补录2501.lean#L52) · [第 8 条 · 分句条件义务](条文补录601.lean#L66) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 10 条 · 阶段义务](条文补录501.lean#L54) · [第 11 条 · 可选办理方式](条文补录3101.lean#L68) · [第 12 条 · 阶段义务](条文补录501.lean#L67) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L82) · [第 14 条 · 鼓励事项](条文补录1501.lean#L26) · [第 15 条 · 政策表述与资格](条文补录1901.lean#L55) · [第 16 条 · 条件义务](条文补录401.lean#L67) · [第 17 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 18 条 · 并列两项任务](条文补录1101.lean#L169) · [第 19 条 · 加强工作](条文补录1701.lean#L38) · [第 20 条 · 义务限定核对·原则要求](条文补录10001.lean#L12) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 22 条 · 期限余量](数值规则.lean#L51) · [第 23 条 · 罚款区间](条文补录001.lean#L80) · [第 24 条 · 罚款区间](条文补录001.lean#L95) · [第 25 条 · 会同办理](条文补录1201.lean#L65) · [第 26 条 · 分项义务](条文补录301.lean#L240) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 28 条 · 数量上限](条文补录101.lean#L116) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 30 条 · 适用语境与选择办理](条文补录13801.lean#L11) · [第 31 条 · 明示条件分句·处分对象及认定核对](条文补录15501.lean#L11) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 33 条 · 施行日](条文补录14202.lean#L14) |
-| [蚌埠市城市管理条例](原文/蚌埠市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0853ce9a02d7f) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 5 条 · 委员会的设立记录](条文补录12001.lean#L12) · [第 6 条 · 并列义务](条文补录401.lean#L158) · [第 8 条 · 条件义务](条文补录401.lean#L171) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 10 条 · 罚款区间](条文补录001.lean#L436) · [第 11 条 · 罚款区间](条文补录001.lean#L453) · [第 12 条 · 并列三项任务](条文补录1101.lean#L247) · [第 13 条 · 罚款区间](条文补录001.lean#L471) · [第 14 条 · 条件禁止](条文补录401.lean#L184) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 16 条 · 鼓励事项](条文补录1501.lean#L96) · [第 17 条 · 罚款区间](条文补录001.lean#L486) · [第 18 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 19 条 · 直接负责事项](条文补录801.lean#L131) · [第 20 条 · 罚款区间](条文补录001.lean#L505) · [第 21 条 · 分项义务](条文补录301.lean#L377) · [第 22 条 · 罚款区间](条文补录001.lean#L525) · [第 23 条 · 周期办理](条文补录1201.lean#L156) · [第 24 条 · 分项义务](条文补录301.lean#L396) · [第 25 条 · 分项义务](条文补录301.lean#L416) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 27 条 · 罚款区间](条文补录001.lean#L544) · [第 28 条 · 罚款区间](条文补录001.lean#L562) · [第 29 条 · 罚款区间](条文补录001.lean#L577) · [第 30 条 · 罚款区间](条文补录001.lean#L592) · [第 31 条 · 罚款区间](条文补录001.lean#L606) · [第 32 条 · 罚款区间](数值规则.lean#L162) · [第 34 条 · 条件义务](条文补录401.lean#L197) · [第 35 条 · 罚款区间](条文补录001.lean#L621) · [第 36 条 · 罚款区间](条文补录001.lean#L637) · [第 37 条 · 罚款区间](条文补录001.lean#L655) · [第 38 条 · 分项义务](条文补录301.lean#L435) · [第 39 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 40 条 · 层级履行核对](条文补录4701.lean#L73) · [第 41 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 42 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 44 条 · 表彰适用对象核对](条文补录4801.lean#L12) · [第 45 条 · 层级职责核对](条文补录4701.lean#L88) · [第 46 条 · 义务](行为规范001.lean#L152) · [第 47 条 · 任一情形](条文补录001.lean#L672) · [第 48 条 · 法律法规转致](条文补录1001.lean#L78) · [第 49 条 · 施行日](条文补录14401.lean#L14) |
-| [蚌埠市城镇绿化条例](原文/蚌埠市城镇绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0e9df981713) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 7 条 · 主体许可行为](条文补录901.lean#L77) · [第 8 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L27) · [第 9 条 · 组织活动](条文补录1701.lean#L64) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 11 条 · 会同办理](条文补录1201.lean#L182) · [第 12 条 · 义务](行为规范001.lean#L159) · [第 13 条 · 数量下限](条文补录101.lean#L185) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 15 条 · 比例下限](条文补录101.lean#L203) · [第 16 条 · 数量上限](条文补录101.lean#L218) · [第 17 条 · 督促职责核对](条文补录2801.lean#L52) · [第 18 条 · 通知告知要求](条文补录2401.lean#L24) · [第 19 条 · 比例下限](条文补录101.lean#L234) · [第 20 条 · 条件下的义务与禁止](条文补录601.lean#L183) · [第 21 条 · 条件义务](条文补录401.lean#L210) · [第 22 条 · 工作日数余量](条文补录001.lean#L691) · [第 23 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 24 条 · 办理程度核对](条文补录2501.lean#L78) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 26 条 · 禁止](行为规范001.lean#L163) · [第 27 条 · 普遍禁止](条文补录701.lean#L40) · [第 28 条 · 禁止](行为规范001.lean#L167) · [第 29 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L171) · [第 31 条 · 禁止行为](条文补录001.lean#L705) · [第 32 条 · 并列三项任务](条文补录1101.lean#L260) · [第 34 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 35 条 · 罚款区间](数值规则.lean#L176) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 38 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 40 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 41 条 · 义务](行为规范001.lean#L175) · [第 42 条 · 施行日](条文补录14401.lean#L28) |
 | [蚌埠市大遗址保护条例](原文/蚌埠市大遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a35ae017aa29aa1c63012) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L453) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 4 条 · 村居委员会职责](条文补录701.lean#L53) · [第 5 条 · 分项义务](条文补录301.lean#L470) · [第 6 条 · 鼓励事项](条文补录1501.lean#L110) · [第 7 条 · 条件义务](条文补录401.lean#L223) · [第 8 条 · 并列依据核对](条文补录2301.lean#L26) · [第 9 条 · 按项核对明列禁止](条文补录9301.lean#L46) · [第 10 条 · 及时办理](条文补录1201.lean#L195) · [第 11 条 · 日数余量](条文补录001.lean#L726) · [第 12 条 · 义务](行为规范001.lean#L182) · [第 13 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 14 条 · 加强工作](条文补录1701.lean#L77) · [第 15 条 · 义务](行为规范001.lean#L186) · [第 16 条 · 并列三项任务](条文补录1101.lean#L273) · [第 17 条 · 办理程度核对](条文补录2501.lean#L91) · [第 18 条 · 层级权限核对](条文补录4701.lean#L103) · [第 19 条 · 义务](行为规范001.lean#L190) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 21 条 · 明示途径核对](条文补录2701.lean#L51) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 23 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 24 条 · 任一情形](条文补录001.lean#L740) · [第 25 条 · 罚款区间](数值规则.lean#L197) · [第 26 条 · 法律法规转致](条文补录1001.lean#L104) · [第 27 条 · 施行日](条文补录14202.lean#L70) |
 | [蚌埠市居家养老服务条例](原文/蚌埠市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a203ad7df05e2) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L493) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 4 条 · 分项义务](条文补录301.lean#L510) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 8 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 9 条 · 村居委员会职责](条文补录701.lean#L79) · [第 10 条 · 层级履行核对](条文补录4701.lean#L118) · [第 11 条 · 支持事项](条文补录1501.lean#L124) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 13 条 · 条件义务](条文补录401.lean#L236) · [第 14 条 · 鼓励职责核对](条文补录2801.lean#L65) · [第 15 条 · 条件义务](条文补录401.lean#L249) · [第 16 条 · 鼓励事项](条文补录1501.lean#L138) · [第 17 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 18 条 · 可选行为及其限定核对](条文补录14802.lean#L12) · [第 19 条 · 村居委员会职责](条文补录701.lean#L92) · [第 20 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 22 条 · 并列两项任务](条文补录1101.lean#L286) · [第 23 条 · 义务](行为规范001.lean#L197) · [第 24 条 · 并列义务](条文补录401.lean#L262) · [第 25 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 26 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L208) · [第 28 条 · 义务](行为规范001.lean#L201) · [第 29 条 · 罚款区间](数值规则.lean#L210) · [第 30 条 · 倍数罚款](条文补录101.lean#L250) · [第 31 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 32 条 · 法律行政法规转致](条文补录1001.lean#L117) · [第 33 条 · 义务](行为规范001.lean#L205) · [第 34 条 · 施行日](条文补录001.lean#L756) |
-| [蚌埠市文明行为促进条例](原文/蚌埠市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0853d46172d80) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L532) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 8 条 · 分项义务](条文补录301.lean#L549) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 10 条 · 禁止行为](条文补录001.lean#L769) · [第 11 条 · 禁止行为](条文补录001.lean#L787) · [第 12 条 · 禁止行为](条文补录001.lean#L809) · [第 13 条 · 禁止行为](条文补录001.lean#L833) · [第 14 条 · 禁止行为](条文补录001.lean#L854) · [第 15 条 · 禁止行为](条文补录001.lean#L872) · [第 16 条 · 义务](行为规范001.lean#L212) · [第 17 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 18 条 · 并列三项任务](条文补录1101.lean#L299) · [第 19 条 · 并列两项任务](条文补录1101.lean#L312) · [第 20 条 · 并列两项任务](条文补录1101.lean#L325) · [第 21 条 · 义务](行为规范001.lean#L216) · [第 22 条 · 义务](行为规范001.lean#L220) · [第 23 条 · 义务](行为规范001.lean#L224) · [第 24 条 · 义务](行为规范001.lean#L228) · [第 25 条 · 义务](行为规范001.lean#L232) · [第 26 条 · 义务](行为规范001.lean#L236) · [第 27 条 · 义务](行为规范001.lean#L240) · [第 28 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 29 条 · 分句条件义务](条文补录601.lean#L196) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 31 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 32 条 · 鼓励事项](条文补录1501.lean#L152) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 34 条 · 义务](行为规范001.lean#L244) · [第 35 条 · 鼓励事项](条文补录1501.lean#L166) · [第 36 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 38 条 · 责任转致核对](条文补录3301.lean#L26) · [第 39 条 · 列举行为处分核对](条文补录3401.lean#L54) · [第 40 条 · 施行日](条文补录14202.lean#L84) |
-| [蚌埠市非物质文化遗产条例](原文/蚌埠市非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01681bc14eb80258) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L716) · [第 4 条 · 直接负责事项](条文补录801.lean#L191) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 6 条 · 分项义务](条文补录301.lean#L732) · [第 7 条 · 按项核对政策支持](条文补录9301.lean#L63) · [第 8 条 · 期限余量](数值规则.lean#L238) · [第 9 条 · 主体许可行为](条文补录901.lean#L116) · [第 11 条 · 按项核对权利行使](条文补录9301.lean#L80) · [第 12 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 13 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 14 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 15 条 · 按项核对权利行使](条文补录9301.lean#L114) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 17 条 · 层级履行核对](条文补录4701.lean#L133) · [第 18 条 · 支持事项](条文补录1501.lean#L194) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 21 条 · 实际情况和需要核对](条文补录7401.lean#L26) · [第 22 条 · 层级履行核对](条文补录4701.lean#L148) · [第 23 条 · 政策表述与资格](条文补录1901.lean#L167) · [第 24 条 · 当时履责分支核对](条文补录3701.lean#L54) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 27 条 · 任一情形](条文补录001.lean#L961) · [第 28 条 · 责令事项核对](条文补录2601.lean#L26) · [第 29 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 30 条 · 法律法规转致](条文补录1001.lean#L156) · [第 31 条 · 并列分句核对义务与可选行为](条文补录16501.lean#L12) · [第 32 条 · 施行日](条文补录14401.lean#L42) |
 | [（已记录）蚌埠市电梯安全管理条例](原文/（已记录）蚌埠市电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817703add201773d8019ea4771) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 并列两项任务](条文补录1101.lean#L351) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 义务](行为规范001.lean#L325) · [第 7 条 · 义务](行为规范001.lean#L329) · [第 8 条 · 与字限定与同案行为核对](条文补录8101.lean#L71) · [第 9 条 · 阶段义务](条文补录501.lean#L106) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 12 条 · 分句条件禁止](条文补录601.lean#L222) · [第 13 条 · 另有约定援引核对](条文补录8001.lean#L26) · [第 14 条 · 日数余量](条文补录001.lean#L1079) · [第 15 条 · 日数余量](条文补录001.lean#L1103) · [第 16 条 · 分项禁止](条文补录301.lean#L786) · [第 17 条 · 期限余量](数值规则.lean#L272) · [第 18 条 · 数量下限](条文补录101.lean#L264) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 20 条 · 工作日数余量](条文补录001.lean#L1120) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 22 条 · 阶段义务](条文补录501.lean#L119) · [第 23 条 · 可选行为记录](条文补录9901.lean#L12) · [第 24 条 · 并列行为核对](条文补录2301.lean#L54) · [第 25 条 · 立即办理](条文补录1201.lean#L260) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L168) · [第 27 条 · 条件义务](条文补录401.lean#L340) · [第 28 条 · 并列四项任务](条文补录1101.lean#L364) · [第 29 条 · 罚款区间](条文补录001.lean#L1138) · [第 30 条 · 罚款区间](条文补录001.lean#L1154) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 32 条 · 罚款区间](条文补录001.lean#L1167) · [第 33 条 · 罚款区间](条文补录001.lean#L1183) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 35 条 · 法律法规转致](条文补录1001.lean#L208) · [第 36 条 · 施行日](条文补录14202.lean#L112) |

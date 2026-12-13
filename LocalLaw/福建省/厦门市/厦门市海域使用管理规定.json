@@ -1,0 +1,25 @@
+{
+  "title": "厦门市海域使用管理规定",
+  "authority": "厦门市人民代表大会常务委员会",
+  "version": "索引公布日 2018-10-15，施行日 2018-11-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfe6fb2661db",
+  "total": 29,
+  "articles": [
+    {
+      "number": 12,
+      "part": "临时用海登记及季节性鱼苗捕捞审批",
+      "rule": "固定海域排他性开发利用在三个月以下须向市海洋行政主管部门登记，季节性鱼苗捕捞须向市渔业行政主管部门申请批准",
+      "claim": "固定海域排他性开发超过三个月时不触发本条临时登记规则",
+      "theorem": "LocalLaw.«福建省».«厦门市».«厦门市海域使用管理规定».overThreeMonthsOutsideTemporaryRegistration",
+      "text": "第十二条　使用某一固定海域从事排他性开发利用活动三个月以下的，须向市海洋行政主管部门办理临时用海登记。\n季节性鱼苗捕捞须向市渔业行政主管部门办理申请批准手续。"
+    },
+    {
+      "number": 19,
+      "part": "海域使用金上缴和用途",
+      "rule": "海域使用金全额上缴市财政，用于海域开发建设、保护和管理",
+      "claim": "保护用途仍须按全额上缴规则处理",
+      "theorem": "LocalLaw.«福建省».«厦门市».«厦门市海域使用管理规定».protectionUseRequiresFullRemittance",
+      "text": "第十九条　海域使用金全额上缴市财政，用于海域开发建设、保护和管理。"
+    }
+  ]
+}

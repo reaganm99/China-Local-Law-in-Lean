@@ -149,6 +149,75 @@ def official_select(text):
         if r:return [r[0],q,list(map(len,r[2:]))]
 
 
+MANDATE_KINDS={'指定办理主体与事项','职责主体与前置条件','指定事项与负责主体'}
+KINDS.update(MANDATE_KINDS)
+MANDATE_INTRO='''import LocalLaw.OfficeRemits
+/- 只核实原文分配的这一项职责、指定主体和相关办理记录。前提、权限地域、人员身份、例外及其他程序外部核实。
+主体是并列主体时，须核实原文要求的分工。未检出记录不表示失职。自动节选，待人工复核。 -/
+namespace LocalLaw.Supplement
+open LocalLaw.OfficeRemits
+
+'''
+MANDATE_BODY=r'[^，由。；;]{1,88}?(?:政府|部门|机关|机构|委员会|办事处|大会|主席团|代表团|组织|单位|企业|法院|检察院|管理局|团体|办公室|理事会|协会|工会|学校|服务中心|联合会|工作组|合作社|公司|村委会|居委会|常委会|会议|主管局|管理处|管理人|经营者|所有人|当事人|所有权人|申请人|持有人|使用人|权利人|经营人|经营户|责任人|管理者|行政主管|行政管理局|公安厅|教育厅|代表|代表小组|社区|村民小组|人民检察院|乡镇|街道|财政厅|司法厅|基金会|服务站|工作部门|办事机构|领导小组|财政局|理事长|主任|负责人)'
+def mandate_parse(q):
+    from duty_evidence import review_segment
+    from conditional_routes import PROCEDURAL_AVOID,STEP_BLOCK
+    from scoped_acts import balanced
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q) or STEP_BLOCK.search(q):return
+    if re.search(r'射击|发射|生物|防疫|接种|传染|病原|毒|化学|细菌|感染|监测系统|处置技术|作战|战备|军用|武器|枪|弹药|事故现场|安全检查|所称|有下列|是指|另有|除外|不再|但是|原则上|不得|不负责|不由|未由|不予|有权|谁负责|未按|应当由|可以由|依申请|改由|或由|或者由|分(?:别|级)由|并由|另由|委托.*负责|共同由|交由|，但|可以不|自行决定是否',q):return
+    main=q[:-1].split('，')
+    for i,part in enumerate(main):
+        m=re.fullmatch('([^由]*)由('+MANDATE_BODY+')(.*)',part)
+        if m:
+            topic,who,act=m.groups()
+            if topic.endswith(('自','理','原','事','经','因','缘','并','的','可','应','须','或','就','及','也','不','来','系','需','前','除','仍','同','均','一律','得','改','者','以','且','是','权','其')):continue
+            prefix='，'.join(main[:i]+([topic] if topic else []))
+            if not prefix or re.search('职权行使|未经|是否|要求|责令|所作|必须|建议|申请由|属于|应当|可以|无需|不能|禁止|承诺|所有权|所指|提请|委托|指定|决定由',prefix):continue
+            if act in ('负责','具体负责','统一负责','共同负责','承担','负责办理','负责实施'):
+                kind='指定事项与负责主体'
+                work=prefix
+            else:
+                kind='指定办理主体与事项'
+                work=act
+                if not re.match(r'^(?:按照|依法|依照|根据|会同|统一|共同|分别|指定|确定|另行|组织|授权|委托|承担|负担|支付|缴纳|决定|解释|负责|办理|管理|批准|审查|审核|备案|核准|公布|实施|执行|收取|报请|补偿|发放|印制|制定|审定|作出|调查|核定|认定|规定|设置|设立|主持|召集|发给|登记|编制|任免|聘任|审议|安排|征收|协商|提供|补助|处理|提出|出具|监督|考核|审计|受理|颁发|组织实施|推选|选举|保障|保管|协调|筹集|编印|进行|公告|审批|确认|建设|落实|审理|选派|列入|纳入|报送|调解|签发|批准|裁决|评定|评审|检查|报告|解答|商定|聘请|聘用|领导|筹措|确定|签署|撤销|评估|采购|核发|予以)',act):continue
+        else:
+            m=re.fullmatch('('+MANDATE_BODY+')(?:依法|分别|共同|具体|统一|按照各自职责)?负责(.+)',part)
+            if not m:continue
+            who,work=m.groups()
+            prefix='，'.join(main[:i])
+            kind='职责主体与前置条件'
+        if not 2<=len(work)<=190 or not all(balanced(t) for t in [prefix,who,work]):continue
+        if re.search('^(?:[与和向对经为按从报将受及由并各]级以外|[向报经将由从为受对按]|按照|根据|依照|经由|未经|要求|通过|指定|授权|有关规定|负责|提请|或者|委托|依照|听取|申请)|其职责|要求|担任|指导|负责(?!人)|应当|可以|认为|监督.*对|由|督促|建议|责令|委托其|申请|报送|确定为|规定的职责|确认|按照|配合|领导下|涉及|规定为|依照|根据|属于|审查|提出|须经',who):continue
+        if re.search('^(?:[、及的或和与在把向]|以及|人员|人|制度|制$|范围|事项|按照.*的$|的事项|机构|领导下|所作|作出.*的$)|(?:[及与或和的、前后时在按向将由对把]|共同|范围内|会同|负责|按照|依照|根据|有关规定|规定的|期间|程序|此项|条件下|依法|情况下|工作中|之日起|工作时|除外|或者|进行|通过|实施前|应当|属于|适用|产生的|所需|分工|之一|规定执行的|属于其职责|认定为|部门|制定的|机关|政府|单位|期间内|工作范围内|基础上|需要|标准和程序|权限和程序|活动中|申请后|承担的|批准的|期限内|职权范围内|批准后|所作的|委托的|事项的|领导下|情形|有关)$|[，](?:应当|可以|责令|另|由|根据前款)|[，、]分别|可以|应当|所需经费|直接负责|分别负责|监督检查的|法律责任|依照.*的规定$|所列|由.*负责|未依法|是否',work) and kind!='指定事项与负责主体':continue
+        if i<len(main)-1 and re.match('(?:方可|才能|的|时|经|不得|否则|但|情节|不能|未|涉及|除|拒不|构成|逾期)',main[i+1]):continue
+        return kind,prefix,who,work
+
+def mandate_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if not ('由' in q or '负责' in q) or x.count(q)!=1:continue
+        z=mandate_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
+def mandate_render(tag,kind,quote):
+    label,context,who,act=mandate_parse(quote)
+    assert label==kind and who in quote and (act in quote or act.replace("，","") in quote.replace("，",""))
+    return f'''def check_{tag} : Rule :=
+  ⟨"{who}", "{act}", .responsible⟩
+def applies_{tag} (confirm : String → Bool) (e : Evidence) : Bool :=
+  confirm "{context or '本条的权限和适用前提'}" && review check_{tag} e == .carriedOut
+theorem rule_{tag} (s : String → Bool) (e : Evidence) :
+    applies_{tag} s e = true ↔ s "{context or '本条的权限和适用前提'}" = true ∧
+    e.sameCase = true ∧ e.identity "{who}" = .yes ∧ e.jurisdiction = .yes ∧
+    e.withinRemit "{act}" = .yes ∧ e.conditions = .yes ∧ e.action "{who}" "{act}" = .yes := by
+  unfold applies_{tag}
+  rw [Bool.and_eq_true, beq_iff_eq]
+  exact and_congr_right fun _ => seen_iff check_{tag} e
+example : tests check_{tag} =
+    [.carriedOut, .absent, .pending, .outside, .outside, .pending, .outside, .pending,
+     .outside, .pending, .outside, .pending] := by rfl
+example (e : Evidence) : applies_{tag} (fun _ => false) e = false := rfl'''
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -160,6 +229,7 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in MANDATE_KINDS:return mandate_render(tag,kind,quote)
     if kind in OFFICIAL_KINDS:
         typ,mode,who,op,what=official_parse(quote)
     elif kind in OFFICE_KINDS:

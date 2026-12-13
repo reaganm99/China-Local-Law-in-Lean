@@ -1,0 +1,17 @@
+{
+  "title": "厦门市华侨捐赠兴办公益事业管理条例",
+  "authority": "厦门市人民代表大会常务委员会",
+  "version": "国家库快照版本 4028abcc6127779301612802eeba4490",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc6127779301612802eeba4490",
+  "total": 34,
+  "articles": [
+    {
+      "number": 12,
+      "part": "侨捐工程费用免征",
+      "rule": "华侨捐赠兴建公益事业工程免征城市基础设施配套费和土地使用费",
+      "claim": "符合条件的侨捐工程免征土地使用费",
+      "theorem": "LocalLaw.«福建省».«厦门市».«厦门市华侨捐赠兴办公益事业管理条例».eligibleProjectExemptFromLandUseFee",
+      "text": "第十二条　华侨捐赠兴建公益事业工程项目（以下称侨捐工程）免征城市基础设施配套费和土地使用费。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "漳州古城保护条例",
+  "authority": "漳州市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-15，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a047d29a420f4d",
+  "total": 33,
+  "articles": [
+    {
+      "number": 16,
+      "part": "古城核心保护范围内慢行交通",
+      "rule": "核心区倡导步行，对机动车和非机动车实行必要管控，适度采取禁行或限行",
+      "claim": "核心区的机动车和非机动车均属于通行管控对象",
+      "theorem": "LocalLaw.«福建省».«漳州市».«漳州古城保护条例».bothVehicleModesSubjectToControl",
+      "text": "第十六条　漳州古城核心保护范围内倡导步行为主的慢行交通，对机动车、非机动车通行进行必要管控，适度禁行或者限行。"
+    }
+  ]
+}

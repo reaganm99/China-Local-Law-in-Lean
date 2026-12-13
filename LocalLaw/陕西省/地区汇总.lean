@@ -49,6 +49,7 @@ import LocalLaw.«陕西省».«咸阳市».«条文补录17201»
 import LocalLaw.«陕西省».«咸阳市».«条文补录1801»
 import LocalLaw.«陕西省».«咸阳市».«条文补录18601»
 import LocalLaw.«陕西省».«咸阳市».«条文补录1901»
+import LocalLaw.«陕西省».«咸阳市».«条文补录19501»
 import LocalLaw.«陕西省».«咸阳市».«条文补录2001»
 import LocalLaw.«陕西省».«咸阳市».«条文补录2101»
 import LocalLaw.«陕西省».«咸阳市».«条文补录2201»
@@ -155,6 +156,8 @@ import LocalLaw.«陕西省».«商洛市».«条文补录1801»
 import LocalLaw.«陕西省».«商洛市».«条文补录18401»
 import LocalLaw.«陕西省».«商洛市».«条文补录18501»
 import LocalLaw.«陕西省».«商洛市».«条文补录1901»
+import LocalLaw.«陕西省».«商洛市».«条文补录19301»
+import LocalLaw.«陕西省».«商洛市».«条文补录19701»
 import LocalLaw.«陕西省».«商洛市».«条文补录2001»
 import LocalLaw.«陕西省».«商洛市».«条文补录201»
 import LocalLaw.«陕西省».«商洛市».«条文补录2101»
@@ -278,6 +281,8 @@ import LocalLaw.«陕西省».«安康市».«条文补录18501»
 import LocalLaw.«陕西省».«安康市».«条文补录18601»
 import LocalLaw.«陕西省».«安康市».«条文补录18801»
 import LocalLaw.«陕西省».«安康市».«条文补录1901»
+import LocalLaw.«陕西省».«安康市».«条文补录19301»
+import LocalLaw.«陕西省».«安康市».«条文补录19501»
 import LocalLaw.«陕西省».«安康市».«条文补录2001»
 import LocalLaw.«陕西省».«安康市».«条文补录201»
 import LocalLaw.«陕西省».«安康市».«条文补录2101»
@@ -394,6 +399,7 @@ import LocalLaw.«陕西省».«宝鸡市».«条文补录1701»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录1801»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录18601»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录1901»
+import LocalLaw.«陕西省».«宝鸡市».«条文补录19701»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录2001»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录2101»
 import LocalLaw.«陕西省».«宝鸡市».«条文补录2201»
@@ -710,6 +716,13 @@ import LocalLaw.«陕西省».«本级».«条文补录18701»
 import LocalLaw.«陕西省».«本级».«条文补录18801»
 import LocalLaw.«陕西省».«本级».«条文补录18901»
 import LocalLaw.«陕西省».«本级».«条文补录1901»
+import LocalLaw.«陕西省».«本级».«条文补录19101»
+import LocalLaw.«陕西省».«本级».«条文补录19201»
+import LocalLaw.«陕西省».«本级».«条文补录19301»
+import LocalLaw.«陕西省».«本级».«条文补录19401»
+import LocalLaw.«陕西省».«本级».«条文补录19501»
+import LocalLaw.«陕西省».«本级».«条文补录19601»
+import LocalLaw.«陕西省».«本级».«条文补录19701»
 import LocalLaw.«陕西省».«本级».«条文补录2001»
 import LocalLaw.«陕西省».«本级».«条文补录201»
 import LocalLaw.«陕西省».«本级».«条文补录2101»
@@ -1238,6 +1251,12 @@ import LocalLaw.«陕西省».«西安市».«条文补录18601»
 import LocalLaw.«陕西省».«西安市».«条文补录18801»
 import LocalLaw.«陕西省».«西安市».«条文补录18901»
 import LocalLaw.«陕西省».«西安市».«条文补录1901»
+import LocalLaw.«陕西省».«西安市».«条文补录19101»
+import LocalLaw.«陕西省».«西安市».«条文补录19301»
+import LocalLaw.«陕西省».«西安市».«条文补录19401»
+import LocalLaw.«陕西省».«西安市».«条文补录19501»
+import LocalLaw.«陕西省».«西安市».«条文补录19601»
+import LocalLaw.«陕西省».«西安市».«条文补录19701»
 import LocalLaw.«陕西省».«西安市».«条文补录2001»
 import LocalLaw.«陕西省».«西安市».«条文补录201»
 import LocalLaw.«陕西省».«西安市».«条文补录2101»
@@ -1374,6 +1393,7 @@ import LocalLaw.«陕西省».«铜川市».«条文补录1801»
 import LocalLaw.«陕西省».«铜川市».«条文补录18401»
 import LocalLaw.«陕西省».«铜川市».«条文补录18601»
 import LocalLaw.«陕西省».«铜川市».«条文补录1901»
+import LocalLaw.«陕西省».«铜川市».«条文补录19501»
 import LocalLaw.«陕西省».«铜川市».«条文补录2001»
 import LocalLaw.«陕西省».«铜川市».«条文补录2101»
 import LocalLaw.«陕西省».«铜川市».«条文补录2201»

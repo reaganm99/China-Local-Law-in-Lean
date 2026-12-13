@@ -2,7 +2,7 @@
 
 [返回江西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **11 件**。其中 11 件合计 **374 条**，0 件条数待核。已开始 11 件，含 351 条规则和 11 条施行日。
+候选 **11 件**。其中 11 件合计 **374 条**，0 件条数待核。已开始 11 件，含 355 条规则和 11 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -11,6 +11,86 @@
 补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。施行日仅检查起始日期，列举项按原文顺序输入。
 
 “义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。
+
+### [新余市仙女湖水体保护条例](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168dba2cb470d13)
+
+索引公布日 2018-04-09，施行日 2018-06-01。
+
+> 第四条　饮用水源一级保护区、二级保护区的水质，适用《地表水环境质量标准》Ⅱ类水质标准;准保护区的水质，适用《地表水环境质量标准》Ⅲ类水质标准。
+
+[第 4 条 · 保护区水质标准 · 查看 Lean 形式化](新余市仙女湖水体保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护区水质标准。饮用水源一级和二级保护区均适用Ⅱ类标准，准保护区适用Ⅲ类标准。 -/
+inductive XiannvLakeProtectionZone where
+  | primary | secondary | buffer
+
+def xiannvLakeWaterStandard : XiannvLakeProtectionZone → Nat
+  | .primary | .secondary => 2
+  | .buffer => 3
+
+theorem xiannvLakeWaterStandardByZone :
+    xiannvLakeWaterStandard .primary = 2 ∧
+    xiannvLakeWaterStandard .secondary = 2 ∧
+    xiannvLakeWaterStandard .buffer = 3 := ⟨rfl, rfl, rfl⟩
+
+example : xiannvLakeWaterStandard .secondary = 2 := rfl
+example : xiannvLakeWaterStandard .buffer ≠ 2 := by
+  unfold xiannvLakeWaterStandard
+  decide
+```
+
+</details>
+
+> 第二十二条　仙女湖区管委会负责对其管理范围内的仙女湖水质进行日常巡查管理，打捞和处置湖面垃圾、水草等漂浮物，编制生态养鱼计划和实施有利于净化水质的鱼苗投放计划,取消承包养殖。在饮用水源二级保护区外合理划定准钓区域。
+
+[第 22 条 · 管委会管理职责及准钓区域 · 查看 Lean 形式化](新余市仙女湖水体保护条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管委会管理职责及准钓区域。将管理范围内日常水质巡查和漂浮物处置、生态养鱼及鱼苗投放的计划职责、取消承包养殖和准钓区域的选址条件编码为义务要件。 -/
+structure XiannvLakeCommitteeWork where
+  routineWaterInspection : Bool
+  floatingDebrisRemovalAndDisposal : Bool
+  ecologicalFishFarmingPlanPrepared : Bool
+  waterPurifyingStockingPlanImplemented : Bool
+  contractFarmingCancelled : Bool
+  fishingAreaReasonablyDesignated : Bool
+  fishingAreaOutsideSecondaryZone : Bool
+
+def xiannvLakeCommitteeWorkComplies
+    (withinManagementArea : Bool) (work : XiannvLakeCommitteeWork) : Bool :=
+  (!withinManagementArea ||
+    (work.routineWaterInspection && work.floatingDebrisRemovalAndDisposal)) &&
+  work.ecologicalFishFarmingPlanPrepared &&
+  work.waterPurifyingStockingPlanImplemented &&
+  work.contractFarmingCancelled &&
+  work.fishingAreaReasonablyDesignated &&
+  work.fishingAreaOutsideSecondaryZone
+
+theorem xiannvLakeCommitteeRequirements (work : XiannvLakeCommitteeWork) :
+    xiannvLakeCommitteeWorkComplies true work = true ↔
+      work.routineWaterInspection = true ∧
+      work.floatingDebrisRemovalAndDisposal = true ∧
+      work.ecologicalFishFarmingPlanPrepared = true ∧
+      work.waterPurifyingStockingPlanImplemented = true ∧
+      work.contractFarmingCancelled = true ∧
+      work.fishingAreaReasonablyDesignated = true ∧
+      work.fishingAreaOutsideSecondaryZone = true := by
+  simp [xiannvLakeCommitteeWorkComplies, and_assoc]
+
+example : xiannvLakeCommitteeWorkComplies true ⟨true, true, true, true, true, true, true⟩
+    = true := rfl
+example : xiannvLakeCommitteeWorkComplies true ⟨true, true, true, true, true, true, false⟩
+    = false := rfl
+```
+
+</details>
 
 ### [新余市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a299670091070)
 
@@ -94,6 +174,54 @@ theorem boundary : ¬ started 20251231 ∧ started 20260101 := by
 
 example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
   reached_later ha hab
+```
+
+</details>
+
+### [新余市农村房屋建设管理条例](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2a89cad5414e)
+
+索引公布日 2023-07-01，施行日 2023-07-01。
+
+> 第三十五条　本条例中农村村民是指具有本市农村集体经济组织常住户口的村民。
+> 户是指具有本市农村集体经济组织常住户口且享有法定权利、履行相应义务、享受集体资产和收益分配的集体经济组织成员家庭。
+
+[第 35 条 · 农村村民及户的定义 · 查看 Lean 形式化](新余市农村房屋建设管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村村民及户的定义。农村村民须具有本市农村集体经济组织常住户口。户还须为集体经济组织成员家庭，并享有法定权利、履行相应义务及享受集体资产和收益分配。 -/
+def isXinyuRuralVillager (isVillager hasLocalCollectivePermanentRegistration : Bool) : Bool :=
+  isVillager && hasLocalCollectivePermanentRegistration
+
+structure XinyuRuralHouseholdFacts where
+  hasLocalCollectivePermanentRegistration : Bool
+  isCollectiveMemberFamily : Bool
+  enjoysStatutoryRights : Bool
+  fulfillsCorrespondingDuties : Bool
+  enjoysCollectiveAssetAndIncomeDistribution : Bool
+
+def isXinyuRuralHousehold (facts : XinyuRuralHouseholdFacts) : Bool :=
+  facts.hasLocalCollectivePermanentRegistration &&
+  facts.isCollectiveMemberFamily &&
+  facts.enjoysStatutoryRights &&
+  facts.fulfillsCorrespondingDuties &&
+  facts.enjoysCollectiveAssetAndIncomeDistribution
+
+theorem xinyuRuralHouseholdEligibility (facts : XinyuRuralHouseholdFacts) :
+    isXinyuRuralHousehold facts = true ↔
+      facts.hasLocalCollectivePermanentRegistration = true ∧
+      facts.isCollectiveMemberFamily = true ∧
+      facts.enjoysStatutoryRights = true ∧
+      facts.fulfillsCorrespondingDuties = true ∧
+      facts.enjoysCollectiveAssetAndIncomeDistribution = true := by
+  simp [isXinyuRuralHousehold, and_assoc]
+
+example : isXinyuRuralVillager true true = true := rfl
+example : isXinyuRuralVillager true false = false := rfl
+example : isXinyuRuralHousehold ⟨true, true, true, true, true⟩ = true := rfl
+example : isXinyuRuralHousehold ⟨true, true, true, false, true⟩ = false := rfl
 ```
 
 </details>
@@ -182,6 +310,50 @@ def penaltyReference : SupplyKind → PenaltyReference
 theorem ruralReference : penaltyReference .rural = .jiangxiRuralSupplyRegulation := rfl
 example : penaltyReference .urban = .urbanSupplyRegulation := rfl
 example : penaltyReference .urban ≠ .jiangxiRuralSupplyRegulation := by decide
+```
+
+</details>
+
+### [新余市孔目江水体保护条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310192e15ebac0628d)
+
+索引公布日 2024-10-10，施行日 2025-01-01。
+
+> 第十八条　孔目江流域饮用水水源一级保护区内水质不得低于国家《地表水环境质量标准》Ⅱ类标准，二级保护区和准保护区内水质不得低于国家《地表水环境质量标准》Ⅲ类标准。
+
+[第 18 条 · 饮用水水源保护区水质下限 · 查看 Lean 形式化](新余市孔目江水体保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 饮用水水源保护区水质下限。一级保护区须达到至少Ⅱ类，二级和准保护区须达到至少Ⅲ类。按Ⅰ类至Ⅴ类由优到劣排列。 -/
+inductive KongmuProtectionZone where
+  | primary | secondary | buffer
+
+inductive KongmuWaterQualityClass where
+  | classI | classII | classIII | classIV | classV
+
+def kongmuWaterQualityRank : KongmuWaterQualityClass → Nat
+  | .classI => 1
+  | .classII => 2
+  | .classIII => 3
+  | .classIV => 4
+  | .classV => 5
+
+def kongmuWaterQualityComplies
+    (zone : KongmuProtectionZone) (quality : KongmuWaterQualityClass) : Bool :=
+  decide (kongmuWaterQualityRank quality ≤
+    match zone with
+    | .primary => 2
+    | .secondary | .buffer => 3)
+
+theorem kongmuClassThreeMeetsOnlyLowerThreshold :
+    kongmuWaterQualityComplies .primary .classIII = false ∧
+    kongmuWaterQualityComplies .secondary .classIII = true ∧
+    kongmuWaterQualityComplies .buffer .classIII = true := ⟨rfl, rfl, rfl⟩
+
+example : kongmuWaterQualityComplies .primary .classII = true := rfl
+example : kongmuWaterQualityComplies .buffer .classIV = false := rfl
 ```
 
 </details>
@@ -668,14 +840,14 @@ example : governsExactBoundary .descriptiveBoundary = false := rfl
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
+| [新余市仙女湖水体保护条例](原文/新余市仙女湖水体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168dba2cb470d13) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 按项核对列明范围](条文补录9301.lean#L12) · [4](新余市仙女湖水体保护条例.lean#L11) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 直接负责事项](条文补录801.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L16) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 12 条 · 禁止行为](条文补录001.lean#L14) · [第 13 条 · 禁止行为](条文补录001.lean#L32) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 鼓励事项](条文补录1501.lean#L12) · [第 17 条 · 义务](行为规范001.lean#L24) · [第 18 条 · 办理程度核对](条文补录2501.lean#L13) · [第 19 条 · 并列行为核对](条文补录2301.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L28) · [第 21 条 · 普遍禁止](条文补录701.lean#L14) · [22](新余市仙女湖水体保护条例.lean#L33) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 24 条 · 义务](行为规范001.lean#L32) · [第 25 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L36) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 29 条 · 任一情形](条文补录001.lean#L47) · [第 30 条 · 罚款区间](数值规则.lean#L11) · [第 31 条 · 罚款区间](条文补录001.lean#L64) · [第 32 条 · 罚款区间](条文补录001.lean#L85) · [第 33 条 · 罚款区间](条文补录001.lean#L101) · [第 34 条 · 罚款区间](条文补录001.lean#L115) · [第 35 条 · 同版引款前件](条文补录10201.lean#L12) · [第 36 条 · 罚款上限](条文补录101.lean#L13) · [第 37 条 · 罚款区间](条文补录001.lean#L128) · [第 38 条 · 法律法规转致](条文补录1001.lean#L13) · [第 39 条 · 施行日](条文补录001.lean#L141) |
 | [新余市养犬管理条例](原文/新余市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a299670091070) | 34 | [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 决定审批主体](条文补录2201.lean#L12) · [第 4 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 6 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L43) · [第 8 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 11 条 · 制定编制主体](条文补录2201.lean#L25) · [第 12 条 · 明确要求的前件与履行记录](条文补录17201.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L47) · [第 15 条 · 工作日数余量](条文补录001.lean#L154) · [第 16 条 · 条件义务](条文补录401.lean#L15) · [17](新余市养犬管理条例.lean#L11) · [第 18 条 · 日数余量](条文补录001.lean#L178) · [第 19 条 · 分项义务](条文补录301.lean#L14) · [20](新余市养犬管理条例.lean#L35) · [第 21 条 · 主体许可行为](条文补录901.lean#L12) · [第 22 条 · 同一记录可选事项核对](条文补录6701.lean#L11) · [第 23 条 · 分项义务](条文补录301.lean#L35) · [第 24 条 · 鼓励事项](条文补录1501.lean#L26) · [第 25 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 27 条 · 日数余量](条文补录001.lean#L191) · [第 28 条 · 文书及材料核对](条文补录3001.lean#L12) · [第 30 条 · 罚款区间](条文补录001.lean#L205) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 32 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 33 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [34](施行日期.lean#L1) |
+| [新余市农村房屋建设管理条例](原文/新余市农村房屋建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2a89cad5414e) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 规划方案核对](条文补录1401.lean#L26) · [第 6 条 · 阶段义务](条文补录501.lean#L15) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L28) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 10 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 12 条 · 任一情形](条文补录001.lean#L221) · [第 13 条 · 可选行为及其限定核对](条文补录7601.lean#L12) · [第 14 条 · 分句条件义务](条文补录601.lean#L27) · [第 15 条 · 数量上限](条文补录101.lean#L24) · [第 16 条 · 义务](行为规范001.lean#L54) · [第 17 条 · 阶段义务](条文补录501.lean#L28) · [第 18 条 · 期限余量](数值规则.lean#L24) · [第 19 条 · 义务](行为规范001.lean#L58) · [第 20 条 · 阶段义务](条文补录501.lean#L41) · [第 21 条 · 完整前件与应办分支](条文补录13201.lean#L11) · [第 22 条 · 条件许可行为](条文补录901.lean#L25) · [第 23 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L62) · [第 25 条 · 义务](行为规范001.lean#L66) · [第 26 条 · 鼓励事项](条文补录1501.lean#L40) · [第 27 条 · 鼓励事项](条文补录1501.lean#L54) · [第 28 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 29 条 · 公示公开要求](条文补录2401.lean#L11) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 31 条 · 罚款区间](条文补录001.lean#L245) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 33 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 34 条 · 另有规定援引核对](条文补录8001.lean#L26) · [35](新余市农村房屋建设管理条例.lean#L11) · [第 36 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 37 条 · 施行日](条文补录14401.lean#L14) |
 | [新余市城乡供水一体化管理条例](原文/新余市城乡供水一体化管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c0fb653018c13b7b85a0b77) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](新余市城乡供水一体化管理条例.lean#L11) · [第 3 条 · 行动优先性核对](条文补录2501.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 会同办理](条文补录1201.lean#L13) · [第 7 条 · 分句条件禁止](条文补录601.lean#L40) · [第 8 条 · 规划方案核对](条文补录1401.lean#L39) · [第 9 条 · 及时办理](条文补录1201.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L73) · [第 11 条 · 条件义务](条文补录401.lean#L41) · [第 12 条 · 会同办理](条文补录1201.lean#L39) · [13](新余市城乡供水一体化管理条例.lean#L23) · [第 14 条 · 分句条件义务](条文补录601.lean#L53) · [第 15 条 · 分句条件义务](条文补录601.lean#L66) · [第 16 条 · 分项义务](条文补录301.lean#L57) · [第 17 条 · 义务](行为规范001.lean#L77) · [第 18 条 · 主体许可行为](条文补录901.lean#L38) · [第 19 条 · 禁止行为](条文补录001.lean#L258) · [20](新余市城乡供水一体化管理条例.lean#L38) · [第 21 条 · 任一情形](条文补录001.lean#L277) · [22](新余市城乡供水一体化管理条例.lean#L49) · [第 23 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 24 条 · 施行日](条文补录001.lean#L292) |
+| [新余市孔目江水体保护条例](原文/新余市孔目江水体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192e15ebac0628d) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L84) · [第 6 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 义务](行为规范001.lean#L88) · [第 8 条 · 并列三项任务](条文补录1101.lean#L13) · [第 9 条 · 并列三项任务](条文补录1101.lean#L26) · [第 10 条 · 并列四项任务](条文补录1101.lean#L39) · [第 11 条 · 并列行为核对](条文补录2301.lean#L26) · [第 12 条 · 会同职责核对](条文补录2801.lean#L26) · [第 13 条 · 义务](行为规范001.lean#L92) · [第 14 条 · 义务](行为规范001.lean#L96) · [第 15 条 · 禁止行为](条文补录001.lean#L305) · [第 16 条 · 禁止行为](条文补录001.lean#L327) · [第 17 条 · 可选行为记录](条文补录9901.lean#L12) · [18](新余市孔目江水体保护条例.lean#L11) · [第 19 条 · 普遍禁止](条文补录701.lean#L40) · [第 20 条 · 义务](行为规范001.lean#L100) · [第 21 条 · 禁止行为](条文补录001.lean#L343) · [第 22 条 · 禁止行为](条文补录001.lean#L360) · [第 23 条 · 义务](行为规范001.lean#L104) · [第 24 条 · 禁止行为](条文补录001.lean#L380) · [第 25 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 26 条 · 明示途径核对](条文补录2701.lean#L12) · [第 27 条 · 村居委员会职责](条文补录701.lean#L53) · [第 28 条 · 义务](行为规范001.lean#L108) · [第 29 条 · 义务](行为规范001.lean#L112) · [第 30 条 · 义务](行为规范001.lean#L116) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 32 条 · 分句条件义务](条文补录601.lean#L79) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 34 条 · 罚款区间](数值规则.lean#L37) · [第 35 条 · 罚款区间](条文补录001.lean#L396) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 37 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 39 条 · 施行日](条文补录001.lean#L410) |
 | [新余市文明行为促进条例](原文/新余市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818185c967e20185cd29ace12f72) | 29 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L81) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 7 条 · 义务](行为规范001.lean#L123) · [8](新余市文明行为促进条例.lean#L11) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 11 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 13 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 15 条 · 首项核对办理要求](条文补录17501.lean#L12) · [第 16 条 · 按项核对政策支持](条文补录9301.lean#L47) · [第 17 条 · 首项核对政策支持](条文补录17501.lean#L33) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 19 条 · 加强工作](条文补录1701.lean#L25) · [第 20 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 21 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 22 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 24 条 · 并列行为核对](条文补录2301.lean#L40) · [第 25 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [26](新余市文明行为促进条例.lean#L34) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 28 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 29 条 · 施行日](条文补录001.lean#L423) |
 | [新余市爱国卫生工作条例](原文/新余市爱国卫生工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197c4c78be712c4) | 34 | [1](新余市爱国卫生工作条例.lean#L11) · [第 2 条 · 地域边界与适用事项比对](条文补录14202.lean#L11) · [3](新余市爱国卫生工作条例.lean#L21) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L130) · [第 7 条 · 义务](行为规范001.lean#L134) · [第 8 条 · 分项义务](条文补录301.lean#L98) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 10 条 · 并列三项任务](条文补录1101.lean#L52) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 12 条 · 组织开展活动](条文补录1701.lean#L51) · [第 13 条 · 加强工作](条文补录1701.lean#L64) · [第 14 条 · 明示途径核对](条文补录2701.lean#L25) · [15](新余市爱国卫生工作条例.lean#L31) · [16](新余市爱国卫生工作条例.lean#L46) · [第 17 条 · 分句条件义务](条文补录601.lean#L92) · [第 18 条 · 鼓励事项](条文补录1501.lean#L68) · [19](新余市爱国卫生工作条例.lean#L60) · [20](新余市爱国卫生工作条例.lean#L72) · [21](新余市爱国卫生工作条例.lean#L82) · [22](新余市爱国卫生工作条例.lean#L94) · [23](新余市爱国卫生工作条例.lean#L104) · [第 24 条 · 并列两项任务](条文补录1101.lean#L65) · [第 25 条 · 督促职责核对](条文补录2801.lean#L39) · [第 26 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [27](新余市爱国卫生工作条例.lean#L115) · [第 28 条 · 及时办理](条文补录1201.lean#L52) · [第 29 条 · 罚款区间](条文补录001.lean#L436) · [第 30 条 · 罚款区间](数值规则.lean#L51) · [第 31 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 33 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 34 条 · 施行日](条文补录001.lean#L449) |
 | [新余市畜禽养殖污染防治条例](原文/新余市畜禽养殖污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601657accd0e90c89) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L119) · [3](新余市畜禽养殖污染防治条例.lean#L11) · [第 4 条 · 规定要求核对](条文补录1401.lean#L52) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L105) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 7 条 · 鼓励事项](条文补录1501.lean#L82) · [8](新余市畜禽养殖污染防治条例.lean#L21) · [第 9 条 · 加强工作力度核对](条文补录2801.lean#L52) · [10](新余市畜禽养殖污染防治条例.lean#L31) · [第 11 条 · 依法办理主体核对](条文补录5501.lean#L12) · [12](新余市畜禽养殖污染防治条例.lean#L52) · [第 13 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 14 条 · 及时办理](条文补录1201.lean#L65) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 17 条 · 明示途径核对](条文补录2701.lean#L38) · [第 18 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 19 条 · 罚款区间](条文补录001.lean#L462) · [第 20 条 · 罚款区间](条文补录001.lean#L475) · [第 21 条 · 罚款区间](条文补录001.lean#L488) · [第 22 条 · 罚款区间](条文补录001.lean#L501) · [第 23 条 · 罚款区间](数值规则.lean#L64) · [第 24 条 · 法律法规转致](条文补录1001.lean#L52) · [25](新余市畜禽养殖污染防治条例.lean#L63) · [第 26 条 · 施行日](条文补录001.lean#L516) |
 | [新余市立法条例](原文/新余市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127efe4022fb3) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 机关边界与适用事项比对](条文补录14202.lean#L26) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 5 条 · 工作措施与目标分列核对](条文补录14802.lean#L12) · [第 6 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 7 条 · 衔接关系核对](条文补录2701.lean#L51) · [第 8 条 · 阶段义务](条文补录501.lean#L54) · [第 9 条 · 阶段义务](条文补录501.lean#L67) · [第 10 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 11 条 · 征求职责核对](条文补录2801.lean#L65) · [第 12 条 · 可选行为记录](条文补录9901.lean#L31) · [第 13 条 · 义务](行为规范001.lean#L141) · [第 14 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [16](新余市立法条例.lean#L11) · [第 17 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [第 19 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 20 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 21 条 · 派员职责核对](条文补录2801.lean#L78) · [第 22 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 24 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 25 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 27 条 · 全体过半数核对](条文补录14801.lean#L12) · [第 28 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 29 条 · 条件义务](条文补录401.lean#L54) · [第 30 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 31 条 · 条件许可行为](条文补录901.lean#L51) · [第 32 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 34 条 · 可选议事与提交程序](条文补录3101.lean#L110) · [第 35 条 · 邀请职责核对](条文补录2801.lean#L91) · [第 36 条 · 条件义务](条文补录401.lean#L67) · [第 37 条 · 阶段义务](条文补录501.lean#L80) · [第 38 条 · 报告报送要求](条文补录2401.lean#L24) · [第 39 条 · 数量下限](条文补录101.lean#L35) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 41 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 42 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 43 条 · 过半数](条文补录101.lean#L46) · [第 44 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 45 条 · 可选办理方式](条文补录3101.lean#L124) · [第 46 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 47 条 · 并列行为核对](条文补录2301.lean#L54) · [第 48 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [49](新余市立法条例.lean#L30) · [第 50 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 51 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 52 条 · 义务](行为规范001.lean#L145) · [第 53 条 · 过半数](条文补录101.lean#L61) · [第 54 条 · 报请批准或通过与结果记录](条文补录14803.lean#L13) · [第 57 条 · 义务](行为规范001.lean#L149) · [第 58 条 · 及时办理](条文补录1201.lean#L78) · [第 59 条 · 期限余量](数值规则.lean#L77) · [第 60 条 · 主体许可行为](条文补录901.lean#L64) · [第 61 条 · 可选行为逐份记录核对](条文补录9101.lean#L48) · [第 62 条 · 施行日](条文补录14201.lean#L14) |
 | [新余市颐养之家条例](原文/新余市颐养之家条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f52be348c3fa7) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L135) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 8 条 · 鼓励事项](条文补录1501.lean#L96) · [第 9 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 10 条 · 主体许可行为](条文补录901.lean#L77) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [12](新余市颐养之家条例.lean#L13) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L77) · [第 15 条 · 义务](行为规范001.lean#L156) · [第 16 条 · 义务](行为规范001.lean#L160) · [第 17 条 · 义务](行为规范001.lean#L164) · [第 18 条 · 义务](行为规范001.lean#L168) · [第 19 条 · 并列两项任务](条文补录1101.lean#L78) · [第 20 条 · 义务](行为规范001.lean#L172) · [第 21 条 · 义务与禁止](条文补录601.lean#L105) · [第 22 条 · 规定要求核对](条文补录1401.lean#L65) · [第 23 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L176) · [第 25 条 · 并列义务](条文补录401.lean#L80) · [第 26 条 · 限期指令核对](条文补录2601.lean#L12) · [第 27 条 · 法律法规转致](条文补录1001.lean#L65) · [第 28 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 29 条 · 义务](行为规范001.lean#L180) · [第 30 条 · 施行日](条文补录001.lean#L529) |
 | [江西仰天岗国家森林公园保护条例](原文/江西仰天岗国家森林公园保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e0900b9d11ed7) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [2](江西仰天岗国家森林公园保护条例.lean#L11) · [第 3 条 · 并列义务](条文补录401.lean#L93) · [第 4 条 · 并列原则核对](条文补录1401.lean#L78) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 同一记录可选事项核对](条文补录6701.lean#L43) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 9 条 · 触发事实下的义务记录](条文补录12301.lean#L13) · [第 10 条 · 禁止行为](条文补录001.lean#L542) · [第 11 条 · 罚款区间](条文补录001.lean#L567) · [第 12 条 · 责令事项核对](条文补录2601.lean#L26) · [第 13 条 · 责令事项核对](条文补录2601.lean#L40) · [第 14 条 · 罚款区间](条文补录001.lean#L580) · [第 15 条 · 罚款区间](条文补录001.lean#L593) · [第 16 条 · 罚款区间](条文补录001.lean#L611) · [第 17 条 · 罚款区间](数值规则.lean#L91) · [第 18 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 19 条 · 法律法规转致](条文补录1001.lean#L78) · [第 20 条 · 施行日](条文补录14201.lean#L31) |
-| [新余市仙女湖水体保护条例](原文/新余市仙女湖水体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb688822730168dba2cb470d13) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 按项核对列明范围](条文补录9301.lean#L12) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 直接负责事项](条文补录801.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L16) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 11 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 12 条 · 禁止行为](条文补录001.lean#L14) · [第 13 条 · 禁止行为](条文补录001.lean#L32) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 鼓励事项](条文补录1501.lean#L12) · [第 17 条 · 义务](行为规范001.lean#L24) · [第 18 条 · 办理程度核对](条文补录2501.lean#L13) · [第 19 条 · 并列行为核对](条文补录2301.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L28) · [第 21 条 · 普遍禁止](条文补录701.lean#L14) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 24 条 · 义务](行为规范001.lean#L32) · [第 25 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 26 条 · 义务](行为规范001.lean#L36) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 29 条 · 任一情形](条文补录001.lean#L47) · [第 30 条 · 罚款区间](数值规则.lean#L11) · [第 31 条 · 罚款区间](条文补录001.lean#L64) · [第 32 条 · 罚款区间](条文补录001.lean#L85) · [第 33 条 · 罚款区间](条文补录001.lean#L101) · [第 34 条 · 罚款区间](条文补录001.lean#L115) · [第 35 条 · 同版引款前件](条文补录10201.lean#L12) · [第 36 条 · 罚款上限](条文补录101.lean#L13) · [第 37 条 · 罚款区间](条文补录001.lean#L128) · [第 38 条 · 法律法规转致](条文补录1001.lean#L13) · [第 39 条 · 施行日](条文补录001.lean#L141) |
-| [新余市农村房屋建设管理条例](原文/新余市农村房屋建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2a89cad5414e) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 直接负责事项](条文补录801.lean#L26) · [第 5 条 · 规划方案核对](条文补录1401.lean#L26) · [第 6 条 · 阶段义务](条文补录501.lean#L15) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 条件义务](条文补录401.lean#L28) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 10 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 11 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 12 条 · 任一情形](条文补录001.lean#L221) · [第 13 条 · 可选行为及其限定核对](条文补录7601.lean#L12) · [第 14 条 · 分句条件义务](条文补录601.lean#L27) · [第 15 条 · 数量上限](条文补录101.lean#L24) · [第 16 条 · 义务](行为规范001.lean#L54) · [第 17 条 · 阶段义务](条文补录501.lean#L28) · [第 18 条 · 期限余量](数值规则.lean#L24) · [第 19 条 · 义务](行为规范001.lean#L58) · [第 20 条 · 阶段义务](条文补录501.lean#L41) · [第 21 条 · 完整前件与应办分支](条文补录13201.lean#L11) · [第 22 条 · 条件许可行为](条文补录901.lean#L25) · [第 23 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L62) · [第 25 条 · 义务](行为规范001.lean#L66) · [第 26 条 · 鼓励事项](条文补录1501.lean#L40) · [第 27 条 · 鼓励事项](条文补录1501.lean#L54) · [第 28 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 29 条 · 公示公开要求](条文补录2401.lean#L11) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 31 条 · 罚款区间](条文补录001.lean#L245) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 33 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 34 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 36 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 37 条 · 施行日](条文补录14401.lean#L14) |
-| [新余市孔目江水体保护条例](原文/新余市孔目江水体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310192e15ebac0628d) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L84) · [第 6 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 义务](行为规范001.lean#L88) · [第 8 条 · 并列三项任务](条文补录1101.lean#L13) · [第 9 条 · 并列三项任务](条文补录1101.lean#L26) · [第 10 条 · 并列四项任务](条文补录1101.lean#L39) · [第 11 条 · 并列行为核对](条文补录2301.lean#L26) · [第 12 条 · 会同职责核对](条文补录2801.lean#L26) · [第 13 条 · 义务](行为规范001.lean#L92) · [第 14 条 · 义务](行为规范001.lean#L96) · [第 15 条 · 禁止行为](条文补录001.lean#L305) · [第 16 条 · 禁止行为](条文补录001.lean#L327) · [第 17 条 · 可选行为记录](条文补录9901.lean#L12) · [第 19 条 · 普遍禁止](条文补录701.lean#L40) · [第 20 条 · 义务](行为规范001.lean#L100) · [第 21 条 · 禁止行为](条文补录001.lean#L343) · [第 22 条 · 禁止行为](条文补录001.lean#L360) · [第 23 条 · 义务](行为规范001.lean#L104) · [第 24 条 · 禁止行为](条文补录001.lean#L380) · [第 25 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 26 条 · 明示途径核对](条文补录2701.lean#L12) · [第 27 条 · 村居委员会职责](条文补录701.lean#L53) · [第 28 条 · 义务](行为规范001.lean#L108) · [第 29 条 · 义务](行为规范001.lean#L112) · [第 30 条 · 义务](行为规范001.lean#L116) · [第 31 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 32 条 · 分句条件义务](条文补录601.lean#L79) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 34 条 · 罚款区间](数值规则.lean#L37) · [第 35 条 · 罚款区间](条文补录001.lean#L396) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 37 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 39 条 · 施行日](条文补录001.lean#L410) |

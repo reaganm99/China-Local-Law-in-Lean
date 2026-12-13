@@ -53,6 +53,8 @@ import LocalLaw.«江西省».«上饶市».«条文补录18401»
 import LocalLaw.«江西省».«上饶市».«条文补录18501»
 import LocalLaw.«江西省».«上饶市».«条文补录18601»
 import LocalLaw.«江西省».«上饶市».«条文补录1901»
+import LocalLaw.«江西省».«上饶市».«条文补录19401»
+import LocalLaw.«江西省».«上饶市».«条文补录19501»
 import LocalLaw.«江西省».«上饶市».«条文补录2001»
 import LocalLaw.«江西省».«上饶市».«条文补录2101»
 import LocalLaw.«江西省».«上饶市».«条文补录2201»
@@ -116,8 +118,12 @@ import LocalLaw.«江西省».«九江市».«九江市固体废物污染环境�
 import LocalLaw.«江西省».«九江市».«九江市城区烟花爆竹燃放管理条例»
 import LocalLaw.«江西省».«九江市».«九江市城市养犬管理条例»
 import LocalLaw.«江西省».«九江市».«九江市城市市容管理条例»
+import LocalLaw.«江西省».«九江市».«九江市城市湖泊保护条例»
+import LocalLaw.«江西省».«九江市».«九江市城市绿化管理条例»
 import LocalLaw.«江西省».«九江市».«九江市城市道路通行管理条例»
 import LocalLaw.«江西省».«九江市».«九江市文明行为促进条例»
+import LocalLaw.«江西省».«九江市».«九江市水利工程管理条例»
+import LocalLaw.«江西省».«九江市».«九江市物业管理条例»
 import LocalLaw.«江西省».«九江市».«九江市立法条例»
 import LocalLaw.«江西省».«九江市».«数值规则»
 import LocalLaw.«江西省».«九江市».«施行日期»
@@ -172,6 +178,8 @@ import LocalLaw.«江西省».«九江市».«条文补录18301»
 import LocalLaw.«江西省».«九江市».«条文补录18401»
 import LocalLaw.«江西省».«九江市».«条文补录18801»
 import LocalLaw.«江西省».«九江市».«条文补录1901»
+import LocalLaw.«江西省».«九江市».«条文补录19401»
+import LocalLaw.«江西省».«九江市».«条文补录19701»
 import LocalLaw.«江西省».«九江市».«条文补录2001»
 import LocalLaw.«江西省».«九江市».«条文补录201»
 import LocalLaw.«江西省».«九江市».«条文补录2101»
@@ -229,6 +237,10 @@ import LocalLaw.«江西省».«南昌市».«南昌市养犬管理条例»
 import LocalLaw.«江西省».«南昌市».«南昌市军山湖保护条例»
 import LocalLaw.«江西省».«南昌市».«南昌市国有企业法定代表人任期经济责任审计条例»
 import LocalLaw.«江西省».«南昌市».«南昌市城乡建设档案管理条例»
+import LocalLaw.«江西省».«南昌市».«南昌市城市防洪条例»
+import LocalLaw.«江西省».«南昌市».«南昌市居家养老服务条例»
+import LocalLaw.«江西省».«南昌市».«南昌市工业节约能源监察条例»
+import LocalLaw.«江西省».«南昌市».«南昌市拥军优属条例»
 import LocalLaw.«江西省».«南昌市».«南昌市森林公园管理条例»
 import LocalLaw.«江西省».«南昌市».«南昌市滕王阁名胜区保护条例»
 import LocalLaw.«江西省».«南昌市».«南昌市电梯安全管理条例»
@@ -376,6 +388,10 @@ import LocalLaw.«江西省».«南昌市».«条文补录18701»
 import LocalLaw.«江西省».«南昌市».«条文补录18801»
 import LocalLaw.«江西省».«南昌市».«条文补录18901»
 import LocalLaw.«江西省».«南昌市».«条文补录1901»
+import LocalLaw.«江西省».«南昌市».«条文补录19301»
+import LocalLaw.«江西省».«南昌市».«条文补录19401»
+import LocalLaw.«江西省».«南昌市».«条文补录19501»
+import LocalLaw.«江西省».«南昌市».«条文补录19601»
 import LocalLaw.«江西省».«南昌市».«条文补录2001»
 import LocalLaw.«江西省».«南昌市».«条文补录2101»
 import LocalLaw.«江西省».«南昌市».«条文补录2201»
@@ -454,6 +470,7 @@ import LocalLaw.«江西省».«南昌市».«行为规范001»
 import LocalLaw.«江西省».«南昌市».«行为规范002»
 import LocalLaw.«江西省».«吉安市».«吉安市“井冈山”农产品区域公用品牌促进条例»
 import LocalLaw.«江西省».«吉安市».«吉安市住宅物业管理条例»
+import LocalLaw.«江西省».«吉安市».«吉安市城市市容和环境卫生管理条例»
 import LocalLaw.«江西省».«吉安市».«吉安市工业固体废物污染环境防治条例»
 import LocalLaw.«江西省».«吉安市».«吉安市殡葬管理条例»
 import LocalLaw.«江西省».«吉安市».«吉安市水库水质保护条例»
@@ -566,6 +583,7 @@ import LocalLaw.«江西省».«宜春市».«宜春市居民住宅区消防安�
 import LocalLaw.«江西省».«宜春市».«宜春市文明行为促进条例»
 import LocalLaw.«江西省».«宜春市».«宜春市爱国卫生条例»
 import LocalLaw.«江西省».«宜春市».«宜春市生活垃圾分类管理条例»
+import LocalLaw.«江西省».«宜春市».«宜春市立法条例»
 import LocalLaw.«江西省».«宜春市».«数值规则»
 import LocalLaw.«江西省».«宜春市».«施行日期»
 import LocalLaw.«江西省».«宜春市».«条文补录001»
@@ -605,6 +623,7 @@ import LocalLaw.«江西省».«宜春市».«条文补录17801»
 import LocalLaw.«江西省».«宜春市».«条文补录17901»
 import LocalLaw.«江西省».«宜春市».«条文补录1801»
 import LocalLaw.«江西省».«宜春市».«条文补录1901»
+import LocalLaw.«江西省».«宜春市».«条文补录19501»
 import LocalLaw.«江西省».«宜春市».«条文补录2001»
 import LocalLaw.«江西省».«宜春市».«条文补录201»
 import LocalLaw.«江西省».«宜春市».«条文补录2101»
@@ -695,6 +714,7 @@ import LocalLaw.«江西省».«抚州市».«条文补录1701»
 import LocalLaw.«江西省».«抚州市».«条文补录17501»
 import LocalLaw.«江西省».«抚州市».«条文补录17601»
 import LocalLaw.«江西省».«抚州市».«条文补录1901»
+import LocalLaw.«江西省».«抚州市».«条文补录19501»
 import LocalLaw.«江西省».«抚州市».«条文补录2001»
 import LocalLaw.«江西省».«抚州市».«条文补录2201»
 import LocalLaw.«江西省».«抚州市».«条文补录2301»
@@ -739,8 +759,11 @@ import LocalLaw.«江西省».«抚州市».«条文补录9701»
 import LocalLaw.«江西省».«抚州市».«条文补录9801»
 import LocalLaw.«江西省».«抚州市».«行为规范001»
 import LocalLaw.«江西省».«新余市».«数值规则»
+import LocalLaw.«江西省».«新余市».«新余市仙女湖水体保护条例»
 import LocalLaw.«江西省».«新余市».«新余市养犬管理条例»
+import LocalLaw.«江西省».«新余市».«新余市农村房屋建设管理条例»
 import LocalLaw.«江西省».«新余市».«新余市城乡供水一体化管理条例»
+import LocalLaw.«江西省».«新余市».«新余市孔目江水体保护条例»
 import LocalLaw.«江西省».«新余市».«新余市文明行为促进条例»
 import LocalLaw.«江西省».«新余市».«新余市爱国卫生工作条例»
 import LocalLaw.«江西省».«新余市».«新余市畜禽养殖污染防治条例»
@@ -845,6 +868,7 @@ import LocalLaw.«江西省».«新余市».«行为规范001»
 import LocalLaw.«江西省».«景德镇市».«“景德镇制”陶瓷保护条例»
 import LocalLaw.«江西省».«景德镇市».«数值规则»
 import LocalLaw.«江西省».«景德镇市».«施行日期»
+import LocalLaw.«江西省».«景德镇市».«景德镇市城市地下管线管理条例»
 import LocalLaw.«江西省».«景德镇市».«景德镇市市容和环境卫生管理条例»
 import LocalLaw.«江西省».«景德镇市».«景德镇市御窑厂遗址保护管理条例»
 import LocalLaw.«江西省».«景德镇市».«景德镇市烟花爆竹燃放管理条例»
@@ -897,6 +921,7 @@ import LocalLaw.«江西省».«景德镇市».«条文补录1801»
 import LocalLaw.«江西省».«景德镇市».«条文补录18501»
 import LocalLaw.«江西省».«景德镇市».«条文补录18601»
 import LocalLaw.«江西省».«景德镇市».«条文补录1901»
+import LocalLaw.«江西省».«景德镇市».«条文补录19501»
 import LocalLaw.«江西省».«景德镇市».«条文补录2001»
 import LocalLaw.«江西省».«景德镇市».«条文补录2101»
 import LocalLaw.«江西省».«景德镇市».«条文补录2201»
@@ -1089,6 +1114,13 @@ import LocalLaw.«江西省».«本级».«条文补录18701»
 import LocalLaw.«江西省».«本级».«条文补录18801»
 import LocalLaw.«江西省».«本级».«条文补录18901»
 import LocalLaw.«江西省».«本级».«条文补录1901»
+import LocalLaw.«江西省».«本级».«条文补录19101»
+import LocalLaw.«江西省».«本级».«条文补录19201»
+import LocalLaw.«江西省».«本级».«条文补录19301»
+import LocalLaw.«江西省».«本级».«条文补录19401»
+import LocalLaw.«江西省».«本级».«条文补录19501»
+import LocalLaw.«江西省».«本级».«条文补录19601»
+import LocalLaw.«江西省».«本级».«条文补录19701»
 import LocalLaw.«江西省».«本级».«条文补录2001»
 import LocalLaw.«江西省».«本级».«条文补录201»
 import LocalLaw.«江西省».«本级».«条文补录2101»
@@ -1284,10 +1316,13 @@ import LocalLaw.«江西省».«萍乡市».«条文补录9301»
 import LocalLaw.«江西省».«萍乡市».«条文补录9701»
 import LocalLaw.«江西省».«萍乡市».«条文补录9801»
 import LocalLaw.«江西省».«萍乡市».«萍乡市城市市容和环境卫生管理条例»
+import LocalLaw.«江西省».«萍乡市».«萍乡市山口岩水库饮用水水源保护条例»
 import LocalLaw.«江西省».«萍乡市».«萍乡市文明行为促进条例»
 import LocalLaw.«江西省».«萍乡市».«萍乡市烟花爆竹燃放管理条例»
+import LocalLaw.«江西省».«萍乡市».«萍乡市燃气管理条例»
 import LocalLaw.«江西省».«萍乡市».«萍乡市爱国卫生工作条例»
 import LocalLaw.«江西省».«萍乡市».«萍乡市电动车管理条例»
+import LocalLaw.«江西省».«萍乡市».«萍乡市立法条例»
 import LocalLaw.«江西省».«萍乡市».«萍乡市雷电灾害防御条例»
 import LocalLaw.«江西省».«萍乡市».«行为规范001»
 import LocalLaw.«江西省».«赣州市».«数值规则»
@@ -1345,6 +1380,7 @@ import LocalLaw.«江西省».«赣州市».«条文补录17801»
 import LocalLaw.«江西省».«赣州市».«条文补录17901»
 import LocalLaw.«江西省».«赣州市».«条文补录1801»
 import LocalLaw.«江西省».«赣州市».«条文补录1901»
+import LocalLaw.«江西省».«赣州市».«条文补录19501»
 import LocalLaw.«江西省».«赣州市».«条文补录2001»
 import LocalLaw.«江西省».«赣州市».«条文补录2101»
 import LocalLaw.«江西省».«赣州市».«条文补录2201»
@@ -1419,9 +1455,13 @@ import LocalLaw.«江西省».«赣州市».«赣南脐橙保护条例»
 import LocalLaw.«江西省».«赣州市».«赣州市人民代表大会议事规则»
 import LocalLaw.«江西省».«赣州市».«赣州市养犬管理条例»
 import LocalLaw.«江西省».«赣州市».«赣州市城市机动车停车管理条例»
+import LocalLaw.«江西省».«赣州市».«赣州市城市管理条例»
 import LocalLaw.«江西省».«赣州市».«赣州市城市道路车辆通行管理规定»
+import LocalLaw.«江西省».«赣州市».«赣州市扬尘污染防治条例»
+import LocalLaw.«江西省».«赣州市».«赣州市文明行为促进条例»
 import LocalLaw.«江西省».«赣州市».«赣州市水土保持条例»
 import LocalLaw.«江西省».«赣州市».«赣州市献血条例»
+import LocalLaw.«江西省».«赣州市».«赣州市科技创新促进条例»
 import LocalLaw.«江西省».«赣州市».«赣州市立法条例»
 import LocalLaw.«江西省».«鹰潭市».«数值规则»
 import LocalLaw.«江西省».«鹰潭市».«施行日期»
@@ -1511,8 +1551,12 @@ import LocalLaw.«江西省».«鹰潭市».«条文补录9401»
 import LocalLaw.«江西省».«鹰潭市».«条文补录9701»
 import LocalLaw.«江西省».«鹰潭市».«江西阳际峰国家级自然保护区条例»
 import LocalLaw.«江西省».«鹰潭市».«行为规范001»
+import LocalLaw.«江西省».«鹰潭市».«鹰潭市优化营商环境若干规定»
 import LocalLaw.«江西省».«鹰潭市».«鹰潭市信江饮用水水源保护条例»
 import LocalLaw.«江西省».«鹰潭市».«鹰潭市大上清宫遗址保护管理规定»
 import LocalLaw.«江西省».«鹰潭市».«鹰潭市建设工地扬尘污染防治管理办法»
+import LocalLaw.«江西省».«鹰潭市».«鹰潭市文明行为促进条例»
+import LocalLaw.«江西省».«鹰潭市».«鹰潭市智慧城市促进条例»
+import LocalLaw.«江西省».«鹰潭市».«鹰潭市海绵城市规划建设管理条例»
 import LocalLaw.«江西省».«鹰潭市».«鹰潭市烟花爆竹销售燃放管理条例»
 import LocalLaw.«江西省».«鹰潭市».«鹰潭市立法条例»

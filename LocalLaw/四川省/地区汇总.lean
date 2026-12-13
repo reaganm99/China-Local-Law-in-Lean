@@ -154,6 +154,7 @@ import LocalLaw.«四川省».«内江市».«条文补录1701»
 import LocalLaw.«四川省».«内江市».«条文补录17701»
 import LocalLaw.«四川省».«内江市».«条文补录1801»
 import LocalLaw.«四川省».«内江市».«条文补录1901»
+import LocalLaw.«四川省».«内江市».«条文补录19501»
 import LocalLaw.«四川省».«内江市».«条文补录2101»
 import LocalLaw.«四川省».«内江市».«条文补录2201»
 import LocalLaw.«四川省».«内江市».«条文补录2301»
@@ -290,6 +291,7 @@ import LocalLaw.«四川省».«凉山彝族自治州».«条文补录17801»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录1801»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录18401»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录18801»
+import LocalLaw.«四川省».«凉山彝族自治州».«条文补录19601»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2101»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2201»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2301»
@@ -382,6 +384,7 @@ import LocalLaw.«四川省».«南充市».«条文补录17901»
 import LocalLaw.«四川省».«南充市».«条文补录1801»
 import LocalLaw.«四川省».«南充市».«条文补录18401»
 import LocalLaw.«四川省».«南充市».«条文补录1901»
+import LocalLaw.«四川省».«南充市».«条文补录19501»
 import LocalLaw.«四川省».«南充市».«条文补录2001»
 import LocalLaw.«四川省».«南充市».«条文补录2101»
 import LocalLaw.«四川省».«南充市».«条文补录2201»
@@ -498,6 +501,7 @@ import LocalLaw.«四川省».«宜宾市».«条文补录17701»
 import LocalLaw.«四川省».«宜宾市».«条文补录1801»
 import LocalLaw.«四川省».«宜宾市».«条文补录18801»
 import LocalLaw.«四川省».«宜宾市».«条文补录1901»
+import LocalLaw.«四川省».«宜宾市».«条文补录19501»
 import LocalLaw.«四川省».«宜宾市».«条文补录2001»
 import LocalLaw.«四川省».«宜宾市».«条文补录2101»
 import LocalLaw.«四川省».«宜宾市».«条文补录2201»
@@ -612,6 +616,7 @@ import LocalLaw.«四川省».«巴中市».«条文补录17701»
 import LocalLaw.«四川省».«巴中市».«条文补录1801»
 import LocalLaw.«四川省».«巴中市».«条文补录18701»
 import LocalLaw.«四川省».«巴中市».«条文补录1901»
+import LocalLaw.«四川省».«巴中市».«条文补录19501»
 import LocalLaw.«四川省».«巴中市».«条文补录2001»
 import LocalLaw.«四川省».«巴中市».«条文补录2101»
 import LocalLaw.«四川省».«巴中市».«条文补录2201»
@@ -714,6 +719,7 @@ import LocalLaw.«四川省».«广元市».«条文补录1701»
 import LocalLaw.«四川省».«广元市».«条文补录1801»
 import LocalLaw.«四川省».«广元市».«条文补录18401»
 import LocalLaw.«四川省».«广元市».«条文补录1901»
+import LocalLaw.«四川省».«广元市».«条文补录19601»
 import LocalLaw.«四川省».«广元市».«条文补录2001»
 import LocalLaw.«四川省».«广元市».«条文补录2201»
 import LocalLaw.«四川省».«广元市».«条文补录2301»
@@ -831,6 +837,7 @@ import LocalLaw.«四川省».«广安市».«条文补录17701»
 import LocalLaw.«四川省».«广安市».«条文补录17901»
 import LocalLaw.«四川省».«广安市».«条文补录1801»
 import LocalLaw.«四川省».«广安市».«条文补录1901»
+import LocalLaw.«四川省».«广安市».«条文补录19501»
 import LocalLaw.«四川省».«广安市».«条文补录2001»
 import LocalLaw.«四川省».«广安市».«条文补录2101»
 import LocalLaw.«四川省».«广安市».«条文补录2201»
@@ -1106,6 +1113,13 @@ import LocalLaw.«四川省».«成都市».«条文补录18501»
 import LocalLaw.«四川省».«成都市».«条文补录18801»
 import LocalLaw.«四川省».«成都市».«条文补录18901»
 import LocalLaw.«四川省».«成都市».«条文补录1901»
+import LocalLaw.«四川省».«成都市».«条文补录19101»
+import LocalLaw.«四川省».«成都市».«条文补录19201»
+import LocalLaw.«四川省».«成都市».«条文补录19301»
+import LocalLaw.«四川省».«成都市».«条文补录19401»
+import LocalLaw.«四川省».«成都市».«条文补录19501»
+import LocalLaw.«四川省».«成都市».«条文补录19601»
+import LocalLaw.«四川省».«成都市».«条文补录19701»
 import LocalLaw.«四川省».«成都市».«条文补录2001»
 import LocalLaw.«四川省».«成都市».«条文补录201»
 import LocalLaw.«四川省».«成都市».«条文补录2101»
@@ -1241,6 +1255,8 @@ import LocalLaw.«四川省».«攀枝花市».«条文补录1801»
 import LocalLaw.«四川省».«攀枝花市».«条文补录18401»
 import LocalLaw.«四川省».«攀枝花市».«条文补录18701»
 import LocalLaw.«四川省».«攀枝花市».«条文补录1901»
+import LocalLaw.«四川省».«攀枝花市».«条文补录19501»
+import LocalLaw.«四川省».«攀枝花市».«条文补录19701»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2101»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2201»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2301»
@@ -1450,6 +1466,13 @@ import LocalLaw.«四川省».«本级».«条文补录18801»
 import LocalLaw.«四川省».«本级».«条文补录18901»
 import LocalLaw.«四川省».«本级».«条文补录1901»
 import LocalLaw.«四川省».«本级».«条文补录1902»
+import LocalLaw.«四川省».«本级».«条文补录19101»
+import LocalLaw.«四川省».«本级».«条文补录19201»
+import LocalLaw.«四川省».«本级».«条文补录19301»
+import LocalLaw.«四川省».«本级».«条文补录19401»
+import LocalLaw.«四川省».«本级».«条文补录19501»
+import LocalLaw.«四川省».«本级».«条文补录19601»
+import LocalLaw.«四川省».«本级».«条文补录19701»
 import LocalLaw.«四川省».«本级».«条文补录2001»
 import LocalLaw.«四川省».«本级».«条文补录201»
 import LocalLaw.«四川省».«本级».«条文补录2101»
@@ -1599,6 +1622,7 @@ import LocalLaw.«四川省».«泸州市».«条文补录1801»
 import LocalLaw.«四川省».«泸州市».«条文补录18401»
 import LocalLaw.«四川省».«泸州市».«条文补录18801»
 import LocalLaw.«四川省».«泸州市».«条文补录1901»
+import LocalLaw.«四川省».«泸州市».«条文补录19501»
 import LocalLaw.«四川省».«泸州市».«条文补录2001»
 import LocalLaw.«四川省».«泸州市».«条文补录2101»
 import LocalLaw.«四川省».«泸州市».«条文补录2201»
@@ -1817,6 +1841,7 @@ import LocalLaw.«四川省».«眉山市».«条文补录17701»
 import LocalLaw.«四川省».«眉山市».«条文补录1801»
 import LocalLaw.«四川省».«眉山市».«条文补录18401»
 import LocalLaw.«四川省».«眉山市».«条文补录1901»
+import LocalLaw.«四川省».«眉山市».«条文补录19701»
 import LocalLaw.«四川省».«眉山市».«条文补录2001»
 import LocalLaw.«四川省».«眉山市».«条文补录2101»
 import LocalLaw.«四川省».«眉山市».«条文补录2201»
@@ -1927,6 +1952,7 @@ import LocalLaw.«四川省».«绵阳市».«条文补录17501»
 import LocalLaw.«四川省».«绵阳市».«条文补录17701»
 import LocalLaw.«四川省».«绵阳市».«条文补录1801»
 import LocalLaw.«四川省».«绵阳市».«条文补录1901»
+import LocalLaw.«四川省».«绵阳市».«条文补录19601»
 import LocalLaw.«四川省».«绵阳市».«条文补录2001»
 import LocalLaw.«四川省».«绵阳市».«条文补录2101»
 import LocalLaw.«四川省».«绵阳市».«条文补录2201»
@@ -2035,6 +2061,7 @@ import LocalLaw.«四川省».«自贡市».«条文补录17201»
 import LocalLaw.«四川省».«自贡市».«条文补录17701»
 import LocalLaw.«四川省».«自贡市».«条文补录1801»
 import LocalLaw.«四川省».«自贡市».«条文补录1901»
+import LocalLaw.«四川省».«自贡市».«条文补录19501»
 import LocalLaw.«四川省».«自贡市».«条文补录2001»
 import LocalLaw.«四川省».«自贡市».«条文补录2101»
 import LocalLaw.«四川省».«自贡市».«条文补录2201»
@@ -2150,6 +2177,7 @@ import LocalLaw.«四川省».«资阳市».«条文补录18601»
 import LocalLaw.«四川省».«资阳市».«条文补录18701»
 import LocalLaw.«四川省».«资阳市».«条文补录18901»
 import LocalLaw.«四川省».«资阳市».«条文补录1901»
+import LocalLaw.«四川省».«资阳市».«条文补录19401»
 import LocalLaw.«四川省».«资阳市».«条文补录2001»
 import LocalLaw.«四川省».«资阳市».«条文补录2101»
 import LocalLaw.«四川省».«资阳市».«条文补录2201»
@@ -2259,6 +2287,7 @@ import LocalLaw.«四川省».«达州市».«条文补录17701»
 import LocalLaw.«四川省».«达州市».«条文补录1801»
 import LocalLaw.«四川省».«达州市».«条文补录18801»
 import LocalLaw.«四川省».«达州市».«条文补录1901»
+import LocalLaw.«四川省».«达州市».«条文补录19301»
 import LocalLaw.«四川省».«达州市».«条文补录2001»
 import LocalLaw.«四川省».«达州市».«条文补录2101»
 import LocalLaw.«四川省».«达州市».«条文补录2201»
@@ -2370,6 +2399,8 @@ import LocalLaw.«四川省».«遂宁市».«条文补录17701»
 import LocalLaw.«四川省».«遂宁市».«条文补录1801»
 import LocalLaw.«四川省».«遂宁市».«条文补录18401»
 import LocalLaw.«四川省».«遂宁市».«条文补录1901»
+import LocalLaw.«四川省».«遂宁市».«条文补录19301»
+import LocalLaw.«四川省».«遂宁市».«条文补录19501»
 import LocalLaw.«四川省».«遂宁市».«条文补录2001»
 import LocalLaw.«四川省».«遂宁市».«条文补录2101»
 import LocalLaw.«四川省».«遂宁市».«条文补录2201»
@@ -2578,6 +2609,7 @@ import LocalLaw.«四川省».«雅安市».«条文补录17701»
 import LocalLaw.«四川省».«雅安市».«条文补录17901»
 import LocalLaw.«四川省».«雅安市».«条文补录18701»
 import LocalLaw.«四川省».«雅安市».«条文补录1901»
+import LocalLaw.«四川省».«雅安市».«条文补录19501»
 import LocalLaw.«四川省».«雅安市».«条文补录2001»
 import LocalLaw.«四川省».«雅安市».«条文补录2201»
 import LocalLaw.«四川省».«雅安市».«条文补录2301»

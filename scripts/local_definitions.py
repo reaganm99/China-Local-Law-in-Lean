@@ -57,6 +57,57 @@ def local_term_select(text):
         if r:return [r[0],q,list(map(len,r[1:]))]
 
 
+# 完整释义和非穷尽的“包括”必须区分。后者仅从已确认的列明范围推向术语适用。
+EXPLANATION='条内完整释义与用语一致性'
+INCLUSION='列明范围的单向归入'
+DEFINITION_KINDS={EXPLANATION,INCLUSION}
+KINDS.update(DEFINITION_KINDS)
+TERM_HEAD=re.compile(r'(?:(本(?:地方性法规|经济特区法规|条例|办法|规则|规定|细则|实施办法|实施细则|决定|自治条例|章|条|款|法规)(?:中)?所(?:称的?|指的?))?)([^，。；：:;,]{2,58}?)(，?是指|，?系指|，?包括|，?包含|，?指的是|，指|,是指|,指|,包括)(.{3,273})[。；;]')
+def description_parse(q):
+    from duty_evidence import review_segment
+    from conditional_routes import PROCEDURAL_AVOID
+    from scoped_acts import balanced
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q):return
+    m=TERM_HEAD.fullmatch(q)
+    if not m:return
+    prefix,term,link,meaning=m.groups()
+    prefix=prefix or ''
+    if not balanced(term) or not balanced(meaning) or term==meaning:return
+    if re.search('所称|下列|是指|主要有|所指|专指|不包括|不含|是否|是指|除外|但|前项|另有|不适用|应当|属于|必须|不得|禁止|可以|实施办法|仅指|包含|包括|由.+组成|如有|依法认定|另行规定|规定如下|送交|方可|另有规定|所规定的情形|定义为|要有|共分|尚未|的情况之一|另行确定|作为.*依据|适用本条例|按规定|应予|只适用|享有|即为|应按|必须|除.*之外|本条例第|另行|设立在',term+meaning):return
+    if re.search('警察|安保|装备|爆|病原|血液|种苗|病毒|军|安全技术|易燃|危险物|毒品|抢险|化学|种子|样本|监测|监视|专业设备|防护|警报|临床|人体组织|细胞|动植物|病虫|养殖|排放标准|特种设备|药品|技术规程|病害|医疗器械|处方|急救|医疗技术|母婴保健技术|实验|生物|样品|射击|有害|预警|保卫|放射|设备操作|网络攻击|检验方法|电子监控|监控|设置方法|设施构造|安全设施',q):return
+    if re.search(r'^(?:该|是|由|经|对|从|为|有|所|应|如|向|以|或|并|但|根据|按照|依照|属于|采用|经过|在本|其中|涉及|除|依法|鼓励|提请|上列|通过|提交|具体是|当事人.*的|同时|监督检查.*的|前述|主要是|[（(0-9])|(?:[或的及与和、无不未而为应能须向按其]$|除.*外$|没有$|不应$|不予$|特别$|一般$|主要$|还$|可$|均$|所谓$|具体$|仅$|重点$|至少$|应当$|还应$|需$|应由$)',term):return
+    if re.search(r'^(?:[、，的和及与]|本条|本款|下列|如下|以下|其中|前条|另|另行|每项|除外|同一|是指|不包括)|(?:时|后|前|的|之一|期间|除外|和|以及|、|，|或|之一的|等情形的|包括)$|，(?:其|由|经|未|其他|另|凡|分为|已|对|在此|以上|视为|依法|除|其中|是指|按照|本|属于|以下简称以外|有关部门|有效期|并按|具体|主管部门|需要|下同|与|按|参照|可以|分级|负责|依|任何|县级|市|省|应|须|所需|为其|以及其他.*的规定|分别)|的，|后，|时，|负责.*工作|监督管理部门.*职责|由.*批准|由.*确定|人民政府.*公布|由.*负责|行使.*职权|不予|依照.*办理|必须',meaning):return
+    if '包' in link:
+        if not re.search('所称|范围|内容|项目|资料|材料|设施|机构|规定|保障|规划|费用|条件|组织|事项|单位|活动|行为|管理|业务|区域|制度|保护|工作|服务|职责|部分|任务|经费|组成|资金|资产|来源|名录|目录|主体|类别|种类|权利|程序|措施|人员|要求|资源|系统|对象|财产|信息|领域|财物|收入|工程|产品|基金|行业|产业|标准|文件|资料|计划|设备|方式|支出|作业|方案|档案|环境|项目|建设|场所|食品|用品',prefix+term):return
+        return INCLUSION,prefix,term,link,meaning
+    if q[-1]!='。' or re.search('、|或者|以及|分别|下称|^在|另有|情形之一',term):return
+    if link in ('，指',',指') and meaning.startswith(('导','定','挥','令','派','示','出','责','明')):return
+    return EXPLANATION,prefix,term,link,meaning
+
+def description_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[。；;]',x):
+        if not re.search('指|包括|包含',q) or x.count(q)!=1:continue
+        info=description_parse(q)
+        if info:return [info[0],q,list(map(len,info[1:]))]
+
+def include_render(tag,term,meaning):
+    return f'''-- 只核对从明示范围到术语的归入。若不在列举中，仍可依据其他条款另核。
+def check_{tag} : Rule := ⟨"{term}", "{meaning}"⟩
+def included_{tag} (r : Review) : Prop :=
+  r.sameVersion = true ∧ r.sameObject = true ∧ r.applies check_{tag}.term = .yes ∧
+  r.description check_{tag}.meaning = .yes
+theorem rule_{tag} (r : Review) (h : included_{tag} r) :
+    assess check_{tag} r = .conflict ↔ r.usage check_{tag}.term = .no := by
+  obtain ⟨v, obj, ctx, inside⟩ := h
+  rw [conflict_iff]
+  simp [v, obj, ctx, inside]
+example : included_{tag} ⟨true, true, fun _ => .yes, fun _ => .yes, fun _ => .no⟩ := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
+example : ¬ included_{tag} ⟨false, true, fun _ => .yes, fun _ => .yes, fun _ => .yes⟩ := by
+  intro h
+  cases h.1'''
+
 INTRO='''import LocalLaw.LocalDefinitions
 
 /- 仅检查本地定义与个案用语的一致性。按引文限定的法规、章、条或款核对用语范围。
@@ -71,7 +122,11 @@ open LocalLaw.LocalDefinitions
 '''
 
 def render_clause(tag,kind,quote):
-    typ,prefix,term,link,meaning=local_term_parse(quote) if kind in LOCAL_TERM_KINDS else parse(quote)
+    if kind in DEFINITION_KINDS:
+        typ,prefix,term,link,meaning=description_parse(quote)
+        assert typ==kind and prefix+term+link+meaning+quote[-1]==quote
+        if kind==INCLUSION:return include_render(tag,term,meaning)
+    typ,prefix,term,link,meaning=description_parse(quote) if kind in DEFINITION_KINDS else local_term_parse(quote) if kind in LOCAL_TERM_KINDS else parse(quote)
     assert kind==typ and prefix+term+link+meaning+'。'==quote
     return f'''def check_{tag} : Rule :=
   ⟨"{term}", "{meaning}"⟩

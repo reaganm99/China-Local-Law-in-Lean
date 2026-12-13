@@ -2,7 +2,7 @@
 
 [返回江西省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 17 件合计 **768 条**，0 件条数待核。已开始 17 件，含 722 条规则和 17 条施行日。
+候选 **17 件**。其中 17 件合计 **768 条**，0 件条数待核。已开始 17 件，含 741 条规则和 17 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -352,6 +352,143 @@ example : roadParkingAccess true false true = false := rfl
 
 </details>
 
+### [赣州市城市管理条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a1e8afacc36026)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第十九条　任何单位和个人不得有下列影响城市道路、桥梁安全或者通行的行为：
+> 损坏或者擅自占用、挖掘城市道路、桥梁；
+> 损坏或者擅自拆除、移动城市道路、桥梁附属设施；
+> 在城市道路范围内擅自设置道闸、路桩、地锁、隔离墩等；
+> 在桥梁施工控制范围内擅自实施河道疏浚、建筑打桩、地下管道铺设等危及城市桥梁安全的行为；
+> 其他影响城市道路、桥梁安全或者通行的行为。
+
+[第 19 条 · 道路和桥梁保护 · 查看 Lean 形式化](赣州市城市管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 道路和桥梁保护。损坏、擅占、擅拆移、擅设障碍、控制范围内擅自进行危及桥梁安全的施工及其他妨碍行为均禁止。 -/
+def article19BridgeWorkProhibited (insideControlZone authorized dangerous : Bool) : Bool :=
+  insideControlZone && !authorized && dangerous
+
+def article19Prohibited (damage unauthorizedOccupationOrDig unauthorizedFixtureChange unauthorizedObstacle dangerousBridgeWork otherInterference : Bool) : Bool :=
+  damage || unauthorizedOccupationOrDig || unauthorizedFixtureChange ||
+  unauthorizedObstacle || dangerousBridgeWork || otherInterference
+
+theorem article19_bridge_rule_requires_danger (inside authorized : Bool) :
+    article19BridgeWorkProhibited inside authorized false = false := by
+  cases inside <;> cases authorized <;> rfl
+
+example : article19BridgeWorkProhibited true false true = true := rfl
+example : article19BridgeWorkProhibited true true true = false := rfl
+example : article19Prohibited true false false false false false = true := rfl
+example : article19Prohibited false false false false false false = false := rfl
+```
+
+</details>
+
+> 第三十九条　在允许燃放的区域和时段燃放烟花爆竹，应当遵守有关法律、法规的规定，保障周边人员、建筑、物品的安全并及时清理燃放废弃物。
+> 限制或者禁止燃放烟花爆竹的区域、时段和种类由县级以上人民政府根据当地实际确定，并向社会公布。
+
+[第 39 条 · 烟花爆竹管理的行政公布义务 · 查看 Lean 形式化](赣州市城市管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 烟花爆竹管理的行政公布义务。县级以上政府依实际情况确定并公布限制。允许区域和时段内燃放须守法、保障安全并及时清理废弃物。 -/
+def article39RestrictionCompliance (countyOrHigher considersLocalConditions announced : Bool) : Bool :=
+  countyOrHigher && considersLocalConditions && announced
+
+theorem article39_determination_needs_publication (qualified considered : Bool) :
+    article39RestrictionCompliance qualified considered false = false := by
+  cases qualified <;> cases considered <;> rfl
+
+example : article39RestrictionCompliance true true true = true := rfl
+example : article39RestrictionCompliance false true true = false := rfl
+
+def article39PermittedAreaConductComplies (lawsObserved surroundingsSafe wasteClearedPromptly : Bool) : Bool :=
+  lawsObserved && surroundingsSafe && wasteClearedPromptly
+```
+
+</details>
+
+> 第四十八条　县级以上人民政府城市管理主管部门依法集中行使下列行政处罚权：
+> （一）住房城乡建设领域法律、法规、规章规定的全部行政处罚权；
+> （二）生态环境管理方面社会生活噪声污染、建筑施工噪声污染、建筑施工扬尘污染、餐饮服务业油烟污染、露天烧烤污染、城市焚烧沥青塑料垃圾等烟尘和恶臭污染、露天焚烧秸秆落叶等烟尘污染、燃放烟花爆竹污染等的行政处罚权；
+> （三）市场监督管理方面户外公共场所无照经营、违规设置户外广告、户外公共场所食品销售和餐饮摊点无证经营，以及违法回收贩卖药品的行政处罚权；
+> （四）交通管理方面侵占城市道路、违法停放车辆等的行政处罚权；
+> （五）水务管理方面向城市河道倾倒废弃物和垃圾，以及违规取土、城市河道违法建筑物拆除等的行政处罚权；
+> （六）其他依法确定由城市管理主管部门或者经省级人民政府批准集中行使的行政处罚权。
+> 城市管理主管部门可以依法实施与前款规定的行政处罚权有关的行政强制措施。
+> 由城市管理主管部门集中行使的行政处罚权，原执法单位不得再行使，但是应当按照职责分工依法履行相应的监管职责，并对城市管理主管部门的执法活动予以配合。
+
+[第 48 条 · 集中行政处罚权及相关强制措施 · 查看 Lean 形式化](赣州市城市管理条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 集中行政处罚权及相关强制措施。按法定或批准类别集中行使处罚权。原单位仍依法履行监管及配合义务，城管可依法实施相关强制措施。 -/
+def article48OriginalPenaltyPower (originallyAuthorized centralized : Bool) : Bool :=
+  originallyAuthorized && !centralized
+
+def article48MayApplyMeasure (centralized related lawAuthorizes : Bool) : Bool :=
+  centralized && related && lawAuthorizes
+
+theorem article48_transfer_ends_original_penalty_power (authorized : Bool) :
+    article48OriginalPenaltyPower authorized true = false := by
+  cases authorized <;> rfl
+
+example : article48OriginalPenaltyPower true false = true := rfl
+example : article48OriginalPenaltyPower true true = false := rfl
+example : article48MayApplyMeasure true true true = true := rfl
+example : article48MayApplyMeasure true false true = false := rfl
+
+inductive Article48PenaltyMatter where
+  | housingAndConstruction | listedEnvironmental | listedMarketOversight
+  | listedTraffic | listedWaterManagement | otherwiseLawfullyDesignated
+  | approvedByProvincialGovernment | outsideScope
+
+def article48CentralizedMatter : Article48PenaltyMatter → Bool
+  | .outsideScope => false
+  | _ => true
+
+def article48OriginalUnitComplies (centralized fulfillsAssignedOversight cooperates : Bool) : Bool :=
+  !centralized || (fulfillsAssignedOversight && cooperates)
+```
+
+</details>
+
+> 第四十九条　城市管理执法由管理事项或者违法行为发生地的城市管理主管部门管辖。跨区域或者重大、复杂的违法案件，由市城市管理主管部门查处。
+> 对管辖权发生争议的，报请共同的上一级城市管理主管部门指定管辖。
+
+[第 49 条 · 城市管理执法管辖 · 查看 Lean 形式化](赣州市城市管理条例.lean#L96)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市管理执法管辖。一般由发生地主管部门管辖，跨区域或重大复杂案件由市级查处，争议报共同上一级指定。 -/
+inductive Article49Jurisdiction where
+  | locality | city | designationByCommonSuperior
+
+def article49Jurisdiction (crossRegion majorComplex dispute : Bool) : Article49Jurisdiction :=
+  if dispute then .designationByCommonSuperior
+  else if crossRegion || majorComplex then .city
+  else .locality
+
+theorem article49_dispute_goes_to_common_superior (crossRegion majorComplex : Bool) :
+    article49Jurisdiction crossRegion majorComplex true = .designationByCommonSuperior := rfl
+
+example : article49Jurisdiction false true false = .city := rfl
+example : article49Jurisdiction false false false = .locality := rfl
+```
+
+</details>
+
 ### [赣州市城市道路车辆通行管理规定](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ec5ef54b6f09)
 
 索引公布日 2020-04-20，施行日 2020-04-20。
@@ -421,6 +558,275 @@ theorem blockedTrafficFine (mustClear didClear causedCongestion : Bool)
 
 example : failureToClearFine true false true = some 200 := by decide
 example : failureToClearFine true false false = none := by decide
+```
+
+</details>
+
+### [赣州市扬尘污染防治条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8b379017f24)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第六条　村（居）民委员会在乡（镇）人民政府、街道办事处指导下协助开展扬尘污染防治工作，发现区域内扬尘污染违法行为的，及时劝阻，并向乡（镇）人民政府、街道办事处或者有关部门报告。
+
+[第 6 条 · 区域内扬尘违法行为 · 查看 Lean 形式化](赣州市扬尘污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 区域内扬尘违法行为。村居委员会发现后应及时劝阻并向规定对象报告。 -/
+def article6Response (dissuaded reportedToTown reportedToStreet reportedToDepartment : Bool) : Bool :=
+  dissuaded && (reportedToTown || reportedToStreet || reportedToDepartment)
+
+theorem article6_requires_both (town street department : Bool) :
+    article6Response false town street department = false := rfl
+
+example : article6Response true false true false = true := rfl
+example : article6Response true false false false = false := rfl
+```
+
+</details>
+
+> 第十四条　城市道路、地下管线等市政基础设施工程施工除符合本条例第十三条规定外，还应当采取分段开挖、分段回填的方式施工，对已回填的沟槽，采取覆盖或者洒水等防尘措施。
+
+[第 14 条 · 市政基础设施工程 · 查看 Lean 形式化](赣州市扬尘污染防治条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市政基础设施工程。除满足第十三条外应分段挖填，已回填的沟槽须采取防尘措施。 -/
+def article14Compliance (baseline sectionExcavation sectionBackfill alreadyBackfilled dustControl : Bool) : Bool :=
+  baseline && sectionExcavation && sectionBackfill && (!alreadyBackfilled || dustControl)
+
+theorem article14_backfill_requires_dust_control (b e f : Bool) :
+    article14Compliance b e f true false = false := by
+  cases b <;> cases e <;> cases f <;> rfl
+
+example : article14Compliance true true true true true = true := rfl
+example : article14Compliance true false true false false = false := rfl
+```
+
+</details>
+
+> 第十六条　拆除房屋或者其他建筑物、构筑物时，除符合本条例第十三条规定外，施工单位应当配备防风抑尘设备，采取持续加压喷淋等措施。需爆破作业的，应当在爆破作业区外围洒水喷淋。
+
+[第 16 条 · 拆除施工的一般防尘义务 · 查看 Lean 形式化](赣州市扬尘污染防治条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拆除施工的一般防尘义务。满足第十三条并配备防风抑尘设备、采取持续加压喷淋等措施。 -/
+def article16GeneralCompliance (baseline equipment dustMeasures : Bool) : Bool :=
+  baseline && equipment && dustMeasures
+
+theorem article16_baseline_still_required (equipment measures : Bool) :
+    article16GeneralCompliance false equipment measures = false := rfl
+
+example : article16GeneralCompliance true true true = true := rfl
+example : article16GeneralCompliance true true false = false := rfl
+```
+
+</details>
+
+> 第二十八条　市、县（市、区）人民政府应当将扬尘污染应急措施纳入重污染天气应急预案，在大气受到严重污染，发生或者可能发生危害人体健康和安全的紧急情况时，应当及时启动应急预案，并采取相应的应急措施。
+
+[第 28 条 · 市县政府扬尘污染应急 · 查看 Lean 形式化](赣州市扬尘污染防治条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市县政府扬尘污染应急。应急措施应纳入预案，严重污染且发生或可能发生健康安全紧急情况时须及时启动并采取措施。 -/
+def article28Compliance (included severe actual possible activated measures : Bool) : Bool :=
+  included && (!(severe && (actual || possible)) || (activated && measures))
+
+theorem article28_possible_emergency_triggers (included : Bool) :
+    article28Compliance included true false true false true = false := by
+  cases included <;> rfl
+
+example : article28Compliance true true false true true true = true := rfl
+example : article28Compliance false false false false true true = false := rfl
+```
+
+</details>
+
+### [赣州市文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8b29a737f0d)
+
+索引公布日 2026-08-04，施行日 2026-08-15。
+
+> 第十条　鼓励下列文明行为：
+> （一）见义勇为，参加抢险救灾救人，依法制止违法犯罪行为；
+> （二）无偿献血，无偿捐献人体细胞、人体组织、人体器官、遗体；
+> （三）参加教育、医疗、文化、生态环保、社会治理、赛会服务、救援等志愿服务活动；
+> （四）参加扶贫、济困、赈灾、救孤、助老、助残、助学、医疗救助等慈善公益活动；
+> （五）关爱外来务工人员；
+> （六）为环卫、园林等路面作业人员提供必要帮助；
+> （七）为需要急救的人员拨打急救电话，并提供必要帮助，或者运用急救技能实施紧急现场救护；
+> （八）拾金不昧；
+> （九）其他体现社会主义核心价值观、弘扬社会正气的文明行为。
+
+[第 10 条 · 文明行为鼓励事项 · 查看 Lean 形式化](赣州市文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文明行为鼓励事项。将见义勇为、非医疗志愿服务、非医疗慈善公益、关爱务工人员、协助路面作业人员、拾金不昧等纳入鼓励范围。 -/
+inductive Article10Conduct where
+  | courageousAid | volunteering | charity | migrantWorkerCare | streetWorkerAid
+  | returningLostProperty | otherValueUpholding | unlisted
+
+def article10Encouraged : Article10Conduct → Bool
+  | .unlisted => false
+  | _ => true
+
+theorem article10_lost_property_encouraged :
+    article10Encouraged .returningLostProperty = true := rfl
+
+example : article10Encouraged .streetWorkerAid = true := rfl
+example : article10Encouraged .unlisted = false := rfl
+```
+
+</details>
+
+> 第十五条　文明上网，遵守下列规范：
+> （一）遵纪守法，保护他人隐私和其他合法权益；
+> （二）传播先进文化，拒绝有害身心健康的网络作品和产品；
+> （三）尊重自主创新，保护知识产权；
+> （四）不传播虚假信息或者其他未经证实的信息；
+> （五）不浏览包含低俗、迷信、淫秽、暴力等内容的信息；
+> （六）抵制邪教和恐怖主义、极端主义、民族仇恨、民族歧视、封建迷信思想；
+> （七）其他文明上网的行为规范。
+
+[第 15 条 · 文明上网行为规范 · 查看 Lean 形式化](赣州市文明行为促进条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文明上网行为规范。守法、保护隐私和权益、传播先进文化、拒绝有害作品、尊重创新和知识产权、遵守传播及浏览限制、抵制列举的思想并遵守其他规范。 -/
+def article15SharingProhibited (falseInformation verified : Bool) : Bool :=
+  falseInformation || !verified
+
+theorem article15_unverified_sharing_prohibited (falseInformation : Bool) :
+    article15SharingProhibited falseInformation false = true := by
+  cases falseInformation <;> rfl
+
+example : article15SharingProhibited true false = true := rfl
+example : article15SharingProhibited false true = false := rfl
+
+def article15Compliance (lawful protectsPrivacyAndRights spreadsAdvancedCulture rejectsHarmfulProducts
+    respectsInnovationAndIP sharedProhibitedContent browsedProhibitedContent resistsListedIdeologies
+    followsOtherRules : Bool) : Bool :=
+  lawful && protectsPrivacyAndRights && spreadsAdvancedCulture && rejectsHarmfulProducts &&
+  respectsInnovationAndIP && !sharedProhibitedContent && !browsedProhibitedContent &&
+  resistsListedIdeologies && followsOtherRules
+```
+
+</details>
+
+> 第二十一条　弘扬苏区精神、长征精神，传承红色基因，牢记革命历史，倡导下列行为：
+> （一）参加红色教育、红色研学和红色旅游，讲好红色故事，传唱红色歌曲；
+> （二）尊崇、铭记英雄烈士，宣传、弘扬其事迹和精神；
+> （三）爱护红色文物，抵制、劝导、举报污损破坏红色文物的行为；
+> （四）向相关部门提供、捐献红色文史资料或者红色文物；
+> （五）其他传承、传播红色文化的行为。
+
+[第 21 条 · 红色文化传承行为 · 查看 Lean 形式化](赣州市文明行为促进条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 红色文化传承行为。参加红色教育、尊崇英烈、保护红色文物、向相关部门提供或捐献资料文物，以及其他传承传播行为受倡导。 -/
+inductive Article21Conduct where
+  | educationStudyTourismOrStorytelling | honoringHeroes | relicProtection
+  | providingMaterialsToDepartment | donatingMaterialsToDepartment | otherCulturalTransmission
+  | unlisted
+
+def article21Advocated : Article21Conduct → Bool
+  | .unlisted => false
+  | _ => true
+
+theorem article21_provision_advocated :
+    article21Advocated .providingMaterialsToDepartment = true := rfl
+
+example : article21Advocated .relicProtection = true := rfl
+example : article21Advocated .unlisted = false := rfl
+```
+
+</details>
+
+> 第二十五条　禁止违法猎捕野生动物和违法出售、购买、利用野生动物及其制品，禁止破坏野生动物栖息地。
+> 全面禁止食用国家重点保护的野生动物，有重要生态、科学、社会价值的陆生野生动物，省重点保护的陆生野生动物以及其他陆生野生动物，包括人工繁育、人工饲养的陆生野生动物。
+
+[第 25 条 · 野生动物保护 · 查看 Lean 形式化](赣州市文明行为促进条例.lean#L93)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 野生动物保护。违法猎捕交易利用、破坏栖息地及食用国家重点保护野生动物或陆生野生动物均禁止。 -/
+def article25EatingProhibited (nationallyProtected terrestrial captive : Bool) : Bool :=
+  nationallyProtected || terrestrial || (terrestrial && captive)
+
+def article25OtherConductProhibited (unlawfulHunt unlawfulTradeOrUse habitatDamage : Bool) : Bool :=
+  unlawfulHunt || unlawfulTradeOrUse || habitatDamage
+
+theorem article25_captive_terrestrial_prohibited (nationallyProtected captive : Bool) :
+    article25EatingProhibited nationallyProtected true captive = true := by
+  cases nationallyProtected <;> rfl
+
+example : article25EatingProhibited false true true = true := rfl
+example : article25EatingProhibited false false true = false := rfl
+example : article25OtherConductProhibited false false true = true := rfl
+example : article25OtherConductProhibited false false false = false := rfl
+```
+
+</details>
+
+> 第三十九条　违反本条例第二十三条第七项规定，在有火灾、爆炸危险的场所吸烟的，依照《中华人民共和国消防法》《江西省消防条例》的相关规定处罚。
+
+[第 39 条 · 危险场所吸烟处罚的法规转介 · 查看 Lean 形式化](赣州市文明行为促进条例.lean#L114)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 危险场所吸烟处罚的法规转介。有火灾或爆炸危险场所吸烟转介消防法及江西省消防条例。 -/
+def article39FireLawReferral (smoking fireHazard explosionHazard : Bool) : Bool :=
+  smoking && (fireHazard || explosionHazard)
+
+theorem article39_smoking_in_explosion_hazard (fireHazard : Bool) :
+    article39FireLawReferral true fireHazard true = true := by
+  cases fireHazard <;> rfl
+
+example : article39FireLawReferral true true false = true := rfl
+example : article39FireLawReferral false true true = false := rfl
+```
+
+</details>
+
+> 第四十一条　违反本条例第二十四条规定的，依照《中华人民共和国动物防疫法》《中华人民共和国治安管理处罚法》《赣州市城市管理条例》等法律、法规的相关规定处罚。
+
+[第 41 条 · 第二十四条违法的处罚转介 · 查看 Lean 形式化](赣州市文明行为促进条例.lean#L129)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十四条违法的处罚转介。相关处罚须同时具有本条例第二十四条违法事实和转介法规依据。 -/
+def article41PenaltyReferral (violatedArticle24 applicablePenaltyProvision : Bool) : Bool :=
+  violatedArticle24 && applicablePenaltyProvision
+
+theorem article41_requires_applicable_law (violation : Bool) :
+    article41PenaltyReferral violation false = false := by
+  cases violation <;> rfl
+
+example : article41PenaltyReferral true true = true := rfl
+example : article41PenaltyReferral false true = false := rfl
 ```
 
 </details>
@@ -662,6 +1068,63 @@ example : initialParkingBenefit true true true false = false := rfl
 
 </details>
 
+### [赣州市科技创新促进条例](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2e3e016e3b20)
+
+索引公布日 2024-04-07，施行日 2024-05-01。
+
+> 第七条　市人民政府应当在有色金属、生物医药等领域，发挥中国科学院赣江创新研究院、中国稀土集团、赣南创新与转化医学研究院等国家级平台作用，依托科研机构、高等学校、科技领军企业等科技力量，培育和建设全国重点实验室、省实验室，推进国家实验室赣州基地建设，根据创新链、产业链布局需要建设重大科技基础设施，支持开展战略性、前瞻性基础研究和关键核心技术攻关。
+
+[第 7 条 · 市级科技创新平台和基础设施的政策义务 · 查看 Lean 形式化](赣州市科技创新促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市级科技创新平台和基础设施的政策义务。发挥国家级平台作用，依托科技力量推进重点实验室、省实验室和国家实验室赣州基地，支持基础研究和核心技术攻关，并按布局需要建设重大科技基础设施。 -/
+def article7InfrastructureDue (innovationLayoutNeeds industryLayoutNeeds : Bool) : Bool :=
+  innovationLayoutNeeds || industryLayoutNeeds
+
+theorem article7_infrastructure_depends_on_layout :
+    article7InfrastructureDue false false = false := rfl
+
+example : article7InfrastructureDue false true = true := rfl
+example : article7InfrastructureDue false false = false := rfl
+
+def article7ResearchSupport (platforms scientificPartners keyLabs provincialLabs nationalLabBase basicResearch coreTechnology : Bool) : Bool :=
+  platforms && scientificPartners && keyLabs && provincialLabs && nationalLabBase &&
+  basicResearch && coreTechnology
+```
+
+</details>
+
+> 第三十四条　利用财政性资金设立的科研机构、高等学校、医疗卫生机构等有关负责人履行了勤勉尽责义务，严格执行决策、公示等管理制度，未牟取非法利益或者未恶意串通的，可以免予追究其在科研项目管理与实施、科技成果转化以及职务科技成果赋权中的决策失误责任。
+> 科学技术人员承担探索性强、风险度高的财政性资金资助的科技研究开发项目，原始记录等能够证明已经履行了勤勉尽责义务仍不能完成该项目的，予以免责。
+
+[第 34 条 · 财政性科研事项的决策容错和项目免责 · 查看 Lean 形式化](赣州市科技创新促进条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政性科研事项的决策容错和项目免责。按主体区分负责人决策失误的可免责条件与未完成高风险探索项目的科研人员免责条件。 -/
+def article34DecisionMayExempt (coveredLeader diligent procedureCompliant noIllicitBenefit noCollusion : Bool) : Bool :=
+  coveredLeader && diligent && procedureCompliant && (noIllicitBenefit || noCollusion)
+
+def article34ResearchExempt (funded exploratory highRisk diligenceProven unfinished : Bool) : Bool :=
+  funded && exploratory && highRisk && diligenceProven && unfinished
+
+theorem article34_research_needs_evidence (f e r u : Bool) :
+    article34ResearchExempt f e r false u = false := by
+  cases f <;> cases e <;> cases r <;> rfl
+
+example : article34DecisionMayExempt true true true false true = true := rfl
+example : article34DecisionMayExempt true true false true true = false := rfl
+example : article34ResearchExempt true true true true true = true := rfl
+example : article34ResearchExempt true true false true true = false := rfl
+```
+
+</details>
+
 ### [赣州市立法条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825c3466830)
 
 按索引 2017-04-06 公布版本，2017-04-06 施行。
@@ -699,20 +1162,20 @@ example : remaining true false false 29 = none := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [赣南客家围屋保护条例](原文/赣南客家围屋保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ec60db2f6f3c) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 8 条 · 加强工作](条文补录1701.lean#L12) · [第 9 条 · 可选办理方式](条文补录3101.lean#L12) · [第 10 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 11 条 · 期限余量](数值规则.lean#L11) · [第 12 条 · 分项义务](条文补录301.lean#L31) · [第 13 条 · 条件义务](条文补录401.lean#L15) · [第 14 条 · 公示公开要求](条文补录2401.lean#L11) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 16 条 · 并列公开核对](条文补录2301.lean#L12) · [第 17 条 · 前件合读与禁止行为](条文补录15301.lean#L29) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 19 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 20 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 22 条 · 义务](行为规范001.lean#L38) · [23](赣南客家围屋保护条例.lean#L11) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [25](赣南客家围屋保护条例.lean#L35) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 鼓励事项](条文补录1501.lean#L12) · [第 28 条 · 义务](行为规范001.lean#L42) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 30 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 31 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 32 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 35 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 36 条 · 义务](行为规范001.lean#L46) · [第 37 条 · 鼓励事项](条文补录1501.lean#L26) · [第 39 条 · 普遍禁止](条文补录701.lean#L14) · [第 40 条 · 罚款区间](条文补录001.lean#L14) · [第 41 条 · 任一情形](条文补录001.lean#L32) · [第 42 条 · 处罚条件及认定核对](条文补录14202.lean#L11) · [第 43 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 44 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 45 条 · 施行日](条文补录14203.lean#L14) |
+| [赣南客家围屋保护条例](原文/赣南客家围屋保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ec60db2f6f3c) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 8 条 · 加强工作](条文补录1701.lean#L12) · [第 9 条 · 可选办理方式](条文补录3101.lean#L12) · [第 10 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 11 条 · 期限余量](数值规则.lean#L11) · [第 12 条 · 分项义务](条文补录301.lean#L31) · [第 13 条 · 条件义务](条文补录401.lean#L15) · [第 14 条 · 公示公开要求](条文补录2401.lean#L11) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L12) · [第 16 条 · 并列公开核对](条文补录2301.lean#L12) · [第 17 条 · 前件合读与禁止行为](条文补录15301.lean#L29) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 19 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 20 条 · 禁止行为与对象同案核对](条文补录7601.lean#L12) · [第 21 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 22 条 · 义务](行为规范001.lean#L38) · [23](赣南客家围屋保护条例.lean#L11) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [25](赣南客家围屋保护条例.lean#L35) · [第 26 条 · 阶段义务](条文补录501.lean#L15) · [第 27 条 · 鼓励事项](条文补录1501.lean#L12) · [第 28 条 · 义务](行为规范001.lean#L42) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 30 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 31 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 32 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L11) · [第 33 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 35 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 36 条 · 义务](行为规范001.lean#L46) · [第 37 条 · 鼓励事项](条文补录1501.lean#L26) · [第 38 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 39 条 · 普遍禁止](条文补录701.lean#L14) · [第 40 条 · 罚款区间](条文补录001.lean#L14) · [第 41 条 · 任一情形](条文补录001.lean#L32) · [第 42 条 · 处罚条件及认定核对](条文补录14202.lean#L11) · [第 43 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 44 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 45 条 · 施行日](条文补录14203.lean#L14) |
 | [赣南脐橙保护条例](原文/赣南脐橙保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c0fb653018c13c573ad0bfb) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域边界与适用事项比对](条文补录14204.lean#L11) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [4](赣南脐橙保护条例.lean#L11) · [第 5 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L53) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 8 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 9 条 · 条件禁止](条文补录401.lean#L28) · [第 10 条 · 鼓励事项](条文补录1501.lean#L40) · [第 11 条 · 并列三项任务](条文补录1101.lean#L13) · [第 12 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 14 条 · 义务](行为规范001.lean#L57) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 17 条 · 条件义务](条文补录401.lean#L41) · [第 18 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 22 条 · 义务](行为规范001.lean#L61) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 24 条 · 并列两项任务](条文补录1101.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L65) · [第 26 条 · 禁止行为](条文补录001.lean#L49) · [第 27 条 · 义务](行为规范001.lean#L69) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 29 条 · 并列两项任务](条文补录1101.lean#L39) · [第 30 条 · 并列两项任务](条文补录1101.lean#L52) · [第 31 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 32 条 · 层级履行核对](条文补录4701.lean#L13) · [第 33 条 · 并列两项任务](条文补录1101.lean#L65) · [第 34 条 · 鼓励事项](条文补录1501.lean#L54) · [第 35 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 36 条 · 明列前提下的处理依据转引核对](条文补录17101.lean#L11) · [第 37 条 · 罚款区间](条文补录001.lean#L68) · [第 38 条 · 罚款区间](数值规则.lean#L27) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L26) · [40](赣南脐橙保护条例.lean#L28) · [第 41 条 · 施行日](条文补录001.lean#L81) |
 | [赣州市人民代表大会议事规则](原文/赣州市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198411ad901985a9db10d010e) | 74 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [2](赣州市人民代表大会议事规则.lean#L11) · [第 3 条 · 决定审批主体](条文补录2201.lean#L12) · [第 4 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 5 条 · 比例下限](条文补录101.lean#L13) · [第 6 条 · 按项核对列明工作](条文补录9301.lean#L12) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 分项义务](条文补录301.lean#L51) · [第 9 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 10 条 · 可选行为记录](条文补录9901.lean#L12) · [第 11 条 · 过半数](条文补录101.lean#L26) · [第 12 条 · 按项核对审议与决定事项](条文补录9301.lean#L29) · [第 13 条 · 分项义务](条文补录301.lean#L75) · [第 14 条 · 过半数](条文补录101.lean#L48) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [16](赣州市人民代表大会议事规则.lean#L24) · [第 17 条 · 条件义务](条文补录401.lean#L54) · [第 18 条 · 按参照援引核对办理](条文补录9401.lean#L12) · [第 19 条 · 条件义务](条文补录401.lean#L67) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 21 条 · 办理程度核对](条文补录2501.lean#L13) · [22](赣州市人民代表大会议事规则.lean#L39) · [第 23 条 · 决定审批主体](条文补录2201.lean#L25) · [第 24 条 · 文件送达要求](条文补录2401.lean#L24) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 27 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 28 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 29 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 31 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 32 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 33 条 · 数量上限](条文补录101.lean#L62) · [第 34 条 · 可选决策程序](条文补录3101.lean#L40) · [第 35 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 36 条 · 并列义务](条文补录401.lean#L80) · [第 37 条 · 义务接收对象核对](条文补录2901.lean#L26) · [第 38 条 · 及时办理](条文补录1201.lean#L13) · [第 39 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 40 条 · 联名路径人数下限](条文补录11001.lean#L30) · [第 41 条 · 数量下限](条文补录101.lean#L75) · [第 42 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 43 条 · 同句分段核对可选行为与可选行为](条文补录13001.lean#L12) · [第 44 条 · 选项和选项分句分别核对](条文补录10301.lean#L12) · [第 45 条 · 数量下限](条文补录101.lean#L88) · [第 46 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 47 条 · 公示公开要求](条文补录2401.lean#L37) · [第 48 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 49 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 50 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 51 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 52 条 · 同一记录可选事项核对](条文补录6701.lean#L59) · [第 53 条 · 同一记录可选事项核对](条文补录6701.lean#L75) · [第 54 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 55 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 56 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 57 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 58 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 59 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 60 条 · 条件义务](条文补录401.lean#L93) · [第 61 条 · 主体许可行为](条文补录901.lean#L12) · [第 62 条 · 主体许可行为](条文补录901.lean#L25) · [第 63 条 · 条件义务](条文补录401.lean#L106) · [第 64 条 · 义务](行为规范001.lean#L12) · [第 65 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 66 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 67 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 68 条 · 过半数](条文补录101.lean#L101) · [第 69 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 70 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 71 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 72 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 73 条 · 及时办理](条文补录1201.lean#L26) · [第 74 条 · 施行日](条文补录14203.lean#L28) |
 | [赣州市养犬管理条例](原文/赣州市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1b00d41c57791) | 33 | [2](赣州市养犬管理条例.lean#L11) · [第 3 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 4 条 · 条件义务](条文补录401.lean#L119) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 8 条 · 并列三项任务](条文补录1101.lean#L78) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 10 条 · 义务](行为规范001.lean#L76) · [第 11 条 · 日数余量](条文补录001.lean#L94) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 13 条 · 工作日数余量](条文补录001.lean#L110) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 15 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 16 条 · 日数余量](条文补录001.lean#L126) · [第 18 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [20](赣州市养犬管理条例.lean#L29) · [第 21 条 · 日数余量](条文补录001.lean#L141) · [第 22 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 23 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L28) · [第 24 条 · 分项义务](条文补录301.lean#L96) · [第 25 条 · 转引依据与办理记录](条文补录14802.lean#L10) · [第 26 条 · 立即办理](条文补录1201.lean#L39) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 28 条 · 罚款区间](条文补录001.lean#L158) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 30 条 · 罚款区间](条文补录001.lean#L175) · [第 31 条 · 另有规定援引核对](条文补录8001.lean#L41) · [第 32 条 · 释义及其明列示例核对](条文补录9201.lean#L11) · [33](施行日期.lean#L1) |
 | [赣州市城市机动车停车管理条例](原文/赣州市城市机动车停车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760192e16bd4024271) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [2](赣州市城市机动车停车管理条例.lean#L11) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [6](赣州市城市机动车停车管理条例.lean#L25) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 8 条 · 条件义务](条文补录401.lean#L132) · [9](赣州市城市机动车停车管理条例.lean#L38) · [10](赣州市城市机动车停车管理条例.lean#L52) · [第 11 条 · 制定编制主体](条文补录2201.lean#L38) · [第 12 条 · 直接负责事项](条文补录801.lean#L56) · [第 13 条 · 分项义务](条文补录301.lean#L116) · [第 14 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 15 条 · 计量要求的包含式下限](条文补录11701.lean#L11) · [第 16 条 · 分项义务](条文补录301.lean#L137) · [第 17 条 · 罚款区间](数值规则.lean#L54) · [第 18 条 · 禁止](行为规范001.lean#L106) · [第 19 条 · 另有规定援引核对](条文补录8001.lean#L71) · [第 20 条 · 施行日](条文补录001.lean#L230) |
+| [赣州市城市管理条例](原文/赣州市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a1e8afacc36026) | 81 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 决定审批主体](条文补录2201.lean#L51) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L113) · [第 7 条 · 义务](行为规范001.lean#L117) · [第 8 条 · 义务](行为规范001.lean#L121) · [第 9 条 · 村居委员会职责](条文补录701.lean#L66) · [第 10 条 · 层级职责核对](条文补录4701.lean#L43) · [第 11 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [第 12 条 · 在字限定与同案行为核对](条文补录8101.lean#L26) · [第 13 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 14 条 · 县级以上职责](条文补录701.lean#L79) · [第 15 条 · 标准规范核对](条文补录1401.lean#L26) · [第 16 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 17 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 18 条 · 分项义务](条文补录301.lean#L160) · [19](赣州市城市管理条例.lean#L11) · [第 20 条 · 分项义务](条文补录301.lean#L177) · [第 21 条 · 阶段义务](条文补录501.lean#L28) · [第 22 条 · 条件许可行为](条文补录901.lean#L38) · [第 23 条 · 批准或同意等前提](条文补录501.lean#L41) · [第 24 条 · 加强工作](条文补录1701.lean#L38) · [第 25 条 · 义务](行为规范001.lean#L125) · [第 26 条 · 禁止行为](条文补录001.lean#L243) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 28 条 · 数量下限](条文补录101.lean#L127) · [第 29 条 · 期限余量](数值规则.lean#L74) · [第 30 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 31 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [第 32 条 · 办理管理主体](条文补录2201.lean#L64) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 34 条 · 并列行为核对](条文补录2301.lean#L54) · [第 35 条 · 阶段义务](条文补录501.lean#L54) · [第 36 条 · 前件合读与选择办理](条文补录15301.lean#L173) · [第 37 条 · 义务](行为规范001.lean#L129) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L39) · [39](赣州市城市管理条例.lean#L37) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 41 条 · 规定要求核对](条文补录1401.lean#L39) · [第 42 条 · 禁止行为](条文补录001.lean#L262) · [第 43 条 · 禁止行为](条文补录001.lean#L281) · [第 44 条 · 分项禁止](条文补录301.lean#L195) · [第 45 条 · 义务](行为规范001.lean#L133) · [第 46 条 · 工作日数余量](条文补录001.lean#L301) · [第 47 条 · 直接禁止行为](条文补录1301.lean#L65) · [48](赣州市城市管理条例.lean#L56) · [49](赣州市城市管理条例.lean#L96) · [第 50 条 · 义务](行为规范001.lean#L137) · [第 51 条 · 工作日数余量](条文补录001.lean#L316) · [第 52 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 53 条 · 义务](行为规范001.lean#L141) · [第 54 条 · 数量下限](条文补录101.lean#L139) · [第 55 条 · 义务](行为规范001.lean#L145) · [第 56 条 · 义务](行为规范001.lean#L149) · [第 57 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 58 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 59 条 · 条件许可行为](条文补录901.lean#L51) · [第 60 条 · 罚款上限](条文补录101.lean#L151) · [第 61 条 · 罚款区间](条文补录001.lean#L330) · [第 62 条 · 罚款区间](条文补录001.lean#L346) · [第 63 条 · 罚款区间](条文补录001.lean#L359) · [第 64 条 · 罚款区间](条文补录001.lean#L372) · [第 65 条 · 罚款区间](条文补录001.lean#L385) · [第 66 条 · 罚款区间](条文补录001.lean#L399) · [第 67 条 · 罚款区间](条文补录001.lean#L413) · [第 68 条 · 罚款区间](条文补录001.lean#L427) · [第 69 条 · 罚款区间](条文补录001.lean#L441) · [第 70 条 · 罚款区间](条文补录001.lean#L454) · [第 71 条 · 罚款区间](条文补录001.lean#L468) · [第 72 条 · 罚款区间](条文补录001.lean#L483) · [第 73 条 · 罚款区间](条文补录001.lean#L497) · [第 74 条 · 罚款区间](条文补录001.lean#L510) · [第 75 条 · 罚款区间](条文补录001.lean#L523) · [第 76 条 · 罚款上限](条文补录101.lean#L165) · [第 77 条 · 罚款上限](条文补录101.lean#L176) · [第 78 条 · 罚款区间](条文补录001.lean#L537) · [第 79 条 · 罚款区间](条文补录001.lean#L551) · [第 80 条 · 罚款区间](条文补录001.lean#L564) · [第 81 条 · 施行日](条文补录14401.lean#L14) |
 | [赣州市城市道路车辆通行管理规定](原文/赣州市城市道路车辆通行管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ec5ef54b6f09) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 义务](行为规范001.lean#L156) · [第 4 条 · 义务](行为规范001.lean#L160) · [第 5 条 · 层级履行核对](条文补录4701.lean#L58) · [第 6 条 · 义务](行为规范001.lean#L164) · [第 7 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 8 条 · 提前量](条文补录101.lean#L187) · [第 9 条 · 日数余量](条文补录001.lean#L577) · [第 10 条 · 阶段义务](条文补录501.lean#L67) · [第 12 条 · 期限余量](数值规则.lean#L87) · [第 13 条 · 条件义务](条文补录401.lean#L145) · [第 14 条 · 适用语境与履行义务](条文补录14205.lean#L11) · [第 16 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 17 条 · 鼓励事项](条文补录1501.lean#L82) · [第 18 条 · 条件义务](条文补录401.lean#L158) · [第 19 条 · 分项义务](条文补录301.lean#L215) · [第 20 条 · 分句条件义务](条文补录601.lean#L66) · [第 21 条 · 分句条件义务](条文补录601.lean#L79) · [第 22 条 · 年满周岁](条文补录101.lean#L200) · [第 23 条 · 年满周岁](条文补录101.lean#L223) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 25 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L28) · [第 26 条 · 任一情形](条文补录001.lean#L596) · [第 27 条 · 同一义务下的连续要求记录](条文补录14801.lean#L11) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 29 条 · 标准规范核对](条文补录1401.lean#L52) · [第 30 条 · 任一情形](条文补录001.lean#L614) · [第 31 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L45) · [第 32 条 · 处罚转致核对](条文补录3301.lean#L12) · [33](赣州市城市道路车辆通行管理规定.lean#L11) · [34](赣州市城市道路车辆通行管理规定.lean#L27) · [第 35 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 36 条 · 罚款区间](条文补录001.lean#L638) · [第 37 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 38 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 39 条 · 处罚条件及认定核对](条文补录14202.lean#L29) · [第 40 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 41 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L101) · [第 42 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L119) · [第 43 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L137) · [第 44 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L155) · [第 45 条 · 处罚条件及认定核对](条文补录14202.lean#L47) · [第 46 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L173) · [47](赣州市城市道路车辆通行管理规定.lean#L43) · [第 48 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 49 条 · 任一情形](条文补录001.lean#L654) · [第 50 条 · 完整前件与适用依据分支](条文补录14201.lean#L11) · [第 51 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L62) · [第 52 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 53 条 · 施行日](条文补录14203.lean#L45) |
+| [赣州市扬尘污染防治条例](原文/赣州市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8b379017f24) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L234) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 4 条 · 层级职责核对](条文补录4701.lean#L73) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [6](赣州市扬尘污染防治条例.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L171) · [第 8 条 · 加强工作](条文补录1701.lean#L51) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 10 条 · 清单义务适用](条文补录2001.lean#L27) · [第 11 条 · 清单义务适用](条文补录2001.lean#L41) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [14](赣州市扬尘污染防治条例.lean#L25) · [第 15 条 · 清单义务适用](条文补录2001.lean#L55) · [16](赣州市扬尘污染防治条例.lean#L40) · [第 17 条 · 清单义务适用](条文补录2001.lean#L69) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 19 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 20 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 21 条 · 并列行为核对](条文补录2301.lean#L68) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 23 条 · 明示途径核对](条文补录2701.lean#L12) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 25 条 · 义务](行为规范001.lean#L175) · [第 26 条 · 义务](行为规范001.lean#L179) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L116) · [28](赣州市扬尘污染防治条例.lean#L54) · [第 29 条 · 义务](行为规范001.lean#L183) · [第 30 条 · 义务](行为规范001.lean#L187) · [第 31 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 32 条 · 罚款区间](条文补录001.lean#L671) · [第 33 条 · 罚款区间](条文补录001.lean#L687) · [第 34 条 · 罚款区间](条文补录001.lean#L700) · [第 35 条 · 罚款区间](条文补录001.lean#L716) · [第 36 条 · 罚款区间](条文补录001.lean#L729) · [第 37 条 · 罚款区间](条文补录001.lean#L743) · [第 38 条 · 罚款区间](数值规则.lean#L106) · [第 39 条 · 罚款区间](条文补录001.lean#L760) · [第 40 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 42 条 · 施行日](条文补录14401.lean#L28) |
+| [赣州市文明行为促进条例](原文/赣州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8b29a737f0d) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L251) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 并列两项任务](条文补录1101.lean#L104) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 义务](行为规范001.lean#L19) · [第 7 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L23) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [10](赣州市文明行为促进条例.lean#L11) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 12 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [15](赣州市文明行为促进条例.lean#L39) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 18 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [21](赣州市文明行为促进条例.lean#L68) · [第 22 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 23 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 24 条 · 分项禁止](条文补录301.lean#L268) · [25](赣州市文明行为促进条例.lean#L93) · [第 26 条 · 各级职责](条文补录701.lean#L105) · [第 27 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 29 条 · 义务](行为规范001.lean#L27) · [第 30 条 · 制定编制主体](条文补录2201.lean#L77) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 32 条 · 条件义务](条文补录401.lean#L171) · [第 33 条 · 鼓励事项](条文补录1501.lean#L96) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 36 条 · 义务](行为规范001.lean#L31) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 38 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L191) · [39](赣州市文明行为促进条例.lean#L114) · [第 40 条 · 处理依据转引核对](条文补录13701.lean#L11) · [41](赣州市文明行为促进条例.lean#L129) · [第 42 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L209) · [第 43 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) · [第 44 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 45 条 · 施行日](条文补录14401.lean#L42) |
 | [赣州市水土保持条例](原文/赣州市水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e008c43017e0fcf48f73afa) | 39 | [1](赣州市水土保持条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L291) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 及时办理](条文补录1201.lean#L78) · [第 7 条 · 义务](行为规范001.lean#L194) · [第 8 条 · 分句条件义务](条文补录601.lean#L105) · [9](赣州市水土保持条例.lean#L24) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 11 条 · 明示途径核对](条文补录2701.lean#L25) · [第 12 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 13 条 · 并列行为核对](条文补录2301.lean#L82) · [第 14 条 · 选项和义务分句分别核对](条文补录10301.lean#L28) · [第 15 条 · 编制文件](条文补录1601.lean#L142) · [第 16 条 · 工作日数余量](条文补录001.lean#L774) · [第 17 条 · 分句条件义务](条文补录601.lean#L118) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 19 条 · 条件义务](条文补录401.lean#L184) · [第 20 条 · 并列行为核对](条文补录2301.lean#L96) · [第 21 条 · 条件义务](条文补录401.lean#L197) · [第 22 条 · 两项禁止](条文补录601.lean#L131) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L27) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 25 条 · 分句条件义务](条文补录601.lean#L144) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 27 条 · 规定要求核对](条文补录1401.lean#L65) · [第 28 条 · 主体许可行为](条文补录901.lean#L64) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 30 条 · 任一情形](条文补录001.lean#L788) · [第 31 条 · 罚款上限](条文补录101.lean#L238) · [32](赣州市水土保持条例.lean#L42) · [第 33 条 · 限期指令核对](条文补录2601.lean#L12) · [第 34 条 · 罚款区间](条文补录001.lean#L804) · [第 35 条 · 罚款区间](条文补录001.lean#L821) · [第 36 条 · 罚款区间](数值规则.lean#L119) · [第 37 条 · 另有规定援引核对](条文补录8001.lean#L116) · [38](赣州市水土保持条例.lean#L57) · [第 39 条 · 施行日](条文补录001.lean#L834) |
 | [赣州市献血条例](原文/赣州市献血条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a38315d914e2f) | 21 | [1](赣州市献血条例.lean#L11) · [2](赣州市献血条例.lean#L24) · [第 3 条 · 可选决策程序](条文补录3101.lean#L54) · [第 4 条 · 分项义务](条文补录301.lean#L403) · [5](赣州市献血条例.lean#L37) · [6](赣州市献血条例.lean#L56) · [第 7 条 · 分项义务](条文补录301.lean#L427) · [第 8 条 · 义务](行为规范001.lean#L220) · [第 9 条 · 义务](行为规范001.lean#L224) · [第 10 条 · 组织职责核对](条文补录2801.lean#L13) · [第 11 条 · 鼓励事项](条文补录1501.lean#L110) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L168) · [第 13 条 · 条件许可行为](条文补录901.lean#L77) · [第 14 条 · 普遍禁止](条文补录701.lean#L131) · [15](赣州市献血条例.lean#L77) · [16](赣州市献血条例.lean#L96) · [第 17 条 · 适用语境与选择办理](条文补录13801.lean#L45) · [第 18 条 · 追责前提及认定核对](条文补录13701.lean#L29) · [第 19 条 · 追责前提及认定核对](条文补录13701.lean#L47) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 21 条 · 施行日](条文补录001.lean#L949) |
-| [赣州市立法条例](原文/赣州市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825c3466830) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 对应履行行为与禁止行为](条文补录9501.lean#L54) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 5 条 · 按项核对地方立法事项](条文补录9301.lean#L148) · [第 6 条 · 按引导语核对前两项的归属](条文补录16301.lean#L181) · [第 7 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 8 条 · 会同职责核对](条文补录2801.lean#L52) · [第 9 条 · 主体许可行为](条文补录901.lean#L129) · [第 10 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 11 条 · 阶段义务](条文补录501.lean#L93) · [第 12 条 · 及时办理](条文补录1201.lean#L156) · [第 13 条 · 行动时效性核对](条文补录2501.lean#L78) · [第 14 条 · 条件义务](条文补录401.lean#L340) · [第 15 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 17 条 · 报告报送要求](条文补录2401.lean#L50) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 21 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 22 条 · 议程前撤回权核对](条文补录3901.lean#L27) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L110) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 29 条 · 过半数](条文补录101.lean#L267) · [第 30 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 31 条 · 条件义务](条文补录401.lean#L353) · [第 32 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 33 条 · 议程前撤回权核对](条文补录3901.lean#L57) · [第 34 条 · 可选议事与提交程序](条文补录3101.lean#L138) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L82) · [第 37 条 · 派员职责核对](条文补录2801.lean#L65) · [第 38 条 · 条件义务](条文补录401.lean#L366) · [第 39 条 · 阶段义务](条文补录501.lean#L106) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 41 条 · 邀请职责核对](条文补录2801.lean#L78) · [第 42 条 · 报告报送要求](条文补录2401.lean#L63) · [43](赣州市立法条例.lean#L13) · [第 45 条 · 表决前撤回程序核对](条文补录3901.lean#L72) · [第 46 条 · 可选决策程序](条文补录3101.lean#L152) · [第 47 条 · 会议议程入口核对](条文补录5101.lean#L96) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 49 条 · 可选办理方式](条文补录3101.lean#L166) · [第 50 条 · 过半数](条文补录101.lean#L280) · [第 51 条 · 日数余量](条文补录001.lean#L1003) · [第 52 条 · 登记备案要求](条文补录2401.lean#L76) · [第 53 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 54 条 · 择一事由和适用性核对](条文补录7901.lean#L33) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 56 条 · 日数余量](条文补录001.lean#L1016) · [第 58 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 59 条 · 及时办理](条文补录1201.lean#L169) · [第 60 条 · 主体许可行为](条文补录901.lean#L142) · [第 62 条 · 条件义务](条文补录401.lean#L379) · [第 63 条 · 施行日](条文补录14203.lean#L59) |
+| [赣州市科技创新促进条例](原文/赣州市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2e3e016e3b20) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L464) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 4 条 · 鼓励事项](条文补录1501.lean#L124) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L69) · [7](赣州市科技创新促进条例.lean#L11) · [第 8 条 · 鼓励事项](条文补录1501.lean#L138) · [第 9 条 · 支持事项](条文补录1501.lean#L152) · [第 10 条 · 并列两项任务](条文补录1101.lean#L130) · [第 11 条 · 义务](行为规范001.lean#L262) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 13 条 · 并列两项任务](条文补录1101.lean#L143) · [第 14 条 · 支持事项](条文补录1501.lean#L166) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 16 条 · 条件义务](条文补录401.lean#L314) · [第 17 条 · 条件义务](条文补录401.lean#L327) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 20 条 · 支持事项](条文补录1501.lean#L180) · [第 21 条 · 并列三项任务](条文补录1101.lean#L156) · [第 22 条 · 义务](行为规范001.lean#L266) · [第 23 条 · 并列两项任务](条文补录1101.lean#L169) · [第 24 条 · 支持事项](条文补录1501.lean#L194) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 26 条 · 县级以上职责](条文补录701.lean#L170) · [第 27 条 · 并列三项任务](条文补录1101.lean#L182) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 30 条 · 义务](行为规范001.lean#L270) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 32 条 · 义务](行为规范001.lean#L274) · [第 33 条 · 直接负责事项](条文补录801.lean#L131) · [34](赣州市科技创新促进条例.lean#L29) · [第 35 条 · 施行日](条文补录001.lean#L990) |
+| [赣州市立法条例](原文/赣州市立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612825c3466830) | 63 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 对应履行行为与禁止行为](条文补录9501.lean#L54) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 5 条 · 按项核对地方立法事项](条文补录9301.lean#L148) · [第 6 条 · 按引导语核对前两项的归属](条文补录16301.lean#L181) · [第 7 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 8 条 · 会同职责核对](条文补录2801.lean#L52) · [第 9 条 · 主体许可行为](条文补录901.lean#L129) · [第 10 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 11 条 · 阶段义务](条文补录501.lean#L93) · [第 12 条 · 及时办理](条文补录1201.lean#L156) · [第 13 条 · 行动时效性核对](条文补录2501.lean#L78) · [第 14 条 · 条件义务](条文补录401.lean#L340) · [第 15 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 17 条 · 报告报送要求](条文补录2401.lean#L50) · [第 18 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 20 条 · 可选委托、授权及邀请](条文补录3101.lean#L96) · [第 21 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 22 条 · 议程前撤回权核对](条文补录3901.lean#L27) · [第 23 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L110) · [第 27 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 28 条 · 可选委托、授权及邀请](条文补录3101.lean#L124) · [第 29 条 · 过半数](条文补录101.lean#L267) · [第 30 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 31 条 · 条件义务](条文补录401.lean#L353) · [第 32 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 33 条 · 议程前撤回权核对](条文补录3901.lean#L57) · [第 34 条 · 可选议事与提交程序](条文补录3101.lean#L138) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 36 条 · 会议议程入口核对](条文补录5101.lean#L82) · [第 37 条 · 派员职责核对](条文补录2801.lean#L65) · [第 38 条 · 条件义务](条文补录401.lean#L366) · [第 39 条 · 阶段义务](条文补录501.lean#L106) · [第 40 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 41 条 · 邀请职责核对](条文补录2801.lean#L78) · [第 42 条 · 报告报送要求](条文补录2401.lean#L63) · [43](赣州市立法条例.lean#L13) · [第 44 条 · 前件和对应事项之事后办理](条文补录19501.lean#L26) · [第 45 条 · 表决前撤回程序核对](条文补录3901.lean#L72) · [第 46 条 · 可选决策程序](条文补录3101.lean#L152) · [第 47 条 · 会议议程入口核对](条文补录5101.lean#L96) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 49 条 · 可选办理方式](条文补录3101.lean#L166) · [第 50 条 · 过半数](条文补录101.lean#L280) · [第 51 条 · 日数余量](条文补录001.lean#L1003) · [第 52 条 · 登记备案要求](条文补录2401.lean#L76) · [第 53 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 54 条 · 择一事由和适用性核对](条文补录7901.lean#L33) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 56 条 · 日数余量](条文补录001.lean#L1016) · [第 58 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 59 条 · 及时办理](条文补录1201.lean#L169) · [第 60 条 · 主体许可行为](条文补录901.lean#L142) · [第 62 条 · 条件义务](条文补录401.lean#L379) · [第 63 条 · 施行日](条文补录14203.lean#L59) |
 | [赣州市农村住房建设管理条例](原文/赣州市农村住房建设管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c018538ff6c994235) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 层级职责核对](条文补录4701.lean#L28) · [第 5 条 · 职责分工事项](条文补录801.lean#L26) · [第 6 条 · 鼓励事项](条文补录1501.lean#L68) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 义务](行为规范001.lean#L83) · [第 9 条 · 指定事件之前的办理记录](条文补录13601.lean#L10) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 11 条 · 规划方案核对](条文补录1401.lean#L13) · [第 12 条 · 按项核对明列禁止](条文补录9301.lean#L46) · [第 13 条 · 数量上限](条文补录101.lean#L115) · [第 14 条 · 义务](行为规范001.lean#L87) · [第 15 条 · 并列行为核对](条文补录2301.lean#L26) · [第 16 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 18 条 · 清单义务适用](条文补录2001.lean#L13) · [第 19 条 · 工作日数余量](条文补录001.lean#L188) · [第 20 条 · 义务](行为规范001.lean#L91) · [第 21 条 · 并列三项任务](条文补录1101.lean#L91) · [第 22 条 · 免费办理](条文补录1201.lean#L65) · [第 23 条 · 期限余量](数值规则.lean#L40) · [第 24 条 · 前件合读与禁止行为](条文补录15301.lean#L155) · [第 25 条 · 加强工作](条文补录1701.lean#L25) · [第 26 条 · 日数余量](条文补录001.lean#L203) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 28 条 · 分句条件义务](条文补录601.lean#L40) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 30 条 · 义务](行为规范001.lean#L95) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 33 条 · 并列依据核对](条文补录2301.lean#L40) · [第 34 条 · 义务](行为规范001.lean#L99) · [第 35 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 37 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 38 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L56) · [第 40 条 · 施行日](条文补录001.lean#L217) |
-| [赣州市城市管理条例](原文/赣州市城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf065401a1e8afacc36026) | 81 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 决定审批主体](条文补录2201.lean#L51) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 6 条 · 义务](行为规范001.lean#L113) · [第 7 条 · 义务](行为规范001.lean#L117) · [第 8 条 · 义务](行为规范001.lean#L121) · [第 9 条 · 村居委员会职责](条文补录701.lean#L66) · [第 10 条 · 层级职责核对](条文补录4701.lean#L43) · [第 11 条 · 按分工核对职责与协同记录](条文补录12601.lean#L11) · [第 12 条 · 在字限定与同案行为核对](条文补录8101.lean#L26) · [第 13 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 14 条 · 县级以上职责](条文补录701.lean#L79) · [第 15 条 · 标准规范核对](条文补录1401.lean#L26) · [第 16 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 17 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 18 条 · 分项义务](条文补录301.lean#L160) · [第 20 条 · 分项义务](条文补录301.lean#L177) · [第 21 条 · 阶段义务](条文补录501.lean#L28) · [第 22 条 · 条件许可行为](条文补录901.lean#L38) · [第 23 条 · 批准或同意等前提](条文补录501.lean#L41) · [第 24 条 · 加强工作](条文补录1701.lean#L38) · [第 25 条 · 义务](行为规范001.lean#L125) · [第 26 条 · 禁止行为](条文补录001.lean#L243) · [第 27 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 28 条 · 数量下限](条文补录101.lean#L127) · [第 29 条 · 期限余量](数值规则.lean#L74) · [第 30 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 31 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [第 32 条 · 办理管理主体](条文补录2201.lean#L64) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 34 条 · 并列行为核对](条文补录2301.lean#L54) · [第 35 条 · 阶段义务](条文补录501.lean#L54) · [第 36 条 · 前件合读与选择办理](条文补录15301.lean#L173) · [第 37 条 · 义务](行为规范001.lean#L129) · [第 38 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 41 条 · 规定要求核对](条文补录1401.lean#L39) · [第 42 条 · 禁止行为](条文补录001.lean#L262) · [第 43 条 · 禁止行为](条文补录001.lean#L281) · [第 44 条 · 分项禁止](条文补录301.lean#L195) · [第 45 条 · 义务](行为规范001.lean#L133) · [第 46 条 · 工作日数余量](条文补录001.lean#L301) · [第 47 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 50 条 · 义务](行为规范001.lean#L137) · [第 51 条 · 工作日数余量](条文补录001.lean#L316) · [第 52 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 53 条 · 义务](行为规范001.lean#L141) · [第 54 条 · 数量下限](条文补录101.lean#L139) · [第 55 条 · 义务](行为规范001.lean#L145) · [第 56 条 · 义务](行为规范001.lean#L149) · [第 57 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 58 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 59 条 · 条件许可行为](条文补录901.lean#L51) · [第 60 条 · 罚款上限](条文补录101.lean#L151) · [第 61 条 · 罚款区间](条文补录001.lean#L330) · [第 62 条 · 罚款区间](条文补录001.lean#L346) · [第 63 条 · 罚款区间](条文补录001.lean#L359) · [第 64 条 · 罚款区间](条文补录001.lean#L372) · [第 65 条 · 罚款区间](条文补录001.lean#L385) · [第 66 条 · 罚款区间](条文补录001.lean#L399) · [第 67 条 · 罚款区间](条文补录001.lean#L413) · [第 68 条 · 罚款区间](条文补录001.lean#L427) · [第 69 条 · 罚款区间](条文补录001.lean#L441) · [第 70 条 · 罚款区间](条文补录001.lean#L454) · [第 71 条 · 罚款区间](条文补录001.lean#L468) · [第 72 条 · 罚款区间](条文补录001.lean#L483) · [第 73 条 · 罚款区间](条文补录001.lean#L497) · [第 74 条 · 罚款区间](条文补录001.lean#L510) · [第 75 条 · 罚款区间](条文补录001.lean#L523) · [第 76 条 · 罚款上限](条文补录101.lean#L165) · [第 77 条 · 罚款上限](条文补录101.lean#L176) · [第 78 条 · 罚款区间](条文补录001.lean#L537) · [第 79 条 · 罚款区间](条文补录001.lean#L551) · [第 80 条 · 罚款区间](条文补录001.lean#L564) · [第 81 条 · 施行日](条文补录14401.lean#L14) |
-| [赣州市扬尘污染防治条例](原文/赣州市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8b379017f24) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 地域和事项](条文补录301.lean#L234) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 4 条 · 层级职责核对](条文补录4701.lean#L73) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 7 条 · 义务](行为规范001.lean#L171) · [第 8 条 · 加强工作](条文补录1701.lean#L51) · [第 9 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 10 条 · 清单义务适用](条文补录2001.lean#L27) · [第 11 条 · 清单义务适用](条文补录2001.lean#L41) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 15 条 · 清单义务适用](条文补录2001.lean#L55) · [第 17 条 · 清单义务适用](条文补录2001.lean#L69) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 19 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 20 条 · 按参照援引核对办理](条文补录9401.lean#L50) · [第 21 条 · 并列行为核对](条文补录2301.lean#L68) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 23 条 · 明示途径核对](条文补录2701.lean#L12) · [第 24 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 25 条 · 义务](行为规范001.lean#L175) · [第 26 条 · 义务](行为规范001.lean#L179) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 29 条 · 义务](行为规范001.lean#L183) · [第 30 条 · 义务](行为规范001.lean#L187) · [第 31 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 32 条 · 罚款区间](条文补录001.lean#L671) · [第 33 条 · 罚款区间](条文补录001.lean#L687) · [第 34 条 · 罚款区间](条文补录001.lean#L700) · [第 35 条 · 罚款区间](条文补录001.lean#L716) · [第 36 条 · 罚款区间](条文补录001.lean#L729) · [第 37 条 · 罚款区间](条文补录001.lean#L743) · [第 38 条 · 罚款区间](数值规则.lean#L106) · [第 39 条 · 罚款区间](条文补录001.lean#L760) · [第 40 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 42 条 · 施行日](条文补录14401.lean#L28) |
-| [赣州市文明行为促进条例](原文/赣州市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1cf000801a1e8b29a737f0d) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L251) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 并列两项任务](条文补录1101.lean#L104) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 义务](行为规范001.lean#L19) · [第 7 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L23) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 12 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 16 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 17 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 18 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 19 条 · 按项核对办理规定](条文补录9301.lean#L114) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 22 条 · 按项核对政策支持](条文补录9301.lean#L131) · [第 23 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 24 条 · 分项禁止](条文补录301.lean#L268) · [第 26 条 · 各级职责](条文补录701.lean#L105) · [第 27 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 28 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 29 条 · 义务](行为规范001.lean#L27) · [第 30 条 · 制定编制主体](条文补录2201.lean#L77) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 32 条 · 条件义务](条文补录401.lean#L171) · [第 33 条 · 鼓励事项](条文补录1501.lean#L96) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 35 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 36 条 · 义务](行为规范001.lean#L31) · [第 37 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 38 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L191) · [第 40 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 42 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L209) · [第 43 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) · [第 44 条 · 另有规定援引核对](条文补录8001.lean#L101) · [第 45 条 · 施行日](条文补录14401.lean#L42) |
 | [赣州市燃气管理条例](原文/赣州市燃气管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817ddb134a017ddbe0472001e8) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L78) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 周期办理](条文补录1201.lean#L91) · [第 7 条 · 分句条件义务](条文补录601.lean#L157) · [第 8 条 · 未办手续禁止分支](条文补录3501.lean#L27) · [第 9 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 10 条 · 组织活动](条文补录1701.lean#L77) · [第 11 条 · 条件义务](条文补录401.lean#L210) · [第 12 条 · 义务](行为规范001.lean#L201) · [第 13 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 14 条 · 并列两项任务](条文补录1101.lean#L117) · [第 15 条 · 期限余量](数值规则.lean#L132) · [第 16 条 · 分项义务](条文补录301.lean#L307) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L164) · [第 18 条 · 分项义务](条文补录301.lean#L331) · [第 19 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 20 条 · 义务](行为规范001.lean#L205) · [第 22 条 · 分项义务](条文补录301.lean#L356) · [第 23 条 · 分项义务](条文补录301.lean#L384) · [第 24 条 · 禁止行为](条文补录001.lean#L847) · [第 25 条 · 义务](行为规范001.lean#L209) · [第 26 条 · 义务](行为规范001.lean#L213) · [第 27 条 · 数量下限](条文补录101.lean#L249) · [第 28 条 · 首项核对明列禁止](条文补录17501.lean#L12) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 30 条 · 禁止行为](条文补录001.lean#L863) · [第 31 条 · 条件义务](条文补录401.lean#L223) · [第 32 条 · 并列义务](条文补录401.lean#L236) · [第 33 条 · 并列义务](条文补录401.lean#L249) · [第 34 条 · 立即办理](条文补录1201.lean#L104) · [第 35 条 · 罚款区间](条文补录001.lean#L884) · [第 36 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 37 条 · 罚款区间](条文补录001.lean#L897) · [第 38 条 · 罚款区间](条文补录001.lean#L910) · [第 39 条 · 罚款区间](条文补录001.lean#L923) · [第 40 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 41 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L96) · [第 42 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 43 条 · 施行日](条文补录001.lean#L936) |
 | [赣州市矛盾纠纷多元化解条例](原文/赣州市矛盾纠纷多元化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b4f9a632e4fb1) | 48 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L448) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 5 条 · 义务](行为规范001.lean#L231) · [第 6 条 · 义务](行为规范001.lean#L235) · [第 7 条 · 健全或完善事项](条文补录1601.lean#L181) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 10 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 各级职责](条文补录701.lean#L144) · [第 12 条 · 及时办理](条文补录1201.lean#L117) · [第 13 条 · 义务](行为规范001.lean#L239) · [第 14 条 · 适用语境与履行义务](条文补录14601.lean#L11) · [第 15 条 · 义务](行为规范001.lean#L243) · [第 16 条 · 会同办理](条文补录1201.lean#L130) · [第 17 条 · 结合特定情况办理](条文补录1801.lean#L38) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 20 条 · 适用语境与选择办理](条文补录13801.lean#L62) · [第 21 条 · 主体许可行为](条文补录901.lean#L90) · [第 22 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 23 条 · 可选组织及规划](条文补录3101.lean#L68) · [第 24 条 · 主体许可行为](条文补录901.lean#L103) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L227) · [第 26 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 27 条 · 并列公开核对](条文补录2301.lean#L110) · [第 28 条 · 条件义务](条文补录401.lean#L262) · [第 29 条 · 条件义务](条文补录401.lean#L275) · [第 30 条 · 可选委托、授权及邀请](条文补录3101.lean#L82) · [第 31 条 · 条件义务](条文补录401.lean#L288) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 33 条 · 可选事项正反记录核对](条文补录9701.lean#L72) · [第 34 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 35 条 · 条件义务](条文补录401.lean#L301) · [第 36 条 · 工作日数余量](条文补录001.lean#L962) · [第 37 条 · 阶段义务](条文补录501.lean#L80) · [第 38 条 · 条件许可行为](条文补录901.lean#L116) · [第 39 条 · 期限余量](数值规则.lean#L146) · [第 40 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L113) · [第 41 条 · 各级职责](条文补录701.lean#L157) · [第 42 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 43 条 · 义务](行为规范001.lean#L247) · [第 44 条 · 义务](行为规范001.lean#L251) · [第 45 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 46 条 · 义务](行为规范001.lean#L255) · [第 47 条 · 另有规定援引核对](条文补录8001.lean#L146) · [第 48 条 · 施行日](条文补录001.lean#L977) |
-| [赣州市科技创新促进条例](原文/赣州市科技创新促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f2e3e016e3b20) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L464) · [第 3 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 4 条 · 鼓励事项](条文补录1501.lean#L124) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 8 条 · 鼓励事项](条文补录1501.lean#L138) · [第 9 条 · 支持事项](条文补录1501.lean#L152) · [第 10 条 · 并列两项任务](条文补录1101.lean#L130) · [第 11 条 · 义务](行为规范001.lean#L262) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 13 条 · 并列两项任务](条文补录1101.lean#L143) · [第 14 条 · 支持事项](条文补录1501.lean#L166) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 16 条 · 条件义务](条文补录401.lean#L314) · [第 17 条 · 条件义务](条文补录401.lean#L327) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 20 条 · 支持事项](条文补录1501.lean#L180) · [第 21 条 · 并列三项任务](条文补录1101.lean#L156) · [第 22 条 · 义务](行为规范001.lean#L266) · [第 23 条 · 并列两项任务](条文补录1101.lean#L169) · [第 24 条 · 支持事项](条文补录1501.lean#L194) · [第 25 条 · 前件合读与履行义务](条文补录15301.lean#L281) · [第 26 条 · 县级以上职责](条文补录701.lean#L170) · [第 27 条 · 并列三项任务](条文补录1101.lean#L182) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 30 条 · 义务](行为规范001.lean#L270) · [第 31 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 32 条 · 义务](行为规范001.lean#L274) · [第 33 条 · 直接负责事项](条文补录801.lean#L131) · [第 35 条 · 施行日](条文补录001.lean#L990) |
-| [赣州市饮用水水源保护条例](原文/赣州市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e1bcf998b572a) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L480) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 制定文件](条文补录1601.lean#L207) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 9 条 · 义务](行为规范001.lean#L281) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 11 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 12 条 · 期限余量](数值规则.lean#L160) · [第 13 条 · 并列义务](条文补录401.lean#L392) · [第 14 条 · 标准规范核对](条文补录1401.lean#L91) · [第 15 条 · 禁止行为](条文补录001.lean#L1031) · [第 16 条 · 禁止行为](条文补录001.lean#L1052) · [第 17 条 · 禁止行为](条文补录001.lean#L1070) · [第 18 条 · 禁止行为](条文补录001.lean#L1092) · [第 20 条 · 直接负责事项](条文补录801.lean#L146) · [第 21 条 · 义务](行为规范001.lean#L285) · [第 22 条 · 义务](行为规范001.lean#L289) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 24 条 · 层级履行核对](条文补录4701.lean#L88) · [第 25 条 · 阶段义务](条文补录501.lean#L119) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 27 条 · 并列行为核对](条文补录2301.lean#L124) · [第 28 条 · 编制文件](条文补录1601.lean#L246) · [第 29 条 · 阶段义务](条文补录501.lean#L132) · [第 30 条 · 任一情形](条文补录001.lean#L1112) · [第 31 条 · 罚款区间](条文补录001.lean#L1130) · [第 32 条 · 罚款区间](条文补录001.lean#L1144) · [第 33 条 · 罚款区间](条文补录001.lean#L1160) · [第 34 条 · 罚款区间](条文补录001.lean#L1176) · [第 35 条 · 罚款区间](条文补录001.lean#L1192) · [第 36 条 · 罚款区间](条文补录001.lean#L1210) · [第 37 条 · 罚款区间](条文补录001.lean#L1223) · [第 38 条 · 倍数罚款](条文补录101.lean#L293) · [第 39 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 40 条 · 罚款上限](条文补录101.lean#L307) · [第 41 条 · 罚款区间](条文补录001.lean#L1238) · [第 42 条 · 罚款区间](条文补录001.lean#L1251) · [第 43 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L130) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 45 条 · 施行日](条文补录001.lean#L1264) |
+| [赣州市饮用水水源保护条例](原文/赣州市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016e1bcf998b572a) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L480) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 制定文件](条文补录1601.lean#L207) · [第 5 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L220) · [第 9 条 · 义务](行为规范001.lean#L281) · [第 10 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 11 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 12 条 · 期限余量](数值规则.lean#L160) · [第 13 条 · 并列义务](条文补录401.lean#L392) · [第 14 条 · 标准规范核对](条文补录1401.lean#L91) · [第 15 条 · 禁止行为](条文补录001.lean#L1031) · [第 16 条 · 禁止行为](条文补录001.lean#L1052) · [第 17 条 · 禁止行为](条文补录001.lean#L1070) · [第 18 条 · 禁止行为](条文补录001.lean#L1092) · [第 19 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 20 条 · 直接负责事项](条文补录801.lean#L146) · [第 21 条 · 义务](行为规范001.lean#L285) · [第 22 条 · 义务](行为规范001.lean#L289) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 24 条 · 层级履行核对](条文补录4701.lean#L88) · [第 25 条 · 阶段义务](条文补录501.lean#L119) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 27 条 · 并列行为核对](条文补录2301.lean#L124) · [第 28 条 · 编制文件](条文补录1601.lean#L246) · [第 29 条 · 阶段义务](条文补录501.lean#L132) · [第 30 条 · 任一情形](条文补录001.lean#L1112) · [第 31 条 · 罚款区间](条文补录001.lean#L1130) · [第 32 条 · 罚款区间](条文补录001.lean#L1144) · [第 33 条 · 罚款区间](条文补录001.lean#L1160) · [第 34 条 · 罚款区间](条文补录001.lean#L1176) · [第 35 条 · 罚款区间](条文补录001.lean#L1192) · [第 36 条 · 罚款区间](条文补录001.lean#L1210) · [第 37 条 · 罚款区间](条文补录001.lean#L1223) · [第 38 条 · 倍数罚款](条文补录101.lean#L293) · [第 39 条 · 处理依据转引核对](条文补录13701.lean#L65) · [第 40 条 · 罚款上限](条文补录101.lean#L307) · [第 41 条 · 罚款区间](条文补录001.lean#L1238) · [第 42 条 · 罚款区间](条文补录001.lean#L1251) · [第 43 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L130) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 45 条 · 施行日](条文补录001.lean#L1264) |

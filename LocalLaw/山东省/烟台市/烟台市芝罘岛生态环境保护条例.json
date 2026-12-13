@@ -1,0 +1,33 @@
+{
+  "title": "烟台市芝罘岛生态环境保护条例",
+  "authority": "烟台市人民代表大会常务委员会",
+  "version": "索引公布日 2026-07-24，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a023d7c924681e",
+  "total": 25,
+  "articles": [
+    {
+      "number": 12,
+      "part": "芝罘岛海岸线周边生态空间管控",
+      "rule": "严格实施用途管制，并实施海岸建筑退缩线制度。",
+      "claim": "海岸用途管制不能补足退缩线制度的缺项。",
+      "theorem": "LocalLaw.«山东省».«烟台市».«烟台市芝罘岛生态环境保护条例».coastalControlsRequiresSetbackSystemImplemented",
+      "text": "第十二条　严格控制芝罘岛建设用地规模、建设项目类型、建筑高度和建筑体量，合理布局城市空间和天际线，保持山、城、海、岛之间的景观通达性。\n对海岸线周边生态空间实施严格的用途管制措施，实施海岸建筑退缩线制度。"
+    },
+    {
+      "number": 15,
+      "part": "芝罘岛野生动植物行政保护",
+      "rule": "保护工作应严格保护野生动植物并防止外来物种入侵。",
+      "claim": "严格保护野生动植物后仍须落实入侵防控。",
+      "theorem": "LocalLaw.«山东省».«烟台市».«烟台市芝罘岛生态环境保护条例».islandProtectionRequiresInvasionPreventionInPlace",
+      "text": "第十五条　严格保护野生动植物，防止外来物种入侵，保持芝罘岛动植物的原生性和多样性。"
+    },
+    {
+      "number": 20,
+      "part": "重点监管与生态治理",
+      "rule": "对相关自然要素开展重点监管，并组织破损裸露山体、受损海岸线的生态治理。",
+      "claim": "仅开展重点监管和山体治理时，仍缺受损海岸线治理。",
+      "theorem": "LocalLaw.«山东省».«烟台市».«烟台市芝罘岛生态环境保护条例».landscapeRestorationRequiresCoastalRestorationOrganized",
+      "text": "第二十条　严格落实管控要求，对林木植被、山体、自然岸线等进行重点监管，组织开展对破损裸露山体、受损海岸线的生态治理，恢复地形地貌。"
+    }
+  ]
+}

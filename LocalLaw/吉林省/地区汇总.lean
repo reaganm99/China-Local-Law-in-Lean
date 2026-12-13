@@ -121,6 +121,13 @@ import LocalLaw.«吉林省».«吉林市».«条文补录18701»
 import LocalLaw.«吉林省».«吉林市».«条文补录18801»
 import LocalLaw.«吉林省».«吉林市».«条文补录18901»
 import LocalLaw.«吉林省».«吉林市».«条文补录1901»
+import LocalLaw.«吉林省».«吉林市».«条文补录19101»
+import LocalLaw.«吉林省».«吉林市».«条文补录19201»
+import LocalLaw.«吉林省».«吉林市».«条文补录19301»
+import LocalLaw.«吉林省».«吉林市».«条文补录19401»
+import LocalLaw.«吉林省».«吉林市».«条文补录19501»
+import LocalLaw.«吉林省».«吉林市».«条文补录19601»
+import LocalLaw.«吉林省».«吉林市».«条文补录19701»
 import LocalLaw.«吉林省».«吉林市».«条文补录2001»
 import LocalLaw.«吉林省».«吉林市».«条文补录2101»
 import LocalLaw.«吉林省».«吉林市».«条文补录2201»
@@ -383,6 +390,9 @@ import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录17401»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录17501»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录17901»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录18401»
+import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录19101»
+import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录19201»
+import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录19501»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录2001»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录2101»
 import LocalLaw.«吉林省».«延边朝鲜族自治州».«条文补录2201»
@@ -528,6 +538,13 @@ import LocalLaw.«吉林省».«本级».«条文补录18701»
 import LocalLaw.«吉林省».«本级».«条文补录18801»
 import LocalLaw.«吉林省».«本级».«条文补录18901»
 import LocalLaw.«吉林省».«本级».«条文补录1901»
+import LocalLaw.«吉林省».«本级».«条文补录19101»
+import LocalLaw.«吉林省».«本级».«条文补录19201»
+import LocalLaw.«吉林省».«本级».«条文补录19301»
+import LocalLaw.«吉林省».«本级».«条文补录19401»
+import LocalLaw.«吉林省».«本级».«条文补录19501»
+import LocalLaw.«吉林省».«本级».«条文补录19601»
+import LocalLaw.«吉林省».«本级».«条文补录19701»
 import LocalLaw.«吉林省».«本级».«条文补录2001»
 import LocalLaw.«吉林省».«本级».«条文补录201»
 import LocalLaw.«吉林省».«本级».«条文补录2101»
@@ -675,6 +692,8 @@ import LocalLaw.«吉林省».«松原市».«条文补录18501»
 import LocalLaw.«吉林省».«松原市».«条文补录18601»
 import LocalLaw.«吉林省».«松原市».«条文补录18901»
 import LocalLaw.«吉林省».«松原市».«条文补录1901»
+import LocalLaw.«吉林省».«松原市».«条文补录19301»
+import LocalLaw.«吉林省».«松原市».«条文补录19601»
 import LocalLaw.«吉林省».«松原市».«条文补录2001»
 import LocalLaw.«吉林省».«松原市».«条文补录2101»
 import LocalLaw.«吉林省».«松原市».«条文补录2201»
@@ -796,6 +815,8 @@ import LocalLaw.«吉林省».«白城市».«条文补录18301»
 import LocalLaw.«吉林省».«白城市».«条文补录18501»
 import LocalLaw.«吉林省».«白城市».«条文补录18901»
 import LocalLaw.«吉林省».«白城市».«条文补录1901»
+import LocalLaw.«吉林省».«白城市».«条文补录19201»
+import LocalLaw.«吉林省».«白城市».«条文补录19401»
 import LocalLaw.«吉林省».«白城市».«条文补录2001»
 import LocalLaw.«吉林省».«白城市».«条文补录2101»
 import LocalLaw.«吉林省».«白城市».«条文补录2201»
@@ -905,6 +926,8 @@ import LocalLaw.«吉林省».«白山市».«条文补录1801»
 import LocalLaw.«吉林省».«白山市».«条文补录18601»
 import LocalLaw.«吉林省».«白山市».«条文补录18801»
 import LocalLaw.«吉林省».«白山市».«条文补录1901»
+import LocalLaw.«吉林省».«白山市».«条文补录19401»
+import LocalLaw.«吉林省».«白山市».«条文补录19501»
 import LocalLaw.«吉林省».«白山市».«条文补录2001»
 import LocalLaw.«吉林省».«白山市».«条文补录2101»
 import LocalLaw.«吉林省».«白山市».«条文补录2201»
@@ -1034,6 +1057,7 @@ import LocalLaw.«吉林省».«辽源市».«条文补录1801»
 import LocalLaw.«吉林省».«辽源市».«条文补录18301»
 import LocalLaw.«吉林省».«辽源市».«条文补录18801»
 import LocalLaw.«吉林省».«辽源市».«条文补录1901»
+import LocalLaw.«吉林省».«辽源市».«条文补录19501»
 import LocalLaw.«吉林省».«辽源市».«条文补录2001»
 import LocalLaw.«吉林省».«辽源市».«条文补录2101»
 import LocalLaw.«吉林省».«辽源市».«条文补录2201»
@@ -1167,6 +1191,8 @@ import LocalLaw.«吉林省».«通化市».«条文补录17901»
 import LocalLaw.«吉林省».«通化市».«条文补录1801»
 import LocalLaw.«吉林省».«通化市».«条文补录18601»
 import LocalLaw.«吉林省».«通化市».«条文补录1901»
+import LocalLaw.«吉林省».«通化市».«条文补录19301»
+import LocalLaw.«吉林省».«通化市».«条文补录19501»
 import LocalLaw.«吉林省».«通化市».«条文补录2001»
 import LocalLaw.«吉林省».«通化市».«条文补录201»
 import LocalLaw.«吉林省».«通化市».«条文补录2101»
@@ -1363,6 +1389,11 @@ import LocalLaw.«吉林省».«长春市».«条文补录18701»
 import LocalLaw.«吉林省».«长春市».«条文补录18801»
 import LocalLaw.«吉林省».«长春市».«条文补录18901»
 import LocalLaw.«吉林省».«长春市».«条文补录1901»
+import LocalLaw.«吉林省».«长春市».«条文补录19101»
+import LocalLaw.«吉林省».«长春市».«条文补录19201»
+import LocalLaw.«吉林省».«长春市».«条文补录19401»
+import LocalLaw.«吉林省».«长春市».«条文补录19501»
+import LocalLaw.«吉林省».«长春市».«条文补录19701»
 import LocalLaw.«吉林省».«长春市».«条文补录2001»
 import LocalLaw.«吉林省».«长春市».«条文补录2101»
 import LocalLaw.«吉林省».«长春市».«条文补录2201»

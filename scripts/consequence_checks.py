@@ -120,6 +120,71 @@ def result_select(text):
         r=result_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+# 引用独立、明示的责任分支。相同法规内各条的前文必须单独匹配。
+TAIL_INTRO='''import LocalLaw.ConsequenceChecks
+
+/- 仅核对条文明确列出的一个法律责任分支。sameMatter 包括本条前文所指的行为、身份、共同条件及本条对其他款项的引用。
+只接受同一事项的有权机关认定与处理记录。责任是否成立、是否符合例外，均须另核。
+本处不推断任何人违法或犯罪，不从行政处理记录推出刑事责任。自动节选，待人工复核。 -/
+
+namespace LocalLaw.Supplement
+open LocalLaw.ConsequenceChecks
+
+'''
+TAIL_RULES=[
+    ('构成犯罪后依法追究的记录','liability',r'(?:其行为|已|依法)?构成犯罪的',r'(?:由司法机关|由有关机关|应当|应)?依法追究(?:其|相关人员的|有关人员的|有关责任人员的)?刑事责任'),
+    ('损害赔偿的分支记录','compensate',r'(?:给(?:他人|当事人|国家|集体|他人财产|权利人|公民、法人或者其他组织))?造成(?:财产|经济|他人)?(?:损失|损害)的',r'(?:应当|应)?依法(?:承担赔偿责任|承担民事赔偿责任|予以赔偿|赔偿损失)'),
+    ('治安管理处罚转引记录','impose',r'(?:构成|属于|造成|有)?违反治安管理(?:规定|行为|处罚法|的行为)?的',r'(?:由公安机关|由公安部门)?依法(?:予以|给予)?治安管理处罚'),
+    ('处分条件和处分记录','discipline',r'(?:有前款(?:所列|规定的|列举的)行为(?:之一)?|属于国家工作人员|属于公职人员|情节严重|尚不构成犯罪)的',r'(?:由(?:其|所在单位|上级机关|有权机关|有关机关|任免机关|监察机关|主管部门|或者|上级主管部门|有关部门|上级主管机关){1,8})?(?:对直接负责的主管人员和其他直接责任人员)?(?:应当)?依法(?:给予|予以)(?:行政|政务|相应)?处分')]
+TAIL_KINDS={r[0] for r in TAIL_RULES}
+KINDS.update(TAIL_KINDS)
+def tail_parse(q):
+    if q[-1] not in '。；' or q.count('，')!=1:return
+    left,right=q[:-1].split('，')
+    for label,mode,before,after in TAIL_RULES:
+        if re.fullmatch(before,left) and re.fullmatch(after,right):return label,mode,left,right,''
+
+def tail_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for m in re.finditer(r'(?:^|(?<=[；。;，]))([^；;。，]{4,35}，[^。；;，]{4,74}[。；])',x):
+        q=m[1]
+        if x.count(q)!=1:continue
+        r=tail_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
+# 识别条内完整的归责、处理或改正分支。左侧不把条例转引与具体事实拆开。
+DECISION_LABEL={m:'本项后果与'+v for m,v in RESULT_LABEL.items()}
+DECISION_KINDS=set(DECISION_LABEL.values())
+KINDS.update(DECISION_KINDS)
+def decision_parse(q):
+    from duty_evidence import review_segment
+    from conditional_routes import PROCEDURAL_AVOID
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q) or q[-1] not in '。；':return
+    if re.search(r'可以不|不予|不得|无须|免除|免于|可以免|不再|不承担|不适用|不处罚|免予|不追究|从轻|减轻|另有|所称|除外|除非|但|情节显著轻微|情节轻微.*及时|暴力|防护|防范设备|治安防范|消防设施|安防|生产技术|技术手段|巡查|警械|处置方法|消杀|剧毒|样品|免疫|救治|危险物品|毒性|化学|危险品|爆破|射击|应急器材|试验|技术防范|抢救|治疗|检验规程|诊疗|有害生物|用药|野生动物捕|医疗操作|防护|武装|生物制|病原|遗传|活体',q):return
+    m=list(re.finditer(r'的，|违法行为，|违规行为，|违反[^，；。]{1,60}规定，|情节严重，|逾期不改正，|拒不执行，|情形之一，',q))
+    if not m:return
+    p=m[-1].end()-1
+    left,right=q[:p],q[p+1:-1]
+    if min(len(left),len(right))<3 or max(len(left),len(right))>210 or not balanced(left) or not balanced(right):return
+    if re.search(r'^(?:自|在此|根据|所谓|已经受到|是否|非因|不属于|本条规定的除外|，)|，(?:处以|处[一二三四五六七八九十0-9]|没收|应当|已进行|予以|处.*罚款|并处|给予|可以|负责|责令|依法给予|依法追究|受到|依法处以|构成|情节严重的|情节较重的|逾期|拒不|经批评教育|属于|造成.*损失的)|处罚决定的|申请复议|不服|侵犯.*合法权益的行为的',left):return
+    if not re.search('违反|未|拒|违法|违规|行为|处分|逾期|擅自|侵犯|过错|侵害|损害|损失|责任|过失|妨碍|不履行|犯罪|不按|情节|单位.*的|不符|不执行|不办理|构成|处置不当|情形|造假|危害|妨害|不遵守|超出|冒领|非法|责令|处罚|所得|货值|损坏|拆除|超标|失职|徇私|滥用|不改正|伪造|涂改|骗取|转让|侵占|隐瞒|不予|有前款|拖欠|不配合|弄虚作假|泄露|职务|不及时|不缴纳|无正当理由',left):return
+    if re.search(r'^(?:或者|如|但|未|不|可不)|[，、或和及的后前时]$|的，|时，|未按|未依法|后，|以上的|依法申请|申请.*执行|依法提起|行政复议|决定不|不服|涉嫌|应当履行的|行使.*处罚权|交由.*决定是否|，(?:未|其他|有|对其|对拒|其|另|如|若|尚|可不|本|由.*追究|经|属于|不再|逾期|情节|拒|在|并由|构成|因|处以.*或者.*的|按照前款|不|且不)|按日连续|承担.*责任.*处分',right):return
+    if re.search('处以|[处并]罚款|罚款|并处|给予警告|处警告|没收违法所得|依法处罚|予以处罚|给予.*处罚|吊销|警告并|给予.*行政处罚|处.*罚金',right):mode='impose'
+    elif re.search('处分',right) and re.search('给予|予以|依法处分|应当处分|行政处分|政务处分|纪律处分',right):mode='discipline'
+    elif re.search('赔偿',right) and re.search('损害|损失|造成|损坏|侵害',left):mode='compensate'
+    elif re.search('依法追究|追究.{0,25}责任|承担.{0,20}责任',right):mode='liability'
+    elif re.search('责令.{0,40}(限期|改正|补办|停止|拆除|退还|退回|清理|恢复|整改|缴纳|纠正|补缴|改进|消除|赔偿|履行|关闭)',right):mode='rectify'
+    elif re.search('规定|条例|法规|法律|办法|依据|规章|规定执行',right) and re.search('按照|依据|根据|依照|从其|按规定',right) and right.endswith(('处理','执行','办理','追究','规定','处罚','赔偿','追究责任')):mode='refer'
+    else:return
+    return DECISION_LABEL[mode],mode,left,right,''
+
+def decision_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^；;。]+[。；]',x):
+        if '，' not in q or x.count(q)!=1:continue
+        r=decision_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.ConsequenceChecks
 
 /- 只核实地方条文首个分支的办理记录。分号以后的其他分支留原文供另查。
@@ -132,7 +197,7 @@ open LocalLaw.ConsequenceChecks
 
 '''
 def render_clause(tag,kind,quote):
-    typ,mode,left,right,tail=result_parse(quote) if kind in RESULT_KINDS else response_parse(quote) if kind in BRANCH_KINDS else parse(quote)
+    typ,mode,left,right,tail=decision_parse(quote) if kind in DECISION_KINDS else tail_parse(quote) if kind in TAIL_KINDS else result_parse(quote) if kind in RESULT_KINDS else response_parse(quote) if kind in BRANCH_KINDS else parse(quote)
     assert typ==kind and quote==left+'，'+right+('；'+tail if tail else '')+quote[-1] and quote[-1] in '。；'
     rest=', '.join('.pending' if mode in modes else '.documented' for modes in (('refer',),('compensate',),('discipline','impose','liability')))
     return f'''def check_{tag} : Rule :=

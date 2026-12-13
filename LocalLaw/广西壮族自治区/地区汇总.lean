@@ -50,6 +50,7 @@ import LocalLaw.«广西壮族自治区».«北海市».«条文补录1701»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录17201»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录1801»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«北海市».«条文补录19501»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«北海市».«条文补录2201»
@@ -194,6 +195,10 @@ import LocalLaw.«广西壮族自治区».«南宁市».«条文补录18501»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录18801»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录18901»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«南宁市».«条文补录19101»
+import LocalLaw.«广西壮族自治区».«南宁市».«条文补录19401»
+import LocalLaw.«广西壮族自治区».«南宁市».«条文补录19501»
+import LocalLaw.«广西壮族自治区».«南宁市».«条文补录19701»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录2201»
@@ -307,6 +312,7 @@ import LocalLaw.«广西壮族自治区».«崇左市».«条文补录17701»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录17801»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录1801»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«崇左市».«条文补录19701»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«崇左市».«条文补录2201»
@@ -854,6 +860,13 @@ import LocalLaw.«广西壮族自治区».«本级».«条文补录18701»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录18801»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录18901»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录19101»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录19201»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录19301»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录19401»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录19501»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录19601»
+import LocalLaw.«广西壮族自治区».«本级».«条文补录19701»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录2201»
@@ -955,6 +968,7 @@ import LocalLaw.«广西壮族自治区».«来宾市».«条文补录17701»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录17801»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录1801»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«来宾市».«条文补录19501»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«来宾市».«条文补录2201»
@@ -1272,6 +1286,7 @@ import LocalLaw.«广西壮族自治区».«梧州市».«条文补录16801»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1701»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1801»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«梧州市».«条文补录19501»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«梧州市».«条文补录2201»
@@ -1481,6 +1496,7 @@ import LocalLaw.«广西壮族自治区».«玉林市».«条文补录1801»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录18401»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录18901»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«玉林市».«条文补录19501»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«玉林市».«条文补录2201»
@@ -1697,6 +1713,7 @@ import LocalLaw.«广西壮族自治区».«贵港市».«条文补录18401»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录18501»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录18601»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«贵港市».«条文补录19501»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«贵港市».«条文补录2201»
@@ -1899,6 +1916,7 @@ import LocalLaw.«广西壮族自治区».«钦州市».«条文补录1801»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录18601»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录18801»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录1901»
+import LocalLaw.«广西壮族自治区».«钦州市».«条文补录19501»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录2001»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录2101»
 import LocalLaw.«广西壮族自治区».«钦州市».«条文补录2201»

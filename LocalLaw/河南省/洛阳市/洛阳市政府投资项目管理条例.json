@@ -1,0 +1,17 @@
+{
+  "title": "洛阳市政府投资项目管理条例",
+  "authority": "洛阳市人民代表大会常务委员会",
+  "version": "索引公布日 2013-09-25",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f1273c30ee",
+  "total": 36,
+  "articles": [
+    {
+      "number": 3,
+      "part": "政府投资方式",
+      "rule": "直接投资、资本金注入、投资补助和贷款贴息属于条文明确列举的投资方式。",
+      "claim": "贷款贴息属于列举方式，其他方式保留未列举状态。",
+      "theorem": "LocalLaw.«河南省».«洛阳市».«洛阳市政府投资项目管理条例».loanInterestSubsidyIsListed",
+      "text": "第三条　政府投资项目采用直接投资、资本金注入、投资补助和贷款贴息等投资方式。"
+    }
+  ]
+}

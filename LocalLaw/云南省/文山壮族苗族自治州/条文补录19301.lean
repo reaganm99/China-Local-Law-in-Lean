@@ -1,0 +1,28 @@
+import LocalLaw.ConsequenceChecks
+
+/- 仅核对条文明确列出的一个法律责任分支。sameMatter 包括本条前文所指的行为、身份、共同条件及本条对其他款项的引用。
+只接受同一事项的有权机关认定与处理记录。责任是否成立、是否符合例外，均须另核。
+本处不推断任何人违法或犯罪，不从行政处理记录推出刑事责任。自动节选，待人工复核。 -/
+
+namespace LocalLaw.Supplement
+open LocalLaw.ConsequenceChecks
+
+/- 《文山壮族苗族自治州河道管理条例》
+https://flk.npc.gov.cn/detail?id=ff808181844232f701857ad126be671c
+原文节选
+第三十条（节选）　造成损失的，依法赔偿；
+本项后果与明列前提下的赔偿和致损归属核对
+-/
+def check_9f296c1890c0_30 : Rule :=
+  ⟨"造成损失的", "依法赔偿", .compensate⟩
+theorem rule_9f296c1890c0_30 (e : Evidence) :
+    inspectCase check_9f296c1890c0_30 e = .documented ↔ e.sameMatter = true ∧
+    e.facts check_9f296c1890c0_30.situation = .yes ∧ e.responseScope check_9f296c1890c0_30.response = .yes ∧
+    e.exceptionApplies = .no ∧ additional check_9f296c1890c0_30.branch e = .yes ∧
+    e.record check_9f296c1890c0_30.branch check_9f296c1890c0_30.response = .yes :=
+  documented_iff check_9f296c1890c0_30 e
+example : tests check_9f296c1890c0_30 =
+    [.documented, .otherCase, .notTriggered, .pending, .otherCase, .pending,
+     .exception, .pending, .unrecorded, .pending, .documented, .pending, .documented] := by rfl
+
+end LocalLaw.Supplement

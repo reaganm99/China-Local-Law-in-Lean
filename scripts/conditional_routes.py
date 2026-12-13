@@ -214,6 +214,65 @@ def allocation_select(text):
         r=allocation_parse(q)
         if r:return [r[0],q,list(map(len,r[2:]))]
 
+# 前置事实与后续事项。只核对该分支何时进入处理、明示的例外和另有许可的前提。
+STEP_TYPES={'的':'事实前提','时':'同时办理','后':'事后办理','前':'事前办理','期间':'期间办理'}
+STEP_KINDS={'前件和对应事项之'+s for s in STEP_TYPES.values()}
+KINDS.update(STEP_KINDS)
+STEP_INTRO='''import LocalLaw.Conditional
+/- 前件包括本条列出的完整条件、共同限定及交叉引用。后件可能包括多个程序步骤，按整段保留。
+核实同一事件、具体主体、适用范围和例外，分别判断事实条件与规定的时间关系。未核实资料不得填为肯定结论。
+此处只定位进入该分支的前提，不据此认定行为发生、义务已履行、处罚成立或权利获准。自动节选，待人工复核。 -/
+namespace LocalLaw.Supplement
+open LocalLaw.Conditional (Fact)
+
+'''
+STEP_BLOCK=re.compile('剧毒|技术措施|危化|警务|安保|制毒|药品|杀虫|捕杀|射击|技术防范|警力|危害国家|警械|紧急处置|现场处置|危害物|安检|泄密|抢险|打击|攻击|应急救援|设备操作|试剂|种子|血液|急救|逃生|爆|防护|抢救|防治方法|操作规程|技术规程|治疗|处方|标本|诊断|医疗技术|安防|安全设施|活体|病毒|检疫|有害生物|药剂|免疫|生物安全|生物制|疾病防|采供血|临床|应急处置|医疗机构.*手术|样本|养殖技术|实验|预防接种|故意破坏|侦查|监控|攻击|避险|灭火|为害|消防设备|消防设施|危险物品|易燃|配备.*装备')
+STEP_ACTION=re.compile('应当|不得|可以|有权|负责|须|准予|具有|应由|安排|决定|上缴|给[予付]|设立|提出|批准|通过|允许|保障|享有|予以|办理|视为|列[入出]|提交|提请|减免|免[收除征]|作出|支付|依法|归.*所有|作为|纳入|服从|接受|通知|报告|标准|实行|分配|收回|登记|收取|承担|确定|交[付由]|维持|实施|按照|组织|举行|报送|审[议理核查批定]|参照|适用|依照|取得|收缴|负担|撤[销回]|任[职免]|审计|公告|公布|提供|告知|送达|给予|采取|负责|处理|保护|执行|责令|处以|罚款|没收|处[警罚]|赔偿|补偿|提出|终止|报告|受理|记录|备案|执行|享受|暂停|出具|签[署发订]|成立|无效|生效|解除|不予|不再|注销|吊销|征收|退还|调[查解整]|收[入到]|征求|限定|转交|追究|申报|进行|遵守|签订|听取|研究|监督|检查|指定|延长|聘任|选举|当选|废止|办理|结算|印发|协商|协调|落实|核定|撤职|表决|认定|移送|提出|允许|交纳|确定|计[入算]|发[布给放]|改正|告知|补正|出席|列席|提名|发布|推[荐选]|报告|合法|有效|办理|由.+(?:政府|机关|人|单位|部门|委员会|会议)|赔付|批评|准许|保存|复查|执行|命令|咨询|安排|补贴|领取|作废|退回|核查|查处|追缴|否决')
+def step_parse(q):
+    from duty_evidence import review_segment
+    from scoped_acts import balanced
+    if not review_segment(q) or PROCEDURAL_AVOID.search(q) or STEP_BLOCK.search(q):return
+    if re.search(r'是指|所称|属于下列|前提是|以.*为前提|明确规定|视同.*的，|原则上|[，,](?:否则|如若|如果|但|否则|不服|或者由|若|特殊情况|另有|根据需要由)|[，,](?:在|按|根据|依照|对于|经|涉及|自|可以)[^，,]{0,52}(?:的|时|后|前)[，,].*(?:另|其余|其他情况)|方可|才可|才准|才能|以便|除外|不在此限|除.*外|仅指|又称|简称|例外|另有规定|但书|需经.*方|以下情形除外|无需|不必|定义|不属.*范围|条所指|依照.*认定为|依法应当.*的，.*不',q):return
+    tags=list(re.finditer(r'(期间|的|时|前|后)[，,]',q))
+    if not tags:return
+    tag=tags[-1]
+    left,mark,right=q[:tag.start()],tag[1],q[tag.end():-1]
+    if not 3<=len(left)<=200 or not 3<=len(right)<=210 or not balanced(left) or not balanced(right):return
+    if not STEP_ACTION.search(right):return
+    if re.search(r'^(?:虽然|但是|除|但|本条所称|其中包括|本款所列|即使|是指|[，、，]|[0-9]+\.)|(?:[、和及与或每各的，,]|依照|按照|根据|及其|基本|当事人依法|享有|明显|自愿|予以|符合以下)$|[，,](?:处以|并处|责令|依法追究|决定给予|给予行政|处.*罚款|不服|处.*警告|没收|吊销|情节严重的，|经责令|拒不|逾期未|仍不|处罚后|可以处|已被处罚)|(?:知道|或者应当知道).*权利被|要求.*决定是否|无论是否',left):return
+    if mark=='时' and left.endswith(('及','平','临','同','有','随','准','当','按','即','适','届','小','限','暂','到','及其','计','准','实')):return
+    if mark in ('前','后') and left.endswith(('以','以外','的最','目','之','现','以往','最','方','过','前','落','随','先','今','战','优','以往','以外','届满以','午','达','然','起','曾')):return
+    if mark=='的' and re.search('包括|[、或和及]$|所称|是指|定义|[，,](?:按照|依照).*办理过|职权是|包含|本款所列|具体内容|主要有|本条规定的范围|有关问题是|^(?:为了|作为|仅指|按照规定作出|本条例的适用)|有下列[^，,]*的，[^，,]*$|为目的$',left):return
+    if re.search(r'^(?:[、及和或与了的]|以及|下列|但|属于本条|是指|等|有下列|而未|无论|必要时|其中|如|若|否则|连同|以上|以下|也就是说|即使)|[，,](?:除|若|否则|即|但|不服|尚未|拒不|情节|并处以.*的|涉及|构成犯罪|造成损失|涉嫌|未按|逾期|仍不|依法追究|如|当事人可以|另行|另有|按照前款|对方|属于|其中|超过.*的)|(?:[、或和与的及，,]|内的|情形|之后|之前|以前|之一|期间|包括|规定的范围|情形之一|的案件|前提下|适用范围|的条件|时间内|实施后|决定后|规定的事项|情况下|以外)$',right):return
+    return '前件和对应事项之'+STEP_TYPES[mark],left,mark,right
+
+def step_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if not re.search(r'(?:期间|的|前|后|时)[，,]',q) or x.count(q)!=1:continue
+        z=step_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
+def step_render(tag,kind,quote):
+    label,left,mark,right=step_parse(quote)
+    assert label==kind
+    anchor={'的':0,'前':1,'时':2,'期间':2,'后':3}[mark]
+    stage='true' if anchor==0 else f'(stage == {anchor})'
+    claim='' if not anchor else f' ∧ stage = {anchor}'
+    var='_stage' if not anchor else 'stage'
+    bad=0 if anchor else 1
+    return f'''-- 0 仅核事实，1 事前，2 事中，3 事后。第一个参数核对同一事项的适用前提，第三个参数核对例外。
+def check_{tag} (scope : Bool) (confirmed : String → Bool) (excepted : Bool) ({var} : Nat) : Option String :=
+  if scope && confirmed "{left}{mark}" && !excepted && {stage} then some "{right}" else none
+theorem rule_{tag} (s : Bool) (c : String → Bool) (e : Bool) (stage : Nat) :
+    (check_{tag} s c e stage).isSome = true ↔
+    s = true ∧ c "{left}{mark}" = true ∧ e = false{claim} := by
+  simp [check_{tag}, and_assoc, apply_ite Option.isSome]
+example : check_{tag} true (fun _ => true) false {anchor} = some "{right}" := rfl
+example : check_{tag} true (fun _ => false) false {anchor} = none := rfl
+example : check_{tag} true (fun _ => true) true {anchor} = none := rfl
+example : check_{tag} {str(bool(anchor)).lower()} (fun _ => true) false {bad} = none := rfl'''
+
 INTRO='''import LocalLaw.ConditionalRoutes
 
 /- 仅判断完整条件成立时是否进入相应后件。前件内的否定、并列、择一、期限和交叉引用须整体核实。
@@ -226,6 +285,7 @@ open LocalLaw.ConditionalRoutes
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in STEP_KINDS:return step_render(tag,kind,quote)
     typ,mode,left,right=allocation_parse(quote) if kind in ALLOCATION_KINDS else procedural_parse(quote) if kind in PROCEDURAL_KINDS else frame_route_parse(quote) if kind in FRAME_ROUTE_KINDS else case_parse(quote) if kind in CASE_KINDS else parse(quote)
     assert typ==kind and quote==left+('' if kind in ALLOCATION_KINDS else '，')+right+quote[-1] and quote[-1] in '。；'
     ans=OUT[mode]

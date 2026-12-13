@@ -662,6 +662,12 @@ def generate(file, city, inv, ids, names, out, imports, module):
     intro = model.INTRO if model else INTRO
     if model is meeting_terms and all(r[2] in meeting_terms.CHAMBER_KINDS for r in records):
         intro = meeting_terms.CHAMBER_INTRO
+    if model is consequence_checks and all(r[2] in consequence_checks.TAIL_KINDS | consequence_checks.DECISION_KINDS for r in records):
+        intro = consequence_checks.TAIL_INTRO
+    if model is conditional_routes and all(r[2] in conditional_routes.STEP_KINDS for r in records):
+        intro = conditional_routes.STEP_INTRO
+    if model is office_remits and all(r[2] in office_remits.MANDATE_KINDS for r in records):
+        intro = office_remits.MANDATE_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -747,6 +753,20 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = conditional_routes.allocation_select(text)
         elif model is policy_measures and kind in policy_measures.DIRECT_KINDS:
             found = policy_measures.direct_select(text)
+        elif model is consequence_checks and kind in consequence_checks.TAIL_KINDS:
+            found = consequence_checks.tail_select(text)
+        elif model is scoped_acts and kind in scoped_acts.ENTITLEMENT_KINDS:
+            found = scoped_acts.entitlement_select(text)
+        elif model is consequence_checks and kind in consequence_checks.DECISION_KINDS:
+            found = consequence_checks.decision_select(text)
+        elif model is local_definitions and kind in local_definitions.DEFINITION_KINDS:
+            found = local_definitions.description_select(text)
+        elif model is conditional_routes and kind in conditional_routes.STEP_KINDS:
+            found = conditional_routes.step_select(text)
+        elif model is office_remits and kind in office_remits.MANDATE_KINDS:
+            found = office_remits.mandate_select(text)
+        elif model is scoped_acts and kind in scoped_acts.DISTINCT_KINDS:
+            found = scoped_acts.distinct_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:
