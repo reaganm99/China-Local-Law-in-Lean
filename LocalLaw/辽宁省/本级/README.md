@@ -2,7 +2,7 @@
 
 [返回辽宁省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **199 件**。其中 192 件合计 **7,515 条**，7 件条数待核。已开始 192 件，含 5787 条规则和 46 条施行日。
+候选 **199 件**。其中 192 件合计 **7,515 条**，7 件条数待核。已开始 192 件，含 5983 条规则和 46 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -4421,6 +4421,258 @@ example : assistanceRequired false true true = false := by decide
 
 </details>
 
+### [辽宁省实施《中华人民共和国农民专业合作社法》办法](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e4d471932ce)
+
+索引公布日 2021-05-27，施行日 2021-05-27。
+
+> 第十八条　省、市、县人民政府和农业农村部门以及其他有关部门应当加强与金融机构的沟通协调，共同组织做好农民专业合作社的金融服务工作，鼓励和支持农民专业合作社依法开展下列融资活动：
+> （一）发展具有担保功能的农民专业合作社，运用联保、担保基金和风险保证金等联合增信方式，为成员贷款提供担保；
+> （二）借助担保公司、农业产业化龙头企业等相关农村市场主体，扩大成员融资的担保范围和融资渠道；
+> （三）以自有资产或者以成员财产（含农副产品订单、保单、仓单等权利以及农用生产设备、机械、林权、水域滩涂使用权等）抵（质）押，或者以成员联保形式申请贷款；
+> （四）有条件的农民专业合作社组建农村资金互助社；
+> （五）开展国家金融政策允许的其他融资活动。
+
+[第 18 条 · 第四项行政支持 · 查看 Lean 形式化](辽宁省实施《中华人民共和国农民专业合作社法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项行政支持。有条件且依法组建农村资金互助社的活动属于鼓励支持范围 -/
+def mutualAidSupport (eligible lawful : Bool) : Bool := eligible && lawful
+
+theorem lackOfConditionsExcludesSupport (lawful : Bool) :
+    mutualAidSupport false lawful = false := rfl
+
+example : mutualAidSupport true true = true := rfl
+example : mutualAidSupport true false = false := rfl
+```
+
+</details>
+
+> 第三十三条　交通部门对农民专业合作社整车运输的农产品，符合国家和省有关规定的，依照规定免收或者减收通行费。
+
+[第 33 条 · 农产品运输通行费 · 查看 Lean 形式化](辽宁省实施《中华人民共和国农民专业合作社法》办法.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农产品运输通行费。交通部门依据整车运输及国家、省规定判断是否进入免收或者减收范围 -/
+def tollReliefApplies (cooperative farmProducts fullLoad nationalRules provincialRules : Bool) :
+    Bool := cooperative && farmProducts && fullLoad && nationalRules && provincialRules
+
+theorem provincialRulesRequired (cooperative farmProducts fullLoad nationalRules : Bool) :
+    tollReliefApplies cooperative farmProducts fullLoad nationalRules false = false := by
+  simp [tollReliefApplies]
+
+example : tollReliefApplies true true true true true = true := rfl
+example : tollReliefApplies true true false true true = false := rfl
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197968d33952f44)
+
+索引公布日 2025-05-29，施行日 2025-08-01。
+
+> 第五十八条　质询案在答复前，提出质询案的常务委员会组成人员书面要求撤回的，经主任会议决定，质询案即行终止。提出质询案的部分常务委员会组成人员要求撤回质询案后，仍然符合提出质询案的法定人数的，该质询案仍然有效。
+
+[第 58 条 · 质询案撤回 · 查看 Lean 形式化](辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 质询案撤回。答复前原提案人书面要求撤回且主任会议决定时终止，部分撤回后仍达到法定人数则继续有效。 -/
+def questionTerminates
+    (beforeAnswer writtenRequest directorApproved partialWithdrawal enoughMembers : Bool) : Bool :=
+  beforeAnswer && writtenRequest && directorApproved && !(partialWithdrawal && enoughMembers)
+
+theorem partialWithdrawalKeepsQuestion (beforeAnswer writtenRequest directorApproved : Bool) :
+    questionTerminates beforeAnswer writtenRequest directorApproved true true = false := by
+  cases beforeAnswer <;> cases writtenRequest <;> cases directorApproved <;> rfl
+
+example : questionTerminates true true true false false = true := rfl
+example : questionTerminates false true true false false = false := rfl
+```
+
+</details>
+
+> 第五十九条　常务委员会对属于其职权范围内的事项，需要作出决议、决定，但有关重大事实不清的，可以组织关于特定问题的调查委员会。
+
+[第 59 条 · 特定问题调查 · 查看 Lean 形式化](辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特定问题调查。事项在职权范围内、需要作出决议或决定、且有关重大事实不清时，可以组织调查委员会。 -/
+def inquiryPermitted (withinJurisdiction needsDecision majorFactsUnclear : Bool) : Bool :=
+  withinJurisdiction && needsDecision && majorFactsUnclear
+
+theorem inquiryRequiresJurisdiction (needsDecision majorFactsUnclear : Bool) :
+    inquiryPermitted false needsDecision majorFactsUnclear = false := rfl
+
+example : inquiryPermitted true true true = true := rfl
+example : inquiryPermitted true true false = false := rfl
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国国家通用语言文字法》规定](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810cd6f5136)
+
+索引公布日 2005-05-28。
+
+> 第十三条　违反本规定的，由县级以上人民政府语言文字工作主管部门或者其他有关部门对直接责任人员进行批评教育，责令改正；拒不改正的，予以警告，并督促其限期改正；或者依据有关法律、法规进行处理。
+
+[第 13 条 · 拒不改正时的警告 · 查看 Lean 形式化](辽宁省实施《中华人民共和国国家通用语言文字法》规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拒不改正时的警告。依本规定处理，且违反规定并拒不改正时，予以警告并督促限期改正。 -/
+def requiresWarning (violation refusedCorrection handledUnderThisRule : Bool) : Bool :=
+  violation && refusedCorrection && handledUnderThisRule
+
+theorem warnUncorrectedViolation :
+    requiresWarning true true true = true := rfl
+
+example : requiresWarning true false true = false := rfl
+example : requiresWarning true true false = false := rfl
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国土地管理法》办法](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0991362e2058)
+
+索引公布日 2021-11-26，施行日 2022-02-01。
+
+> 第十七条　农民集体所有土地被依法征收的土地所有权人、使用权人应当在征地补偿安置协议或者征地补偿安置决定规定的期限内交出土地，被征地的农村集体经济组织应当与市、县（区）人民政府办理相关手续。拒不交出土地的，由市、县（区）人民政府责令限期交出土地。
+
+[第 17 条 · 第三句 · 查看 Lean 形式化](辽宁省实施《中华人民共和国土地管理法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三句。依法征收农民集体所有土地后，拒不交地由市、县（区）人民政府责令限期交地。 -/
+def mustOrderLandHandover (lawfulCollectiveLandTaking refusesHandover : Bool) : Bool :=
+  lawfulCollectiveLandTaking && refusesHandover
+
+theorem lawfulTakingAndRefusalTriggerOrder
+    (lawfulCollectiveLandTaking refusesHandover : Bool) :
+    mustOrderLandHandover lawfulCollectiveLandTaking refusesHandover = true ↔
+      lawfulCollectiveLandTaking = true ∧ refusesHandover = true := by
+  cases lawfulCollectiveLandTaking <;> cases refusesHandover <;> decide
+
+example : mustOrderLandHandover true true = true := by decide
+example : mustOrderLandHandover true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　符合下列条件之一的，可以申请宅基地：
+> （一）农村村民户无宅基地的；
+> （二）农村村民户除父母身边留一子女外，其他成年子女确需分户，以及三代以上同住一处并且已有宅基地人均建筑面积低于二十平方米的；
+> （三）回乡落户的复退军人和回乡定居的华侨以及港澳台同胞，需要建住宅而无宅基地的；
+> （四）宅基地影响村镇建设规划被收回的；
+> （五）其他依法可以申请宅基地的。
+
+[第 21 条 · 第二项中同住面积情形 · 查看 Lean 形式化](辽宁省实施《中华人民共和国土地管理法》办法.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项中同住面积情形。三代以上同住一处且已有宅基地人均建筑面积低于二十平方米。 -/
+def meetsSharedResidenceBranch
+    (generations totalSquareMetres residents : Nat) : Bool :=
+  decide (3 ≤ generations ∧ 0 < residents ∧ totalSquareMetres < 20 * residents)
+
+theorem twentySquareMetresExcludesSharedResidenceBranch (generations residents : Nat) :
+    meetsSharedResidenceBranch generations (20 * residents) residents = false := by
+  simp [meetsSharedResidenceBranch]
+
+example : meetsSharedResidenceBranch 3 59 3 = true := by decide
+example : meetsSharedResidenceBranch 3 60 3 = false := by decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国城乡规划法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe2d133f4b)
+
+索引公布日 2010-01-08。
+
+> 第十一条　有关管理部门会同城乡规划主管部门组织编制的交通、水利、电力、电信、邮政、气象、能源、生态环境保护、人民防空、防灾减灾、消防、地名命名等涉及空间资源利用的专项规划，应当符合省域城镇体系规划、跨行政区域的城镇体系规划、城市总体规划、镇总体规划。
+
+[第 11 条 · 空间资源专项规划 · 查看 Lean 形式化](辽宁省实施《中华人民共和国城乡规划法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 空间资源专项规划。会同编制的专项规划须符合所列四类规划 -/
+structure PlanningAlignment where
+  provincialUrbanSystem : Bool
+  crossRegionalUrbanSystem : Bool
+  cityMasterPlan : Bool
+  townMasterPlan : Bool
+
+def satisfiesAlignment (alignment : PlanningAlignment) : Prop :=
+  alignment.provincialUrbanSystem = true ∧
+  alignment.crossRegionalUrbanSystem = true ∧
+  alignment.cityMasterPlan = true ∧ alignment.townMasterPlan = true
+
+theorem inconsistentParentPlanFails (alignment : PlanningAlignment)
+    (mismatch : alignment.provincialUrbanSystem = false ∨
+      alignment.crossRegionalUrbanSystem = false ∨
+      alignment.cityMasterPlan = false ∨ alignment.townMasterPlan = false) :
+    ¬ satisfiesAlignment alignment := by
+  intro compliant
+  rcases compliant with ⟨provincial, regional, city, town⟩
+  rcases mismatch with h | h | h | h
+  · simp [h] at provincial
+  · simp [h] at regional
+  · simp [h] at city
+  · simp [h] at town
+
+example : satisfiesAlignment ⟨true, true, true, true⟩ := by
+  unfold satisfiesAlignment
+  decide
+example : ¬ satisfiesAlignment ⟨true, false, true, true⟩ := by
+  unfold satisfiesAlignment
+  decide
+```
+
+</details>
+
+> 第二十二条　不符合法定条件或者未经法定程序，任何组织、单位和个人不得擅自改变城乡规划。
+
+[第 22 条 · 城乡规划变更 · 查看 Lean 形式化](辽宁省实施《中华人民共和国城乡规划法》办法.lean#L47)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城乡规划变更。不符合法定条件或未经法定程序时不得擅自变更 -/
+def changeBarred (statutoryConditions procedureFollowed : Bool) : Prop :=
+  statutoryConditions = false ∨ procedureFollowed = false
+
+theorem conditionsDoNotReplaceProcedure : changeBarred true false := by
+  exact Or.inr rfl
+
+example : changeBarred false true := by
+  unfold changeBarred
+  decide
+example : ¬ changeBarred true true := by
+  unfold changeBarred
+  decide
+```
+
+</details>
+
 ### [辽宁省实施《中华人民共和国城市居民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8081817f9b447e017f9b8762cd0a2c)
 
 索引公布日 2019-05-30，施行日 2019-05-30。
@@ -4521,6 +4773,176 @@ theorem exactly_seventy_percent_suffices {households covered : Nat}
 example : familyCommitteeRequired 100 70 := by unfold familyCommitteeRequired; decide
 example : ¬ familyCommitteeRequired 100 69 := by unfold familyCommitteeRequired; decide
 example : ¬ familyCommitteeRequired 100 101 := by unfold familyCommitteeRequired; decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国妇女权益保障法》规定](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d672a78b01b1)
+
+索引公布日 2020-11-25，施行日 2021-01-01。
+
+> 第十六条　农村妇女在土地承包、集体经济组织收益分配、土地征收征用补偿费和安置补助费分配以及宅基地使用、农村社会保障、农村合作医疗等方面，享有与男子平等的权利；不得以妇女未婚、结婚、离婚、丧偶等为由，通过村民会议、村民代表会议决定或者村规民约等形式侵害妇女的上述权利。
+
+[第 16 条 · 农村妇女土地承包权保护 · 查看 Lean 形式化](辽宁省实施《中华人民共和国妇女权益保障法》规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 农村妇女土地承包权保护。以婚姻状况为由通过村民会议决定侵害农村妇女土地承包权的行为被禁止 -/
+def prohibitedLandDecision (maritalGround villageDecision harmsLandRight : Bool) : Bool :=
+  maritalGround && villageDecision && harmsLandRight
+
+theorem maritalGroundVillageDecisionProhibited :
+    prohibitedLandDecision true true true = true := by decide
+
+example : prohibitedLandDecision false true true = false := by decide
+example : prohibitedLandDecision true true false = false := by decide
+```
+
+</details>
+
+> 第二十三条　违反本规定，侵害妇女合法权益的，依照《中华人民共和国妇女权益保障法》和有关法律、法规的规定处理。
+
+[第 23 条 · 侵害权益的处理依据 · 查看 Lean 形式化](辽宁省实施《中华人民共和国妇女权益保障法》规定.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 侵害权益的处理依据。同时构成违反本规定和侵害妇女合法权益的，按妇女权益保障法及有关法律法规处理 -/
+def governingLawApplies (violatesProvision infringesProtectedRights : Bool) : Bool :=
+  violatesProvision && infringesProtectedRights
+
+theorem violationWithInfringementTriggersReferral :
+    governingLawApplies true true = true := by decide
+
+example : governingLawApplies false true = false := by decide
+example : governingLawApplies true false = false := by decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国工会法》规定](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a1b1376ce734f)
+
+索引公布日 2023-07-31，施行日 2023-07-31。
+
+> 第二十五条　企业、事业单位、社会组织违反劳动法律、法规、规章的规定，有下列侵犯职工劳动权益情形之一的，县级以上各级总工会有权向企业、事业单位、社会组织发出《劳动法律监督意见书》，要求限期改正，企业、事业单位、社会组织应当予以研究处理，并向工会作出答复；企业、事业单位、社会组织拒不改正的，工会可以向当地人民政府有关部门发出《劳动法律监督建议书》，也可以提请当地人民政府依法处理：
+> （一）克扣或者无故拖欠职工工资的；
+> （二）低于当地最低工资标准支付工资的；
+> （三）不提供劳动安全卫生条件的；
+> （四）违法延长劳动时间的；
+> （五）不按有关规定登记、申报社会保险及缴纳社会保险费用和支付社会保险金的；
+> （六）侵犯女职工和未成年工特殊权益的；
+> （七）其他严重侵犯职工劳动权益的。
+
+[第 25 条 · 拒不改正后向地方行政机关反映的两种途径 · 查看 Lean 形式化](辽宁省实施《中华人民共和国工会法》规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拒不改正后向地方行政机关反映的两种途径。对适格单位的本条列举侵权情形，工会要求限期改正而单位拒不改正时，可以向当地政府有关部门发建议书或提请当地政府依法处理 -/
+inductive LaborReferral where
+  | departmentRecommendation
+  | governmentRequest
+
+def mayReferLaborMatter (coveredViolation correctionRequested refused : Bool)
+    (_route : LaborReferral) : Bool :=
+  coveredViolation && correctionRequested && refused
+
+theorem noEscalationWithoutRefusal (coveredViolation correctionRequested : Bool)
+    (route : LaborReferral) :
+    mayReferLaborMatter coveredViolation correctionRequested false route = false := by
+  simp [mayReferLaborMatter]
+
+example : mayReferLaborMatter true true true .governmentRequest = true := by decide
+example : mayReferLaborMatter true false true .departmentRecommendation = false := by decide
+```
+
+</details>
+
+> 第三十三条　地方各级人民政府及其人力资源社会保障、公安、税务、市场监督管理、司法行政等部门和人民法院应当在其职责范围内，支持工会依法开展工作。
+
+[第 33 条 · 地方行政机关的支持义务 · 查看 Lean 形式化](辽宁省实施《中华人民共和国工会法》规定.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方行政机关的支持义务。地方政府及其有关部门在职责范围内支持工会依法开展工作 -/
+inductive UnionSupportActor where
+  | localGovernment
+  | relevantLocalDepartment
+  | other
+
+def owesAdministrativeUnionSupport
+    (actor : UnionSupportActor) (withinRemit lawfulUnionWork : Bool) : Bool :=
+  match actor with
+  | .localGovernment | .relevantLocalDepartment => withinRemit && lawfulUnionWork
+  | .other => false
+
+theorem noAdministrativeSupportDutyOutsideRemit
+    (actor : UnionSupportActor) (lawfulUnionWork : Bool) :
+    owesAdministrativeUnionSupport actor false lawfulUnionWork = false := by
+  cases actor <;> rfl
+
+example : owesAdministrativeUnionSupport .localGovernment true true = true := by decide
+example : owesAdministrativeUnionSupport .relevantLocalDepartment true false = false := by decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286462152352)
+
+国家库快照版本 4028abcc612777930161286462152352。
+
+> 第七条　对回我省定居的华侨，各级人民政府及有关部门给予妥善安置。
+> 拟回我省定居的华侨，可以按照国家有关规定提出书面申请，经审查同意定居的，由省公安机关核发《华侨回国定居证》。
+
+[第 7 条 · 拟回省定居华侨的办证 · 查看 Lean 形式化](辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 拟回省定居华侨的办证。拟回省定居的华侨依国家规定提出书面申请，经审查同意后由省公安机关核发定居证 -/
+def provincePoliceIssuesCertificate
+    (eligibleApplicant writtenApplicationUnderNationalRules approved : Bool) : Bool :=
+  eligibleApplicant && writtenApplicationUnderNationalRules && approved
+
+theorem settlementApprovalRequiresCertificate :
+    provincePoliceIssuesCertificate true true true = true := by decide
+
+example : provincePoliceIssuesCertificate true true false = false := by decide
+example : provincePoliceIssuesCertificate true true true = true := by decide
+```
+
+</details>
+
+> 第二十条　归侨、侨眷可以依法自由支配侨汇，任何单位和个人都无权干涉。
+> 禁止任何单位或者个人非法向银行查询侨汇凭证，或者要求提供侨汇储户名单。
+> 归侨、侨眷可以依法将侨汇按个人意愿转成外币存款，或者卖给外汇指定银行，有关银行应当依法及时办理。
+
+[第 20 条 · 侨汇办理 · 查看 Lean 形式化](辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 侨汇办理。归侨或侨眷依法选择转存外币或向外汇指定银行出售时，有关银行应依法及时办理 -/
+def promptlyProcessRemittance
+    (eligibleHolder lawfulTransaction choosesForeignCurrencyDeposit
+      choosesSaleToDesignatedBank : Bool) : Bool :=
+  eligibleHolder && lawfulTransaction &&
+    (choosesForeignCurrencyDeposit || choosesSaleToDesignatedBank)
+
+theorem bothLawfulRemittanceChoicesRequireProcessing :
+    promptlyProcessRemittance true true true false = true ∧
+    promptlyProcessRemittance true true false true = true := by decide
+
+example : promptlyProcessRemittance true true false true = true := by decide
+example : promptlyProcessRemittance true false true false = false := by decide
 ```
 
 </details>
@@ -4631,6 +5053,84 @@ example : educationBudget true true true true false 3 2 = false := by decide
 
 </details>
 
+### [辽宁省实施《中华人民共和国未成年人保护法》规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128097b3d4b58)
+
+国家库快照版本 4028abcc61277793016128097b3d4b58。
+
+> 第十四条　专门为未成年人提供接送服务的车辆，应当经过有关部门安全技术检测合格，并在显著位置设置统一的未成年人专用车标志。遇有设置未成年人专用车标志的车辆时，其他车辆应当主动避让。
+> 公安、交通等有关部门应当严格管理从事接送未成年人服务工作的车辆和驾驶人员。
+
+[第 14 条 · 第一款首句 · 查看 Lean 形式化](辽宁省实施《中华人民共和国未成年人保护法》规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款首句。专门接送未成年人的车辆应通过有关部门的安全技术检测并在显著位置设置统一专用车标志。 -/
+def art14VehicleComplies (dedicated inspectionPassed conspicuousUniformMark : Bool) : Bool :=
+  !dedicated || (inspectionPassed && conspicuousUniformMark)
+
+theorem dedicatedVehicleStillNeedsMark (mark : Bool) :
+    art14VehicleComplies true true mark = mark := by
+  cases mark <;> rfl
+
+example : art14VehicleComplies true true true = true := rfl
+example : art14VehicleComplies true true false = false := rfl
+example : art14VehicleComplies true false true = false := rfl
+```
+
+</details>
+
+> 第三十三条　违反本规定，侵害未成年人的合法权益，《中华人民共和国未成年人保护法》和其他法律、法规已规定行政处罚的，从其规定；法律、法规没有处罚规定，人民政府负有监督管理职责的，人民政府应当责令其改正，视情节对有关责任人员给予行政处分。
+
+[第 33 条 · 人民政府责令改正的条件 · 查看 Lean 形式化](辽宁省实施《中华人民共和国未成年人保护法》规定.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 人民政府责令改正的条件。违规侵害未成年人合法权益且无法律、法规规定行政处罚时，负有监督管理职责的人民政府应责令改正。 -/
+def art33FallbackCorrection (violationInfringes penaltyProvided oversightDuty : Bool) : Bool :=
+  violationInfringes && !penaltyProvided && oversightDuty
+
+theorem existingPenaltyDisplacesFallback (violation oversight : Bool) :
+    art33FallbackCorrection violation true oversight = false := by
+  cases violation <;> rfl
+
+example : art33FallbackCorrection true false true = true := rfl
+example : art33FallbackCorrection true true true = false := rfl
+example : art33FallbackCorrection true false false = false := rfl
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国村民委员会组织法》办法](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f004e35f86c47)
+
+索引公布日 2019-05-30，施行日 2019-05-30。
+
+> 第七条　村民委员会根据需要可以设治安调解、公共卫生、社会福利等委员会。
+> 村民委员会下属委员会的成员由村民委员会决定，村民委员会成员兼任下属委员会主任。
+> 人口少于五百人的村的村民委员会可以不设下属委员会，由村民委员会成员分工负责有关工作。
+
+[第 7 条 · 村民委员会下属委员会设置 · 查看 Lean 形式化](辽宁省实施《中华人民共和国村民委员会组织法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 村民委员会下属委员会设置。人口少于五百人的村，村民委员会可以不设下属委员会，由成员分工负责相关工作。 -/
+def qualifiesForSmallVillageException (population : Nat) : Bool :=
+  population < 500
+
+theorem fiveHundredDoesNotQualify : qualifiesForSmallVillageException 500 = false := by
+  decide
+
+example : qualifiesForSmallVillageException 499 = true := by decide
+example : qualifiesForSmallVillageException 501 = false := by decide
+```
+
+</details>
+
 ### [辽宁省实施《中华人民共和国残疾人保障法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280984c34b60)
 
 索引公布日 2011-11-24。
@@ -4726,6 +5226,548 @@ theorem article26_noSurplus (poorDisabledProprietor paysBasicPension : Bool) :
 
 example : pensionSubsidyPermitted true true true = true := by decide
 example : pensionSubsidyPermitted true true false = false := by decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国民族区域自治法》办法](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807eb3249ce)
+
+国家库快照版本 4028abcc6127779301612807eb3249ce。
+
+> 第十二条　自治县依法享受下列税收优惠：
+> （一）除国家禁止和限制的行业外，经省人民政府批准，减征或者免征属于地方分享部分的企业所得税；
+> （二）兴修农田水利设施，免征耕地占用税；
+> （三）用于农业生产的种植、养殖占地，免征土地使用税；
+> （四）因实施城市转型规划、安排国家建设项目需要搬迁转让原房地产的，免征土地增值税。
+
+[第 12 条 · 第十二条第一项 · 查看 Lean 形式化](辽宁省实施《中华人民共和国民族区域自治法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十二条第一项。将自治县企业所得税地方分享部分的减征或免征建模为受省政府批准并排除国家禁止和限制行业的条件命题。 -/
+def localIncomeTaxRelief (autonomousCounty localShare provincialApproval prohibited restricted : Bool) : Bool :=
+  autonomousCounty && localShare && provincialApproval && !prohibited && !restricted
+
+theorem approval_required_for_local_income_tax_relief
+    (autonomousCounty localShare prohibited restricted : Bool) :
+    localIncomeTaxRelief autonomousCounty localShare false prohibited restricted = false := by
+  simp [localIncomeTaxRelief]
+
+example : localIncomeTaxRelief true true true false false = true := by decide
+example : localIncomeTaxRelief true true true false true = false := by decide
+```
+
+</details>
+
+> 第二十八条　省、市的财政、卫生部门应当逐步加大对自治县公共卫生体系建设的资金投入和技术支持，帮助自治县健全城镇和农村卫生服务体系，完善医疗救助和新型农村合作医疗制度，预防和控制重大传染病和地方病，引导少数民族实行计划生育和优生优育。
+> 保护、扶持和发展蒙医药等民族医药事业，培养少数民族医药专门人才。
+
+[第 28 条 · 第二十八条第一款资金投入部分 · 查看 Lean 形式化](辽宁省实施《中华人民共和国民族区域自治法》办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十八条第一款资金投入部分。将省、市财政和卫生部门对自治县公共卫生体系建设逐步加大资金投入的职责按层级、部门和事项限定。 -/
+inductive InvestmentLevel where
+  | province | city | county
+  deriving DecidableEq
+
+inductive InvestmentDepartment where
+  | finance | health | other
+  deriving DecidableEq
+
+def increasedFundingDuty (level : InvestmentLevel) (department : InvestmentDepartment)
+    (forAutonomousCounty publicHealthSystemConstruction : Bool) : Bool :=
+  (decide (level = .province) || decide (level = .city)) &&
+  (decide (department = .finance) || decide (department = .health)) &&
+  forAutonomousCounty && publicHealthSystemConstruction
+
+theorem county_level_outside_investment_scope
+    (department : InvestmentDepartment) (countyProject systemProject : Bool) :
+    increasedFundingDuty .county department countyProject systemProject = false := by
+  rfl
+
+example : increasedFundingDuty .city .finance true true = true := by decide
+example : increasedFundingDuty .province .health false true = false := by decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国气象法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285a490319aa)
+
+国家库快照版本 4028abcc612777930161285a490319aa。
+
+> 第十七条　布设人工影响天气作业固定站（点）和购置人工影响天气作业装备，由当地人民政府责成本级气象主管机构向省气象主管机构申报计划，经审查批准后组织实施。
+
+[第 17 条 · 计划申报与审批 · 查看 Lean 形式化](辽宁省实施《中华人民共和国气象法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计划申报与审批。当地政府责成本级气象主管机构向省气象主管机构申报，计划经审查批准后方组织实施 -/
+def planImplementationPrerequisites
+    (assignedLocally submittedToProvince approvedAfterReview : Bool) : Prop :=
+  assignedLocally = true ∧ submittedToProvince = true ∧ approvedAfterReview = true
+
+theorem submissionWithoutApprovalFailsPrerequisites :
+    ¬ planImplementationPrerequisites true true false := by
+  unfold planImplementationPrerequisites
+  decide
+
+example : planImplementationPrerequisites true true true := by
+  unfold planImplementationPrerequisites
+  decide
+
+example : ¬ planImplementationPrerequisites true false true := by
+  unfold planImplementationPrerequisites
+  decide
+```
+
+</details>
+
+> 第十八条　气象主管机构依法管理本行政区域内的雷电灾害防御工作。负责组织防雷装置的设计审核、施工监督和竣工验收，并会同有关部门定期组织防雷装置检测。
+
+[第 18 条 · 行政辖区与联合组织 · 查看 Lean 形式化](辽宁省实施《中华人民共和国气象法》办法.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政辖区与联合组织。气象主管机构依法履行辖区内职责，并会同有关部门定期组织检测 -/
+def periodicJointOrganization (inJurisdiction periodic withRelevantDepartments : Bool) : Prop :=
+  inJurisdiction = true ∧ periodic = true ∧ withRelevantDepartments = true
+
+theorem periodicUnilateralOrganizationFailsJointRequirement :
+    ¬ periodicJointOrganization true true false := by
+  unfold periodicJointOrganization
+  decide
+
+example : periodicJointOrganization true true true := by
+  unfold periodicJointOrganization
+  decide
+
+example : ¬ periodicJointOrganization true false true := by
+  unfold periodicJointOrganization
+  decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国水法》办法](https://flk.npc.gov.cn/detail?id=ff8081818c1e1cb0018c1ff485120d87)
+
+索引公布日 2023-11-17，施行日 2023-11-17。
+
+> 第十二条　国家兴建的防洪、排涝、农田灌溉等工程所需资金，除国家安排部分投资外，按照“谁受益，谁负担”的原则，由受益单位和个人合理分担。
+> 农村集体经济组织兴建的防洪、排涝、农田灌溉等工程所需资金，应当根据量力而行的原则，按照受益的大小，由受益单位和个人合理分担。
+
+[第 12 条 · 工程资金分担 · 查看 Lean 形式化](辽宁省实施《中华人民共和国水法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 工程资金分担。国家兴建的工程由受益方合理分担国家安排投资之外的资金，农村集体经济组织兴建的工程由受益方量力并按受益大小合理分担。 -/
+inductive ProjectBuilder where
+  | state | ruralCollective
+  deriving DecidableEq
+
+def fundingShareApplies (covered benefits : Bool) (builder : ProjectBuilder)
+    (withinStateInvestment : Bool) : Bool :=
+  covered && benefits &&
+    (match builder with
+     | .state => !withinStateInvestment
+     | .ruralCollective => true)
+
+def collectiveFundingComplies
+    (covered benefits reasonable withinMeans proportional : Bool) : Bool :=
+  fundingShareApplies covered benefits .ruralCollective false &&
+    reasonable && withinMeans && proportional
+
+theorem collectiveFundingIff (covered benefits reasonable withinMeans proportional : Bool) :
+    collectiveFundingComplies covered benefits reasonable withinMeans proportional = true ↔
+    covered = true ∧ benefits = true ∧ reasonable = true ∧
+      withinMeans = true ∧ proportional = true := by
+  simp [collectiveFundingComplies, fundingShareApplies, Bool.and_eq_true, and_assoc]
+
+example : fundingShareApplies true true .state false = true := by decide
+example : fundingShareApplies true true .state true = false := by decide
+example : collectiveFundingComplies true true true false true = false := by decide
+example : collectiveFundingComplies true true true true true = true := by decide
+```
+
+</details>
+
+> 第三十二条　在河道、水塘内或者水工程及设施管理和保护范围内弃置垃圾、煤灰、矿渣等，由水行政主管部门责令停止违法行为，限期清除障碍，可以并处每立方米5至10元罚款。
+
+[第 32 条 · 弃置废物的行政处置 · 查看 Lean 形式化](辽宁省实施《中华人民共和国水法》办法.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 弃置废物的行政处置。在条款所列范围弃置所列废物时，水行政主管部门责令停止违法行为和限期清除障碍，并可按每立方米五至十元罚款。 -/
+def disposalOrdersRequired (coveredLocation coveredDisposal : Bool) : Bool :=
+  coveredLocation && coveredDisposal
+
+def disposalFinePermitted (coveredLocation coveredDisposal : Bool)
+    (volume rate total : Nat) : Prop :=
+  disposalOrdersRequired coveredLocation coveredDisposal = true ∧
+    5 ≤ rate ∧ rate ≤ 10 ∧ total = volume * rate
+
+theorem disposalFineWithinRange {location disposal : Bool} {volume rate total : Nat}
+    (h : disposalFinePermitted location disposal volume rate total) :
+    volume * 5 ≤ total ∧ total ≤ volume * 10 := by
+  obtain ⟨_, lower, upper, rfl⟩ := h
+  exact ⟨Nat.mul_le_mul_left volume lower, Nat.mul_le_mul_left volume upper⟩
+
+example : disposalFinePermitted true true 3 5 15 := by
+  unfold disposalFinePermitted disposalOrdersRequired
+  decide
+example : ¬ disposalFinePermitted true true 3 11 33 := by
+  unfold disposalFinePermitted disposalOrdersRequired
+  decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国献血法》办法](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2e474f2f2ce4)
+
+索引公布日 2021-05-27，施行日 2021-05-27。
+
+> 第十六条　省卫生行政部门可以根据各市临床用血情况，对血站的血液进行调剂。
+
+[第 16 条 · 省级行政调剂权限 · 查看 Lean 形式化](辽宁省实施《中华人民共和国献血法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省级行政调剂权限。省卫生行政部门可以根据各市临床用血情况作出调剂决定。 -/
+def mayCoordinateAllocation (provincialHealthAuthority considersMunicipalDemand : Bool) : Bool :=
+  provincialHealthAuthority && considersMunicipalDemand
+
+theorem mayCoordinateAllocation_iff (authority considersDemand : Bool) :
+    mayCoordinateAllocation authority considersDemand = true ↔
+      authority = true ∧ considersDemand = true := by
+  simp [mayCoordinateAllocation]
+
+example : mayCoordinateAllocation true true = true := by decide
+example : mayCoordinateAllocation false true = false := by decide
+example : mayCoordinateAllocation true false = false := by decide
+```
+
+</details>
+
+> 第十八条　血站违反有关操作规程和制度采集血液，由卫生行政部门责令改正；给献血者健康造成损害的，应当依法赔偿，对直接负责的主管人员和其他直接责任人员，依法给予行政处分；构成犯罪的，依法追究刑事责任。
+
+[第 18 条 · 违反规程和制度后的行政纠正 · 查看 Lean 形式化](辽宁省实施《中华人民共和国献血法》办法.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反规程和制度后的行政纠正。血站出现条文所列违规行为时，由卫生行政部门责令改正。 -/
+def mustOrderCorrection (healthAuthority violationCoveredByArticle : Bool) : Bool :=
+  healthAuthority && violationCoveredByArticle
+
+theorem mustOrderCorrection_iff (authority violation : Bool) :
+    mustOrderCorrection authority violation = true ↔
+      authority = true ∧ violation = true := by
+  simp [mustOrderCorrection]
+
+example : mustOrderCorrection true true = true := by decide
+example : mustOrderCorrection true false = false := by decide
+example : mustOrderCorrection false true = false := by decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国矿山安全法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128681fac26d3)
+
+国家库快照版本 4028abcc61277793016128681fac26d3。
+
+> 第四条　省、市、县（含县级市、区，下同）人民政府劳动行政主管部门对本行政区域内的矿山安全工作实施统一监督。
+> 县级以上人民政府管理矿山企业的主管部门对矿山安全工作进行管理。
+
+[第 4 条 · 第一款 · 查看 Lean 形式化](辽宁省实施《中华人民共和国矿山安全法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。省、市、县的劳动行政主管部门对本行政区域实施统一监督。 -/
+inductive OversightLevel where
+  | province | city | county | other
+
+def unifiedOversightAssigned (level : OversightLevel)
+    (laborAdministration withinTerritory : Bool) : Bool :=
+  match level with
+  | .province | .city | .county => laborAdministration && withinTerritory
+  | .other => false
+
+theorem unifiedOversightWithinTerritory (level : OversightLevel)
+    (laborAdministration withinTerritory : Bool) :
+    unifiedOversightAssigned level laborAdministration withinTerritory = true →
+      laborAdministration = true ∧ withinTerritory = true := by
+  cases level <;> cases laborAdministration <;> cases withinTerritory <;>
+    simp [unifiedOversightAssigned]
+
+example : unifiedOversightAssigned .city true true = true := rfl
+example : unifiedOversightAssigned .county true false = false := rfl
+example : unifiedOversightAssigned .other true true = false := rfl
+```
+
+</details>
+
+> 第五十五条　罚款处罚由劳动行政主管部门按照分级监督的权限执行。罚款必须使用财政部门统一印制的罚款票据。罚款全额上缴同级财政。
+
+[第 55 条 · 全条 · 查看 Lean 形式化](辽宁省实施《中华人民共和国矿山安全法》办法.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。罚款由有相应分级监督权限的劳动行政主管部门执行，使用财政部门统一印制的票据，全额上缴同级财政。 -/
+def fineAdministrationRequirements
+    (laborAdministration withinAuthority fiscalReceipt sameLevel : Bool)
+    (fineAmount remittedAmount : Nat) : Bool :=
+  laborAdministration && withinAuthority && fiscalReceipt && sameLevel &&
+    decide (remittedAmount = fineAmount)
+
+theorem fineRemittanceRequiresFullAmount (sameLevel : Bool)
+    (fineAmount remittedAmount : Nat) :
+    fineAdministrationRequirements true true true sameLevel fineAmount remittedAmount =
+      true ↔ sameLevel = true ∧ remittedAmount = fineAmount := by
+  simp [fineAdministrationRequirements]
+
+example : fineAdministrationRequirements true true true true 100 100 = true := rfl
+example : fineAdministrationRequirements true true true true 100 50 = false := rfl
+example : fineAdministrationRequirements true true true false 100 100 = false := rfl
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国科学技术进步法》办法](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ff30e8406d)
+
+索引公布日 1994-05-26，施行日 1994-05-26。
+
+> 第十一条　县、乡（镇）除办好农村各级职业学校外，应当逐步建立各种形式的农
+> 民文化技术培训场所，对农民加强农业技术培训。
+> 对接受培训的农民，经技术考试和考核，成绩合格的，由县人民政府发给技术资格证书。对获得技术资格证书的农民，在技术承包、技术职务聘任等方面予以优先。
+
+[第 11 条 · 第二款发证条件 · 查看 Lean 形式化](辽宁省实施《中华人民共和国科学技术进步法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款发证条件。受训农民经技术考试和考核且成绩合格，由县人民政府发给技术资格证书 -/
+def a11CountyIssues (trainedFarmer exam assessment passed : Bool) : Bool :=
+  trainedFarmer && exam && assessment && passed
+
+theorem a11_missing_assessment (passed : Bool) :
+    a11CountyIssues true true false passed = false := rfl
+
+example : a11CountyIssues true true true true = true := rfl
+example : a11CountyIssues true true true false = false := rfl
+```
+
+</details>
+
+> 第四十一条　对有突出贡献的中青年科学技术工作者，按有关规定破格评定专业技术职称时，不受指标限制。
+> 其他科学技术人员的聘任受岗位限制的，允许单位实行技术职称内部聘任制。
+
+[第 41 条 · 第一款职称指标 · 查看 Lean 形式化](辽宁省实施《中华人民共和国科学技术进步法》办法.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款职称指标。有突出贡献的中青年科学技术工作者按有关规定破格评定专业技术职称时不受指标限制 -/
+def a41QuotaException (youngOrMiddleAgedTechWorker outstandingContribution
+    exceptionalAssessmentUnderRules : Bool) : Bool :=
+  youngOrMiddleAgedTechWorker && outstandingContribution && exceptionalAssessmentUnderRules
+
+def a41QuotaAllows (youngOrMiddleAgedTechWorker outstandingContribution
+    exceptionalAssessmentUnderRules hasQuota : Bool) : Bool :=
+  a41QuotaException youngOrMiddleAgedTechWorker outstandingContribution
+    exceptionalAssessmentUnderRules || hasQuota
+
+theorem a41_quota_independent (hasQuota : Bool) :
+    a41QuotaAllows true true true hasQuota = true := rfl
+
+example : a41QuotaAllows true true true false = true := rfl
+example : a41QuotaAllows true false true false = false := rfl
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国红十字会法》办法](https://flk.npc.gov.cn/detail?id=ff808181971b89730197969600334d1c)
+
+索引公布日 2025-05-29，施行日 2025-05-29。
+
+> 第二条　县级以上按行政区域建立的地方各级红十字会是中国红十字会的地方组织，是从事人道主义工作的社会救助团体，在上级红十字会的指导下，协助本级人民政府开展与其职责有关的活动。
+
+[第 2 条 · 地方红十字会协助本级政府 · 查看 Lean 形式化](辽宁省实施《中华人民共和国红十字会法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方红十字会协助本级政府。检查依行政区域建立的县级以上地方红十字会在上级指导下协助开展职责相关活动的范围。 -/
+def localAssistanceScope (countyOrAbove organizedByRegion guidedBySuperior
+    sameLevelGovernment withinDuties : Bool) : Bool :=
+  countyOrAbove && organizedByRegion && guidedBySuperior &&
+    sameLevelGovernment && withinDuties
+
+theorem article2_assistance_scope_iff (countyOrAbove organizedByRegion guidedBySuperior
+    sameLevelGovernment withinDuties : Bool) :
+    localAssistanceScope countyOrAbove organizedByRegion guidedBySuperior
+      sameLevelGovernment withinDuties = true ↔
+    countyOrAbove = true ∧ organizedByRegion = true ∧ guidedBySuperior = true ∧
+      sameLevelGovernment = true ∧ withinDuties = true := by
+  simp [localAssistanceScope, Bool.and_eq_true, and_assoc]
+
+example : localAssistanceScope true true true true true = true := by decide
+example : localAssistanceScope true true true false true = false := by decide
+```
+
+</details>
+
+> 第五条　严格执行《中华人民共和国红十字标志使用办法》，禁止以任何形式冒用、滥用、篡改红十字标志和名称。
+> 医疗机构以红十字会命名或者冠以红十字名称的，应当经省红十字会审批，并报中国红十字会总会备案，依法到同级卫生健康行政部门办理相关登记。
+
+[第 5 条 · 红十字名称审批备案与登记 · 查看 Lean 形式化](辽宁省实施《中华人民共和国红十字会法》办法.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 红十字名称审批备案与登记。仅表达冠名所涉省红十字会审批、总会备案及同级卫生健康行政部门相关登记。 -/
+def namingProcedures (usesRedCrossName provincialApproval nationalFiling
+    sameLevelRegistration : Bool) : Bool :=
+  !usesRedCrossName || (provincialApproval && nationalFiling && sameLevelRegistration)
+
+theorem article5_naming_procedures_iff (approved filed registered : Bool) :
+    namingProcedures true approved filed registered = true ↔
+      approved = true ∧ filed = true ∧ registered = true := by
+  simp [namingProcedures, Bool.and_eq_true, and_assoc]
+
+example : namingProcedures true true true true = true := by decide
+example : namingProcedures true true false true = false := by decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国野生动物保护法》办法](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a72572901)
+
+国家库快照版本 4028abcc612777930161286a72572901。
+
+> 第七条　禁止任何单位和个人在自然保护区或者国家、省重点保护野生动物的栖息地、繁殖地排放污水、废气，堆放垃圾，使用有毒、有害药物，制造噪音，捣毁其卵、巢、穴、洞以及实施其他破坏野生动物生息繁衍场所的行为。
+
+[第 7 条 · 保护区域的排污与垃圾堆放 · 查看 Lean 形式化](辽宁省实施《中华人民共和国野生动物保护法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护区域的排污与垃圾堆放。自然保护区或者重点保护野生动物的栖息地、繁殖地内禁止排放污水、废气或堆放垃圾。 -/
+def prohibitedDischargeOrDumping (reserve protectedHabitat wastewater exhaust dumping : Bool) : Bool :=
+  (reserve || protectedHabitat) && (wastewater || exhaust || dumping)
+
+theorem protectedHabitatDumpingProhibited (wastewater exhaust : Bool) :
+    prohibitedDischargeOrDumping false true wastewater exhaust true = true := by
+  cases wastewater <;> cases exhaust <;> decide
+
+example : prohibitedDischargeOrDumping false true false false true = true := by decide
+example : prohibitedDischargeOrDumping false false false false true = false := by decide
+```
+
+</details>
+
+> 第三十三条　破坏国家或者省重点保护野生动物主要生息繁衍场所的，由野生动物主管部门责令停止破坏行为，限期恢复原状，根据破坏和恢复的程度，可以并处200元至5000元的罚款。
+
+[第 33 条 · 生息繁衍场所破坏的行政处理 · 查看 Lean 形式化](辽宁省实施《中华人民共和国野生动物保护法》办法.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 生息繁衍场所破坏的行政处理。对破坏国家或者省重点保护野生动物主要生息繁衍场所的行为，野生动物主管部门责令停止和限期恢复，并可根据破坏和恢复程度并处罚款。 -/
+def correctiveOrdersComplete (stopOrder restoreWithDeadline : Bool) : Bool :=
+  stopOrder && restoreWithDeadline
+
+def additionalFineAllowed (mainSiteDamaged degreesReviewed : Bool) (amount : Nat) : Prop :=
+  mainSiteDamaged = true ∧ degreesReviewed = true ∧ 200 ≤ amount ∧ amount ≤ 5000
+
+theorem additionalFineWithinBounds {damaged reviewed : Bool} {amount : Nat}
+    (h : additionalFineAllowed damaged reviewed amount) : 200 ≤ amount ∧ amount ≤ 5000 :=
+  h.2.2
+
+example : correctiveOrdersComplete true false = false := rfl
+example : correctiveOrdersComplete true true = true := rfl
+example : additionalFineAllowed true true 200 := by unfold additionalFineAllowed; decide
+example : additionalFineAllowed true true 5000 := by unfold additionalFineAllowed; decide
+example : ¬ additionalFineAllowed true true 5001 := by unfold additionalFineAllowed; decide
+example : ¬ additionalFineAllowed true true 199 := by unfold additionalFineAllowed; decide
+example : ¬ additionalFineAllowed true false 200 := by unfold additionalFineAllowed; decide
+```
+
+</details>
+
+### [辽宁省实施《中华人民共和国防洪法》办法](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723a6467775954)
+
+索引公布日 2017-07-27，施行日 2017-07-27。
+
+> 第二十二条　经批准在河道管理范围内占用河道堤防等水利工程设施的单位和个人，应当保证河道堤防等水利工程设施的原有功能；在行洪范围内占用水域、陆域的，应当向县以上水行政主管部门缴纳占河费。拒不缴纳的，责令停止占用。
+> 因施工、排污造成河道淤积或者对河道堤防等水利工程设施造成损害的，由建设单位或者产权单位承担清淤和赔偿责任。
+> 防洪区和防洪工程设施的管理
+
+[第 22 条 · 第一款占河费及停止占用 · 查看 Lean 形式化](辽宁省实施《中华人民共和国防洪法》办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款占河费及停止占用。在行洪范围内占用水域或者陆域并拒不缴纳占河费时，责令停止占用 -/
+def riverOccupationFeeDue (inFloodConveyance occupiesWater occupiesLand : Bool) : Bool :=
+  inFloodConveyance && (occupiesWater || occupiesLand)
+
+def stopOccupationForRefusal
+    (inFloodConveyance occupiesWater occupiesLand refusesPayment : Bool) : Bool :=
+  riverOccupationFeeDue inFloodConveyance occupiesWater occupiesLand && refusesPayment
+
+theorem noFeeStopOutsideFloodConveyance (water land refusal : Bool) :
+    stopOccupationForRefusal false water land refusal = false := rfl
+
+example : stopOccupationForRefusal true false true true = true := by decide
+example : stopOccupationForRefusal true true false false = false := by decide
+```
+
+</details>
+
+> 第三十一条　在汛期，防汛指挥车辆和抢险救灾车辆免交过路（桥）费。防汛车辆标志按照行政区域由防汛指挥机构制发。
+
+[第 31 条 · 第一句过路及过桥费减免 · 查看 Lean 形式化](辽宁省实施《中华人民共和国防洪法》办法.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一句过路及过桥费减免。汛期防汛指挥车辆和抢险救灾车辆免交过路费及过桥费 -/
+def floodResponseTollExemption
+    (inFloodSeason commandVehicle reliefVehicle : Bool) : Bool :=
+  inFloodSeason && (commandVehicle || reliefVehicle)
+
+theorem noTollExemptionOutsideFloodSeason (command relief : Bool) :
+    floodResponseTollExemption false command relief = false := rfl
+
+example : floodResponseTollExemption true false true = true := by decide
+example : floodResponseTollExemption true false false = false := by decide
 ```
 
 </details>
@@ -4836,6 +5878,499 @@ example : meetsQuotaRecordCondition true false = false := rfl
 
 </details>
 
+### [辽宁省客运出租汽车管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817a3c75839)
+
+索引公布日 2016-11-11。
+
+> 第三十六条　从事汽车租赁服务的经营者，应当遵守下列规定:
+> （一）在经营场所显著位置明示服务项目、收费标准、车辆保险、租车流程及监督电话；
+> （二）按照约定的价格收取租赁费用；
+> （三）保证租赁车辆技术性能良好，符合安全行驶条件；
+> （四）建立并完善救援服务体系，对租赁期间发生故障或者事故的车辆，及时按照约定提供救援服务；
+> （五）建立租赁经营管理档案和车辆管理档案，并按照规定报送管理数据信息；
+> （六）建立健全经营服务、安全保卫、消防等管理制度；
+> （七）履行法律、法规规定的其他义务。
+
+[第 36 条 · 第一、二项 · 查看 Lean 形式化](辽宁省客运出租汽车管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一、二项。汽车租赁经营者须在经营场所显著位置明示五类信息，并按约定价格收取租赁费用 -/
+def rentalDisclosureAndPrice
+    (prominent services fees insurance process hotline agreedPrice : Bool) : Bool :=
+  prominent && services && fees && insurance && process && hotline && agreedPrice
+
+theorem rentalDisclosureAndPriceNecessary
+    (prominent services fees insurance process hotline agreedPrice : Bool)
+    (h : rentalDisclosureAndPrice prominent services fees insurance process hotline agreedPrice = true) :
+    prominent = true ∧ services = true ∧ fees = true ∧ insurance = true ∧
+      process = true ∧ hotline = true ∧ agreedPrice = true := by
+  simpa [rentalDisclosureAndPrice, Bool.and_eq_true, and_assoc] using h
+
+example : rentalDisclosureAndPrice true true true true true true true = true := rfl
+example : rentalDisclosureAndPrice true true true true true false true = false := rfl
+```
+
+</details>
+
+> 第五十二条　违反本条例规定，在非出租汽车上设置出租汽车顶灯、待租、计程计价设备等营运设施、标志的，由道路运输管理机构没收营运设施、标志，并处三千元罚款。
+
+[第 52 条 · 第五十二条的处罚 · 查看 Lean 形式化](辽宁省客运出租汽车管理条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五十二条的处罚。非出租汽车设置所列营运设施或标志时，由道路运输管理机构没收并处三千元罚款 -/
+def nonTaxiInstallationSanctions (isTaxi hasOperatingFacilityOrMark : Bool) :
+    Option (Bool × Nat) :=
+  if !isTaxi && hasOperatingFacilityOrMark then some (true, 3000) else none
+
+theorem coveredInstallationTriggersBothSanctions (isTaxi hasOperatingFacilityOrMark : Bool)
+    (hVehicle : isTaxi = false) (hFacility : hasOperatingFacilityOrMark = true) :
+    nonTaxiInstallationSanctions isTaxi hasOperatingFacilityOrMark = some (true, 3000) := by
+  simp [nonTaxiInstallationSanctions, hVehicle, hFacility]
+
+example : nonTaxiInstallationSanctions false true = some (true, 3000) := rfl
+example : nonTaxiInstallationSanctions true true = none := rfl
+```
+
+</details>
+
+### [辽宁省就业促进条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862ca1421d6)
+
+国家库快照版本 4028abcc6127779301612862ca1421d6。
+
+> 第六条　工会、共青团、妇联、残联以及其他社会组织，协助人民政府开展促进就业工作，组织职业培训、职业介绍、就业见习、劳务对接等就业服务，引导劳动者树立正确就业观念，鼓励和帮助劳动者实现就业和自主创业，依法维护劳动者的劳动权利。
+
+[第 6 条 · 列举组织及服务事项 · 查看 Lean 形式化](辽宁省就业促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列举组织及服务事项。工会、共青团、妇联、残联和其他社会组织协助政府组织就业服务 -/
+inductive EmploymentBody where
+  | union | youthLeague | womensFederation | disabledFederation | otherSocialOrganization | outside
+  deriving DecidableEq
+
+inductive EmploymentService where
+  | training | placement | internship | laborMatching | other
+  deriving DecidableEq
+
+def article6EnumeratedAssistance (body : EmploymentBody) (service : EmploymentService) : Prop :=
+  body ≠ .outside ∧ service ≠ .other
+
+theorem article6EnumeratedEmploymentService (body : EmploymentBody) (service : EmploymentService)
+    (hBody : body ≠ .outside) (hService : service ≠ .other) :
+    article6EnumeratedAssistance body service := ⟨hBody, hService⟩
+
+example : article6EnumeratedAssistance .womensFederation .internship := by
+  unfold article6EnumeratedAssistance
+  decide
+
+example : ¬ article6EnumeratedAssistance .outside .training := by
+  unfold article6EnumeratedAssistance
+  decide
+```
+
+</details>
+
+> 第三十七条　违反本条例规定，由人力资源社会保障等有关行政部门按照《中华人民共和国就业促进法》等相关法律、法规的规定予以处罚。
+
+[第 37 条 · 行政处罚依据 · 查看 Lean 形式化](辽宁省就业促进条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚依据。对违反本条例的行为，由有权行政部门依适用法律、法规规定处罚 -/
+def article37PenaltyConditionsMet (violation competent statutoryBasis : Bool) : Bool :=
+  violation && competent && statutoryBasis
+
+theorem article37PenaltyConditions (violation competent statutoryBasis : Bool)
+    (h : article37PenaltyConditionsMet violation competent statutoryBasis = true) :
+    violation = true ∧ competent = true ∧ statutoryBasis = true := by
+  cases violation <;> cases competent <;> cases statutoryBasis <;> simp_all [article37PenaltyConditionsMet]
+
+example : article37PenaltyConditionsMet true true true = true := by decide
+example : article37PenaltyConditionsMet true true false = false := by decide
+```
+
+</details>
+
+### [辽宁省市场中介组织管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe62723f86)
+
+索引公布日 2011-05-27。
+
+> 第十六条　中介组织提供中介服务，除即时清结的业务外，应当依法与委托人订立书面合同。
+
+[第 16 条 · 中介服务书面合同义务 · 查看 Lean 形式化](辽宁省市场中介组织管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 中介服务书面合同义务。提供中介服务时，即时清结的业务除外 -/
+def writtenContractRequired (providesIntermediaryService settlesImmediately : Bool) : Bool :=
+  providesIntermediaryService && !settlesImmediately
+theorem immediateSettlementException (provides : Bool) :
+    writtenContractRequired provides true = false := by
+  cases provides <;> decide
+example : writtenContractRequired true false = true := by decide
+example : writtenContractRequired true true = false := by decide
+example : writtenContractRequired false false = false := by decide
+```
+
+</details>
+
+> 第二十六条　省、市人民政府设立的信用信息征集机构应当依照有关规定征集中介组织及其从业人员的信用数据，建立中介组织信用数据库，设立中介组织信用网站，与行政管理部门的信用档案实现互联，依照有关规定公开中介组织及其从业人员的信用信息，保证社会对中介组织及其从业人员信用信息共享。
+
+[第 26 条 · 省、市人民政府设立的信用信息征集机构 · 查看 Lean 形式化](辽宁省市场中介组织管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省、市人民政府设立的信用信息征集机构。对中介组织及其从业人员信用信息的公开应依照有关规定 -/
+def disclosureRequired (establishedByProvinceOrCity intermediaryCredit disclosureUnderRules : Bool) : Bool :=
+  establishedByProvinceOrCity && intermediaryCredit && disclosureUnderRules
+theorem noDisclosureDutyOutsideRules (established credit : Bool) :
+    disclosureRequired established credit false = false := by
+  cases established <;> cases credit <;> decide
+example : disclosureRequired true true true = true := by decide
+example : disclosureRequired true true false = false := by decide
+example : disclosureRequired false true true = false := by decide
+```
+
+</details>
+
+### [辽宁省市政公用设施保护条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288c126942af)
+
+国家库快照版本 4028abcc612777930161288c126942af。
+
+> 第二条　本省城市规划内的城市市政公用设施受本条例保护。
+
+[第 2 条 · 本省城市规划内的城市市政公用设施 · 查看 Lean 形式化](辽宁省市政公用设施保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本省城市规划内的城市市政公用设施。本条保护范围同时要求属于城市市政公用设施且位于本省城市规划内 -/
+def inProtectionScope (inProvincialUrbanPlan isMunicipalPublicFacility : Bool) : Bool :=
+  inProvincialUrbanPlan && isMunicipalPublicFacility
+
+theorem outsideMunicipalFacilityScope (inPlan : Bool) :
+    inProtectionScope inPlan false = false := by
+  cases inPlan <;> rfl
+
+example : inProtectionScope true true = true := rfl
+example : inProtectionScope false true = false := rfl
+```
+
+</details>
+
+> 第三十六条　实施本条例规定的罚没款处罚，应使用财政部门统一印制的收据，罚没款全部上交财政。
+
+[第 36 条 · 本条例罚没款处罚的收据及款项上交 · 查看 Lean 形式化](辽宁省市政公用设施保护条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本条例罚没款处罚的收据及款项上交。使用财政部门统一印制的收据并将罚没款全部上交财政 -/
+def collectionComplies (uniformFiscalReceipt : Bool) (collected remitted : Nat) : Bool :=
+  uniformFiscalReceipt && decide (remitted = collected)
+
+theorem shortRemittanceFails (receipt : Bool) (collected remitted : Nat)
+    (shortfall : remitted < collected) :
+    collectionComplies receipt collected remitted = false := by
+  simp [collectionComplies, Nat.ne_of_lt shortfall]
+
+example : collectionComplies true 200 200 = true := rfl
+example : collectionComplies true 200 199 = false := rfl
+example : collectionComplies false 200 200 = false := rfl
+```
+
+</details>
+
+### [辽宁省建设工程质量条例](https://flk.npc.gov.cn/detail?id=ff808181971b897301979693d62b4d17)
+
+索引公布日 2025-05-29，施行日 2025-05-29。
+
+> 第九条　建设单位（含房屋开发单位）应当根据工程的特点和技术要求，与具备资质的总承包人订立建设工程合同，或者与资质等级相应的勘察、设计、施工、监理等单位分别签订合同，在合同中明确各方的质量责任。
+
+[第 9 条 · 建设工程合同 · 查看 Lean 形式化](辽宁省建设工程质量条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设工程合同。总承包合同和分别签订合同是两种路径，均须明确各方质量责任。 -/
+def constructionContractComplies
+    (fitsProject qualifiedGeneral correspondingSeparate explicitQualityResponsibilities : Bool) : Bool :=
+  fitsProject && (qualifiedGeneral || correspondingSeparate) && explicitQualityResponsibilities
+
+theorem qualityResponsibilitiesNecessary (fitsProject qualifiedGeneral correspondingSeparate : Bool) :
+    constructionContractComplies fitsProject qualifiedGeneral correspondingSeparate false = false := by
+  simp [constructionContractComplies]
+
+example : constructionContractComplies true false true true = true := by decide
+example : constructionContractComplies true true false false = false := by decide
+```
+
+</details>
+
+### [辽宁省开发区条例](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016882ab90dc1771)
+
+索引公布日 2018-10-11，施行日 2019-01-01。
+
+> 第二十四条　开发区推行"管委会+公司"的运行机制，管理机构负责开发区的政策制定、发展规划、行政审批、投资促进等工作，运营公司负责开发区土地开发、投融资、基础设施建设、招商引资等工作。
+
+[第 24 条 · 列举事项的职责分配 · 查看 Lean 形式化](辽宁省开发区条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列举事项的职责分配。管理机构负责行政审批等事项，运营公司负责基础设施建设等事项 -/
+inductive DevelopmentTask where
+  | policy | planning | approval | investmentPromotion
+  | landDevelopment | financing | infrastructure | investmentAttraction
+
+inductive DevelopmentActor where
+  | administration | operator
+  deriving DecidableEq
+
+def responsibleActor : DevelopmentTask → DevelopmentActor
+  | .policy | .planning | .approval | .investmentPromotion => .administration
+  | .landDevelopment | .financing | .infrastructure | .investmentAttraction => .operator
+
+theorem approval_and_infrastructure :
+    responsibleActor .approval = .administration ∧
+      responsibleActor .infrastructure = .operator := by decide
+
+example : responsibleActor .planning = .administration := by decide
+example : responsibleActor .landDevelopment ≠ .administration := by decide
+```
+
+</details>
+
+> 第三十一条　支持和服务开发区开展横向合作，与其他经济体以合作共建、委托管理等方式，建设跨区域合作产业园区或者产业合作联盟。
+> 鼓励和服务有条件的开发区与其他国家（地区）、跨国公司开展国际合作，支持和服务各类国际合作产业园建设。
+
+[第 31 条 · 第二款的国际合作鼓励 · 查看 Lean 形式化](辽宁省开发区条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款的国际合作鼓励。对具备条件的开发区开展所列国际合作予以鼓励和服务 -/
+inductive CooperationPartner where
+  | foreignCountryOrRegion | multinational | domestic
+  deriving DecidableEq
+
+def coveredInternationalCooperation (qualified : Bool)
+    (partner : CooperationPartner) : Bool :=
+  qualified && (decide (partner = .foreignCountryOrRegion) ||
+    decide (partner = .multinational))
+
+theorem qualified_multinational_cooperation :
+    coveredInternationalCooperation true .multinational = true := by decide
+
+example : coveredInternationalCooperation true .foreignCountryOrRegion = true := by decide
+example : coveredInternationalCooperation false .multinational = false := by decide
+```
+
+</details>
+
+### [辽宁省志愿服务条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10171067d33c87931)
+
+索引公布日 2019-09-27，施行日 2019-09-27。
+
+> 第二十条　志愿服务主要包括扶贫、济困、扶老、救孤、恤幼、助残、救灾、助医、助学、环境保护、社会治理等促进社会发展进步的活动和其他大型社会活动。
+
+[第 20 条 · 列举的志愿服务活动 · 查看 Lean 形式化](辽宁省志愿服务条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列举的志愿服务活动。只取助学和环境保护两类列举事实。 -/
+def listedVolunteerActivity (educationAid environmentalProtection : Bool) : Bool :=
+  educationAid || environmentalProtection
+
+theorem listedVolunteerActivity_of_either
+    (educationAid environmentalProtection : Bool)
+    (h : educationAid = true ∨ environmentalProtection = true) :
+    listedVolunteerActivity educationAid environmentalProtection = true := by
+  rcases h with h | h
+  · simp [listedVolunteerActivity, h]
+  · simp [listedVolunteerActivity, h]
+
+example : listedVolunteerActivity false true = true := by decide
+example : listedVolunteerActivity false false = false := by decide
+```
+
+</details>
+
+> 第三十七条　省、市、县人民政府民政部门和其他有关部门及其工作人员有下列情形之一的，由上级机关或者监察机关责令改正；依法应当给予处分的，由任免机关或者监察机关对直接负责的主管人员和其他直接责任人员给予处分：
+> (一)强行指派志愿者、志愿服务组织提供服务；
+> (二)未依法履行监督管理职责；
+> (三)其他滥用职权、玩忽职守、徇私舞弊的行为。
+
+[第 37 条 · 责令改正及其处分条件 · 查看 Lean 形式化](辽宁省志愿服务条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 责令改正及其处分条件。区分已列明情形触发的责令改正与依法应当处分时另行处分。 -/
+def correctionRequired (coveredActor forcedAssignment failedSupervision otherMisconduct : Bool) :
+    Bool :=
+  coveredActor && (forcedAssignment || failedSupervision || otherMisconduct)
+
+def disciplineRequired (correctionGrounds disciplineDueUnderLaw : Bool) : Bool :=
+  correctionGrounds && disciplineDueUnderLaw
+
+theorem correction_without_discipline (forcedAssignment failedSupervision otherMisconduct : Bool)
+    (h : forcedAssignment = true ∨ failedSupervision = true) :
+    correctionRequired true forcedAssignment failedSupervision otherMisconduct = true ∧
+    disciplineRequired (correctionRequired true forcedAssignment failedSupervision otherMisconduct)
+      false = false := by
+  rcases h with h | h
+  · simp [correctionRequired, disciplineRequired, h]
+  · simp [correctionRequired, disciplineRequired, h]
+
+example : disciplineRequired (correctionRequired true false true false) true = true := by decide
+example : correctionRequired false true false false = false := by decide
+```
+
+</details>
+
+### [辽宁省惩戒严重失信行为规定](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2e00eb5c2c2c)
+
+索引公布日 2021-05-27，施行日 2021-08-01。
+
+> 第三条　政务严重失信行为包括下列情形：
+> 在招商引资、人才引进、鼓励创新创业等活动中，对符合法律、法规和国家有关政策的优惠条件承诺或者合同约定，不兑现或者不履行；
+> 在政府投资项目建设活动中，不履行或者以未竣工验收、审核工程量等为由拖延履行合同约定；
+> 在购买服务活动中，不履行或者拖延履行合同约定；
+> 在土地供应活动中，违反土地供应合同约定或者承诺；
+> 因国家利益、社会公共利益或者其他法定事由改变政府承诺或者合同约定，未依法对相关企业和投资人财产损失予以补偿；
+> 在招投标活动中，与招标代理机构、投标人串通损害国家利益、社会公共利益或者他人合法权益；
+> 违法帮助企业获得、滥用市场支配地位；
+> 有能力履行而拒不履行、逃避执行司法机关作出的生效判决或者决定；
+> 授意、指使、强令金融机构违规发放贷款或者阻挠收回贷款和利息；不依法履行金融机构出资人或者实际控制人责任；帮助企业逃废金融债务；违规举债或者担保；
+> 仲裁机构枉法裁决；
+> 拖延向省信用信息共享平台上传严重失信行为主体信息；不履行或者不正确履行严重失信行为认定、联合惩戒职责；
+> 法律、法规和国家有关规定明确的其他政务严重失信行为情形。
+
+[第 3 条 · 仅核对政府购买服务及土地供应两项列举，其他情形和严重性认定另核 · 查看 Lean 形式化](辽宁省惩戒严重失信行为规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对政府购买服务及土地供应两项列举，其他情形和严重性认定另核。同一交易中，购买服务不履行或拖延履行合同，与土地供应违反合同或承诺分开核实。 -/
+def listedConduct (procurement landSupply failed delayed breachedContract breachedPromise : Bool) : Bool :=
+  (procurement && (failed || delayed)) || (landSupply && (breachedContract || breachedPromise))
+
+theorem other_transaction_not_matched (a b c d : Bool) : listedConduct false false a b c d = false := by
+  simp [listedConduct]
+
+example : listedConduct true false false true false false = true := rfl
+example : listedConduct true false false false false true = false := rfl
+example : listedConduct false true false false false true = true := rfl
+example : listedConduct false true false true false false = false := rfl
+```
+
+</details>
+
+> 第八条　对纳入联合惩戒对象名单的政务严重失信行为主体、司法领域严重失信行为主体，除按照法律、行政法规和国家有关规定给予惩处外，还应当实施以下联合惩戒：
+> （一）对法定代表人、主要负责人和直接责任人，限制晋升或者担任重要职务，停发、扣减或者取消绩效奖金；
+> （二）对有能力履行而拒不履行、逃避执行司法机关作出的生效判决或者决定的法定代表人、主要负责人和直接责任人，限制审批出国（境）申请；
+> （三）因政务严重失信行为受到严重警告以上纪律处分、记大过以上政务处分或者刑事处罚的公职人员，限制审批出国（境）
+> 申请。
+
+[第 8 条 · 仅核对第三项中的对象、原因与处分条件，同一名单、因果关系及处分等级另核 · 查看 Lean 形式化](辽宁省惩戒严重失信行为规定.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对第三项中的对象、原因与处分条件，同一名单、因果关系及处分等级另核。列入本条名单的公职人员因政务严重失信受到严重警告以上纪律处分、记大过以上政务处分或刑事处罚时，核对限制审批这一分支。 -/
+def travelApprovalRestriction (listed publicServant dueToGovernmentBreach disciplinaryThreshold administrativeThreshold criminalPenalty : Bool) : Bool :=
+  listed && publicServant && dueToGovernmentBreach &&
+    (disciplinaryThreshold || administrativeThreshold || criminalPenalty)
+
+theorem sanction_cause_required (a b c : Bool) :
+    travelApprovalRestriction true true false a b c = false := by
+  simp [travelApprovalRestriction]
+
+example : travelApprovalRestriction true true true false true false = true := rfl
+example : travelApprovalRestriction true true true false false false = false := rfl
+example : travelApprovalRestriction false true true true true true = false := rfl
+```
+
+</details>
+
+### [辽宁省技术市场管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612869a9bb283f)
+
+国家库快照版本 4028abcc6127779301612869a9bb283f。
+
+> 第九条　技术贸易和技术贸易服务单位在经营服务活动中，应当对技术的真实性、合法性承担责任，并遵守国家有关技术保密的规定。
+
+[第 9 条 · 技术贸易经营服务中的技术真实性和合法性责任 · 查看 Lean 形式化](辽宁省技术市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 技术贸易经营服务中的技术真实性和合法性责任。技术贸易单位和技术贸易服务单位在经营服务中同时承担两项责任。 -/
+def tradeResponsibilitiesMet (assumesAuthenticity assumesLegality : Bool) : Bool :=
+  assumesAuthenticity && assumesLegality
+
+theorem tradeResponsibilitiesRequireBoth (authenticity legality : Bool) :
+    tradeResponsibilitiesMet authenticity legality = true →
+      authenticity = true ∧ legality = true := by
+  cases authenticity <;> cases legality <;> decide
+
+example : tradeResponsibilitiesMet true true = true := by decide
+example : tradeResponsibilitiesMet true false = false := by decide
+```
+
+</details>
+
+> 第二十一条　技术合同买方可以从投产项目的新增留利中提取一定比例，奖励实施该项目有贡献的科技人员。
+
+[第 21 条 · 技术合同买方以投产项目新增留利实施奖励 · 查看 Lean 形式化](辽宁省技术市场管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 技术合同买方以投产项目新增留利实施奖励。本条允许买方从该项目新增留利中按一定比例奖励对实施该项目有贡献的科技人员。 -/
+def eligibleProjectReward (isTechnicalContractBuyer projectInProduction
+    fromAdditionalRetainedProfit contributedToImplementation : Bool) : Bool :=
+  isTechnicalContractBuyer && projectInProduction &&
+    fromAdditionalRetainedProfit && contributedToImplementation
+
+theorem projectRewardRequiresContribution (buyer production retainedProfit contribution : Bool) :
+    eligibleProjectReward buyer production retainedProfit contribution = true →
+      contribution = true := by
+  cases buyer <;> cases production <;> cases retainedProfit <;>
+    cases contribution <;> decide
+
+example : eligibleProjectReward true true true true = true := by decide
+example : eligibleProjectReward true true true false = false := by decide
+```
+
+</details>
+
 ### [辽宁省散居少数民族权益保障条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280d46d84dbc)
 
 索引公布日 2004-07-29。
@@ -4937,6 +6472,3377 @@ example : halalCateringSatisfied true true true false false = false := by decide
 
 </details>
 
+### [辽宁省文化市场管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b8973019796951dec4d19)
+
+索引公布日 2025-05-29，施行日 2025-05-29。
+
+> 第十六条　县以上文化和旅游行政部门依照审批权限的规定具体管理文化市场经营活动，负责本行政区域内文化市场信用管理工作。上级文化和旅游行政部门对下级文化和旅游行政部门的管理工作有权监督、检查。
+
+[第 16 条 · 文化市场经营活动管理 · 查看 Lean 形式化](辽宁省文化市场管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文化市场经营活动管理。经营活动管理以县以上文旅部门及其审批权限为条件 -/
+def article16MayManage (countyOrHigher withinApprovalJurisdiction : Bool) : Bool :=
+  countyOrHigher && withinApprovalJurisdiction
+
+theorem article16RequiresApprovalJurisdiction (countyOrHigher : Bool) :
+    article16MayManage countyOrHigher false = false := by
+  cases countyOrHigher <;> decide
+
+example : article16MayManage true true = true := by decide
+example : article16MayManage false true = false := by decide
+```
+
+</details>
+
+> 第二十五条　本条例规定的行政处罚，除法律、法规另有规定的以外，由县以上文化和旅游行政部门或者其委托的文化市场综合执法机构实施。
+
+[第 25 条 · 行政处罚实施主体 · 查看 Lean 形式化](辽宁省文化市场管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政处罚实施主体。法律、法规无另行规定时，由县以上文旅部门或其委托机构实施 -/
+def article25DefaultAuthority (otherProvision countyOrHigherDepartment
+    entrustedEnforcementAgency : Bool) : Bool :=
+  !otherProvision && (countyOrHigherDepartment || entrustedEnforcementAgency)
+
+theorem article25OtherProvisionDisplacesDefault (department agency : Bool) :
+    article25DefaultAuthority true department agency = false := by
+  rfl
+
+example : article25DefaultAuthority false false true = true := by decide
+example : article25DefaultAuthority false false false = false := by decide
+```
+
+</details>
+
+### [辽宁省文明行为促进条例](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d7c5440fc2cce)
+
+索引公布日 2024-01-26，施行日 2024-05-01。
+
+> 第三十四条　因不文明行为引发的纠纷，可以由乡镇人民政府、街道办事处、村（居）民委员会协调解决或者人民调解委员会依法调解。
+
+[第 34 条 · 纠纷协调和调解主体 · 查看 Lean 形式化](辽宁省文明行为促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 纠纷协调和调解主体。因不文明行为引发纠纷时，乡镇人民政府、街道办事处及村（居）民委员会可以协调解决，人民调解委员会可以依法调解。 -/
+inductive DisputeOffice where
+  | townshipGovernment | streetOffice | villageOrResidentsCommittee
+  | peoplesMediationCommittee
+  deriving DecidableEq
+
+inductive DisputeRoute where
+  | coordination | mediationAccordingToLaw
+  deriving DecidableEq
+
+def permittedDisputeRoute (arisesFromUncivilConduct : Bool) :
+    DisputeOffice → DisputeRoute → Bool
+  | .townshipGovernment, .coordination
+  | .streetOffice, .coordination
+  | .villageOrResidentsCommittee, .coordination
+  | .peoplesMediationCommittee, .mediationAccordingToLaw => arisesFromUncivilConduct
+  | _, _ => false
+
+theorem streetCoordinationAndMediation (cause : Bool) :
+    permittedDisputeRoute cause .streetOffice .coordination =
+      permittedDisputeRoute cause .peoplesMediationCommittee .mediationAccordingToLaw := rfl
+
+example : permittedDisputeRoute true .townshipGovernment .coordination = true := rfl
+example : permittedDisputeRoute true .streetOffice .mediationAccordingToLaw = false := rfl
+example : permittedDisputeRoute false .peoplesMediationCommittee .mediationAccordingToLaw = false := rfl
+```
+
+</details>
+
+> 第三十九条　公民因实施不文明行为，多次受到行政处罚仍不改正的，由负责处理的行政执法部门通报行为人所在单位或者村（居）民委员会；经征求同级精神文明建设工作机构意见，可以在合理范围内公开其不文明行为，但应当依法保护行为人的隐私和其他合法权益。
+
+[第 39 条 · 反复受行政处罚仍不改正时的通报及公开条件 · 查看 Lean 形式化](辽宁省文明行为促进条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 反复受行政处罚仍不改正时的通报及公开条件。负责处理的行政执法部门应当向所在单位或者村（居）民委员会通报。公开须征求同级精神文明建设工作机构意见，在合理范围内进行，并依法保护隐私和其他合法权益。 -/
+def noticeTrigger (punishedMultipleTimes remainsUncorrected : Bool) : Bool :=
+  punishedMultipleTimes && remainsUncorrected
+
+def disclosurePermitted (punishedMultipleTimes remainsUncorrected
+    consultedPeerInstitution reasonableScope lawfulRightsProtection : Bool) : Bool :=
+  noticeTrigger punishedMultipleTimes remainsUncorrected &&
+    (consultedPeerInstitution && reasonableScope && lawfulRightsProtection)
+
+theorem disclosureImpliesNoticeTrigger
+    (repeated uncorrected consulted reasonable protectedRights : Bool)
+    (h : disclosurePermitted repeated uncorrected consulted reasonable protectedRights = true) :
+    noticeTrigger repeated uncorrected = true :=
+  (Bool.and_eq_true_iff.mp h).1
+
+example : disclosurePermitted true true true true true = true := rfl
+example : disclosurePermitted true true false true true = false := rfl
+example : disclosurePermitted true false true true true = false := rfl
+```
+
+</details>
+
+### [辽宁省旅游条例](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efea803ae5935)
+
+索引公布日 2017-09-28，施行日 2017-09-28。
+
+> 第三十条　经旅游者同意，组团旅行社转团和并团的，其服务内容和标准不得低于原合同约定的内容和标准。
+
+[第 30 条 · 经同意转团或并团时的服务保障 · 查看 Lean 形式化](辽宁省旅游条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经同意转团或并团时的服务保障。维持原合同约定的服务内容和标准两道底线。 -/
+def regroupingServiceBreach
+    (consented transferred merged contentMeets standardMeets : Bool) : Bool :=
+  consented && (transferred || merged) && !(contentMeets && standardMeets)
+
+theorem regrouping_service_floor (transferred merged contentMeets standardMeets : Bool)
+    (h : (transferred || merged) = true) :
+    regroupingServiceBreach true transferred merged contentMeets standardMeets =
+      !(contentMeets && standardMeets) := by
+  simp [regroupingServiceBreach, h]
+
+example : regroupingServiceBreach true false true false true = true := by decide
+example : regroupingServiceBreach true true false true true = false := by decide
+```
+
+</details>
+
+> 第四十八条　旅行社违反本条例第二十八条第一项规定，未经许可从事旅游经营业务的，由旅游主管部门或者工商行政管理部门责令改正，没收违法所得，并处五万元罚款；违法所得十万元以上的，并处违法所得二倍罚款；对有关责任人员，处五千元罚款。
+> 旅行社违反本条例第二十八条第一项规定，超越核定的经营范围从事旅游经营业务的，除依照前款规定处罚外，责令停业整顿；情节严重的，吊销旅行社业务经营许可证；对直接负责的主管人员，处一万元罚款。
+
+[第 48 条 · 未经许可或超越核定经营范围的罚款 · 查看 Lean 形式化](辽宁省旅游条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未经许可或超越核定经营范围的罚款。按违法所得十万元门槛确定经营主体罚款，并对超范围经营叠加停业整顿及严重情形吊销。 -/
+def tourismAgencyFine (illegalIncome : Nat) : Nat :=
+  if 100000 ≤ illegalIncome then 2 * illegalIncome else 50000
+
+def excessScopeMeasures (excessScope serious : Bool) : Bool × Bool :=
+  (excessScope, excessScope && serious)
+
+theorem excess_scope_additional_measures (serious : Bool) :
+    excessScopeMeasures true serious = (true, serious) := by
+  simp [excessScopeMeasures]
+
+example : tourismAgencyFine 99999 = 50000 := by decide
+example : tourismAgencyFine 100000 = 200000 := by decide
+example : excessScopeMeasures true false = (true, false) := by decide
+example : excessScopeMeasures false true = (false, false) := by decide
+```
+
+</details>
+
+### [辽宁省机动车污染防治条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171ee0acc98082a)
+
+索引公布日 2020-04-01，施行日 2020-04-01。
+
+> 第二十五条　违反本条例规定，生产、进口、销售不符合规定标准的机动车和车用燃油、燃气的，由市场监督管理部门依照有关法律、法规规定予以处罚。
+
+[第 25 条 · 市场监督管理部门的处罚职责 · 查看 Lean 形式化](辽宁省机动车污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市场监督管理部门的处罚职责。核查生产、进口、销售与产品不符合规定标准的条件，具体处罚依有关法律法规。 -/
+inductive MarketConduct where
+  | produce | importProduct | sell | useProduct
+
+def marketPenaltyRoute (meetsStandard : Bool) : MarketConduct → Bool
+  | .produce | .importProduct | .sell => !meetsStandard
+  | .useProduct => false
+
+theorem regulatedTransactionsRequireNoncompliance (meetsStandard : Bool) :
+    (marketPenaltyRoute meetsStandard .produce = true ∧
+      marketPenaltyRoute meetsStandard .importProduct = true ∧
+      marketPenaltyRoute meetsStandard .sell = true) ↔ meetsStandard = false := by
+  cases meetsStandard <;> decide
+
+example : marketPenaltyRoute false .sell = true := rfl
+example : marketPenaltyRoute false .useProduct = false := rfl
+example : marketPenaltyRoute true .produce = false := rfl
+```
+
+</details>
+
+> 第三十一条　生态环境、公安、交通运输、质量技术监督、工业和信息化、市场监督管理等行政管理部门及其工作人员，在机动车污染防治监督管理工作中，有下列行为之一的，由其上级主管部门或者监察机关责令改正，对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任：
+> （一）不按照规定办理机动车登记的；
+> （二）对机动车排放检验机构及其检验行为，不履行监督管理职责的；
+> （三）对未经检验合格的，核发安全技术检验合格标志的；
+> （四）违反规定要求机动车所有人和使用人到指定的检验机构进行排放检验的；
+> （五）对生产、进口、销售不符合规定标准的机动车和车用燃油、燃气的行为不依法查处的；
+> （六）其他滥用职权、玩忽职守、徇私舞弊的行为。
+
+[第 31 条 · 第五项的行政纠正和处分 · 查看 Lean 形式化](辽宁省机动车污染防治条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五项的行政纠正和处分。限机动车污染防治监督管理工作中对不符合规定标准的机动车和车用燃油、燃气生产进口销售行为不依法查处的情形。 -/
+def marketEnforcementOmission (conduct : MarketConduct)
+    (meetsStandard handledAccordingToLaw : Bool) : Bool :=
+  marketPenaltyRoute meetsStandard conduct && !handledAccordingToLaw
+
+theorem failureToEnforceRequiresCoveredViolation
+    (conduct : MarketConduct) (meetsStandard handledAccordingToLaw : Bool)
+    (omission : marketEnforcementOmission conduct meetsStandard handledAccordingToLaw = true) :
+    meetsStandard = false ∧ handledAccordingToLaw = false := by
+  cases conduct <;> cases meetsStandard <;> cases handledAccordingToLaw <;>
+    simp_all [marketEnforcementOmission, marketPenaltyRoute]
+
+example : marketEnforcementOmission .sell false false = true := rfl
+example : marketEnforcementOmission .sell false true = false := rfl
+example : marketEnforcementOmission .sell true false = false := rfl
+```
+
+</details>
+
+### [辽宁省村民委员会选举办法](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f0046b5566bf7)
+
+索引公布日 2019-05-30，施行日 2019-05-30。
+
+> 第二十一条　村民委员会成员候选人出现缺额的，从提名结果中按票数多少依次递补；如遇有票数相等的情况，由村民会议投票决定。
+
+[第 21 条 · 全条 · 查看 Lean 形式化](辽宁省村民委员会选举办法.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。候选人出现缺额时按提名得票依次递补，得票相同时由村民会议投票决定。 -/
+inductive CandidateVacancyProcedure where
+  | noVacancy | nominationVoteOrder | villageMeetingVote
+  deriving DecidableEq
+
+def candidateVacancyProcedure (vacancy : Bool) (firstVotes secondVotes : Nat) :
+    CandidateVacancyProcedure :=
+  if vacancy then
+    if firstVotes = secondVotes then .villageMeetingVote else .nominationVoteOrder
+  else .noVacancy
+
+theorem candidateVacancyTieUsesVillageMeeting (vacancy : Bool) (firstVotes secondVotes : Nat) :
+    candidateVacancyProcedure vacancy firstVotes secondVotes = .villageMeetingVote ↔
+      vacancy = true ∧ firstVotes = secondVotes := by
+  cases vacancy <;> by_cases tied : firstVotes = secondVotes <;>
+    simp [candidateVacancyProcedure, tied]
+
+example : candidateVacancyProcedure true 9 9 = .villageMeetingVote := by decide
+example : candidateVacancyProcedure true 9 8 = .nominationVoteOrder := by decide
+example : candidateVacancyProcedure false 9 9 = .noVacancy := by decide
+```
+
+</details>
+
+> 第三十二条　每次选举收回的选票数，多于发出选票数的无效，等于或者少于发出选票数的有效；每一选票所选的人数，多于规定应选人数的无效，等于或者少于规定应选人数的有效。
+
+[第 32 条 · 全条 · 查看 Lean 形式化](辽宁省村民委员会选举办法.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。分别以发出票数和应选人数作为收回选票和单票所选人数的有效上界。 -/
+def validReturnedBallotCount (returned issued : Nat) : Prop := returned ≤ issued
+
+def validBallotSelectionCount (selected seats : Nat) : Prop := selected ≤ seats
+
+theorem ballotCountLimits (returned issued selected seats : Nat) :
+    (validReturnedBallotCount returned issued ↔ ¬ issued < returned) ∧
+      (validBallotSelectionCount selected seats ↔ ¬ seats < selected) := by
+  simp [validReturnedBallotCount, validBallotSelectionCount, Nat.not_lt]
+
+example : validReturnedBallotCount 20 20 := Nat.le_refl _
+example : ¬ validReturnedBallotCount 21 20 := by
+  exact Nat.not_le.mpr (by decide)
+example : validBallotSelectionCount 3 3 := Nat.le_refl _
+example : ¬ validBallotSelectionCount 4 3 := by
+  exact Nat.not_le.mpr (by decide)
+```
+
+</details>
+
+### [辽宁省林业有害生物防治条例](https://flk.npc.gov.cn/detail?id=ff8081818225814401825da2ad1c2d56)
+
+索引公布日 2022-07-27，施行日 2022-10-01。
+
+> 第四条　省、市、县（含县级市、区，下同）人民政府应当将林业有害生物防治纳入防灾减灾体系和林业发展规划，并作为林长制考核的重要内容，建立健全林业有害生物防治工作协调机制，将防治经费纳入本级财政预算。
+
+[第 4 条 · 全条 · 查看 Lean 形式化](辽宁省林业有害生物防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。省、市、县政府应履行规划、考核与协调职责，并将经费纳入本级财政预算。 -/
+inductive GovernmentLevel where
+  | province | city | county
+  deriving DecidableEq
+
+inductive AdministrativeDuty where
+  | disasterPlanning | forestryPlanning | performanceEvaluation | coordination
+  | budget (level : GovernmentLevel)
+  deriving DecidableEq
+
+def administrativeDuties (level : GovernmentLevel) : List AdministrativeDuty :=
+  [.disasterPlanning, .forestryPlanning, .performanceEvaluation, .coordination, .budget level]
+
+theorem countyPlanningAndBudget :
+    .disasterPlanning ∈ administrativeDuties .county ∧
+    .forestryPlanning ∈ administrativeDuties .county ∧
+    .budget .county ∈ administrativeDuties .county := by decide
+
+example : .coordination ∈ administrativeDuties .city := by decide
+example : .budget .province ∉ administrativeDuties .city := by decide
+```
+
+</details>
+
+> 第四十九条　违反本条例规定，破坏、擅自占用和移动林业有害生物防治监测站点和为林业有害生物防治服务的设施设备的，由林业主管部门责令停止违法行为，限期改正，恢复原状；逾期不恢复原状的，由林业主管部门代为恢复，所需费用由违法者承担。
+
+[第 49 条 · 全条 · 查看 Lean 形式化](辽宁省林业有害生物防治条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。对条款规定的设施违法行为，林业主管部门责令停止、限期改正并恢复原状。逾期未恢复时，由部门代为恢复，费用由违法者承担。 -/
+structure FacilityCase where
+  violation : Bool
+  deadlinePassed : Bool
+  restored : Bool
+
+inductive EnforcementAction where
+  | orderCessation | orderTimelyCorrection | orderRestoration
+  | departmentRestores | violatorPays
+  deriving DecidableEq
+
+def facilityEnforcement (matter : FacilityCase) : List EnforcementAction :=
+  if matter.violation then
+    [.orderCessation, .orderTimelyCorrection, .orderRestoration] ++
+      (if matter.deadlinePassed && !matter.restored then
+        [.departmentRestores, .violatorPays] else [])
+  else []
+
+theorem substituteRestorationRequiresMissedDeadline (matter : FacilityCase) :
+    (.departmentRestores ∈ facilityEnforcement matter ∧
+       .violatorPays ∈ facilityEnforcement matter) ↔
+      (matter.violation = true ∧ matter.deadlinePassed = true ∧ matter.restored = false) := by
+  rcases matter with ⟨violation, deadlinePassed, restored⟩
+  cases violation <;> cases deadlinePassed <;> cases restored <;> decide
+
+example : .violatorPays ∈ facilityEnforcement ⟨true, true, false⟩ := by decide
+example : .departmentRestores ∉ facilityEnforcement ⟨true, false, false⟩ := by decide
+```
+
+</details>
+
+### [辽宁省林木种子管理条例](https://flk.npc.gov.cn/detail?id=ff8080817208270701723a56c2571874)
+
+索引公布日 2017-07-27，施行日 2017-07-27。
+
+> 第二十八条　对违反本条例的行为，《种子法》已有处罚规定的，依照其规定予以处罚。
+
+[第 28 条 · 全条 · 查看 Lean 形式化](辽宁省林木种子管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。违反本条例的行为已有《种子法》处罚规定时，依照该法处罚。 -/
+structure PenaltyCase where
+  violatesRegulation : Prop
+  seedLawProvidesPenalty : Prop
+
+def mustApplySeedLawPenalty (matter : PenaltyCase) : Prop :=
+  matter.violatesRegulation ∧ matter.seedLawProvidesPenalty
+
+theorem statutoryPenaltyReferral (matter : PenaltyCase) :
+    mustApplySeedLawPenalty matter ↔
+      matter.violatesRegulation ∧ matter.seedLawProvidesPenalty := Iff.rfl
+
+example (matter : PenaltyCase) (violation : matter.violatesRegulation)
+    (applicable : matter.seedLawProvidesPenalty) :
+    mustApplySeedLawPenalty matter := ⟨violation, applicable⟩
+
+example (matter : PenaltyCase) (absent : ¬ matter.seedLawProvidesPenalty) :
+    ¬ mustApplySeedLawPenalty matter := fun duty => absent duty.2
+```
+
+</details>
+
+### [辽宁省档案条例](https://flk.npc.gov.cn/detail?id=ff808181927f12760193255741443d57)
+
+索引公布日 2024-09-26，施行日 2025-01-01。
+
+> 第二十条　档案馆应当对所保管的档案采取下列管理措施：
+> （一）建立健全科学的管理制度和查阅利用规范，制定有针对性的安全风险管控措施和应急预案；
+> （二）配置适宜安全保存档案、符合国家有关规定的专门库房，配备防火、防盗、防水、防光、防尘、防有害气体、防有害生物以及温湿度调控等必要的设施设备；
+> （三）根据档案的不同等级，采取有效措施，加以保护和管理；
+> （四）根据需要和可能，配备适应档案现代化管理需要的设施设备；
+> （五）编制档案目录、索引、指南等便于档案查找和利用的检索工具。
+> 档案馆可以根据需要建立特藏档案库，对重要、珍贵的档案采取特殊的保护措施。
+> 机关、团体、企业事业单位和其他组织的档案保管，参照第一款规定办理。
+
+[第 20 条 · 第四项的现代化管理设施设备 · 查看 Lean 形式化](辽宁省档案条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项的现代化管理设施设备。档案馆根据需要和可能配备现代化管理设施设备 -/
+def modernEquipmentDue (needed feasible : Bool) : Bool :=
+  needed && feasible
+
+theorem modernEquipmentWhenNeededAndFeasible (needed feasible : Bool)
+    (hn : needed = true) (hf : feasible = true) :
+    modernEquipmentDue needed feasible = true := by
+  simp [modernEquipmentDue, hn, hf]
+
+example : modernEquipmentDue true true = true := by decide
+example : modernEquipmentDue true false = false := by decide
+```
+
+</details>
+
+> 第三十条　机关、团体、企业事业单位和其他组织应当按照国家档案主管部门有关规定，定期向有关档案馆移交电子档案。
+> 电子档案管理信息系统、电子档案移交接收网络以及系统环境应当按照国家有关规定建设，符合国家关于网络安全、数据安全以及保密等的规定。不具备在线移交条件的电子档案，应当通过符合安全管理要求的存储介质向档案馆移交。
+> 档案馆应当对接收的电子档案进行检测，确保电子档案的真实性、完整性、可用性和安全性，并采取管理措施和技术手段保证电子档案在长期保存过程中的真实性、完整性、可用性和安全性。
+> 国家档案馆可以为未到规定的移交进馆期限的电子档案提供保管服务，涉及政府信息公开事项的，依照法律规定办理。
+
+[第 30 条 · 提前保管服务 · 查看 Lean 形式化](辽宁省档案条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 提前保管服务。国家档案馆可为尚未到移交进馆期限的电子档案提供保管服务 -/
+def earlyCustodyApplicable (nationalArchive electronic deadlineReached : Bool) : Bool :=
+  nationalArchive && electronic && !deadlineReached
+
+theorem earlyCustodyHasBothConditions (nationalArchive electronic deadlineReached : Bool)
+    (h : earlyCustodyApplicable nationalArchive electronic deadlineReached = true) :
+    nationalArchive = true ∧ electronic = true ∧ deadlineReached = false := by
+  cases nationalArchive <;> cases electronic <;> cases deadlineReached <;>
+    simp_all [earlyCustodyApplicable]
+
+example : earlyCustodyApplicable true true false = true := by decide
+example : earlyCustodyApplicable true true true = false := by decide
+```
+
+</details>
+
+### [辽宁省母婴保健条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f1c5f1e4f)
+
+国家库快照版本 4028abcc612777930161285f1c5f1e4f。
+
+> 第二十三条　新生儿父母或者其他监护人应当在新生儿出生两周内，持《孕产妇保健册》和《儿童保健手册》到指定的医疗保健机构办理新生儿《出生医学证明》，进行儿童保健登记，按时接受体格检查和预防接种。
+
+[第 23 条 · 办理出生医学证明 · 查看 Lean 形式化](辽宁省母婴保健条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 办理出生医学证明。父母或其他监护人于新生儿出生两周内，持两份指定手册到指定机构办理。 -/
+def birthCertificateProcedure (daysSinceBirth : Nat) (parent otherGuardian designatedOffice
+    maternalBooklet childBooklet : Prop) : Prop :=
+  (parent ∨ otherGuardian) ∧ daysSinceBirth ≤ 14 ∧ designatedOffice ∧
+    maternalBooklet ∧ childBooklet
+
+theorem birthCertificateBothBooklets (days : Nat) (p g office maternal child : Prop)
+    (h : birthCertificateProcedure days p g office maternal child) : maternal ∧ child :=
+  h.2.2.2
+
+example : birthCertificateProcedure 14 False True True True True :=
+  ⟨Or.inr trivial, by decide, trivial, trivial, trivial⟩
+
+example : ¬ birthCertificateProcedure 14 True False True False True :=
+  fun h => (birthCertificateBothBooklets _ _ _ _ _ _ h).1
+```
+
+</details>
+
+> 第二十八条　对医疗保健机构出具的婚前医学检查、遗传病诊断、产前诊断结果持有异议的当事人，可以在接到检查、诊断结果15日内向当地母婴保健医学技术鉴定委员会提出医学技术鉴定的书面申请，同时提供有关资料，并按规定交纳鉴定费用。
+
+[第 28 条 · 书面鉴定申请程序 · 查看 Lean 形式化](辽宁省母婴保健条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 书面鉴定申请程序。接到有异议的结果十五日内，向当地鉴定委员会提出书面申请，同时提供有关资料并按规定交费。 -/
+def reviewApplication (daysSinceReceipt : Nat) (disputesResult localCommittee written
+    submittedMaterials paidAsRequired : Prop) : Prop :=
+  disputesResult ∧ daysSinceReceipt ≤ 15 ∧ localCommittee ∧ written ∧
+    submittedMaterials ∧ paidAsRequired
+
+theorem reviewApplicationFormalities (days : Nat) (dispute committee written materials paid : Prop)
+    (h : reviewApplication days dispute committee written materials paid) :
+    written ∧ materials ∧ paid :=
+  h.2.2.2
+
+example : reviewApplication 15 True True True True True :=
+  ⟨trivial, by decide, trivial, trivial, trivial, trivial⟩
+
+example : ¬ reviewApplication 16 True True True True True :=
+  fun h => (by decide : ¬ 16 ≤ 15) h.2.1
+```
+
+</details>
+
+### [辽宁省民办教育促进条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285443b413c7)
+
+国家库快照版本 4028abcc612777930161285443b413c7。
+
+> 第二十八条　新建、扩建民办学校，其建设用地应当纳入当地城乡建设规划，对于捐资举办的民办学校和出资人不要求取得合理回报的民办学校，经有批准权的人民政府批准，可以划拨方式提供国有土地使用权。
+
+[第 28 条 · 建设用地划拨 · 查看 Lean 形式化](辽宁省民办教育促进条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 建设用地划拨。新建、扩建民办学校的建设用地应纳入规划。符合捐资举办或出资人不要求合理回报之一的学校，经有批准权的政府批准，可以获得划拨。 -/
+def mayAllocatePrivateSchoolLand
+    (newOrExpanded donated noReasonableReturn authorizedApproval : Bool) : Bool :=
+  newOrExpanded && (donated || noReasonableReturn) && authorizedApproval
+
+theorem allocation_requires_approval (project donated noReturn : Bool) :
+    mayAllocatePrivateSchoolLand project donated noReturn false = false := by
+  simp [mayAllocatePrivateSchoolLand]
+
+example : mayAllocatePrivateSchoolLand true false true true = true := by decide
+example : mayAllocatePrivateSchoolLand true false false true = false := by decide
+```
+
+</details>
+
+> 第三十二条　民办学校违反有关规定，利用广告作虚假宣传的，由工商行政管理部门、教育行政部门、人力资源社会保障部门依据各自职责，予以处理。
+
+[第 32 条 · 虚假广告处理 · 查看 Lean 形式化](辽宁省民办教育促进条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 虚假广告处理。民办学校违反规定利用广告作虚假宣传时，列明部门在各自职责内处理。 -/
+inductive AdvertisingAuthority where
+  | commerce | education | humanResources | other
+
+def mayHandleSchoolAdvertising (authority : AdvertisingAuthority)
+    (privateSchool unlawfulFalseAdvertising withinResponsibility : Bool) : Bool :=
+  match authority with
+  | .commerce | .education | .humanResources =>
+      privateSchool && unlawfulFalseAdvertising && withinResponsibility
+  | .other => false
+
+theorem advertising_action_requires_responsibility
+    (authority : AdvertisingAuthority) (privateSchool unlawfulFalseAdvertising : Bool) :
+    mayHandleSchoolAdvertising authority privateSchool unlawfulFalseAdvertising false = false := by
+  cases authority <;> simp [mayHandleSchoolAdvertising]
+
+example : mayHandleSchoolAdvertising .education true true true = true := by decide
+example : mayHandleSchoolAdvertising .other true true true = false := by decide
+```
+
+</details>
+
+### [辽宁省气象灾害防御条例](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d40168829fb94c170a)
+
+索引公布日 2018-07-25，施行日 2018-10-01。
+
+> 第二十条　省、市、县人民政府及其有关部门应当在学校、医院、社区、机场、港口、车站、旅游景点等人员密集区和公共场所设置气象灾害预警信息传播设施，及时向公众传播气象灾害预警信息和防御指南。
+
+[第 20 条 · 向公众及时传播预警信息及防御指南 · 查看 Lean 形式化](辽宁省气象灾害防御条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 向公众及时传播预警信息及防御指南。省、市、县人民政府及其有关部门在所列人员密集区和公共场所负有及时传播两类信息的职责。 -/
+structure PublicWeatherNotice where
+  warningCommunicatedOnTime : Prop
+  guidanceCommunicatedOnTime : Prop
+
+def timelyPublicWeatherNotice (notice : PublicWeatherNotice) : Prop :=
+  notice.warningCommunicatedOnTime ∧ notice.guidanceCommunicatedOnTime
+
+theorem publicWeatherNoticeRequiresBoth (notice : PublicWeatherNotice)
+    (dutyMet : timelyPublicWeatherNotice notice) :
+    notice.warningCommunicatedOnTime ∧ notice.guidanceCommunicatedOnTime := dutyMet
+
+example : timelyPublicWeatherNotice ⟨True, True⟩ := ⟨trivial, trivial⟩
+example : ¬ timelyPublicWeatherNotice ⟨True, False⟩ := fun duty => duty.2
+```
+
+</details>
+
+> 第三十一条　鼓励和支持保险机构开发各类气象灾害保险产品，鼓励并引导单位和个人参加气象灾害保险。\
+> 气象主管机构所属气象台站应当无偿为单位和个人提供保险理赔所需的气象灾害证明材料。
+
+[第 31 条 · 第二款 · 查看 Lean 形式化](辽宁省气象灾害防御条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款。气象主管机构所属气象台站应向单位和个人无偿提供保险理赔所需的气象灾害证明材料。 -/
+inductive EvidenceApplicant where
+  | organization
+  | individual
+  | other
+  deriving DecidableEq
+
+def freeWeatherEvidenceRequired (applicant : EvidenceApplicant)
+    (neededForInsuranceClaim : Prop) : Prop :=
+  (applicant = .organization ∨ applicant = .individual) ∧ neededForInsuranceClaim
+
+theorem insuranceClaimEvidenceEligibility (applicant : EvidenceApplicant)
+    (neededForInsuranceClaim : Prop)
+    (eligible : freeWeatherEvidenceRequired applicant neededForInsuranceClaim) :
+    neededForInsuranceClaim := eligible.2
+
+example : freeWeatherEvidenceRequired .organization True := ⟨Or.inl rfl, trivial⟩
+example : freeWeatherEvidenceRequired .individual True := ⟨Or.inr rfl, trivial⟩
+example : ¬ freeWeatherEvidenceRequired .individual False := fun duty => duty.2
+```
+
+</details>
+
+### [辽宁省水产苗种管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853c711135b)
+
+国家库快照版本 4028abcc6127779301612853c711135b。
+
+> 第六条　县级以上人民政府设立专项资金，用于扶持水产优良品种的引种、选育和推广。
+
+[第 6 条 · 专项资金的设立 · 查看 Lean 形式化](辽宁省水产苗种管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 专项资金的设立。县级以上人民政府设立专项资金。 -/
+inductive GovernmentLevel where
+  | township | county | prefecture | province
+
+def fundDuty : GovernmentLevel → Bool
+  | .township => false
+  | .county | .prefecture | .province => true
+
+theorem countyAndProvinceHaveFundDuty : fundDuty .county = true ∧ fundDuty .province = true := by decide
+
+example : fundDuty .prefecture = true := rfl
+example : fundDuty .township = false := rfl
+```
+
+</details>
+
+> 第十九条　水产苗种实行产地检疫制度。水产苗种取得检疫证明后方可销售，从省外引进水产苗种必须持有产地检疫证明后方可运输和销售。
+> 水产苗种检疫具体办法和检疫证明的格式由省渔业行政主管部门制定。
+
+[第 19 条 · 销售和省外引进的证明要求 · 查看 Lean 形式化](辽宁省水产苗种管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 销售和省外引进的证明要求。销售须取得检疫证明。从省外引进涉及运输或销售的，须持有产地检疫证明。 -/
+inductive Certificate where
+  | absent | inspection | originInspection
+
+def certificateCondition (fromOutsideProvince isSale : Bool) (certificate : Certificate) : Bool :=
+  match fromOutsideProvince, isSale, certificate with
+  | true, _, .originInspection => true
+  | true, _, _ => false
+  | false, true, .absent => false
+  | false, _, _ => true
+
+theorem outOfProvinceRequiresOriginCertificate (isSale : Bool) :
+    certificateCondition true isSale .inspection = false := rfl
+
+example : certificateCondition true false .originInspection = true := rfl
+example : certificateCondition false true .absent = false := rfl
+```
+
+</details>
+
+### [辽宁省水利工程管理条例](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b29a2f3411ca8)
+
+索引公布日 2021-05-27，施行日 2021-08-01。
+
+> 第十一条　  水利工程施工单位应当按照工程设计图纸和施工技术标准等进行施工，不得擅自修改工程设计，不得偷工减料、以次充好。
+
+[第 11 条 · 水利工程施工 · 查看 Lean 形式化](辽宁省水利工程管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 水利工程施工。须按工程设计图纸和施工技术标准施工，且不得擅改设计、偷工减料或以次充好。 -/
+def constructionComplies (drawings standards unauthorizedChange cornerCutting inferiorMaterials : Bool) : Bool :=
+  drawings && standards && !unauthorizedChange && !cornerCutting && !inferiorMaterials
+
+theorem prohibitedConstructionFails (drawings standards unauthorizedChange cornerCutting inferiorMaterials : Bool)
+    (h : unauthorizedChange || cornerCutting || inferiorMaterials) :
+    constructionComplies drawings standards unauthorizedChange cornerCutting inferiorMaterials = false := by
+  cases unauthorizedChange <;> cases cornerCutting <;> cases inferiorMaterials <;> simp_all [constructionComplies]
+
+example : constructionComplies true true false false false = true := by decide
+example : constructionComplies true true false false true = false := by decide
+```
+
+</details>
+
+> 第三十九条　 违反本条例规定，施工单位在施工中偷工减料的，或者不按照工程设计图纸或者施工技术标准施工的，责令改正，处工程合同价款百分之二以上百分之四以下的罚款；造成建设工程质量不符合规定的质量标准的，负责返工、修理，并赔偿因此造成的损失；情节严重的，责令停业整顿，降低资质等级或者吊销资质证书。
+
+[第 39 条 · 施工违法的罚款区间 · 查看 Lean 形式化](辽宁省水利工程管理条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 施工违法的罚款区间。偷工减料或不按设计图纸或施工技术标准施工时，罚款为合同价款的百分之二至百分之四。 -/
+def constructionFine (cornerCutting followsDrawings followsStandards : Bool) (contract fine : Nat) : Prop :=
+  (cornerCutting = true ∨ followsDrawings = false ∨ followsStandards = false) ∧
+    2 * contract ≤ 100 * fine ∧ 100 * fine ≤ 4 * contract
+
+theorem fineWithinContractRange {cut drawings standards : Bool} {contract fine : Nat}
+    (h : constructionFine cut drawings standards contract fine) :
+    2 * contract ≤ 100 * fine ∧ 100 * fine ≤ 4 * contract := h.2
+
+example : constructionFine false false true 1000 20 := by unfold constructionFine; decide
+example : ¬ constructionFine true true true 1000 41 := by unfold constructionFine; decide
+```
+
+</details>
+
+### [辽宁省水土保持条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171f6f1c02f1f8b)
+
+索引公布日 2020-04-01，施行日 2020-04-01。
+
+> 第九条　下列区域应当划入水土流失重点预防区：
+> （一）一、二级饮用水水源保护区，水源涵养区，河流源头区；
+> （二）水库库区，湖泊、湿地保护区；
+> （三）自然保护区、风景名胜区以及地质公园、森林公园；
+> （四）其他水土流失潜在危险较大，对区域防洪安全、水资源安全、生态安全或者人居环境等有重大影响的区域。
+
+[第 9 条 · 第四项 · 查看 Lean 形式化](辽宁省水土保持条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项。其他区域同时具有较大的潜在水土流失危险和所列重大影响时，应当划入重点预防区。 -/
+structure PreventionAreaFacts where
+  highPotentialErosionRisk : Bool
+  majorFloodSafetyImpact : Bool
+  majorWaterResourceImpact : Bool
+  majorEcologicalSafetyImpact : Bool
+  majorLivingEnvironmentImpact : Bool
+  otherMajorImpact : Bool
+
+def classifyOtherPreventionArea (facts : PreventionAreaFacts) : Bool :=
+  facts.highPotentialErosionRisk &&
+    (facts.majorFloodSafetyImpact || facts.majorWaterResourceImpact ||
+     facts.majorEcologicalSafetyImpact || facts.majorLivingEnvironmentImpact ||
+     facts.otherMajorImpact)
+
+theorem livingEnvironmentImpactQualifies (facts : PreventionAreaFacts)
+    (risk : facts.highPotentialErosionRisk = true)
+    (impact : facts.majorLivingEnvironmentImpact = true) :
+    classifyOtherPreventionArea facts = true := by
+  simp [classifyOtherPreventionArea, risk, impact]
+
+example : classifyOtherPreventionArea ⟨true, false, false, true, false, false⟩ = true := by decide
+example : classifyOtherPreventionArea ⟨false, true, true, true, true, true⟩ = false := by decide
+```
+
+</details>
+
+> 第十条　下列区域应当划入水土流失重点治理区：
+> （一）水土流失严重的荒山、荒沟、荒丘、荒滩；
+> （二）侵蚀沟道密集、森林植被严重退化、土地沙化严重的区域；
+> （三）崩塌、滑坡危险区和泥石流易发区；
+> （四）矿山开采等人为活动造成严重水土流失的区域；
+> （五）其他水土流失严重、对经济社会发展产生严重影响的区域。
+
+[第 10 条 · 第四、五项 · 查看 Lean 形式化](辽宁省水土保持条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四、五项。人为活动造成严重水土流失的区域和其他水土流失严重并对经济社会发展产生严重影响的区域应当划入重点治理区。 -/
+def classifyErosionControlAreaUnderLastTwoItems
+    (severeErosion humanCaused seriousDevelopmentImpact : Bool) : Bool :=
+  severeErosion && (humanCaused || seriousDevelopmentImpact)
+
+theorem humanCausedSevereErosionQualifies (seriousDevelopmentImpact : Bool) :
+    classifyErosionControlAreaUnderLastTwoItems true true seriousDevelopmentImpact = true := by
+  simp [classifyErosionControlAreaUnderLastTwoItems]
+
+example : classifyErosionControlAreaUnderLastTwoItems true false true = true := by decide
+example : classifyErosionControlAreaUnderLastTwoItems true false false = false := by decide
+```
+
+</details>
+
+### [辽宁省水文条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202c599ac32bf)
+
+索引公布日 2020-04-01，施行日 2020-04-01。
+
+> 第二十四条　禁止在水文监测环境保护范围内从事下列活动：
+> （一）种植高秆作物、堆放物料、修建建筑物、停靠船只；
+> （二）取土、挖砂、采石、淘金、爆破和倾倒废弃物；
+> （三）在监测断面取水、排污或者在过河设备、气象观测场、监测断面的上空架设线路；
+> （四）埋设管线、设置障碍物或者渔具、锚锭、锚链以及在水尺（桩）上拴系牲畜;
+> （五）网箱养殖、水生植物种植、烧荒、烧窑、熏肥;
+> （六）其他对水文监测有影响的活动。
+
+[第 24 条 · 第一项 · 查看 Lean 形式化](辽宁省水文条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项。在水文监测环境保护范围内，种植高秆作物、堆放物料、修建建筑物和停靠船只均属第一项所列禁止活动。 -/
+structure ProtectedAreaActivity where
+  insideProtectedArea : Prop
+  plantsTallCrops : Prop
+  stacksMaterials : Prop
+  constructsBuilding : Prop
+  berthsVessel : Prop
+
+def prohibitedUnderFirstItem (activity : ProtectedAreaActivity) : Prop :=
+  activity.insideProtectedArea ∧ (activity.plantsTallCrops ∨ activity.stacksMaterials ∨
+    activity.constructsBuilding ∨ activity.berthsVessel)
+
+theorem listedActivityProhibitedInProtectedArea (activity : ProtectedAreaActivity)
+    (inside : activity.insideProtectedArea) :
+    prohibitedUnderFirstItem activity ↔
+      activity.plantsTallCrops ∨ activity.stacksMaterials ∨
+        activity.constructsBuilding ∨ activity.berthsVessel :=
+  ⟨fun violation => violation.2, fun listed => ⟨inside, listed⟩⟩
+
+example : prohibitedUnderFirstItem ⟨True, False, False, False, True⟩ :=
+  ⟨trivial, Or.inr (Or.inr (Or.inr trivial))⟩
+example : ¬ prohibitedUnderFirstItem ⟨False, True, False, False, False⟩ :=
+  fun violation => violation.1
+```
+
+</details>
+
+> 第二十六条　在通航河道中或者桥上进行水文监测作业时，应当依法设置警示标志，过往船只、车辆应当减速通行或者避让。交通运输、海事、应急管理、公安部门应当予以协助。
+> 水文监测专用车辆、船只应当设置统一标志。
+
+[第 26 条 · 第一款过往船只、车辆的通行要求 · 查看 Lean 形式化](辽宁省水文条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款过往船只、车辆的通行要求。在通航河道中或者桥上进行水文监测作业时，过往船只、车辆应减速通行或者避让。 -/
+structure MonitoringTraffic where
+  monitoringInNavigableChannel : Prop
+  monitoringOnBridge : Prop
+  passingVessel : Prop
+  passingVehicle : Prop
+  passesAtReducedSpeed : Prop
+  givesWay : Prop
+
+def violatesMonitoringTrafficDuty (traffic : MonitoringTraffic) : Prop :=
+  (traffic.monitoringInNavigableChannel ∨ traffic.monitoringOnBridge) ∧
+  (traffic.passingVessel ∨ traffic.passingVehicle) ∧
+  ¬ (traffic.passesAtReducedSpeed ∨ traffic.givesWay)
+
+theorem passingTrafficMustSlowOrGiveWay (traffic : MonitoringTraffic)
+    (monitoring : traffic.monitoringInNavigableChannel ∨ traffic.monitoringOnBridge)
+    (passing : traffic.passingVessel ∨ traffic.passingVehicle) :
+    violatesMonitoringTrafficDuty traffic ↔
+      ¬ traffic.passesAtReducedSpeed ∧ ¬ traffic.givesWay :=
+  ⟨fun violation => ⟨fun slow => violation.2.2 (Or.inl slow),
+    fun yields => violation.2.2 (Or.inr yields)⟩,
+   fun missing => ⟨monitoring, passing, fun response => response.elim missing.1 missing.2⟩⟩
+
+example : violatesMonitoringTrafficDuty ⟨False, True, False, True, False, False⟩ :=
+  ⟨Or.inr trivial, Or.inr trivial, fun response => response.elim id id⟩
+example : ¬ violatesMonitoringTrafficDuty ⟨True, False, True, False, False, True⟩ :=
+  fun violation => violation.2.2 (Or.inr trivial)
+```
+
+</details>
+
+### [辽宁省水污染防治条例](https://flk.npc.gov.cn/detail?id=ff80818180e0a61301811401fbbc0e21)
+
+索引公布日 2022-04-21，施行日 2022-04-21。
+
+> 第三十条　市、县人民政府根据水环境保护的实际需要，可以在因畜禽养殖造成或者可能造成严重污染的河流两侧划定一定区域禁养、限养畜禽。
+
+[第 30 条 · 仅核对市县人民政府划定区域的授权条件，两岸范围、污染因果和实际需要另核 · 查看 Lean 形式化](辽宁省水污染防治条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对市县人民政府划定区域的授权条件，两岸范围、污染因果和实际需要另核。市、县政府在有水环境保护实际需要时，可对畜禽养殖已造成或可能造成严重污染的河流两侧划区禁养、限养。 -/
+def zoningOption (cityOrCounty need riverSides presentRisk potentialRisk : Bool) : Bool :=
+  cityOrCounty && need && riverSides && (presentRisk || potentialRisk)
+
+theorem zone_conditions (a b c d e : Bool) :
+    zoningOption a b c d e = true → b = true ∧ (d = true ∨ e = true) := by
+  simp only [zoningOption, Bool.and_eq_true, Bool.or_eq_true]
+  exact fun h => ⟨h.1.1.2, h.2⟩
+
+example : zoningOption true true true false true = true := rfl
+example : zoningOption true false true true true = false := rfl
+example : zoningOption true true true false false = false := rfl
+```
+
+</details>
+
+### [辽宁省河道管理条例](https://flk.npc.gov.cn/detail?id=ff8081819951e0520199521ba0a40156)
+
+索引公布日 2025-07-30，施行日 2025-10-01。
+
+> 第十条　堤防护堤地范围由水行政主管部门按照国家堤防工程管理设计有关标准和规定划定，报本级人民政府批准，并向社会公告。已划定堤防护堤地范围的除外。
+
+[第 10 条 · 仅核对护堤地划定流程，标准适用和既有区划事实另核 · 查看 Lean 形式化](辽宁省河道管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对护堤地划定流程，标准适用和既有区划事实另核。已划定的除外。其余由水行政主管部门依标准划定，报本级政府批准，并向社会公告。 -/
+inductive Delimitation where
+  | excluded | incomplete | complete
+  deriving DecidableEq
+
+def reviewDelimitation (existing competentOffice standards localApproval published : Bool) : Delimitation :=
+  if existing then .excluded
+  else if competentOffice && standards && localApproval && published then .complete
+  else .incomplete
+
+theorem existingIsExcluded (a b c d : Bool) : reviewDelimitation true a b c d = .excluded := rfl
+example : reviewDelimitation false true true true true = .complete := rfl
+example : reviewDelimitation false true true false true = .incomplete := rfl
+example : reviewDelimitation false true true true false = .incomplete := rfl
+```
+
+</details>
+
+### [辽宁省河长湖长制条例](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f8359ac1e3029)
+
+索引公布日 2019-07-31，施行日 2019-10-01。
+
+> 第四条　省、市、县（含县级市、区，下同）、乡（含镇，下同）人民政府以及街道办事处是河长湖长制工作的责任主体。
+> 发展改革、住房城乡建设、农业农村、自然资源、交通运输、公安、财政、生态环境、水利、林业和草原等部门，按照各自职责做好河长湖长制相关工作。
+
+[第 4 条 · 仅区分政府和街道的责任主体身份与有关部门的分工，机关身份另核 · 查看 Lean 形式化](辽宁省河长湖长制条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅区分政府和街道的责任主体身份与有关部门的分工，机关身份另核。省市县乡政府以及街道办事处是责任主体，列明部门按照各自职责办理相关工作。 -/
+inductive Body where
+  | governmentAtListedLevel | subdistrict | relatedDepartment | other
+inductive Task where
+  | principal | departmental | unspecified
+  deriving DecidableEq
+
+def riverTask (actor : Body) (withinRemit : Bool) : Task :=
+  match actor with
+  | .governmentAtListedLevel | .subdistrict => .principal
+  | .relatedDepartment => if withinRemit then .departmental else .unspecified
+  | .other => .unspecified
+
+theorem departmentNeedsRemit (r : Bool) : riverTask .relatedDepartment r = .departmental ↔ r = true := by
+  cases r <;> decide
+example : riverTask .subdistrict false = .principal := rfl
+example : riverTask .relatedDepartment false = .unspecified := rfl
+example : riverTask .relatedDepartment true = .departmental := rfl
+```
+
+</details>
+
+### [辽宁省法律援助条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817a9a35842)
+
+索引公布日 2016-12-07。
+
+> 第二十八条　法律服务机构、法律援助人员承办法律援助事项情况和办案质量，应当作为对其业绩评估、表彰、奖励的重要依据。无正当理由拒绝承办法律援助事项的，不得给予与法律服务相关的表彰、奖励。
+> 5.  权利和义务
+
+[第 28 条 · 仅核对第二句中与法律服务相关的表彰奖励限制，正当理由由外部核实 · 查看 Lean 形式化](辽宁省法律援助条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对第二句中与法律服务相关的表彰奖励限制，正当理由由外部核实。无正当理由拒绝承办法律援助事项的，不得给予与法律服务相关的表彰、奖励。 -/
+def recognitionBar (refusedAid justified relatedToService : Bool) : Bool :=
+  refusedAid && !justified && relatedToService
+
+theorem justificationException (a b : Bool) : recognitionBar a true b = false := by
+  simp [recognitionBar]
+example : recognitionBar true false true = true := rfl
+example : recognitionBar true false false = false := rfl
+example : recognitionBar false false true = false := rfl
+```
+
+</details>
+
+### [辽宁省法治宣传教育条例](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172930c5de80d00)
+
+索引公布日 2020-05-13，施行日 2020-07-01。
+
+> 第三条　法治宣传教育应当以习近平新时代中国特色社会主义思想为指导，坚持党的领导，贯彻新发展理念，践行社会主义核心价值观，坚持依法治国、依法执政、依法行政共同推进，坚持法治国家、法治政府、法治社会一体建设，健全完善党委领导、人大监督、政府实施、部门各负其责、全社会共同参与的法治宣传教育工作体制机制，促进法治宣传教育与道德教育、法治实践相结合，落实普法责任与加强部门协作相结合，围绕中心、服务大局，分类指导、突出重点，创新形式、注重实效。
+
+[第 3 条 · 仅核对法治宣传教育工作体制中明确列举的责任分工 · 查看 Lean 形式化](辽宁省法治宣传教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对法治宣传教育工作体制中明确列举的责任分工。同时核对党委领导、人大监督、政府实施、部门各负其责和全社会共同参与五项。 -/
+def educationSystem (partyLeadership congressOversight governmentDelivery departmentalRoles socialParticipation : Bool) : Bool :=
+  partyLeadership && congressOversight && governmentDelivery && departmentalRoles && socialParticipation
+
+theorem oversightNecessary (a b c : Bool) : educationSystem a false true b c = false := by
+  simp [educationSystem]
+example : educationSystem true true true true true = true := rfl
+example : educationSystem true true true false true = false := rfl
+example : educationSystem true true true true false = false := rfl
+```
+
+</details>
+
+### [辽宁省流动人口管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285d80e41cb9)
+
+国家库快照版本 4028abcc612777930161285d80e41cb9。
+
+> 第十九条　本条例没有规定处罚的行为，法律法规已有处罚规定的，由有处罚权的部门依法处罚。
+
+[第 19 条 · 仅核对处罚转引与权限，外部规定内容和有效性另核 · 查看 Lean 形式化](辽宁省流动人口管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对处罚转引与权限，外部规定内容和有效性另核。本条例没有规定处罚且法律法规已有处罚规定时，由有处罚权的部门依法处罚。 -/
+def referralChecked (localPenalty externalPenalty competent : Bool) : Bool :=
+  !localPenalty && externalPenalty && competent
+
+theorem sourceDoesNotGrantCompetence (x : Bool) : referralChecked x true false = false := by
+  simp [referralChecked]
+example : referralChecked false true true = true := rfl
+example : referralChecked true true true = false := rfl
+example : referralChecked false false true = false := rfl
+```
+
+</details>
+
+### [辽宁省测绘地理信息条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401759720a06a60a1)
+
+索引公布日 2020-09-27，施行日 2020-12-01。
+
+> 第四条　省、市、县人民政府自然资源主管部门（以下统称自然资源主管部门），负责本行政区域内测绘地理信息工作的统一监督管理。
+> 发展改革、财政、民政、生态环境、住房城乡建设、交通运输、水利、保密等有关部门，按照各自职责，负责本部门有关的测绘地理信息工作。
+
+[第 4 条 · 自然资源主管部门统一监督管理 · 查看 Lean 形式化](辽宁省测绘地理信息条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自然资源主管部门统一监督管理。省、市、县人民政府自然资源主管部门负责本行政区域内的统一监督管理 -/
+inductive LocalLevel where
+  | province | city | county
+
+def unifiedOversight (_level : LocalLevel) (naturalResources inJurisdiction : Bool) :
+    Bool := naturalResources && inJurisdiction
+
+theorem outsideJurisdictionExcludesUnifiedOversight (level : LocalLevel)
+    (naturalResources : Bool) : unifiedOversight level naturalResources false = false := by
+  simp [unifiedOversight]
+
+example : unifiedOversight .city true true = true := rfl
+example : unifiedOversight .county false true = false := rfl
+```
+
+</details>
+
+> 第十三条　市、县自然资源主管部门在本行政区域内负责组织实施以下基础测绘项目：
+> （一）加密全省统一的大地控制网和高程控制网及其复测，建立、复测经批准的相对独立的平面坐标系统；
+> （二）组织实施基础航空摄影，统筹获取和分发基础地理信息的遥感影像资料；
+> （三）测制和更新1:2000至1:500国家基本比例尺地图、影像图和数字化产品；
+> （四）建立、维护和更新基础地理信息数据库和系统；
+> （五）组织编制公益性地图；
+> （六）省、市人民政府确定的其他基础测绘项目。
+
+[第 13 条 · 第五项公益性地图编制 · 查看 Lean 形式化](辽宁省测绘地理信息条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第五项公益性地图编制。市、县自然资源主管部门在本行政区域内负责组织编制公益性地图 -/
+def publicInterestMapDuty (level : LocalLevel)
+    (naturalResources inJurisdiction publicInterestMap : Bool) : Bool :=
+  match level with
+  | .province => false
+  | .city | .county => naturalResources && inJurisdiction && publicInterestMap
+
+theorem provinceOutsideArticleThirteen (naturalResources inJurisdiction publicInterestMap : Bool) :
+    publicInterestMapDuty .province naturalResources inJurisdiction publicInterestMap = false := rfl
+
+example : publicInterestMapDuty .city true true true = true := rfl
+example : publicInterestMapDuty .county true false true = false := rfl
+```
+
+</details>
+
+### [辽宁省海洋渔业船舶安全条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a094cc4510099d)
+
+索引公布日 2026-07-29，施行日 2026-10-01。
+
+> 第二十条　渔港所有者或者经营者应当履行下列安全职责：
+> （一）遵守渔港管理章程，制定渔港安全管理规章制度，加强渔港安全管理和安全教育培训，完善渔港安全生产条件，建立健全渔港安全生产责任制，制定应急预案并组织应急演练；
+> （二）合理规划停泊、卸货、供油、明火作业等区域，落实防火防爆措施；
+> （三）按照有关规定配备监控、救生等设施设备并保持完好状态；
+> （四）疏浚渔港港池，及时消除各类安全隐患，保障港口设施正常运行、渔港通航安全；
+> （五）接受船舶进港避风、防风暴潮等紧急避险；
+> （六）协助开展渔港内船舶安全检查，发现违法行为及时向渔业执法机构报告；
+> （七）法律、法规规定的其他职责。
+> 渔港所在地的县渔业渔政主管部门应当组织制定渔港管理章程，经本级人民政府批准后，向社会公布。渔港管理章程应当包括渔港地理位置、通航条件、渔船进出港规则、经营服务要求以及安全生产与生态环境保护等事项。
+> 渔港所有者或者经营者和渔业渔政主管部门应当加强渔港智慧化建设，实现渔港实时监控、船舶进出港自动识别、违法违规船舶进出港自动报警、与全省渔业船舶管理信息系统数据共享。鼓励有条件的渔港采取封闭管理方式。
+
+[第 20 条 · 渔港管理章程的制定与公布 · 查看 Lean 形式化](辽宁省海洋渔业船舶安全条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渔港管理章程的制定与公布。渔港所在地县渔业渔政主管部门组织制定章程，经本级人民政府批准后向社会公布。 -/
+def charterReadyForPublication (organizedByLocalCountyDepartment approvedBySameLevelGovernment : Bool) :
+    Bool :=
+  organizedByLocalCountyDepartment && approvedBySameLevelGovernment
+
+theorem charterPublicationRequiresApproval (organized : Bool) :
+    charterReadyForPublication organized false = false := by
+  cases organized <;> rfl
+
+example : charterReadyForPublication true true = true := rfl
+example : charterReadyForPublication false true = false := rfl
+```
+
+</details>
+
+> 第二十四条　违反本条例第七条规定，渔业船舶检验机构违规实施检验的，责令改正，并对直接负责的主管人员和其他直接责任人员，依法给予处分；已签发的渔业船舶检验证书无效。
+
+[第 24 条 · 违规检验的行政处理 · 查看 Lean 形式化](辽宁省海洋渔业船舶安全条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违规检验的行政处理。渔业船舶检验机构违反第七条实施检验时责令改正，已经签发的证书无效。 -/
+def inspectionAdministrativeEffect (violatedArticleSeven certificateIssued : Bool) : Bool × Bool :=
+  (violatedArticleSeven, violatedArticleSeven && certificateIssued)
+
+theorem correctionDoesNotRequireIssuedCertificate :
+    inspectionAdministrativeEffect true false = (true, false) := rfl
+
+example : inspectionAdministrativeEffect true true = (true, true) := rfl
+example : inspectionAdministrativeEffect false true = (false, false) := rfl
+```
+
+</details>
+
+### [辽宁省消费者权益保护条例](https://flk.npc.gov.cn/detail?id=ff80818180e0a44101811403ef750ecf)
+
+索引公布日 2022-04-21，施行日 2022-04-21。
+
+> 第四条　省、市、县（含县级市、区，下同）人民政府应当加强对消费者权益保护工作的领导，组织、协调和督促本行政区域内有关行政管理部门，依法履行保护消费者合法权益的职责。
+> 市场监督管理部门和药品监督管理、公安、发展改革、检验检疫、文化和旅游、通信管理、住房城乡建设、农业农村、新闻出版、广播电视、工业和信息化、交通运输、教育、体育、金融等其他有关行政部门应当依照法律、法规的规定，在各自的职责范围内做好消费者权益保护工作。
+
+[第 4 条 · 部门保护职责 · 查看 Lean 形式化](辽宁省消费者权益保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 部门保护职责。有关行政部门在各自职责范围内依法做好消费者权益保护工作。 -/
+def consumerProtectionDuty (relevantDepartment withinRemit : Bool) : Bool :=
+  relevantDepartment && withinRemit
+
+theorem departmentDutyLimitedToRemit (relevantDepartment : Bool) :
+    consumerProtectionDuty relevantDepartment false = false := by
+  cases relevantDepartment <;> rfl
+
+example : consumerProtectionDuty true true = true := rfl
+example : consumerProtectionDuty false true = false := rfl
+```
+
+</details>
+
+> 第五十三条　经营者违反本条例规定，有下列行为之一的，其他有关法律、法规对处罚机关和处罚方式有规定的，依照法律、法规的规定执行；法律、法规未作规定的，由市场监督管理部门责令限期改正，可以根据情节单处或者并处警告、没收违法所得、按照下列规定予以罚款；情节严重的，责令停业整顿：
+> （一）未按照规定标明真实名称和标记的，处一万元罚款；
+> （二）未按照规定保存进货时的原始发票、单据等能够证明进货来源的文件资料的，处二万元罚款；
+> （三）强迫消费者购买商品或者接受服务的，处以违法所得五倍罚款；
+> （四）设定最低消费，收取或者变相收取餐位费、消毒餐具费、开瓶费等不符合规定费用的，处五千元罚款。
+
+[第 53 条 · 本条罚款标准 · 查看 Lean 形式化](辽宁省消费者权益保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本条罚款标准。其他有关法律、法规已有规定时依其规定。否则，适用本条且决定罚款的，强迫消费对应违法所得五倍罚款。 -/
+inductive Conduct53 where
+  | missingName | missingPurchaseRecords | forcedPurchase | prohibitedCharges
+
+def ordinanceFineAmount (otherLawApplies : Bool) (conduct : Conduct53)
+    (unlawfulGain : Nat) : Option Nat :=
+  if otherLawApplies then none
+  else
+    match conduct with
+    | .missingName => some 10000
+    | .missingPurchaseRecords => some 20000
+    | .forcedPurchase => some (5 * unlawfulGain)
+    | .prohibitedCharges => some 5000
+
+theorem forcedPurchaseFine (unlawfulGain : Nat) :
+    ordinanceFineAmount false .forcedPurchase unlawfulGain = some (5 * unlawfulGain) := rfl
+
+example : ordinanceFineAmount false .forcedPurchase 140 = some 700 := rfl
+example : ordinanceFineAmount true .forcedPurchase 140 = none := rfl
+```
+
+</details>
+
+### [辽宁省消防条例](https://flk.npc.gov.cn/detail?id=ff8081818225814401825da9490e2d96)
+
+索引公布日 2022-07-27，施行日 2022-11-09。
+
+> 第九条　消防救援机构应当依法履行下列消防安全职责：
+> （一）开展公众聚集场所投入使用、营业前的消防安全检查；
+> （二）实施消防监督检查，查处消防安全违法行为；
+> （三）组织消防安全培训，指导消防救援队伍建设；
+> （四）对消防技术服务机构、消防产品进行监督管理；
+> （五）组织灭火救援和依照国家规定参加其他应急救援工作；
+> （六）调查火灾事故，统计火灾损失；
+> （七）法律、法规规定的其他工作职责。
+
+[第 9 条 · 第三项和第六项 · 查看 Lean 形式化](辽宁省消防条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三项和第六项。本条将组织培训、指导队伍建设、调查火灾事故与统计损失列为消防救援机构职责。 -/
+def fulfillsInvestigationAndStatistics (investigated countedLosses : Bool) : Bool :=
+  investigated && countedLosses
+
+theorem investigationDutyRequiresLossStatistics (investigated : Bool) :
+    fulfillsInvestigationAndStatistics investigated false = false := by
+  simp [fulfillsInvestigationAndStatistics]
+
+example : fulfillsInvestigationAndStatistics true true = true := by decide
+example : fulfillsInvestigationAndStatistics true false = false := by decide
+```
+
+</details>
+
+> 第十一条　公安机关应当依法履行下列消防安全职责：
+> （一）查处职权范围内的消防安全违法行为；
+> （二）协助维护消防救援现场秩序，协助保护火灾事故现场；
+> （三）参与火灾事故调查处理工作；
+> （四）法律、法规规定的其他工作职责。
+> 公安派出所按照国务院公安部门消防监督检查的有关规定，负责日常消防监督检查，开展消防宣传教育。
+
+[第 11 条 · 第一款第一项 · 查看 Lean 形式化](辽宁省消防条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款第一项。公安机关依法查处职权范围内的消防安全违法行为。 -/
+def publicSecurityEnforcementDuty (fireSafetyViolation withinAuthority : Bool) : Bool :=
+  fireSafetyViolation && withinAuthority
+
+theorem publicSecurityEnforcementRequiresAuthority
+    (fireSafetyViolation withinAuthority : Bool)
+    (duty : publicSecurityEnforcementDuty fireSafetyViolation withinAuthority = true) :
+    withinAuthority = true := by
+  cases withinAuthority <;> simp_all [publicSecurityEnforcementDuty]
+
+example : publicSecurityEnforcementDuty true true = true := by decide
+example : publicSecurityEnforcementDuty true false = false := by decide
+```
+
+</details>
+
+### [辽宁省涉案物品估价管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128690f0f27b4)
+
+国家库快照版本 4028abcc61277793016128690f0f27b4。
+
+> 第十条　估价机构受理委托后，应当指定3名以上估价人员组成估价小组，根据涉案物品的类别，可以聘请有关专业人员参与估价。
+
+[第 10 条 · 估价委托受理后的人员指定 · 查看 Lean 形式化](辽宁省涉案物品估价管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 估价委托受理后的人员指定。受理后应指定至少三名估价人员，另可按物品类别聘请有关专业人员 -/
+def meetsGroupMinimum (designatedAppraisers : Nat) : Prop :=
+  3 ≤ designatedAppraisers
+
+theorem twoAppraisersInsufficient {designatedAppraisers : Nat}
+    (few : designatedAppraisers ≤ 2) : ¬ meetsGroupMinimum designatedAppraisers := by
+  unfold meetsGroupMinimum
+  omega
+
+example : meetsGroupMinimum 3 := by
+  unfold meetsGroupMinimum
+  decide
+example : ¬ meetsGroupMinimum 2 := by
+  unfold meetsGroupMinimum
+  decide
+```
+
+</details>
+
+> 第十三条　估价机构对涉案物品必须根据作案时和罚没物收缴时以及纠纷物委托估价时的当地同类物价格、质量状况和新旧程度，按质估价。
+
+[第 13 条 · 同类物当地价格的取时 · 查看 Lean 形式化](辽宁省涉案物品估价管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 同类物当地价格的取时。案发物品取作案时，罚没物取收缴时，纠纷物取委托估价时 -/
+inductive ItemContext where
+  | offense
+  | confiscation
+  | dispute
+
+inductive PriceReferenceTime where
+  | offense
+  | collection
+  | appraisalCommission
+  deriving DecidableEq
+
+def priceReferenceTime : ItemContext → PriceReferenceTime
+  | .offense => .offense
+  | .confiscation => .collection
+  | .dispute => .appraisalCommission
+
+theorem collectionTimeExactlyForConfiscated (context : ItemContext) :
+    priceReferenceTime context = .collection ↔ context = .confiscation := by
+  cases context <;> simp [priceReferenceTime]
+
+example : priceReferenceTime .dispute = .appraisalCommission := rfl
+example : priceReferenceTime .offense ≠ .collection := by
+  decide
+```
+
+</details>
+
+### [辽宁省清真食品生产经营管理条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807ee7e49d2)
+
+索引公布日 2012-09-27。
+
+> 第十九条　民族事务行政主管部门和其他有关行政部门在调查涉嫌违法行为时可以采取下列措施，有关单位和个人应当予以配合：
+> （一）进入生产经营场所实施现场检查，录制视听资料；
+> （二）对生产经营的食品进行检验、检测；
+> （三）询问相关当事人和证人；
+> （四）查阅、复制与生产经营清真食品有关的进货凭证、出货台账、合同、账册、票证和单据等相关资料；
+> （五）检查与清真食品生产经营有关的运输车辆和其他设备、工具；
+> （六）查封、扣押违法生产经营的食品，以及用于违法生产经营的运输车辆和其他设备、工具；
+> （七）查封违法从事生产经营活动的场所。
+
+[第 19 条 · 第四项查阅、复制业务资料 · 查看 Lean 形式化](辽宁省清真食品生产经营管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四项查阅、复制业务资料。民族事务行政主管部门调查涉嫌违法行为时可查阅、复制与清真食品生产经营有关的凭证等资料 -/
+def recordsReviewAllowed (investigatesSuspectedViolation relevantBusinessRecords : Bool) : Bool :=
+  investigatesSuspectedViolation && relevantBusinessRecords
+
+theorem relevantRecordsDuringSuspectedViolationInvestigation :
+    recordsReviewAllowed true true = true := by decide
+
+example : recordsReviewAllowed true false = false := by decide
+example : recordsReviewAllowed false true = false := by decide
+```
+
+</details>
+
+> 第二十四条　违反本条例，以非清真食品冒充清真食品销售，或者生产经营伪劣清真食品的，由工商、质监、食品药品监管、公安等部门按照国家有关生产、销售伪劣商品的规定处理。
+
+[第 24 条 · 两类违法行为的处理依据 · 查看 Lean 形式化](辽宁省清真食品生产经营管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两类违法行为的处理依据。非清真食品冒充清真食品销售，或者生产经营伪劣清真食品的，适用国家有关生产、销售伪劣商品的规定 -/
+def counterfeitGoodsRulesApply (sellsAsHalal producesOrMarketsCounterfeitHalal : Bool) : Bool :=
+  sellsAsHalal || producesOrMarketsCounterfeitHalal
+
+theorem eitherConductTriggersCounterfeitGoodsRules (a b : Bool) :
+    counterfeitGoodsRulesApply a b = true ↔ a = true ∨ b = true := by
+  cases a <;> cases b <;> decide
+
+example : counterfeitGoodsRulesApply true false = true := by decide
+example : counterfeitGoodsRulesApply false true = true := by decide
+example : counterfeitGoodsRulesApply false false = false := by decide
+```
+
+</details>
+
+### [辽宁省渔业船舶监督检验条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859368a1898)
+
+国家库快照版本 4028abcc6127779301612859368a1898。
+
+> 第五条　省、市、县（含县级市、区，下同）渔业行政主管部门主管本行政区域内的渔业船舶监督检验工作；其所属的渔业船舶检验机构是渔业船舶监督检验工作的执行机构。
+> 公安边防、工商行政管理和渔业行政主管部门所属的渔政、渔港监督机构，应根据有关法律法规的规定，依照各自的职责予以协助。
+
+[第 5 条 · 渔业船舶监督检验的主管和执行分工 · 查看 Lean 形式化](辽宁省渔业船舶监督检验条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渔业船舶监督检验的主管和执行分工。在本行政区域内，省、市、县渔业行政主管部门主管监督检验，所属渔业船舶检验机构执行监督检验 -/
+inductive FisheryOversightActor where
+  | fisheryAuthority
+  | subordinateInspectionAgency
+
+inductive FisheryOversightRole where
+  | supervision
+  | execution
+  deriving DecidableEq
+
+def fisheryOversightRole (actor : FisheryOversightActor) (inTerritory : Bool) :
+    Option FisheryOversightRole :=
+  match inTerritory, actor with
+  | true, .fisheryAuthority => some .supervision
+  | true, .subordinateInspectionAgency => some .execution
+  | false, _ => none
+
+theorem subordinateAgencyExecutesWithinTerritory :
+    fisheryOversightRole .subordinateInspectionAgency true = some .execution := by
+  rfl
+
+example : fisheryOversightRole .fisheryAuthority true = some .supervision := by decide
+example : fisheryOversightRole .subordinateInspectionAgency false = none := by decide
+```
+
+</details>
+
+> 第十五条　渔业船舶及船用产品检验收费，按照国家计委、财政部批准的《渔业船舶及船用产品检验计费标准》执行。
+
+[第 15 条 · 渔业船舶及船用产品检验收费执行依据 · 查看 Lean 形式化](辽宁省渔业船舶监督检验条例.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渔业船舶及船用产品检验收费执行依据。对渔业船舶或者船用产品的检验收费，执行国家计委和财政部批准的计费标准 -/
+inductive FisheryFeeObject where
+  | fishingVessel
+  | marineProduct
+  | other
+
+def usesApprovedInspectionFeeSchedule (object : FisheryFeeObject)
+    (isInspectionCharge : Bool) : Bool :=
+  match object with
+  | .fishingVessel | .marineProduct => isInspectionCharge
+  | .other => false
+
+theorem marineProductInspectionFeeUsesApprovedSchedule :
+    usesApprovedInspectionFeeSchedule .marineProduct true = true := by
+  rfl
+
+example : usesApprovedInspectionFeeSchedule .fishingVessel true = true := by decide
+example : usesApprovedInspectionFeeSchedule .fishingVessel false = false := by decide
+```
+
+</details>
+
+### [辽宁省渔港管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285da7551ce1)
+
+国家库快照版本 4028abcc612777930161285da7551ce1。
+
+> 第三条　县（含县级市、区，下同）以上人民政府的渔业行政主管部门是管理本行政区域内渔港的主管机关，其渔港监督机构依照国家法律、法规和本条例的规定，对渔港实施监督管理和港务管理。
+
+[第 3 条 · 渔港主管机关 · 查看 Lean 形式化](辽宁省渔港管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 渔港主管机关。本行政区域内县级以上人民政府渔业行政主管部门为渔港主管机关 -/
+def hasFishingPortJurisdiction
+    (countyLevelOrHigher fisheryDepartment withinAdministrativeArea : Bool) : Bool :=
+  countyLevelOrHigher && fisheryDepartment && withinAdministrativeArea
+
+theorem countyFisheryDepartmentHasLocalJurisdiction :
+    hasFishingPortJurisdiction true true true = true := by decide
+
+example : hasFishingPortJurisdiction true true false = false := by decide
+example : hasFishingPortJurisdiction true true true = true := by decide
+```
+
+</details>
+
+> 第十二条　外国籍船舶及香港特别行政区和澳门、台湾等地区的船舶进出渔港，除进行联检外，还必须接受当地渔港监督机构的管理，并缴纳规定费用。
+
+[第 12 条 · 特定船舶进出渔港 · 查看 Lean 形式化](辽宁省渔港管理条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 特定船舶进出渔港。条文所列船舶进出渔港时须联检、接受当地渔港监督机构管理并缴纳规定费用 -/
+def portCallMeetsArticle12
+    (isListedVessel entersOrLeaves jointInspection acceptsLocalManagement paysFees : Bool) : Bool :=
+  !(isListedVessel && entersOrLeaves) ||
+    (jointInspection && acceptsLocalManagement && paysFees)
+
+theorem jointInspectionDoesNotSuffice :
+    portCallMeetsArticle12 true true true false true = false ∧
+    portCallMeetsArticle12 true true true true false = false := by decide
+
+example : portCallMeetsArticle12 true true true true true = true := by decide
+example : portCallMeetsArticle12 true true false true true = false := by decide
+```
+
+</details>
+
+### [辽宁省渔船管理条例](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a8fd823700921)
+
+索引公布日 2010-07-30，施行日 1996-09-28。
+
+> 第五条　新造、更新改造、购置、进口海洋捕捞渔船，必须按照国家的规定报省渔业行政主管部门审批、或者经省渔业行政主管部门审核同意后报国家渔业行政主管部门审批。\
+
+[第 5 条 · 海洋捕捞渔船新造、更新改造、购置和进口的审批路径 · 查看 Lean 形式化](辽宁省渔船管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 海洋捕捞渔船新造、更新改造、购置和进口的审批路径。按国家规定选择省级审批，或经省级审核同意后报国家审批。 -/
+inductive Art5ApprovalRoute where
+  | provincial
+  | national
+
+def art5ApprovalComplete (route : Art5ApprovalRoute)
+    (provincialApproval provincialReview nationalApproval : Bool) : Bool :=
+  match route with
+  | .provincial => provincialApproval
+  | .national => provincialReview && nationalApproval
+
+theorem nationalApprovalNeedsProvincialReview (provincialApproval review : Bool) :
+    art5ApprovalComplete .national provincialApproval review true = review := by
+  cases review <;> rfl
+
+example : art5ApprovalComplete .national false true true = true := rfl
+example : art5ApprovalComplete .national true false true = false := rfl
+example : art5ApprovalComplete .provincial true false false = true := rfl
+```
+
+</details>
+
+> 第十九条　报废、灭失渔船的有关证件无法递交，应登报声明作废。超过六个月不办理注销手续的，其渔船主机功率指标和各种证件视为自行放弃。\
+
+[第 19 条 · 报废、灭失渔船逾期未办理注销的后果 · 查看 Lean 形式化](辽宁省渔船管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报废、灭失渔船逾期未办理注销的后果。报废或灭失渔船超过六个月未办理注销时，主机功率指标和各种证件视为自行放弃。 -/
+def art19DeemedAbandonment (scrappedOrLost cancellationCompleted : Bool)
+    (elapsedWholeMonths : Nat) : Bool :=
+  scrappedOrLost && !cancellationCompleted && decide (6 < elapsedWholeMonths)
+
+theorem noDeemedAbandonmentAtSixMonths (scrappedOrLost cancelled : Bool) :
+    art19DeemedAbandonment scrappedOrLost cancelled 6 = false := by
+  cases scrappedOrLost <;> cases cancelled <;> rfl
+
+example : art19DeemedAbandonment true false 7 = true := rfl
+example : art19DeemedAbandonment true false 6 = false := rfl
+example : art19DeemedAbandonment true true 7 = false := rfl
+```
+
+</details>
+
+### [辽宁省湿地保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b34c8d8f3022e)
+
+索引公布日 2025-11-28，施行日 2026-02-01。
+
+> 第二十四条　省和泥炭沼泽湿地所在地市、县人民政府应当制定泥炭沼泽湿地保护专项规划，采取有效措施保护泥炭沼泽湿地。
+> 省林业草原主管部门应当会同有关部门，根据泥炭沼泽湿地资源调查情况，建立全省泥炭沼泽湿地资源数据库，掌握泥炭沼泽湿地的分布、面积、泥炭厚度、植被、生物量等数据信息，并按照有关规定向社会公布。
+> 禁止在泥炭沼泽湿地开采泥炭或者擅自开采地下水；禁止将泥炭沼泽湿地蓄水向外排放，因防灾减灾需要的除外。
+
+[第 24 条 · 泥炭沼泽湿地保护专项规划的制定主体 · 查看 Lean 形式化](辽宁省湿地保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 泥炭沼泽湿地保护专项规划的制定主体。省人民政府及泥炭沼泽湿地所在地的市、县人民政府应制定保护专项规划。 -/
+inductive PeatlandGovernment where
+  | province | city | county | township
+
+def mustPlanPeatlandProtection (government : PeatlandGovernment) (hasPeatland : Bool) : Bool :=
+  match government with
+  | .province => true
+  | .city | .county => hasPeatland
+  | .township => false
+
+theorem countyPlanningDutyIffLocal (hasPeatland : Bool) :
+    mustPlanPeatlandProtection .county hasPeatland = true ↔ hasPeatland = true := by
+  rfl
+
+example : mustPlanPeatlandProtection .county true = true := by decide
+example : mustPlanPeatlandProtection .city false = false := by decide
+```
+
+</details>
+
+> 第三十一条　省和沿海市、县人民政府应当组织有关部门全面保护自然岸线和沿海滩涂，严控陆源污染物直排入海，综合开展退围还滩、退养还滩、外来入侵物种防治、水鸟生态廊道建设，修复滨海湿地生物栖息地，恢复和提升滨海湿地生态系统结构和服务功能。
+
+[第 31 条 · 自然岸线和沿海滩涂保护的组织职责 · 查看 Lean 形式化](辽宁省湿地保护条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 自然岸线和沿海滩涂保护的组织职责。省人民政府及沿海市、县人民政府应组织有关部门开展本条规定的保护工作。 -/
+inductive ShorelineGovernment where
+  | province | city | county | township
+
+def mustOrganizeShorelineProtection (government : ShorelineGovernment) (coastal : Bool) : Bool :=
+  match government with
+  | .province => true
+  | .city | .county => coastal
+  | .township => false
+
+theorem cityOrganizationDutyIffCoastal (coastal : Bool) :
+    mustOrganizeShorelineProtection .city coastal = true ↔ coastal = true := by
+  rfl
+
+example : mustOrganizeShorelineProtection .county true = true := by decide
+example : mustOrganizeShorelineProtection .city false = false := by decide
+```
+
+</details>
+
+### [辽宁省煤矿安全生产监督管理条例](https://flk.npc.gov.cn/detail?id=ff80818180e0a5d0018113f41abe0dc7)
+
+索引公布日 2022-04-21，施行日 2022-04-21。
+
+> 第二十五条　省、市、县人民政府应当根据本行政区域内的煤矿安全生产状况和部门职责，依法依规制定煤矿安全生产监督管理部门安全生产权力和责任清单。
+
+[第 25 条 · 第二十五条 · 查看 Lean 形式化](辽宁省煤矿安全生产监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十五条。规定省、市、县人民政府依法依规制定监管部门权力和责任清单，并以辖区煤矿安全生产状况和部门职责为依据。 -/
+inductive GovernmentLevel where
+  | province | city | county | township
+  deriving DecidableEq
+
+def compliantPowerAndResponsibilityList (level : GovernmentLevel)
+    (prepared accordingToLaw basedOnLocalConditions basedOnDepartmentDuties : Bool) : Bool :=
+  (decide (level = .province) || decide (level = .city) || decide (level = .county)) &&
+  prepared && accordingToLaw && basedOnLocalConditions && basedOnDepartmentDuties
+
+theorem department_duties_required_for_list
+    (level : GovernmentLevel) (prepared accordingToLaw basedOnLocalConditions : Bool) :
+    compliantPowerAndResponsibilityList level prepared accordingToLaw basedOnLocalConditions false = false := by
+  simp [compliantPowerAndResponsibilityList]
+
+example : compliantPowerAndResponsibilityList .county true true true true = true := by decide
+example : compliantPowerAndResponsibilityList .city true true false true = false := by decide
+```
+
+</details>
+
+> 第二十六条　煤矿安全生产监督管理部门的安全生产监督检查人员在监督检查工作中，应当按照安全生产权力和责任清单尽到下列职责：
+> （一）按照法定条件和程序作出行政许可决定；
+> （二）按照年度安全生产监督检查计划进行监督检查；
+> （三）对受理的举报及时组织核查，依法处理，并为举报者保密；
+> （四）对监督检查中发现的问题责令整改，并在整改期满后进行验收；
+> （五）发现不属于本部门管辖权限的安全生产违法行为，按照规定及时移送有管辖权的部门。
+
+[第 26 条 · 第二十六条第五项 · 查看 Lean 形式化](辽宁省煤矿安全生产监督管理条例.lean#L33)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十六条第五项。监管检查人员发现不属于本部门管辖的违法行为时，按照规定及时移送有管辖权的部门。 -/
+def referralRequired (violationFound withinOwnJurisdiction : Bool) : Bool :=
+  violationFound && !withinOwnJurisdiction
+
+def compliantReferral (violationFound withinOwnJurisdiction timely
+    followsRules recipientHasJurisdiction : Bool) : Bool :=
+  !referralRequired violationFound withinOwnJurisdiction ||
+    (timely && followsRules && recipientHasJurisdiction)
+
+theorem referral_requires_competent_recipient (timely followsRules : Bool) :
+    compliantReferral true false timely followsRules false = false := by
+  simp [compliantReferral, referralRequired]
+
+example : compliantReferral true false true true true = true := by decide
+example : compliantReferral true false false true true = false := by decide
+example : compliantReferral true true false false false = true := by decide
+```
+
+</details>
+
+### [辽宁省爱国卫生管理条例](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288bce5c4269)
+
+国家库快照版本 4028abcc612777930161288bce5c4269。
+
+> 第二十一条　一切单位和个人对于违反本条例的行为，有权制止和举报。县以上爱卫会对单位和个人的举报应及时受理或者转交有关部门处理。
+
+[第 21 条 · 举报处理 · 查看 Lean 形式化](辽宁省爱国卫生管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 举报处理。县以上爱卫会应及时受理或转交有关部门 -/
+def reportHandling (timely : Bool) (accepted referred : Bool) : Prop :=
+  timely = true ∧ (accepted = true ∨ referred = true)
+
+theorem timelyReferralSatisfiesReportHandling (accepted : Bool) :
+    reportHandling true accepted true := by
+  exact ⟨rfl, Or.inr rfl⟩
+
+example : reportHandling true false true := by
+  unfold reportHandling
+  decide
+
+example : ¬ reportHandling false true true := by
+  unfold reportHandling
+  decide
+```
+
+</details>
+
+> 第二十四条　对违反本条例及其他有关法律、法规的行为，有关部门应当依法处理。有关部门未予依法处理的，县以上爱卫会有权督促该部门依法处理；对拒不依法处理的部门，县以上爱卫会可予通报批评，并建议上级行政机关对直接负责的主管人员给予行政处分。
+
+[第 24 条 · 督促与拒绝处理 · 查看 Lean 形式化](辽宁省爱国卫生管理条例.lean#L31)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 督促与拒绝处理。未依法处理触发督促权，拒不依法处理触发通报批评及处分建议路径 -/
+def mayUrgeLawfulHandling (lawfullyHandled : Bool) : Prop :=
+  lawfullyHandled = false
+
+def mayCriticizeAndRecommendDiscipline (refusesLawfulHandling : Bool) : Prop :=
+  refusesLawfulHandling = true
+
+theorem nonHandlingWithoutRefusalSupportsUrging
+    (lawfullyHandled refusesLawfulHandling : Bool)
+    (notHandled : lawfullyHandled = false) (notRefused : refusesLawfulHandling = false) :
+    mayUrgeLawfulHandling lawfullyHandled ∧
+      ¬ mayCriticizeAndRecommendDiscipline refusesLawfulHandling := by
+  constructor
+  · exact notHandled
+  · simp [mayCriticizeAndRecommendDiscipline, notRefused]
+
+example : mayCriticizeAndRecommendDiscipline true := by
+  unfold mayCriticizeAndRecommendDiscipline
+  decide
+
+example : ¬ mayCriticizeAndRecommendDiscipline false := by
+  unfold mayCriticizeAndRecommendDiscipline
+  decide
+```
+
+</details>
+
+### [辽宁省牛河梁遗址保护条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b341cc2086fa9)
+
+索引公布日 2025-11-28，施行日 2026-01-01。
+
+> 第四条　省、朝阳市和牛河梁遗址所在地县级人民政府文物行政部门负责牛河梁遗址保护的监督管理工作。
+> 发展改革、公安、财政、自然资源、生态环境、住房城乡建设、交通运输、水利、农业农村、林业草原、文化和旅游等部门，在各自职责范围内做好牛河梁遗址保护工作。
+
+[第 4 条 · 遗址保护职责 · 查看 Lean 形式化](辽宁省牛河梁遗址保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 遗址保护职责。省、朝阳市和遗址所在地县级政府的文物行政部门负责监督管理，其他参与部门在各自职责范围内做好保护。 -/
+inductive RelicsAdministration where
+  | provincial | chaoyangMunicipal | county
+  deriving DecidableEq
+
+def relicsSupervisionDuty (office : RelicsAdministration) (isSiteCounty : Bool) : Bool :=
+  match office with
+  | .provincial | .chaoyangMunicipal => true
+  | .county => isSiteCounty
+
+def otherProtectionDuty (participatingDepartment withinRemit : Bool) : Bool :=
+  participatingDepartment && withinRemit
+
+theorem otherProtectionDutyIff (participatingDepartment withinRemit : Bool) :
+    otherProtectionDuty participatingDepartment withinRemit = true ↔
+      participatingDepartment = true ∧ withinRemit = true := by
+  simp [otherProtectionDuty, Bool.and_eq_true]
+
+example : relicsSupervisionDuty .chaoyangMunicipal false = true := by decide
+example : relicsSupervisionDuty .county false = false := by decide
+example : otherProtectionDuty true true = true := by decide
+example : otherProtectionDuty true false = false := by decide
+```
+
+</details>
+
+> 第八条　牛河梁遗址保护范围内禁止下列行为：
+> （一）擅自新建、改建、扩建建筑物、构筑物；
+> （二）擅自进行爆破、钻探、挖掘等作业；
+> （三）刻划、涂污、损坏文物；
+> （四）损坏文物保护设施；
+> （五）挖砂、取土、采石、新建坟墓；
+> （六）倾倒或者存放易燃、易爆、剧毒、腐蚀性、放射性物品；
+> （七）放牧、焚烧、堆放垃圾；
+> （八）种植危害遗址安全的植物；
+> （九）在设有禁止拍摄标志的区域内拍摄；
+> （十）其他危害或者可能危害遗址安全的行为。
+> 因特殊情况需要在牛河梁遗址保护范围内进行文物保护工程以外的其他建设工程或者爆破、钻探、挖掘等作业的，应当经国务院文物行政部门同意后，报省人民政府批准，并采取相应措施，确保文物安全。
+
+[第 8 条 · 保护范围内特殊情形下的建设工程 · 查看 Lean 形式化](辽宁省牛河梁遗址保护条例.lean#L39)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 保护范围内特殊情形下的建设工程。仅抽取第二款对特殊情形下文物保护工程以外的其他建设工程规定的同意、批准和保护条件。 -/
+def specialConstructionProcedureRequired (inProtectionArea otherConstruction specialNeed : Bool) : Bool :=
+  inProtectionArea && otherConstruction && specialNeed
+
+def specialConstructionProcedureMet (consentBeforeSubmission approval safetyMeasures : Bool) : Bool :=
+  consentBeforeSubmission && approval && safetyMeasures
+
+theorem constructionProcedureIff (consentBeforeSubmission approval safetyMeasures : Bool) :
+    specialConstructionProcedureMet consentBeforeSubmission approval safetyMeasures = true ↔
+      consentBeforeSubmission = true ∧ approval = true ∧ safetyMeasures = true := by
+  simp [specialConstructionProcedureMet, Bool.and_eq_true, and_assoc]
+
+example : specialConstructionProcedureRequired true true true = true := by decide
+example : specialConstructionProcedureRequired true false true = false := by decide
+example : specialConstructionProcedureMet true true true = true := by decide
+example : specialConstructionProcedureMet false true true = false := by decide
+```
+
+</details>
+
+### [辽宁省物业管理条例](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197969848642f65)
+
+索引公布日 2025-05-29，施行日 2025-05-29。
+
+> 第三十条　不具备成立业主大会条件的物业管理区域，或者具备成立条件而未成立，且经街道办事处或者乡镇人民政府指导后仍不能成立的物业管理区域，可以由街道办事处或者乡镇人民政府指导物业管理区域所在的居（村）民委员会临时代行业主委员会职责。
+
+[第 30 条 · 居（村）民委员会临时代行业主委员会职责 · 查看 Lean 形式化](辽宁省物业管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 居（村）民委员会临时代行业主委员会职责。欠缺成立条件，或者具备条件但未成立且经指导仍不能成立的，可以指导临时代行。 -/
+def mayGuideTemporarySubstitution (eligible alreadyEstablished stillUnableAfterGuidance : Bool) : Bool :=
+  !eligible || (eligible && !alreadyEstablished && stillUnableAfterGuidance)
+
+theorem mayGuideTemporarySubstitution_iff (eligible established unable : Bool) :
+    mayGuideTemporarySubstitution eligible established unable = true ↔
+      eligible = false ∨ (eligible = true ∧ established = false ∧ unable = true) := by
+  cases eligible <;> cases established <;> cases unable <;> decide
+
+example : mayGuideTemporarySubstitution false false false = true := by decide
+example : mayGuideTemporarySubstitution true false true = true := by decide
+example : mayGuideTemporarySubstitution true false false = false := by decide
+```
+
+</details>
+
+> 第五十五条　物业服务企业撤离后，仍未选聘到新物业服务企业的，经业主委员会或者业主代表申请，街道办事处或者乡镇人民政府应当进行应急管理。在街道办事处或者乡镇人民政府指导和监督下，居（村）民委员会可以根据应急管理的需要提供基本保洁、秩序维护等服务，服务期限协商确定，费用由业主承担。
+
+[第 55 条 · 街道办事处或乡镇人民政府的应急管理义务 · 查看 Lean 形式化](辽宁省物业管理条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 街道办事处或乡镇人民政府的应急管理义务。物业企业撤离且未选聘到替代企业，经业主委员会或业主代表申请，应当进行应急管理。 -/
+def mustProvideEmergencyManagement (departed replacementSelected committeeApplied representativesApplied : Bool) : Bool :=
+  departed && !replacementSelected && (committeeApplied || representativesApplied)
+
+theorem mustProvideEmergencyManagement_iff (departed replacement committee representatives : Bool) :
+    mustProvideEmergencyManagement departed replacement committee representatives = true ↔
+      departed = true ∧ replacement = false ∧
+        (committee = true ∨ representatives = true) := by
+  cases departed <;> cases replacement <;> cases committee <;> cases representatives <;> decide
+
+example : mustProvideEmergencyManagement true false false true = true := by decide
+example : mustProvideEmergencyManagement true true true true = false := by decide
+example : mustProvideEmergencyManagement true false false false = false := by decide
+```
+
+</details>
+
+### [辽宁省生活饮用水卫生监督管理条例](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016ae988540813cc)
+
+索引公布日 2017-11-30，施行日 2018-02-01。
+
+> 第十九条　 **生活饮用水相关设施的建设、施工单位和为公众提供生活饮用水的机场、车站、医院、学校、宾馆、餐饮娱乐场所等公共场所以及居民小区，不得采购、使用无卫生许可和不符合国家卫生标准的涉水产品。
+
+[第 19 条 · 条文明确覆盖的情形 · 查看 Lean 形式化](辽宁省生活饮用水卫生监督管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条文明确覆盖的情形。列明的单位或场所不得采购、使用同时无卫生许可且不符合国家卫生标准的涉水产品。 -/
+inductive ProductAct where
+  | purchase | use | other
+
+def productActProhibitedForDualDefects
+    (listedEntity noPermit belowStandards : Bool) (act : ProductAct) : Bool :=
+  match act with
+  | .purchase | .use => listedEntity && noPermit && belowStandards
+  | .other => false
+
+theorem bothActsCoveredForDualDefects (noPermit belowStandards : Bool) :
+    (productActProhibitedForDualDefects true noPermit belowStandards .purchase = true ∧
+      productActProhibitedForDualDefects true noPermit belowStandards .use = true) ↔
+      noPermit = true ∧ belowStandards = true := by
+  simp [productActProhibitedForDualDefects]
+
+example : productActProhibitedForDualDefects true true true .purchase = true := rfl
+example : productActProhibitedForDualDefects true true true .use = true := rfl
+example : productActProhibitedForDualDefects false true true .use = false := rfl
+```
+
+</details>
+
+> 第二十六条　 **县卫生计生行政主管部门应当建立卫生监督协管员的定期培训和考核制度，在社区和乡村聘任卫生监督协管员，协助做好生活饮用水卫生巡查和检测等工作。
+
+[第 26 条 · 县级主管部门的制度与聘任职责 · 查看 Lean 形式化](辽宁省生活饮用水卫生监督管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级主管部门的制度与聘任职责。县卫生计生行政主管部门应建立协管员定期培训和考核制度，在社区和乡村聘任协管员。 -/
+def inspectorProgramRequirements
+    (periodicTraining assessment communityAppointments villageAppointments : Bool) : Bool :=
+  periodicTraining && assessment && communityAppointments && villageAppointments
+
+theorem appointmentsCoverBothAreas (communityAppointments villageAppointments : Bool) :
+    inspectorProgramRequirements true true communityAppointments villageAppointments =
+      true ↔ communityAppointments = true ∧ villageAppointments = true := by
+  simp [inspectorProgramRequirements]
+
+example : inspectorProgramRequirements true true true true = true := rfl
+example : inspectorProgramRequirements true true true false = false := rfl
+example : inspectorProgramRequirements true false true true = false := rfl
+```
+
+</details>
+
+### [辽宁省电信管理条例](https://flk.npc.gov.cn/detail?id=ff808181927f09310193ec70dc4c24aa)
+
+索引公布日 2024-11-29，施行日 2024-11-29。
+
+> 第三条　省电信管理机构是本省行政区域内的电信主管部门，对全省电信业实施监督管理。
+> 省电信管理机构设立的派出机构根据职责行使监督管理职能。
+
+[第 3 条 · 省电信管理机构及派出机构监督管理职责 · 查看 Lean 形式化](辽宁省电信管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省电信管理机构及派出机构监督管理职责。省电信管理机构监督管理本省电信业，其设立的派出机构按职责行使监督管理职能 -/
+inductive A3Office where
+  | provincialAuthority
+  | branchEstablishedByAuthority
+  | other
+
+def a3Supervises (office : A3Office) (provincialTelecom assignedDuty : Bool) : Bool :=
+  match office with
+  | .provincialAuthority => provincialTelecom
+  | .branchEstablishedByAuthority => provincialTelecom && assignedDuty
+  | .other => false
+
+theorem a3_outside_assigned_duties (provincialTelecom : Bool) :
+    a3Supervises .branchEstablishedByAuthority provincialTelecom false = false := by
+  cases provincialTelecom <;> rfl
+
+example : a3Supervises .branchEstablishedByAuthority true true = true := rfl
+example : a3Supervises .provincialAuthority false true = false := rfl
+```
+
+</details>
+
+> 第三十四条　通信秘密受法律保护，电信业务经营者应当对电信用户登记的用户真实身份信息保密，不得泄露、篡改，不得出售或者非法向他人提供，不得用于提供电信服务以外的目的。法律法规另有规定的从其规定。
+> 电信用户认为电信业务经营者查验、登记电信用户真实身份信息时侵犯其合法权益，或者认为电信业务经营者不予办理电信业务或者停止电信服务的决定不当的，可以向电信管理机构举报、投诉，也可以依法提起诉讼。
+
+[第 34 条 · 第二款行政举报和投诉 · 查看 Lean 形式化](辽宁省电信管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款行政举报和投诉。用户认为查验或登记真实身份信息时其合法权益受侵，或认为拒绝办理或停止服务的决定不当时，可以向电信管理机构举报或投诉 -/
+def a34AdministrativeRemedy (telecomUser believesRegistrationInfringes
+    believesRefusalImproper believesCessationImproper : Bool) : Bool :=
+  telecomUser && (believesRegistrationInfringes || believesRefusalImproper ||
+    believesCessationImproper)
+
+theorem a34_stop_service_ground :
+    a34AdministrativeRemedy true false false true = true := rfl
+
+example : a34AdministrativeRemedy true false true false = true := rfl
+example : a34AdministrativeRemedy true false false false = false := rfl
+example : a34AdministrativeRemedy false true true true = false := rfl
+```
+
+</details>
+
+### [辽宁省电力设施保护条例](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff9a92f651e)
+
+索引公布日 2023-11-17，施行日 2023-11-17。
+
+> 第四条　省、市、县（含县级市、区，下同）人民政府应当加强对电力设施保护工作的领导，将电力设施保护工作纳入社会治安综合治理范围，及时协调、解决电力设施保护工作中的重大问题，支持有关部门和单位依法做好电力设施保护工作。
+
+[第 4 条 · 省、市、县政府协调解决重大问题 · 查看 Lean 形式化](辽宁省电力设施保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省、市、县政府协调解决重大问题。仅表达省、市、县人民政府对重大问题的及时协调和解决职责。 -/
+inductive GovernmentLevel where
+  | province | city | county | other
+
+def hasMajorIssueDuty : GovernmentLevel → Bool
+  | .province | .city | .county => true
+  | .other => false
+
+def majorIssueDuties (level : GovernmentLevel)
+    (majorIssue timelyCoordination timelyResolution : Bool) : Bool :=
+  !(hasMajorIssueDuty level && majorIssue) || (timelyCoordination && timelyResolution)
+
+theorem article4_major_issue_duties_iff (level : GovernmentLevel)
+    (coordination resolution : Bool) (covered : hasMajorIssueDuty level = true) :
+    majorIssueDuties level true coordination resolution = true ↔
+      coordination = true ∧ resolution = true := by
+  simp [majorIssueDuties, covered, Bool.and_eq_true]
+
+example : majorIssueDuties .county true true true = true := by decide
+example : majorIssueDuties .city true true false = false := by decide
+```
+
+</details>
+
+### [辽宁省电梯安全管理条例](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d68dc13d027d)
+
+索引公布日 2020-11-25，施行日 2021-02-01。
+
+> 第五条　省、市、县人民政府市场监督管理部门（以下简称市场监督管理部门）负责本行政区域内电梯安全监督管理工作。
+> 发展改革、住房城乡建设、教育、自然资源、应急管理等有关部门，按照各自职责，依法做好电梯安全相关工作。
+
+[第 5 条 · 电梯监督管理部门的地域管辖 · 查看 Lean 形式化](辽宁省电梯安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 电梯监督管理部门的地域管辖。省、市、县人民政府市场监督管理部门负责本行政区域内电梯安全监督管理。 -/
+inductive MarketAgencyLevel where
+  | province | city | county | other
+
+def elevatorSupervisoryDuty (level : MarketAgencyLevel) (withinTerritory : Bool) : Bool :=
+  match level with
+  | .province | .city | .county => withinTerritory
+  | .other => false
+
+theorem outsideTerritoryNoSupervisoryDuty (level : MarketAgencyLevel) :
+    elevatorSupervisoryDuty level false = false := by
+  cases level <;> rfl
+
+example : elevatorSupervisoryDuty .county true = true := by decide
+example : elevatorSupervisoryDuty .city false = false := by decide
+```
+
+</details>
+
+> 第三十三条　电梯检验、检测工作应当全程录像记录。
+
+[第 33 条 · 检验和检测的工作记录 · 查看 Lean 形式化](辽宁省电梯安全管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 检验和检测的工作记录。电梯检验、检测工作均须全程录像记录。 -/
+def elevatorRecordDutyMet
+    (inspection testing inspectionFullyRecorded testingFullyRecorded : Bool) : Prop :=
+  (inspection = true → inspectionFullyRecorded = true) ∧
+  (testing = true → testingFullyRecorded = true)
+
+theorem bothActivitiesRequireCompleteRecords {inspectionRecorded testingRecorded : Bool}
+    (h : elevatorRecordDutyMet true true inspectionRecorded testingRecorded) :
+    inspectionRecorded = true ∧ testingRecorded = true :=
+  ⟨h.1 rfl, h.2 rfl⟩
+
+example : elevatorRecordDutyMet true true true true := by unfold elevatorRecordDutyMet; decide
+example : ¬ elevatorRecordDutyMet true true true false := by unfold elevatorRecordDutyMet; decide
+```
+
+</details>
+
+### [辽宁省畜禽产品质量安全管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e2a97d219d)
+
+索引公布日 2013-11-29。
+
+> 第三十三条　违反本条例规定，有下列情形之一的，由畜牧兽医主管部门责令限期改正；逾期拒不改正的，处1000元罚款：
+> （一）养殖小区、养殖专业户未按照规定建立或者保存兽药、饲料和饲料添加剂等使用情况记录的；
+> （二）畜禽收购单位、个人未按照规定建立或者保存收购记录的；
+> （三）从事畜禽产品运输单位、个人未按照规定建立或者保存流向记录的。
+
+[第 33 条 · 第二项及第三项记录管理处罚 · 查看 Lean 形式化](辽宁省畜禽产品质量安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二项及第三项记录管理处罚。收购记录或运输流向记录的违规先责令限期改正；逾期拒不改正才处一千元罚款 -/
+def orderRecordCorrection (purchaseRecordBreach transportRecordBreach : Bool) : Bool :=
+  purchaseRecordBreach || transportRecordBreach
+
+def recordFine (purchaseRecordBreach transportRecordBreach refusalAfterDeadline : Bool) : Nat :=
+  if orderRecordCorrection purchaseRecordBreach transportRecordBreach && refusalAfterDeadline
+  then 1000
+  else 0
+
+theorem recordFineRequiresRefusalAfterDeadline (purchase transport : Bool) :
+    recordFine purchase transport false = 0 := by
+  simp [recordFine]
+
+example : recordFine false true true = 1000 := by decide
+example : recordFine false false true = 0 := by decide
+```
+
+</details>
+
+> 第四十二条　违反本条例规定，被吊销许可证的单位，其法定代表人或者直接负责人自处罚决定作出之日起5年内不得从事畜禽产品生产经营管理活动。
+
+[第 42 条 · 吊销许可证后生产经营管理活动的限制 · 查看 Lean 形式化](辽宁省畜禽产品质量安全管理条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 吊销许可证后生产经营管理活动的限制。因违反本条例而被吊销许可证的单位，其法定代表人或者直接负责人在处罚决定日起五年内受限；以已届满周年数表示经过时间 -/
+def managementRestricted
+    (licenceRevokedForViolation legalRepresentative directlyResponsible : Bool)
+    (completedYearsSinceDecision : Nat) : Bool :=
+  licenceRevokedForViolation && (legalRepresentative || directlyResponsible) &&
+    decide (completedYearsSinceDecision < 5)
+
+theorem managementRestrictionEndsAfterFiveYears (revoked representative responsible : Bool)
+    (years : Nat) (elapsed : 5 ≤ years) :
+    managementRestricted revoked representative responsible years = false := by
+  simp [managementRestricted, Nat.not_lt.mpr elapsed]
+
+example : managementRestricted true false true 4 = true := by decide
+example : managementRestricted true false true 5 = false := by decide
+```
+
+</details>
+
+### [辽宁省畜禽屠宰管理条例](https://flk.npc.gov.cn/detail?id=ff8080817217c6df01723aeed88112d6)
+
+索引公布日 2017-07-27，施行日 2017-07-27。
+
+> 第四条　省、设区的市（以下简称市）、县（含县级市、区，下同）人民政府畜牧兽医行政主管部门（以下简称畜牧兽医行政主管部门）负责本行政区域内畜禽屠宰的监督管理工作。
+> 卫生、环保、食品药品、工商、公安、建设、民族事务等有关部门，在各自职责范围内，做好畜禽屠宰监督管理的有关工作。
+> 乡（镇）人民政府协助县畜牧兽医行政主管部门做好本乡（镇）的畜禽屠宰监督管理工作。
+
+[第 4 条 · 第四条的属地监管与协助 · 查看 Lean 形式化](辽宁省畜禽屠宰管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四条的属地监管与协助。本行政区域内省、市、县主管部门承担监管职责，其他有关部门在其职责范围内办理，乡镇政府协助县主管部门 -/
+inductive LocalOffice where
+  | provinceAuthority | cityAuthority | countyAuthority | otherDepartment | townshipGovernment
+  deriving DecidableEq
+
+inductive OversightDuty where
+  | supervise | handleWithinRemit | assistCountyAuthority
+  deriving DecidableEq
+
+def oversightDuty (office : LocalOffice) (localJurisdiction withinRemit : Bool) :
+    Option OversightDuty :=
+  if !localJurisdiction then none
+  else
+    match office with
+    | .provinceAuthority | .cityAuthority | .countyAuthority => some .supervise
+    | .otherDepartment => if withinRemit then some .handleWithinRemit else none
+    | .townshipGovernment => some .assistCountyAuthority
+
+theorem localAuthorityAndTownshipDuties (withinRemit : Bool) :
+    oversightDuty .provinceAuthority true withinRemit = some .supervise ∧
+    oversightDuty .cityAuthority true withinRemit = some .supervise ∧
+    oversightDuty .countyAuthority true withinRemit = some .supervise ∧
+    oversightDuty .townshipGovernment true withinRemit = some .assistCountyAuthority := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+example : oversightDuty .otherDepartment true true = some .handleWithinRemit := rfl
+example : oversightDuty .otherDepartment true false = none := rfl
+```
+
+</details>
+
+> 第三十一条　县以上畜牧兽医行政主管部门应当建立举报制度，公布举报电话、通信地址或者电子信箱，受理对违反本条例规定行为的举报，及时依法处理，并为举报人保密。举报经调查属实的，对举报人应当给予奖励。
+
+[第 31 条 · 第三十一条的举报渠道、保密和奖励 · 查看 Lean 形式化](辽宁省畜禽屠宰管理条例.lean#L45)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十一条的举报渠道、保密和奖励。县以上主管部门须公布至少一种所列举报联系方式，保护举报人信息，经调查属实的举报应奖励举报人 -/
+def publishedReportingContact (phone mailingAddress email : Bool) : Bool :=
+  phone || mailingAddress || email
+
+def reportingDuties (countyLevelOrAbove received verified : Bool) : Bool × Bool :=
+  (countyLevelOrAbove && received, countyLevelOrAbove && received && verified)
+
+theorem countyOfficeWithoutContactFailsPublication (received verified : Bool) :
+    publishedReportingContact false false false = false ∧
+    reportingDuties true received verified = (received, received && verified) := by
+  exact ⟨rfl, rfl⟩
+
+example : publishedReportingContact false true false = true := rfl
+example : reportingDuties true true true = (true, true) := rfl
+example : reportingDuties true true false = (true, false) := rfl
+```
+
+</details>
+
+### [辽宁省矛盾纠纷多元预防化解条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd401756d2a5e24399c)
+
+索引公布日 2020-09-27，施行日 2020-11-01。
+
+> 第四十五条　行政机关在履行职责过程中，对与行政管理活动有关的民事纠纷或者行政争议，依法可以由行政机关调解的，可以根据当事人的申请进行调解；依法应当由行政机关调解的，应当主动进行调解。调解不成的，引导当事人依法选择其他途径解决。
+> 行政机关对自然资源、生态环境、公共安全、食品药品安全等领域的矛盾纠纷，以及涉及人数较多、可能影响社会稳定的矛盾纠纷，应当依职权主动进行调解，并及时向上一级机关和负责矛盾纠纷多元化解指导工作的机构报告。
+
+[第 45 条 · 第一款依申请调解 · 查看 Lean 形式化](辽宁省矛盾纠纷多元预防化解条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款依申请调解。履职中遇到与行政管理有关的民事纠纷或行政争议且依法可调解时，可依当事人申请调解 -/
+def article45MayMediateOnRequest (duringDuties related civilDispute administrativeDispute
+    statutoryPermission requested : Bool) : Bool :=
+  duringDuties && related && (civilDispute || administrativeDispute) && statutoryPermission && requested
+
+theorem article45MediationOnRequest (duringDuties related civilDispute administrativeDispute
+    statutoryPermission : Bool) :
+    article45MayMediateOnRequest duringDuties related civilDispute administrativeDispute
+      statutoryPermission false = false := by simp [article45MayMediateOnRequest]
+
+example : article45MayMediateOnRequest true true false true true true = true := by decide
+example : article45MayMediateOnRequest true false true false true true = false := by decide
+```
+
+</details>
+
+> 第四十八条　行政机关在履行职责过程中，对与行政管理活动有关的民事纠纷，依法可以由行政机关裁决的，可以根据当事人的申请，依照法定职权进行裁决。
+> 行政机关在行政裁决过程中可以先行调解，调解不成的，依法作出行政裁决，并告知当事人不服行政裁决的法律救济途径。
+
+[第 48 条 · 行政裁决的依申请启动 · 查看 Lean 形式化](辽宁省矛盾纠纷多元预防化解条例.lean#L29)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政裁决的依申请启动。履职所涉民事纠纷须与行政管理有关、依法可由行政机关裁决，并有当事人申请 -/
+def article48MayAdjudicate (duringDuties related civilDispute statutoryAuthority requested : Bool) : Bool :=
+  duringDuties && related && civilDispute && statutoryAuthority && requested
+
+theorem article48AdjudicationOnRequest (duringDuties related civilDispute statutoryAuthority requested : Bool)
+    (h : article48MayAdjudicate duringDuties related civilDispute statutoryAuthority requested = true) :
+    statutoryAuthority = true ∧ requested = true := by
+  simp [article48MayAdjudicate, Bool.and_eq_true] at h
+  exact ⟨h.1.2, h.2⟩
+
+example : article48MayAdjudicate true true true true true = true := by decide
+example : article48MayAdjudicate true true false true true = false := by decide
+```
+
+</details>
+
+### [辽宁省知识产权保护条例](https://flk.npc.gov.cn/detail?id=ff8081817c26c8b2017c58f7702741ac)
+
+索引公布日 2021-07-28，施行日 2021-10-01。
+
+> 第三十九条　知识产权领域的违法行为涉嫌犯罪的，知识产权主管部门或者管理部门应当将案件及时移送司法机关。
+> 司法机关对发现的知识产权领域的违法行为，经审查，依法不需要追究刑事责任或者免予刑事处罚，但应当给予行政处罚的，应当及时将案件移送同级有关知识产权主管部门或者管理部门，有关知识产权主管部门或者管理部门应当依法作出处理。
+
+[第 39 条 · 知识产权行政机关的案件移送与处理 · 查看 Lean 形式化](辽宁省知识产权保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 知识产权行政机关的案件移送与处理。知识产权领域涉嫌犯罪案件应及时移送司法机关。经司法审查的逆向移送案件须依法不追究刑责或免予刑事处罚，且应给予行政处罚 -/
+def referralToJudiciaryRequired (ipViolation suspectedCrime : Bool) : Bool :=
+  ipViolation && suspectedCrime
+def referralToPeerAdministrationRequired
+    (reviewedIpViolation noCriminalLiability exemptionFromCriminalPunishment administrativePenalty : Bool) : Bool :=
+  reviewedIpViolation && (noCriminalLiability || exemptionFromCriminalPunishment) && administrativePenalty
+theorem noAdministrativeReferralWithoutPenalty (reviewed noLiability exempt : Bool) :
+    referralToPeerAdministrationRequired reviewed noLiability exempt false = false := by
+  cases reviewed <;> cases noLiability <;> cases exempt <;> decide
+example : referralToJudiciaryRequired true true = true := by decide
+example : referralToJudiciaryRequired true false = false := by decide
+example : referralToPeerAdministrationRequired true false true true = true := by decide
+example : referralToPeerAdministrationRequired true true false false = false := by decide
+```
+
+</details>
+
+> 第四十一条　自然人、法人和非法人组织的下列知识产权失信信息应当纳入公共信用信息归集范围：
+> （一）在政府投资项目、政府采购和招标投标、政府资金扶持、表彰等活动中被认定侵犯他人知识产权；
+> （二）被处以知识产权行政处罚，但是依照简易程序作出的行政处罚除外；
+> （三）其他经具有法律效力的文书认定的应当纳入公共信用信息归集范围的知识产权失信违法信息。
+
+[第 41 条 · 知识产权失信信息归集 · 查看 Lean 形式化](辽宁省知识产权保护条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 知识产权失信信息归集。列举活动中的侵权认定、非简易程序作出的知识产权行政处罚、具有法律效力的文书认定应归集的信息分别触发归集 -/
+def publicCreditCollectionRequired
+    (infringementFoundInListedActivity ipAdministrativePenalty simplifiedProcedure effectiveInstrumentRequiresCollection : Bool) : Bool :=
+  infringementFoundInListedActivity ||
+    (ipAdministrativePenalty && !simplifiedProcedure) || effectiveInstrumentRequiresCollection
+theorem simplifiedPenaltyLeavesOtherGrounds (listed instrument : Bool) :
+    publicCreditCollectionRequired listed true true instrument = (listed || instrument) := by
+  cases listed <;> cases instrument <;> decide
+example : publicCreditCollectionRequired false true false false = true := by decide
+example : publicCreditCollectionRequired false true true false = false := by decide
+example : publicCreditCollectionRequired true true true false = true := by decide
+```
+
+</details>
+
+### [辽宁省石油勘探开发环境保护条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710653cdae762a)
+
+索引公布日 2019-09-27，施行日 2019-09-27。
+
+> 第十四条　石油勘探开发作业产生的固体废物应当回收、处理。对暂时不利用或者不能利用的，应当建设符合国家标准的存贮场所。存贮的固体废物应当定期清理，防止污染环境。
+> 产生的含有毒化学药剂的泥浆、含油岩屑、污油、油泥或者清罐浮渣、底泥等污染物，应当按照危险废物管理规定进行转移、贮存和处理。
+
+[第 14 条 · 第一款暂时不利用或不能利用的作业固体废物 · 查看 Lean 形式化](辽宁省石油勘探开发环境保护条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款暂时不利用或不能利用的作业固体废物。两种情形任一成立即须建设符合国家标准的存贮场所 -/
+def compliantStorageRequired (temporarilyUnused unusable : Bool) : Bool :=
+  temporarilyUnused || unusable
+
+theorem unusableWasteRequiresStorage (temporarilyUnused : Bool) :
+    compliantStorageRequired temporarilyUnused true = true := by
+  cases temporarilyUnused <;> rfl
+
+example : compliantStorageRequired true false = true := rfl
+example : compliantStorageRequired false false = false := rfl
+```
+
+</details>
+
+> 第二十六条　违反本条例规定的其他违法行为，按照有关法律、法规的规定予以处罚。
+
+[第 26 条 · 违反本条例的其他违法行为的处罚依据 · 查看 Lean 形式化](辽宁省石油勘探开发环境保护条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违反本条例的其他违法行为的处罚依据。如属违反本条例的其他违法行为，按有关法律法规规定处罚 -/
+def referToRelevantPenaltyProvisions (violatesRegulation coveredBySpecificPenalty : Bool) :
+    Bool :=
+  violatesRegulation && !coveredBySpecificPenalty
+
+theorem specificPenaltyExcludesResidualReferral (violatesRegulation : Bool) :
+    referToRelevantPenaltyProvisions violatesRegulation true = false := by
+  cases violatesRegulation <;> rfl
+
+example : referToRelevantPenaltyProvisions true false = true := rfl
+example : referToRelevantPenaltyProvisions false false = false := rfl
+```
+
+</details>
+
+### [辽宁省矿产资源管理条例](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018f1511229e1ce9)
+
+索引公布日 2024-03-29，施行日 2024-03-29。
+
+> 第四十一条　连续两年不能完成自然资源主管部门核定的“三率”指标的矿山企业，其应缴纳的矿产资源补偿费的开采回采率系数提高为1至1.5，并处以相当于矿产资源损失价值50％的罚款，最多不超过10万元。
+
+[第 41 条 · 补偿费系数和行政罚款 · 查看 Lean 形式化](辽宁省矿产资源管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 补偿费系数和行政罚款。连续两年未完成核定三率指标时，系数提高为一至一点五，按损失价值的一半罚款，最高十万元。 -/
+def rateAdjustmentRequired (previousYearMissed currentYearMissed : Bool) : Bool :=
+  previousYearMissed && currentYearMissed
+
+def adjustedCoefficientAllowed (coefficientHundredths : Nat) : Prop :=
+  100 ≤ coefficientHundredths ∧ coefficientHundredths ≤ 150
+
+/-- 损失价值以元计，罚款以半元为单位以保留精确的半数。 -/
+def ratePenaltyInHalfYuan (lossYuan : Nat) : Nat :=
+  min lossYuan 200000
+
+theorem fineAtOrAboveThreshold (lossYuan : Nat) (threshold : 200000 ≤ lossYuan) :
+    ratePenaltyInHalfYuan lossYuan = 200000 := by
+  exact Nat.min_eq_right threshold
+
+example : rateAdjustmentRequired true true = true ∧ ratePenaltyInHalfYuan 90001 = 90001 := by decide
+example : rateAdjustmentRequired false true = false ∧ ¬ adjustedCoefficientAllowed 151 := by
+  unfold adjustedCoefficientAllowed
+  decide
+```
+
+</details>
+
+> 第四十九条　上级自然资源主管部门应当对下级自然资源主管部门的行政行为进行监督，对下级自然资源主管部门不适当的或违法的行政行为有权改变或撤销；对下级自然资源主管部门应作出行政处罚而未作出行政处罚的，上级自然资源主管部门应责令改正或直接实施行政处罚。
+
+[第 49 条 · 上级自然资源主管部门监督 · 查看 Lean 形式化](辽宁省矿产资源管理条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 上级自然资源主管部门监督。不适当或违法的行政行为可以改变或撤销，应处罚而未处罚的须责令改正或直接实施行政处罚。 -/
+def mayChangeOrRevoke (inappropriate unlawful : Bool) : Bool :=
+  inappropriate || unlawful
+
+def mustOrderCorrectionOrImposePenalty (penaltyRequired penaltyImposed : Bool) : Bool :=
+  penaltyRequired && !penaltyImposed
+
+theorem noOmissionAfterPenalty (penaltyRequired : Bool) :
+    mustOrderCorrectionOrImposePenalty penaltyRequired true = false := by
+  simp [mustOrderCorrectionOrImposePenalty]
+
+example : mayChangeOrRevoke true false = true ∧ mustOrderCorrectionOrImposePenalty true false = true := by decide
+example : mayChangeOrRevoke false false = false ∧ mustOrderCorrectionOrImposePenalty false false = false := by decide
+```
+
+</details>
+
+### [辽宁省矿山综合治理条例](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f832b01882f7b)
+
+索引公布日 2019-07-31，施行日 2019-10-01。
+
+> 第七条　鼓励资金雄厚、技术先进的企业，对装备落后、技术含量低、综合利用水平低、存在安全隐患或者排放不达标的矿山企业进行资源整合重组，形成以大型集团为主体，大中小型矿山、上下游产业协调发展的资源开发格局。
+
+[第 7 条 · 资源整合重组的鼓励条款中的装备、技术与资源利用情形 · 查看 Lean 形式化](辽宁省矿山综合治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 资源整合重组的鼓励条款中的装备、技术与资源利用情形。资金雄厚且技术先进的企业，对具备条文列举情形之一的矿山企业进行资源整合重组，属于对应的鼓励范围 -/
+def coveredResourceRestructuring (strongFunding advancedTechnology
+    outdatedEquipment lowTechnology lowUtilization : Bool) : Bool :=
+  strongFunding && advancedTechnology &&
+    (outdatedEquipment || lowTechnology || lowUtilization)
+
+theorem low_utilization_restructuring (equipment technology : Bool) :
+    coveredResourceRestructuring true true equipment technology true = true := by
+  cases equipment <;> cases technology <;> decide
+
+example : coveredResourceRestructuring true true true false false = true := by decide
+example : coveredResourceRestructuring true false true false false = false := by decide
+```
+
+</details>
+
+### [辽宁省社会信用条例](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0981fcf02039)
+
+索引公布日 2021-11-26，施行日 2022-01-01。
+
+> 第九条　省、市、县人民政府负责公共信用信息工作的单位（以下统称公共信用信息工作机构），在社会信用主管部门的业务指导下，具体承担本行政区域内公共信用信息的归集、共享、应用服务以及信用信息共享平台和信用网站建设、运行保障等相关工作。
+
+[第 9 条 · 公共信用信息工作机构的属地职责 · 查看 Lean 形式化](辽宁省社会信用条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共信用信息工作机构的属地职责。只取本行政区域内信息归集、共享和应用服务三项职责，保留社会信用主管部门业务指导。 -/
+inductive InformationWork where
+  | collection | sharing | applicationServices | other
+  deriving DecidableEq
+
+def performsInformationWork (inJurisdiction underProfessionalGuidance : Bool) :
+    InformationWork → Bool
+  | .collection | .sharing | .applicationServices =>
+      inJurisdiction && underProfessionalGuidance
+  | .other => false
+
+theorem local_sharing_and_services (underProfessionalGuidance : Bool) :
+    performsInformationWork true underProfessionalGuidance .sharing = underProfessionalGuidance ∧
+    performsInformationWork true underProfessionalGuidance .applicationServices =
+      underProfessionalGuidance ∧
+    performsInformationWork false underProfessionalGuidance .sharing = false := by
+  simp [performsInformationWork]
+
+example : performsInformationWork true true .collection = true := by decide
+example : performsInformationWork true false .sharing = false := by decide
+```
+
+</details>
+
+> 第十七条　社会信用主管部门采取公开、查询和政务共享三种方式，通过信用网站等渠道免费披露公共信用信息。
+> 市场信用信息的公开、查询、共享可以通过依法依约公开、信用主体主动公开等方式进行。
+> 3.  信用监管
+
+[第 17 条 · 公共信用信息披露方式 · 查看 Lean 形式化](辽宁省社会信用条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共信用信息披露方式。只取社会信用主管部门免费披露公共信用信息的三种方式。 -/
+inductive DisclosureMethod where
+  | publication | inquiry | governmentSharing | other
+  deriving DecidableEq
+
+def meetsPublicCreditDisclosureRule (freeOfCharge : Bool) : DisclosureMethod → Bool
+  | .publication | .inquiry | .governmentSharing => freeOfCharge
+  | .other => false
+
+theorem paid_disclosure_fails (method : DisclosureMethod) :
+    meetsPublicCreditDisclosureRule false method = false := by
+  cases method <;> rfl
+
+example : meetsPublicCreditDisclosureRule true .governmentSharing = true := by decide
+example : meetsPublicCreditDisclosureRule true .other = false := by decide
+```
+
+</details>
+
+### [辽宁省禁毒条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b34c496217f81)
+
+索引公布日 2025-11-28，施行日 2026-02-01。
+
+> 第三条　禁毒工作坚持预防为主、综合治理，禁种、禁制、禁贩、禁吸并举的方针，实行党委领导、政府负责、部门协同、社会共治、公众参与的工作机制，不断完善毒品治理体系。
+> 省、市、县（含县级市、区，下同）人民政府根据禁毒工作的需要，按照国家有关规定，可以设立禁毒委员会，负责组织、协调、指导本行政区域内的禁毒工作。
+
+[第 3 条 · 第二款，委员会设立 · 查看 Lean 形式化](辽宁省禁毒条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，委员会设立。省、市、县人民政府根据工作需要并按照国家有关规定，可以设立委员会。 -/
+inductive GovernmentLevel where
+  | province | city | county | other
+  deriving DecidableEq
+
+def mayEstablishCommittee (level : GovernmentLevel)
+    (workRequiresIt followsNationalRules : Bool) : Bool :=
+  (level != .other) && workRequiresIt && followsNationalRules
+
+theorem eligibleGovernmentMayEstablishCommittee
+    (level : GovernmentLevel) (eligible : level ≠ .other) :
+    mayEstablishCommittee level true true = true := by
+  cases level <;> simp_all [mayEstablishCommittee]
+
+example : mayEstablishCommittee .county true true = true := by decide
+example : mayEstablishCommittee .province true false = false := by decide
+example : mayEstablishCommittee .other true true = false := by decide
+```
+
+</details>
+
+> 第三十三条　戒毒人员在入学、就业、享受社会保障等方面不受歧视。
+> 戒毒人员戒毒的个人信息依法予以保密，除法律、行政法规另有规定外，不得公开或者向单位、个人提供。
+> 各级人民政府及有关部门应当加强对戒毒人员的就业指导，提供就业信息，拓宽就业渠道，鼓励和扶持戒毒人员自谋职业、自主创业，帮助其回归社会。
+
+[第 33 条 · 第二款，个人信息保密例外 · 查看 Lean 形式化](辽宁省禁毒条例.lean#L34)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款，个人信息保密例外。除法律、行政法规另有规定外，受保护的个人信息不得公开或向单位、个人提供。 -/
+inductive Disclosure where
+  | publication | toOrganization | toIndividual | other
+
+def disclosureProhibited (action : Disclosure)
+    (lawProvidesOtherwise administrativeRegulationProvidesOtherwise : Bool) : Bool :=
+  match action with
+  | .publication | .toOrganization | .toIndividual =>
+      !(lawProvidesOtherwise || administrativeRegulationProvidesOtherwise)
+  | .other => false
+
+theorem defaultPersonalInformationConfidentiality :
+    disclosureProhibited .publication false false = true ∧
+    disclosureProhibited .toOrganization false false = true ∧
+    disclosureProhibited .toIndividual false false = true := by decide
+
+example : disclosureProhibited .toOrganization false false = true := by decide
+example : disclosureProhibited .toIndividual false true = false := by decide
+example : disclosureProhibited .publication true false = false := by decide
+```
+
+</details>
+
+### [辽宁省科学技术协会条例](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75d40b96787f)
+
+索引公布日 2025-09-26，施行日 2025-12-01。
+
+> 第七条　科协应当密切联系科学技术工作者，依法反映科学技术工作者的建议、意见和诉求，维护科学技术工作者的合法权益。
+> 科协及其所属学会、协会、研究会和基层组织的合法权益受法律保护。
+
+[第 7 条 · 科协联系服务科学技术工作者的职责 · 查看 Lean 形式化](辽宁省科学技术协会条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科协联系服务科学技术工作者的职责。核对科协是否密切联系科学技术工作者、依法反映其建议意见和诉求，并维护其合法权益。 -/
+def workerServiceDutiesMet (maintainsCloseContact lawfullyConveysViews
+    protectsLawfulRights : Bool) : Bool :=
+  maintainsCloseContact && lawfullyConveysViews && protectsLawfulRights
+
+theorem workerServiceMissingRightsProtection (contact conveyed : Bool) :
+    workerServiceDutiesMet contact conveyed false = false := by
+  cases contact <;> cases conveyed <;> decide
+
+example : workerServiceDutiesMet true true true = true := by decide
+example : workerServiceDutiesMet true false true = false := by decide
+```
+
+</details>
+
+> 第十九条　科协应当推动现代科技场馆体系建设，支持培育科普教育基地，鼓励和支持高等学校、科研院所、企业的重点实验室、产品和科技成果展示室、特色车间等更多社会资源面向公众开放，引导社会力量参与科普创作与科学传播，推进科技资源科普化、科普资源数字化。
+
+[第 19 条 · 科协推动科普场馆和科普教育基地的职责 · 查看 Lean 形式化](辽宁省科学技术协会条例.lean#L28)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科协推动科普场馆和科普教育基地的职责。同时核对科协推动现代科技场馆体系建设及支持培育科普教育基地两项职责。 -/
+def venueAndEducationDutiesMet (promotesModernVenueSystem
+    supportsScienceEducationBases : Bool) : Bool :=
+  promotesModernVenueSystem && supportsScienceEducationBases
+
+theorem venuePromotionAloneInsufficient (promotesVenues : Bool) :
+    venueAndEducationDutiesMet promotesVenues false = false := by
+  cases promotesVenues <;> decide
+
+example : venueAndEducationDutiesMet true true = true := by decide
+example : venueAndEducationDutiesMet false true = false := by decide
+```
+
+</details>
+
+### [辽宁省科技创新条例](https://flk.npc.gov.cn/detail?id=ff8081817c26c71c017c305e58c92b98)
+
+索引公布日 2021-07-28，施行日 2021-10-01。
+
+> 第三条　科技创新应当坚持深化科技体制机制改革，营造良好创新生态；坚持面向科学前沿，提升原始创新能力；坚持发挥市场对创新要素配置的导向作用，推动产业链、创新链、资金链深度融合；坚持发挥人才第一资源作用，充分调动各类创新主体积极性。
+
+[第 3 条 · 科技创新基本原则 · 查看 Lean 形式化](辽宁省科技创新条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科技创新基本原则。将体制改革、原始创新、市场导向与人才作用四项要求一并表示 -/
+def article3MeetsPrinciples (systemReform originalInnovation
+    marketGuidance talentRole : Bool) : Bool :=
+  systemReform && originalInnovation && marketGuidance && talentRole
+
+theorem article3RequiresTalentRole (reform innovation market : Bool) :
+    article3MeetsPrinciples reform innovation market false = false := by
+  cases reform <;> cases innovation <;> cases market <;> decide
+
+example : article3MeetsPrinciples true true true true = true := by decide
+example : article3MeetsPrinciples true true false true = false := by decide
+```
+
+</details>
+
+> 第三十八条　对于利用财政性资金设立的科研项目，科研人员具有自主选择和调整技术路线的权利。直接费用中除新增单价五十万元以上的设备费预算总额调增外，其他科目费用调剂权全部下放给项目承担单位，间接费用按照不超过直接费用扣除设备购置费用的一定比例核定，间接费用中的绩效支出不设比例限制，可以提高智力密集型项目的间接费用核定比例。
+
+[第 38 条 · 财政科研项目直接费用调剂 · 查看 Lean 形式化](辽宁省科技创新条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政科研项目直接费用调剂。项目承担单位的直接费用调剂权排除新增单价达到五十万元的设备费预算总额调增 -/
+def article38InstitutionMayReallocate (fiscalProject equipmentBudgetIncrease : Bool)
+    (newEquipmentUnitPriceYuan : Nat) : Bool :=
+  fiscalProject && !(equipmentBudgetIncrease && decide (500000 ≤ newEquipmentUnitPriceYuan))
+
+theorem article38ThresholdIncludedInException :
+    article38InstitutionMayReallocate true true 500000 = false := by decide
+
+example : article38InstitutionMayReallocate true true 499999 = true := by decide
+example : article38InstitutionMayReallocate true false 500000 = true := by decide
+example : article38InstitutionMayReallocate false false 0 = false := by decide
+```
+
+</details>
+
+### [辽宁省突发事件应对条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202f8bea633a6)
+
+索引公布日 2020-04-01，施行日 2020-04-01。
+
+> 第十条　市、县人民政府突发事件总体应急预案、专项应急预案以及乡镇人民政府的应急预案，经本级人民政府批准，报上一级人民政府备案；部门应急预案报本级人民政府备案；街道办事处的应急预案报区人民政府备案；直接涉及公共安全的企业事业单位的应急预案，分别报当地人民政府和上级主管部门备案。
+
+[第 10 条 · 预案的批准与备案机关 · 查看 Lean 形式化](辽宁省突发事件应对条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 预案的批准与备案机关。市、县人民政府总体及专项预案、乡镇政府预案先经本级政府批准，再报上一级政府备案。部门预案报本级政府备案，街道办事处预案报区政府备案，直接涉及公共安全的企业事业单位预案报当地政府及上级主管部门备案。 -/
+inductive FilingPlan where
+  | cityOrCountyOverallOrSpecial | township | department | streetOffice | directPublicSafetyUnit
+  deriving DecidableEq
+
+inductive FilingAuthority where
+  | nextHigherGovernment | sameLevelGovernment | districtGovernment
+  | localGovernment | supervisingDepartment
+  deriving DecidableEq
+
+def requiresSameLevelApproval : FilingPlan → Bool
+  | .cityOrCountyOverallOrSpecial | .township => true
+  | _ => false
+
+def filingAuthorities : FilingPlan → List FilingAuthority
+  | .cityOrCountyOverallOrSpecial | .township => [.nextHigherGovernment]
+  | .department => [.sameLevelGovernment]
+  | .streetOffice => [.districtGovernment]
+  | .directPublicSafetyUnit => [.localGovernment, .supervisingDepartment]
+
+theorem publicSafetyUnitFilesWithBothAuthorities :
+    FilingAuthority.localGovernment ∈ filingAuthorities .directPublicSafetyUnit ∧
+    FilingAuthority.supervisingDepartment ∈ filingAuthorities .directPublicSafetyUnit := by decide
+
+example : requiresSameLevelApproval .township = true ∧
+    FilingAuthority.nextHigherGovernment ∈ filingAuthorities .township := by decide
+example : FilingAuthority.nextHigherGovernment ∉ filingAuthorities .streetOffice := by decide
+```
+
+</details>
+
+> 第四十三条　公民作为志愿者参加应急救援工作或者受指派协助维护社会秩序期间，其在本单位的工资和福利待遇不变。没有工作单位的，由突发事件发生地人民政府或者其有关部门给予食宿安排或者适当补助。
+
+[第 43 条 · 志愿者和受指派公民的待遇 · 查看 Lean 形式化](辽宁省突发事件应对条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 志愿者和受指派公民的待遇。公民以志愿者身份参加应急救援或者受指派协助维持社会秩序期间，有工作单位的保持工资福利，无工作单位的由事发地政府或者有关部门安排食宿或者给予适当补助。 -/
+inductive ParticipantTreatment where
+  | wageAndBenefitsPreserved | mealsAndLodgingOrAppropriateSubsidy
+  deriving DecidableEq
+
+def participantTreatment (volunteer assigned hasWorkUnit : Bool) :
+    Option ParticipantTreatment :=
+  if volunteer || assigned then
+    if hasWorkUnit then some .wageAndBenefitsPreserved
+    else some .mealsAndLodgingOrAppropriateSubsidy
+  else none
+
+theorem unaffiliatedParticipantGetsSupport (volunteer assigned : Bool)
+    (eligible : volunteer = true ∨ assigned = true) :
+    participantTreatment volunteer assigned false =
+      some .mealsAndLodgingOrAppropriateSubsidy := by
+  rcases eligible with h | h
+  · simp [participantTreatment, h]
+  · simp [participantTreatment, h]
+
+example : participantTreatment false true true = some .wageAndBenefitsPreserved := rfl
+example : participantTreatment true false false = some .mealsAndLodgingOrAppropriateSubsidy := rfl
+example : participantTreatment false false false = none := rfl
+```
+
+</details>
+
+### [辽宁省精神卫生条例](https://flk.npc.gov.cn/detail?id=ff80818181951e170181a45217cb406d)
+
+索引公布日 2022-05-31，施行日 2022-10-01。
+
+> 第八条　省、市、县民政部门应当按照国家有关规定，对特困供养人员和最低生活保障家庭成员、最低生活保障边缘家庭成员等属于社会救助范围的精神障碍患者实施救助：
+> （一）制定精神障碍患者社会救助标准和具体措施；
+> （二）设立临时救助资金，与医疗机构建立精神障碍患者评估救助机制；
+> （三）在精神障碍患者住院期间，经患者本人或者其监护人同意，将社会救助资金直接转移到所在医疗机构用于支付伙食费用。
+
+[第 8 条 · 民政救助资金的住院伙食费直接划转 · 查看 Lean 形式化](辽宁省精神卫生条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 民政救助资金的住院伙食费直接划转。对纳入救助范围的患者，在住院期间有本人或监护人同意时直接划转伙食费资金。 -/
+def directMealSupportTransfer
+    (eligible inpatient personalConsent guardianConsent : Bool) : Bool :=
+  eligible && inpatient && (personalConsent || guardianConsent)
+
+theorem meal_support_requires_consent (eligible inpatient : Bool) :
+    directMealSupportTransfer eligible inpatient false false = false := by
+  simp [directMealSupportTransfer]
+
+example : directMealSupportTransfer true true false true = true := by decide
+example : directMealSupportTransfer true false true true = false := by decide
+```
+
+</details>
+
+> 第十九条　有关行政部门应当将精神卫生医疗机构、心理咨询机构违反法律、行政法规和本条例规定行为相关信息纳入公共信用信息平台；精神卫生医疗机构、心理咨询机构违法行为情节严重的，依法实施信用联合惩戒。
+
+[第 19 条 · 违法信息归集与信用联合惩戒 · 查看 Lean 形式化](辽宁省精神卫生条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 违法信息归集与信用联合惩戒。适用机构的违法信息纳入公共信用信息平台，情节严重时依法信用联合惩戒。 -/
+def institutionalCreditMeasures
+    (covered violatesLaw violatesAdminRegulation violatesOrdinance serious : Bool) :
+    Bool × Bool :=
+  let record := covered && (violatesLaw || violatesAdminRegulation || violatesOrdinance)
+  (record, record && serious)
+
+theorem ordinary_violation_recording
+    (violatesLaw violatesAdminRegulation violatesOrdinance : Bool)
+    (h : (violatesLaw || violatesAdminRegulation || violatesOrdinance) = true) :
+    institutionalCreditMeasures true violatesLaw violatesAdminRegulation
+      violatesOrdinance false = (true, false) := by
+  simp [institutionalCreditMeasures, h]
+
+example : institutionalCreditMeasures true false true false true = (true, true) := by decide
+example : institutionalCreditMeasures true false false false true = (false, false) := by decide
+```
+
+</details>
+
+### [辽宁省绿色建筑条例](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016882fd155918e3)
+
+索引公布日 2017-11-28，施行日 2019-02-01。
+
+> 第九条　城市、镇总体规划确定的建设用地范围内新建民用建筑(农村自建住宅除外)，应当按照绿色建筑标准进行规划建设。
+
+[第 9 条 · 新建民用建筑按绿色建筑标准规划建设的适用范围 · 查看 Lean 形式化](辽宁省绿色建筑条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 新建民用建筑按绿色建筑标准规划建设的适用范围。位于城市或镇总体规划确定的建设用地内的新建民用建筑适用该要求，农村自建住宅除外 -/
+def greenStandardApplies (inPlannedConstructionLand newCivilBuilding ruralSelfBuilt : Bool) : Bool :=
+  inPlannedConstructionLand && newCivilBuilding && !ruralSelfBuilt
+
+theorem ruralSelfBuiltHousingExcluded (inPlannedConstructionLand newCivilBuilding : Bool) :
+    greenStandardApplies inPlannedConstructionLand newCivilBuilding true = false := by
+  simp [greenStandardApplies]
+
+example : greenStandardApplies true true false = true := by decide
+example : greenStandardApplies false true false = false := by decide
+example : greenStandardApplies true true true = false := by decide
+```
+
+</details>
+
+> 第二十五条　绿色建筑的建设应当推广应用自然通风、自然采光、雨水收集、余热利用、中水回用、热回收利用和生物质能、太阳能、浅层地热能、空气能利用等先进、适用技术。
+> 单体建筑面积超过两万平方米的新建公共建筑以及其他适合建设中水回用设施的新建民用建筑，总体建筑方案应当包括中水回用设施建设的内容。中水回用设施应当与主体工程同时设计、同时施工、同时使用。
+
+[第 25 条 · 总体建筑方案中的中水回用设施建设内容 · 查看 Lean 形式化](辽宁省绿色建筑条例.lean#L27)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 总体建筑方案中的中水回用设施建设内容。新建公共建筑单体建筑面积超过二万平方米，或者属于其他适合建设中水回用设施的新建民用建筑时，总体建筑方案应包含中水回用设施建设内容 -/
+def reclaimedWaterPlanRequired (newPublicBuilding otherSuitableNewCivilBuilding : Bool)
+    (areaSquareMetres : Rat) : Bool :=
+  (newPublicBuilding && decide (20000 < areaSquareMetres)) || otherSuitableNewCivilBuilding
+
+theorem atMostThresholdNeedsOtherBasis (newPublicBuilding otherSuitableNewCivilBuilding : Bool)
+    (areaSquareMetres : Rat) (h : areaSquareMetres ≤ 20000) :
+    reclaimedWaterPlanRequired newPublicBuilding otherSuitableNewCivilBuilding areaSquareMetres =
+      otherSuitableNewCivilBuilding := by
+  simp [reclaimedWaterPlanRequired, Rat.not_lt.mpr h]
+
+example : reclaimedWaterPlanRequired true false 20001 = true := by decide
+example : reclaimedWaterPlanRequired true false 20000 = false := by decide
+example : reclaimedWaterPlanRequired false true 15000 = true := by decide
+```
+
+</details>
+
+### [辽宁省罢免和补选各级人民代表大会代表程序的规定](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128610bd3202d)
+
+国家库快照版本 4028abcc61277793016128610bd3202d。
+
+> 第十条　罢免县级以上地方各级人民代表大会选出的代表的决议，须报送上一级人民代表大会常务委员会备案、公告。
+> 县级以上的各级人民代表大会代表资格的终止，由代表资格审查委员会报本级人民
+> 代表大会常务委员会，由本级人民代表大会常务委员会予以公告。
+> 乡级人民代表大会代表资格的终止，由代表资格审查委员会报本级人民代表大会主席团，由本级人民代表大会主席团予以公告。
+
+[第 10 条 · 第二、三款资格终止的报送和公告机关 · 查看 Lean 形式化](辽宁省罢免和补选各级人民代表大会代表程序的规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二、三款资格终止的报送和公告机关。依代表层级确定资格审查委员会的本级报送对象，由该对象公告。 -/
+inductive RepresentativeLevel where
+  | countyOrAbove | township
+
+inductive LocalBody where
+  | standingCommittee | presidium
+  deriving DecidableEq
+
+def reportRecipient : RepresentativeLevel → LocalBody
+  | .countyOrAbove => .standingCommittee
+  | .township => .presidium
+
+def terminationAnnouncementBy (level : RepresentativeLevel) (body : LocalBody) : Bool :=
+  decide (reportRecipient level = body)
+
+theorem announcementFollowsReportRecipient (level : RepresentativeLevel) :
+    terminationAnnouncementBy level .presidium = true ↔ level = .township := by
+  cases level <;> simp [terminationAnnouncementBy, reportRecipient]
+
+example : terminationAnnouncementBy .countyOrAbove .standingCommittee = true := rfl
+example : terminationAnnouncementBy .township .standingCommittee = false := rfl
+```
+
+</details>
+
+> 第十七条　补选县级和乡级人民代表大会代表，应在选举日五日以前公布正式代表候选人名单。
+
+[第 17 条 · 县级和乡级补选候选人名单公告期限 · 查看 Lean 形式化](辽宁省罢免和补选各级人民代表大会代表程序的规定.lean#L40)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 县级和乡级补选候选人名单公告期限。以同一日历中的日序号确认正式候选人名单的公布日距选举日最少五日。 -/
+def candidateListTimely (published electionDay : Nat) : Bool :=
+  decide (published + 5 ≤ electionDay)
+
+theorem timelyCandidateListPrecedesElection (published electionDay : Nat)
+    (timely : candidateListTimely published electionDay = true) :
+    published < electionDay := by
+  have deadline : published + 5 ≤ electionDay := of_decide_eq_true timely
+  omega
+
+example : candidateListTimely 15 20 = true := by decide
+example : candidateListTimely 16 20 = false := by decide
+example : candidateListTimely 21 20 = false := by decide
+```
+
+</details>
+
+### [辽宁省老年人权益保障条例](https://flk.npc.gov.cn/detail?id=ff80808176d5d4d80176d6795d1c01f7)
+
+索引公布日 2020-11-25，施行日 2021-01-01。
+
+> 第十九条　省、市、县人民政府应当健全和完善社会救助制度，依法对老年人给予基本生活、医疗、居住或者其他救助。
+
+[第 19 条 · 全条 · 查看 Lean 形式化](辽宁省老年人权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。省、市、县人民政府负有健全完善社会救助制度和依法对老年人给予基本生活、医疗、居住或其他救助的职责。 -/
+inductive AssistanceGovernment where
+  | province | municipality | county
+  deriving DecidableEq
+
+inductive AssistanceCategory where
+  | basicLiving | medical | housing | other
+  deriving DecidableEq
+
+inductive AssistanceResponsibility where
+  | improveSystem
+  | provideAccordingToLaw (category : AssistanceCategory)
+  deriving DecidableEq
+
+def assistanceResponsibilities (_ : AssistanceGovernment) : List AssistanceResponsibility :=
+  [.improveSystem, .provideAccordingToLaw .basicLiving, .provideAccordingToLaw .medical,
+    .provideAccordingToLaw .housing, .provideAccordingToLaw .other]
+
+theorem socialAssistanceResponsibilities (government : AssistanceGovernment) :
+    .improveSystem ∈ assistanceResponsibilities government ∧
+      ∀ category, .provideAccordingToLaw category ∈ assistanceResponsibilities government := by
+  constructor
+  · simp [assistanceResponsibilities]
+  · intro category
+    cases category <;> simp [assistanceResponsibilities]
+
+example : .improveSystem ∈ assistanceResponsibilities .county := by decide
+example : .provideAccordingToLaw .housing ∈ assistanceResponsibilities .province := by decide
+```
+
+</details>
+
+> 第五十二条　违反本条例规定，不履行优待老年人义务的，由市、县教育、科技、民政、交通运输、文化和旅游、卫生健康、医疗保障、体育等部门按照各自职责责令改正。
+
+[第 52 条 · 全条 · 查看 Lean 形式化](辽宁省老年人权益保障条例.lean#L44)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。不履行本条例规定的优待老年人义务的，由市、县有关部门按照各自职责责令改正。 -/
+inductive CorrectionLevel where
+  | municipality | county
+  deriving DecidableEq
+
+inductive CorrectionDepartment where
+  | education | scienceAndTechnology | civilAffairs | transport | cultureAndTourism
+  | health | medicalSecurity | sports | other
+  deriving DecidableEq
+
+structure PreferentialTreatmentCase where
+  violatedStatutoryDuty : Prop
+  withinRemit : CorrectionLevel → CorrectionDepartment → Prop
+
+def mustOrderCorrection (matter : PreferentialTreatmentCase)
+    (level : CorrectionLevel) (department : CorrectionDepartment) : Prop :=
+  matter.violatedStatutoryDuty ∧ matter.withinRemit level department
+
+theorem correctionRequiresViolationAndRemit (matter : PreferentialTreatmentCase)
+    (level : CorrectionLevel) (department : CorrectionDepartment) :
+    mustOrderCorrection matter level department ↔
+      matter.violatedStatutoryDuty ∧ matter.withinRemit level department := Iff.rfl
+
+example (matter : PreferentialTreatmentCase) (violation : matter.violatedStatutoryDuty)
+    (remit : matter.withinRemit .municipality .transport) :
+    mustOrderCorrection matter .municipality .transport := ⟨violation, remit⟩
+
+example (matter : PreferentialTreatmentCase)
+    (outsideRemit : ¬ matter.withinRemit .county .education) :
+    ¬ mustOrderCorrection matter .county .education :=
+  fun duty => outsideRemit duty.2
+```
+
+</details>
+
+### [辽宁省职业教育条例](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a75f548450eef)
+
+索引公布日 2025-09-26，施行日 2025-12-01。
+
+> 第三条　职业教育必须坚持和加强中国共产党的全面领导，坚持社会主义办学方向，贯彻国家的教育方针，坚持服务学生全面发展和经济社会发展，以提升职业学校关键能力为基础，以深化产教融合为重点，以推动职普融通为关键，统筹职业教育、高等教育、继续教育协同创新，有效推进现代职业教育体系建设，切实提高职业教育的质量、适应性和吸引力，培养更多高素质技术技能人才、能工巧匠、大国工匠。
+
+[第 3 条 · 仅核对“以……为基础、以……为重点、以……为关键”三项定位，办学方针与其他要求另核 · 查看 Lean 形式化](辽宁省职业教育条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对“以……为基础、以……为重点、以……为关键”三项定位，办学方针与其他要求另核。提升职业学校关键能力是基础，深化产教融合是重点，推动职普融通是关键。 -/
+inductive Priority where
+  | capacity | industryEducation | vocationalGeneral
+  deriving DecidableEq
+
+def threePriorities (foundation focus key : Priority) : Prop :=
+  foundation = .capacity ∧ focus = .industryEducation ∧ key = .vocationalGeneral
+
+theorem focus_and_key_cannot_swap (base : Priority) :
+    ¬ threePriorities base .vocationalGeneral .industryEducation := by
+  simp [threePriorities]
+
+example : threePriorities .capacity .industryEducation .vocationalGeneral := ⟨rfl, rfl, rfl⟩
+example : ¬ threePriorities .industryEducation .capacity .vocationalGeneral := by
+  simp [threePriorities]
+```
+
+</details>
+
+### [辽宁省职工劳动权益保障条例](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710674f39778ae)
+
+索引公布日 2019-09-27，施行日 2019-09-27。
+
+> 第四十六条　用人单位违反本条例规定的其他行为，法律、法规有规定的，按照有关规定处理。
+
+[第 46 条 · 全条 · 查看 Lean 形式化](辽宁省职工劳动权益保障条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。用人单位的其他违反本条例行为，法律、法规有规定的，按照有关规定处理。 -/
+structure ResidualViolationCase where
+  otherEmployerViolation : Prop
+  lawHasProvision : Prop
+  regulationHasProvision : Prop
+
+def mustHandleUnderApplicableProvision (matter : ResidualViolationCase) : Prop :=
+  matter.otherEmployerViolation ∧ (matter.lawHasProvision ∨ matter.regulationHasProvision)
+
+theorem residualViolationReferral (matter : ResidualViolationCase) :
+    mustHandleUnderApplicableProvision matter ↔
+      matter.otherEmployerViolation ∧
+        (matter.lawHasProvision ∨ matter.regulationHasProvision) := Iff.rfl
+
+example (matter : ResidualViolationCase) (violation : matter.otherEmployerViolation)
+    (provision : matter.regulationHasProvision) :
+    mustHandleUnderApplicableProvision matter := ⟨violation, Or.inr provision⟩
+
+example (matter : ResidualViolationCase) (noLaw : ¬ matter.lawHasProvision)
+    (noRegulation : ¬ matter.regulationHasProvision) :
+    ¬ mustHandleUnderApplicableProvision matter :=
+  fun duty => duty.2.elim noLaw noRegulation
+```
+
+</details>
+
+### [辽宁省节约能源条例](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a1b122b7464ae)
+
+索引公布日 2023-07-31，施行日 2023-07-31。
+
+> 第八条　对政府投资固定资产项目的，建设单位在报送项目可行性研究报告前，需取得节能审查机关出具的节能审查意见。对企业投资固定资产项目的，建设单位需在开工建设前取得节能审查机关出具的节能审查意见。
+> 未按国家规定进行节能审查，或者节能审查未通过的项目，建设单位不得开工建设，已经建成的不得投入生产、使用。
+
+[第 8 条 · 固定资产项目开工和建成后投入生产、使用 · 查看 Lean 形式化](辽宁省节约能源条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 固定资产项目开工和建成后投入生产、使用。项目未按国家规定审查或者审查未通过时不得开工，建成时不得投入生产、使用 -/
+def startBarred (reviewCompliant passed : Bool) : Bool :=
+  !reviewCompliant || !passed
+
+def operationBarred (completed reviewCompliant passed : Bool) : Bool :=
+  completed && startBarred reviewCompliant passed
+
+theorem completedProjectCannotEnterUseAfterFailedReview (reviewCompliant : Bool) :
+    operationBarred true reviewCompliant false = true := by
+  simp [operationBarred, startBarred]
+
+example : operationBarred true false true = true := by decide
+example : operationBarred true true true = false := by decide
+```
+
+</details>
+
+> 第十条　省人民政府发展和改革部门会同有关部门根据国家公布的主要用能设备能效指标和单位产品能耗指标，制定我省主要用能设备能效指标和单位产品能耗指标，并根据科学技术发展水平适时进行调整。
+> 企业生产的用能产品达不到国家强制性能效标准和单位产品能耗超过国家、省规定的限额指标的；或者生产过程中单位产品能耗超过国家、省规定的限额指标的，应当责令限期治理。限期治理由县级以上人民政府管理节能工作部门按照国务院规定的权限决定。
+
+[第 10 条 · 第二款限期治理的触发条件 · 查看 Lean 形式化](辽宁省节约能源条例.lean#L30)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款限期治理的触发条件。企业生产的用能产品同时不达强制能效标准且超单位产品能耗限额，或生产过程单位产品超限时责令限期治理 -/
+def correctionDue (productBelowEfficiency productAboveLimit processAboveLimit : Bool) : Bool :=
+  (productBelowEfficiency && productAboveLimit) || processAboveLimit
+
+theorem processOverageTriggersCorrection (productBelowEfficiency productAboveLimit : Bool) :
+    correctionDue productBelowEfficiency productAboveLimit true = true := by
+  simp [correctionDue]
+
+example : correctionDue false false true = true := by decide
+example : correctionDue true false false = false := by decide
+```
+
+</details>
+
+### [辽宁省行政审批中介服务管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c00dae5018c1ffa5c217495)
+
+索引公布日 2023-11-17，施行日 2023-11-17。
+
+> 第七条　除法律、法规、国务院决定规定的中介服务事项外，行政审批部门不得以任何形式要求申请人委托中介服务机构开展服务，提供相关中介服务材料。
+> 除法律、法规、国务院决定明确规定的资质资格许可外，行政审批部门不得设定中介服务机构资质资格审批；不得设定区域性、行业性、部门间中介服务机构执业限制；不得通过限额管理控制中介服务机构数量、服务范围。
+
+[第 7 条 · 第一款 · 查看 Lean 形式化](辽宁省行政审批中介服务管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款。行政审批部门要求申请人委托中介服务和提供相关材料的，限于法律、法规或者国务院决定规定的事项。 -/
+def barredIntermediaryRequirement (mandatory law regulation stateCouncilDecision : Prop) : Prop :=
+  mandatory ∧ ¬ (law ∨ regulation ∨ stateCouncilDecision)
+
+theorem noBasisBarsMandatoryIntermediation (mandatory law regulation decision : Prop)
+    (request : mandatory) (noLaw : ¬ law) (noRegulation : ¬ regulation)
+    (noDecision : ¬ decision) :
+    barredIntermediaryRequirement mandatory law regulation decision :=
+  ⟨request, fun basis => basis.elim noLaw (fun remaining => remaining.elim noRegulation noDecision)⟩
+
+example : barredIntermediaryRequirement True False False False :=
+  noBasisBarsMandatoryIntermediation _ _ _ _ trivial id id id
+
+example : ¬ barredIntermediaryRequirement True False True False :=
+  fun h => h.2 (Or.inr (Or.inl trivial))
+```
+
+</details>
+
+> 第二十条　省、市、县人民政府应当在自贸区、开发区等各类产业聚集区推行由政府统一组织，对一定区域内土地勘测、矿产压覆、地质灾害、水土保持、能源评价、文物保护、洪水影响、地震安全性、气候可行性等事项实行区域评估。
+
+[第 20 条 · 全条 · 查看 Lean 形式化](辽宁省行政审批中介服务管理条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。省、市、县人民政府在产业聚集区推行政府统一组织的区域评估。 -/
+def regionalAssessmentProgram (atEligibleLevel inIndustrialCluster designatedMatter
+    governmentOrganized : Prop) : Prop :=
+  atEligibleLevel ∧ inIndustrialCluster ∧ designatedMatter ∧ governmentOrganized
+
+theorem regionalAssessmentNeedsGovernmentOrganization
+    (eligible cluster matter organized : Prop)
+    (h : regionalAssessmentProgram eligible cluster matter organized) : organized :=
+  h.2.2.2
+
+example : regionalAssessmentProgram True True True True :=
+  ⟨trivial, trivial, trivial, trivial⟩
+
+example : ¬ regionalAssessmentProgram True True True False :=
+  fun h => regionalAssessmentNeedsGovernmentOrganization _ _ _ _ h
+```
+
+</details>
+
+### [辽宁省行政执法条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171ede4c219076d)
+
+索引公布日 2020-04-01，施行日 2020-04-01。
+
+> 第十三条　宪法、法律、法规、规章是行政执法的依据。地方性法规和地方政府规章与法律、行政法规规定不一致的，以法律、行政法规为行政执法依据。地方政府规章与地方性法规规定不一致的，以地方性法规为行政执法依据。
+
+[第 13 条 · 地方依据冲突 · 查看 Lean 形式化](辽宁省行政执法条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方依据冲突。地方性法规或地方政府规章与法律、行政法规规定冲突时，适用法律或行政法规。两类地方规定相互冲突时，适用地方性法规。 -/
+inductive EnforcementBasis where
+  | nationalLawOrRegulation | localRegulation
+  deriving DecidableEq
+
+def conflictPriority (localRegulationConflictsWithHigher localRuleConflictsWithHigher
+    localRegulationConflictsWithLocalRule : Bool) : Option EnforcementBasis :=
+  if localRegulationConflictsWithHigher || localRuleConflictsWithHigher then
+    some .nationalLawOrRegulation
+  else if localRegulationConflictsWithLocalRule then
+    some .localRegulation
+  else none
+
+theorem higher_norm_controls_joint_conflicts (localRuleConflict : Bool) :
+    conflictPriority true localRuleConflict true = some .nationalLawOrRegulation := by
+  simp [conflictPriority]
+
+example : conflictPriority false false true = some .localRegulation := by decide
+example : conflictPriority false false false = none := by decide
+```
+
+</details>
+
+> 第二十八条　省、市、县人民政府对所属部门和下级人民政府，上级人民政府部门对下级人民政府部门的行政执法活动实施监督。
+
+[第 28 条 · 行政执法层级监督 · 查看 Lean 形式化](辽宁省行政执法条例.lean#L35)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 行政执法层级监督。省、市、县人民政府监督所属部门和下级政府。上级政府部门监督下级政府部门的行政执法活动。 -/
+inductive SupervisoryActor where
+  | provincialMunicipalOrCountyGovernment | governmentDepartment
+
+inductive EnforcementRelationship where
+  | subordinateToGovernment | lowerGovernment | lowerGovernmentDepartment | other
+
+def supervisesEnforcement (actor : SupervisoryActor)
+    (relationship : EnforcementRelationship) : Bool :=
+  match actor, relationship with
+  | .provincialMunicipalOrCountyGovernment, .subordinateToGovernment
+  | .provincialMunicipalOrCountyGovernment, .lowerGovernment
+  | .governmentDepartment, .lowerGovernmentDepartment => true
+  | _, _ => false
+
+theorem department_supervision_requires_lower_department (relationship : EnforcementRelationship)
+    (h : supervisesEnforcement .governmentDepartment relationship = true) :
+    relationship = .lowerGovernmentDepartment := by
+  cases relationship <;> simp_all [supervisesEnforcement]
+
+example : supervisesEnforcement .provincialMunicipalOrCountyGovernment .lowerGovernment = true := by decide
+example : supervisesEnforcement .governmentDepartment .lowerGovernment = false := by decide
+```
+
+</details>
+
 ### [辽宁省规章设定罚款限额规定](https://flk.npc.gov.cn/detail?id=ff80818188321c0a01888a3952864510)
 
 索引公布日 2023-05-24，施行日 2023-05-24。
@@ -5027,6 +9933,433 @@ example : fineAssessmentFactors true true true true 101 100 = false := rfl
 
 </details>
 
+### [辽宁省计算机信息系统安全管理条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ef01872ed4)
+
+索引公布日 2013-09-27。
+
+> 第二十五条　从事测评业务的机构违反本条例第十三条第二款、第三款规定的，由公安机关给予警告，责令限期改正。
+
+[第 25 条 · 全条 · 查看 Lean 形式化](辽宁省计算机信息系统安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。从事测评业务的机构违反第十三条第二款或第三款规定的，由公安机关给予警告并责令限期改正。 -/
+inductive AssessmentRemedy where
+  | warning
+  | timeLimitedCorrection
+
+def assessmentRemedyRequired (isAssessmentAgency violatesSecond violatesThird : Prop) :
+    AssessmentRemedy → Prop
+  | .warning => isAssessmentAgency ∧ (violatesSecond ∨ violatesThird)
+  | .timeLimitedCorrection => isAssessmentAgency ∧ (violatesSecond ∨ violatesThird)
+
+theorem assessmentAgencyCorrectionAndWarning (violatesSecond violatesThird : Prop)
+    (violation : violatesSecond ∨ violatesThird) :
+    assessmentRemedyRequired True violatesSecond violatesThird .warning ∧
+    assessmentRemedyRequired True violatesSecond violatesThird .timeLimitedCorrection :=
+  ⟨⟨trivial, violation⟩, ⟨trivial, violation⟩⟩
+
+example : assessmentRemedyRequired True False True .timeLimitedCorrection :=
+  ⟨trivial, Or.inr trivial⟩
+example : ¬ assessmentRemedyRequired True False False .warning :=
+  fun duty => duty.2.elim id id
+```
+
+</details>
+
+> 第二十九条　公安机关和其他有关部门及其工作人员有下列情形之一的，对主管人员和直接责任人员给予行政处分；构成犯罪的，依法追究刑事责任：
+> （一）利用职权索取、收受贿赂，或者不履行法定职责的；
+> （二）泄露信息系统运营、使用单位或者个人的有关信息、资料及数据文件的；
+> （三）有其他徇私舞弊、玩忽职守、滥用职权行为的。
+
+[第 29 条 · 第一项、第三项及相应责任 · 查看 Lean 形式化](辽宁省计算机信息系统安全管理条例.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项、第三项及相应责任。列明的一般职务违法行为触发对主管人员和直接责任人员的行政处分；构成犯罪的依法追究刑事责任。 -/
+structure OfficialMisconduct where
+  usesOfficeForBribery : Prop
+  omitsStatutoryDuty : Prop
+  otherFavoritismOrNeglectOrAbuse : Prop
+  constitutesCrime : Prop
+
+def officialDisciplineRequired (matter : OfficialMisconduct) : Prop :=
+  matter.usesOfficeForBribery ∨ matter.omitsStatutoryDuty ∨
+    matter.otherFavoritismOrNeglectOrAbuse
+
+def officialCriminalAccountabilityRequired (matter : OfficialMisconduct) : Prop :=
+  officialDisciplineRequired matter ∧ matter.constitutesCrime
+
+theorem officialMisconductCrimeRequiresOffense (matter : OfficialMisconduct)
+    (duty : officialCriminalAccountabilityRequired matter) :
+    officialDisciplineRequired matter ∧ matter.constitutesCrime := duty
+
+example : officialDisciplineRequired ⟨False, True, False, False⟩ :=
+  Or.inr (Or.inl trivial)
+example : ¬ officialCriminalAccountabilityRequired ⟨False, True, False, False⟩ :=
+  fun duty => duty.2
+```
+
+</details>
+
+### [辽宁省计量监督条例](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017206848dbd36aa)
+
+索引公布日 2020-04-01，施行日 2020-04-01。
+
+> 第二十五条　现场计量交易的商品，应当明示计量操作过程和计量器具显示的示值，对方有异议的，应当重新操作并显示其示值。
+
+[第 25 条 · 现场计量交易的明示及异议处理 · 查看 Lean 形式化](辽宁省计量监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 现场计量交易的明示及异议处理。明示计量操作过程和器具示值。对方有异议时还须重新操作并显示示值。 -/
+def onsiteDisclosure (processShown readingShown disputed repeated newReadingShown : Bool) : Bool :=
+  processShown && readingShown && (!disputed || (repeated && newReadingShown))
+
+theorem objectionRequiresRedisplay (processShown readingShown repeated : Bool) :
+    onsiteDisclosure processShown readingShown true repeated false = false := by
+  cases processShown <;> cases readingShown <;> cases repeated <;> decide
+
+example : onsiteDisclosure true true false false false = true := rfl
+example : onsiteDisclosure true true true true false = false := rfl
+```
+
+</details>
+
+> 第三十一条　计量纠纷的调解或者仲裁，须从当事人知道或者应当知道其合法权益受损害之日起，在计量器具检定周期内提出。
+
+[第 31 条 · 计量纠纷申请的期间 · 查看 Lean 形式化](辽宁省计量监督条例.lean#L26)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 计量纠纷申请的期间。从知道或者应当知道权益受损害时起，在器具检定周期内提出调解或仲裁。 -/
+def applicationInPeriod (knowledgeElapsed verificationPeriod : Nat) : Prop :=
+  knowledgeElapsed ≤ verificationPeriod
+
+theorem applicationAtPeriodLimit (verificationPeriod : Nat) :
+    applicationInPeriod verificationPeriod verificationPeriod := Nat.le_refl _
+
+example : applicationInPeriod 5 30 := by unfold applicationInPeriod; decide
+example : ¬ applicationInPeriod 31 30 := by unfold applicationInPeriod; decide
+```
+
+</details>
+
+### [辽宁省财政监督条例](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdd3863ee7)
+
+索引公布日 2006-04-04。
+
+> 第十二条　财政部门应当对检查组提交的财政检查报告以及其他有关材料予以复核，并根据不同情况作出处理：
+> （一）对未发现有财政违法行为的被监督单位或者个人作出检查结论；
+> （二）对有财政违法行为的被监督单位或者个人依法作出行政处理、处罚决定；
+> （三）对不属于本部门职权范围的事项依法移送。
+
+[第 12 条 · 财政检查复核后的处理 · 查看 Lean 形式化](辽宁省财政监督条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政检查复核后的处理。财政部门复核后，对超出职权范围事项移送；对职权内事项按是否发现财政违法行为分别决定处理处罚或作出检查结论。 -/
+inductive FiscalReviewDisposition where
+  | inspectionConclusion | administrativeDecision | referral
+  deriving DecidableEq
+
+def fiscalReviewDisposition (reviewed inJurisdiction violationFound : Bool) :
+    Option FiscalReviewDisposition :=
+  if reviewed then
+    if inJurisdiction then
+      if violationFound then some .administrativeDecision else some .inspectionConclusion
+    else some .referral
+  else none
+
+theorem reviewedOutsideJurisdictionRefers (violationFound : Bool) :
+    fiscalReviewDisposition true false violationFound = some .referral := rfl
+
+example : fiscalReviewDisposition true true false = some .inspectionConclusion := by decide
+example : fiscalReviewDisposition true false true ≠ some .administrativeDecision := by decide
+```
+
+</details>
+
+> 第二十条　财政部门认为对有财政违法行为的被监督单位的有关主管人员和其他直接责任人员依法应当给予处分的，应当提出给予处分的书面建议，被监督单位或者其上级主管机关、监察机关应当依法及时作出决定，并将结果书面通知财政部门。
+
+[第 20 条 · 财政监督处分建议及反馈 · 查看 Lean 形式化](辽宁省财政监督条例.lean#L37)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 财政监督处分建议及反馈。财政部门认为有关主管人员和其他直接责任人员依法应处分时，提出书面建议，相关单位或机关依法及时决定并书面反馈。 -/
+def disciplinaryProcedure (disciplineWarranted writtenProposal timelyLawfulDecision writtenNotice : Bool) : Bool :=
+  !disciplineWarranted || (writtenProposal && timelyLawfulDecision && writtenNotice)
+
+theorem missingWrittenNoticeFails (writtenProposal timelyLawfulDecision : Bool) :
+    disciplinaryProcedure true writtenProposal timelyLawfulDecision false = false := by
+  simp [disciplinaryProcedure]
+
+example : disciplinaryProcedure true true true true = true := by decide
+example : disciplinaryProcedure true true true false = false := by decide
+```
+
+</details>
+
+### [辽宁省货物运输车辆超限超载治理条例](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e5074b332e1)
+
+索引公布日 2021-05-27，施行日 2021-05-27。
+
+> 第四条　省、市、县（含县级市、区，下同）人民政府交通运输主管部门及其公路管理机构和道路运输管理机构、公安机关交通管理部门，应当按照职责分工负责本行政区域内货运车辆超限超载治理工作。
+> 工业和信息化、市场监督管理、财政、发展改革等有关行政管理部门，应当按照各自职责做好货运车辆超限超载治理的相关工作。
+> 乡（镇）人民政府应当支持和配合有关行政管理部门开展货运车辆超限超载治理工作。
+
+[第 4 条 · 第三款 · 查看 Lean 形式化](辽宁省货物运输车辆超限超载治理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三款。乡镇人民政府应支持和配合有关行政管理部门开展货运车辆超限超载治理工作。 -/
+inductive LocalGovernmentLevel where
+  | township
+  | county
+  | city
+  | province
+  deriving DecidableEq
+
+inductive LocalAssistance where
+  | support
+  | cooperation
+
+def localAssistanceRequired (level : LocalGovernmentLevel) (relevantWork : Prop) :
+    LocalAssistance → Prop
+  | .support => level = .township ∧ relevantWork
+  | .cooperation => level = .township ∧ relevantWork
+
+theorem townshipSupportAndCooperation (relevantWork : Prop) (underway : relevantWork) :
+    localAssistanceRequired .township relevantWork .support ∧
+    localAssistanceRequired .township relevantWork .cooperation :=
+  ⟨⟨rfl, underway⟩, ⟨rfl, underway⟩⟩
+
+example : localAssistanceRequired .township True .support := ⟨rfl, trivial⟩
+example : ¬ localAssistanceRequired .county True .cooperation := fun duty => by cases duty.1
+```
+
+</details>
+
+> 第二十六条　公路管理机构和公安机关交通管理部门发现货运车辆超限超载的，除依法予以卸载、处罚外，应当将货运车辆违法装载信息抄告车籍所在地道路运输管理机构。
+> 道路运输管理机构应当收集和整理货运车辆违法装载信息，将货运车辆超限超载违法行为纳入货运经营者质量信誉考核和驾驶人诚信考核范围，并将考核结果向社会公开。
+
+[第 26 条 · 第一款抄告程序 · 查看 Lean 形式化](辽宁省货物运输车辆超限超载治理条例.lean#L42)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款抄告程序。指定机构发现货运车辆超限超载后，应将违法装载信息抄告车籍所在地道路运输管理机构。 -/
+inductive DiscoveringAgency where
+  | highwayAdministration
+  | trafficPolice
+  | other
+  deriving DecidableEq
+
+def unlawfulLoadNoticeDestination (agency : DiscoveringAgency) (violationFound : Bool)
+    (registrationJurisdiction : Nat) : Option Nat :=
+  if violationFound && (agency != .other) then some registrationJurisdiction else none
+
+theorem notificationFollowsVehicleRegistration (agency : DiscoveringAgency)
+    (registrationJurisdiction : Nat)
+    (authorized : agency = .highwayAdministration ∨ agency = .trafficPolice) :
+    unlawfulLoadNoticeDestination agency true registrationJurisdiction =
+      some registrationJurisdiction := by
+  rcases authorized with rfl | rfl <;> rfl
+
+example : unlawfulLoadNoticeDestination .trafficPolice true 2 = some 2 := by decide
+example : unlawfulLoadNoticeDestination .highwayAdministration false 1 = none := by decide
+```
+
+</details>
+
+### [辽宁省道路交通安全违法行为罚款执行标准规定](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f83691be03055)
+
+索引公布日 2019-07-30，施行日 2019-07-30。
+
+> 第十一条　行人违反交通管制规定强行通行，不听劝阻的，处200元罚款。
+
+[第 11 条 · 仅涉及行人的该项罚款，行为事实和管制规定另核 · 查看 Lean 形式化](辽宁省道路交通安全违法行为罚款执行标准规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅涉及行人的该项罚款，行为事实和管制规定另核。行人违反交通管制规定强行通行且不听劝阻时，本项规定罚款二百元。 -/
+def pedestrianFine (pedestrian contravention forcedPass ignoredAdvice : Bool) : Option Nat :=
+  if pedestrian && contravention && forcedPass && ignoredAdvice then some 200 else none
+
+theorem bothRequired (a b c d : Bool) (h : pedestrianFine a b c d = some 200) :
+    c = true ∧ d = true := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp_all [pedestrianFine]
+
+example : pedestrianFine true true true true = some 200 := rfl
+example : pedestrianFine true true true false = none := rfl
+example : pedestrianFine true true false true = none := rfl
+```
+
+</details>
+
+### [辽宁省道路运输管理条例](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff7fc1c6514)
+
+索引公布日 2023-11-17，施行日 2023-11-17。
+
+> 第二十五条　旅游客运按照营运方式分为定线旅游客运和非定线旅游客运。
+> 定线旅游客运按照客运班车管理，并按照批准的线路行驶，在核定的发车点、旅游点停靠。非定线旅游客运按照客运包车管理。
+
+[第 25 条 · 仅核对旅游客运管理类别及定线客运行驶停靠条件 · 查看 Lean 形式化](辽宁省道路运输管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对旅游客运管理类别及定线客运行驶停靠条件。定线按班车管理，线路须经批准并在核定点停靠。非定线按包车管理。 -/
+inductive Management where
+  | regular | chartered
+  deriving DecidableEq
+
+def tourRouteOK (fixed : Bool) (kind : Management) (approvedRoute approvedStops : Bool) : Bool :=
+  if fixed then decide (kind = .regular) && approvedRoute && approvedStops
+  else decide (kind = .chartered)
+
+theorem lineNeedsApprovedRoute (kind : Management) : tourRouteOK true kind false true = false := by
+  simp [tourRouteOK]
+example : tourRouteOK true .regular true true = true := rfl
+example : tourRouteOK true .chartered true true = false := rfl
+example : tourRouteOK false .chartered false false = true := rfl
+```
+
+</details>
+
+### [辽宁省邮政条例](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a1b144c0764cb)
+
+索引公布日 2023-07-31，施行日 2023-07-31。
+
+> 第七条　非营利性邮政设施建设用地，按照国家有关土地管理的法律、法规予以划拨。
+
+[第 7 条 · 仅核对邮政设施建设用地划拨分支，具体土地管理依据另核 · 查看 Lean 形式化](辽宁省邮政条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对邮政设施建设用地划拨分支，具体土地管理依据另核。须属于非营利性邮政设施建设用地，适用国家有关土地管理规定。 -/
+def allocationRoute (postalFacility constructionUse nonProfit landRulesSatisfied : Bool) : Bool :=
+  postalFacility && constructionUse && nonProfit && landRulesSatisfied
+
+theorem profitOutside (a b d : Bool) : allocationRoute a b false d = false := by
+  simp [allocationRoute]
+example : allocationRoute true true true true = true := rfl
+example : allocationRoute true true true false = false := rfl
+example : allocationRoute false true true true = false := rfl
+```
+
+</details>
+
+### [辽宁省铁路安全管理条例](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d6c6ac2b0362)
+
+索引公布日 2020-11-25，施行日 2021-02-01。
+
+> 第三十条　在道路与铁路并行路段，道路与铁路同步建设的，安全防撞等设施和警示标志的设置、管理和维护，由道路管理部门或者道路经营企业与铁路建设单位或者铁路运输企业按照公平合理的原则协商确定；道路建设在后的，安全防撞等设施和警示标志由道路管理部门或者道路经营企业负责设置、管理和维护；铁路建设在后的，安全防撞等设施和警示标志由铁路建设单位或者铁路运输企业负责设置，并按照规定移交道路管理部门或者道路经营企业管理和维护。
+
+[第 30 条 · 仅核对并行路段按建设先后的责任分配，协商内容、移交手续另核 · 查看 Lean 形式化](辽宁省铁路安全管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对并行路段按建设先后的责任分配，协商内容、移交手续另核。同步建设由双方协商。道路后建由道路方负责。铁路后建由铁路方设置后移交道路方管理维护。 -/
+inductive Timing where
+  | simultaneous | roadLater | railLater
+inductive Party where
+  | negotiate | road | rail
+  deriving DecidableEq
+
+def parties (parallel : Bool) (timing : Timing) : Option (Party × Party) :=
+  if !parallel then none else
+    match timing with
+    | .simultaneous => some (.negotiate, .negotiate)
+    | .roadLater => some (.road, .road)
+    | .railLater => some (.rail, .road)
+
+theorem laterRailHandover (x y : Party) (h : parties true .railLater = some (x,y)) :
+    x ≠ y := by
+  cases x <;> cases y <;> simp_all [parties]
+example : parties true .roadLater = some (.road, .road) := rfl
+example : parties true .simultaneous = some (.negotiate, .negotiate) := rfl
+example : parties false .railLater = none := rfl
+```
+
+</details>
+
+### [辽宁省防沙治沙条例](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810c552512e)
+
+索引公布日 2009-05-27。
+
+> 第十四条　在综合治理区内禁止放牧、开垦、挖沙，禁止采伐天然林和砍挖灌木、野生药材及其他固沙植物，禁止对人工林进行除依法可以抚育更新性质之外的采伐。
+
+[第 14 条 · 仅核对综合治理区内天然林和人工林采伐分支，林种及法定抚育更新性质由外部确认 · 查看 Lean 形式化](辽宁省防沙治沙条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对综合治理区内天然林和人工林采伐分支，林种及法定抚育更新性质由外部确认。天然林禁止采伐，人工林禁止依法可以抚育更新性质以外的采伐。 -/
+inductive Forest where
+  | natural | planted
+
+def cuttingBar (inZone : Bool) (kind : Forest) (lawfulTending : Bool) : Bool :=
+  inZone && match kind with
+    | .natural => true
+    | .planted => !lawfulTending
+
+theorem noExtensionToNatural (f : Bool) : cuttingBar true .natural f = true := rfl
+example : cuttingBar true .planted true = false := rfl
+example : cuttingBar true .planted false = true := rfl
+example : cuttingBar false .natural false = false := rfl
+```
+
+</details>
+
+### [辽宁省防范和处置金融风险条例](https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171c89181cb0db4)
+
+索引公布日 2020-04-01，施行日 2020-06-01。
+
+> 第二十六条　地方金融从业机构违反本条例规定，不履行风险防范业务规则和管理制度的，由省地方金融监管部门视情节轻重，对其实施约谈、限期整改，并依法采取相应的监管措施。
+
+[第 26 条 · 仅核对监管主体和约谈、限期整改环节，情节及其他监管措施另核 · 查看 Lean 形式化](辽宁省防范和处置金融风险条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 仅核对监管主体和约谈、限期整改环节，情节及其他监管措施另核。地方金融从业机构存在本项违规时，由省地方金融监管部门视情节轻重实施约谈、限期整改。 -/
+def regulatorySteps (localOperator specifiedBreach provincialOffice assessed interviewed correctionDeadline : Bool) : Bool :=
+  localOperator && specifiedBreach && provincialOffice && assessed && interviewed && correctionDeadline
+
+theorem bothMeasures (a b c d : Bool) : regulatorySteps a b c d true false = false := by
+  simp [regulatorySteps]
+example : regulatorySteps true true true true true true = true := rfl
+example : regulatorySteps true true false true true true = false := rfl
+example : regulatorySteps true true true false true true = false := rfl
+```
+
+</details>
+
 ## 法规目录
 
 点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。
@@ -5038,32 +10371,32 @@ example : fineAssessmentFactors true true true true 101 100 = false := rfl
 | [辽宁省专利条例](原文/辽宁省专利条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a441018114067e850f18) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L35) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 9 条 · 义务](行为规范001.lean#L589) · [第 10 条 · 条件义务](条文补录401.lean#L15) · [第 12 条 · 可选行为记录](条文补录9901.lean#L31) · [第 13 条 · 并列两项任务](条文补录1101.lean#L13) · [第 14 条 · 健全或完善事项](条文补录1601.lean#L77) · [第 15 条 · 条件许可行为](条文补录901.lean#L12) · [第 16 条 · 义务](行为规范001.lean#L593) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 18 条 · 并列行动分别核对](条文补录6001.lean#L40) · [第 19 条 · 义务](行为规范001.lean#L597) · [第 20 条 · 两项禁止](条文补录601.lean#L14) · [22](辽宁省专利条例.lean#L11) · [第 23 条 · 可选组织及规划](条文补录3101.lean#L26) · [第 25 条 · 义务](行为规范001.lean#L601) · [第 26 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 27 条 · 义务](行为规范001.lean#L605) · [第 28 条 · 义务](行为规范001.lean#L609) · [29](辽宁省专利条例.lean#L31) · [第 30 条 · 任一情形](条文补录001.lean#L27) · [第 31 条 · 列举情形之一](条文补录301.lean#L51) · [第 32 条 · 任一情形](条文补录001.lean#L45) · [第 33 条 · 清单禁止适用](条文补录2001.lean#L13) · [第 34 条 · 义务](行为规范001.lean#L613) · [第 36 条 · 责令事项核对](条文补录2601.lean#L12) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L11) |
 | [辽宁省东水济辽工程管理条例](原文/辽宁省东水济辽工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202c23e8b3282) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 3 条 · 地域和事项](条文补录301.lean#L75) · [第 4 条 · 并列原则核对](条文补录1401.lean#L26) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 6 条 · 直接负责事项](条文补录801.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L620) · [8](辽宁省东水济辽工程管理条例.lean#L11) · [第 11 条 · 分句条件义务](条文补录601.lean#L27) · [第 15 条 · 清单禁止适用](条文补录2001.lean#L27) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 17 条 · 分句条件义务](条文补录601.lean#L40) · [第 18 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 19 条 · 义务](行为规范001.lean#L624) · [20](辽宁省东水济辽工程管理条例.lean#L33) · [第 21 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 22 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 23 条 · 义务](行为规范001.lean#L628) · [第 24 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L632) · [第 26 条 · 义务](行为规范001.lean#L636) · [第 27 条 · 并列两项任务](条文补录1101.lean#L26) · [第 28 条 · 条件义务](条文补录401.lean#L28) · [第 29 条 · 义务](行为规范001.lean#L640) · [第 30 条 · 义务](行为规范001.lean#L644) · [第 31 条 · 义务](行为规范001.lean#L648) · [第 33 条 · 罚款区间](条文补录001.lean#L64) · [第 34 条 · 罚款区间](数值规则.lean#L11) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L26) |
 | [辽宁省中医药条例](原文/辽宁省中医药条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00dae5018c1fe608a873ea) | 61 | [第 2 条 · 地域和事项](条文补录301.lean#L91) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 5 条 · 义务](行为规范001.lean#L655) · [第 6 条 · 条件义务](条文补录401.lean#L41) · [第 10 条 · 义务](行为规范001.lean#L659) · [第 11 条 · 条件义务](条文补录401.lean#L54) · [第 12 条 · 数量下限](条文补录101.lean#L13) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L54) · [第 15 条 · 任一情形](条文补录001.lean#L83) · [第 17 条 · 义务](行为规范001.lean#L663) · [第 18 条 · 义务](行为规范001.lean#L667) · [第 20 条 · 义务](行为规范001.lean#L671) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 24 条 · 义务](行为规范001.lean#L675) · [第 25 条 · 义务](行为规范001.lean#L679) · [第 26 条 · 义务](行为规范001.lean#L683) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 30 条 · 义务](行为规范001.lean#L687) · [第 32 条 · 条件禁止](条文补录401.lean#L67) · [第 33 条 · 鼓励事项](条文补录1501.lean#L54) · [34](辽宁省中医药条例.lean#L11) · [第 36 条 · 并列两项任务](条文补录1101.lean#L39) · [第 37 条 · 会同办理](条文补录1201.lean#L13) · [第 38 条 · 义务](行为规范001.lean#L691) · [39](辽宁省中医药条例.lean#L38) · [第 41 条 · 义务](行为规范001.lean#L695) · [第 42 条 · 义务](行为规范001.lean#L699) · [第 43 条 · 两项禁止](条文补录601.lean#L53) · [第 46 条 · 义务](行为规范001.lean#L703) · [第 47 条 · 义务](行为规范001.lean#L707) · [第 48 条 · 健全或完善事项](条文补录1601.lean#L116) · [第 49 条 · 健全或完善事项](条文补录1601.lean#L129) · [第 50 条 · 义务](行为规范001.lean#L711) · [第 53 条 · 条件许可行为](条文补录901.lean#L25) · [第 55 条 · 义务](行为规范001.lean#L715) · [第 56 条 · 义务](行为规范001.lean#L719) · [第 59 条 · 罚款区间](数值规则.lean#L27) · [第 60 条 · 法律法规转致](条文补录1001.lean#L39) · [第 61 条 · 施行日](条文补录001.lean#L101) |
-| [辽宁省义务教育条例](原文/辽宁省义务教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612800402f418b) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 可选办理方式](条文补录3101.lean#L68) · [第 3 条 · 直接负责事项](条文补录801.lean#L26) · [第 4 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 6 条 · 并列义务](条文补录401.lean#L80) · [第 7 条 · 并列公开核对](条文补录2301.lean#L12) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 9 条 · 义务](行为规范001.lean#L726) · [第 10 条 · 义务](行为规范001.lean#L730) · [第 11 条 · 义务](行为规范001.lean#L734) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 13 条 · 标准规范核对](条文补录1401.lean#L39) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 15 条 · 义务](行为规范001.lean#L738) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 17 条 · 办理管理主体](条文补录2201.lean#L12) · [第 19 条 · 禁止](行为规范001.lean#L742) · [第 20 条 · 义务](行为规范001.lean#L746) · [第 21 条 · 义务](行为规范001.lean#L750) · [第 22 条 · 义务](行为规范001.lean#L754) · [第 23 条 · 组织活动](条文补录1701.lean#L25) · [第 24 条 · 并列四项任务](条文补录1101.lean#L52) · [第 25 条 · 义务](行为规范001.lean#L758) · [第 26 条 · 禁止行为](条文补录001.lean#L114) · [第 27 条 · 义务](行为规范001.lean#L762) · [第 28 条 · 义务](行为规范001.lean#L766) · [29](辽宁省义务教育条例.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L770) · [第 31 条 · 禁止行为](条文补录001.lean#L134) · [第 32 条 · 义务](行为规范001.lean#L774) · [第 33 条 · 办理管理主体](条文补录2201.lean#L25) · [第 34 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [36](辽宁省义务教育条例.lean#L26) · [第 38 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 39 条 · 责令事项核对](条文补录2601.lean#L26) · [第 40 条 · 责令改正事项核对](条文补录8901.lean#L11) |
+| [辽宁省义务教育条例](原文/辽宁省义务教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612800402f418b) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 可选办理方式](条文补录3101.lean#L68) · [第 3 条 · 直接负责事项](条文补录801.lean#L26) · [第 4 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 5 条 · 行动合法性核对](条文补录2501.lean#L39) · [第 6 条 · 并列义务](条文补录401.lean#L80) · [第 7 条 · 并列公开核对](条文补录2301.lean#L12) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 9 条 · 义务](行为规范001.lean#L726) · [第 10 条 · 义务](行为规范001.lean#L730) · [第 11 条 · 义务](行为规范001.lean#L734) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 13 条 · 标准规范核对](条文补录1401.lean#L39) · [第 14 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 15 条 · 义务](行为规范001.lean#L738) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 17 条 · 办理管理主体](条文补录2201.lean#L12) · [第 19 条 · 禁止](行为规范001.lean#L742) · [第 20 条 · 义务](行为规范001.lean#L746) · [第 21 条 · 义务](行为规范001.lean#L750) · [第 22 条 · 义务](行为规范001.lean#L754) · [第 23 条 · 组织活动](条文补录1701.lean#L25) · [第 24 条 · 并列四项任务](条文补录1101.lean#L52) · [第 25 条 · 义务](行为规范001.lean#L758) · [第 26 条 · 禁止行为](条文补录001.lean#L114) · [第 27 条 · 义务](行为规范001.lean#L762) · [第 28 条 · 义务](行为规范001.lean#L766) · [29](辽宁省义务教育条例.lean#L11) · [第 30 条 · 义务](行为规范001.lean#L770) · [第 31 条 · 禁止行为](条文补录001.lean#L134) · [第 32 条 · 义务](行为规范001.lean#L774) · [第 33 条 · 办理管理主体](条文补录2201.lean#L25) · [第 34 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 35 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [36](辽宁省义务教育条例.lean#L26) · [第 38 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 39 条 · 责令事项核对](条文补录2601.lean#L26) · [第 40 条 · 责令改正事项核对](条文补录8901.lean#L11) |
 | [辽宁省乡村振兴促进条例](原文/辽宁省乡村振兴促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a75c8673b0f97) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L107) · [第 4 条 · 义务](行为规范001.lean#L781) · [第 5 条 · 各级职责](条文补录701.lean#L14) · [第 6 条 · 职责分工事项](条文补录801.lean#L41) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 9 条 · 义务](行为规范001.lean#L785) · [第 11 条 · 推进职责核对](条文补录2801.lean#L78) · [第 12 条 · 义务](行为规范001.lean#L789) · [第 13 条 · 义务](行为规范001.lean#L793) · [第 14 条 · 义务](行为规范001.lean#L797) · [第 15 条 · 义务](行为规范001.lean#L801) · [第 16 条 · 义务](行为规范001.lean#L805) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 20 条 · 义务](行为规范001.lean#L809) · [第 21 条 · 义务](行为规范001.lean#L813) · [22](辽宁省乡村振兴促进条例.lean#L11) · [第 23 条 · 并列两项任务](条文补录1101.lean#L65) · [第 24 条 · 各级职责](条文补录701.lean#L27) · [第 25 条 · 义务](行为规范001.lean#L817) · [第 26 条 · 义务](行为规范001.lean#L821) · [第 27 条 · 义务](行为规范001.lean#L825) · [第 28 条 · 义务](行为规范001.lean#L829) · [第 29 条 · 加强工作](条文补录1701.lean#L38) · [第 30 条 · 义务](行为规范001.lean#L833) · [第 31 条 · 义务](行为规范001.lean#L837) · [第 32 条 · 义务](行为规范001.lean#L841) · [第 33 条 · 加强工作](条文补录1701.lean#L51) · [第 35 条 · 健全或完善事项](条文补录1601.lean#L142) · [第 37 条 · 义务](行为规范001.lean#L845) · [第 39 条 · 义务](行为规范001.lean#L849) · [第 40 条 · 并列两项任务](条文补录1101.lean#L78) · [第 41 条 · 义务](行为规范001.lean#L853) · [42](辽宁省乡村振兴促进条例.lean#L27) · [第 43 条 · 先义务后禁止分句核对](条文补录4901.lean#L12) · [第 44 条 · 行动优先性核对](条文补录2501.lean#L52) · [第 45 条 · 义务](行为规范001.lean#L857) · [第 46 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 47 条 · 各级职责](条文补录701.lean#L40) · [第 48 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 49 条 · 义务](行为规范001.lean#L861) · [第 50 条 · 报告报送要求](条文补录2401.lean#L11) · [第 51 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 52 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 53 条 · 施行日](条文补录001.lean#L154) |
 | [辽宁省乡镇人民代表大会工作条例](原文/辽宁省乡镇人民代表大会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dd1c93fd54abb) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 3 条 · 工作措施与目标分列核对](条文补录10401.lean#L164) · [第 4 条 · 每届会议任期起止核对](条文补录4601.lean#L10) · [第 5 条 · 清单职权适用](条文补录2001.lean#L41) · [第 6 条 · 行使条件与完整事项](条文补录2101.lean#L51) · [第 7 条 · 数量下限](条文补录101.lean#L26) · [第 8 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 9 条 · 数量上限](条文补录101.lean#L39) · [第 10 条 · 履行时间限定核对](条文补录6201.lean#L10) · [第 11 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 12 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 13 条 · 通知告知要求](条文补录2401.lean#L24) · [第 14 条 · 过半数](条文补录101.lean#L51) · [第 15 条 · 主体许可行为](条文补录901.lean#L38) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 17 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 18 条 · 条件许可行为](条文补录901.lean#L51) · [第 19 条 · 通知告知要求](条文补录2401.lean#L37) · [第 20 条 · 可选程序对象核对](条文补录2901.lean#L26) · [21](辽宁省乡镇人民代表大会工作条例.lean#L11) · [第 22 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 23 条 · 禁止行为与对象同案核对](条文补录7601.lean#L92) · [第 24 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 28 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 29 条 · 主体许可行为](条文补录901.lean#L64) · [第 30 条 · 过半数](条文补录101.lean#L64) · [32](辽宁省乡镇人民代表大会工作条例.lean#L26) |
 | [辽宁省人力资源市场条例](原文/辽宁省人力资源市场条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193ec6834103779) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 地域和事项](条文补录301.lean#L123) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 义务](行为规范001.lean#L868) · [第 7 条 · 工作措施与目标分列核对](条文补录10401.lean#L183) · [第 8 条 · 制度建立和完善分项核对](条文补录7201.lean#L26) · [第 9 条 · 鼓励事项](条文补录1501.lean#L82) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L65) · [11](辽宁省人力资源市场条例.lean#L11) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 13 条 · 明示途径核对](条文补录2701.lean#L25) · [第 14 条 · 并列两项任务](条文补录1101.lean#L91) · [15](辽宁省人力资源市场条例.lean#L33) · [第 16 条 · 义务](行为规范001.lean#L872) · [第 17 条 · 义务](行为规范001.lean#L876) · [第 18 条 · 两项措施逐项核对](条文补录10401.lean#L202) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 22 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 23 条 · 义务](行为规范001.lean#L880) · [第 24 条 · 日数余量](条文补录001.lean#L167) · [第 25 条 · 期限余量](数值规则.lean#L40) · [第 26 条 · 日数余量](条文补录001.lean#L182) · [第 27 条 · 义务](行为规范001.lean#L884) · [第 28 条 · 义务](行为规范001.lean#L888) · [第 29 条 · 条件义务](条文补录401.lean#L93) · [第 30 条 · 未满周岁](条文补录101.lean#L78) · [第 31 条 · 规定要求核对](条文补录1401.lean#L52) · [第 32 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 33 条 · 条件禁止](条文补录401.lean#L106) · [第 34 条 · 条件权利行使](条文补录901.lean#L77) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 37 条 · 义务](行为规范001.lean#L892) · [第 38 条 · 义务](行为规范001.lean#L896) · [第 39 条 · 履行时间限定核对](条文补录6201.lean#L26) · [第 40 条 · 义务](行为规范001.lean#L900) · [第 41 条 · 义务](行为规范001.lean#L904) · [第 42 条 · 主体许可行为](条文补录901.lean#L90) · [第 43 条 · 任一情形](条文补录001.lean#L195) · [第 44 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 45 条 · 罚款区间](条文补录001.lean#L213) · [第 46 条 · 法律法规转致](条文补录1001.lean#L52) · [第 47 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) |
 | [辽宁省人口与计划生育条例](原文/辽宁省人口与计划生育条例.md) | [法源](https://wjw.shenyang.gov.cn/zwgk/fdzdgknr/rkjcyjtfz/202208/t20220803_3794939.html) | 36 | [19](辽宁省人口与计划生育条例.lean#L16) |
-| [辽宁省人民代表大会代表建议、批评和意见工作条例](原文/辽宁省人民代表大会代表建议、批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f760e1ea5) | 28 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L12) · [第 3 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 6 条 · 条件义务](条文补录401.lean#L119) · [第 9 条 · 办理管理主体](条文补录2201.lean#L38) · [第 10 条 · 办理管理主体](条文补录2201.lean#L51) · [第 11 条 · 条件义务](条文补录401.lean#L132) · [12](辽宁省人民代表大会代表建议、批评和意见工作条例.lean#L11) · [第 14 条 · 期限余量](数值规则.lean#L53) · [第 15 条 · 如实提供](条文补录1201.lean#L26) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 17 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 数量上限](条文补录101.lean#L102) · [20](辽宁省人民代表大会代表建议、批评和意见工作条例.lean#L25) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 22 条 · 可选办理方式](条文补录3101.lean#L96) · [第 23 条 · 义务限定核对·所涉对象](条文补录10001.lean#L33) · [第 24 条 · 义务](行为规范001.lean#L911) · [第 25 条 · 表彰适用对象核对](条文补录4801.lean#L12) · [第 26 条 · 报告报送要求](条文补录2401.lean#L50) |
-| [辽宁省人民代表大会代表议案工作条例](原文/辽宁省人民代表大会代表议案工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280d971c4e0b) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [3](辽宁省人民代表大会代表议案工作条例.lean#L11) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 5 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L54) · [6](辽宁省人民代表大会代表议案工作条例.lean#L28) · [7](辽宁省人民代表大会代表议案工作条例.lean#L44) · [第 10 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 11 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [13](辽宁省人民代表大会代表议案工作条例.lean#L69) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 16 条 · 阶段义务](条文补录501.lean#L28) · [第 17 条 · 直接负责事项](条文补录801.lean#L71) · [第 18 条 · 分工和事项分别核对](条文补录6801.lean#L10) |
-| [辽宁省人民代表大会及其常务委员会立法条例](原文/辽宁省人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def4e1c018df7f32e8d00d7) | 95 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 8 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 10 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 11 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 12 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 13 条 · 条件义务](条文补录401.lean#L145) · [第 14 条 · 可选委托、授权及邀请](条文补录3101.lean#L110) · [第 16 条 · 派员职责核对](条文补录2801.lean#L91) · [第 17 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 18 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 19 条 · 可选议事与提交程序](条文补录3101.lean#L124) · [第 20 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 22 条 · 过半数](条文补录101.lean#L120) · [第 23 条 · 公告发布主体](条文补录2201.lean#L64) · [第 24 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 25 条 · 条件许可行为](条文补录901.lean#L103) · [第 26 条 · 条件义务](条文补录401.lean#L158) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 28 条 · 并列行为核对](条文补录2301.lean#L26) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 30 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 32 条 · 阶段义务](条文补录501.lean#L41) · [第 33 条 · 条件许可行为](条文补录901.lean#L116) · [第 34 条 · 可选议事与提交程序](条文补录3101.lean#L152) · [第 35 条 · 派员职责核对](条文补录2801.lean#L104) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 37 条 · 分句条件义务](条文补录601.lean#L66) · [第 38 条 · 阶段义务](条文补录501.lean#L54) · [第 39 条 · 报告报送要求](条文补录2401.lean#L63) · [第 40 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 41 条 · 数量下限](条文补录101.lean#L133) · [第 42 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 43 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 44 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 45 条 · 过半数](条文补录101.lean#L144) · [第 46 条 · 可选决策程序](条文补录3101.lean#L166) · [第 47 条 · 可选办理方式](条文补录3101.lean#L180) · [第 49 条 · 阶段义务](条文补录501.lean#L67) · [第 50 条 · 条件许可行为](条文补录901.lean#L129) · [51](辽宁省人民代表大会及其常务委员会立法条例.lean#L11) · [第 52 条 · 决定审批主体](条文补录2201.lean#L77) · [第 54 条 · 条件义务](条文补录401.lean#L171) · [第 55 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 56 条 · 过半数](条文补录101.lean#L159) · [第 57 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 58 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 59 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 60 条 · 决定审批主体](条文补录2201.lean#L90) · [第 63 条 · 过半数](条文补录101.lean#L172) · [第 67 条 · 决定审批主体](条文补录2201.lean#L103) · [第 68 条 · 主体权利行使](条文补录901.lean#L142) · [第 69 条 · 期限余量](数值规则.lean#L66) · [第 70 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 71 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 72 条 · 公示公开要求](条文补录2401.lean#L76) · [第 73 条 · 文书及材料核对](条文补录3001.lean#L38) · [第 74 条 · 可选组织及规划](条文补录3101.lean#L194) · [第 75 条 · 任一情形](条文补录001.lean#L226) · [第 78 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 79 条 · 报告报送要求](条文补录2401.lean#L89) · [第 80 条 · 义务](行为规范001.lean#L918) · [第 81 条 · 条件许可行为](条文补录901.lean#L155) · [第 82 条 · 征求职责核对](条文补录2801.lean#L117) · [第 83 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [84](辽宁省人民代表大会及其常务委员会立法条例.lean#L34) · [第 85 条 · 条件义务](条文补录401.lean#L184) · [第 86 条 · 条件许可行为](条文补录901.lean#L168) · [第 87 条 · 列举情形之一](条文补录301.lean#L139) · [第 88 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 90 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 91 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 92 条 · 及时办理](条文补录1201.lean#L39) · [第 93 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 94 条 · 许可条件与完整事项](条文补录2101.lean#L103) |
-| [辽宁省人民代表大会常务委员会人事任免办法](原文/辽宁省人民代表大会常务委员会人事任免办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192660bb9a91f13) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [5](辽宁省人民代表大会常务委员会人事任免办法.lean#L11) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 11 条 · 义务](行为规范001.lean#L925) · [第 12 条 · 条件义务](条文补录401.lean#L197) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 14 条 · 履行方式限定核对](条文补录6201.lean#L42) · [第 15 条 · 文书及材料核对](条文补录3001.lean#L51) · [第 16 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 22 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [23](辽宁省人民代表大会常务委员会人事任免办法.lean#L26) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 26 条 · 条件许可行为](条文补录901.lean#L181) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L68) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 30 条 · 报告报送要求](条文补录2401.lean#L102) · [第 31 条 · 可选行为记录](条文补录9901.lean#L50) · [第 32 条 · 过半数](条文补录101.lean#L185) · [第 33 条 · 可选办理方式](条文补录3101.lean#L208) · [第 34 条 · 当时履责分支核对](条文补录3701.lean#L82) · [第 35 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 36 条 · 施行日](条文补录001.lean#L244) |
+| [辽宁省人民代表大会代表建议、批评和意见工作条例](原文/辽宁省人民代表大会代表建议、批评和意见工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f760e1ea5) | 28 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L12) · [第 3 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 6 条 · 条件义务](条文补录401.lean#L119) · [第 9 条 · 办理管理主体](条文补录2201.lean#L38) · [第 10 条 · 办理管理主体](条文补录2201.lean#L51) · [第 11 条 · 条件义务](条文补录401.lean#L132) · [12](辽宁省人民代表大会代表建议、批评和意见工作条例.lean#L11) · [第 13 条 · 经准许或通过后的事项时序](条文补录11201.lean#L12) · [第 14 条 · 期限余量](数值规则.lean#L53) · [第 15 条 · 如实提供](条文补录1201.lean#L26) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 17 条 · 阶段义务](条文补录501.lean#L15) · [第 19 条 · 数量上限](条文补录101.lean#L102) · [20](辽宁省人民代表大会代表建议、批评和意见工作条例.lean#L25) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 22 条 · 可选办理方式](条文补录3101.lean#L96) · [第 23 条 · 义务限定核对·所涉对象](条文补录10001.lean#L33) · [第 24 条 · 义务](行为规范001.lean#L911) · [第 25 条 · 表彰适用对象核对](条文补录4801.lean#L12) · [第 26 条 · 报告报送要求](条文补录2401.lean#L50) |
+| [辽宁省人民代表大会代表议案工作条例](原文/辽宁省人民代表大会代表议案工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280d971c4e0b) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [3](辽宁省人民代表大会代表议案工作条例.lean#L11) · [第 4 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 5 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L54) · [6](辽宁省人民代表大会代表议案工作条例.lean#L28) · [7](辽宁省人民代表大会代表议案工作条例.lean#L44) · [第 10 条 · 所列节点之后的承办核对](条文补录10601.lean#L12) · [第 11 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [13](辽宁省人民代表大会代表议案工作条例.lean#L69) · [第 14 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 15 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 16 条 · 阶段义务](条文补录501.lean#L28) · [第 17 条 · 直接负责事项](条文补录801.lean#L71) · [第 18 条 · 分工和事项分别核对](条文补录6801.lean#L10) |
+| [辽宁省人民代表大会及其常务委员会立法条例](原文/辽宁省人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818def4e1c018df7f32e8d00d7) | 95 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 8 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 10 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 11 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 12 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 13 条 · 条件义务](条文补录401.lean#L145) · [第 14 条 · 可选委托、授权及邀请](条文补录3101.lean#L110) · [第 16 条 · 派员职责核对](条文补录2801.lean#L91) · [第 17 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 18 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 19 条 · 可选议事与提交程序](条文补录3101.lean#L124) · [第 20 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 22 条 · 过半数](条文补录101.lean#L120) · [第 23 条 · 公告发布主体](条文补录2201.lean#L64) · [第 24 条 · 按项核对地方立法事项](条文补录9301.lean#L63) · [第 25 条 · 条件许可行为](条文补录901.lean#L103) · [第 26 条 · 条件义务](条文补录401.lean#L158) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L40) · [第 28 条 · 并列行为核对](条文补录2301.lean#L26) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 30 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 32 条 · 阶段义务](条文补录501.lean#L41) · [第 33 条 · 条件许可行为](条文补录901.lean#L116) · [第 34 条 · 可选议事与提交程序](条文补录3101.lean#L152) · [第 35 条 · 派员职责核对](条文补录2801.lean#L104) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 37 条 · 分句条件义务](条文补录601.lean#L66) · [第 38 条 · 阶段义务](条文补录501.lean#L54) · [第 39 条 · 报告报送要求](条文补录2401.lean#L63) · [第 40 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 41 条 · 数量下限](条文补录101.lean#L133) · [第 42 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 43 条 · 事前授权分支核对](条文补录3701.lean#L54) · [第 44 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 45 条 · 过半数](条文补录101.lean#L144) · [第 46 条 · 可选决策程序](条文补录3101.lean#L166) · [第 47 条 · 可选办理方式](条文补录3101.lean#L180) · [第 49 条 · 阶段义务](条文补录501.lean#L67) · [第 50 条 · 条件许可行为](条文补录901.lean#L129) · [51](辽宁省人民代表大会及其常务委员会立法条例.lean#L11) · [第 52 条 · 决定审批主体](条文补录2201.lean#L77) · [第 54 条 · 条件义务](条文补录401.lean#L171) · [第 55 条 · 文书及材料核对](条文补录3001.lean#L25) · [第 56 条 · 过半数](条文补录101.lean#L159) · [第 57 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 58 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 59 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 60 条 · 决定审批主体](条文补录2201.lean#L90) · [第 62 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 63 条 · 过半数](条文补录101.lean#L172) · [第 67 条 · 决定审批主体](条文补录2201.lean#L103) · [第 68 条 · 主体权利行使](条文补录901.lean#L142) · [第 69 条 · 期限余量](数值规则.lean#L66) · [第 70 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 71 条 · 衔接关系核对](条文补录2701.lean#L38) · [第 72 条 · 公示公开要求](条文补录2401.lean#L76) · [第 73 条 · 文书及材料核对](条文补录3001.lean#L38) · [第 74 条 · 可选组织及规划](条文补录3101.lean#L194) · [第 75 条 · 任一情形](条文补录001.lean#L226) · [第 78 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 79 条 · 报告报送要求](条文补录2401.lean#L89) · [第 80 条 · 义务](行为规范001.lean#L918) · [第 81 条 · 条件许可行为](条文补录901.lean#L155) · [第 82 条 · 征求职责核对](条文补录2801.lean#L117) · [第 83 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [84](辽宁省人民代表大会及其常务委员会立法条例.lean#L34) · [第 85 条 · 条件义务](条文补录401.lean#L184) · [第 86 条 · 条件许可行为](条文补录901.lean#L168) · [第 87 条 · 列举情形之一](条文补录301.lean#L139) · [第 88 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 89 条 · 所据情况和办理记录](条文补录10901.lean#L46) · [第 90 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 91 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 92 条 · 及时办理](条文补录1201.lean#L39) · [第 93 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 94 条 · 许可条件与完整事项](条文补录2101.lean#L103) |
+| [辽宁省人民代表大会常务委员会人事任免办法](原文/辽宁省人民代表大会常务委员会人事任免办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181923a4d0c0192660bb9a91f13) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 4 条 · 报请批准或通过与结果记录](条文补录11601.lean#L30) · [5](辽宁省人民代表大会常务委员会人事任免办法.lean#L11) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 11 条 · 义务](行为规范001.lean#L925) · [第 12 条 · 条件义务](条文补录401.lean#L197) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 14 条 · 履行方式限定核对](条文补录6201.lean#L42) · [第 15 条 · 文书及材料核对](条文补录3001.lean#L51) · [第 16 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 22 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [23](辽宁省人民代表大会常务委员会人事任免办法.lean#L26) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 26 条 · 条件许可行为](条文补录901.lean#L181) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L68) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 30 条 · 报告报送要求](条文补录2401.lean#L102) · [第 31 条 · 可选行为记录](条文补录9901.lean#L50) · [第 32 条 · 过半数](条文补录101.lean#L185) · [第 33 条 · 可选办理方式](条文补录3101.lean#L208) · [第 34 条 · 当时履责分支核对](条文补录3701.lean#L82) · [第 35 条 · 明示承办与办理环节](条文补录6501.lean#L122) · [第 36 条 · 施行日](条文补录001.lean#L244) |
 | [辽宁省人民代表大会常务委员会组成人员守则](原文/辽宁省人民代表大会常务委员会组成人员守则.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612802316243c6) | 12 | [2](辽宁省人民代表大会常务委员会组成人员守则.lean#L11) · [第 3 条 · 义务](行为规范001.lean#L75) · [第 4 条 · 义务](行为规范001.lean#L79) · [第 5 条 · 义务](行为规范001.lean#L83) · [第 6 条 · 遵守执行核对](条文补录3801.lean#L12) · [第 7 条 · 阶段义务](条文补录501.lean#L80) · [第 8 条 · 禁止事项明示除外核对](条文补录8601.lean#L29) · [第 9 条 · 义务](行为规范001.lean#L87) · [第 10 条 · 义务](行为规范001.lean#L91) · [第 11 条 · 分句条件义务](条文补录601.lean#L92) |
 | [辽宁省人民代表大会常务委员会讨论、决定重大事项的规定](原文/辽宁省人民代表大会常务委员会讨论、决定重大事项的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01687eb816f81682) | 16 | [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [7](辽宁省人民代表大会常务委员会讨论、决定重大事项的规定.lean#L11) · [8](辽宁省人民代表大会常务委员会讨论、决定重大事项的规定.lean#L30) · [9](辽宁省人民代表大会常务委员会讨论、决定重大事项的规定.lean#L46) · [第 12 条 · 社会公开](条文补录1201.lean#L52) · [13](辽宁省人民代表大会常务委员会讨论、决定重大事项的规定.lean#L66) · [第 14 条 · 可选申请及提议](条文补录3101.lean#L222) · [第 15 条 · 可选参照与事项核对](条文补录8501.lean#L25) |
-| [辽宁省人民代表大会常务委员会议事规则](原文/辽宁省人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191a7370d4853d2) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L56) · [第 6 条 · 办理程度核对](条文补录2501.lean#L65) · [第 7 条 · 决定审批主体](条文补录2201.lean#L116) · [第 8 条 · 过半数](条文补录101.lean#L201) · [第 9 条 · 制定编制主体](条文补录2201.lean#L129) · [10](辽宁省人民代表大会常务委员会议事规则.lean#L11) · [第 12 条 · 可选决策程序](条文补录3101.lean#L236) · [第 13 条 · 条件义务](条文补录401.lean#L210) · [第 14 条 · 可选议事与提交程序](条文补录3101.lean#L250) · [第 15 条 · 及时办理](条文补录1201.lean#L65) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L264) · [第 17 条 · 可选议事与提交程序](条文补录3101.lean#L278) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L82) · [20](辽宁省人民代表大会常务委员会议事规则.lean#L24) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 22 条 · 可选办理方式](条文补录3101.lean#L292) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 26 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 30 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 32 条 · 可选行为记录](条文补录9901.lean#L69) · [第 33 条 · 按项核对审议与决定事项](条文补录9301.lean#L80) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 35 条 · 报告报送要求](条文补录2401.lean#L115) · [第 36 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 37 条 · 及时办理](条文补录1201.lean#L78) · [第 38 条 · 明示记载内容核对](条文补录3001.lean#L77) · [第 40 条 · 分句条件义务](条文补录601.lean#L118) · [第 42 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 43 条 · 过半数](条文补录101.lean#L215) · [第 45 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 46 条 · 可选行为记录](条文补录9901.lean#L88) · [第 47 条 · 当时履责分支核对](条文补录3701.lean#L110) · [第 48 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 50 条 · 公告发布主体](条文补录2201.lean#L142) · [第 51 条 · 履行时间限定核对](条文补录6201.lean#L58) · [第 52 条 · 按明文援引核对办理](条文补录9401.lean#L69) |
-| [辽宁省人民代表大会议事规则](原文/辽宁省人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186266fdc01862969ca6304a1) | 70 | [第 4 条 · 并列原则分项复核](条文补录5901.lean#L71) · [第 6 条 · 决定审批主体](条文补录2201.lean#L155) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 8 条 · 比例下限](条文补录101.lean#L229) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L97) · [第 10 条 · 可选行为记录](条文补录9901.lean#L107) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 13 条 · 过半数](条文补录101.lean#L242) · [第 14 条 · 按项核对审议与决定事项](条文补录9301.lean#L114) · [第 15 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 16 条 · 过半数](条文补录101.lean#L256) · [第 17 条 · 报告报送要求](条文补录2401.lean#L128) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 20 条 · 义务](行为规范001.lean#L98) · [第 21 条 · 可选议事与提交程序](条文补录3101.lean#L306) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 24 条 · 决定审批主体](条文补录2201.lean#L168) · [第 25 条 · 办理程度核对](条文补录2501.lean#L78) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L320) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 29 条 · 义务接收对象核对](条文补录2901.lean#L96) · [第 30 条 · 主体许可行为](条文补录901.lean#L194) · [第 31 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L82) · [33](辽宁省人民代表大会议事规则.lean#L11) · [第 34 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 36 条 · 可选决策程序](条文补录3101.lean#L334) · [第 38 条 · 阶段义务](条文补录501.lean#L93) · [第 39 条 · 及时办理](条文补录1201.lean#L91) · [第 41 条 · 批准或同意等前提](条文补录501.lean#L106) · [第 45 条 · 数量下限](条文补录101.lean#L270) · [第 46 条 · 可选议事与提交程序](条文补录3101.lean#L348) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 49 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 50 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 51 条 · 明示记载内容核对](条文补录3001.lean#L90) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 54 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L103) · [第 56 条 · 条件义务](条文补录401.lean#L223) · [第 57 条 · 可选行为记录](条文补录9901.lean#L126) · [第 58 条 · 主体许可行为](条文补录901.lean#L207) · [第 59 条 · 条件义务](条文补录401.lean#L236) · [第 60 条 · 义务](行为规范001.lean#L102) · [第 62 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 63 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 64 条 · 过半数](条文补录101.lean#L282) · [65](辽宁省人民代表大会议事规则.lean#L32) · [第 68 条 · 履行时间限定核对](条文补录6201.lean#L74) · [第 69 条 · 办理管理主体](条文补录2201.lean#L181) |
+| [辽宁省人民代表大会常务委员会议事规则](原文/辽宁省人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819150458d0191a7370d4853d2) | 54 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L56) · [第 6 条 · 办理程度核对](条文补录2501.lean#L65) · [第 7 条 · 决定审批主体](条文补录2201.lean#L116) · [第 8 条 · 过半数](条文补录101.lean#L201) · [第 9 条 · 制定编制主体](条文补录2201.lean#L129) · [10](辽宁省人民代表大会常务委员会议事规则.lean#L11) · [第 12 条 · 可选决策程序](条文补录3101.lean#L236) · [第 13 条 · 条件义务](条文补录401.lean#L210) · [第 14 条 · 可选议事与提交程序](条文补录3101.lean#L250) · [第 15 条 · 及时办理](条文补录1201.lean#L65) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L264) · [第 17 条 · 可选议事与提交程序](条文补录3101.lean#L278) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L82) · [20](辽宁省人民代表大会常务委员会议事规则.lean#L24) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 22 条 · 可选办理方式](条文补录3101.lean#L292) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 26 条 · 议程及表决前阶段核对](条文补录5101.lean#L54) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 28 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 29 条 · 联名路径比例下限](条文补录11001.lean#L13) · [第 30 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 31 条 · 明示承办与办理环节](条文补录6501.lean#L138) · [第 32 条 · 可选行为记录](条文补录9901.lean#L69) · [第 33 条 · 按项核对审议与决定事项](条文补录9301.lean#L80) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 35 条 · 报告报送要求](条文补录2401.lean#L115) · [第 36 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 37 条 · 及时办理](条文补录1201.lean#L78) · [第 38 条 · 明示记载内容核对](条文补录3001.lean#L77) · [第 40 条 · 分句条件义务](条文补录601.lean#L118) · [第 42 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 43 条 · 过半数](条文补录101.lean#L215) · [第 45 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 46 条 · 可选行为记录](条文补录9901.lean#L88) · [第 47 条 · 当时履责分支核对](条文补录3701.lean#L110) · [第 48 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [第 50 条 · 公告发布主体](条文补录2201.lean#L142) · [第 51 条 · 履行时间限定核对](条文补录6201.lean#L58) · [第 52 条 · 按明文援引核对办理](条文补录9401.lean#L69) |
+| [辽宁省人民代表大会议事规则](原文/辽宁省人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818186266fdc01862969ca6304a1) | 70 | [第 4 条 · 并列原则分项复核](条文补录5901.lean#L71) · [第 6 条 · 决定审批主体](条文补录2201.lean#L155) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L154) · [第 8 条 · 比例下限](条文补录101.lean#L229) · [第 9 条 · 按项核对列明工作](条文补录9301.lean#L97) · [第 10 条 · 可选行为记录](条文补录9901.lean#L107) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L142) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L170) · [第 13 条 · 过半数](条文补录101.lean#L242) · [第 14 条 · 按项核对审议与决定事项](条文补录9301.lean#L114) · [第 15 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 16 条 · 过半数](条文补录101.lean#L256) · [第 17 条 · 报告报送要求](条文补录2401.lean#L128) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L155) · [第 20 条 · 义务](行为规范001.lean#L98) · [第 21 条 · 可选议事与提交程序](条文补录3101.lean#L306) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L168) · [第 23 条 · 许可条件与完整事项](条文补录2101.lean#L181) · [第 24 条 · 决定审批主体](条文补录2201.lean#L168) · [第 25 条 · 办理程度核对](条文补录2501.lean#L78) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L320) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 29 条 · 义务接收对象核对](条文补录2901.lean#L96) · [第 30 条 · 主体许可行为](条文补录901.lean#L194) · [第 31 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L82) · [33](辽宁省人民代表大会议事规则.lean#L11) · [第 34 条 · 按明文援引核对办理](条文补录9401.lean#L88) · [第 36 条 · 可选决策程序](条文补录3101.lean#L334) · [第 37 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 38 条 · 阶段义务](条文补录501.lean#L93) · [第 39 条 · 及时办理](条文补录1201.lean#L91) · [第 40 条 · 交付表决与表决记录](条文补录11601.lean#L47) · [第 41 条 · 批准或同意等前提](条文补录501.lean#L106) · [第 45 条 · 数量下限](条文补录101.lean#L270) · [第 46 条 · 可选议事与提交程序](条文补录3101.lean#L348) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L186) · [第 49 条 · 明列依据与办理记录核对](条文补录7401.lean#L56) · [第 50 条 · 备案报送路径与载明机关](条文补录7801.lean#L10) · [第 51 条 · 明示记载内容核对](条文补录3001.lean#L90) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L202) · [第 53 条 · 明示承办与办理环节](条文补录6501.lean#L218) · [第 54 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L103) · [第 56 条 · 条件义务](条文补录401.lean#L223) · [第 57 条 · 可选行为记录](条文补录9901.lean#L126) · [第 58 条 · 主体许可行为](条文补录901.lean#L207) · [第 59 条 · 条件义务](条文补录401.lean#L236) · [第 60 条 · 义务](行为规范001.lean#L102) · [第 62 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 63 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 64 条 · 过半数](条文补录101.lean#L282) · [65](辽宁省人民代表大会议事规则.lean#L32) · [第 68 条 · 履行时间限定核对](条文补录6201.lean#L74) · [第 69 条 · 办理管理主体](条文补录2201.lean#L181) |
 | [辽宁省价格监督检查条例](原文/辽宁省价格监督检查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612869056a27ab) | 24 | [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 地域和事项](条文补录301.lean#L160) · [第 4 条 · 并列行动分别核对](条文补录6001.lean#L70) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L130) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 7 条 · 直接负责事项](条文补录801.lean#L86) · [第 8 条 · 逐项职权核对](条文补录4301.lean#L28) · [9](辽宁省价格监督检查条例.lean#L11) · [第 10 条 · 义务](行为规范001.lean#L932) · [第 11 条 · 义务](行为规范001.lean#L936) · [第 12 条 · 列举前两项分别核对](条文补录6101.lean#L45) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 14 条 · 禁止行为](条文补录001.lean#L257) · [第 15 条 · 禁止行为](条文补录001.lean#L275) · [第 16 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 17 条 · 法律法规转致](条文补录1001.lean#L65) · [第 18 条 · 法律法规转致](条文补录1001.lean#L78) · [第 19 条 · 司法机关追究分支](条文补录1001.lean#L91) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [21](辽宁省价格监督检查条例.lean#L30) · [第 22 条 · 司法机关追究分支](条文补录1001.lean#L104) · [第 23 条 · 单类引用要求核对](条文补录5201.lean#L12) |
 | [辽宁省企业国有资产监督管理条例](原文/辽宁省企业国有资产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f8330213b2fae) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [4](辽宁省企业国有资产监督管理条例.lean#L11) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L194) · [第 7 条 · 义务](行为规范001.lean#L109) · [第 8 条 · 义务](行为规范001.lean#L113) · [第 9 条 · 备案报送路径与载明机关](条文补录7801.lean#L25) · [第 10 条 · 义务](行为规范001.lean#L117) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 13 条 · 义务](行为规范001.lean#L121) · [第 14 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 15 条 · 义务](行为规范001.lean#L125) · [16](辽宁省企业国有资产监督管理条例.lean#L32) · [第 17 条 · 义务](行为规范001.lean#L129) · [第 19 条 · 阶段义务](条文补录501.lean#L119) · [第 20 条 · 义务](行为规范001.lean#L133) · [第 21 条 · 周期办理](条文补录1201.lean#L104) · [第 22 条 · 义务](行为规范001.lean#L137) · [第 23 条 · 并列义务](条文补录401.lean#L249) · [第 24 条 · 当时履责分支核对](条文补录3701.lean#L124) · [第 25 条 · 依指定依据办理](条文补录1201.lean#L117) · [第 26 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 27 条 · 列举前两项归类核对](条文补录6101.lean#L62) · [第 28 条 · 列举前两项归类核对](条文补录6101.lean#L79) · [第 29 条 · 义务](行为规范001.lean#L141) · [第 30 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 31 条 · 健全或完善事项](条文补录1601.lean#L220) · [第 32 条 · 分句条件义务](条文补录601.lean#L144) · [第 33 条 · 义务](行为规范001.lean#L145) · [第 34 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 37 条 · 法律法规转致](条文补录1001.lean#L117) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 39 条 · 另有规定转致核对](条文补录3301.lean#L12) |
 | [辽宁省企业工资集体协商条例](原文/辽宁省企业工资集体协商条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612806044747b2) | 54 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 义务](行为规范001.lean#L943) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L207) · [第 8 条 · 并列四项任务](条文补录1101.lean#L104) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 10 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L947) · [第 12 条 · 可选行为记录](条文补录9901.lean#L145) · [第 13 条 · 可选行为记录](条文补录9901.lean#L164) · [第 14 条 · 阶段义务](条文补录501.lean#L132) · [第 15 条 · 主体许可行为](条文补录901.lean#L220) · [第 16 条 · 清单职责适用](条文补录2001.lean#L55) · [第 17 条 · 义务](行为规范001.lean#L951) · [第 18 条 · 并列禁止记录核对](条文补录10101.lean#L12) · [第 19 条 · 阶段禁止](条文补录501.lean#L145) · [第 22 条 · 可选申请及提议](条文补录3101.lean#L362) · [第 24 条 · 日数余量](条文补录001.lean#L298) · [第 25 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 26 条 · 主体许可行为](条文补录901.lean#L233) · [第 27 条 · 及时办理](条文补录1201.lean#L130) · [第 28 条 · 日数余量](条文补录001.lean#L311) · [第 29 条 · 日数余量](条文补录001.lean#L325) · [第 30 条 · 日数余量](条文补录001.lean#L344) · [第 32 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 33 条 · 比例下限](条文补录101.lean#L297) · [第 35 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [36](辽宁省企业工资集体协商条例.lean#L11) · [第 37 条 · 按明文援引核对办理](条文补录9401.lean#L107) · [第 39 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 40 条 · 期限余量](数值规则.lean#L80) · [第 43 条 · 禁止事项正反记录核对](条文补录9701.lean#L192) · [第 44 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 45 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 46 条 · 条件许可行为](条文补录901.lean#L246) · [第 47 条 · 条件许可行为](条文补录901.lean#L259) · [48](辽宁省企业工资集体协商条例.lean#L39) · [第 49 条 · 责令改正主体](条文补录2201.lean#L194) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 53 条 · 参照执行与事项核对](条文补录8501.lean#L67) |
 | [辽宁省企业权益保护条例](原文/辽宁省企业权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710b77081e08e3) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 原则适用核对](条文补录3801.lean#L40) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L246) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 加强工作](条文补录1701.lean#L64) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L259) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L77) · [第 9 条 · 分句条件义务](条文补录601.lean#L157) · [第 10 条 · 通过字限定与同案行为核对](条文补录8101.lean#L41) · [第 11 条 · 另有规定例外核对](条文补录8001.lean#L26) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 16 条 · 政策表述与方式](条文补录1901.lean#L251) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 18 条 · 并列两项任务](条文补录1101.lean#L117) · [第 19 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 20 条 · 分句条件义务](条文补录601.lean#L170) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 23 条 · 义务](行为规范001.lean#L152) · [第 24 条 · 义务](行为规范001.lean#L156) · [第 25 条 · 义务](行为规范001.lean#L160) · [第 26 条 · 分句条件义务](条文补录601.lean#L183) · [第 27 条 · 主体权利行使](条文补录901.lean#L272) · [第 28 条 · 义务](行为规范001.lean#L164) · [第 29 条 · 阶段义务](条文补录501.lean#L158) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 31 条 · 义务](行为规范001.lean#L168) · [32](辽宁省企业权益保护条例.lean#L11) · [33](辽宁省企业权益保护条例.lean#L34) · [第 34 条 · 可选办理方式](条文补录3101.lean#L376) · [第 35 条 · 义务](行为规范001.lean#L172) · [第 36 条 · 处分对象与直接责任核对](条文补录8701.lean#L43) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L234) · [第 38 条 · 处分对象与直接责任核对](条文补录8701.lean#L59) |
 | [辽宁省企业民主管理条例](原文/辽宁省企业民主管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744df69ec60d3e) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 地域和事项](条文补录301.lean#L176) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 5 条 · 义务](行为规范001.lean#L958) · [第 6 条 · 指导帮助职责核对](条文补录2801.lean#L143) · [第 7 条 · 并列行为核对](条文补录2301.lean#L40) · [第 8 条 · 义务](行为规范001.lean#L962) · [第 9 条 · 单项禁止记录核对](条文补录10101.lean#L52) · [第 10 条 · 另有规定例外核对](条文补录8001.lean#L41) · [第 11 条 · 主体许可行为](条文补录901.lean#L285) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 14 条 · 可选组织及规划](条文补录3101.lean#L390) · [第 15 条 · 清单职权适用](条文补录2001.lean#L69) · [16](辽宁省企业民主管理条例.lean#L11) · [第 17 条 · 规定要求核对](条文补录1401.lean#L65) · [第 18 条 · 义务](行为规范001.lean#L966) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 20 条 · 主体许可行为](条文补录901.lean#L298) · [第 21 条 · 可选组织及规划](条文补录3101.lean#L404) · [22](辽宁省企业民主管理条例.lean#L33) · [第 24 条 · 施行日](条文补录001.lean#L357) |
-| [辽宁省优化营商环境条例](原文/辽宁省优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189e35e49018a1b15e5757fde) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 8 条 · 并列禁止记录核对](条文补录10101.lean#L72) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 10 条 · 数量上限](条文补录101.lean#L311) · [第 11 条 · 义务](行为规范001.lean#L973) · [第 12 条 · 义务](行为规范001.lean#L977) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L220) · [第 15 条 · 并列两项任务](条文补录1101.lean#L130) · [16](辽宁省优化营商环境条例.lean#L11) · [第 17 条 · 并列两项任务](条文补录1101.lean#L143) · [第 21 条 · 义务](行为规范001.lean#L981) · [第 23 条 · 义务](行为规范001.lean#L985) · [第 26 条 · 期限余量](数值规则.lean#L94) · [第 27 条 · 工作日数余量](条文补录001.lean#L370) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 30 条 · 明示途径核对](条文补录2701.lean#L64) · [第 31 条 · 及时办理](条文补录1201.lean#L156) · [第 32 条 · 义务](行为规范001.lean#L989) · [33](辽宁省优化营商环境条例.lean#L25) · [第 34 条 · 日数余量](条文补录001.lean#L384) · [第 35 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 36 条 · 另有规定例外核对](条文补录8001.lean#L56) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 38 条 · 分句条件义务](条文补录601.lean#L196) · [第 40 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 41 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L209) · [第 43 条 · 阶段义务](条文补录501.lean#L171) · [第 44 条 · 分项禁止](条文补录301.lean#L192) · [第 45 条 · 义务](行为规范001.lean#L993) · [第 47 条 · 义务](行为规范001.lean#L997) · [第 48 条 · 加强工作](条文补录1701.lean#L77) · [第 49 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 50 条 · 阶段禁止](条文补录501.lean#L184) · [第 51 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 52 条 · 办理程度核对](条文补录2501.lean#L104) · [第 53 条 · 加强工作](条文补录1701.lean#L90) · [第 55 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 56 条 · 并列五项任务](条文补录1101.lean#L156) · [第 57 条 · 鼓励事项](条文补录1501.lean#L110) · [第 58 条 · 加强工作](条文补录1701.lean#L103) |
+| [辽宁省优化营商环境条例](原文/辽宁省优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189e35e49018a1b15e5757fde) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L272) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L285) · [第 7 条 · 行动与明示依据核对](条文补录2501.lean#L91) · [第 8 条 · 并列禁止记录核对](条文补录10101.lean#L72) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 10 条 · 数量上限](条文补录101.lean#L311) · [第 11 条 · 义务](行为规范001.lean#L973) · [第 12 条 · 义务](行为规范001.lean#L977) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L220) · [第 15 条 · 并列两项任务](条文补录1101.lean#L130) · [16](辽宁省优化营商环境条例.lean#L11) · [第 17 条 · 并列两项任务](条文补录1101.lean#L143) · [第 21 条 · 义务](行为规范001.lean#L981) · [第 22 条 · 义务分支的明文例外](条文补录11501.lean#L12) · [第 23 条 · 义务](行为规范001.lean#L985) · [第 26 条 · 期限余量](数值规则.lean#L94) · [第 27 条 · 工作日数余量](条文补录001.lean#L370) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 30 条 · 明示途径核对](条文补录2701.lean#L64) · [第 31 条 · 及时办理](条文补录1201.lean#L156) · [第 32 条 · 义务](行为规范001.lean#L989) · [33](辽宁省优化营商环境条例.lean#L25) · [第 34 条 · 日数余量](条文补录001.lean#L384) · [第 35 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 36 条 · 另有规定例外核对](条文补录8001.lean#L56) · [第 37 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 38 条 · 分句条件义务](条文补录601.lean#L196) · [第 40 条 · 两项义务分句核对](条文补录4901.lean#L46) · [第 41 条 · 明列依据与办理记录核对](条文补录7401.lean#L71) · [第 42 条 · 条件下的义务与禁止](条文补录601.lean#L209) · [第 43 条 · 阶段义务](条文补录501.lean#L171) · [第 44 条 · 分项禁止](条文补录301.lean#L192) · [第 45 条 · 义务](行为规范001.lean#L993) · [第 47 条 · 义务](行为规范001.lean#L997) · [第 48 条 · 加强工作](条文补录1701.lean#L77) · [第 49 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 50 条 · 阶段禁止](条文补录501.lean#L184) · [第 51 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 52 条 · 办理程度核对](条文补录2501.lean#L104) · [第 53 条 · 加强工作](条文补录1701.lean#L90) · [第 55 条 · 建立或设立事项](条文补录1601.lean#L298) · [第 56 条 · 并列五项任务](条文补录1101.lean#L156) · [第 57 条 · 鼓励事项](条文补录1501.lean#L110) · [第 58 条 · 加强工作](条文补录1701.lean#L103) |
 | [辽宁省会计管理条例](原文/辽宁省会计管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280214fb43a6) | 37 | [第 2 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 3 条 · 分项义务](条文补录301.lean#L223) · [第 4 条 · 义务](行为规范001.lean#L1004) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 7 条 · 阶段义务](条文补录501.lean#L197) · [第 8 条 · 登记备案要求](条文补录2401.lean#L141) · [第 9 条 · 分项义务](条文补录301.lean#L247) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L418) · [第 12 条 · 分句条件禁止](条文补录601.lean#L222) · [第 13 条 · 义务](行为规范001.lean#L1008) · [第 14 条 · 义务](行为规范001.lean#L1012) · [第 15 条 · 禁止行为](条文补录001.lean#L399) · [第 16 条 · 普遍禁止](条文补录701.lean#L66) · [第 17 条 · 依指定依据办理](条文补录1201.lean#L169) · [第 18 条 · 条件义务](条文补录401.lean#L262) · [第 19 条 · 义务](行为规范001.lean#L1016) · [第 20 条 · 分项义务](条文补录301.lean#L269) · [第 21 条 · 分项义务](条文补录301.lean#L288) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L126) · [第 23 条 · 义务](行为规范001.lean#L1020) · [第 24 条 · 义务](行为规范001.lean#L1024) · [第 25 条 · 阶段义务](条文补录501.lean#L210) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 27 条 · 阶段义务](条文补录501.lean#L223) · [第 28 条 · 及时办理](条文补录1201.lean#L182) · [第 29 条 · 分句条件义务](条文补录601.lean#L235) · [第 30 条 · 义务与禁止](条文补录601.lean#L248) · [第 31 条 · 限期指令核对](条文补录2601.lean#L40) · [第 32 条 · 罚款区间](条文补录001.lean#L418) · [33](辽宁省会计管理条例.lean#L11) · [第 34 条 · 罚款区间](数值规则.lean#L107) · [第 35 条 · 列举行为行政处分核对](条文补录3401.lean#L26) · [第 36 条 · 处罚转致核对](条文补录3301.lean#L26) |
 | [辽宁省促进中小企业发展条例](原文/辽宁省促进中小企业发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e4aa83232a2) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 3 条 · 义务](行为规范001.lean#L179) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L183) · [第 6 条 · 办理程度核对](条文补录2501.lean#L117) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [8](辽宁省促进中小企业发展条例.lean#L11) · [第 9 条 · 办理管理主体](条文补录2201.lean#L207) · [第 10 条 · 鼓励事项](条文补录1501.lean#L124) · [第 11 条 · 鼓励事项](条文补录1501.lean#L138) · [第 12 条 · 义务](行为规范001.lean#L187) · [第 13 条 · 义务](行为规范001.lean#L191) · [第 14 条 · 公示材料内容核对](条文补录3001.lean#L116) · [第 15 条 · 在字限定与同案行为核对](条文补录8101.lean#L56) · [第 17 条 · 义务](行为规范001.lean#L195) · [第 18 条 · 义务](行为规范001.lean#L199) · [第 19 条 · 义务](行为规范001.lean#L203) · [第 20 条 · 按明文援引核对办理](条文补录9401.lean#L145) · [第 22 条 · 支持事项](条文补录1501.lean#L152) · [第 23 条 · 义务](行为规范001.lean#L207) · [第 24 条 · 政策表述与资格](条文补录1901.lean#L279) · [第 25 条 · 义务](行为规范001.lean#L211) · [第 26 条 · 义务](行为规范001.lean#L215) · [第 27 条 · 义务](行为规范001.lean#L219) · [第 28 条 · 鼓励事项](条文补录1501.lean#L166) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 30 条 · 支持事项](条文补录1501.lean#L180) · [第 31 条 · 并列两项任务](条文补录1101.lean#L169) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L307) · [33](辽宁省促进中小企业发展条例.lean#L37) · [第 34 条 · 鼓励事项](条文补录1501.lean#L194) · [第 35 条 · 义务](行为规范001.lean#L223) · [第 36 条 · 义务](行为规范001.lean#L227) · [第 37 条 · 分句条件义务](条文补录601.lean#L261) · [第 38 条 · 另有规定例外核对](条文补录8001.lean#L71) · [第 39 条 · 义务](行为规范001.lean#L231) · [第 40 条 · 列举情形择一核对](条文补录4201.lean#L39) |
 | [辽宁省促进市场公平竞争条例](原文/辽宁省促进市场公平竞争条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff0d50764ec) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L307) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L116) · [4](辽宁省促进市场公平竞争条例.lean#L11) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L187) · [7](辽宁省促进市场公平竞争条例.lean#L27) · [第 8 条 · 应为事项正反记录核对](条文补录9701.lean#L252) · [第 9 条 · 并列三项任务](条文补录1101.lean#L182) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 12 条 · 义务与禁止](条文补录601.lean#L274) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L272) · [第 14 条 · 并列行为核对](条文补录2301.lean#L54) · [第 15 条 · 按项核对明列禁止](条文补录9301.lean#L131) · [第 16 条 · 单项禁止记录核对](条文补录10101.lean#L92) · [第 17 条 · 禁止](行为规范001.lean#L1031) · [第 18 条 · 禁止行为与对象同案核对](条文补录7601.lean#L252) · [第 19 条 · 逐项禁令核对](条文补录4301.lean#L44) · [第 20 条 · 按项核对明列禁止](条文补录9301.lean#L148) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 22 条 · 义务](行为规范001.lean#L1035) · [第 23 条 · 义务](行为规范001.lean#L1039) · [第 24 条 · 义务](行为规范001.lean#L1043) · [第 25 条 · 分句条件义务](条文补录601.lean#L287) · [第 26 条 · 明列依据与办理记录核对](条文补录7401.lean#L86) · [第 27 条 · 义务](行为规范001.lean#L1047) · [第 29 条 · 义务](行为规范001.lean#L1051) · [第 30 条 · 并列三项任务](条文补录1101.lean#L195) · [第 31 条 · 法律行政法规转致](条文补录1001.lean#L156) · [第 32 条 · 罚款区间](数值规则.lean#L120) · [第 33 条 · 罚款区间](条文补录001.lean#L432) · [第 34 条 · 罚款区间](条文补录001.lean#L445) · [第 36 条 · 施行日](条文补录001.lean#L458) |
-| [辽宁省全民健身条例](原文/辽宁省全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723ae40ada59ec) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L323) · [第 3 条 · 原则适用核对](条文补录3801.lean#L68) · [第 4 条 · 职责分工事项](条文补录801.lean#L116) · [第 5 条 · 加强工作](条文补录1701.lean#L116) · [第 6 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 11 条 · 周期办理](条文补录1201.lean#L195) · [第 12 条 · 义务](行为规范001.lean#L1058) · [第 13 条 · 组织活动](条文补录1701.lean#L129) · [第 14 条 · 义务](行为规范001.lean#L1062) · [第 15 条 · 义务](行为规范001.lean#L1066) · [第 16 条 · 义务](行为规范001.lean#L1070) · [17](辽宁省全民健身条例.lean#L11) · [第 18 条 · 办理程度核对](条文补录2501.lean#L130) · [第 19 条 · 层级履行核对](条文补录4701.lean#L28) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 22 条 · 普遍禁止](条文补录701.lean#L79) · [第 23 条 · 禁止](行为规范001.lean#L1074) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 25 条 · 同案履行及禁止核对](条文补录6001.lean#L115) · [26](辽宁省全民健身条例.lean#L29) · [第 27 条 · 义务](行为规范001.lean#L1078) · [第 29 条 · 结合情形核对](条文补录2701.lean#L77) · [第 30 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 31 条 · 条件许可行为](条文补录901.lean#L311) · [第 32 条 · 实际情况和需要核对](条文补录7401.lean#L101) · [第 33 条 · 义务](行为规范001.lean#L1082) · [第 34 条 · 鼓励事项](条文补录1501.lean#L208) · [第 35 条 · 条件义务](条文补录401.lean#L275) · [第 37 条 · 处分对象与直接责任核对](条文补录8701.lean#L75) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 39 条 · 责令改正事项核对](条文补录8901.lean#L26) · [第 40 条 · 责令事项核对](条文补录2601.lean#L54) · [第 42 条 · 罚款区间](数值规则.lean#L133) |
+| [辽宁省全民健身条例](原文/辽宁省全民健身条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723ae40ada59ec) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L323) · [第 3 条 · 原则适用核对](条文补录3801.lean#L68) · [第 4 条 · 职责分工事项](条文补录801.lean#L116) · [第 5 条 · 加强工作](条文补录1701.lean#L116) · [第 6 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 9 条 · 逐年活动月份核对](条文补录11301.lean#L11) · [第 10 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 11 条 · 周期办理](条文补录1201.lean#L195) · [第 12 条 · 义务](行为规范001.lean#L1058) · [第 13 条 · 组织活动](条文补录1701.lean#L129) · [第 14 条 · 义务](行为规范001.lean#L1062) · [第 15 条 · 义务](行为规范001.lean#L1066) · [第 16 条 · 义务](行为规范001.lean#L1070) · [17](辽宁省全民健身条例.lean#L11) · [第 18 条 · 办理程度核对](条文补录2501.lean#L130) · [第 19 条 · 层级履行核对](条文补录4701.lean#L28) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L292) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L203) · [第 22 条 · 普遍禁止](条文补录701.lean#L79) · [第 23 条 · 禁止](行为规范001.lean#L1074) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L311) · [第 25 条 · 同案履行及禁止核对](条文补录6001.lean#L115) · [26](辽宁省全民健身条例.lean#L29) · [第 27 条 · 义务](行为规范001.lean#L1078) · [第 29 条 · 结合情形核对](条文补录2701.lean#L77) · [第 30 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 31 条 · 条件许可行为](条文补录901.lean#L311) · [第 32 条 · 实际情况和需要核对](条文补录7401.lean#L101) · [第 33 条 · 义务](行为规范001.lean#L1082) · [第 34 条 · 鼓励事项](条文补录1501.lean#L208) · [第 35 条 · 条件义务](条文补录401.lean#L275) · [第 37 条 · 处分对象与直接责任核对](条文补录8701.lean#L75) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 39 条 · 责令改正事项核对](条文补录8901.lean#L26) · [第 40 条 · 责令事项核对](条文补录2601.lean#L54) · [第 42 条 · 罚款区间](数值规则.lean#L133) |
 | [辽宁省公路条例](原文/辽宁省公路条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2e5424dc2d47) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 5 条 · 条件义务](条文补录401.lean#L301) · [第 6 条 · 规划方案核对](条文补录1401.lean#L78) · [第 7 条 · 数量下限](条文补录101.lean#L351) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L300) · [10](辽宁省公路条例.lean#L11) · [第 11 条 · 数量下限](条文补录101.lean#L362) · [第 12 条 · 规定要求核对](条文补录1401.lean#L91) · [第 13 条 · 按项核对办理规定](条文补录9301.lean#L165) · [第 14 条 · 全部条件](条文补录001.lean#L559) · [第 15 条 · 分句条件义务](条文补录601.lean#L313) · [第 16 条 · 条件义务](条文补录401.lean#L314) · [第 17 条 · 提前量](条文补录101.lean#L376) · [第 19 条 · 直接负责事项](条文补录801.lean#L146) · [第 20 条 · 办理管理主体](条文补录2201.lean#L220) · [第 21 条 · 义务](行为规范001.lean#L1123) · [第 22 条 · 配合职责核对](条文补录2801.lean#L182) · [第 23 条 · 立即办理](条文补录1201.lean#L208) · [第 24 条 · 分项义务](条文补录301.lean#L409) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L312) · [第 26 条 · 按项核对办理要求](条文补录9301.lean#L182) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L326) · [28](辽宁省公路条例.lean#L36) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L339) · [第 30 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 31 条 · 禁止行为](条文补录001.lean#L578) · [第 32 条 · 禁止事项明示除外核对](条文补录8601.lean#L47) · [第 34 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 36 条 · 明列依据与办理记录核对](条文补录7401.lean#L116) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L219) · [第 38 条 · 罚款区间](数值规则.lean#L146) · [第 39 条 · 任一情形](条文补录001.lean#L598) · [第 40 条 · 罚款区间](条文补录001.lean#L613) · [第 41 条 · 罚款区间](条文补录001.lean#L628) · [第 42 条 · 罚款区间](条文补录001.lean#L641) · [第 43 条 · 罚款区间](条文补录001.lean#L659) · [第 44 条 · 任一情形](条文补录001.lean#L672) · [第 45 条 · 条件义务](条文补录401.lean#L327) · [第 46 条 · 阶段义务](条文补录501.lean#L262) · [第 48 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 49 条 · 列举行为行政处分核对](条文补录3401.lean#L40) |
 | [辽宁省养犬管理规定](原文/辽宁省养犬管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612805edfc479d) | 36 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L427) · [第 3 条 · 直接负责事项](条文补录801.lean#L161) · [第 5 条 · 可选办理方式](条文补录3101.lean#L432) · [11](辽宁省养犬管理规定.lean#L11) · [第 14 条 · 期限余量](数值规则.lean#L159) · [第 15 条 · 日数余量](条文补录001.lean#L687) · [第 16 条 · 日数余量](条文补录001.lean#L701) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 18 条 · 并列义务](条文补录401.lean#L340) · [24](辽宁省养犬管理规定.lean#L28) · [第 29 条 · 分句条件义务](条文补录601.lean#L352) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L247) |
-| [辽宁省养老服务条例](原文/辽宁省养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a09458b3e30917) | 84 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L443) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L72) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L337) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L221) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 10 条 · 条件许可行为](条文补录901.lean#L324) · [第 11 条 · 分句条件义务](条文补录601.lean#L365) · [第 12 条 · 分句条件义务](条文补录601.lean#L378) · [第 13 条 · 职责分工事项](条文补录801.lean#L191) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L350) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 16 条 · 条件下的两项禁止](条文补录601.lean#L391) · [第 17 条 · 推进职责核对](条文补录2801.lean#L208) · [第 18 条 · 并列三项任务](条文补录1101.lean#L208) · [第 19 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 21 条 · 许可条件与方式](条文补录2101.lean#L233) · [第 22 条 · 义务](行为规范001.lean#L1130) · [第 23 条 · 鼓励事项](条文补录1501.lean#L222) · [第 25 条 · 鼓励事项](条文补录1501.lean#L236) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 27 条 · 义务](行为规范001.lean#L1134) · [第 28 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 32 条 · 义务](行为规范001.lean#L1138) · [第 33 条 · 义务](行为规范001.lean#L1142) · [第 34 条 · 义务](行为规范001.lean#L1146) · [第 35 条 · 义务](行为规范001.lean#L1150) · [第 36 条 · 提前量](条文补录101.lean#L400) · [第 37 条 · 并列三项任务](条文补录1101.lean#L221) · [第 38 条 · 条件许可行为](条文补录901.lean#L337) · [第 39 条 · 并列两项任务](条文补录1101.lean#L234) · [第 41 条 · 支持职责核对](条文补录2801.lean#L221) · [第 42 条 · 推动职责核对](条文补录2801.lean#L234) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 45 条 · 并列四项任务](条文补录1101.lean#L247) · [第 46 条 · 建立与健全事项](条文补录1601.lean#L389) · [第 47 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 48 条 · 主体许可行为](条文补录901.lean#L350) · [第 49 条 · 依指定依据办理](条文补录1201.lean#L234) · [第 50 条 · 义务](行为规范001.lean#L1154) · [第 51 条 · 义务](行为规范001.lean#L1158) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 54 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 55 条 · 支持事项](条文补录1501.lean#L250) · [第 56 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [57](辽宁省养老服务条例.lean#L11) · [第 58 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 59 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 60 条 · 义务](行为规范001.lean#L1162) · [第 61 条 · 政策表述与资格](条文补录1901.lean#L433) · [62](辽宁省养老服务条例.lean#L27) · [第 63 条 · 鼓励事项](条文补录1501.lean#L278) · [第 64 条 · 义务](行为规范001.lean#L1166) · [第 65 条 · 明列依据与办理记录核对](条文补录7401.lean#L131) · [第 66 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 67 条 · 鼓励与支持事项](条文补录1501.lean#L292) · [第 68 条 · 统筹职责核对](条文补录2801.lean#L247) · [第 69 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L92) · [第 70 条 · 并列三项任务](条文补录1101.lean#L260) · [第 71 条 · 义务](行为规范001.lean#L1170) · [第 72 条 · 义务](行为规范001.lean#L1174) · [第 73 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 74 条 · 义务](行为规范001.lean#L1178) · [第 75 条 · 义务](行为规范001.lean#L1182) · [第 76 条 · 并列行为核对](条文补录2301.lean#L68) · [第 77 条 · 阶段义务](条文补录501.lean#L288) · [第 78 条 · 禁止行为](条文补录001.lean#L726) · [第 79 条 · 罚款区间](数值规则.lean#L172) · [第 80 条 · 倍数罚款](条文补录101.lean#L412) · [第 81 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 82 条 · 法律法规转致](条文补录1001.lean#L273) · [第 84 条 · 施行日](条文补录001.lean#L744) |
+| [辽宁省养老服务条例](原文/辽宁省养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a09458b3e30917) | 84 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L443) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L72) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L337) · [第 5 条 · 直接负责事项](条文补录801.lean#L176) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L221) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L195) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L72) · [第 9 条 · 并列工作原则逐项记录](条文补录11101.lean#L12) · [第 10 条 · 条件许可行为](条文补录901.lean#L324) · [第 11 条 · 分句条件义务](条文补录601.lean#L365) · [第 12 条 · 分句条件义务](条文补录601.lean#L378) · [第 13 条 · 职责分工事项](条文补录801.lean#L191) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L350) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 16 条 · 条件下的两项禁止](条文补录601.lean#L391) · [第 17 条 · 推进职责核对](条文补录2801.lean#L208) · [第 18 条 · 并列三项任务](条文补录1101.lean#L208) · [第 19 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 21 条 · 许可条件与方式](条文补录2101.lean#L233) · [第 22 条 · 义务](行为规范001.lean#L1130) · [第 23 条 · 鼓励事项](条文补录1501.lean#L222) · [第 25 条 · 鼓励事项](条文补录1501.lean#L236) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 27 条 · 义务](行为规范001.lean#L1134) · [第 28 条 · 根据实际情况办理](条文补录1801.lean#L103) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 30 条 · 应为事项正反记录核对](条文补录9701.lean#L332) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 32 条 · 义务](行为规范001.lean#L1138) · [第 33 条 · 义务](行为规范001.lean#L1142) · [第 34 条 · 义务](行为规范001.lean#L1146) · [第 35 条 · 义务](行为规范001.lean#L1150) · [第 36 条 · 提前量](条文补录101.lean#L400) · [第 37 条 · 并列三项任务](条文补录1101.lean#L221) · [第 38 条 · 条件许可行为](条文补录901.lean#L337) · [第 39 条 · 并列两项任务](条文补录1101.lean#L234) · [第 41 条 · 支持职责核对](条文补录2801.lean#L221) · [第 42 条 · 推动职责核对](条文补录2801.lean#L234) · [第 44 条 · 健全或完善事项](条文补录1601.lean#L376) · [第 45 条 · 并列四项任务](条文补录1101.lean#L247) · [第 46 条 · 建立与健全事项](条文补录1601.lean#L389) · [第 47 条 · 政策表述与事项](条文补录1901.lean#L391) · [第 48 条 · 主体许可行为](条文补录901.lean#L350) · [第 49 条 · 依指定依据办理](条文补录1201.lean#L234) · [第 50 条 · 义务](行为规范001.lean#L1154) · [第 51 条 · 义务](行为规范001.lean#L1158) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L405) · [第 54 条 · 政策表述与事项](条文补录1901.lean#L419) · [第 55 条 · 支持事项](条文补录1501.lean#L250) · [第 56 条 · 鼓励与支持事项](条文补录1501.lean#L264) · [57](辽宁省养老服务条例.lean#L11) · [第 58 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 59 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 60 条 · 义务](行为规范001.lean#L1162) · [第 61 条 · 政策表述与资格](条文补录1901.lean#L433) · [62](辽宁省养老服务条例.lean#L27) · [第 63 条 · 鼓励事项](条文补录1501.lean#L278) · [第 64 条 · 义务](行为规范001.lean#L1166) · [第 65 条 · 明列依据与办理记录核对](条文补录7401.lean#L131) · [第 66 条 · 条件履责分支核对](条文补录3701.lean#L152) · [第 67 条 · 鼓励与支持事项](条文补录1501.lean#L292) · [第 68 条 · 统筹职责核对](条文补录2801.lean#L247) · [第 69 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L92) · [第 70 条 · 并列三项任务](条文补录1101.lean#L260) · [第 71 条 · 义务](行为规范001.lean#L1170) · [第 72 条 · 义务](行为规范001.lean#L1174) · [第 73 条 · 遵照依据核对](条文补录2701.lean#L90) · [第 74 条 · 义务](行为规范001.lean#L1178) · [第 75 条 · 义务](行为规范001.lean#L1182) · [第 76 条 · 并列行为核对](条文补录2301.lean#L68) · [第 77 条 · 阶段义务](条文补录501.lean#L288) · [第 78 条 · 禁止行为](条文补录001.lean#L726) · [第 79 条 · 罚款区间](数值规则.lean#L172) · [第 80 条 · 倍数罚款](条文补录101.lean#L412) · [第 81 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 82 条 · 法律法规转致](条文补录1001.lean#L273) · [第 84 条 · 施行日](条文补录001.lean#L744) |
 | [辽宁省兽医管理条例](原文/辽宁省兽医管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285ca30f1be1) | 39 | [第 1 条 · 并列立法目的及地方背景](条文补录7101.lean#L296) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L96) · [第 4 条 · 分工和明示地域核对](条文补录6801.lean#L40) · [5](辽宁省兽医管理条例.lean#L11) · [第 6 条 · 义务](行为规范002.lean#L12) · [第 8 条 · 法律行政法规转致](条文补录1001.lean#L286) · [第 9 条 · 任一情形](条文补录001.lean#L757) · [第 10 条 · 任一情形](条文补录001.lean#L774) · [第 11 条 · 条件义务](条文补录401.lean#L353) · [第 14 条 · 清单义务适用](条文补录2001.lean#L97) · [第 16 条 · 条件义务](条文补录401.lean#L366) · [17](辽宁省兽医管理条例.lean#L29) · [第 20 条 · 阶段禁止](条文补录501.lean#L301) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 25 条 · 义务](行为规范002.lean#L16) · [第 26 条 · 义务](行为规范002.lean#L20) · [第 27 条 · 办理管理主体](条文补录2201.lean#L233) · [第 28 条 · 阶段义务](条文补录501.lean#L314) · [第 29 条 · 罚款区间](条文补录001.lean#L793) · [第 30 条 · 罚款区间](条文补录001.lean#L810) · [第 31 条 · 罚款区间](数值规则.lean#L186) · [第 32 条 · 罚款区间](条文补录001.lean#L829) · [第 33 条 · 罚款区间](条文补录001.lean#L846) · [第 35 条 · 法律行政法规转致](条文补录1001.lean#L299) · [第 36 条 · 日数余量](条文补录001.lean#L863) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L325) |
 | [辽宁省农业机械化促进条例](原文/辽宁省农业机械化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853ff42138b) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 职责分工事项](条文补录801.lean#L206) · [第 3 条 · 义务](行为规范002.lean#L27) · [第 4 条 · 义务](行为规范002.lean#L31) · [第 5 条 · 义务](行为规范002.lean#L35) · [第 6 条 · 鼓励事项](条文补录1501.lean#L306) · [第 7 条 · 义务](行为规范002.lean#L39) · [第 8 条 · 义务](行为规范002.lean#L43) · [第 9 条 · 义务](行为规范002.lean#L47) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L447) · [第 11 条 · 义务](行为规范002.lean#L51) · [第 12 条 · 县级以上职责](条文补录701.lean#L118) · [第 13 条 · 义务](行为规范002.lean#L55) · [第 14 条 · 义务](行为规范002.lean#L59) · [第 15 条 · 义务](行为规范002.lean#L63) · [第 16 条 · 并列行为核对](条文补录2301.lean#L82) · [第 17 条 · 期限余量](数值规则.lean#L199) · [第 18 条 · 义务](行为规范002.lean#L67) · [第 19 条 · 义务](行为规范002.lean#L71) · [第 20 条 · 在字限定与同案行为核对](条文补录8101.lean#L71) · [第 21 条 · 遵守执行核对](条文补录3801.lean#L110) · [第 22 条 · 日数余量](条文补录001.lean#L878) · [第 23 条 · 分项禁止](条文补录301.lean#L459) · [第 24 条 · 分项禁止](条文补录301.lean#L478) · [第 25 条 · 同案两步履行核对](条文补录6001.lean#L130) · [第 26 条 · 条件义务](条文补录401.lean#L379) · [第 27 条 · 义务](行为规范002.lean#L75) · [第 28 条 · 义务](行为规范002.lean#L79) · [第 29 条 · 义务](行为规范002.lean#L83) · [第 30 条 · 依指定依据办理](条文补录1201.lean#L247) · [31](辽宁省农业机械化促进条例.lean#L11) · [第 32 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L338) · [第 34 条 · 列举行为择一核对](条文补录4201.lean#L53) |
 | [辽宁省农业资源综合管理与保护条例](原文/辽宁省农业资源综合管理与保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286665432530) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [2](辽宁省农业资源综合管理与保护条例.lean#L11) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L124) · [第 4 条 · 并重原则与两端核对](条文补录7701.lean#L26) · [第 5 条 · 义务](行为规范001.lean#L238) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L240) · [第 7 条 · 直接负责事项](条文补录801.lean#L221) · [第 9 条 · 表彰或奖励适用对象核对](条文补录4801.lean#L27) · [第 10 条 · 办理管理主体](条文补录2201.lean#L246) · [第 12 条 · 直接负责事项](条文补录801.lean#L236) · [第 14 条 · 组织实施主体](条文补录2201.lean#L259) · [第 15 条 · 决定审批主体](条文补录2201.lean#L272) · [第 16 条 · 会同办理义务核对](条文补录4401.lean#L12) · [第 18 条 · 组织实施主体](条文补录2201.lean#L285) · [第 19 条 · 制定编制主体](条文补录2201.lean#L298) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L273) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 22 条 · 办理程度核对](条文补录2501.lean#L156) · [第 25 条 · 分句条件禁止](条文补录601.lean#L417) · [第 26 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 30 条 · 协同原则与两端核对](条文补录7701.lean#L41) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 33 条 · 列举行为择一核对](条文补录4201.lean#L67) · [34](辽宁省农业资源综合管理与保护条例.lean#L33) · [第 36 条 · 履职行为行政处分核对](条文补录3401.lean#L54) |
@@ -5077,13 +10410,13 @@ example : fineAssessmentFactors true true true true 101 100 = false := rfl
 | [辽宁省县级人民代表大会常务委员会街道工作委员会工作条例](原文/辽宁省县级人民代表大会常务委员会街道工作委员会工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75de75fd78ec) | 17 | [第 3 条 · 义务限定核对·原则要求](条文补录10001.lean#L75) · [第 4 条 · 分项义务](条文补录301.lean#L576) · [第 5 条 · 按项核对列明工作](条文补录9301.lean#L250) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L314) · [7](辽宁省县级人民代表大会常务委员会街道工作委员会工作条例.lean#L11) · [第 8 条 · 条件许可行为](条文补录901.lean#L467) · [第 9 条 · 同一记录可选事项核对](条文补录6701.lean#L251) · [第 10 条 · 义务](行为规范002.lean#L206) · [第 11 条 · 分句条件义务](条文补录601.lean#L495) · [第 12 条 · 实际情况和需要核对](条文补录7401.lean#L176) · [第 13 条 · 加强工作力度核对](条文补录2801.lean#L273) · [第 14 条 · 逐年办理](条文补录1201.lean#L299) · [第 15 条 · 并列两项任务](条文补录1101.lean#L338) · [16](辽宁省县级人民代表大会常务委员会街道工作委员会工作条例.lean#L26) · [第 17 条 · 施行日](条文补录001.lean#L1092) |
 | [辽宁省反家庭暴力条例](原文/辽宁省反家庭暴力条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b348a78c77c74) | 35 | [第 2 条 · 地域和事项](条文补录301.lean#L597) · [3](辽宁省反家庭暴力条例.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 5 条 · 分项义务](条文补录301.lean#L620) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L320) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L402) · [第 8 条 · 义务](行为规范001.lean#L272) · [第 9 条 · 会同办理](条文补录1201.lean#L312) · [第 10 条 · 乡镇和街道职责](条文补录701.lean#L144) · [第 11 条 · 分句条件义务](条文补录601.lean#L508) · [第 16 条 · 组织活动](条文补录1701.lean#L142) · [第 18 条 · 列举情形之一](条文补录301.lean#L642) · [第 19 条 · 义务](行为规范001.lean#L276) · [第 21 条 · 条件义务](条文补录401.lean#L483) · [第 22 条 · 鼓励事项](条文补录1501.lean#L334) · [23](辽宁省反家庭暴力条例.lean#L37) · [第 24 条 · 及时办理](条文补录1201.lean#L325) · [第 25 条 · 鼓励事项](条文补录1501.lean#L348) · [第 28 条 · 数量上限](条文补录101.lean#L510) · [第 30 条 · 阶段义务](条文补录501.lean#L340) · [第 31 条 · 条件义务](条文补录401.lean#L496) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L390) · [第 33 条 · 法律法规转致](条文补录1001.lean#L403) |
 | [辽宁省反走私综合治理条例](原文/辽宁省反走私综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fee4854019) | 25 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域和事项](条文补录301.lean#L665) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L161) · [4](辽宁省反走私综合治理条例.lean#L11) · [第 5 条 · 及时办理](条文补录1201.lean#L338) · [第 6 条 · 加强工作](条文补录1701.lean#L155) · [7](辽宁省反走私综合治理条例.lean#L43) · [第 8 条 · 并列两项任务](条文补录1101.lean#L351) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 10 条 · 义务](行为规范002.lean#L213) · [第 11 条 · 义务](行为规范002.lean#L217) · [第 12 条 · 数量下限](条文补录101.lean#L522) · [第 13 条 · 列明手段与对应事项核对](条文补录9001.lean#L41) · [第 14 条 · 义务](行为规范002.lean#L221) · [第 16 条 · 条件义务](条文补录401.lean#L509) · [第 17 条 · 法律法规转致](条文补录1001.lean#L416) · [第 19 条 · 单类引用要求核对](条文补录5201.lean#L117) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L428) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L521) · [第 22 条 · 期限余量](数值规则.lean#L278) · [第 23 条 · 法律法规转致](条文补录1001.lean#L429) · [第 24 条 · 任一情形](条文补录001.lean#L1105) |
-| [辽宁省古生物化石保护条例](原文/辽宁省古生物化石保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0adb1b508bd) | 26 | [第 4 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 5 条 · 义务](行为规范002.lean#L228) · [第 6 条 · 义务](行为规范002.lean#L232) · [8](辽宁省古生物化石保护条例.lean#L11) · [第 9 条 · 日数余量](条文补录001.lean#L1122) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 11 条 · 同一记录可选事项核对](条文补录6701.lean#L267) · [第 12 条 · 阶段义务](条文补录501.lean#L353) · [第 13 条 · 期限余量](数值规则.lean#L292) · [第 14 条 · 义务](行为规范002.lean#L236) · [第 15 条 · 日数余量](条文补录001.lean#L1136) · [第 16 条 · 鼓励事项](条文补录1501.lean#L362) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 18 条 · 日数余量](条文补录001.lean#L1151) · [第 19 条 · 必经手续要求](条文补录3501.lean#L13) · [第 20 条 · 罚款区间](条文补录001.lean#L1164) · [第 21 条 · 倍数罚款](条文补录101.lean#L534) · [第 22 条 · 任一情形](条文补录001.lean#L1179) · [第 23 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [24](辽宁省古生物化石保护条例.lean#L30) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L330) |
+| [辽宁省古生物化石保护条例](原文/辽宁省古生物化石保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0adb1b508bd) | 26 | [第 3 条 · 并列工作原则逐项记录](条文补录11101.lean#L29) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L155) · [第 5 条 · 义务](行为规范002.lean#L228) · [第 6 条 · 义务](行为规范002.lean#L232) · [8](辽宁省古生物化石保护条例.lean#L11) · [第 9 条 · 日数余量](条文补录001.lean#L1122) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L351) · [第 11 条 · 同一记录可选事项核对](条文补录6701.lean#L267) · [第 12 条 · 阶段义务](条文补录501.lean#L353) · [第 13 条 · 期限余量](数值规则.lean#L292) · [第 14 条 · 义务](行为规范002.lean#L236) · [第 15 条 · 日数余量](条文补录001.lean#L1136) · [第 16 条 · 鼓励事项](条文补录1501.lean#L362) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 18 条 · 日数余量](条文补录001.lean#L1151) · [第 19 条 · 必经手续要求](条文补录3501.lean#L13) · [第 20 条 · 罚款区间](条文补录001.lean#L1164) · [第 21 条 · 倍数罚款](条文补录101.lean#L534) · [第 22 条 · 任一情形](条文补录001.lean#L1179) · [第 23 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [24](辽宁省古生物化石保护条例.lean#L30) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L330) |
 | [辽宁省司法鉴定条例](原文/辽宁省司法鉴定条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016882a0b3301755) | 51 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 地域和事项](条文补录301.lean#L681) · [第 4 条 · 直接负责事项](条文补录801.lean#L296) · [第 5 条 · 并列原则核对](条文补录1401.lean#L104) · [第 6 条 · 统筹职责核对](条文补录2801.lean#L286) · [第 9 条 · 义务](行为规范002.lean#L243) · [第 10 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 11 条 · 全部条件](条文补录001.lean#L1197) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 13 条 · 列举情形之一](条文补录301.lean#L697) · [第 14 条 · 日数余量](条文补录001.lean#L1217) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 16 条 · 任一情形](条文补录001.lean#L1232) · [第 17 条 · 分项义务](条文补录301.lean#L718) · [第 18 条 · 逐项权利核对](条文补录4301.lean#L76) · [第 19 条 · 分项义务](条文补录301.lean#L740) · [第 20 条 · 义务](行为规范002.lean#L247) · [21](辽宁省司法鉴定条例.lean#L11) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L452) · [第 24 条 · 义务](行为规范002.lean#L251) · [第 25 条 · 数量下限](条文补录101.lean#L550) · [第 26 条 · 列举情形之一](条文补录301.lean#L764) · [第 27 条 · 列举情形之一](条文补录301.lean#L786) · [第 28 条 · 列举情形之一](条文补录301.lean#L806) · [29](辽宁省司法鉴定条例.lean#L26) · [第 30 条 · 条件义务](条文补录401.lean#L522) · [第 31 条 · 日数余量](条文补录001.lean#L1255) · [第 32 条 · 条件义务](条文补录401.lean#L535) · [第 33 条 · 数量下限](条文补录101.lean#L561) · [第 34 条 · 条件下的两项义务](条文补录601.lean#L534) · [第 35 条 · 明列依据与办理记录核对](条文补录7401.lean#L191) · [第 36 条 · 条件义务](条文补录401.lean#L548) · [第 37 条 · 并列禁止记录核对](条文补录10101.lean#L132) · [第 38 条 · 义务](行为规范002.lean#L255) · [第 39 条 · 同一记录办理事项核对](条文补录6701.lean#L283) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L441) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L454) · [第 42 条 · 期限余量](数值规则.lean#L306) · [第 43 条 · 日数余量](条文补录001.lean#L1270) · [第 44 条 · 责令停止事项核对](条文补录8901.lean#L56) · [第 45 条 · 罚款区间](条文补录001.lean#L1286) · [第 46 条 · 罚款区间](条文补录001.lean#L1307) · [第 47 条 · 列举情形择一核对](条文补录4201.lean#L123) · [第 48 条 · 列举情形择一核对](条文补录4201.lean#L137) · [第 49 条 · 任一情形](条文补录001.lean#L1329) · [第 50 条 · 另有规定援引核对](条文补录8001.lean#L86) · [第 51 条 · 施行日](条文补录001.lean#L1348) |
 | [辽宁省各级人民代表大会常务委员会规范性文件备案审查条例](原文/辽宁省各级人民代表大会常务委员会规范性文件备案审查条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193255aafa76d97) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 2 条 · 工作措施与目标分列核对](条文补录10401.lean#L278) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 5 条 · 机构职责及分工核对](条文补录8401.lean#L26) · [第 6 条 · 按项核对办理要求](条文补录9301.lean#L267) · [第 7 条 · 按项核对办理要求](条文补录9301.lean#L284) · [第 8 条 · 日数余量](条文补录001.lean#L1361) · [第 9 条 · 期限余量](数值规则.lean#L319) · [第 10 条 · 列举情形择一核对](条文补录4201.lean#L151) · [第 11 条 · 书面可选程序核对](条文补录5801.lean#L10) · [12](辽宁省各级人民代表大会常务委员会规范性文件备案审查条例.lean#L11) · [第 13 条 · 条件许可行为](条文补录901.lean#L480) · [第 14 条 · 按项核对可选方式](条文补录9301.lean#L301) · [第 15 条 · 条件授权分支核对](条文补录3701.lean#L194) · [第 16 条 · 制度建立和完善分项核对](条文补录7201.lean#L71) · [第 17 条 · 选项和义务分句分别核对](条文补录10301.lean#L60) · [第 18 条 · 条件义务](条文补录401.lean#L561) · [第 20 条 · 条件授权分支核对](条文补录3701.lean#L208) · [第 21 条 · 条件履责分支核对](条文补录3701.lean#L222) · [第 22 条 · 条件义务](条文补录401.lean#L574) · [第 23 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 24 条 · 义务](行为规范002.lean#L262) · [第 25 条 · 并列四项任务](条文补录1101.lean#L364) · [第 26 条 · 办理程度核对](条文补录2501.lean#L169) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L259) · [第 28 条 · 阶段义务](条文补录501.lean#L366) · [29](辽宁省各级人民代表大会常务委员会规范性文件备案审查条例.lean#L28) · [第 30 条 · 可选组织及规划](条文补录3101.lean#L474) |
 | [辽宁省固体废物污染环境防治条例](原文/辽宁省固体废物污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019325530cb6751c) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L386) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L176) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L157) · [第 5 条 · 许可条件与完整事项](条文补录2101.lean#L272) · [第 7 条 · 义务](行为规范002.lean#L269) · [第 8 条 · 并列三项任务](条文补录1101.lean#L377) · [第 9 条 · 开展活动](条文补录1701.lean#L168) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L467) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L376) · [第 12 条 · 义务](行为规范002.lean#L273) · [13](辽宁省固体废物污染环境防治条例.lean#L11) · [第 14 条 · 义务](行为规范002.lean#L277) · [第 15 条 · 分句条件义务](条文补录601.lean#L547) · [第 16 条 · 分句条件义务](条文补录601.lean#L560) · [第 17 条 · 如实提供](条文补录1201.lean#L364) · [第 18 条 · 义务](行为规范002.lean#L281) · [第 19 条 · 义务](行为规范002.lean#L285) · [第 20 条 · 义务](行为规范002.lean#L289) · [第 21 条 · 义务](行为规范002.lean#L293) · [第 22 条 · 条件许可行为](条文补录901.lean#L493) · [第 23 条 · 分句条件义务](条文补录601.lean#L573) · [第 24 条 · 制定文件](条文补录1601.lean#L480) · [第 25 条 · 义务](行为规范002.lean#L297) · [第 26 条 · 直接负责事项](条文补录801.lean#L311) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L168) · [第 28 条 · 规划方案核对](条文补录1401.lean#L117) · [第 29 条 · 加强工作](条文补录1701.lean#L181) · [第 30 条 · 推动职责核对](条文补录2801.lean#L299) · [第 31 条 · 并列行为核对](条文补录2301.lean#L110) · [第 32 条 · 并列四项任务](条文补录1101.lean#L390) · [第 33 条 · 并列三项任务](条文补录1101.lean#L403) · [第 34 条 · 义务与禁止](条文补录601.lean#L586) · [第 35 条 · 义务](行为规范002.lean#L301) · [第 36 条 · 义务](行为规范002.lean#L305) · [第 37 条 · 会同办理](条文补录1201.lean#L377) · [第 38 条 · 分句条件义务](条文补录601.lean#L599) · [第 39 条 · 行动优先性核对](条文补录2501.lean#L182) · [第 40 条 · 可选行为记录](条文补录9901.lean#L183) · [第 41 条 · 义务](行为规范002.lean#L309) · [第 43 条 · 鼓励事项](条文补录1501.lean#L390) · [第 44 条 · 鼓励与支持事项](条文补录1501.lean#L404) · [第 45 条 · 建立或设立事项](条文补录1601.lean#L493) · [第 46 条 · 依指定依据办理](条文补录1201.lean#L390) · [第 48 条 · 组织活动](条文补录1701.lean#L194) · [第 49 条 · 职责分工事项](条文补录801.lean#L326) · [第 50 条 · 条件义务](条文补录401.lean#L587) · [51](辽宁省固体废物污染环境防治条例.lean#L25) · [第 52 条 · 行动与明示依据核对](条文补录2501.lean#L195) · [第 53 条 · 依明示要求办理](条文补录1801.lean#L181) · [第 54 条 · 义务](行为规范002.lean#L313) · [第 55 条 · 义务](行为规范002.lean#L317) · [第 56 条 · 义务](行为规范002.lean#L321) · [第 57 条 · 依指定依据办理](条文补录1201.lean#L403) · [第 58 条 · 义务](行为规范002.lean#L325) · [第 59 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 60 条 · 标准规范核对](条文补录1401.lean#L130) · [第 61 条 · 条件义务](条文补录401.lean#L600) · [第 62 条 · 义务](行为规范002.lean#L329) · [第 63 条 · 处分对象与直接责任核对](条文补录8701.lean#L91) · [第 64 条 · 罚款区间](条文补录001.lean#L1381) · [第 65 条 · 罚款区间](数值规则.lean#L333) · [第 66 条 · 法律法规转致](条文补录1001.lean#L442) · [第 67 条 · 施行日](条文补录001.lean#L1394) |
 | [辽宁省国家工作人员宪法宣誓组织办法](原文/辽宁省国家工作人员宪法宣誓组织办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75f9f6ea7ab1) | 12 | [2](辽宁省国家工作人员宪法宣誓组织办法.lean#L11) · [4](辽宁省国家工作人员宪法宣誓组织办法.lean#L37) · [6](辽宁省国家工作人员宪法宣誓组织办法.lean#L65) · [第 8 条 · 组织实施主体](条文补录2201.lean#L363) · [9](辽宁省国家工作人员宪法宣誓组织办法.lean#L83) · [第 10 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 11 条 · 事项发生阶段核对](条文补录7001.lean#L71) |
 | [辽宁省地下水资源保护条例](原文/辽宁省地下水资源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202bdcc10323c) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L401) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L138) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L299) · [第 5 条 · 适应关系核对](条文补录2701.lean#L103) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L418) · [第 7 条 · 明列依据与办理记录核对](条文补录7401.lean#L206) · [第 8 条 · 义务](行为规范002.lean#L336) · [第 9 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 10 条 · 义务](行为规范002.lean#L340) · [第 11 条 · 立即办理](条文补录1201.lean#L416) · [第 12 条 · 并列行为核对](条文补录2301.lean#L124) · [第 13 条 · 单类引用要求核对](条文补录5201.lean#L132) · [第 14 条 · 条件禁止](条文补录401.lean#L613) · [第 15 条 · 事前手续条件分支](条文补录3501.lean#L27) · [第 16 条 · 并列时效核对](条文补录2301.lean#L138) · [第 17 条 · 任一情形](条文补录001.lean#L1407) · [第 18 条 · 义务与禁止](条文补录601.lean#L612) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L429) · [第 20 条 · 禁止](行为规范002.lean#L344) · [第 21 条 · 义务](行为规范002.lean#L348) · [第 22 条 · 分工和事项分别核对](条文补录6801.lean#L55) · [第 23 条 · 条件义务](条文补录401.lean#L626) · [第 25 条 · 罚款区间](条文补录001.lean#L1425) · [26](辽宁省地下水资源保护条例.lean#L11) · [第 27 条 · 罚款区间](条文补录001.lean#L1438) · [第 28 条 · 任一情形](条文补录001.lean#L1451) · [29](辽宁省地下水资源保护条例.lean#L26) · [第 30 条 · 罚款区间](数值规则.lean#L346) · [第 32 条 · 列举行为行政处分核对](条文补录3401.lean#L68) |
-| [辽宁省地名管理条例](原文/辽宁省地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ed8e12d0b) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 3 条 · 职责分工事项](条文补录801.lean#L341) · [第 6 条 · 义务](行为规范002.lean#L355) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L147) · [第 10 条 · 制定编制主体](条文补录2201.lean#L376) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L346) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L362) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L221) · [17](辽宁省地名管理条例.lean#L11) · [第 18 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 19 条 · 直接负责事项](条文补录801.lean#L356) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 23 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [24](辽宁省地名管理条例.lean#L30) · [第 25 条 · 办理管理主体](条文补录2201.lean#L389) · [第 27 条 · 任一情形](条文补录001.lean#L1466) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 31 条 · 明列依据与办理记录核对](条文补录7401.lean#L236) |
+| [辽宁省地名管理条例](原文/辽宁省地名管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286ed8e12d0b) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L416) · [第 2 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 3 条 · 职责分工事项](条文补录801.lean#L341) · [第 6 条 · 义务](行为规范002.lean#L355) · [第 9 条 · 单类引用要求核对](条文补录5201.lean#L147) · [第 10 条 · 制定编制主体](条文补录2201.lean#L376) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L346) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L362) · [第 13 条 · 明示承办与办理环节](条文补录6501.lean#L378) · [第 14 条 · 报请批准或通过与结果记录](条文补录11601.lean#L64) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L221) · [17](辽宁省地名管理条例.lean#L11) · [第 18 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 19 条 · 直接负责事项](条文补录801.lean#L356) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L316) · [第 23 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [24](辽宁省地名管理条例.lean#L30) · [第 25 条 · 办理管理主体](条文补录2201.lean#L389) · [第 27 条 · 任一情形](条文补录001.lean#L1466) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L455) · [第 30 条 · 刑事责任分支](条文补录1001.lean#L468) · [第 31 条 · 明列依据与办理记录核对](条文补录7401.lean#L236) |
 | [辽宁省地方储备粮管理条例](原文/辽宁省地方储备粮管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b299e541d1f44) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L431) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 批准或同意等前提](条文补录501.lean#L379) · [第 4 条 · 并列义务](条文补录401.lean#L639) · [第 5 条 · 义务](行为规范002.lean#L362) · [6](辽宁省地方储备粮管理条例.lean#L11) · [第 7 条 · 义务](行为规范002.lean#L366) · [第 8 条 · 数量下限](条文补录101.lean#L574) · [第 9 条 · 义务](行为规范002.lean#L370) · [第 10 条 · 数量上限](条文补录101.lean#L588) · [第 11 条 · 并列两项任务](条文补录1101.lean#L416) · [第 12 条 · 义务](行为规范002.lean#L374) · [13](辽宁省地方储备粮管理条例.lean#L31) · [第 14 条 · 义务](行为规范002.lean#L378) · [第 15 条 · 义务](行为规范002.lean#L382) · [第 16 条 · 分句条件义务](条文补录601.lean#L625) · [第 18 条 · 罚款区间](数值规则.lean#L359) · [第 19 条 · 罚款区间](条文补录001.lean#L1482) · [第 20 条 · 倍数罚款](条文补录101.lean#L601) · [第 21 条 · 施行日](条文补录001.lean#L1504) |
 | [辽宁省地质环境保护条例](原文/辽宁省地质环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00dae5018c1ff8f0507480) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L446) · [第 2 条 · 法律行政法规转致](条文补录1001.lean#L481) · [第 3 条 · 职责分工事项](条文补录801.lean#L371) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L191) · [第 5 条 · 义务](行为规范002.lean#L389) · [第 6 条 · 义务](行为规范002.lean#L393) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [8](辽宁省地质环境保护条例.lean#L11) · [第 9 条 · 义务](行为规范002.lean#L397) · [第 10 条 · 规定要求核对](条文补录1401.lean#L143) · [第 11 条 · 禁止](行为规范002.lean#L401) · [第 12 条 · 条件与规范方向核对](条文补录7001.lean#L86) · [第 13 条 · 办理管理主体](条文补录2201.lean#L402) · [第 14 条 · 行动与明示依据核对](条文补录2501.lean#L208) · [第 15 条 · 标准规范核对](条文补录1401.lean#L156) · [第 16 条 · 义务](行为规范002.lean#L405) · [第 17 条 · 分项义务](条文补录301.lean#L828) · [第 18 条 · 义务](行为规范002.lean#L409) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L92) · [第 20 条 · 并列原则分项复核](条文补录5901.lean#L206) · [21](辽宁省地质环境保护条例.lean#L37) · [第 22 条 · 条件义务](条文补录401.lean#L652) · [第 23 条 · 禁止](行为规范002.lean#L413) · [第 24 条 · 任一情形](条文补录001.lean#L1517) · [第 25 条 · 罚款区间](条文补录001.lean#L1532) · [第 26 条 · 罚款区间](数值规则.lean#L377) · [第 27 条 · 罚款区间](条文补录001.lean#L1545) · [第 28 条 · 列举行为行政处分核对](条文补录3401.lean#L82) |
 | [辽宁省城市供热条例](原文/辽宁省城市供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a1b16b6fe7375) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L461) · [第 2 条 · 地域和事项](条文补录301.lean#L850) · [第 3 条 · 并列原则核对](条文补录1401.lean#L169) · [第 4 条 · 行动与明示依据核对](条文补录2501.lean#L221) · [第 5 条 · 鼓励事项](条文补录1501.lean#L432) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L194) · [第 7 条 · 义务](行为规范002.lean#L420) · [第 8 条 · 分句条件义务](条文补录601.lean#L638) · [第 9 条 · 义务](行为规范002.lean#L424) · [第 10 条 · 并列行为核对](条文补录2301.lean#L152) · [第 11 条 · 标准规范核对](条文补录1401.lean#L182) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L183) · [第 13 条 · 阶段义务](条文补录501.lean#L392) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L162) · [第 15 条 · 分项义务](条文补录301.lean#L866) · [第 16 条 · 期限余量](数值规则.lean#L390) · [第 17 条 · 义务](行为规范002.lean#L428) · [第 18 条 · 义务和禁令分句分别核对](条文补录10301.lean#L76) · [第 20 条 · 阶段义务](条文补录501.lean#L405) · [第 21 条 · 禁止行为](条文补录001.lean#L1558) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 23 条 · 条件义务](条文补录401.lean#L665) · [第 24 条 · 数量下限](条文补录101.lean#L615) · [第 25 条 · 条件义务](条文补录401.lean#L678) · [第 26 条 · 分项禁止](条文补录301.lean#L894) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L506) · [第 28 条 · 普遍禁止](条文补录701.lean#L170) · [第 29 条 · 应为事项正反记录核对](条文补录9701.lean#L472) · [第 30 条 · 义务](行为规范002.lean#L432) · [第 31 条 · 条件下的两项义务](条文补录601.lean#L651) · [第 32 条 · 普遍禁止](条文补录701.lean#L183) · [第 35 条 · 层级履行核对](条文补录4701.lean#L43) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L664) · [第 37 条 · 分项义务](条文补录301.lean#L916) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L519) · [第 39 条 · 日数余量](条文补录001.lean#L1577) · [第 40 条 · 义务](行为规范002.lean#L436) · [第 41 条 · 列举情形之一](条文补录301.lean#L936) · [42](辽宁省城市供热条例.lean#L11) · [43](辽宁省城市供热条例.lean#L44) · [第 44 条 · 列举行为择一核对](条文补录4201.lean#L165) · [第 45 条 · 限期指令核对](条文补录2601.lean#L68) · [第 47 条 · 列举行为处分核对](条文补录3401.lean#L96) · [第 48 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) |
@@ -5095,7 +10428,7 @@ example : fineAssessmentFactors true true true true 101 100 = false := rfl
 | [辽宁省大伙房饮用水水源保护条例](原文/辽宁省大伙房饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171ee1907fb08ba) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L536) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 职责分工事项](条文补录801.lean#L446) · [第 5 条 · 加强工作](条文补录1701.lean#L233) · [第 6 条 · 决定审批主体](条文补录2201.lean#L480) · [第 7 条 · 普遍禁止](条文补录701.lean#L222) · [11](辽宁省大伙房饮用水水源保护条例.lean#L11) · [12](辽宁省大伙房饮用水水源保护条例.lean#L30) · [第 13 条 · 加强工作](条文补录1701.lean#L246) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L364) · [第 15 条 · 条件与规范方向核对](条文补录7001.lean#L101) · [第 16 条 · 制定编制主体](条文补录2201.lean#L493) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L755) · [第 18 条 · 义务](行为规范001.lean#L283) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L768) · [第 20 条 · 义务](行为规范001.lean#L287) · [第 21 条 · 依明示要求办理](条文补录1801.lean#L233) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L285) · [第 23 条 · 编制文件](条文补录1601.lean#L584) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L781) · [第 25 条 · 分句条件义务](条文补录601.lean#L794) · [第 26 条 · 责令事项核对](条文补录2601.lean#L96) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L426) · [第 29 条 · 列举行为择一核对](条文补录4201.lean#L193) |
 | [辽宁省大数据发展条例](原文/辽宁省大数据发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951e170181a44d81153f95) | 54 | [第 2 条 · 多项原则分项复核](条文补录5901.lean#L236) · [第 3 条 · 建立或设立事项](条文补录1601.lean#L597) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L246) · [第 5 条 · 规定要求核对](条文补录1401.lean#L273) · [第 6 条 · 依明示要求办理](条文补录1801.lean#L259) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L492) · [第 11 条 · 义务](行为规范002.lean#L598) · [第 12 条 · 义务](行为规范002.lean#L602) · [第 13 条 · 会同办理](条文补录1201.lean#L533) · [第 14 条 · 另有规定例外核对](条文补录8001.lean#L101) · [第 15 条 · 分项义务](条文补录301.lean#L1014) · [第 16 条 · 义务](行为规范002.lean#L606) · [第 17 条 · 义务](行为规范002.lean#L610) · [18](辽宁省大数据发展条例.lean#L11) · [第 19 条 · 义务](行为规范002.lean#L614) · [第 20 条 · 义务](行为规范002.lean#L618) · [第 21 条 · 组织职责核对](条文补录2801.lean#L325) · [第 22 条 · 义务](行为规范002.lean#L622) · [第 23 条 · 义务](行为规范002.lean#L626) · [第 24 条 · 义务](行为规范002.lean#L630) · [第 25 条 · 义务](行为规范002.lean#L634) · [第 26 条 · 统筹职责核对](条文补录2801.lean#L338) · [第 27 条 · 义务](行为规范002.lean#L638) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L512) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L610) · [第 30 条 · 依明示要求办理](条文补录1801.lean#L272) · [第 32 条 · 条件义务](条文补录401.lean#L795) · [第 33 条 · 条件许可行为](条文补录901.lean#L519) · [第 35 条 · 清单禁止适用](条文补录2001.lean#L139) · [第 36 条 · 并列三项任务](条文补录1101.lean#L507) · [第 37 条 · 义务](行为规范002.lean#L642) · [第 38 条 · 制度运行与推行核对](条文补录7201.lean#L101) · [第 39 条 · 依明示要求办理](条文补录1801.lean#L285) · [第 41 条 · 并列两项任务](条文补录1101.lean#L520) · [第 42 条 · 并列两项任务](条文补录1101.lean#L533) · [第 43 条 · 统筹职责核对](条文补录2801.lean#L351) · [第 44 条 · 加强工作](条文补录1701.lean#L259) · [第 45 条 · 建立或设立事项](条文补录1601.lean#L623) · [第 46 条 · 义务](行为规范002.lean#L646) · [第 47 条 · 办理依据核对](条文补录3801.lean#L152) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L559) · [第 49 条 · 列举行为择一核对](条文补录4201.lean#L207) · [第 50 条 · 罚款区间](条文补录001.lean#L1726) · [第 51 条 · 罚款区间](数值规则.lean#L453) · [53](辽宁省大数据发展条例.lean#L40) · [第 54 条 · 施行日](条文补录001.lean#L1739) |
 | [辽宁省大气污染防治条例](原文/辽宁省大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a441018113ff782c0e65) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L551) · [第 2 条 · 地域和事项](条文补录301.lean#L1033) · [第 4 条 · 对字限定与同案行为核对](条文补录8101.lean#L116) · [第 6 条 · 制定编制主体](条文补录2201.lean#L506) · [第 7 条 · 并列三项任务](条文补录1101.lean#L546) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L298) · [第 9 条 · 义务](行为规范002.lean#L653) · [第 10 条 · 阶段义务](条文补录501.lean#L457) · [第 11 条 · 周期办理](条文补录1201.lean#L546) · [第 12 条 · 义务](行为规范002.lean#L657) · [第 13 条 · 条件禁止](条文补录401.lean#L808) · [第 14 条 · 标准规范核对](条文补录1401.lean#L286) · [第 15 条 · 依明示要求办理](条文补录1801.lean#L311) · [第 17 条 · 办理事项与权限核对](条文补录9801.lean#L138) · [第 18 条 · 可选办理方式](条文补录3101.lean#L488) · [第 19 条 · 分工和事项分别核对](条文补录6801.lean#L70) · [第 20 条 · 义务](行为规范002.lean#L661) · [第 21 条 · 条件许可行为](条文补录901.lean#L532) · [第 22 条 · 层级履行核对](条文补录4701.lean#L73) · [第 23 条 · 义务](行为规范002.lean#L665) · [第 24 条 · 义务](行为规范002.lean#L669) · [第 25 条 · 义务](行为规范002.lean#L673) · [第 26 条 · 可选程序对象核对](条文补录2901.lean#L110) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L324) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L380) · [第 29 条 · 制定文件](条文补录1601.lean#L636) · [第 30 条 · 依指定依据办理](条文补录1201.lean#L559) · [31](辽宁省大气污染防治条例.lean#L11) · [第 32 条 · 两类引用要求核对](条文补录5201.lean#L192) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L416) · [第 34 条 · 建立或设立事项](条文补录1601.lean#L649) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L396) · [第 37 条 · 清单义务适用](条文补录2001.lean#L153) · [第 38 条 · 主体许可行为](条文补录901.lean#L545) · [第 39 条 · 标准规范核对](条文补录1401.lean#L299) · [第 40 条 · 直接禁止行为](条文补录1301.lean#L429) · [第 41 条 · 并列行为核对](条文补录2301.lean#L194) · [第 43 条 · 清单义务适用](条文补录2001.lean#L167) · [第 44 条 · 分句条件义务](条文补录601.lean#L807) · [第 45 条 · 依明示要求办理](条文补录1801.lean#L337) · [第 46 条 · 清单义务适用](条文补录2001.lean#L181) · [第 47 条 · 清单义务适用](条文补录2001.lean#L195) · [第 48 条 · 制定文件](条文补录1601.lean#L662) · [49](辽宁省大气污染防治条例.lean#L41) · [第 50 条 · 加强工作](条文补录1701.lean#L272) · [第 51 条 · 并列行为核对](条文补录2301.lean#L208) · [第 52 条 · 周期办理](条文补录1201.lean#L572) · [第 53 条 · 条件义务](条文补录401.lean#L821) · [第 54 条 · 纳入或列入事项](条文补录1601.lean#L675) · [第 55 条 · 并列义务](条文补录401.lean#L834) · [第 56 条 · 并列义务](条文补录401.lean#L847) · [第 58 条 · 限期指令核对](条文补录2601.lean#L110) · [第 59 条 · 限期指令核对](条文补录2601.lean#L124) · [第 60 条 · 限期指令核对](条文补录2601.lean#L138) · [第 61 条 · 限期指令核对](条文补录2601.lean#L152) · [第 62 条 · 限期指令核对](条文补录2601.lean#L166) · [第 64 条 · 任一情形](条文补录001.lean#L1752) · [第 65 条 · 法律法规转致](条文补录1001.lean#L572) · [第 66 条 · 义务](行为规范002.lean#L677) |
-| [辽宁省失业保险条例](原文/辽宁省失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128641e392311) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L566) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L532) · [第 8 条 · 义务](行为规范002.lean#L684) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L297) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L442) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L207) · [第 13 条 · 制定编制主体](条文补录2201.lean#L519) · [第 15 条 · 任一情形](条文补录001.lean#L1774) · [第 16 条 · 期限余量](数值规则.lean#L466) · [第 17 条 · 数量上限](条文补录101.lean#L704) · [第 21 条 · 制定编制主体](条文补录2201.lean#L532) · [第 23 条 · 数量上限](条文补录101.lean#L716) · [24](辽宁省失业保险条例.lean#L11) · [25](辽宁省失业保险条例.lean#L28) · [第 26 条 · 办理管理主体](条文补录2201.lean#L545) |
+| [辽宁省失业保险条例](原文/辽宁省失业保险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128641e392311) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L566) · [第 3 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 5 条 · 应为事项正反记录核对](条文补录9701.lean#L532) · [第 8 条 · 义务](行为规范002.lean#L684) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L297) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L442) · [第 12 条 · 单类引用要求核对](条文补录5201.lean#L207) · [第 13 条 · 制定编制主体](条文补录2201.lean#L519) · [第 15 条 · 任一情形](条文补录001.lean#L1774) · [第 16 条 · 期限余量](数值规则.lean#L466) · [第 17 条 · 数量上限](条文补录101.lean#L704) · [第 18 条 · 明示办理依据和办理记录](条文补录10901.lean#L80) · [第 21 条 · 制定编制主体](条文补录2201.lean#L532) · [第 22 条 · 前一环节结束后的事项时序](条文补录11201.lean#L48) · [第 23 条 · 数量上限](条文补录101.lean#L716) · [24](辽宁省失业保险条例.lean#L11) · [25](辽宁省失业保险条例.lean#L28) · [第 26 条 · 办理管理主体](条文补录2201.lean#L545) |
 | [辽宁省奖励和保护见义勇为人员条例](原文/辽宁省奖励和保护见义勇为人员条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b347577f47b7f) | 38 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L138) · [第 3 条 · 参照执行与事项核对](条文补录8501.lean#L193) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L503) · [第 5 条 · 及时办理](条文补录1201.lean#L585) · [第 6 条 · 可选组织及规划](条文补录3101.lean#L502) · [第 7 条 · 任一情形](条文补录001.lean#L1794) · [第 8 条 · 数量上限](条文补录101.lean#L727) · [第 9 条 · 期限余量](数值规则.lean#L481) · [第 10 条 · 工作日数余量](条文补录001.lean#L1812) · [第 11 条 · 工作日数余量](条文补录001.lean#L1827) · [第 13 条 · 对字限定与同案行为核对](条文补录8101.lean#L131) · [第 14 条 · 单类引用要求核对](条文补录5201.lean#L222) · [第 15 条 · 条件义务](条文补录401.lean#L860) · [第 17 条 · 及时办理](条文补录1201.lean#L598) · [第 19 条 · 分句条件义务](条文补录601.lean#L820) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L442) · [第 21 条 · 行动优先性核对](条文补录2501.lean#L247) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L236) · [第 23 条 · 履行方式限定核对](条文补录6201.lean#L106) · [第 24 条 · 行动优先性核对](条文补录2501.lean#L260) · [第 25 条 · 分句条件义务](条文补录601.lean#L833) · [第 26 条 · 条件义务](条文补录401.lean#L873) · [第 27 条 · 条件义务](条文补录401.lean#L886) · [28](辽宁省奖励和保护见义勇为人员条例.lean#L11) · [第 30 条 · 并列行为核对](条文补录2301.lean#L222) · [第 31 条 · 列举前两项归类核对](条文补录6101.lean#L130) · [32](辽宁省奖励和保护见义勇为人员条例.lean#L25) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L585) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L598) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L611) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L624) |
 | [辽宁省娱乐饮食服务场所治安管理条例](原文/辽宁省娱乐饮食服务场所治安管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a1b15043b64e3) | 19 | [第 4 条 · 日数余量](条文补录001.lean#L1841) · [5](辽宁省娱乐饮食服务场所治安管理条例.lean#L11) · [第 7 条 · 分句条件禁止](条文补录601.lean#L846) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L455) · [第 9 条 · 两项禁止](条文补录601.lean#L859) · [第 12 条 · 同版引条前件](条文补录10201.lean#L12) · [第 13 条 · 罚款区间](数值规则.lean#L496) · [第 15 条 · 刑事责任分支](条文补录1001.lean#L637) |
 | [辽宁省学前教育条例](原文/辽宁省学前教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282a6c0a6d57) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L581) · [第 2 条 · 地域和事项](条文补录301.lean#L1049) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L688) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L235) · [第 5 条 · 并列原则分项复核](条文补录5901.lean#L251) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L331) · [第 7 条 · 分句条件义务](条文补录601.lean#L872) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L885) · [第 9 条 · 层级履行核对](条文补录4701.lean#L88) · [第 10 条 · 分句条件义务](条文补录601.lean#L898) · [第 11 条 · 统筹职责核对](条文补录2801.lean#L364) · [12](辽宁省学前教育条例.lean#L11) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L470) · [第 14 条 · 条件义务](条文补录401.lean#L899) · [第 15 条 · 分工和事项分别核对](条文补录6801.lean#L85) · [第 16 条 · 按明文援引核对办理](条文补录9401.lean#L202) · [第 18 条 · 义务限定核对·依据或标准](条文补录10001.lean#L96) · [第 19 条 · 社会公开](条文补录1201.lean#L611) · [第 20 条 · 会同办理事项与权限核对](条文补录9801.lean#L156) · [第 21 条 · 并列义务](条文补录401.lean#L912) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L347) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L350) · [第 24 条 · 为字限定与同案行为核对](条文补录8101.lean#L146) · [第 25 条 · 禁止行为](条文补录001.lean#L1855) · [第 26 条 · 禁止行为](条文补录001.lean#L1874) · [第 27 条 · 数量下限](条文补录101.lean#L740) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L468) · [第 30 条 · 鼓励事项](条文补录1501.lean#L446) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L701) · [第 33 条 · 义务和义务分句分别核对](条文补录10301.lean#L92) · [第 34 条 · 根据实际情况办理](条文补录1801.lean#L363) · [第 35 条 · 主体许可行为](条文补录901.lean#L558) · [第 37 条 · 并列五项任务](条文补录1101.lean#L559) · [第 38 条 · 健全或完善事项](条文补录1601.lean#L714) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L517) · [第 40 条 · 义务](行为规范002.lean#L691) · [第 41 条 · 单类引用要求核对](条文补录5201.lean#L237) · [第 43 条 · 列举情形择一核对](条文补录4201.lean#L221) · [第 44 条 · 责令限期改正事项核对](条文补录8901.lean#L86) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L650) · [第 47 条 · 列举行为行政处分核对](条文补录3401.lean#L110) · [第 48 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [49](辽宁省学前教育条例.lean#L34) · [第 50 条 · 施行日](条文补录001.lean#L1893) |
@@ -5105,122 +10438,122 @@ example : fineAssessmentFactors true true true true 101 100 = false := rfl
 | [辽宁省实施《中华人民共和国体育法》若干规定](原文/辽宁省实施《中华人民共和国体育法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff689456512) | 26 | [第 2 条 · 地域和事项](条文补录301.lean#L1229) · [3](辽宁省实施《中华人民共和国体育法》若干规定.lean#L11) · [第 4 条 · 义务](行为规范001.lean#L294) · [第 5 条 · 并列义务](条文补录401.lean#L990) · [第 6 条 · 义务](行为规范001.lean#L298) · [第 7 条 · 原则适用核对](条文补录3801.lean#L166) · [第 8 条 · 政策表述与资格](条文补录1901.lean#L531) · [第 9 条 · 周期办理](条文补录1201.lean#L702) · [10](辽宁省实施《中华人民共和国体育法》若干规定.lean#L32) · [第 11 条 · 明列依据与可选行为核对](条文补录7401.lean#L251) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 14 条 · 各级职责](条文补录701.lean#L248) · [第 15 条 · 单类引用要求核对](条文补录5201.lean#L252) · [第 16 条 · 职责分工事项](条文补录801.lean#L476) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L267) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L266) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L545) · [第 21 条 · 阶段义务](条文补录501.lean#L509) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L282) · [第 23 条 · 义务](行为规范001.lean#L302) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L766) |
 | [辽宁省实施《中华人民共和国促进科技成果转化法》规定](原文/辽宁省实施《中华人民共和国促进科技成果转化法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286130c3204f) | 26 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L156) · [第 2 条 · 按项核对政策支持](条文补录9301.lean#L318) · [第 3 条 · 任一情形](条文补录001.lean#L1951) · [第 4 条 · 各级职责](条文补录701.lean#L261) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L520) · [第 6 条 · 义务](行为规范002.lean#L826) · [第 7 条 · 义务](行为规范002.lean#L830) · [第 8 条 · 可选行为记录](条文补录9901.lean#L202) · [第 9 条 · 义务和义务分句分别核对](条文补录10301.lean#L140) · [第 10 条 · 义务](行为规范002.lean#L834) · [第 11 条 · 支持事项](条文补录1501.lean#L460) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L402) · [第 13 条 · 工作措施与目标分列核对](条文补录10401.lean#L316) · [第 14 条 · 制定编制主体](条文补录2201.lean#L558) · [第 15 条 · 单类引用要求核对](条文补录5201.lean#L297) · [第 16 条 · 条件许可行为](条文补录901.lean#L610) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L572) · [19](辽宁省实施《中华人民共和国促进科技成果转化法》规定.lean#L11) · [第 20 条 · 可选行为逐份记录核对](条文补录9101.lean#L192) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 22 条 · 可选办理方式](条文补录3101.lean#L516) · [第 23 条 · 可选申请及提议](条文补录3101.lean#L530) · [24](辽宁省实施《中华人民共和国促进科技成果转化法》规定.lean#L33) · [第 25 条 · 制定编制主体](条文补录2201.lean#L571) |
 | [辽宁省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法](原文/辽宁省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a094799925093f) | 35 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L174) · [第 3 条 · 义务履行逐份记录核对](条文补录9101.lean#L228) · [第 4 条 · 义务](行为规范002.lean#L841) · [第 5 条 · 义务](行为规范002.lean#L845) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L395) · [第 7 条 · 义务](行为规范002.lean#L849) · [第 8 条 · 行使条件与完整事项](条文补录2101.lean#L298) · [第 9 条 · 条件许可行为](条文补录901.lean#L623) · [第 10 条 · 议程及表决前阶段核对](条文补录5101.lean#L96) · [第 11 条 · 条件义务](条文补录401.lean#L1003) · [第 12 条 · 行使条件与完整事项](条文补录2101.lean#L311) · [第 13 条 · 主体权利行使](条文补录901.lean#L636) · [第 14 条 · 条件许可行为](条文补录901.lean#L649) · [第 15 条 · 条件义务](条文补录401.lean#L1016) · [第 16 条 · 数量下限](条文补录101.lean#L788) · [第 17 条 · 列举前两项归类核对](条文补录6101.lean#L147) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L592) · [第 19 条 · 及时办理](条文补录1201.lean#L715) · [第 20 条 · 期限余量](数值规则.lean#L568) · [第 21 条 · 主体许可行为](条文补录901.lean#L662) · [第 22 条 · 数量下限](条文补录101.lean#L802) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L779) · [第 24 条 · 义务和禁令分句分别核对](条文补录10301.lean#L156) · [第 25 条 · 立即办理](条文补录1201.lean#L728) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L612) · [第 27 条 · 参加职责核对](条文补录2801.lean#L390) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L444) · [29](辽宁省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L11) · [第 31 条 · 行使条件与完整事项](条文补录2101.lean#L324) · [第 32 条 · 条件义务](条文补录401.lean#L1029) · [33](辽宁省实施《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》办法.lean#L28) |
-| [辽宁省实施《中华人民共和国农业技术推广法》办法](原文/辽宁省实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128673f792600) | 33 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [第 3 条 · 义务](行为规范001.lean#L309) · [第 5 条 · 直接负责事项](条文补录801.lean#L491) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L411) · [第 9 条 · 两项政策用词核对](条文补录6401.lean#L48) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L474) · [第 14 条 · 清单义务适用](条文补录2001.lean#L223) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L278) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L632) · [第 22 条 · 明列依据与办理记录核对](条文补录7401.lean#L281) · [23](辽宁省实施《中华人民共和国农业技术推广法》办法.lean#L11) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 25 条 · 清单权利适用](条文补录2001.lean#L237) · [第 27 条 · 单类引用要求核对](条文补录5201.lean#L312) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 29 条 · 列举事迹择一核对](条文补录4201.lean#L235) · [30](辽宁省实施《中华人民共和国农业技术推广法》办法.lean#L31) · [第 31 条 · 列举行为择一核对](条文补录4201.lean#L249) · [第 32 条 · 办理管理主体](条文补录2201.lean#L584) |
+| [辽宁省实施《中华人民共和国农业技术推广法》办法](原文/辽宁省实施《中华人民共和国农业技术推广法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128673f792600) | 33 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L221) · [第 3 条 · 义务](行为规范001.lean#L309) · [第 5 条 · 直接负责事项](条文补录801.lean#L491) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L411) · [第 9 条 · 两项政策用词核对](条文补录6401.lean#L48) · [第 11 条 · 鼓励与支持事项](条文补录1501.lean#L474) · [第 13 条 · 经准许或通过后的事项时序](条文补录11201.lean#L66) · [第 14 条 · 清单义务适用](条文补录2001.lean#L223) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L278) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L155) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L632) · [第 22 条 · 明列依据与办理记录核对](条文补录7401.lean#L281) · [23](辽宁省实施《中华人民共和国农业技术推广法》办法.lean#L11) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L533) · [第 25 条 · 清单权利适用](条文补录2001.lean#L237) · [第 27 条 · 单类引用要求核对](条文补录5201.lean#L312) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L546) · [第 29 条 · 列举事迹择一核对](条文补录4201.lean#L235) · [30](辽宁省实施《中华人民共和国农业技术推广法》办法.lean#L31) · [第 31 条 · 列举行为择一核对](条文补录4201.lean#L249) · [第 32 条 · 办理管理主体](条文补录2201.lean#L584) |
 | [辽宁省实施《中华人民共和国农村土地承包法》办法](原文/辽宁省实施《中华人民共和国农村土地承包法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d659470000e3) | 25 | [第 2 条 · 直接负责事项](条文补录801.lean#L506) · [第 3 条 · 条件与规范方向核对](条文补录7001.lean#L116) · [第 4 条 · 数量上限](条文补录101.lean#L815) · [5](辽宁省实施《中华人民共和国农村土地承包法》办法.lean#L11) · [第 7 条 · 日数余量](条文补录001.lean#L1967) · [第 8 条 · 择一事由和适用性核对](条文补录7901.lean#L45) · [第 9 条 · 可选行为记录](条文补录9901.lean#L221) · [第 10 条 · 分项义务](条文补录301.lean#L1245) · [第 11 条 · 数量下限](条文补录101.lean#L831) · [第 12 条 · 期限余量](数值规则.lean#L581) · [第 13 条 · 条件授权分支核对](条文补录3701.lean#L292) · [15](辽宁省实施《中华人民共和国农村土地承包法》办法.lean#L40) · [第 16 条 · 根据实际情况办理](条文补录1801.lean#L415) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L652) · [第 18 条 · 条件权利行使](条文补录901.lean#L675) · [第 19 条 · 附件内容核对](条文补录3001.lean#L142) · [第 20 条 · 条件禁止](条文补录401.lean#L1042) · [第 21 条 · 日数余量](条文补录001.lean#L1985) · [第 22 条 · 义务和禁令分句分别核对](条文补录10301.lean#L172) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L124) · [第 24 条 · 列举行为择一核对](条文补录4201.lean#L263) |
-| [辽宁省实施《中华人民共和国城市居民委员会组织法》办法](原文/辽宁省实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f9b447e017f9b8762cd0a2c) | 28 | [第 2 条 · 办理事项与权限核对](条文补录9801.lean#L174) · [第 5 条 · 办理事项与权限核对](条文补录9801.lean#L192) · [第 6 条 · 办理事项与权限核对](条文补录9801.lean#L210) · [第 7 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [8](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) · [9](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L31) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L228) · [第 14 条 · 禁止事项正反记录核对](条文补录9701.lean#L692) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L492) · [18](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L49) · [第 19 条 · 条件权利行使](条文补录901.lean#L740) · [第 20 条 · 组织实施主体](条文补录2201.lean#L675) · [21](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L64) · [第 24 条 · 可选办理方式](条文补录3101.lean#L572) |
+| [辽宁省实施《中华人民共和国农民专业合作社法》办法](原文/辽宁省实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e4d471932ce) | 36 | [第 3 条 · 遵守执行核对](条文补录3801.lean#L180) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L403) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L100) · [第 6 条 · 可选行为记录](条文补录9901.lean#L240) · [第 7 条 · 普遍禁止](条文补录701.lean#L274) · [第 9 条 · 比例下限](条文补录101.lean#L843) · [第 11 条 · 逐年办理](条文补录1201.lean#L741) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 13 条 · 鼓励事项](条文补录1501.lean#L488) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L573) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L587) · [第 16 条 · 明列依据与办理记录核对](条文补录7401.lean#L296) · [第 17 条 · 鼓励事项](条文补录1501.lean#L502) · [18](辽宁省实施《中华人民共和国农民专业合作社法》办法.lean#L11) · [第 19 条 · 主体许可行为](条文补录901.lean#L688) · [第 20 条 · 义务](行为规范002.lean#L856) · [第 21 条 · 工作措施与目标分列核对](条文补录10401.lean#L335) · [第 22 条 · 分句条件义务](条文补录601.lean#L1028) · [第 23 条 · 义务](行为规范002.lean#L860) · [第 24 条 · 义务](行为规范002.lean#L864) · [第 25 条 · 义务](行为规范002.lean#L868) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L427) · [第 27 条 · 另有规定例外核对](条文补录8001.lean#L116) · [第 28 条 · 并列义务](条文补录401.lean#L1055) · [第 30 条 · 明示途径核对](条文补录2701.lean#L168) · [第 31 条 · 行动优先性核对](条文补录2501.lean#L273) · [33](辽宁省实施《中华人民共和国农民专业合作社法》办法.lean#L29) · [第 34 条 · 任一情形](条文补录001.lean#L1998) · [第 35 条 · 参照执行与事项核对](条文补录8501.lean#L235) |
+| [辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](原文/辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197968d33952f44) | 73 | [第 3 条 · 报告报送要求](条文补录2401.lean#L180) · [第 4 条 · 许可条件与完整事项](条文补录2101.lean#L337) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 义务](行为规范002.lean#L875) · [第 8 条 · 义务](行为规范002.lean#L879) · [第 9 条 · 义务](行为规范002.lean#L883) · [第 10 条 · 条件义务](条文补录401.lean#L1068) · [第 11 条 · 公告发布主体](条文补录2201.lean#L597) · [第 12 条 · 分句条件义务](条文补录601.lean#L1041) · [第 13 条 · 阶段义务](条文补录501.lean#L522) · [第 14 条 · 事前履责分支核对](条文补录3701.lean#L306) · [第 15 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 16 条 · 条件义务](条文补录401.lean#L1081) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L544) · [第 18 条 · 期限余量](数值规则.lean#L594) · [第 19 条 · 分句条件义务](条文补录601.lean#L1054) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L558) · [第 23 条 · 义务](行为规范002.lean#L887) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L350) · [第 25 条 · 条件义务](条文补录401.lean#L1094) · [第 26 条 · 义务](行为规范002.lean#L891) · [第 27 条 · 义务](行为规范002.lean#L895) · [第 28 条 · 义务](行为规范002.lean#L899) · [第 29 条 · 义务](行为规范002.lean#L903) · [第 30 条 · 义务](行为规范002.lean#L907) · [第 31 条 · 义务](行为规范002.lean#L911) · [第 32 条 · 义务](行为规范002.lean#L915) · [第 33 条 · 阶段义务](条文补录501.lean#L535) · [第 34 条 · 义务](行为规范002.lean#L919) · [第 36 条 · 明确事项核对](条文补录3001.lean#L155) · [第 37 条 · 事前授权分支核对](条文补录3701.lean#L320) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L363) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L376) · [第 40 条 · 如实提供](条文补录1201.lean#L754) · [第 41 条 · 及时办理](条文补录1201.lean#L767) · [第 42 条 · 事项发生阶段核对](条文补录7001.lean#L131) · [第 43 条 · 按明文援引核对办理](条文补录9401.lean#L221) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L458) · [第 45 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L443) · [第 48 条 · 义务](行为规范002.lean#L923) · [第 49 条 · 分句条件义务](条文补录601.lean#L1067) · [第 50 条 · 制定文件](条文补录1601.lean#L792) · [第 51 条 · 可选行为记录](条文补录9901.lean#L259) · [第 52 条 · 可选行为记录](条文补录9901.lean#L278) · [第 53 条 · 及时办理](条文补录1201.lean#L780) · [第 54 条 · 书面可选程序核对](条文补录5801.lean#L24) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L168) · [第 56 条 · 行使条件与完整事项](条文补录2101.lean#L389) · [第 57 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [58](辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L11) · [59](辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.lean#L27) · [第 60 条 · 许可条件与完整事项](条文补录2101.lean#L402) · [第 61 条 · 义务](行为规范002.lean#L927) · [第 62 条 · 条件义务](条文补录401.lean#L1107) · [第 63 条 · 义务](行为规范002.lean#L931) · [第 64 条 · 条件许可行为](条文补录901.lean#L701) · [第 65 条 · 决定审批主体](条文补录2201.lean#L610) · [第 66 条 · 正向行为及其限定核对](条文补录7601.lean#L460) · [第 67 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 68 条 · 过半数](条文补录101.lean#L857) · [第 70 条 · 可选行为逐份记录核对](条文补录9101.lean#L246) · [第 71 条 · 按项核对办理要求](条文补录9301.lean#L335) · [第 72 条 · 主体许可行为](条文补录901.lean#L714) · [第 73 条 · 施行日](条文补录001.lean#L2017) |
+| [辽宁省实施《中华人民共和国国家通用语言文字法》规定](原文/辽宁省实施《中华人民共和国国家通用语言文字法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810cd6f5136) | 15 | [第 2 条 · 列举前两项归类核对](条文补录6101.lean#L164) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L459) · [第 4 条 · 义务](行为规范001.lean#L316) · [第 5 条 · 义务](行为规范001.lean#L320) · [第 6 条 · 同案履行及禁止核对](条文补录6001.lean#L220) · [第 7 条 · 参照事件与行动次序核对](条文补录8201.lean#L26) · [第 8 条 · 阶段义务](条文补录501.lean#L548) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 10 条 · 同案履行及禁止核对](条文补录6001.lean#L235) · [第 11 条 · 办理管理主体](条文补录2201.lean#L623) · [第 12 条 · 并列行为核对](条文补录2301.lean#L250) · [13](辽宁省实施《中华人民共和国国家通用语言文字法》规定.lean#L11) · [第 14 条 · 依法履行事项核对](条文补录5501.lean#L54) |
+| [辽宁省实施《中华人民共和国土地管理法》办法](原文/辽宁省实施《中华人民共和国土地管理法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0991362e2058) | 29 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L194) · [第 3 条 · 职责分工事项](条文补录801.lean#L521) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L311) · [第 5 条 · 会同办理](条文补录1201.lean#L793) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L264) · [第 8 条 · 层级职责核对](条文补录4701.lean#L103) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L352) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L334) · [第 12 条 · 条件义务](条文补录401.lean#L1120) · [第 13 条 · 并列三项任务](条文补录1101.lean#L611) · [第 14 条 · 文书及材料核对](条文补录3001.lean#L181) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L672) · [第 16 条 · 期限余量](数值规则.lean#L608) · [17](辽宁省实施《中华人民共和国土地管理法》办法.lean#L11) · [第 18 条 · 并列两项任务](条文补录1101.lean#L624) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L369) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L386) · [21](辽宁省实施《中华人民共和国土地管理法》办法.lean#L28) · [第 22 条 · 工作措施与目标分列核对](条文补录10401.lean#L354) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L601) · [第 24 条 · 分句条件义务](条文补录601.lean#L1080) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 26 条 · 制度建设动作核对](条文补录7201.lean#L116) · [第 27 条 · 加强工作](条文补录1701.lean#L298) · [第 28 条 · 义务](行为规范002.lean#L938) |
+| [辽宁省实施《中华人民共和国城乡规划法》办法](原文/辽宁省实施《中华人民共和国城乡规划法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe2d133f4b) | 55 | [第 3 条 · 规划方案核对](条文补录1401.lean#L351) · [第 4 条 · 职责分工事项](条文补录801.lean#L536) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L476) · [第 6 条 · 组织实施主体](条文补录2201.lean#L636) · [第 7 条 · 阶段义务](条文补录501.lean#L561) · [第 9 条 · 日数余量](条文补录001.lean#L2030) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L428) · [11](辽宁省实施《中华人民共和国城乡规划法》办法.lean#L11) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L250) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L286) · [第 14 条 · 并列义务](条文补录401.lean#L1133) · [第 15 条 · 主体许可行为](条文补录901.lean#L727) · [第 16 条 · 日数余量](条文补录001.lean#L2045) · [第 17 条 · 分项义务](条文补录301.lean#L1264) · [第 18 条 · 列举情形之一](条文补录301.lean#L1286) · [第 19 条 · 任一情形](条文补录001.lean#L2060) · [第 20 条 · 条件义务](条文补录401.lean#L1146) · [第 21 条 · 阶段义务](条文补录501.lean#L574) · [22](辽宁省实施《中华人民共和国城乡规划法》办法.lean#L47) · [第 23 条 · 分句条件义务](条文补录601.lean#L1093) · [第 24 条 · 参照事件与行动次序核对](条文补录8201.lean#L41) · [第 25 条 · 条件义务](条文补录401.lean#L1159) · [第 27 条 · 日数余量](条文补录001.lean#L2076) · [第 28 条 · 办理管理主体](条文补录2201.lean#L649) · [第 29 条 · 期限余量](数值规则.lean#L623) · [第 31 条 · 日数余量](条文补录001.lean#L2089) · [第 32 条 · 日数余量](条文补录001.lean#L2104) · [第 33 条 · 日数余量](条文补录001.lean#L2119) · [第 34 条 · 任一情形](条文补录001.lean#L2135) · [第 35 条 · 日数余量](条文补录001.lean#L2156) · [第 36 条 · 任一情形](条文补录001.lean#L2170) · [第 37 条 · 日数余量](条文补录001.lean#L2188) · [第 38 条 · 数量上限](条文补录101.lean#L872) · [第 39 条 · 日数余量](条文补录001.lean#L2203) · [第 41 条 · 逐年办理](条文补录1201.lean#L806) · [第 42 条 · 义务和选项分句分别核对](条文补录10301.lean#L188) · [第 43 条 · 加强工作](条文补录1701.lean#L311) · [第 44 条 · 列举前两项归类核对](条文补录6101.lean#L181) · [第 45 条 · 义务](行为规范002.lean#L945) · [第 46 条 · 制定编制主体](条文补录2201.lean#L662) · [第 47 条 · 条件义务](条文补录401.lean#L1172) · [第 49 条 · 处分对象与直接责任核对](条文补录8701.lean#L107) · [第 50 条 · 处分对象与直接责任核对](条文补录8701.lean#L123) · [第 51 条 · 日数余量](条文补录001.lean#L2219) · [第 52 条 · 同版引条前件](条文补录10201.lean#L30) · [第 54 条 · 参照执行与事项核对](条文补录8501.lean#L249) |
+| [辽宁省实施《中华人民共和国城市居民委员会组织法》办法](原文/辽宁省实施《中华人民共和国城市居民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817f9b447e017f9b8762cd0a2c) | 28 | [第 2 条 · 办理事项与权限核对](条文补录9801.lean#L174) · [第 5 条 · 办理事项与权限核对](条文补录9801.lean#L192) · [第 6 条 · 办理事项与权限核对](条文补录9801.lean#L210) · [第 7 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [8](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L11) · [9](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L31) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L228) · [第 14 条 · 禁止事项正反记录核对](条文补录9701.lean#L692) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L492) · [18](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L49) · [第 19 条 · 条件权利行使](条文补录901.lean#L740) · [第 20 条 · 组织实施主体](条文补录2201.lean#L675) · [21](辽宁省实施《中华人民共和国城市居民委员会组织法》办法.lean#L64) · [第 23 条 · 联名路径人数下限](条文补录11001.lean#L30) · [第 24 条 · 可选办理方式](条文补录3101.lean#L572) |
+| [辽宁省实施《中华人民共和国妇女权益保障法》规定](原文/辽宁省实施《中华人民共和国妇女权益保障法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d672a78b01b1) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L641) · [第 2 条 · 义务](行为规范001.lean#L327) · [第 3 条 · 办理程度核对](条文补录2501.lean#L299) · [第 4 条 · 并列行为核对](条文补录2301.lean#L264) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L31) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L282) · [第 7 条 · 加强工作](条文补录1701.lean#L324) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L508) · [第 9 条 · 并列两项任务](条文补录1101.lean#L637) · [第 10 条 · 阶段禁止](条文补录501.lean#L587) · [第 11 条 · 义务](行为规范001.lean#L331) · [第 12 条 · 义务](行为规范001.lean#L335) · [第 13 条 · 义务](行为规范001.lean#L339) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L524) · [第 15 条 · 义务](行为规范001.lean#L343) · [16](辽宁省实施《中华人民共和国妇女权益保障法》规定.lean#L11) · [第 17 条 · 条件禁令分支核对](条文补录3701.lean#L348) · [第 19 条 · 分句条件义务](条文补录601.lean#L1106) · [第 21 条 · 阶段义务](条文补录501.lean#L600) · [第 22 条 · 条件权利行使](条文补录901.lean#L753) · [23](辽宁省实施《中华人民共和国妇女权益保障法》规定.lean#L25) |
+| [辽宁省实施《中华人民共和国工会法》规定](原文/辽宁省实施《中华人民共和国工会法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a1b1376ce734f) | 42 | [第 3 条 · 办理程度核对](条文补录2501.lean#L312) · [第 4 条 · 会同机构与办理环节](条文补录7501.lean#L56) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L540) · [第 6 条 · 选项和禁令分句分别核对](条文补录10301.lean#L204) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L586) · [第 8 条 · 支持职责核对](条文补录2801.lean#L416) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L415) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L327) · [第 11 条 · 义务和禁令分句分别核对](条文补录10301.lean#L220) · [第 12 条 · 条件许可行为](条文补录901.lean#L766) · [第 13 条 · 期限余量](数值规则.lean#L637) · [第 14 条 · 数量上限](条文补录101.lean#L885) · [第 15 条 · 义务](行为规范002.lean#L952) · [第 16 条 · 组织职责核对](条文补录2801.lean#L429) · [第 17 条 · 阶段义务](条文补录501.lean#L613) · [第 18 条 · 如实提供](条文补录1201.lean#L819) · [第 19 条 · 阶段义务](条文补录501.lean#L626) · [第 20 条 · 同一记录可选事项核对](条文补录6701.lean#L475) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L712) · [第 22 条 · 会同职责核对](条文补录2801.lean#L442) · [第 23 条 · 支持职责核对](条文补录2801.lean#L455) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L300) · [25](辽宁省实施《中华人民共和国工会法》规定.lean#L11) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L362) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L428) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L441) · [第 30 条 · 并列行为核对](条文补录2301.lean#L278) · [第 31 条 · 条件权利行使](条文补录901.lean#L779) · [第 32 条 · 可选行为逐份记录核对](条文补录9101.lean#L318) · [33](辽宁省实施《中华人民共和国工会法》规定.lean#L39) · [第 34 条 · 义务](行为规范002.lean#L956) · [第 36 条 · 日数余量](条文补录001.lean#L2232) · [第 37 条 · 应为事项正反记录核对](条文补录9701.lean#L732) · [第 38 条 · 义务](行为规范002.lean#L960) · [第 39 条 · 可选行为记录](条文补录9901.lean#L297) · [第 40 条 · 条件许可行为](条文补录901.lean#L792) |
+| [辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法](原文/辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286462152352) | 28 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L192) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L263) · [第 4 条 · 办理事项与权限核对](条文补录9801.lean#L246) · [第 5 条 · 日数余量](条文补录001.lean#L2245) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L752) · [7](辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L11) · [第 8 条 · 条件履责分支核对](条文补录3701.lean#L376) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 11 条 · 条件许可行为](条文补录901.lean#L805) · [第 12 条 · 行动合法性核对](条文补录2501.lean#L325) · [第 13 条 · 义务](行为规范002.lean#L967) · [第 14 条 · 分句条件义务](条文补录601.lean#L1119) · [第 16 条 · 条件权利行使](条文补录901.lean#L818) · [第 17 条 · 条件义务](条文补录401.lean#L1185) · [20](辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法.lean#L27) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L772) · [第 22 条 · 条件禁止](条文补录401.lean#L1198) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 24 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 25 条 · 办理管理主体](条文补录2201.lean#L688) · [第 26 条 · 期限余量](数值规则.lean#L650) · [第 27 条 · 参照执行与事项核对](条文补录8501.lean#L277) |
 | [辽宁省实施《中华人民共和国教师法》若干规定](原文/辽宁省实施《中华人民共和国教师法》若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285ec4cc1df7) | 29 | [第 1 条 · 并列立法目的及地方背景](条文补录7101.lean#L656) · [第 3 条 · 列举前两项归类核对](条文补录6101.lean#L198) · [第 4 条 · 依法办理主体核对](条文补录5501.lean#L68) · [5](辽宁省实施《中华人民共和国教师法》若干规定.lean#L11) · [第 6 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [7](辽宁省实施《中华人民共和国教师法》若干规定.lean#L26) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L354) · [9](辽宁省实施《中华人民共和国教师法》若干规定.lean#L46) · [第 10 条 · 义务履行逐份记录核对](条文补录9101.lean#L372) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L390) · [第 13 条 · 会同机构与办理环节](条文补录7501.lean#L71) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L408) · [第 15 条 · 决定审批主体](条文补录2201.lean#L701) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L426) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L444) · [21](辽宁省实施《中华人民共和国教师法》若干规定.lean#L65) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L792) · [第 27 条 · 制定编制主体](条文补录2201.lean#L714) |
+| [辽宁省实施《中华人民共和国未成年人保护法》规定](原文/辽宁省实施《中华人民共和国未成年人保护法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128097b3d4b58) | 35 | [第 2 条 · 村居委员会职责](条文补录701.lean#L287) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L805) · [第 4 条 · 分句条件义务](条文补录601.lean#L1132) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 6 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 9 条 · 义务](行为规范002.lean#L974) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L454) · [第 11 条 · 规定要求核对](条文补录1401.lean#L364) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L265) · [第 13 条 · 加强工作](条文补录1701.lean#L337) · [14](辽宁省实施《中华人民共和国未成年人保护法》规定.lean#L11) · [第 15 条 · 并列行为核对](条文补录2301.lean#L292) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L556) · [第 17 条 · 条件义务](条文补录401.lean#L1211) · [第 18 条 · 办理程度核对](条文补录2501.lean#L338) · [第 19 条 · 对字限定与同案行为核对](条文补录8101.lean#L176) · [第 20 条 · 明示途径核对](条文补录2701.lean#L194) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L572) · [第 22 条 · 义务](行为规范002.lean#L978) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L491) · [第 24 条 · 立即办理](条文补录1201.lean#L832) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L507) · [第 28 条 · 条件权利行使](条文补录901.lean#L831) · [第 29 条 · 分句条件义务](条文补录601.lean#L1145) · [第 30 条 · 履行方式限定核对](条文补录6201.lean#L122) · [第 32 条 · 期限余量](数值规则.lean#L663) · [33](辽宁省实施《中华人民共和国未成年人保护法》规定.lean#L28) |
+| [辽宁省实施《中华人民共和国村民委员会组织法》办法](原文/辽宁省实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f004e35f86c47) | 22 | [第 4 条 · 禁止行为逐份记录核对](条文补录9101.lean#L462) · [第 5 条 · 分项义务](条文补录301.lean#L1307) · [第 6 条 · 及时办理](条文补录1201.lean#L845) · [7](辽宁省实施《中华人民共和国村民委员会组织法》办法.lean#L11) · [第 8 条 · 主体许可行为](条文补录901.lean#L844) · [第 9 条 · 明示承办与办理环节](条文补录6501.lean#L474) · [第 10 条 · 比例下限](条文补录101.lean#L896) · [第 11 条 · 清单职权适用](条文补录2001.lean#L251) · [第 12 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L600) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L624) · [第 15 条 · 过半数](条文补录101.lean#L911) · [第 16 条 · 数量下限](条文补录101.lean#L925) · [第 17 条 · 义务](行为规范001.lean#L350) · [第 18 条 · 并列义务](条文补录401.lean#L1224) · [第 19 条 · 并列两项任务](条文补录1101.lean#L650) · [第 20 条 · 条件义务](条文补录401.lean#L1237) · [第 21 条 · 组织实施主体](条文补录2201.lean#L727) |
 | [辽宁省实施《中华人民共和国残疾人保障法》办法](原文/辽宁省实施《中华人民共和国残疾人保障法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280984c34b60) | 36 | [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 职责分工事项](条文补录801.lean#L551) · [第 4 条 · 加强工作](条文补录1701.lean#L350) · [第 5 条 · 组织职责核对](条文补录2801.lean#L468) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L637) · [第 7 条 · 鼓励事项](条文补录1501.lean#L516) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L207) · [第 10 条 · 建立或设立事项](条文补录1601.lean#L818) · [第 11 条 · 会同办理](条文补录1201.lean#L858) · [12](辽宁省实施《中华人民共和国残疾人保障法》办法.lean#L11) · [13](辽宁省实施《中华人民共和国残疾人保障法》办法.lean#L29) · [第 14 条 · 履行方式限定核对](条文补录6201.lean#L138) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L812) · [第 16 条 · 并列义务](条文补录401.lean#L1250) · [17](辽宁省实施《中华人民共和国残疾人保障法》办法.lean#L45) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L650) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L615) · [第 20 条 · 鼓励事项](条文补录1501.lean#L530) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L480) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L831) · [第 23 条 · 明示途径核对](条文补录2701.lean#L220) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L441) · [26](辽宁省实施《中华人民共和国残疾人保障法》办法.lean#L63) · [第 27 条 · 条件义务](条文补录401.lean#L1263) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L629) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L588) · [第 31 条 · 标准规范核对](条文补录1401.lean#L377) · [第 32 条 · 普遍禁止](条文补录701.lean#L300) · [第 33 条 · 办理程度核对](条文补录2501.lean#L351) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L523) |
+| [辽宁省实施《中华人民共和国民族区域自治法》办法](原文/辽宁省实施《中华人民共和国民族区域自治法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807eb3249ce) | 34 | [第 2 条 · 并列两项任务](条文补录1101.lean#L663) · [第 3 条 · 期限余量](数值规则.lean#L676) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L844) · [第 5 条 · 当时履责分支核对](条文补录3701.lean#L390) · [第 6 条 · 并列义务](条文补录401.lean#L1276) · [第 7 条 · 同案两步履行核对](条文补录6001.lean#L280) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L49) · [第 9 条 · 义务](行为规范002.lean#L985) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L1158) · [12](辽宁省实施《中华人民共和国民族区域自治法》办法.lean#L11) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L498) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L643) · [第 15 条 · 并列两项任务](条文补录1101.lean#L676) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L604) · [第 17 条 · 层级履行核对](条文补录4701.lean#L118) · [第 18 条 · 并列四项任务](条文补录1101.lean#L689) · [第 19 条 · 并列依据核对](条文补录2301.lean#L306) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1171) · [第 21 条 · 制定文件](条文补录1601.lean#L857) · [第 22 条 · 行动优先性核对](条文补录2501.lean#L364) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L620) · [第 24 条 · 并列两项任务](条文补录1101.lean#L702) · [第 25 条 · 阶段义务](条文补录501.lean#L639) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L481) · [第 27 条 · 并列三项任务](条文补录1101.lean#L715) · [28](辽宁省实施《中华人民共和国民族区域自治法》办法.lean#L31) · [第 29 条 · 加强工作](条文补录1701.lean#L363) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L467) · [第 31 条 · 并列三项任务](条文补录1101.lean#L728) · [第 32 条 · 明示途径核对](条文补录2701.lean#L233) · [第 33 条 · 并列行为核对](条文补录2301.lean#L320) |
+| [辽宁省实施《中华人民共和国气象法》办法](原文/辽宁省实施《中华人民共和国气象法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285a490319aa) | 23 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L208) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L539) · [第 4 条 · 可选组织及规划](条文补录3101.lean#L614) · [第 5 条 · 义务](行为规范002.lean#L992) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L215) · [第 7 条 · 县级以上职责](条文补录701.lean#L313) · [第 8 条 · 条件义务](条文补录401.lean#L1289) · [第 9 条 · 条件禁止](条文补录401.lean#L1302) · [第 10 条 · 禁止事项正反记录核对](条文补录9701.lean#L832) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L663) · [第 12 条 · 并列行为核对](条文补录2301.lean#L334) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L454) · [第 14 条 · 义务](行为规范002.lean#L996) · [第 15 条 · 组织实施主体](条文补录2201.lean#L740) · [第 16 条 · 义务](行为规范002.lean#L1000) · [17](辽宁省实施《中华人民共和国气象法》办法.lean#L11) · [18](辽宁省实施《中华人民共和国气象法》办法.lean#L33) · [第 20 条 · 罚款上限](条文补录101.lean#L938) · [第 21 条 · 任一情形](条文补录001.lean#L2263) · [第 22 条 · 列举行为择一核对](条文补录4201.lean#L277) |
+| [辽宁省实施《中华人民共和国水法》办法](原文/辽宁省实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c1e1cb0018c1ff485120d87) | 41 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L222) · [第 3 条 · 各级职责](条文补录701.lean#L326) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L232) · [第 5 条 · 义务](行为规范002.lean#L1007) · [第 6 条 · 义务](行为规范002.lean#L1011) · [第 7 条 · 会同办理事项与权限核对](条文补录9801.lean#L264) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 9 条 · 规划方案核对](条文补录1401.lean#L390) · [第 10 条 · 阶段义务](条文补录501.lean#L652) · [第 11 条 · 条件禁止](条文补录401.lean#L1315) · [12](辽宁省实施《中华人民共和国水法》办法.lean#L11) · [第 13 条 · 义务](行为规范002.lean#L1015) · [第 14 条 · 明示途径核对](条文补录2701.lean#L246) · [第 15 条 · 主体权利行使](条文补录901.lean#L857) · [第 16 条 · 明示途径核对](条文补录2701.lean#L259) · [第 17 条 · 办理管理主体](条文补录2201.lean#L753) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L676) · [第 19 条 · 禁止行为](条文补录001.lean#L2278) · [第 20 条 · 会同分工核对](条文补录4401.lean#L28) · [第 21 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L240) · [第 23 条 · 条件义务](条文补录401.lean#L1328) · [第 24 条 · 明列依据与办理记录核对](条文补录7401.lean#L326) · [第 25 条 · 编制文件](条文补录1601.lean#L870) · [第 26 条 · 义务](行为规范002.lean#L1019) · [第 27 条 · 及时办理](条文补录1201.lean#L871) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L636) · [第 29 条 · 制定编制主体](条文补录2201.lean#L766) · [第 31 条 · 列举事迹择一核对](条文补录4201.lean#L291) · [32](辽宁省实施《中华人民共和国水法》办法.lean#L44) · [第 33 条 · 罚款区间](数值规则.lean#L689) · [第 34 条 · 条件许可行为](条文补录901.lean#L870) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L715) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L728) · [第 39 条 · 履职行为行政处分核对](条文补录3401.lean#L138) |
+| [辽宁省实施《中华人民共和国献血法》办法](原文/辽宁省实施《中华人民共和国献血法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2e474f2f2ce4) | 22 | [第 3 条 · 鼓励事项](条文补录1501.lean#L544) · [第 5 条 · 义务](行为规范002.lean#L1026) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L341) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L490) · [第 9 条 · 可选办理方式](条文补录3101.lean#L628) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L689) · [第 11 条 · 清单权利适用](条文补录2001.lean#L265) · [第 13 条 · 阶段义务](条文补录501.lean#L665) · [第 15 条 · 任一情形](条文补录001.lean#L2301) · [16](辽宁省实施《中华人民共和国献血法》办法.lean#L11) · [18](辽宁省实施《中华人民共和国献血法》办法.lean#L28) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L741) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L754) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L767) |
+| [辽宁省实施《中华人民共和国矿山安全法》办法](原文/辽宁省实施《中华人民共和国矿山安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128681fac26d3) | 59 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L236) · [第 3 条 · 加强工作](条文补录1701.lean#L376) · [4](辽宁省实施《中华人民共和国矿山安全法》办法.lean#L11) · [第 6 条 · 义务](行为规范002.lean#L1033) · [第 8 条 · 为字限定与同案行为核对](条文补录8101.lean#L191) · [第 9 条 · 标准规范核对](条文补录1401.lean#L403) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L506) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L249) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L852) · [第 13 条 · 并列义务](条文补录401.lean#L1341) · [第 14 条 · 条件禁止](条文补录401.lean#L1354) · [第 16 条 · 编制文件](条文补录1601.lean#L883) · [第 17 条 · 禁止事项正反记录核对](条文补录9701.lean#L872) · [第 18 条 · 清单义务适用](条文补录2001.lean#L279) · [第 21 条 · 义务](行为规范002.lean#L1037) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L702) · [第 23 条 · 遵守执行核对](条文补录3801.lean#L250) · [第 24 条 · 择一事由和适用性核对](条文补录7901.lean#L61) · [第 25 条 · 义务](行为规范002.lean#L1041) · [第 26 条 · 列举情形择一核对](条文补录4201.lean#L305) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L272) · [第 29 条 · 列举前两项分别核对](条文补录6101.lean#L266) · [第 31 条 · 单项禁止记录核对](条文补录10101.lean#L152) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L896) · [第 34 条 · 列举前两项归类核对](条文补录6101.lean#L283) · [第 35 条 · 义务](行为规范002.lean#L1045) · [第 37 条 · 义务](行为规范002.lean#L1049) · [第 38 条 · 同案两步履行核对](条文补录6001.lean#L295) · [第 39 条 · 义务](行为规范002.lean#L1053) · [第 41 条 · 数量下限](条文补录101.lean#L954) · [第 42 条 · 义务](行为规范002.lean#L1057) · [第 43 条 · 正向行为及其限定核对](条文补录7601.lean#L652) · [第 44 条 · 义务](行为规范002.lean#L1061) · [第 45 条 · 义务](行为规范002.lean#L1065) · [第 46 条 · 义务](行为规范002.lean#L1069) · [第 47 条 · 分工和事项分别核对](条文补录6801.lean#L115) · [第 48 条 · 义务](行为规范002.lean#L1073) · [第 49 条 · 主语或事项与履行记录](条文补录10701.lean#L67) · [第 50 条 · 条件权利行使](条文补录901.lean#L883) · [第 52 条 · 列举情形择一核对](条文补录4201.lean#L319) · [第 54 条 · 任一情形](条文补录001.lean#L2317) · [55](辽宁省实施《中华人民共和国矿山安全法》办法.lean#L37) · [第 56 条 · 条件许可行为](条文补录901.lean#L896) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L780) · [第 58 条 · 办理管理主体](条文补录2201.lean#L779) |
+| [辽宁省实施《中华人民共和国科学技术进步法》办法](原文/辽宁省实施《中华人民共和国科学技术进步法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ff30e8406d) | 56 | [第 2 条 · 另有规定例外核对](条文补录8001.lean#L146) · [第 3 条 · 实际情况和需要核对](条文补录7401.lean#L356) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L85) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L130) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L657) · [11](辽宁省实施《中华人民共和国科学技术进步法》办法.lean#L11) · [第 12 条 · 办理程度核对](条文补录2501.lean#L377) · [第 13 条 · 办理程度核对](条文补录2501.lean#L390) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L909) · [第 15 条 · 并列两项任务](条文补录1101.lean#L741) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L310) · [第 17 条 · 义务](行为规范001.lean#L357) · [第 18 条 · 义务](行为规范001.lean#L361) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L671) · [第 20 条 · 义务](行为规范001.lean#L365) · [第 21 条 · 实际情况和需要核对](条文补录7401.lean#L371) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L685) · [第 24 条 · 并列行动分别核对](条文补录6001.lean#L325) · [第 25 条 · 可选事项正反记录核对](条文补录9701.lean#L892) · [第 26 条 · 会同机构与办理环节](条文补录7501.lean#L86) · [第 27 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L152) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L342) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L699) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L713) · [第 33 条 · 主体许可行为](条文补录901.lean#L909) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L727) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L480) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L103) · [第 39 条 · 各级职责](条文补录701.lean#L339) · [第 40 条 · 可选行为记录](条文补录9901.lean#L316) · [41](辽宁省实施《中华人民共和国科学技术进步法》办法.lean#L27) · [第 42 条 · 应为事项正反记录核对](条文补录9701.lean#L912) · [第 43 条 · 明列依据与办理记录核对](条文补录7401.lean#L386) · [第 44 条 · 数量下限](条文补录101.lean#L970) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L522) · [第 48 条 · 义务](行为规范001.lean#L369) · [第 49 条 · 政策表述与资格](条文补录1901.lean#L741) · [第 50 条 · 可选组织及规划](条文补录3101.lean#L642) · [第 51 条 · 义务](行为规范001.lean#L373) · [第 52 条 · 可选组织及规划](条文补录3101.lean#L656) · [第 53 条 · 事项发生阶段核对](条文补录7001.lean#L146) · [第 54 条 · 列举行为择一核对](条文补录4201.lean#L333) · [第 55 条 · 办理管理主体](条文补录2201.lean#L792) |
+| [辽宁省实施《中华人民共和国红十字会法》办法](原文/辽宁省实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197969600334d1c) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L671) · [2](辽宁省实施《中华人民共和国红十字会法》办法.lean#L11) · [第 3 条 · 许可条件与完整事项](条文补录2101.lean#L493) · [5](辽宁省实施《中华人民共和国红十字会法》办法.lean#L32) · [第 6 条 · 明示途径核对](条文补录2701.lean#L285) · [第 7 条 · 鼓励事项](条文补录1501.lean#L558) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L670) · [第 11 条 · 可选办理方式](条文补录3101.lean#L684) · [第 12 条 · 条件下的义务与禁止](条文补录601.lean#L1184) · [第 13 条 · 同案两步履行核对](条文补录6001.lean#L340) · [第 14 条 · 并列行为核对](条文补录2301.lean#L348) · [第 17 条 · 禁止](行为规范001.lean#L380) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L401) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L357) · [第 20 条 · 义务](行为规范001.lean#L384) |
+| [辽宁省实施《中华人民共和国野生动物保护法》办法](原文/辽宁省实施《中华人民共和国野生动物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a72572901) | 42 | [第 6 条 · 制定编制主体](条文补录2201.lean#L805) · [7](辽宁省实施《中华人民共和国野生动物保护法》办法.lean#L11) · [第 9 条 · 条件义务](条文补录401.lean#L1367) · [第 10 条 · 及时办理](条文补录1201.lean#L884) · [第 11 条 · 立即办理](条文补录1201.lean#L897) · [第 12 条 · 制定编制主体](条文补录2201.lean#L818) · [第 13 条 · 义务](行为规范002.lean#L1080) · [第 14 条 · 义务](行为规范002.lean#L1084) · [第 16 条 · 分句条件义务](条文补录601.lean#L1197) · [第 18 条 · 义务](行为规范002.lean#L1088) · [第 22 条 · 条件义务](条文补录401.lean#L1380) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L404) · [第 27 条 · 并列行为核对](条文补录2301.lean#L362) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L418) · [第 29 条 · 任一情形](条文补录001.lean#L2334) · [33](辽宁省实施《中华人民共和国野生动物保护法》办法.lean#L26) · [第 34 条 · 明列依据与办理记录核对](条文补录7401.lean#L416) · [第 35 条 · 明列依据与办理记录核对](条文补录7401.lean#L431) · [第 37 条 · 司法机关追究分支](条文补录1001.lean#L793) |
+| [辽宁省实施《中华人民共和国防洪法》办法](原文/辽宁省实施《中华人民共和国防洪法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723a6467775954) | 46 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L264) · [第 4 条 · 义务](行为规范002.lean#L1095) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 6 条 · 义务和义务分句分别核对](条文补录10301.lean#L236) · [第 7 条 · 按项核对办理规定](条文补录9301.lean#L403) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L922) · [第 9 条 · 义务](行为规范002.lean#L1099) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L121) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L715) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L282) · [第 14 条 · 组织职责核对](条文补录2801.lean#L494) · [第 15 条 · 义务](行为规范002.lean#L1103) · [第 16 条 · 两类引用要求核对](条文补录5201.lean#L372) · [第 18 条 · 清单禁止适用](条文补录2001.lean#L293) · [第 19 条 · 依法办理主体核对](条文补录5501.lean#L82) · [第 20 条 · 标准规范核对](条文补录1401.lean#L416) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L728) · [22](辽宁省实施《中华人民共和国防洪法》办法.lean#L11) · [第 23 条 · 义务](行为规范002.lean#L1107) · [第 24 条 · 义务](行为规范002.lean#L1111) · [第 25 条 · 义务](行为规范002.lean#L1115) · [第 26 条 · 义务](行为规范002.lean#L1119) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L516) · [第 28 条 · 制定编制主体](条文补录2201.lean#L831) · [第 29 条 · 义务](行为规范002.lean#L1123) · [31](辽宁省实施《中华人民共和国防洪法》办法.lean#L31) · [第 32 条 · 组织实施主体](条文补录2201.lean#L844) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L935) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L668) · [第 35 条 · 义务](行为规范002.lean#L1127) · [第 36 条 · 义务](行为规范002.lean#L1131) · [第 37 条 · 义务](行为规范002.lean#L1135) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L755) · [第 39 条 · 办理程度核对](条文补录2501.lean#L403) · [第 40 条 · 罚款区间](数值规则.lean#L702) · [第 41 条 · 罚款上限](条文补录101.lean#L982) · [第 42 条 · 任一情形](条文补录001.lean#L2351) · [第 43 条 · 组织实施主体](条文补录2201.lean#L857) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L538) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L806) |
 | [辽宁省实施资源税法授权事项的方案](原文/辽宁省实施资源税法授权事项的方案.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736bb19d01744e50b04a0e50) | 10 | [2](辽宁省实施资源税法授权事项的方案.lean#L11) · [第 4 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [5](辽宁省实施资源税法授权事项的方案.lean#L31) · [6](辽宁省实施资源税法授权事项的方案.lean#L47) · [7](辽宁省实施资源税法授权事项的方案.lean#L65) · [第 9 条 · 建立或设立事项](条文补录1601.lean#L948) |
+| [辽宁省客运出租汽车管理条例](原文/辽宁省客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817a3c75839) | 64 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L210) · [第 2 条 · 地域和事项](条文补录301.lean#L1334) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 4 条 · 直接负责事项](条文补录801.lean#L566) · [第 5 条 · 行动优先性核对](条文补录2501.lean#L416) · [第 6 条 · 并列五项任务](条文补录1101.lean#L754) · [第 7 条 · 层级履行核对](条文补录4701.lean#L133) · [第 8 条 · 条件许可行为](条文补录901.lean#L922) · [第 9 条 · 决定审批主体](条文补录2201.lean#L870) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L432) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L741) · [第 12 条 · 清单义务适用](条文补录2001.lean#L307) · [第 13 条 · 清单义务适用](条文补录2001.lean#L321) · [第 14 条 · 分项义务](条文补录301.lean#L1350) · [第 15 条 · 日数余量](条文补录001.lean#L2366) · [第 16 条 · 行动与明示依据核对](条文补录2501.lean#L429) · [第 17 条 · 期限余量](数值规则.lean#L715) · [第 18 条 · 全部条件](条文补录001.lean#L2381) · [第 19 条 · 日数余量](条文补录001.lean#L2399) · [第 20 条 · 提前量](条文补录101.lean#L998) · [第 21 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 22 条 · 分项义务](条文补录301.lean#L1371) · [第 23 条 · 分项义务](条文补录301.lean#L1396) · [第 24 条 · 禁止行为](条文补录001.lean#L2412) · [第 25 条 · 登记备案要求](条文补录2401.lean#L193) · [第 26 条 · 义务](行为规范002.lean#L1142) · [第 27 条 · 分项义务](条文补录301.lean#L1422) · [第 28 条 · 分项义务](条文补录301.lean#L1442) · [第 29 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L116) · [第 30 条 · 分项义务](条文补录301.lean#L1460) · [第 31 条 · 分项义务](条文补录301.lean#L1485) · [第 32 条 · 两项禁止](条文补录601.lean#L1210) · [第 33 条 · 备案报送路径与载明机关](条文补录7801.lean#L55) · [第 34 条 · 签署事项核对](条文补录3001.lean#L194) · [第 35 条 · 列举前两项分别核对](条文补录6101.lean#L300) · [36](辽宁省客运出租汽车管理条例.lean#L11) · [第 37 条 · 分项义务](条文补录301.lean#L1508) · [第 38 条 · 分项义务](条文补录301.lean#L1529) · [第 39 条 · 条件义务](条文补录401.lean#L1393) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L961) · [第 41 条 · 义务](行为规范002.lean#L1146) · [第 42 条 · 义务](行为规范002.lean#L1150) · [第 43 条 · 义务](行为规范002.lean#L1154) · [第 44 条 · 义务](行为规范002.lean#L1158) · [第 45 条 · 条件禁止](条文补录401.lean#L1406) · [第 46 条 · 任一情形](条文补录001.lean#L2429) · [第 47 条 · 任一情形](条文补录001.lean#L2445) · [第 48 条 · 禁止](行为规范002.lean#L1162) · [第 49 条 · 义务](行为规范002.lean#L1166) · [第 50 条 · 工作日数余量](条文补录001.lean#L2463) · [第 51 条 · 列举行为择一核对](条文补录4201.lean#L347) · [52](辽宁省客运出租汽车管理条例.lean#L37) · [第 53 条 · 任一情形](条文补录001.lean#L2477) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L554) · [第 55 条 · 列举行为择一核对](条文补录4201.lean#L361) · [第 56 条 · 条件许可行为](条文补录901.lean#L935) · [第 57 条 · 限期指令核对](条文补录2601.lean#L194) · [第 58 条 · 可选事项正反记录核对](条文补录9701.lean#L932) · [第 59 条 · 任一情形](条文补录001.lean#L2492) · [第 60 条 · 条件许可行为](条文补录901.lean#L948) · [第 61 条 · 任一情形](条文补录001.lean#L2508) · [第 62 条 · 法律法规转致](条文补录1001.lean#L819) · [第 63 条 · 列明手段与对应事项核对](条文补录9001.lean#L71) |
+| [辽宁省就业促进条例](原文/辽宁省就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862ca1421d6) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L686) · [第 2 条 · 地域和事项](条文补录301.lean#L1550) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L139) · [第 4 条 · 义务](行为规范003.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L581) · [6](辽宁省就业促进条例.lean#L11) · [第 7 条 · 明列依据与办理记录核对](条文补录7401.lean#L446) · [第 8 条 · 事后授权分支核对](条文补录3701.lean#L446) · [第 9 条 · 阶段义务](条文补录501.lean#L678) · [第 10 条 · 义务](行为规范003.lean#L16) · [第 11 条 · 并列行为核对](条文补录2301.lean#L376) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L259) · [第 13 条 · 义务](行为规范003.lean#L20) · [第 14 条 · 义务](行为规范003.lean#L24) · [第 15 条 · 义务](行为规范003.lean#L28) · [第 16 条 · 禁止行为](条文补录001.lean#L2526) · [第 17 条 · 按项核对权利行使](条文补录9301.lean#L420) · [第 18 条 · 义务](行为规范003.lean#L32) · [第 19 条 · 义务](行为规范003.lean#L36) · [第 20 条 · 义务](行为规范003.lean#L40) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L555) · [第 22 条 · 批准或同意等前提](条文补录501.lean#L691) · [第 23 条 · 原则适用核对](条文补录3801.lean#L278) · [第 24 条 · 并列三项任务](条文补录1101.lean#L767) · [第 25 条 · 禁止行为](条文补录001.lean#L2544) · [第 26 条 · 义务](行为规范003.lean#L44) · [第 27 条 · 义务](行为规范003.lean#L48) · [第 28 条 · 鼓励事项](条文补录1501.lean#L572) · [第 29 条 · 义务](行为规范003.lean#L52) · [第 30 条 · 义务](行为规范003.lean#L56) · [第 31 条 · 义务履行逐份记录核对](条文补录9101.lean#L534) · [第 32 条 · 义务](行为规范003.lean#L60) · [第 33 条 · 义务](行为规范003.lean#L64) · [第 34 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 35 条 · 许可条件与方式](条文补录2101.lean#L506) · [第 36 条 · 列举前两项分别核对](条文补录6101.lean#L317) · [37](辽宁省就业促进条例.lean#L39) · [第 38 条 · 列举行为行政处分核对](条文补录3401.lean#L152) |
+| [辽宁省市场中介组织管理条例](原文/辽宁省市场中介组织管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe62723f86) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L228) · [第 2 条 · 地域和事项](条文补录301.lean#L1566) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L974) · [第 6 条 · 义务](行为规范003.lean#L71) · [第 7 条 · 义务](行为规范003.lean#L75) · [第 8 条 · 条件权利行使](条文补录901.lean#L961) · [第 9 条 · 法律法规转致](条文补录1001.lean#L832) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L1223) · [第 11 条 · 义务](行为规范003.lean#L79) · [第 12 条 · 两项禁止](条文补录601.lean#L1236) · [第 13 条 · 禁止行为逐份记录核对](条文补录9101.lean#L552) · [第 14 条 · 条件义务](条文补录401.lean#L1419) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L570) · [16](辽宁省市场中介组织管理条例.lean#L11) · [第 17 条 · 义务](行为规范003.lean#L83) · [第 18 条 · 加强工作](条文补录1701.lean#L389) · [第 19 条 · 禁止行为](条文补录001.lean#L2568) · [第 20 条 · 另有规定例外核对](条文补录8001.lean#L161) · [第 21 条 · 义务](行为规范003.lean#L87) · [第 22 条 · 及时办理](条文补录1201.lean#L910) · [第 23 条 · 阶段义务](条文补录501.lean#L704) · [第 24 条 · 办理程度核对](条文补录2501.lean#L442) · [第 25 条 · 登记备案要求](条文补录2401.lean#L206) · [26](辽宁省市场中介组织管理条例.lean#L25) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L684) · [第 28 条 · 义务](行为规范003.lean#L91) · [第 29 条 · 义务](行为规范003.lean#L95) · [第 30 条 · 条件下的两项禁止](条文补录601.lean#L1249) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L355) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L845) · [第 33 条 · 罚款区间](数值规则.lean#L729) · [第 34 条 · 罚款区间](条文补录001.lean#L2591) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L375) · [第 36 条 · 直接适用与事项核对](条文补录8501.lean#L291) |
+| [辽宁省市政公用设施保护条例](原文/辽宁省市政公用设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288c126942af) | 42 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L701) · [2](辽宁省市政公用设施保护条例.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L596) · [第 5 条 · 制定编制主体](条文补录2201.lean#L883) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L157) · [第 7 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L42) · [第 8 条 · 禁止行为](条文补录001.lean#L2604) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L1262) · [第 10 条 · 条件禁止](条文补录401.lean#L1432) · [第 11 条 · 禁止](行为规范003.lean#L102) · [第 12 条 · 禁止](行为规范003.lean#L106) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L923) · [第 14 条 · 义务](行为规范003.lean#L110) · [第 15 条 · 禁止行为](条文补录001.lean#L2621) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L936) · [第 17 条 · 条件义务](条文补录401.lean#L1445) · [第 18 条 · 禁止行为](条文补录001.lean#L2641) · [第 19 条 · 条件义务](条文补录401.lean#L1458) · [第 21 条 · 并列行为核对](条文补录2301.lean#L390) · [第 22 条 · 禁止行为](条文补录001.lean#L2660) · [第 23 条 · 必经手续要求](条文补录3501.lean#L41) · [第 24 条 · 禁止行为](条文补录001.lean#L2682) · [第 25 条 · 期限余量](数值规则.lean#L742) · [第 26 条 · 禁止](行为规范003.lean#L114) · [第 27 条 · 禁止行为](条文补录001.lean#L2701) · [第 28 条 · 禁止](行为规范003.lean#L118) · [第 29 条 · 必经手续要求](条文补录3501.lean#L55) · [第 30 条 · 履行时间限定核对](条文补录6201.lean#L154) · [第 31 条 · 禁止行为](条文补录001.lean#L2722) · [第 32 条 · 同案两步履行核对](条文补录6001.lean#L370) · [第 33 条 · 禁止](行为规范003.lean#L122) · [第 34 条 · 罚款上限](条文补录101.lean#L1010) · [第 35 条 · 罚款上限](条文补录101.lean#L1022) · [36](辽宁省市政公用设施保护条例.lean#L26) · [第 37 条 · 司法机关追究分支](条文补录1001.lean#L858) · [第 38 条 · 司法机关追究分支](条文补录1001.lean#L871) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L461) · [第 40 条 · 可选行为逐份记录核对](条文补录9101.lean#L588) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L570) |
+| [辽宁省建设工程质量条例](原文/辽宁省建设工程质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301979693d62b4d17) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L716) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L131) · [第 3 条 · 法律法规转致](条文补录1001.lean#L884) · [第 4 条 · 职责分工事项](条文补录801.lean#L611) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L131) · [第 6 条 · 主体权利行使](条文补录901.lean#L974) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L507) · [9](辽宁省建设工程质量条例.lean#L11) · [第 10 条 · 阶段义务](条文补录501.lean#L717) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L949) · [第 12 条 · 禁止](行为规范001.lean#L391) · [第 13 条 · 义务](行为规范001.lean#L395) · [第 14 条 · 禁止](行为规范001.lean#L399) · [第 15 条 · 分句条件义务](条文补录601.lean#L1275) · [第 16 条 · 义务](行为规范001.lean#L403) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L754) · [第 18 条 · 并列两项任务](条文补录1101.lean#L780) · [第 19 条 · 义务和禁令分句分别核对](条文补录10301.lean#L252) · [第 20 条 · 分项义务](条文补录301.lean#L1582) · [第 21 条 · 义务](行为规范001.lean#L407) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L606) · [第 23 条 · 对字限定与同案行为核对](条文补录8101.lean#L206) · [第 24 条 · 分项义务](条文补录301.lean#L1600) · [第 25 条 · 阶段义务](条文补录501.lean#L730) · [第 26 条 · 明示前提的承办核对](条文补录10601.lean#L80) · [第 27 条 · 按项核对办理规定](条文补录9301.lean#L437) · [第 28 条 · 条件许可行为](条文补录901.lean#L987) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L387) · [第 30 条 · 义务](行为规范001.lean#L411) · [第 31 条 · 义务](行为规范001.lean#L415) · [第 32 条 · 单类引用要求核对](条文补录5201.lean#L402) · [第 33 条 · 义务](行为规范001.lean#L419) · [第 35 条 · 两类引用要求核对](条文补录5201.lean#L417) · [第 38 条 · 司法机关追究分支](条文补录1001.lean#L897) · [第 39 条 · 司法机关追究分支](条文补录1001.lean#L910) · [第 40 条 · 司法机关追究分支](条文补录1001.lean#L923) · [第 41 条 · 法律法规转致](条文补录1001.lean#L936) · [第 42 条 · 条件许可行为](条文补录901.lean#L1000) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L586) |
+| [辽宁省开发区条例](原文/辽宁省开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016882ab90dc1771) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L731) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L68) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L281) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L467) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L987) · [第 6 条 · 批准或同意等前提](条文补录501.lean#L743) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L1288) · [第 8 条 · 义务](行为规范001.lean#L426) · [第 9 条 · 可选办理方式](条文补录3101.lean#L698) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L769) · [第 11 条 · 义务](行为规范001.lean#L430) · [第 12 条 · 义务](行为规范001.lean#L434) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L480) · [第 15 条 · 列明手段与对应事项核对](条文补录9001.lean#L86) · [第 16 条 · 编制文件](条文补录1601.lean#L1000) · [第 17 条 · 建立与健全事项](条文补录1601.lean#L1013) · [第 18 条 · 鼓励事项](条文补录1501.lean#L586) · [第 19 条 · 可选行为记录](条文补录9901.lean#L335) · [第 20 条 · 义务](行为规范001.lean#L438) · [第 21 条 · 对字限定与同案行为核对](条文补录8101.lean#L221) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L952) · [第 23 条 · 逐项分工核对](条文补录4301.lean#L108) · [24](辽宁省开发区条例.lean#L11) · [第 25 条 · 可选行为记录](条文补录9901.lean#L354) · [第 26 条 · 加强工作](条文补录1701.lean#L402) · [第 27 条 · 义务](行为规范001.lean#L442) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L972) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L298) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L783) · [31](辽宁省开发区条例.lean#L35) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L797) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L493) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L1026) · [第 35 条 · 义务](行为规范001.lean#L446) · [第 36 条 · 禁止](行为规范001.lean#L450) · [第 37 条 · 可选参照与事项核对](条文补录8501.lean#L305) |
+| [辽宁省志愿服务条例](原文/辽宁省志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10171067d33c87931) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L746) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L101) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1039) · [第 4 条 · 并列义务](条文补录401.lean#L1471) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L571) · [第 7 条 · 定义的属类与限定语核对](条文补录7301.lean#L116) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L175) · [第 9 条 · 逐项权利核对](条文补录4301.lean#L124) · [第 10 条 · 分项义务](条文补录301.lean#L1619) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L712) · [第 12 条 · 可选行为记录](条文补录9901.lean#L373) · [第 13 条 · 定义的属类与限定语核对](条文补录7301.lean#L131) · [第 14 条 · 周期办理](条文补录1201.lean#L962) · [第 15 条 · 义务](行为规范003.lean#L129) · [第 16 条 · 义务](行为规范003.lean#L133) · [第 17 条 · 义务](行为规范003.lean#L137) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L726) · [第 19 条 · 明列依据与办理记录核对](条文补录7401.lean#L476) · [20](辽宁省志愿服务条例.lean#L11) · [第 21 条 · 向字限定与同案行为核对](条文补录8101.lean#L236) · [第 22 条 · 适应关系核对](条文补录2701.lean#L311) · [第 23 条 · 任一情形](条文补录001.lean#L2743) · [第 24 条 · 清单义务适用](条文补录2001.lean#L335) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L460) · [第 26 条 · 阶段义务](条文补录501.lean#L756) · [第 27 条 · 阶段义务](条文补录501.lean#L769) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L700) · [第 29 条 · 公示公开要求](条文补录2401.lean#L219) · [第 30 条 · 两项禁止](条文补录601.lean#L1301) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L587) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L519) · [第 33 条 · 工作措施与目标分列核对](条文补录10401.lean#L373) · [第 34 条 · 办理程度核对](条文补录2501.lean#L455) · [第 35 条 · 主体许可行为](条文补录901.lean#L1013) · [第 36 条 · 依法办理主体核对](条文补录5501.lean#L96) · [37](辽宁省志愿服务条例.lean#L30) · [第 38 条 · 已有规定转致核对](条文补录3301.lean#L82) |
+| [辽宁省惩戒严重失信行为规定](原文/辽宁省惩戒严重失信行为规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2e00eb5c2c2c) | 12 | [3](辽宁省惩戒严重失信行为规定.lean#L11) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L603) · [第 7 条 · 期限余量](数值规则.lean#L755) · [8](辽宁省惩戒严重失信行为规定.lean#L39) · [第 9 条 · 清单义务适用](条文补录2001.lean#L349) · [第 10 条 · 条件义务](条文补录401.lean#L1484) · [第 11 条 · 制定文件](条文补录1601.lean#L1052) · [第 12 条 · 施行日](条文补录001.lean#L2761) |
+| [辽宁省技术市场管理条例](原文/辽宁省技术市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612869a9bb283f) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L761) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L319) · [第 4 条 · 另有规定例外核对](条文补录8001.lean#L176) · [第 5 条 · 对应履行行为与禁止行为](条文补录9501.lean#L54) · [第 6 条 · 义务](行为规范003.lean#L144) · [第 8 条 · 清单许可适用](条文补录2001.lean#L363) · [9](辽宁省技术市场管理条例.lean#L11) · [第 10 条 · 禁止行为](条文补录001.lean#L2774) · [第 11 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 12 条 · 全部条件](条文补录002.lean#L14) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L716) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L491) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L432) · [第 17 条 · 期限余量](数值规则.lean#L769) · [第 18 条 · 条件许可行为](条文补录901.lean#L1026) · [第 19 条 · 按明文援引核对办理](条文补录9401.lean#L278) · [21](辽宁省技术市场管理条例.lean#L27) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L532) · [第 23 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L72) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L811) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L949) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L962) |
 | [辽宁省散居少数民族权益保障条例](原文/辽宁省散居少数民族权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161280d46d84dbc) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L776) · [2](辽宁省散居少数民族权益保障条例.lean#L11) · [第 3 条 · 职责分工事项](条文补录801.lean#L626) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L732) · [第 5 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L87) · [第 6 条 · 阶段禁止](条文补录501.lean#L782) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L624) · [第 8 条 · 当时履责分支核对](条文补录3701.lean#L474) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L619) · [第 10 条 · 阶段义务](条文补录501.lean#L795) · [第 11 条 · 办理事项与权限核对](条文补录9801.lean#L300) · [12](辽宁省散居少数民族权益保障条例.lean#L27) · [第 13 条 · 对字限定与同案行为核对](条文补录8101.lean#L251) · [第 14 条 · 实际情况和需要核对](条文补录7401.lean#L506) · [第 15 条 · 并列行为核对](条文补录2301.lean#L404) · [第 16 条 · 并列三项任务](条文补录1101.lean#L793) · [第 17 条 · 工作措施与目标分列核对](条文补录10401.lean#L392) · [18](辽宁省散居少数民族权益保障条例.lean#L45) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L992) · [21](辽宁省散居少数民族权益保障条例.lean#L63) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L635) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L748) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L447) · [第 25 条 · 条件权利行使](条文补录901.lean#L1039) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L975) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L988) |
+| [辽宁省文化市场管理条例](原文/辽宁省文化市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b8973019796951dec4d19) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L791) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L292) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L767) · [第 5 条 · 职责分工事项](条文补录801.lean#L641) · [第 7 条 · 单项禁止记录核对](条文补录10101.lean#L172) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L764) · [第 9 条 · 期限余量](数值规则.lean#L782) · [第 10 条 · 分句条件义务](条文补录601.lean#L1314) · [第 11 条 · 分项义务](条文补录301.lean#L1643) · [第 12 条 · 义务](行为规范003.lean#L151) · [第 13 条 · 未满周岁](条文补录101.lean#L1033) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L462) · [第 15 条 · 主体权利行使](条文补录901.lean#L1052) · [16](辽宁省文化市场管理条例.lean#L11) · [第 17 条 · 义务](行为规范003.lean#L155) · [第 18 条 · 分项义务](条文补录301.lean#L1667) · [第 19 条 · 会同机构与办理环节](条文补录7501.lean#L101) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L1001) · [第 22 条 · 任一情形](条文补录002.lean#L32) · [第 24 条 · 两类引用要求核对](条文补录5201.lean#L477) · [25](辽宁省文化市场管理条例.lean#L26) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L324) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L1014) |
+| [辽宁省文明行为促进条例](原文/辽宁省文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d7c5440fc2cce) | 41 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L246) · [第 2 条 · 地域和事项](条文补录301.lean#L1686) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L161) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L56) · [第 5 条 · 义务](行为规范003.lean#L162) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L780) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L193) · [第 11 条 · 按项核对政策支持](条文补录9301.lean#L454) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L140) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L156) · [第 15 条 · 逐项履行和适用性核对](条文补录7901.lean#L79) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L172) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L188) · [第 20 条 · 逐项履行核对](条文补录4301.lean#L204) · [第 21 条 · 逐项履行核对](条文补录4301.lean#L220) · [第 22 条 · 逐项履行核对](条文补录4301.lean#L236) · [第 23 条 · 县级以上职责](条文补录701.lean#L352) · [第 24 条 · 并列四项任务](条文补录1101.lean#L806) · [第 25 条 · 并列三项任务](条文补录1101.lean#L819) · [第 26 条 · 将字限定与同案行为核对](条文补录8101.lean#L266) · [第 27 条 · 义务](行为规范003.lean#L166) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L411) · [第 30 条 · 鼓励事项](条文补录1501.lean#L600) · [第 31 条 · 义务](行为规范003.lean#L170) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L642) · [第 33 条 · 义务](行为规范003.lean#L174) · [34](辽宁省文明行为促进条例.lean#L11) · [第 35 条 · 行动合法性核对](条文补录2501.lean#L468) · [第 37 条 · 责令改正事项核对](条文补录8901.lean#L101) · [第 38 条 · 责任转致核对](条文补录3301.lean#L96) · [39](辽宁省文明行为促进条例.lean#L41) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L1027) · [第 41 条 · 施行日](条文补录002.lean#L50) |
+| [辽宁省旅游条例](原文/辽宁省旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efea803ae5935) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L806) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L333) · [第 3 条 · 并列四项任务](条文补录1101.lean#L832) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L651) · [第 5 条 · 直接负责事项](条文补录801.lean#L656) · [第 6 条 · 义务](行为规范003.lean#L181) · [第 7 条 · 规划方案核对](条文补录1401.lean#L429) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L825) · [第 9 条 · 结合情形核对](条文补录2701.lean#L337) · [第 11 条 · 并列两项任务](条文补录1101.lean#L845) · [第 12 条 · 鼓励事项](条文补录1501.lean#L614) · [第 13 条 · 实际情况和需要核对](条文补录7401.lean#L521) · [第 14 条 · 支持职责核对](条文补录2801.lean#L520) · [第 15 条 · 会同分工核对](条文补录4401.lean#L44) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L839) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L740) · [第 18 条 · 规划方案核对](条文补录1401.lean#L442) · [第 19 条 · 条件义务](条文补录401.lean#L1497) · [第 20 条 · 义务](行为规范003.lean#L185) · [第 21 条 · 并列三项任务](条文补录1101.lean#L858) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L853) · [第 23 条 · 并列原则核对](条文补录1401.lean#L455) · [第 24 条 · 逐项权利行使核对](条文补录7901.lean#L97) · [第 25 条 · 分项义务](条文补录301.lean#L1702) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L780) · [第 27 条 · 逐项权利核对](条文补录4301.lean#L252) · [第 28 条 · 逐项禁令核对](条文补录4301.lean#L268) · [第 29 条 · 义务](行为规范003.lean#L189) · [30](辽宁省旅游条例.lean#L11) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L385) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L1012) · [第 33 条 · 分项义务](条文补录301.lean#L1723) · [第 34 条 · 组织职责核对](条文补录2801.lean#L533) · [第 35 条 · 义务](行为规范003.lean#L193) · [第 36 条 · 标准规范核对](条文补录1401.lean#L468) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L1327) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L1340) · [第 39 条 · 义务](行为规范003.lean#L197) · [第 40 条 · 并列两项任务](条文补录1101.lean#L871) · [第 42 条 · 并列行为核对](条文补录2301.lean#L418) · [第 43 条 · 期限余量](数值规则.lean#L795) · [第 44 条 · 义务](行为规范003.lean#L201) · [第 45 条 · 义务](行为规范003.lean#L205) · [第 46 条 · 条件与规范方向核对](条文补录7001.lean#L161) · [第 47 条 · 分句条件义务](条文补录601.lean#L1353) · [48](辽宁省旅游条例.lean#L29) · [第 49 条 · 责令事项核对](条文补录2601.lean#L208) · [第 50 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 51 条 · 责令事项核对](条文补录2601.lean#L222) · [第 52 条 · 责令事项核对](条文补录2601.lean#L236) · [第 53 条 · 事项发生阶段核对](条文补录7001.lean#L176) · [第 54 条 · 任一情形](条文补录002.lean#L63) |
+| [辽宁省机动车污染防治条例](原文/辽宁省机动车污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171ee0acc98082a) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L821) · [第 3 条 · 地域和事项](条文补录301.lean#L1742) · [第 4 条 · 将字限定与同案行为核对](条文补录8101.lean#L281) · [第 5 条 · 职责分工事项](条文补录801.lean#L671) · [第 6 条 · 标准规范核对](条文补录1401.lean#L481) · [第 7 条 · 并列三项任务](条文补录1101.lean#L884) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L350) · [第 9 条 · 义务](行为规范003.lean#L219) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L806) · [第 11 条 · 标准规范核对](条文补录1401.lean#L494) · [第 12 条 · 层级权限核对](条文补录4701.lean#L148) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L1065) · [第 14 条 · 义务与禁止](条文补录601.lean#L1366) · [第 15 条 · 义务](行为规范003.lean#L223) · [第 16 条 · 义务](行为规范003.lean#L227) · [第 17 条 · 分项义务](条文补录301.lean#L1758) · [第 18 条 · 条件禁止](条文补录401.lean#L1510) · [第 19 条 · 期限余量](数值规则.lean#L824) · [第 20 条 · 分句条件义务](条文补录601.lean#L1379) · [第 21 条 · 义务](行为规范003.lean#L231) · [第 22 条 · 义务](行为规范003.lean#L235) · [第 23 条 · 主体许可行为](条文补录901.lean#L1078) · [第 24 条 · 义务](行为规范003.lean#L239) · [25](辽宁省机动车污染防治条例.lean#L11) · [第 27 条 · 限期指令核对](条文补录2601.lean#L250) · [第 28 条 · 限期指令核对](条文补录2601.lean#L264) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L618) · [第 30 条 · 罚款区间](条文补录002.lean#L83) · [31](辽宁省机动车污染防治条例.lean#L33) |
+| [辽宁省村民委员会选举办法](原文/辽宁省村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f0046b5566bf7) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L836) · [第 2 条 · 普遍禁止](条文补录701.lean#L365) · [第 3 条 · 会议承办候选逐项核对](条文补录6601.lean#L58) · [第 4 条 · 及时办理](条文补录1201.lean#L975) · [第 5 条 · 年满周岁](条文补录101.lean#L1044) · [第 7 条 · 直接负责事项](条文补录801.lean#L686) · [第 9 条 · 办理事项与权限核对](条文补录9801.lean#L318) · [第 10 条 · 分项义务](条文补录301.lean#L1780) · [第 15 条 · 期限余量](数值规则.lean#L839) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L796) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L212) · [第 18 条 · 义务和义务分句分别核对](条文补录10301.lean#L268) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L230) · [第 20 条 · 条件义务](条文补录401.lean#L1523) · [21](辽宁省村民委员会选举办法.lean#L11) · [第 22 条 · 数量上限](条文补录101.lean#L1055) · [第 23 条 · 选项和选项分句分别核对](条文补录10301.lean#L284) · [第 24 条 · 义务](行为规范003.lean#L246) · [第 25 条 · 可选组织及规划](条文补录3101.lean#L754) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L819) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L832) · [第 28 条 · 数量上限](条文补录101.lean#L1067) · [第 29 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [32](辽宁省村民委员会选举办法.lean#L36) · [第 33 条 · 备案报送路径与载明机关](条文补录7801.lean#L70) · [第 34 条 · 日数余量](条文补录002.lean#L97) · [第 35 条 · 日数余量](条文补录002.lean#L110) · [第 38 条 · 数量下限](条文补录101.lean#L1080) · [第 39 条 · 明示前提的承办核对](条文补录10601.lean#L97) · [第 40 条 · 列举情形之一](条文补录301.lean#L1805) · [第 41 条 · 日数余量](条文补录002.lean#L125) · [第 42 条 · 任一情形](条文补录002.lean#L138) |
+| [辽宁省林业有害生物防治条例](原文/辽宁省林业有害生物防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401825da2ad1c2d56) | 52 | [第 2 条 · 地域和事项](条文补录301.lean#L1824) · [4](辽宁省林业有害生物防治条例.lean#L11) · [第 7 条 · 义务](行为规范003.lean#L253) · [第 9 条 · 义务](行为规范003.lean#L257) · [第 10 条 · 义务](行为规范003.lean#L261) · [第 11 条 · 阶段义务](条文补录501.lean#L808) · [第 12 条 · 义务](行为规范003.lean#L265) · [第 16 条 · 条件义务](条文补录401.lean#L1536) · [第 17 条 · 义务](行为规范003.lean#L269) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L845) · [第 31 条 · 并列义务](条文补录401.lean#L1549) · [第 34 条 · 擅自行为限制](条文补录1301.lean#L858) · [第 35 条 · 依明示要求办理](条文补录1801.lean#L506) · [第 37 条 · 义务](行为规范003.lean#L273) · [第 41 条 · 义务](行为规范003.lean#L277) · [第 44 条 · 任一情形](条文补录002.lean#L153) · [第 45 条 · 罚款区间](条文补录002.lean#L171) · [第 46 条 · 罚款区间](条文补录002.lean#L184) · [第 47 条 · 罚款区间](数值规则.lean#L852) · [第 48 条 · 罚款区间](条文补录002.lean#L205) · [49](辽宁省林业有害生物防治条例.lean#L36) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1053) · [第 52 条 · 施行日](条文补录002.lean#L218) |
+| [辽宁省林木种子管理条例](原文/辽宁省林木种子管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817208270701723a56c2571874) | 30 | [第 3 条 · 职责分工事项](条文补录801.lean#L701) · [第 4 条 · 按明文援引核对办理](条文补录9401.lean#L297) · [第 5 条 · 义务](行为规范003.lean#L284) · [第 6 条 · 义务](行为规范003.lean#L288) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L519) · [第 8 条 · 义务](行为规范003.lean#L292) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L471) · [第 11 条 · 期限余量](数值规则.lean#L865) · [第 13 条 · 工作日数余量](条文补录002.lean#L231) · [第 14 条 · 事后授权分支核对](条文补录3701.lean#L488) · [第 16 条 · 工作日数余量](条文补录002.lean#L246) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L988) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L812) · [第 21 条 · 工作日数余量](条文补录002.lean#L262) · [第 23 条 · 制定编制主体](条文补录2201.lean#L896) · [第 24 条 · 条件义务](条文补录401.lean#L1562) · [第 25 条 · 可选行为及其限定核对](条文补录7601.lean#L828) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1078) · [第 27 条 · 条件义务](条文补录401.lean#L1575) · [28](辽宁省林木种子管理条例.lean#L11) · [第 29 条 · 列举行为行政处分核对](条文补录3401.lean#L166) |
+| [辽宁省档案条例](原文/辽宁省档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193255741443d57) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L851) · [第 2 条 · 地域和事项](条文补录301.lean#L1840) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L1032) · [第 4 条 · 并列三项任务](条文补录1101.lean#L897) · [第 5 条 · 支持事项](条文补录1501.lean#L628) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L642) · [第 7 条 · 并列两项任务](条文补录1101.lean#L910) · [第 8 条 · 分项义务](条文补录301.lean#L1857) · [第 9 条 · 分项义务](条文补录301.lean#L1879) · [第 10 条 · 分项义务](条文补录301.lean#L1897) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L546) · [第 12 条 · 明列依据与可选行为核对](条文补录7401.lean#L536) · [第 13 条 · 及时办理](条文补录1201.lean#L1001) · [第 14 条 · 与字限定与同案行为核对](条文补录8101.lean#L296) · [第 15 条 · 会同职责核对](条文补录2801.lean#L559) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1014) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L844) · [第 18 条 · 阶段义务](条文补录501.lean#L821) · [第 19 条 · 并列义务](条文补录401.lean#L1588) · [20](辽宁省档案条例.lean#L11) · [第 21 条 · 并列五项任务](条文补录1101.lean#L923) · [第 22 条 · 及时办理](条文补录1201.lean#L1027) · [第 23 条 · 两项禁止](条文补录601.lean#L1392) · [第 24 条 · 分句条件义务](条文补录601.lean#L1405) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L867) · [第 26 条 · 规定要求核对](条文补录1401.lean#L507) · [第 27 条 · 规定要求核对](条文补录1401.lean#L520) · [第 28 条 · 列明手段与对应事项核对](条文补录9001.lean#L101) · [第 29 条 · 并列三项任务](条文补录1101.lean#L936) · [30](辽宁省档案条例.lean#L34) · [第 31 条 · 规定要求核对](条文补录1401.lean#L533) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L1091) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L881) · [第 34 条 · 列举前两项分别核对](条文补录6101.lean#L334) · [第 35 条 · 及时办理](条文补录1201.lean#L1040) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L1104) · [第 37 条 · 法律法规转致](条文补录1001.lean#L1066) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1079) · [第 40 条 · 施行日](条文补录002.lean#L279) |
+| [辽宁省母婴保健条例](原文/辽宁省母婴保健条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f1c5f1e4f) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L866) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L306) · [第 4 条 · 义务](行为规范003.lean#L299) · [第 5 条 · 村居委员会职责](条文补录701.lean#L378) · [第 6 条 · 办理程度核对](条文补录2501.lean#L481) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L667) · [第 11 条 · 阶段义务](条文补录501.lean#L834) · [第 12 条 · 任一情形](条文补录002.lean#L292) · [第 14 条 · 义务](行为规范003.lean#L303) · [第 15 条 · 义务](行为规范003.lean#L307) · [第 16 条 · 条件义务](条文补录401.lean#L1601) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L871) · [第 21 条 · 义务](行为规范003.lean#L311) · [23](辽宁省母婴保健条例.lean#L11) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L248) · [28](辽宁省母婴保健条例.lean#L31) · [第 29 条 · 义务](行为规范003.lean#L315) · [第 32 条 · 阶段义务](条文补录501.lean#L847) · [第 33 条 · 阶段义务](条文补录501.lean#L860) · [第 34 条 · 阶段义务](条文补录501.lean#L873) · [第 35 条 · 制定文件](条文补录1601.lean#L1117) · [第 36 条 · 主体许可行为](条文补录901.lean#L1091) · [第 39 条 · 任一情形](条文补录002.lean#L308) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L389) · [第 45 条 · 文书及材料核对](条文补录3001.lean#L207) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L1092) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L634) |
+| [辽宁省民办教育促进条例](原文/辽宁省民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285443b413c7) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L881) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L347) · [第 3 条 · 义务](行为规范003.lean#L322) · [第 5 条 · 义务](行为规范003.lean#L326) · [第 6 条 · 条件义务](条文补录401.lean#L1614) · [第 7 条 · 制定编制主体](条文补录2201.lean#L909) · [第 8 条 · 日数余量](条文补录002.lean#L324) · [第 9 条 · 规定要求核对](条文补录1401.lean#L546) · [第 10 条 · 日数余量](条文补录002.lean#L343) · [第 11 条 · 期限余量](数值规则.lean#L879) · [第 12 条 · 义务](行为规范003.lean#L330) · [第 13 条 · 义务](行为规范003.lean#L334) · [第 15 条 · 义务](行为规范003.lean#L338) · [第 16 条 · 主体许可行为](条文补录901.lean#L1104) · [第 17 条 · 义务](行为规范003.lean#L342) · [第 18 条 · 义务](行为规范003.lean#L346) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L400) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L1130) · [第 21 条 · 义务](行为规范003.lean#L350) · [第 22 条 · 日数余量](条文补录002.lean#L356) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L895) · [第 24 条 · 制定编制主体](条文补录2201.lean#L922) · [第 25 条 · 两项措施逐项核对](条文补录10401.lean#L430) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L545) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L449) · [28](辽宁省民办教育促进条例.lean#L11) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L860) · [第 30 条 · 日数余量](条文补录002.lean#L369) · [32](辽宁省民办教育促进条例.lean#L27) · [第 33 条 · 单类引用要求核对](条文补录5201.lean#L492) |
+| [辽宁省气象灾害防御条例](原文/辽宁省气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d40168829fb94c170a) | 34 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L361) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L296) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L572) · [第 5 条 · 直接负责事项](条文补录801.lean#L716) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L532) · [第 7 条 · 会同办理](条文补录1201.lean#L1053) · [第 9 条 · 及时办理](条文补录1201.lean#L1066) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L876) · [第 11 条 · 并列四项任务](条文补录1101.lean#L949) · [第 12 条 · 并列两项任务](条文补录1101.lean#L962) · [第 14 条 · 乡镇和街道职责](条文补录701.lean#L391) · [第 15 条 · 加强工作](条文补录1701.lean#L415) · [第 16 条 · 根据实际情况办理](条文补录1801.lean#L545) · [第 17 条 · 在字限定与同案行为核对](条文补录8101.lean#L311) · [第 19 条 · 擅自行为限制](条文补录1301.lean#L884) · [20](辽宁省气象灾害防御条例.lean#L11) · [第 21 条 · 加强工作](条文补录1701.lean#L428) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L558) · [第 23 条 · 分句条件义务](条文补录601.lean#L1418) · [第 24 条 · 及时办理](条文补录1201.lean#L1079) · [第 25 条 · 义务](行为规范003.lean#L357) · [第 26 条 · 分句条件义务](条文补录601.lean#L1431) · [第 27 条 · 义务与禁止](条文补录601.lean#L1444) · [第 28 条 · 鼓励事项](条文补录1501.lean#L656) · [第 29 条 · 义务](行为规范003.lean#L361) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L909) · [31](辽宁省气象灾害防御条例.lean#L30) · [第 32 条 · 罚款区间](数值规则.lean#L892) · [第 33 条 · 另有规定援引核对](条文补录8001.lean#L191) · [第 34 条 · 施行日](条文补录002.lean#L384) |
+| [辽宁省水产苗种管理条例](原文/辽宁省水产苗种管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853c711135b) | 27 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L264) · [第 5 条 · 义务](行为规范003.lean#L368) · [6](辽宁省水产苗种管理条例.lean#L11) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L660) · [第 8 条 · 义务](行为规范003.lean#L372) · [第 9 条 · 义务](行为规范003.lean#L376) · [第 10 条 · 义务](行为规范003.lean#L380) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L897) · [第 14 条 · 全部条件](条文补录002.lean#L397) · [第 15 条 · 义务](行为规范003.lean#L384) · [第 18 条 · 义务](行为规范003.lean#L388) · [19](辽宁省水产苗种管理条例.lean#L28) · [第 20 条 · 期限余量](数值规则.lean#L905) · [第 21 条 · 普遍禁止](条文补录701.lean#L404) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L1143) · [第 23 条 · 任一情形](条文补录002.lean#L414) · [第 24 条 · 任一情形](条文补录002.lean#L430) · [第 25 条 · 机关承办候选逐项核对](条文补录6601.lean#L74) |
+| [辽宁省水利工程管理条例](原文/辽宁省水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b29a2f3411ca8) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L896) · [第 2 条 · 地域和事项](条文补录301.lean#L1918) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L585) · [第 4 条 · 职责分工事项](条文补录801.lean#L731) · [第 5 条 · 并列两项任务](条文补录1101.lean#L975) · [第 6 条 · 阶段义务](条文补录501.lean#L886) · [第 7 条 · 规划方案核对](条文补录1401.lean#L559) · [第 8 条 · 对应履行行为与禁止行为](条文补录9501.lean#L75) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L494) · [第 10 条 · 依规办理核对](条文补录3801.lean#L320) · [11](辽宁省水利工程管理条例.lean#L11) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L683) · [第 13 条 · 条件禁止](条文补录401.lean#L1627) · [第 14 条 · 数量下限](条文补录101.lean#L1095) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L1156) · [第 16 条 · 建立与健全事项](条文补录1601.lean#L1169) · [第 17 条 · 鼓励事项](条文补录1501.lean#L670) · [第 20 条 · 决定审批主体](条文补录2201.lean#L935) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L507) · [第 24 条 · 清单禁止适用](条文补录2001.lean#L377) · [第 26 条 · 分句条件义务](条文补录601.lean#L1457) · [第 27 条 · 登记备案要求](条文补录2401.lean#L232) · [第 28 条 · 依规办理核对](条文补录3801.lean#L334) · [第 29 条 · 鼓励事项](条文补录1501.lean#L684) · [第 30 条 · 明列事项的承办核对](条文补录10601.lean#L114) · [第 31 条 · 分工和事项分别核对](条文补录6801.lean#L145) · [第 32 条 · 义务](行为规范003.lean#L395) · [第 33 条 · 义务](行为规范003.lean#L399) · [第 34 条 · 单类引用要求核对](条文补录5201.lean#L507) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L910) · [第 36 条 · 禁止](行为规范003.lean#L403) · [第 38 条 · 罚款区间](数值规则.lean#L919) · [39](辽宁省水利工程管理条例.lean#L27) · [第 40 条 · 罚款区间](条文补录002.lean#L446) · [第 41 条 · 罚款区间](条文补录002.lean#L459) · [第 42 条 · 任一情形](条文补录002.lean#L476) · [第 43 条 · 列举情形择一核对](条文补录4201.lean#L403) · [第 45 条 · 施行日](条文补录002.lean#L492) |
+| [辽宁省水土保持条例](原文/辽宁省水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171f6f1c02f1f8b) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L911) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L348) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L311) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L598) · [第 5 条 · 直接负责事项](条文补录801.lean#L746) · [第 6 条 · 义务](行为规范003.lean#L410) · [第 7 条 · 义务](行为规范003.lean#L414) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L571) · [9](辽宁省水土保持条例.lean#L11) · [10](辽宁省水土保持条例.lean#L43) · [第 11 条 · 协调关系核对](条文补录2701.lean#L363) · [第 12 条 · 规划方案核对](条文补录1401.lean#L572) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L502) · [第 15 条 · 列举前两项归类核对](条文补录6101.lean#L351) · [第 16 条 · 条件与规范方向核对](条文补录7001.lean#L191) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L522) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L699) · [第 19 条 · 行动与明示依据核对](条文补录2501.lean#L520) · [第 20 条 · 数量上限](条文补录101.lean#L1108) · [第 21 条 · 分项义务](条文补录301.lean#L1936) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L892) · [第 24 条 · 制度运行与推行核对](条文补录7201.lean#L146) · [第 25 条 · 并列行为核对](条文补录2301.lean#L432) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L923) · [第 27 条 · 会同办理义务核对](条文补录4401.lean#L60) · [第 28 条 · 在字限定与同案行为核对](条文补录8101.lean#L326) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L1182) · [第 30 条 · 义务](行为规范003.lean#L418) · [第 31 条 · 办理管理主体](条文补录2201.lean#L948) · [第 33 条 · 办理管理主体](条文补录2201.lean#L961) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L908) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L936) · [第 36 条 · 开展活动](条文补录1701.lean#L441) · [第 37 条 · 义务](行为规范003.lean#L422) · [第 38 条 · 责令事项核对](条文补录2601.lean#L278) · [第 39 条 · 责令改正主体](条文补录2201.lean#L974) · [第 42 条 · 限期指令核对](条文补录2601.lean#L292) · [第 43 条 · 限期指令核对](条文补录2601.lean#L306) · [第 44 条 · 任一情形](条文补录002.lean#L505) · [第 45 条 · 处罚转致核对](条文补录3301.lean#L110) |
+| [辽宁省水文条例](原文/辽宁省水文条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202c599ac32bf) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L1954) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1195) · [第 4 条 · 分工和明示地域核对](条文补录6801.lean#L160) · [第 5 条 · 加强工作](条文补录1701.lean#L454) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L376) · [第 7 条 · 依法办理主体核对](条文补录5501.lean#L110) · [第 8 条 · 规划方案核对](条文补录1401.lean#L585) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L715) · [第 10 条 · 义务](行为规范003.lean#L429) · [第 11 条 · 义务](行为规范003.lean#L433) · [第 12 条 · 义务](行为规范003.lean#L437) · [第 13 条 · 决定审批主体](条文补录2201.lean#L987) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L924) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L949) · [第 16 条 · 组织职责核对](条文补录2801.lean#L611) · [第 17 条 · 组织实施主体](条文补录2201.lean#L1000) · [第 18 条 · 制度运行与推行核对](条文补录7201.lean#L161) · [第 19 条 · 并列三项任务](条文补录1101.lean#L988) · [第 20 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L172) · [第 21 条 · 禁止](行为规范003.lean#L441) · [第 22 条 · 批准或同意等前提](条文补录501.lean#L899) · [第 23 条 · 并列义务](条文补录401.lean#L1640) · [24](辽宁省水文条例.lean#L11) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L650) · [26](辽宁省水文条例.lean#L45) · [第 27 条 · 罚款区间](数值规则.lean#L932) · [第 28 条 · 罚款区间](条文补录002.lean#L524) · [第 29 条 · 列举行为择一核对](条文补录4201.lean#L417) · [第 30 条 · 处罚转致核对](条文补录3301.lean#L124) |
+| [辽宁省水污染防治条例](原文/辽宁省水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a61301811401fbbc0e21) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L926) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L266) · [第 4 条 · 及时办理](条文补录1201.lean#L1092) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L417) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L176) · [第 8 条 · 明示途径核对](条文补录2701.lean#L389) · [第 9 条 · 会同机构与办理环节](条文补录7501.lean#L116) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L1208) · [第 11 条 · 并列三项任务](条文补录1101.lean#L1001) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L1221) · [第 13 条 · 及时办理](条文补录1201.lean#L1105) · [第 14 条 · 数量下限](条文补录101.lean#L1121) · [第 16 条 · 会同办理](条文补录1201.lean#L1118) · [第 17 条 · 分项禁止](条文补录301.lean#L1970) · [第 18 条 · 条件义务](条文补录401.lean#L1653) · [第 19 条 · 办理依据核对](条文补录3801.lean#L362) · [第 20 条 · 并列三项任务](条文补录1101.lean#L1014) · [第 21 条 · 并列两项任务](条文补录1101.lean#L1027) · [第 22 条 · 条件义务](条文补录401.lean#L1666) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L584) · [第 24 条 · 将字限定与同案行为核对](条文补录8101.lean#L341) · [第 25 条 · 条件义务](条文补录401.lean#L1679) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L597) · [第 28 条 · 义务](行为规范003.lean#L448) · [第 29 条 · 依明示要求办理](条文补录1801.lean#L610) · [30](辽宁省水污染防治条例.lean#L11) · [第 31 条 · 条件义务](条文补录401.lean#L1692) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L678) · [第 34 条 · 条件履责分支核对](条文补录3701.lean#L516) · [第 35 条 · 普遍禁止](条文补录701.lean#L430) · [第 36 条 · 分项禁止](条文补录301.lean#L1991) · [第 37 条 · 分项禁止](条文补录302.lean#L14) · [第 38 条 · 分项禁止](条文补录302.lean#L37) · [第 39 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L192) · [第 40 条 · 制定文件](条文补录1601.lean#L1234) · [第 41 条 · 义务](行为规范003.lean#L452) · [第 42 条 · 许可条件与依据](条文补录2101.lean#L558) · [第 43 条 · 任一情形](条文补录002.lean#L542) · [第 44 条 · 罚款区间](条文补录002.lean#L561) · [第 45 条 · 罚款区间](条文补录002.lean#L577) · [第 46 条 · 罚款区间](条文补录002.lean#L595) · [第 47 条 · 罚款区间](条文补录002.lean#L608) · [第 48 条 · 罚款区间](数值规则.lean#L945) · [第 49 条 · 罚款区间](条文补录002.lean#L621) · [第 50 条 · 罚款区间](条文补录002.lean#L634) · [第 51 条 · 处罚转致核对](条文补录3301.lean#L138) |
+| [辽宁省河道管理条例](原文/辽宁省河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819951e0520199521ba0a40156) | 41 | [第 2 条 · 地域和事项](条文补录302.lean#L59) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L624) · [第 5 条 · 义务](行为规范003.lean#L459) · [第 6 条 · 按项核对办理规定](条文补录9301.lean#L488) · [第 7 条 · 加强工作](条文补录1701.lean#L467) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L537) · [第 9 条 · 办理管理主体](条文补录2201.lean#L1013) · [10](辽宁省河道管理条例.lean#L11) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L962) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L975) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L988) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L1470) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L284) · [第 18 条 · 普遍禁止](条文补录701.lean#L443) · [第 19 条 · 义务](行为规范003.lean#L463) · [第 20 条 · 衔接关系核对](条文补录2701.lean#L402) · [第 21 条 · 条件义务](条文补录401.lean#L1705) · [第 22 条 · 分句条件义务](条文补录601.lean#L1483) · [第 23 条 · 条件义务](条文补录401.lean#L1718) · [第 24 条 · 义务](行为规范003.lean#L467) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L415) · [第 26 条 · 数量上限](条文补录101.lean#L1133) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L571) · [第 28 条 · 按明文援引核对办理](条文补录9401.lean#L316) · [第 29 条 · 义务](行为规范003.lean#L471) · [第 30 条 · 义务与禁止](条文补录601.lean#L1496) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1001) · [第 32 条 · 并列三项任务](条文补录1101.lean#L1040) · [第 33 条 · 义务](行为规范003.lean#L475) · [第 34 条 · 义务](行为规范003.lean#L479) · [第 35 条 · 并列义务](条文补录401.lean#L1731) · [第 36 条 · 罚款区间](数值规则.lean#L958) · [第 37 条 · 罚款区间](条文补录002.lean#L651) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L1105) · [第 40 条 · 法律法规转致](条文补录1001.lean#L1118) · [第 41 条 · 施行日](条文补录002.lean#L664) |
+| [辽宁省河长湖长制条例](原文/辽宁省河长湖长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f8359ac1e3029) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L941) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [4](辽宁省河长湖长制条例.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1247) · [第 6 条 · 分项义务](条文补录302.lean#L75) · [第 7 条 · 两类引用要求核对](条文补录5201.lean#L552) · [第 8 条 · 公告发布主体](条文补录2201.lean#L1026) · [第 9 条 · 分项义务](条文补录302.lean#L98) · [第 10 条 · 分项义务](条文补录302.lean#L118) · [第 11 条 · 分项义务](条文补录302.lean#L138) · [第 12 条 · 分项义务](条文补录302.lean#L157) · [第 13 条 · 分项义务](条文补录302.lean#L177) · [第 14 条 · 履行时间限定核对](条文补录6201.lean#L170) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L696) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L623) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L1260) · [第 18 条 · 加强工作](条文补录1701.lean#L480) · [第 19 条 · 并列两项任务](条文补录1101.lean#L1053) · [第 20 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 21 条 · 周期办理](条文补录1201.lean#L1131) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L1273) · [第 23 条 · 及时办理](条文补录1201.lean#L1144) · [第 25 条 · 任一情形](条文补录002.lean#L677) |
+| [辽宁省法律援助条例](原文/辽宁省法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817a9a35842) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L956) · [第 2 条 · 地域和事项](条文补录302.lean#L197) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L456) · [第 4 条 · 直接负责事项](条文补录801.lean#L761) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1066) · [第 8 条 · 列举情形择一核对](条文补录4201.lean#L431) · [第 9 条 · 可选申请及提议](条文补录3101.lean#L768) · [第 10 条 · 任一情形](条文补录002.lean#L693) · [第 11 条 · 日数余量](条文补录002.lean#L710) · [第 12 条 · 条件义务](条文补录401.lean#L1744) · [第 14 条 · 日数余量](条文补录002.lean#L729) · [第 15 条 · 清单义务适用](条文补录2001.lean#L391) · [第 16 条 · 任一情形](条文补录002.lean#L747) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L1509) · [第 18 条 · 工作日数余量](条文补录002.lean#L767) · [第 19 条 · 任一情形](条文补录002.lean#L785) · [第 21 条 · 期限余量](数值规则.lean#L971) · [第 22 条 · 列举情形之一](条文补录302.lean#L213) · [第 23 条 · 任一情形](条文补录002.lean#L802) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L1286) · [第 25 条 · 日数余量](条文补录002.lean#L819) · [第 26 条 · 义务](行为规范003.lean#L486) · [第 27 条 · 制定编制主体](条文补录2201.lean#L1039) · [28](辽宁省法律援助条例.lean#L11) · [第 29 条 · 逐项权利核对](条文补录4301.lean#L284) · [第 30 条 · 分项义务](条文补录302.lean#L237) · [第 31 条 · 逐项权利核对](条文补录4301.lean#L300) · [第 32 条 · 分项义务](条文补录302.lean#L259) · [第 33 条 · 条件义务](条文补录401.lean#L1757) · [第 36 条 · 责令事项核对](条文补录2601.lean#L320) · [第 37 条 · 列举情形择一核对](条文补录4201.lean#L445) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L1131) · [第 40 条 · 分项释义同一对象核对](条文补录9201.lean#L146) |
+| [辽宁省法治宣传教育条例](原文/辽宁省法治宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172930c5de80d00) | 35 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L282) · [第 2 条 · 地域和事项](条文补录302.lean#L278) · [3](辽宁省法治宣传教育条例.lean#L11) · [第 4 条 · 鼓励事项](条文补录1501.lean#L698) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L41) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L731) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L428) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L747) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L636) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L763) · [第 11 条 · 分句条件义务](条文补录601.lean#L1522) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L1299) · [第 13 条 · 义务](行为规范001.lean#L457) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L468) · [第 15 条 · 义务](行为规范001.lean#L461) · [第 16 条 · 周期办理](条文补录1201.lean#L1157) · [第 17 条 · 义务](行为规范001.lean#L465) · [第 18 条 · 义务](行为规范001.lean#L469) · [第 21 条 · 义务](行为规范001.lean#L473) · [第 22 条 · 加强工作](条文补录1701.lean#L493) · [第 23 条 · 两项义务分句核对](条文补录4901.lean#L63) · [第 24 条 · 义务](行为规范001.lean#L477) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L302) · [第 26 条 · 纳入或列入事项](条文补录1601.lean#L1312) · [第 27 条 · 结合情形核对](条文补录2701.lean#L441) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L940) · [第 29 条 · 义务限定核对·行为方式](条文补录10001.lean#L117) · [第 30 条 · 鼓励事项](条文补录1501.lean#L712) · [第 31 条 · 明示途径核对](条文补录2701.lean#L454) · [第 32 条 · 纳入或列入事项](条文补录1601.lean#L1325) · [第 33 条 · 主体许可行为](条文补录901.lean#L1117) · [第 34 条 · 列举行为择一核对](条文补录4201.lean#L459) |
+| [辽宁省流动人口管理条例](原文/辽宁省流动人口管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285d80e41cb9) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L971) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L375) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L326) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L923) · [第 8 条 · 阶段义务](条文补录501.lean#L912) · [第 11 条 · 义务接收对象核对](条文补录2901.lean#L138) · [第 12 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 13 条 · 明示办理依据核对](条文补录6301.lean#L58) · [第 14 条 · 明示并列义务同案核对](条文补录8801.lean#L27) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L779) · [第 17 条 · 罚款上限](条文补录101.lean#L1145) · [第 18 条 · 罚款上限](条文补录101.lean#L1158) · [19](辽宁省流动人口管理条例.lean#L11) · [第 20 条 · 义务](行为规范001.lean#L484) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L666) |
+| [辽宁省测绘地理信息条例](原文/辽宁省测绘地理信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401759720a06a60a1) | 40 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L376) · [第 3 条 · 并列行为核对](条文补录2301.lean#L446) · [4](辽宁省测绘地理信息条例.lean#L11) · [第 5 条 · 鼓励职责核对](条文补录2801.lean#L637) · [第 6 条 · 加强工作](条文补录1701.lean#L506) · [第 7 条 · 义务](行为规范003.lean#L493) · [第 8 条 · 分项义务](条文补录302.lean#L294) · [第 9 条 · 义务](行为规范003.lean#L497) · [第 10 条 · 禁止](行为规范003.lean#L501) · [第 11 条 · 义务](行为规范003.lean#L505) · [13](辽宁省测绘地理信息条例.lean#L30) · [第 14 条 · 数量上限](条文补录101.lean#L1171) · [第 15 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 16 条 · 并列行为核对](条文补录2301.lean#L460) · [第 17 条 · 条件义务](条文补录401.lean#L1770) · [第 18 条 · 义务](行为规范003.lean#L509) · [第 19 条 · 义务](行为规范003.lean#L513) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1535) · [第 21 条 · 期限余量](数值规则.lean#L988) · [第 22 条 · 阶段义务](条文补录501.lean#L925) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L1170) · [第 24 条 · 两类引用要求核对](条文补录5201.lean#L567) · [第 25 条 · 义务](行为规范003.lean#L517) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L1052) · [第 27 条 · 并列义务](条文补录401.lean#L1783) · [第 28 条 · 条件义务](条文补录401.lean#L1796) · [第 29 条 · 义务](行为规范003.lean#L521) · [第 30 条 · 并列三项任务](条文补录1101.lean#L1079) · [第 31 条 · 义务](行为规范003.lean#L525) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L649) · [第 33 条 · 对字限定与同案行为核对](条文补录8101.lean#L356) · [第 34 条 · 义务](行为规范003.lean#L529) · [第 35 条 · 义务](行为规范003.lean#L533) · [第 36 条 · 义务](行为规范003.lean#L537) · [第 37 条 · 义务](行为规范003.lean#L541) · [第 38 条 · 责令事项核对](条文补录2601.lean#L334) · [第 39 条 · 列举情形择一核对](条文补录4201.lean#L473) |
+| [辽宁省海洋渔业船舶安全条例](原文/辽宁省海洋渔业船舶安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a094cc4510099d) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L986) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L389) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L650) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L662) · [第 5 条 · 并列四项任务](条文补录1101.lean#L1092) · [第 6 条 · 义务](行为规范003.lean#L548) · [第 7 条 · 义务](行为规范003.lean#L552) · [第 8 条 · 分项禁止](条文补录302.lean#L312) · [第 9 条 · 义务](行为规范003.lean#L556) · [第 10 条 · 并列行为核对](条文补录2301.lean#L474) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L682) · [第 12 条 · 清单义务适用](条文补录2001.lean#L405) · [第 13 条 · 分项义务](条文补录302.lean#L333) · [第 15 条 · 义务](行为规范003.lean#L560) · [第 16 条 · 两项禁止](条文补录601.lean#L1548) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L795) · [第 18 条 · 条件义务](条文补录401.lean#L1809) · [第 19 条 · 义务](行为规范003.lean#L564) · [20](辽宁省海洋渔业船舶安全条例.lean#L11) · [第 21 条 · 会同办理](条文补录1201.lean#L1183) · [第 22 条 · 并列两项任务](条文补录1101.lean#L1105) · [24](辽宁省海洋渔业船舶安全条例.lean#L36) · [第 25 条 · 罚款区间](条文补录002.lean#L834) · [第 26 条 · 罚款区间](条文补录002.lean#L847) · [第 27 条 · 罚款区间](条文补录002.lean#L860) · [第 29 条 · 罚款区间](条文补录002.lean#L873) · [第 30 条 · 罚款区间](条文补录002.lean#L887) · [第 31 条 · 罚款区间](数值规则.lean#L1003) · [第 32 条 · 任一情形](条文补录002.lean#L900) · [第 33 条 · 明示办理依据核对](条文补录6301.lean#L74) · [第 34 条 · 参照执行与事项核对](条文补录8501.lean#L403) |
+| [辽宁省消费者权益保护条例](原文/辽宁省消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a44101811403ef750ecf) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1001) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L390) · [第 3 条 · 原则适用核对](条文补录3801.lean#L404) · [4](辽宁省消费者权益保护条例.lean#L11) · [第 5 条 · 并列行动分别核对](条文补录6001.lean#L415) · [第 6 条 · 主体权利行使](条文补录901.lean#L1130) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L811) · [第 8 条 · 分句条件义务](条文补录601.lean#L1561) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L582) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L430) · [第 12 条 · 立即办理](条文补录1201.lean#L1196) · [第 13 条 · 明示记载内容核对](条文补录3001.lean#L220) · [第 14 条 · 阶段义务](条文补录501.lean#L938) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L1338) · [第 16 条 · 禁止行为与对象同案核对](条文补录7601.lean#L956) · [第 18 条 · 日数余量](条文补录002.lean#L923) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L1351) · [第 20 条 · 多项原则分项复核](条文补录5901.lean#L341) · [第 21 条 · 禁止行为](条文补录002.lean#L938) · [第 22 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L117) · [第 23 条 · 任一情形](条文补录002.lean#L962) · [第 25 条 · 提前量](条文补录101.lean#L1188) · [第 27 条 · 义务](行为规范003.lean#L571) · [第 28 条 · 两项禁止](条文补录601.lean#L1574) · [第 29 条 · 任一情形](条文补录002.lean#L981) · [第 30 条 · 阶段禁止](条文补录501.lean#L951) · [第 31 条 · 条件义务](条文补录401.lean#L1822) · [第 32 条 · 另有规定转致核对](条文补录3301.lean#L152) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L827) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L321) · [第 35 条 · 义务](行为规范003.lean#L575) · [第 36 条 · 义务](行为规范003.lean#L579) · [第 37 条 · 义务](行为规范003.lean#L583) · [第 38 条 · 逐项可选行为核对](条文补录7901.lean#L139) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L584) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L533) · [第 42 条 · 条件许可行为](条文补录901.lean#L1143) · [第 43 条 · 许可条件与依据](条文补录2101.lean#L597) · [第 44 条 · 期限余量](数值规则.lean#L1016) · [第 45 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 46 条 · 工作日数余量](条文补录002.lean#L999) · [第 47 条 · 工作日数余量](条文补录002.lean#L1013) · [第 48 条 · 日数余量](条文补录002.lean#L1026) · [第 49 条 · 同案两步履行核对](条文补录6001.lean#L445) · [第 50 条 · 法律法规转致](条文补录1001.lean#L1144) · [第 51 条 · 可选行为及其限定核对](条文补录7601.lean#L972) · [第 52 条 · 法律法规转致](条文补录1001.lean#L1157) · [53](辽宁省消费者权益保护条例.lean#L27) · [第 55 条 · 应为事项正反记录核对](条文补录9701.lean#L1072) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L1170) · [第 57 条 · 列举行为行政处分核对](条文补录3401.lean#L180) · [第 58 条 · 参照执行与事项核对](条文补录8501.lean#L417) |
+| [辽宁省消防条例](原文/辽宁省消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401825da9490e2d96) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1016) · [第 2 条 · 地域和事项](条文补录302.lean#L355) · [第 4 条 · 各级职责](条文补录701.lean#L469) · [第 6 条 · 义务](行为规范003.lean#L590) · [第 8 条 · 逐项履行核对](条文补录4301.lean#L316) · [9](辽宁省消防条例.lean#L11) · [第 10 条 · 清单义务适用](条文补录2001.lean#L419) · [11](辽宁省消防条例.lean#L33) · [第 12 条 · 村居委员会职责](条文补录701.lean#L482) · [第 15 条 · 义务](行为规范003.lean#L594) · [第 17 条 · 分句条件义务](条文补录601.lean#L1587) · [第 20 条 · 义务](行为规范003.lean#L598) · [第 21 条 · 条件义务](条文补录402.lean#L15) · [第 22 条 · 分句条件义务](条文补录601.lean#L1600) · [第 23 条 · 条件义务](条文补录402.lean#L28) · [第 24 条 · 禁止行为](条文补录002.lean#L1040) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1014) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L1027) · [第 28 条 · 鼓励事项](条文补录1501.lean#L726) · [第 30 条 · 条件义务](条文补录402.lean#L41) · [第 34 条 · 鼓励事项](条文补录1501.lean#L740) · [第 35 条 · 义务](行为规范003.lean#L602) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L1040) · [第 37 条 · 义务](行为规范003.lean#L606) · [第 39 条 · 加强工作](条文补录1701.lean#L519) · [第 41 条 · 依指定依据办理](条文补录1201.lean#L1209) · [第 42 条 · 办理管理主体](条文补录2201.lean#L1052) · [第 43 条 · 周期办理](条文补录1201.lean#L1222) · [第 45 条 · 立即办理](条文补录1201.lean#L1235) · [第 46 条 · 许可条件与完整事项](条文补录2101.lean#L610) · [第 48 条 · 同案履行及禁止核对](条文补录6001.lean#L460) · [第 49 条 · 条件义务](条文补录402.lean#L54) · [第 50 条 · 另有规定转致核对](条文补录3301.lean#L166) · [第 52 条 · 期限余量](数值规则.lean#L1029) · [第 53 条 · 会同办理](条文补录1201.lean#L1248) · [第 54 条 · 工作日数余量](条文补录002.lean#L1057) · [第 55 条 · 义务](行为规范003.lean#L610) · [第 56 条 · 义务](行为规范003.lean#L614) · [第 58 条 · 依指定依据办理](条文补录1201.lean#L1261) · [第 59 条 · 加强工作](条文补录1701.lean#L532) · [第 60 条 · 鼓励事项](条文补录1501.lean#L754) · [第 61 条 · 任一情形](条文补录002.lean#L1073) · [第 62 条 · 任一情形](条文补录002.lean#L1088) · [第 63 条 · 任一情形](条文补录002.lean#L1103) · [第 64 条 · 罚款区间](条文补录002.lean#L1118) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L1183) · [第 66 条 · 列举行为处分核对](条文补录3401.lean#L194) · [第 67 条 · 施行日](条文补录002.lean#L1131) |
+| [辽宁省涉案物品估价管理条例](原文/辽宁省涉案物品估价管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128690f0f27b4) | 24 | [第 3 条 · 地域和事项](条文补录302.lean#L371) · [第 6 条 · 义务](行为规范003.lean#L621) · [第 7 条 · 条件与规范方向核对](条文补录7001.lean#L206) · [第 8 条 · 另有规定援引核对](条文补录8001.lean#L206) · [第 9 条 · 并列行为核对](条文补录2301.lean#L488) · [10](辽宁省涉案物品估价管理条例.lean#L11) · [第 11 条 · 期限余量](数值规则.lean#L1042) · [第 12 条 · 日数余量](条文补录002.lean#L1144) · [13](辽宁省涉案物品估价管理条例.lean#L31) · [第 18 条 · 司法机关追究分支](条文补录1001.lean#L1196) · [第 20 条 · 司法机关追究分支](条文补录1001.lean#L1209) |
+| [辽宁省清真食品生产经营管理条例](原文/辽宁省清真食品生产经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807ee7e49d2) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L300) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L161) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L418) · [第 4 条 · 职责分工事项](条文补录801.lean#L776) · [第 5 条 · 层级履行核对](条文补录4701.lean#L163) · [第 6 条 · 全部条件](条文补录002.lean#L1157) · [第 7 条 · 条件禁止](条文补录402.lean#L67) · [第 8 条 · 期限余量](数值规则.lean#L1057) · [第 9 条 · 条件义务](条文补录402.lean#L80) · [第 10 条 · 普遍禁止](条文补录701.lean#L495) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L714) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1053) · [第 13 条 · 并列行为核对](条文补录2301.lean#L502) · [第 14 条 · 组织实施主体](条文补录2201.lean#L1065) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L843) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1066) · [第 17 条 · 禁止行为与对象同案核对](条文补录7601.lean#L988) · [第 18 条 · 条件义务](条文补录402.lean#L93) · [19](辽宁省清真食品生产经营管理条例.lean#L11) · [第 20 条 · 罚款区间](条文补录002.lean#L1173) · [第 21 条 · 罚款区间](条文补录002.lean#L1194) · [第 22 条 · 任一情形](条文补录002.lean#L1207) · [第 23 条 · 罚款区间](条文补录002.lean#L1229) · [24](辽宁省清真食品生产经营管理条例.lean#L32) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L1222) · [第 26 条 · 责令事项核对](条文补录2601.lean#L348) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L530) |
+| [辽宁省渔业船舶监督检验条例](原文/辽宁省渔业船舶监督检验条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859368a1898) | 23 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L1031) · [第 4 条 · 原则适用核对](条文补录3801.lean#L432) · [5](辽宁省渔业船舶监督检验条例.lean#L11) · [第 7 条 · 日数余量](条文补录002.lean#L1242) · [第 8 条 · 日数余量](条文补录002.lean#L1259) · [第 9 条 · 期限余量](数值规则.lean#L1070) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L698) · [第 11 条 · 并列行为核对](条文补录2301.lean#L516) · [15](辽宁省渔业船舶监督检验条例.lean#L40) · [第 16 条 · 义务](行为规范003.lean#L628) · [第 17 条 · 义务与禁止](条文补录601.lean#L1613) · [第 18 条 · 条件许可行为](条文补录901.lean#L1156) · [第 19 条 · 任一情形](条文补录002.lean#L1274) · [第 21 条 · 义务](行为规范003.lean#L632) |
+| [辽宁省渔港管理条例](原文/辽宁省渔港管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285da7551ce1) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1046) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L446) · [3](辽宁省渔港管理条例.lean#L11) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L859) · [第 5 条 · 直接负责事项](条文补录801.lean#L791) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L937) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L714) · [第 8 条 · 条件义务](条文补录402.lean#L106) · [第 10 条 · 事项发生阶段核对](条文补录7001.lean#L221) · [第 11 条 · 行动与明示依据核对](条文补录2501.lean#L546) · [12](辽宁省渔港管理条例.lean#L26) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L1079) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1092) · [第 16 条 · 事前履责分支核对](条文补录3701.lean#L544) · [第 18 条 · 阶段禁止](条文补录501.lean#L964) · [第 19 条 · 办理管理主体](条文补录2201.lean#L1078) · [第 20 条 · 任一情形](条文补录002.lean#L1290) · [第 21 条 · 任一情形](条文补录002.lean#L1308) · [第 22 条 · 司法机关追究分支](条文补录1001.lean#L1235) · [第 23 条 · 司法机关追究分支](条文补录1001.lean#L1248) · [第 26 条 · 可选参照与事项核对](条文补录8501.lean#L431) |
+| [辽宁省渔船管理条例](原文/辽宁省渔船管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a8fd823700921) | 54 | [第 4 条 · 义务](行为规范001.lean#L491) · [5](辽宁省渔船管理条例.lean#L11) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L1092) · [19](辽宁省渔船管理条例.lean#L34) · [第 38 条 · 禁止](行为规范001.lean#L495) · [第 43 条 · 履行方式限定核对](条文补录6201.lean#L186) · [第 51 条 · 司法机关追究分支](条文补录1001.lean#L1261) |
+| [辽宁省湿地保护条例](原文/辽宁省湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b34c8d8f3022e) | 42 | [第 2 条 · 数量上限](条文补录101.lean#L1200) · [第 3 条 · 并列原则核对](条文补录1401.lean#L598) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L508) · [第 5 条 · 直接负责事项](条文补录801.lean#L806) · [第 6 条 · 义务](行为规范003.lean#L639) · [第 7 条 · 并列依据核对](条文补录2301.lean#L530) · [第 8 条 · 周期办理](条文补录1201.lean#L1274) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L559) · [第 10 条 · 登记备案要求](条文补录2401.lean#L245) · [第 11 条 · 义务](行为规范003.lean#L643) · [第 12 条 · 义务](行为规范003.lean#L647) · [第 13 条 · 义务](行为规范003.lean#L651) · [第 14 条 · 分句条件义务](条文补录601.lean#L1626) · [第 15 条 · 数量上限](条文补录101.lean#L1213) · [第 16 条 · 义务](行为规范003.lean#L655) · [第 17 条 · 义务限定核对·依据或标准](条文补录10001.lean#L138) · [第 18 条 · 禁止行为](条文补录002.lean#L1329) · [第 20 条 · 普遍禁止](条文补录701.lean#L521) · [第 21 条 · 义务](行为规范003.lean#L659) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L1112) · [第 23 条 · 义务](行为规范003.lean#L663) · [24](辽宁省湿地保护条例.lean#L11) · [第 26 条 · 义务](行为规范003.lean#L667) · [第 27 条 · 主体许可行为](条文补录901.lean#L1169) · [第 28 条 · 标准规范核对](条文补录1401.lean#L611) · [第 29 条 · 办理程度核对](条文补录2501.lean#L572) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L1105) · [31](辽宁省湿地保护条例.lean#L34) · [第 32 条 · 义务限定核对·依据或标准](条文补录10001.lean#L159) · [第 33 条 · 阶段义务](条文补录501.lean#L977) · [第 34 条 · 义务](行为规范003.lean#L671) · [第 35 条 · 并列三项任务](条文补录1101.lean#L1118) · [第 36 条 · 加强工作](条文补录1701.lean#L545) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L1364) · [第 39 条 · 罚款区间](数值规则.lean#L1083) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L1274) · [第 41 条 · 法律法规转致](条文补录1001.lean#L1287) · [第 42 条 · 施行日](条文补录002.lean#L1347) |
+| [辽宁省煤矿安全生产监督管理条例](原文/辽宁省煤矿安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a5d0018113f41abe0dc7) | 40 | [第 2 条 · 地域和事项](条文补录302.lean#L387) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L663) · [第 5 条 · 职责分工事项](条文补录801.lean#L821) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L191) · [第 7 条 · 义务](行为规范003.lean#L678) · [第 9 条 · 数量下限](条文补录101.lean#L1225) · [第 10 条 · 义务](行为规范003.lean#L682) · [第 11 条 · 分项义务](条文补录302.lean#L403) · [第 13 条 · 条件义务](条文补录402.lean#L119) · [第 14 条 · 义务](行为规范003.lean#L686) · [第 15 条 · 义务](行为规范003.lean#L690) · [第 16 条 · 义务](行为规范003.lean#L694) · [第 17 条 · 义务](行为规范003.lean#L698) · [第 18 条 · 并列两项任务](条文补录1101.lean#L1131) · [第 19 条 · 阶段义务](条文补录501.lean#L990) · [第 20 条 · 义务](行为规范003.lean#L702) · [第 21 条 · 义务](行为规范003.lean#L706) · [第 23 条 · 义务](行为规范003.lean#L710) · [第 24 条 · 义务](行为规范003.lean#L714) · [25](辽宁省煤矿安全生产监督管理条例.lean#L11) · [26](辽宁省煤矿安全生产监督管理条例.lean#L33) · [第 27 条 · 义务](行为规范003.lean#L718) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L1287) · [第 29 条 · 义务](行为规范003.lean#L722) · [第 31 条 · 罚款区间](数值规则.lean#L1096) · [第 32 条 · 罚款区间](条文补录002.lean#L1360) · [第 33 条 · 罚款区间](条文补录002.lean#L1376) · [第 34 条 · 任一情形](条文补录002.lean#L1390) · [第 35 条 · 责令事项核对](条文补录2601.lean#L362) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L1300) · [第 38 条 · 列举行为行政处分核对](条文补录3401.lean#L208) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L1118) |
+| [辽宁省爱国卫生管理条例](原文/辽宁省爱国卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288bce5c4269) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1061) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L176) · [第 5 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L102) · [第 6 条 · 义务](行为规范003.lean#L729) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L732) · [第 9 条 · 义务](行为规范003.lean#L733) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L676) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L206) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L1004) · [第 14 条 · 乡镇和街道职责](条文补录701.lean#L534) · [第 18 条 · 单项禁止记录核对](条文补录10101.lean#L192) · [第 19 条 · 制度运行与推行核对](条文补录7201.lean#L221) · [第 20 条 · 义务与禁止](条文补录601.lean#L1639) · [21](辽宁省爱国卫生管理条例.lean#L11) · [第 22 条 · 罚款区间](数值规则.lean#L1109) · [第 23 条 · 罚款区间](条文补录002.lean#L1405) · [24](辽宁省爱国卫生管理条例.lean#L31) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L236) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L1313) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L1326) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L467) |
+| [辽宁省牛河梁遗址保护条例](原文/辽宁省牛河梁遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b341cc2086fa9) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1076) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 3 条 · 直接负责事项](条文补录801.lean#L836) · [4](辽宁省牛河梁遗址保护条例.lean#L11) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1377) · [第 6 条 · 义务](行为规范003.lean#L740) · [第 7 条 · 依法履行事项核对](条文补录5501.lean#L124) · [8](辽宁省牛河梁遗址保护条例.lean#L39) · [第 9 条 · 阶段义务](条文补录501.lean#L1003) · [第 10 条 · 义务](行为规范003.lean#L744) · [第 11 条 · 义务](行为规范003.lean#L748) · [第 12 条 · 义务履行逐份记录核对](条文补录9101.lean#L750) · [第 13 条 · 登记备案要求](条文补录2401.lean#L258) · [第 14 条 · 义务](行为规范003.lean#L752) · [第 15 条 · 支持职责核对](条文补录2801.lean#L689) · [第 16 条 · 鼓励事项](条文补录1501.lean#L768) · [第 17 条 · 义务](行为规范003.lean#L756) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L1339) · [第 19 条 · 罚款上限](条文补录101.lean#L1237) · [第 20 条 · 法律法规转致](条文补录1001.lean#L1352) · [第 21 条 · 施行日](条文补录002.lean#L1422) |
+| [辽宁省物业管理条例](原文/辽宁省物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197969848642f65) | 88 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1091) · [第 2 条 · 地域和事项](条文补录302.lean#L428) · [第 3 条 · 原则适用核对](条文补录3801.lean#L460) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1390) · [第 5 条 · 职责分工事项](条文补录801.lean#L851) · [第 6 条 · 村居委员会职责](条文补录701.lean#L547) · [第 7 条 · 义务](行为规范003.lean#L763) · [第 8 条 · 条件义务](条文补录402.lean#L132) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L1652) · [第 10 条 · 数量下限](条文补录101.lean#L1248) · [第 11 条 · 义务](行为规范003.lean#L767) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L505) · [第 14 条 · 阶段义务](条文补录501.lean#L1016) · [第 15 条 · 条件义务](条文补录402.lean#L145) · [第 18 条 · 列举条件择一核对](条文补录4201.lean#L487) · [第 19 条 · 日数余量](条文补录002.lean#L1435) · [第 20 条 · 办理管理主体](条文补录2201.lean#L1091) · [第 21 条 · 日数余量](条文补录002.lean#L1449) · [第 22 条 · 清单义务适用](条文补录2001.lean#L433) · [第 23 条 · 日数余量](条文补录002.lean#L1464) · [第 24 条 · 按项核对审议与决定事项](条文补录9301.lean#L522) · [第 25 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 26 条 · 列举情形之一](条文补录302.lean#L444) · [第 27 条 · 分句条件义务](条文补录601.lean#L1665) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L768) · [第 29 条 · 可选组织及规划](条文补录3101.lean#L782) · [30](辽宁省物业管理条例.lean#L11) · [第 31 条 · 日数余量](条文补录002.lean#L1485) · [第 32 条 · 日数余量](条文补录002.lean#L1506) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L623) · [第 34 条 · 分项义务](条文补录302.lean#L464) · [第 35 条 · 期限余量](数值规则.lean#L1125) · [第 36 条 · 条件义务](条文补录402.lean#L158) · [第 37 条 · 分项禁止](条文补录302.lean#L488) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L636) · [第 40 条 · 日数余量](条文补录002.lean#L1526) · [第 41 条 · 义务](行为规范003.lean#L771) · [第 42 条 · 会同分工核对](条文补录4401.lean#L76) · [第 43 条 · 阶段义务](条文补录501.lean#L1029) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L1678) · [第 45 条 · 分句条件义务](条文补录601.lean#L1691) · [第 46 条 · 日数余量](条文补录002.lean#L1541) · [第 47 条 · 义务](行为规范003.lean#L775) · [第 48 条 · 列举前两项归类核对](条文补录6101.lean#L368) · [第 50 条 · 阶段义务](条文补录501.lean#L1042) · [第 51 条 · 数量下限](条文补录101.lean#L1259) · [第 52 条 · 数量下限](条文补录101.lean#L1272) · [第 53 条 · 按项核对办理要求](条文补录9301.lean#L539) · [第 54 条 · 阶段禁止](条文补录501.lean#L1055) · [55](辽宁省物业管理条例.lean#L28) · [第 56 条 · 同一记录办理事项核对](条文补录6701.lean#L875) · [第 57 条 · 数量上限](条文补录101.lean#L1284) · [第 58 条 · 义务](行为规范003.lean#L779) · [第 60 条 · 日数余量](条文补录002.lean#L1562) · [第 61 条 · 义务](行为规范003.lean#L783) · [第 62 条 · 数量下限](条文补录101.lean#L1297) · [第 63 条 · 义务](行为规范003.lean#L787) · [第 65 条 · 条件义务](条文补录402.lean#L171) · [第 66 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1020) · [第 67 条 · 并列行为核对](条文补录2301.lean#L544) · [第 68 条 · 禁止](行为规范003.lean#L791) · [第 69 条 · 数量上限](条文补录101.lean#L1311) · [第 70 条 · 条件下的两项义务](条文补录601.lean#L1704) · [第 71 条 · 分项禁止](条文补录302.lean#L510) · [第 72 条 · 条件与行为同案核对](条文补录8201.lean#L56) · [第 74 条 · 义务](行为规范003.lean#L795) · [第 75 条 · 条件义务](条文补录402.lean#L184) · [第 76 条 · 义务事项明示除外核对](条文补录8601.lean#L65) · [第 77 条 · 分句条件义务](条文补录601.lean#L1717) · [第 79 条 · 数量下限](条文补录101.lean#L1323) · [第 80 条 · 并列义务](条文补录402.lean#L197) · [第 81 条 · 义务履行逐份记录核对](条文补录9101.lean#L786) · [第 82 条 · 刑事责任分支](条文补录1001.lean#L1365) · [第 84 条 · 罚款区间](条文补录002.lean#L1576) · [第 85 条 · 罚款区间](条文补录002.lean#L1593) · [第 86 条 · 任一情形](条文补录002.lean#L1610) |
+| [辽宁省生活饮用水卫生监督管理条例](原文/辽宁省生活饮用水卫生监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016ae988540813cc) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1106) · [第 2 条 · 地域和事项](条文补录302.lean#L540) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1403) · [第 4 条 · 职责分工事项](条文补录801.lean#L866) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L560) · [第 6 条 · 组织开展活动](条文补录1701.lean#L558) · [第 7 条 · 对字限定与同案行为核对](条文补录8101.lean#L371) · [第 8 条 · 明示承办与办理环节](条文补录6501.lean#L730) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L1036) · [第 11 条 · 义务](行为规范003.lean#L802) · [第 12 条 · 数量下限](条文补录101.lean#L1342) · [第 14 条 · 并列义务](条文补录402.lean#L210) · [第 15 条 · 数量下限](条文补录101.lean#L1358) · [第 16 条 · 并列义务](条文补录402.lean#L223) · [第 18 条 · 两项禁止](条文补录601.lean#L1730) · [19](辽宁省生活饮用水卫生监督管理条例.lean#L11) · [第 20 条 · 规定要求核对](条文补录1401.lean#L624) · [第 21 条 · 两项禁止](条文补录601.lean#L1743) · [第 22 条 · 义务](行为规范003.lean#L806) · [第 23 条 · 结合特定情况办理](条文补录1801.lean#L675) · [第 24 条 · 依规办理核对](条文补录3801.lean#L474) · [第 25 条 · 义务](行为规范003.lean#L810) · [26](辽宁省生活饮用水卫生监督管理条例.lean#L35) · [第 27 条 · 义务](行为规范003.lean#L814) · [第 28 条 · 明列依据与办理记录核对](条文补录7401.lean#L551) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L558) · [第 30 条 · 义务](行为规范003.lean#L818) · [第 32 条 · 并列义务](条文补录402.lean#L236) · [第 33 条 · 罚款区间](条文补录002.lean#L1629) · [第 34 条 · 罚款区间](条文补录002.lean#L1654) · [第 35 条 · 罚款区间](数值规则.lean#L1142) · [第 36 条 · 报批后单项程序核对](条文补录4501.lean#L64) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L501) · [第 39 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 41 条 · 施行日](条文补录002.lean#L1678) |
+| [辽宁省电信管理条例](原文/辽宁省电信管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193ec70dc4c24aa) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1121) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L488) · [3](辽宁省电信管理条例.lean#L11) · [第 4 条 · 义务](行为规范003.lean#L825) · [第 5 条 · 条件禁止](条文补录402.lean#L249) · [第 6 条 · 全部条件](条文补录002.lean#L1691) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L1416) · [第 8 条 · 普遍禁止](条文补录701.lean#L573) · [第 9 条 · 禁止](行为规范003.lean#L829) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L1052) · [第 11 条 · 禁止](行为规范003.lean#L833) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L480) · [第 13 条 · 日数余量](条文补录002.lean#L1711) · [第 14 条 · 主体许可行为](条文补录901.lean#L1182) · [第 15 条 · 并列行动分别核对](条文补录6001.lean#L475) · [第 16 条 · 提前量](条文补录101.lean#L1371) · [第 17 条 · 禁止行为](条文补录002.lean#L1727) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L891) · [第 20 条 · 义务](行为规范003.lean#L837) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L1429) · [第 22 条 · 义务](行为规范003.lean#L841) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L688) · [第 24 条 · 事前履责分支核对](条文补录3701.lean#L572) · [第 25 条 · 依规办理核对](条文补录3801.lean#L502) · [第 26 条 · 直接负责事项](条文补录801.lean#L881) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L1300) · [第 28 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L212) · [第 29 条 · 禁止](行为规范003.lean#L845) · [第 31 条 · 并列义务](条文补录402.lean#L262) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L1131) · [第 33 条 · 义务](行为规范003.lean#L849) · [34](辽宁省电信管理条例.lean#L35) · [第 35 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 36 条 · 禁止行为](条文补录002.lean#L1746) · [第 38 条 · 向字限定与同案行为核对](条文补录8101.lean#L386) · [第 42 条 · 罚款区间](数值规则.lean#L1158) · [第 43 条 · 罚款区间](条文补录002.lean#L1770) · [第 45 条 · 同版引条前件](条文补录10201.lean#L48) · [第 46 条 · 限期指令核对](条文补录2601.lean#L376) · [第 47 条 · 同版引款前件](条文补录10201.lean#L66) · [第 48 条 · 限期指令核对](条文补录2601.lean#L390) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1378) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L1391) |
+| [辽宁省电力设施保护条例](原文/辽宁省电力设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff9a92f651e) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1136) · [第 2 条 · 地域和事项](条文补录302.lean#L556) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L356) · [4](辽宁省电力设施保护条例.lean#L11) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1144) · [第 6 条 · 普遍禁止](条文补录701.lean#L586) · [第 7 条 · 阶段义务](条文补录501.lean#L1068) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L585) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L701) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L1756) · [第 19 条 · 条件权利行使](条文补录901.lean#L1195) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L907) · [第 24 条 · 分项禁止](条文补录302.lean#L573) · [第 25 条 · 日数余量](条文补录002.lean#L1784) · [第 26 条 · 分项义务](条文补录302.lean#L593) · [第 27 条 · 禁止](行为规范003.lean#L856) · [第 28 条 · 禁止](行为规范003.lean#L860) · [第 29 条 · 条件许可行为](条文补录901.lean#L1208) · [第 30 条 · 期限余量](数值规则.lean#L1171) · [第 31 条 · 任一情形](条文补录002.lean#L1802) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L1144) · [第 33 条 · 限期指令核对](条文补录2601.lean#L404) · [第 36 条 · 列举行为择一核对](条文补录4201.lean#L515) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L529) · [第 38 条 · 法律法规转致](条文补录1001.lean#L1404) · [第 39 条 · 列举行为行政处分核对](条文补录3401.lean#L222) · [第 40 条 · 明列依据与办理记录核对](条文补录7401.lean#L566) |
+| [辽宁省电梯安全管理条例](原文/辽宁省电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d68dc13d027d) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1151) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L445) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L371) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L599) · [5](辽宁省电梯安全管理条例.lean#L11) · [第 6 条 · 并列行为核对](条文补录2301.lean#L558) · [第 7 条 · 义务](行为规范003.lean#L867) · [第 8 条 · 义务](行为规范003.lean#L871) · [第 9 条 · 义务](行为规范003.lean#L875) · [第 11 条 · 义务](行为规范003.lean#L879) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L923) · [第 13 条 · 分项义务](条文补录302.lean#L611) · [第 14 条 · 鼓励事项](条文补录1501.lean#L782) · [第 16 条 · 数量下限](条文补录101.lean#L1383) · [第 18 条 · 义务](行为规范003.lean#L883) · [第 20 条 · 清单义务适用](条文补录2001.lean#L447) · [第 21 条 · 禁止行为](条文补录002.lean#L1820) · [第 22 条 · 任一情形](条文补录002.lean#L1838) · [第 24 条 · 日数余量](条文补录002.lean#L1855) · [第 25 条 · 列举情形之一](条文补录302.lean#L633) · [第 26 条 · 并列三项任务](条文补录1101.lean#L1157) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L714) · [第 28 条 · 义务](行为规范003.lean#L887) · [第 29 条 · 义务](行为规范003.lean#L891) · [第 30 条 · 义务](行为规范003.lean#L895) · [第 31 条 · 并列方式核对](条文补录2301.lean#L572) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L1157) · [33](辽宁省电梯安全管理条例.lean#L32) · [第 34 条 · 及时办理](条文补录1201.lean#L1313) · [第 35 条 · 工作日数余量](条文补录002.lean#L1868) · [第 36 条 · 督促职责核对](条文补录2801.lean#L702) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L1442) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L1455) · [第 39 条 · 义务](行为规范003.lean#L899) · [第 40 条 · 义务](行为规范003.lean#L903) · [第 41 条 · 期限余量](数值规则.lean#L1185) · [第 42 条 · 履职行为处分核对](条文补录3401.lean#L236) · [第 43 条 · 罚款区间](条文补录002.lean#L1882) · [第 44 条 · 罚款区间](条文补录002.lean#L1895) · [第 45 条 · 罚款区间](条文补录002.lean#L1910) · [第 46 条 · 罚款区间](条文补录002.lean#L1927) · [第 47 条 · 罚款区间](条文补录002.lean#L1940) · [第 48 条 · 施行日](条文补录002.lean#L1956) |
+| [辽宁省畜禽产品质量安全管理条例](原文/辽宁省畜禽产品质量安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e2a97d219d) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1166) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L459) · [第 5 条 · 职责分工事项](条文补录801.lean#L896) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1170) · [第 7 条 · 义务](行为规范003.lean#L910) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L727) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L1326) · [第 11 条 · 数量下限](条文补录101.lean#L1395) · [第 12 条 · 分句条件义务](条文补录601.lean#L1769) · [第 14 条 · 禁止行为](条文补录002.lean#L1969) · [第 15 条 · 阶段义务](条文补录501.lean#L1081) · [第 16 条 · 义务](行为规范003.lean#L914) · [第 17 条 · 条件义务](条文补录402.lean#L275) · [第 19 条 · 条件禁止](条文补录402.lean#L288) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1170) · [第 21 条 · 数量下限](条文补录101.lean#L1407) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L1468) · [第 23 条 · 义务](行为规范003.lean#L918) · [第 24 条 · 数量下限](条文补录101.lean#L1419) · [第 26 条 · 逐项权限核对](条文补录4301.lean#L332) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L740) · [第 30 条 · 分句条件义务](条文补录601.lean#L1782) · [第 31 条 · 义务](行为规范003.lean#L922) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L1481) · [33](辽宁省畜禽产品质量安全管理条例.lean#L11) · [第 35 条 · 责令事项核对](条文补录2601.lean#L418) · [第 39 条 · 依法办理主体核对](条文补录5501.lean#L138) · [第 40 条 · 依法办理主体核对](条文补录5501.lean#L152) · [第 41 条 · 责令事项核对](条文补录2601.lean#L432) · [42](辽宁省畜禽产品质量安全管理条例.lean#L34) · [第 43 条 · 任一情形](条文补录002.lean#L1987) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L1417) |
+| [辽宁省畜禽屠宰管理条例](原文/辽宁省畜禽屠宰管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817217c6df01723aeed88112d6) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1181) · [第 2 条 · 地域和事项](条文补录302.lean#L655) · [4](辽宁省畜禽屠宰管理条例.lean#L11) · [第 5 条 · 两项措施逐项核对](条文补录10401.lean#L487) · [第 7 条 · 义务](行为规范003.lean#L929) · [第 8 条 · 义务](行为规范003.lean#L933) · [第 9 条 · 义务](行为规范003.lean#L937) · [第 10 条 · 全部条件](条文补录002.lean#L2006) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L1132) · [第 13 条 · 并列义务](条文补录402.lean#L301) · [第 14 条 · 普遍禁止](条文补录701.lean#L612) · [第 17 条 · 数量下限](条文补录101.lean#L1430) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L493) · [第 19 条 · 数量下限](条文补录101.lean#L1441) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L586) · [第 21 条 · 普遍禁止](条文补录701.lean#L625) · [第 22 条 · 数量下限](条文补录101.lean#L1456) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1183) · [第 25 条 · 分项义务](条文补录302.lean#L672) · [第 26 条 · 两项禁止](条文补录601.lean#L1795) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L1494) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L1507) · [第 30 条 · 清单许可适用](条文补录2001.lean#L461) · [31](辽宁省畜禽屠宰管理条例.lean#L45) · [第 33 条 · 罚款区间](条文补录002.lean#L2027) · [第 34 条 · 罚款区间](条文补录002.lean#L2041) · [第 35 条 · 罚款区间](条文补录002.lean#L2054) · [第 36 条 · 罚款区间](条文补录002.lean#L2067) · [第 37 条 · 罚款区间](条文补录002.lean#L2081) · [第 38 条 · 罚款区间](条文补录002.lean#L2097) · [第 39 条 · 罚款区间](数值规则.lean#L1198) · [第 40 条 · 罚款区间](条文补录002.lean#L2110) · [第 41 条 · 罚款区间](条文补录002.lean#L2123) · [第 42 条 · 列举行为行政处分核对](条文补录3401.lean#L250) |
+| [辽宁省矛盾纠纷多元预防化解条例](原文/辽宁省矛盾纠纷多元预防化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401756d2a5e24399c) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1196) · [第 2 条 · 条件履责分支核对](条文补录3701.lean#L600) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L339) · [第 4 条 · 分项义务](条文补录302.lean#L693) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1520) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L598) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L1152) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L753) · [第 11 条 · 及时办理](条文补录1201.lean#L1339) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L1533) · [第 14 条 · 义务](行为规范003.lean#L944) · [第 15 条 · 多项原则分项复核](条文补录5901.lean#L386) · [第 16 条 · 加强工作](条文补录1701.lean#L571) · [第 17 条 · 周期办理](条文补录1201.lean#L1352) · [第 18 条 · 义务](行为规范003.lean#L948) · [第 19 条 · 义务](行为规范003.lean#L952) · [第 20 条 · 义务](行为规范003.lean#L956) · [第 21 条 · 义务](行为规范003.lean#L960) · [第 22 条 · 结合情形核对](条文补录2701.lean#L506) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L951) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L939) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1546) · [第 27 条 · 当时履责分支核对](条文补录3701.lean#L614) · [第 29 条 · 分句条件义务](条文补录601.lean#L1808) · [第 30 条 · 并列行为核对](条文补录2301.lean#L586) · [第 31 条 · 通知告知要求](条文补录2401.lean#L271) · [第 32 条 · 另有规定援引核对](条文补录8001.lean#L221) · [第 33 条 · 义务](行为规范003.lean#L964) · [第 34 条 · 逐项权限核对](条文补录4301.lean#L348) · [第 35 条 · 义务](行为规范003.lean#L968) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L965) · [第 37 条 · 义务](行为规范003.lean#L972) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L1559) · [第 39 条 · 行动合法性核对](条文补录2501.lean#L611) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L649) · [第 41 条 · 许可条件与完整事项](条文补录2101.lean#L662) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L955) · [第 43 条 · 按项核对政策支持](条文补录9301.lean#L556) · [45](辽宁省矛盾纠纷多元预防化解条例.lean#L11) · [第 46 条 · 可选委托、授权及邀请](条文补录3101.lean#L796) · [第 47 条 · 可选程序对象核对](条文补录2901.lean#L152) · [48](辽宁省矛盾纠纷多元预防化解条例.lean#L29) · [第 49 条 · 义务](行为规范003.lean#L976) · [第 50 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 51 条 · 明示途径核对](条文补录2701.lean#L519) · [第 52 条 · 列举情形择一核对](条文补录4201.lean#L543) · [第 53 条 · 应为事项正反记录核对](条文补录9701.lean#L1172) · [第 54 条 · 列举行为择一核对](条文补录4201.lean#L557) · [第 55 条 · 另有规定例外核对](条文补录8001.lean#L236) · [第 56 条 · 已有规定转致核对](条文补录3301.lean#L180) · [第 57 条 · 施行日](条文补录002.lean#L2140) |
+| [辽宁省知识产权保护条例](原文/辽宁省知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c8b2017c58f7702741ac) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1211) · [第 2 条 · 地域和事项](条文补录302.lean#L714) · [第 4 条 · 并列原则核对](条文补录1401.lean#L637) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L715) · [第 6 条 · 职责分工事项](条文补录801.lean#L911) · [第 7 条 · 义务](行为规范003.lean#L983) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L597) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L532) · [第 10 条 · 义务](行为规范003.lean#L987) · [第 11 条 · 义务](行为规范003.lean#L991) · [第 12 条 · 义务](行为规范003.lean#L995) · [第 13 条 · 义务](行为规范003.lean#L999) · [第 14 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 15 条 · 义务](行为规范003.lean#L1003) · [第 17 条 · 并列两项任务](条文补录1101.lean#L1196) · [第 18 条 · 并列义务](条文补录402.lean#L314) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L804) · [第 20 条 · 并列两项任务](条文补录1101.lean#L1209) · [第 21 条 · 推进职责核对](条文补录2801.lean#L728) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L1821) · [第 24 条 · 行动合法性核对](条文补录2501.lean#L624) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L1572) · [第 26 条 · 提前量](条文补录101.lean#L1468) · [第 27 条 · 义务](行为规范003.lean#L1007) · [第 28 条 · 义务](行为规范003.lean#L1011) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L741) · [第 30 条 · 批准或同意等前提](条文补录501.lean#L1094) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L1585) · [第 33 条 · 条件下的义务与禁止](条文补录602.lean#L14) · [第 34 条 · 鼓励事项](条文补录1501.lean#L796) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L979) · [第 36 条 · 义务](行为规范003.lean#L1015) · [第 37 条 · 义务](行为规范003.lean#L1019) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L971) · [39](辽宁省知识产权保护条例.lean#L11) · [第 40 条 · 义务](行为规范003.lean#L1023) · [41](辽宁省知识产权保护条例.lean#L30) · [第 43 条 · 清单义务适用](条文补录2001.lean#L475) · [第 44 条 · 及时办理](条文补录1201.lean#L1365) · [第 45 条 · 法律法规转致](条文补录1001.lean#L1430) · [第 46 条 · 任一情形](条文补录002.lean#L2153) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L1443) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L1456) · [第 49 条 · 施行日](条文补录002.lean#L2168) |
+| [辽宁省石油勘探开发环境保护条例](原文/辽宁省石油勘探开发环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710653cdae762a) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1226) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L516) · [第 4 条 · 职责分工事项](条文补录801.lean#L926) · [第 5 条 · 义务](行为规范003.lean#L1030) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L987) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L358) · [第 9 条 · 阶段义务](条文补录501.lean#L1107) · [第 10 条 · 工作日数余量](条文补录002.lean#L2181) · [第 11 条 · 义务](行为规范003.lean#L1034) · [第 13 条 · 日数余量](条文补录002.lean#L2195) · [14](辽宁省石油勘探开发环境保护条例.lean#L11) · [第 15 条 · 义务](行为规范003.lean#L1038) · [第 17 条 · 义务](行为规范003.lean#L1042) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L1068) · [第 19 条 · 及时办理](条文补录1201.lean#L1378) · [第 20 条 · 义务](行为规范003.lean#L1046) · [第 21 条 · 义务](行为规范003.lean#L1050) · [第 22 条 · 在字限定与同案行为核对](条文补录8101.lean#L401) · [第 23 条 · 罚款区间](条文补录002.lean#L2208) · [第 24 条 · 罚款区间](数值规则.lean#L1211) · [第 25 条 · 罚款区间](条文补录002.lean#L2227) · [26](辽宁省石油勘探开发环境保护条例.lean#L27) · [第 27 条 · 条件许可行为](条文补录901.lean#L1221) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L1469) |
+| [辽宁省矿产资源管理条例](原文/辽宁省矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018f1511229e1ce9) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1241) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L473) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L754) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L175) · [第 5 条 · 可选行为记录](条文补录9901.lean#L392) · [第 6 条 · 条件义务](条文补录402.lean#L327) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L1391) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L767) · [第 9 条 · 办理管理主体](条文补录2201.lean#L1104) · [第 11 条 · 清单义务适用](条文补录2001.lean#L489) · [第 12 条 · 义务](行为规范003.lean#L1057) · [第 13 条 · 义务](行为规范003.lean#L1061) · [第 14 条 · 义务](行为规范003.lean#L1065) · [第 15 条 · 数量上限](条文补录101.lean#L1481) · [第 16 条 · 任一情形](条文补录002.lean#L2240) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L628) · [第 18 条 · 义务](行为规范003.lean#L1069) · [第 20 条 · 法律法规转致](条文补录1001.lean#L1482) · [第 21 条 · 义务](行为规范003.lean#L1073) · [第 22 条 · 义务](行为规范003.lean#L1077) · [第 23 条 · 清单义务适用](条文补录2001.lean#L503) · [第 24 条 · 义务](行为规范003.lean#L1081) · [第 25 条 · 义务](行为规范003.lean#L1085) · [第 26 条 · 禁止事项正反记录核对](条文补录9701.lean#L1192) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 29 条 · 向字限定与同案行为核对](条文补录8101.lean#L416) · [第 31 条 · 义务](行为规范003.lean#L1089) · [第 33 条 · 义务](行为规范003.lean#L1093) · [第 34 条 · 明示办理依据核对](条文补录6301.lean#L90) · [第 35 条 · 依指定依据办理](条文补录1201.lean#L1404) · [第 36 条 · 义务](行为规范003.lean#L1097) · [第 37 条 · 加强工作](条文补录1701.lean#L584) · [第 39 条 · 限期指令核对](条文补录2601.lean#L446) · [第 40 条 · 罚款区间](条文补录002.lean#L2258) · [41](辽宁省矿产资源管理条例.lean#L11) · [第 42 条 · 责令改正主体](条文补录2201.lean#L1117) · [第 45 条 · 罚款区间](数值规则.lean#L1224) · [第 47 条 · 机关承办候选逐项核对](条文补录6601.lean#L90) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L1495) · [49](辽宁省矿产资源管理条例.lean#L35) |
+| [辽宁省矿山综合治理条例](原文/辽宁省矿山综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f832b01882f7b) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1256) · [第 2 条 · 地域和事项](条文补录302.lean#L730) · [第 3 条 · 原则适用核对](条文补录3801.lean#L530) · [第 4 条 · 根据实际情况办理](条文补录1801.lean#L766) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1598) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L993) · [7](辽宁省矿山综合治理条例.lean#L11) · [第 8 条 · 另有规定例外核对](条文补录8001.lean#L251) · [第 9 条 · 规定要求核对](条文补录1401.lean#L650) · [第 10 条 · 任一情形](条文补录002.lean#L2271) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L1417) · [第 12 条 · 条件下的两项禁止](条文补录602.lean#L27) · [第 13 条 · 条件义务](条文补录402.lean#L340) · [第 14 条 · 义务](行为规范003.lean#L1104) · [第 15 条 · 义务](行为规范003.lean#L1108) · [第 16 条 · 分句条件禁止](条文补录602.lean#L40) · [第 18 条 · 义务](行为规范003.lean#L1112) · [第 19 条 · 义务](行为规范003.lean#L1116) · [第 20 条 · 条件下的两项义务](条文补录602.lean#L53) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L746) · [第 22 条 · 行动合法性核对](条文补录2501.lean#L637) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L1611) · [第 24 条 · 义务](行为规范003.lean#L1120) · [第 25 条 · 条件禁止](条文补录402.lean#L353) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1624) · [第 27 条 · 加强工作](条文补录1701.lean#L597) · [第 28 条 · 义务](行为规范003.lean#L1124) · [第 29 条 · 义务](行为规范003.lean#L1128) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1007) · [第 31 条 · 决定审批主体](条文补录2201.lean#L1130) · [第 32 条 · 义务和义务分句分别核对](条文补录10301.lean#L300) · [第 33 条 · 义务](行为规范003.lean#L1132) · [第 34 条 · 及时办理](条文补录1201.lean#L1430) · [第 35 条 · 罚款区间](条文补录002.lean#L2290) · [第 36 条 · 罚款区间](数值规则.lean#L1237) · [第 37 条 · 任一情形](条文补录002.lean#L2307) · [第 38 条 · 法律法规转致](条文补录1001.lean#L1508) |
+| [辽宁省社会信用条例](原文/辽宁省社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0981fcf02039) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1271) · [第 2 条 · 地域和事项](条文补录302.lean#L746) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L176) · [第 4 条 · 并列原则核对](条文补录1401.lean#L663) · [第 5 条 · 分项义务](条文补录302.lean#L762) · [第 6 条 · 分项义务](条文补录302.lean#L783) · [第 7 条 · 分项义务](条文补录302.lean#L807) · [第 8 条 · 并列原则核对](条文补录1401.lean#L676) · [9](辽宁省社会信用条例.lean#L11) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L236) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L385) · [第 12 条 · 义务](行为规范004.lean#L12) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L1021) · [第 15 条 · 义务](行为规范004.lean#L16) · [第 16 条 · 义务](行为规范004.lean#L20) · [17](辽宁省社会信用条例.lean#L36) · [第 18 条 · 义务](行为规范004.lean#L24) · [第 19 条 · 义务](行为规范004.lean#L28) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L1637) · [第 22 条 · 清单许可适用](条文补录2001.lean#L517) · [第 23 条 · 义务](行为规范004.lean#L32) · [第 24 条 · 明确事项核对](条文补录3001.lean#L233) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1196) · [第 27 条 · 义务](行为规范004.lean#L36) · [第 29 条 · 条件义务](条文补录402.lean#L366) · [第 32 条 · 鼓励事项](条文补录1501.lean#L810) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1035) · [第 34 条 · 义务](行为规范004.lean#L40) · [第 35 条 · 并列义务](条文补录402.lean#L379) · [第 36 条 · 条件许可行为](条文补录901.lean#L1234) · [第 37 条 · 期限余量](数值规则.lean#L1250) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L1003) · [第 39 条 · 分句条件义务](条文补录602.lean#L66) · [第 40 条 · 并列三项任务](条文补录1101.lean#L1222) · [第 41 条 · 鼓励事项](条文补录1501.lean#L824) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1049) · [第 43 条 · 义务](行为规范004.lean#L44) · [第 44 条 · 义务](行为规范004.lean#L48) · [第 45 条 · 义务](行为规范004.lean#L52) · [第 46 条 · 义务与禁止](条文补录602.lean#L79) · [第 47 条 · 义务](行为规范004.lean#L56) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L1650) · [第 49 条 · 同一记录办理事项核对](条文补录6701.lean#L1019) · [第 50 条 · 义务](行为规范004.lean#L60) · [第 51 条 · 机关承办候选逐项核对](条文补录6601.lean#L106) · [第 52 条 · 列举行为择一核对](条文补录4201.lean#L571) · [第 53 条 · 罚款区间](条文补录002.lean#L2325) · [第 54 条 · 按明文援引核对办理](条文补录9401.lean#L335) |
+| [辽宁省禁毒条例](原文/辽宁省禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b34c496217f81) | 46 | [第 2 条 · 地域和事项](条文补录302.lean#L830) · [3](辽宁省禁毒条例.lean#L11) · [第 4 条 · 并列义务](条文补录402.lean#L392) · [第 7 条 · 结合情形核对](条文补录2701.lean#L545) · [第 9 条 · 义务](行为规范004.lean#L67) · [第 10 条 · 支持事项](条文补录1501.lean#L838) · [第 15 条 · 条件义务](条文补录402.lean#L405) · [第 20 条 · 分句条件义务](条文补录602.lean#L92) · [第 21 条 · 禁止](行为规范004.lean#L71) · [第 24 条 · 义务](行为规范004.lean#L75) · [第 26 条 · 分项义务](条文补录302.lean#L846) · [第 27 条 · 乡镇和街道职责](条文补录701.lean#L638) · [第 28 条 · 日数余量](条文补录002.lean#L2342) · [第 29 条 · 数量上限](条文补录101.lean#L1492) · [第 31 条 · 义务](行为规范004.lean#L79) · [第 32 条 · 按明文援引核对办理](条文补录9401.lean#L354) · [33](辽宁省禁毒条例.lean#L34) · [第 35 条 · 许可条件与方式](条文补录2101.lean#L675) · [第 36 条 · 义务](行为规范004.lean#L83) · [第 37 条 · 并列三项任务](条文补录1101.lean#L1235) · [第 38 条 · 义务](行为规范004.lean#L87) · [第 39 条 · 各级职责](条文补录701.lean#L651) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L1663) · [第 42 条 · 罚款区间](数值规则.lean#L1264) · [第 44 条 · 法律行政法规转致](条文补录1001.lean#L1521) · [第 46 条 · 施行日](条文补录002.lean#L2357) |
+| [辽宁省科学技术协会条例](原文/辽宁省科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75d40b96787f) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L318) · [第 2 条 · 地域和事项](条文补录302.lean#L867) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L401) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1676) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L780) · [7](辽宁省科学技术协会条例.lean#L11) · [第 9 条 · 所列场合的承办核对](条文补录10601.lean#L131) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L1035) · [第 11 条 · 明列依据与可选行为核对](条文补录7401.lean#L581) · [第 12 条 · 鼓励事项](条文补录1501.lean#L852) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L1051) · [第 14 条 · 推进职责核对](条文补录2801.lean#L793) · [第 15 条 · 组织职责核对](条文补录2801.lean#L806) · [第 16 条 · 组织开展职责核对](条文补录2801.lean#L819) · [第 17 条 · 协助职责核对](条文补录2801.lean#L832) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L845) · [19](辽宁省科学技术协会条例.lean#L28) · [第 20 条 · 组织职责核对](条文补录2801.lean#L858) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L1084) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L558) · [第 23 条 · 义务](行为规范004.lean#L94) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L1212) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L866) · [第 27 条 · 义务限定核对·用途限定](条文补录10001.lean#L180) · [第 28 条 · 并列两项任务](条文补录1101.lean#L1248) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L612) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1063) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1209) · [第 32 条 · 两类引用要求核对](条文补录5201.lean#L627) · [第 33 条 · 事项发生阶段核对](条文补录7001.lean#L251) · [第 34 条 · 责任转致核对](条文补录3301.lean#L194) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L585) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L1534) · [第 37 条 · 施行日](条文补录002.lean#L2370) |
+| [辽宁省科技创新条例](原文/辽宁省科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c71c017c305e58c92b98) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1286) · [第 2 条 · 地域和事项](条文补录302.lean#L883) · [3](辽宁省科技创新条例.lean#L11) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L871) · [第 5 条 · 直接负责事项](条文补录801.lean#L941) · [第 8 条 · 支持事项](条文补录1501.lean#L880) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L1077) · [第 12 条 · 鼓励事项](条文补录1501.lean#L894) · [第 13 条 · 鼓励事项](条文补录1501.lean#L908) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L596) · [第 16 条 · 比例下限](条文补录101.lean#L1506) · [第 17 条 · 可选行为及其限定核对](条文补录7601.lean#L1100) · [第 18 条 · 鼓励事项](条文补录1501.lean#L922) · [第 19 条 · 并列三项任务](条文补录1101.lean#L1261) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L688) · [第 21 条 · 数量下限](条文补录101.lean#L1519) · [第 22 条 · 比例下限](条文补录101.lean#L1532) · [第 23 条 · 比例下限](条文补录101.lean#L1546) · [第 24 条 · 另有规定援引核对](条文补录8001.lean#L266) · [第 25 条 · 比例上限](条文补录101.lean#L1560) · [第 26 条 · 明示途径核对](条文补录2701.lean#L571) · [第 28 条 · 办理程度核对](条文补录2501.lean#L650) · [第 29 条 · 按明文援引核对办理](条文补录9401.lean#L373) · [第 31 条 · 按明文援引核对办理](条文补录9401.lean#L392) · [第 32 条 · 主体许可行为](条文补录901.lean#L1247) · [第 33 条 · 可选组织及规划](条文补录3101.lean#L810) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L1091) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L506) · [第 36 条 · 并列四项任务](条文补录1101.lean#L1274) · [第 37 条 · 许可条件与依据](条文补录2101.lean#L701) · [38](辽宁省科技创新条例.lean#L27) · [第 40 条 · 事项发生阶段核对](条文补录7001.lean#L266) · [第 41 条 · 制定编制主体](条文补录2201.lean#L1143) · [第 42 条 · 并列行动分别核对](条文补录6001.lean#L490) · [第 43 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L158) · [第 45 条 · 依指定依据办理](条文补录1201.lean#L1443) · [第 46 条 · 明列依据与办理记录核对](条文补录7401.lean#L611) · [第 47 条 · 政策表述与事项](条文补录1901.lean#L1105) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L1119) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L1133) · [第 51 条 · 支持事项](条文补录1501.lean#L936) · [第 52 条 · 鼓励事项](条文补录1501.lean#L950) · [第 53 条 · 并列两项任务](条文补录1101.lean#L1287) · [第 54 条 · 鼓励事项](条文补录1501.lean#L964) |
+| [辽宁省突发事件应对条例](原文/辽宁省突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202f8bea633a6) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1301) · [第 2 条 · 单类引用要求核对](条文补录5201.lean#L642) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L664) · [第 6 条 · 并列义务](条文补录402.lean#L418) · [第 7 条 · 鼓励事项](条文补录1501.lean#L978) · [第 8 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 9 条 · 制定文件](条文补录1601.lean#L1689) · [10](辽宁省突发事件应对条例.lean#L11) · [第 11 条 · 可选议事与提交程序](条文补录3101.lean#L824) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L1702) · [第 14 条 · 并列义务](条文补录402.lean#L431) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L505) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L1067) · [第 17 条 · 分项义务](条文补录302.lean#L899) · [第 21 条 · 结合特定情况办理](条文补录1801.lean#L779) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L1715) · [第 23 条 · 并列三项任务](条文补录1101.lean#L1313) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L792) · [第 25 条 · 义务](行为规范001.lean#L502) · [第 27 条 · 立即办理](条文补录1201.lean#L1456) · [第 28 条 · 立即办理](条文补录1201.lean#L1469) · [第 29 条 · 同案履行及禁止核对](条文补录6001.lean#L520) · [第 30 条 · 及时办理](条文补录1201.lean#L1482) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L1116) · [第 34 条 · 遵照依据核对](条文补录2701.lean#L584) · [第 35 条 · 及时办理](条文补录1201.lean#L1495) · [第 36 条 · 清单职权适用](条文补录2001.lean#L531) · [第 37 条 · 立即办理](条文补录1201.lean#L1508) · [第 39 条 · 义务](行为规范001.lean#L506) · [第 41 条 · 条件义务](条文补录402.lean#L444) · [第 42 条 · 可选办理方式](条文补录3101.lean#L838) · [43](辽宁省突发事件应对条例.lean#L43) |
+| [辽宁省精神卫生条例](原文/辽宁省精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951e170181a45217cb406d) | 20 | [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1728) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1741) · [第 7 条 · 数量下限](条文补录101.lean#L1573) · [8](辽宁省精神卫生条例.lean#L11) · [第 11 条 · 义务](行为规范004.lean#L101) · [第 13 条 · 组织职责核对](条文补录2801.lean#L884) · [第 16 条 · 机关承办候选逐项核对](条文补录6601.lean#L122) · [第 17 条 · 罚款区间](数值规则.lean#L1277) · [19](辽宁省精神卫生条例.lean#L30) · [第 20 条 · 施行日](条文补录002.lean#L2383) |
+| [辽宁省绿色建筑条例](原文/辽宁省绿色建筑条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016882fd155918e3) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1316) · [第 2 条 · 地域和事项](条文补录302.lean#L920) · [第 3 条 · 推动职责核对](条文补录2801.lean#L897) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1754) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1326) · [第 7 条 · 义务](行为规范004.lean#L108) · [第 8 条 · 义务](行为规范004.lean#L112) · [9](辽宁省绿色建筑条例.lean#L11) · [第 10 条 · 登记备案要求](条文补录2401.lean#L284) · [第 11 条 · 义务](行为规范004.lean#L116) · [第 12 条 · 义务](行为规范004.lean#L120) · [第 13 条 · 义务](行为规范004.lean#L124) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1222) · [第 15 条 · 编制文件](条文补录1601.lean#L1767) · [第 16 条 · 义务](行为规范004.lean#L128) · [第 17 条 · 义务](行为规范004.lean#L132) · [第 19 条 · 标准规范核对](条文补录1401.lean#L689) · [第 20 条 · 分项义务](条文补录302.lean#L936) · [第 21 条 · 义务](行为规范004.lean#L136) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L1132) · [第 23 条 · 制定编制主体](条文补录2201.lean#L1156) · [第 24 条 · 鼓励事项](条文补录1501.lean#L992) · [25](辽宁省绿色建筑条例.lean#L27) · [第 26 条 · 鼓励事项](条文补录1501.lean#L1006) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1147) · [第 28 条 · 鼓励事项](条文补录1501.lean#L1020) · [第 29 条 · 鼓励事项](条文补录1501.lean#L1034) · [第 30 条 · 并列两项任务](条文补录1101.lean#L1339) · [第 31 条 · 加强工作](条文补录1701.lean#L610) · [第 32 条 · 鼓励与支持事项](条文补录1501.lean#L1048) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1161) · [第 34 条 · 按项核对办理要求](条文补录9301.lean#L573) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L1175) · [第 36 条 · 结合情形核对](条文补录2701.lean#L597) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1062) · [第 38 条 · 鼓励事项](条文补录1501.lean#L1076) · [第 39 条 · 任一情形](条文补录002.lean#L2396) · [第 40 条 · 罚款区间](条文补录002.lean#L2413) · [第 41 条 · 罚款区间](条文补录002.lean#L2429) · [第 42 条 · 责令事项核对](条文补录2601.lean#L460) · [第 43 条 · 责令事项核对](条文补录2601.lean#L474) · [第 44 条 · 罚款区间](数值规则.lean#L1292) · [第 45 条 · 责令事项核对](条文补录2601.lean#L488) · [第 46 条 · 另有规定援引核对](条文补录8001.lean#L281) · [第 47 条 · 定义的属类与限定语核对](条文补录7301.lean#L191) · [第 49 条 · 施行日](条文补录002.lean#L2443) |
+| [辽宁省罢免和补选各级人民代表大会代表程序的规定](原文/辽宁省罢免和补选各级人民代表大会代表程序的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128610bd3202d) | 25 | [第 2 条 · 主体权利行使](条文补录901.lean#L1260) · [第 3 条 · 明列事项的承办核对](条文补录10601.lean#L148) · [第 4 条 · 可选承办与办理环节](条文补录6501.lean#L762) · [第 5 条 · 书面可选程序核对](条文补录5801.lean#L38) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L402) · [第 7 条 · 期限余量](数值规则.lean#L1305) · [10](辽宁省罢免和补选各级人民代表大会代表程序的规定.lean#L11) · [第 12 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L1148) · [第 14 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 16 条 · 事项发生阶段核对](条文补录7001.lean#L281) · [17](辽宁省罢免和补选各级人民代表大会代表程序的规定.lean#L40) · [第 20 条 · 明列事项的承办核对](条文补录10601.lean#L165) · [第 21 条 · 决定审批主体](条文补录2201.lean#L1169) · [第 24 条 · 办理事项与权限核对](条文补录9801.lean#L336) |
+| [辽宁省老年人权益保障条例](原文/辽宁省老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5d4d80176d6795d1c01f7) | 55 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L336) · [第 2 条 · 地域和事项](条文补录302.lean#L957) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L206) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L1235) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L1780) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1793) · [第 7 条 · 职责分工事项](条文补录801.lean#L956) · [第 8 条 · 组织开展活动](条文补录1701.lean#L623) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L1521) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L663) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L1083) · [第 12 条 · 分句条件义务](条文补录602.lean#L105) · [第 13 条 · 单项政策用词核对](条文补录6401.lean#L86) · [第 15 条 · 及时办理](条文补录1201.lean#L1534) · [第 16 条 · 村居委员会职责](条文补录701.lean#L677) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L822) · [第 18 条 · 办理程度核对](条文补录2501.lean#L676) · [19](辽宁省老年人权益保障条例.lean#L11) · [第 20 条 · 并列两项任务](条文补录1101.lean#L1352) · [第 21 条 · 办理程度核对](条文补录2501.lean#L689) · [第 22 条 · 分句条件义务](条文补录602.lean#L118) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L1806) · [第 24 条 · 逐项履行核对](条文补录4301.lean#L364) · [第 25 条 · 并列三项任务](条文补录1101.lean#L1365) · [第 26 条 · 并列两项任务](条文补录1101.lean#L1378) · [第 27 条 · 加强工作](条文补录1701.lean#L636) · [第 28 条 · 义务](行为规范001.lean#L513) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L1547) · [第 30 条 · 主体许可行为](条文补录901.lean#L1273) · [第 31 条 · 单类引用要求核对](条文补录5201.lean#L657) · [第 32 条 · 并列两项任务](条文补录1101.lean#L1391) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L1819) · [第 34 条 · 支持事项](条文补录1501.lean#L1090) · [第 35 条 · 并列三项任务](条文补录1101.lean#L1404) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L610) · [第 37 条 · 加强工作](条文补录1701.lean#L649) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1189) · [第 39 条 · 根据实际情况办理](条文补录1801.lean#L805) · [第 40 条 · 未满周岁](条文补录101.lean#L1591) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1203) · [第 42 条 · 遵照依据核对](条文补录2701.lean#L623) · [第 43 条 · 条件义务](条文补录402.lean#L457) · [第 44 条 · 支持事项](条文补录1501.lean#L1104) · [第 45 条 · 并列两项任务](条文补录1101.lean#L1417) · [第 46 条 · 依明示要求办理](条文补录1801.lean#L818) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L1099) · [第 48 条 · 鼓励事项](条文补录1501.lean#L1118) · [第 49 条 · 加强工作力度核对](条文补录2801.lean#L910) · [第 50 条 · 组织开展活动](条文补录1701.lean#L662) · [第 51 条 · 机关承办候选逐项核对](条文补录6601.lean#L138) · [52](辽宁省老年人权益保障条例.lean#L44) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1547) · [第 54 条 · 有外部责任规定时转引](条文补录10501.lean#L31) |
+| [辽宁省职业教育条例](原文/辽宁省职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a75f548450eef) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1331) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L117) · [3](辽宁省职业教育条例.lean#L11) · [第 4 条 · 并列五项任务](条文补录1101.lean#L1430) · [第 5 条 · 职责分工事项](条文补录801.lean#L971) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L1560) · [第 7 条 · 政策表述与资格](条文补录1901.lean#L1217) · [第 8 条 · 鼓励事项](条文补录1501.lean#L1132) · [第 9 条 · 会同办理](条文补录1201.lean#L1573) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L831) · [第 11 条 · 并列四项任务](条文补录1101.lean#L1443) · [第 12 条 · 可选办理方式](条文补录3101.lean#L852) · [第 13 条 · 义务](行为规范004.lean#L143) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L1231) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L1245) · [第 16 条 · 两类引用要求核对](条文补录5201.lean#L672) · [第 17 条 · 会同机构与办理环节](条文补录7501.lean#L131) · [第 18 条 · 规定要求核对](条文补录1401.lean#L702) · [第 19 条 · 建立与健全事项](条文补录1602.lean#L12) · [第 20 条 · 义务](行为规范004.lean#L147) · [第 21 条 · 义务](行为规范004.lean#L151) · [第 22 条 · 义务](行为规范004.lean#L155) · [第 23 条 · 义务](行为规范004.lean#L159) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L687) · [第 25 条 · 禁止行为](条文补录002.lean#L2456) · [第 26 条 · 建立与健全事项](条文补录1602.lean#L25) · [第 27 条 · 鼓励事项](条文补录1501.lean#L1146) · [第 28 条 · 义务](行为规范004.lean#L163) · [第 29 条 · 义务](行为规范004.lean#L167) · [第 30 条 · 规定要求核对](条文补录1401.lean#L715) · [第 31 条 · 义务与禁止](条文补录602.lean#L131) · [第 32 条 · 禁止行为](条文补录002.lean#L2474) · [第 33 条 · 并列两项任务](条文补录1101.lean#L1456) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1248) · [第 35 条 · 并列两项任务](条文补录1101.lean#L1469) · [第 36 条 · 支持事项](条文补录1501.lean#L1160) · [第 37 条 · 义务](行为规范004.lean#L171) · [第 38 条 · 依明示要求办理](条文补录1801.lean#L844) · [第 39 条 · 会同机构与办理环节](条文补录7501.lean#L146) · [第 40 条 · 义务](行为规范004.lean#L175) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1259) · [第 42 条 · 建立与健全事项](条文补录1602.lean#L38) · [第 43 条 · 会同办理](条文补录1201.lean#L1586) · [第 44 条 · 加强工作](条文补录1701.lean#L675) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L1273) · [第 46 条 · 应为事项正反记录核对](条文补录9701.lean#L1232) · [第 47 条 · 明列依据与办理记录核对](条文补录7401.lean#L626) · [第 48 条 · 正向行为及其限定核对](条文补录7601.lean#L1164) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L1261) · [第 50 条 · 比例下限](条文补录101.lean#L1607) · [第 51 条 · 义务](行为规范004.lean#L179) · [第 52 条 · 条件许可行为](条文补录901.lean#L1286) · [第 53 条 · 制度建立和完善分项核对](条文补录7201.lean#L251) · [第 54 条 · 处分对象与直接责任核对](条文补录8701.lean#L139) · [第 55 条 · 责令改正事项核对](条文补录8901.lean#L116) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L1560) · [第 57 条 · 法律行政法规转致](条文补录1001.lean#L1573) |
+| [辽宁省职工劳动权益保障条例](原文/辽宁省职工劳动权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710674f39778ae) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1346) · [第 2 条 · 地域和事项](条文补录302.lean#L973) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L1115) · [第 5 条 · 义务](行为规范004.lean#L186) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L1252) · [第 7 条 · 条件履责分支核对](条文补录3701.lean#L642) · [第 8 条 · 义务](行为规范004.lean#L190) · [第 9 条 · 签署事项核对](条文补录3001.lean#L246) · [第 10 条 · 日数余量](条文补录002.lean#L2492) · [第 11 条 · 日数余量](条文补录002.lean#L2505) · [第 12 条 · 并列禁止记录核对](条文补录10101.lean#L212) · [第 13 条 · 禁止](行为规范004.lean#L194) · [第 14 条 · 义务](行为规范004.lean#L198) · [第 15 条 · 义务](行为规范004.lean#L202) · [第 16 条 · 义务](行为规范004.lean#L206) · [第 17 条 · 条件义务](条文补录402.lean#L470) · [第 18 条 · 日数余量](条文补录002.lean#L2518) · [第 19 条 · 日数余量](条文补录002.lean#L2532) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L1272) · [第 21 条 · 清单义务适用](条文补录2001.lean#L545) · [第 23 条 · 日数余量](条文补录002.lean#L2546) · [第 25 条 · 分句条件义务](条文补录602.lean#L144) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1274) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L636) · [第 28 条 · 义务](行为规范004.lean#L210) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L649) · [第 30 条 · 数量上限](条文补录101.lean#L1620) · [第 31 条 · 条件义务](条文补录402.lean#L483) · [第 32 条 · 层级履行核对](条文补录4701.lean#L178) · [第 33 条 · 制定编制主体](条文补录2201.lean#L1182) · [第 34 条 · 义务](行为规范004.lean#L214) · [第 35 条 · 及时办理](条文补录1201.lean#L1599) · [第 36 条 · 选项和选项分句分别核对](条文补录10301.lean#L316) · [第 37 条 · 日数余量](条文补录002.lean#L2559) · [第 39 条 · 期限余量](数值规则.lean#L1320) · [第 40 条 · 条件授权分支核对](条文补录3701.lean#L656) · [第 41 条 · 条件许可行为](条文补录901.lean#L1299) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L714) · [第 43 条 · 并列行为核对](条文补录2301.lean#L600) · [第 44 条 · 分句条件义务](条文补录602.lean#L157) · [第 45 条 · 责令事项核对](条文补录2601.lean#L502) · [46](辽宁省职工劳动权益保障条例.lean#L11) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L1586) · [第 48 条 · 履行时间限定核对](条文补录6201.lean#L202) |
+| [辽宁省节约能源条例](原文/辽宁省节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a1b122b7464ae) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1376) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L487) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L416) · [第 6 条 · 职责分工事项](条文补录801.lean#L986) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L936) · [8](辽宁省节约能源条例.lean#L11) · [10](辽宁省节约能源条例.lean#L30) · [第 11 条 · 办理程度核对](条文补录2501.lean#L715) · [第 12 条 · 条件禁止](条文补录402.lean#L535) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L870) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1300) · [第 15 条 · 义务](行为规范004.lean#L256) · [第 16 条 · 义务](行为规范004.lean#L260) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1313) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L380) · [第 19 条 · 义务](行为规范004.lean#L264) · [第 20 条 · 义务](行为规范004.lean#L268) · [第 21 条 · 义务与禁止](条文补录602.lean#L183) · [第 22 条 · 标准规范核对](条文补录1401.lean#L741) · [第 23 条 · 制度运行与推行核对](条文补录7201.lean#L266) · [第 24 条 · 条件义务](条文补录402.lean#L548) · [第 25 条 · 义务](行为规范004.lean#L272) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L1292) · [第 27 条 · 义务](行为规范004.lean#L276) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L1287) · [第 30 条 · 义务](行为规范004.lean#L280) · [第 31 条 · 义务](行为规范004.lean#L284) · [第 32 条 · 义务](行为规范004.lean#L288) · [第 33 条 · 义务](行为规范004.lean#L292) · [第 34 条 · 罚款区间](数值规则.lean#L1346) · [第 35 条 · 依法办理主体核对](条文补录5501.lean#L166) · [第 36 条 · 罚款区间](条文补录002.lean#L2643) · [第 38 条 · 倍数罚款](条文补录101.lean#L1637) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1612) |
+| [辽宁省行政审批中介服务管理条例](原文/辽宁省行政审批中介服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00dae5018c1ffa5c217495) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L354) · [第 3 条 · 地域和事项](条文补录302.lean#L990) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L949) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L883) · [第 6 条 · 义务](行为规范004.lean#L299) · [7](辽宁省行政审批中介服务管理条例.lean#L11) · [第 8 条 · 组织活动](条文补录1701.lean#L727) · [第 9 条 · 明示办理依据核对](条文补录6301.lean#L106) · [第 10 条 · 义务](行为规范004.lean#L303) · [第 11 条 · 义务](行为规范004.lean#L307) · [第 12 条 · 义务](行为规范004.lean#L311) · [第 13 条 · 义务](行为规范004.lean#L315) · [第 14 条 · 禁止行为](条文补录002.lean#L2657) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L840) · [第 16 条 · 义务](行为规范004.lean#L319) · [第 17 条 · 并列四项任务](条文补录1101.lean#L1534) · [第 18 条 · 义务](行为规范004.lean#L323) · [第 19 条 · 办理程度核对](条文补录2501.lean#L728) · [20](辽宁省行政审批中介服务管理条例.lean#L32) · [第 21 条 · 义务](行为规范004.lean#L327) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L1312) · [第 23 条 · 义务与禁止](条文补录602.lean#L196) · [第 24 条 · 行动与明示依据核对](条文补录2501.lean#L741) · [第 25 条 · 义务与禁止](条文补录602.lean#L209) · [第 26 条 · 另有规定例外核对](条文补录8001.lean#L296) · [第 27 条 · 数量下限](条文补录101.lean#L1651) · [第 28 条 · 义务](行为规范004.lean#L331) · [第 29 条 · 义务](行为规范004.lean#L335) · [第 30 条 · 义务与禁止](条文补录602.lean#L222) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L754) · [第 32 条 · 义务](行为规范004.lean#L339) · [第 33 条 · 义务](行为规范004.lean#L343) · [第 34 条 · 任一情形](条文补录002.lean#L2674) · [第 35 条 · 义务](行为规范004.lean#L347) · [第 36 条 · 罚款区间](数值规则.lean#L1359) · [第 37 条 · 任一情形](条文补录002.lean#L2693) · [第 38 条 · 清单许可适用](条文补录2001.lean#L559) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L311) |
+| [辽宁省行政执法条例](原文/辽宁省行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171ede4c219076d) | 44 | [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L221) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L544) · [第 4 条 · 两类引用要求核对](条文补录5201.lean#L702) · [第 5 条 · 直接负责事项](条文补录801.lean#L1001) · [第 6 条 · 两项禁止](条文补录602.lean#L235) · [第 9 条 · 决定审批主体](条文补录2201.lean#L1208) · [第 10 条 · 另有规定例外核对](条文补录8001.lean#L326) · [第 11 条 · 禁止事项正反记录核对](条文补录9701.lean#L1332) · [第 12 条 · 义务](行为规范004.lean#L354) · [13](辽宁省行政执法条例.lean#L11) · [第 14 条 · 禁止事项正反记录核对](条文补录9701.lean#L1352) · [第 15 条 · 适应关系核对](条文补录2701.lean#L662) · [第 16 条 · 分句条件义务](条文补录602.lean#L248) · [第 17 条 · 条件义务](条文补录402.lean#L561) · [第 18 条 · 义务](行为规范004.lean#L358) · [第 19 条 · 列举情形择一核对](条文补录4201.lean#L599) · [第 20 条 · 参照事件与行动次序核对](条文补录8201.lean#L71) · [第 21 条 · 逐项禁令核对](条文补录4301.lean#L396) · [第 22 条 · 分句条件义务](条文补录602.lean#L261) · [第 23 条 · 办理程度核对](条文补录2501.lean#L767) · [第 24 条 · 期限余量](数值规则.lean#L1379) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L778) · [第 26 条 · 义务](行为规范004.lean#L362) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L376) · [28](辽宁省行政执法条例.lean#L35) · [第 29 条 · 条件许可行为](条文补录901.lean#L1312) · [第 30 条 · 义务](行为规范004.lean#L366) · [第 31 条 · 义务](行为规范004.lean#L370) · [第 32 条 · 周期办理](条文补录1201.lean#L1612) · [第 33 条 · 义务](行为规范004.lean#L374) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L1131) · [第 35 条 · 分句条件义务](条文补录602.lean#L274) · [第 36 条 · 报告报送要求](条文补录2401.lean#L297) · [第 37 条 · 听取职责核对](条文补录2801.lean#L962) · [第 38 条 · 同案两步履行核对](条文补录6001.lean#L535) · [第 39 条 · 义务](行为规范004.lean#L378) · [第 40 条 · 并列义务](条文补录402.lean#L574) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L613) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L627) · [第 43 条 · 遵照依据核对](条文补录2701.lean#L675) |
 | [辽宁省规章设定罚款限额规定](原文/辽宁省规章设定罚款限额规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818188321c0a01888a3952864510) | 5 | [2](辽宁省规章设定罚款限额规定.lean#L11) · [3](辽宁省规章设定罚款限额规定.lean#L32) · [4](辽宁省规章设定罚款限额规定.lean#L60) |
+| [辽宁省计算机信息系统安全管理条例](原文/辽宁省计算机信息系统安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ef01872ed4) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1391) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L1212) · [第 5 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L332) · [第 6 条 · 义务](行为规范004.lean#L385) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L281) · [第 8 条 · 多项原则分项复核](条文补录5901.lean#L431) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L896) · [第 10 条 · 条件义务](条文补录402.lean#L587) · [第 11 条 · 期限余量](数值规则.lean#L1393) · [第 12 条 · 条件义务](条文补录402.lean#L600) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L1228) · [第 15 条 · 逐年办理](条文补录1201.lean#L1625) · [第 18 条 · 条件义务](条文补录402.lean#L613) · [第 20 条 · 阶段义务](条文补录501.lean#L1120) · [第 23 条 · 条件许可行为](条文补录901.lean#L1325) · [25](辽宁省计算机信息系统安全管理条例.lean#L11) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L1625) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L1638) · [29](辽宁省计算机信息系统安全管理条例.lean#L36) |
+| [辽宁省计量监督条例](原文/辽宁省计量监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017206848dbd36aa) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1406) · [第 4 条 · 并列主体权利核对](条文补录5401.lean#L25) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L717) · [第 8 条 · 分项义务](条文补录302.lean#L1006) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L858) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L1147) · [第 11 条 · 并列行为核对](条文补录2301.lean#L628) · [第 13 条 · 普遍禁止](条文补录701.lean#L690) · [第 14 条 · 普遍禁止](条文补录701.lean#L703) · [第 15 条 · 必经手续要求](条文补录3501.lean#L69) · [第 17 条 · 分句条件禁止](条文补录602.lean#L287) · [第 18 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L201) · [第 19 条 · 普遍禁止](条文补录701.lean#L716) · [第 20 条 · 按项核对明列禁止](条文补录9301.lean#L590) · [第 21 条 · 禁止行为](条文补录003.lean#L14) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L876) · [第 23 条 · 分句条件禁止](条文补录602.lean#L300) · [25](辽宁省计量监督条例.lean#L11) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L1372) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L1392) · [第 28 条 · 阶段义务](条文补录501.lean#L1133) · [第 29 条 · 两项禁止](条文补录602.lean#L313) · [第 30 条 · 两条可选路径核对](条文补录5301.lean#L67) · [31](辽宁省计量监督条例.lean#L26) · [第 32 条 · 义务](行为规范004.lean#L392) · [第 33 条 · 阶段义务](条文补录501.lean#L1146) · [第 34 条 · 列举事迹择一核对](条文补录4201.lean#L641) · [第 35 条 · 罚款上限](条文补录101.lean#L1662) · [第 37 条 · 罚款上限](条文补录101.lean#L1673) · [第 38 条 · 罚款上限](条文补录101.lean#L1685) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L1651) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L1664) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L794) |
+| [辽宁省财政监督条例](原文/辽宁省财政监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdd3863ee7) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1421) · [第 3 条 · 对字限定与同案行为核对](条文补录8101.lean#L431) · [第 4 条 · 义务](行为规范004.lean#L399) · [第 6 条 · 义务](行为规范004.lean#L403) · [第 7 条 · 并列义务](条文补录402.lean#L626) · [第 8 条 · 阶段义务](条文补录501.lean#L1159) · [第 9 条 · 义务与禁止](条文补录602.lean#L326) · [第 10 条 · 列举情形择一核对](条文补录4201.lean#L655) · [第 11 条 · 日数余量](条文补录003.lean#L34) · [12](辽宁省财政监督条例.lean#L11) · [第 13 条 · 期限余量](数值规则.lean#L1410) · [第 14 条 · 日数余量](条文补录003.lean#L51) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L670) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L866) · [第 18 条 · 条件许可行为](条文补录901.lean#L1338) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L1638) · [20](辽宁省财政监督条例.lean#L37) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L1677) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L1690) |
+| [辽宁省货物运输车辆超限超载治理条例](原文/辽宁省货物运输车辆超限超载治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e5074b332e1) | 36 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L372) · [第 2 条 · 地域和事项](条文补录302.lean#L1025) · [第 3 条 · 原则适用核对](条文补录3801.lean#L558) · [4](辽宁省货物运输车辆超限超载治理条例.lean#L11) · [第 5 条 · 建立与健全事项](条文补录1602.lean#L77) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1547) · [第 7 条 · 条件义务](条文补录402.lean#L639) · [第 8 条 · 规定要求核对](条文补录1401.lean#L754) · [第 9 条 · 条件义务](条文补录402.lean#L652) · [第 10 条 · 分项义务](条文补录302.lean#L1042) · [第 11 条 · 禁止行为](条文补录003.lean#L69) · [第 12 条 · 及时办理](条文补录1201.lean#L1651) · [第 13 条 · 清单义务适用](条文补录2001.lean#L573) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1326) · [第 15 条 · 义务](行为规范004.lean#L410) · [第 16 条 · 义务](行为规范004.lean#L414) · [第 19 条 · 分句条件义务](条文补录602.lean#L339) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L780) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L793) · [第 22 条 · 条件义务](条文补录402.lean#L665) · [第 24 条 · 禁止事项正反记录核对](条文补录9701.lean#L1412) · [第 25 条 · 义务](行为规范004.lean#L418) · [26](辽宁省货物运输车辆超限超载治理条例.lean#L42) · [第 27 条 · 义务](行为规范004.lean#L422) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L1163) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L669) · [第 31 条 · 任一情形](条文补录003.lean#L86) · [第 32 条 · 任一情形](条文补录003.lean#L103) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L1703) |
+| [辽宁省道路交通安全违法行为罚款执行标准规定](原文/辽宁省道路交通安全违法行为罚款执行标准规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f83691be03055) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1451) · [第 2 条 · 地域和事项](条文补录302.lean#L1063) · [第 4 条 · 履行时间限定核对](条文补录6201.lean#L218) · [第 5 条 · 条件许可行为](条文补录901.lean#L1351) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L1352) · [第 7 条 · 期限余量](数值规则.lean#L1437) · [第 8 条 · 任一情形](条文补录003.lean#L206) · [第 9 条 · 任一情形](条文补录003.lean#L222) · [第 10 条 · 任一情形](条文补录003.lean#L237) · [11](辽宁省道路交通安全违法行为罚款执行标准规定.lean#L11) · [第 12 条 · 任一情形](条文补录003.lean#L255) · [第 13 条 · 任一情形](条文补录003.lean#L271) · [第 14 条 · 任一情形](条文补录003.lean#L287) · [第 15 条 · 任一情形](条文补录003.lean#L303) · [第 16 条 · 任一情形](条文补录003.lean#L321) · [第 17 条 · 任一情形](条文补录003.lean#L339) · [第 18 条 · 任一情形](条文补录003.lean#L357) · [第 19 条 · 任一情形](条文补录003.lean#L375) · [第 20 条 · 任一情形](条文补录003.lean#L394) · [第 23 条 · 任一情形](条文补录003.lean#L411) · [第 24 条 · 任一情形](条文补录003.lean#L429) · [第 25 条 · 列举情形之一](条文补录302.lean#L1079) · [第 26 条 · 任一情形](条文补录003.lean#L451) · [第 27 条 · 任一情形](条文补录003.lean#L473) · [第 28 条 · 任一情形](条文补录003.lean#L498) · [第 29 条 · 任一情形](条文补录003.lean#L517) |
+| [辽宁省道路运输管理条例](原文/辽宁省道路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff7fc1c6514) | 51 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L1466) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L206) · [第 5 条 · 义务](行为规范004.lean#L436) · [第 6 条 · 义务](行为规范004.lean#L440) · [第 7 条 · 条件下的两项义务](条文补录602.lean#L352) · [第 8 条 · 并列五项任务](条文补录1101.lean#L1560) · [第 9 条 · 义务](行为规范004.lean#L444) · [第 10 条 · 分句条件义务](条文补录602.lean#L365) · [第 11 条 · 义务](行为规范004.lean#L448) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1365) · [第 13 条 · 义务与禁止](条文补录602.lean#L378) · [第 14 条 · 义务](行为规范004.lean#L452) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L222) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L894) · [第 17 条 · 条件禁止](条文补录402.lean#L691) · [第 18 条 · 条件下的两项义务](条文补录602.lean#L391) · [第 19 条 · 条件义务](条文补录402.lean#L704) · [第 20 条 · 条件下的义务与禁止](条文补录602.lean#L404) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L727) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L394) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1378) · [第 24 条 · 对应履行行为与禁止行为](条文补录9501.lean#L96) · [25](辽宁省道路运输管理条例.lean#L11) · [第 26 条 · 义务](行为规范004.lean#L456) · [第 27 条 · 分项禁止](条文补录302.lean#L1107) · [第 28 条 · 义务和禁令分句分别核对](条文补录10301.lean#L348) · [第 30 条 · 义务](行为规范004.lean#L460) · [第 31 条 · 条件义务](条文补录402.lean#L717) · [第 32 条 · 分句条件义务](条文补录602.lean#L417) · [第 33 条 · 普遍禁止](条文补录701.lean#L729) · [第 34 条 · 分项禁止](条文补录302.lean#L1131) · [第 35 条 · 义务](行为规范004.lean#L464) · [第 37 条 · 义务](行为规范004.lean#L468) · [第 38 条 · 规划方案核对](条文补录1401.lean#L780) · [第 39 条 · 条件义务](条文补录402.lean#L730) · [第 40 条 · 义务](行为规范004.lean#L472) · [第 41 条 · 义务](行为规范004.lean#L476) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L684) · [第 43 条 · 两类引用要求核对](条文补录5201.lean#L732) · [第 44 条 · 正向行为及其限定核对](条文补录7601.lean#L1244) · [第 45 条 · 义务](行为规范004.lean#L480) · [第 46 条 · 罚款区间](条文补录003.lean#L536) · [第 47 条 · 罚款区间](数值规则.lean#L1455) · [第 48 条 · 任一情形](条文补录003.lean#L553) · [第 49 条 · 日数余量](条文补录003.lean#L572) · [第 50 条 · 列举行为择一核对](条文补录4201.lean#L683) |
+| [辽宁省邮政条例](原文/辽宁省邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a1b144c0764cb) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1481) · [第 2 条 · 地域和事项](条文补录302.lean#L1150) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L1301) · [第 4 条 · 单类引用要求核对](条文补录5201.lean#L747) · [第 5 条 · 职责分工事项](条文补录801.lean#L1031) · [第 6 条 · 义务](行为规范004.lean#L487) · [7](辽宁省邮政条例.lean#L11) · [第 8 条 · 各级职责](条文补录701.lean#L742) · [第 9 条 · 义务](行为规范004.lean#L491) · [第 10 条 · 并列义务](条文补录402.lean#L743) · [第 11 条 · 禁止](行为规范004.lean#L495) · [第 12 条 · 义务](行为规范004.lean#L499) · [第 14 条 · 义务](行为规范004.lean#L503) · [第 15 条 · 日数余量](条文补录003.lean#L588) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L762) · [第 17 条 · 禁止行为](条文补录003.lean#L607) · [第 18 条 · 期限余量](数值规则.lean#L1470) · [第 19 条 · 批准或同意等前提](条文补录501.lean#L1185) · [第 20 条 · 并列三项任务](条文补录1101.lean#L1573) · [第 21 条 · 两项禁止](条文补录602.lean#L430) · [第 23 条 · 义务](行为规范004.lean#L507) · [第 24 条 · 日数余量](条文补录003.lean#L625) · [第 25 条 · 禁止行为](条文补录003.lean#L638) · [第 26 条 · 签署事项核对](条文补录3001.lean#L259) · [第 27 条 · 数量下限](条文补录101.lean#L1697) · [第 28 条 · 符合要求核对](条文补录3801.lean#L586) · [第 29 条 · 数量下限](条文补录101.lean#L1709) · [第 30 条 · 先义务后禁止分句核对](条文补录4901.lean#L97) · [第 31 条 · 并列义务](条文补录402.lean#L756) · [第 32 条 · 阶段义务](条文补录501.lean#L1198) · [第 33 条 · 条件许可行为](条文补录901.lean#L1364) · [第 34 条 · 数量下限](条文补录101.lean#L1720) · [第 35 条 · 罚款区间](条文补录003.lean#L655) · [第 36 条 · 罚款区间](条文补录003.lean#L668) · [第 37 条 · 罚款区间](条文补录003.lean#L683) · [第 38 条 · 罚款区间](条文补录003.lean#L696) · [第 39 条 · 责令事项核对](条文补录2601.lean#L516) · [第 40 条 · 罚款区间](条文补录003.lean#L709) · [第 41 条 · 罚款上限](条文补录101.lean#L1732) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L1742) |
+| [辽宁省铁路安全管理条例](原文/辽宁省铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d6c6ac2b0362) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1496) · [第 2 条 · 地域和事项](条文补录302.lean#L1166) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L461) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L806) · [第 5 条 · 直接负责事项](条文补录801.lean#L1046) · [第 6 条 · 职责分工事项](条文补录801.lean#L1061) · [第 7 条 · 义务](行为规范004.lean#L514) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L909) · [第 9 条 · 加强工作](条文补录1701.lean#L753) · [第 10 条 · 周期办理](条文补录1201.lean#L1677) · [第 11 条 · 建立与健全事项](条文补录1602.lean#L90) · [第 12 条 · 并列三项任务](条文补录1101.lean#L1586) · [第 13 条 · 义务](行为规范004.lean#L518) · [第 15 条 · 义务](行为规范004.lean#L522) · [第 17 条 · 规定要求核对](条文补录1401.lean#L793) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L1432) · [第 20 条 · 及时办理](条文补录1201.lean#L1690) · [第 21 条 · 及时办理](条文补录1201.lean#L1703) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L1179) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1391) · [第 26 条 · 条件义务](条文补录402.lean#L769) · [第 27 条 · 明列依据与办理记录核对](条文补录7401.lean#L641) · [第 28 条 · 期限余量](数值规则.lean#L1484) · [第 29 条 · 条件义务](条文补录402.lean#L782) · [30](辽宁省铁路安全管理条例.lean#L11) · [第 31 条 · 条件义务](条文补录402.lean#L795) · [第 32 条 · 义务](行为规范004.lean#L526) · [第 33 条 · 条件权利行使](条文补录901.lean#L1377) · [第 34 条 · 明示办理依据核对](条文补录6301.lean#L122) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L697) · [第 36 条 · 责令改正事项核对](条文补录8901.lean#L131) · [第 37 条 · 罚款区间](条文补录003.lean#L722) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L501) · [第 39 条 · 施行日](条文补录003.lean#L735) |
+| [辽宁省防沙治沙条例](原文/辽宁省防沙治沙条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810c552512e) | 37 | [第 2 条 · 地域和事项](条文补录302.lean#L1182) · [第 3 条 · 明列依据与办理记录核对](条文补录7401.lean#L656) · [第 4 条 · 纳入或列入事项](条文补录1602.lean#L103) · [第 5 条 · 义务](行为规范001.lean#L520) · [第 6 条 · 义务](行为规范001.lean#L524) · [第 7 条 · 义务](行为规范001.lean#L528) · [第 8 条 · 条件下的两项义务](条文补录602.lean#L443) · [第 9 条 · 衔接关系核对](条文补录2701.lean#L688) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L671) · [第 11 条 · 公告发布主体](条文补录2201.lean#L1221) · [第 13 条 · 条件义务](条文补录402.lean#L808) · [14](辽宁省防沙治沙条例.lean#L11) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1404) · [第 16 条 · 义务](行为规范001.lean#L532) · [第 17 条 · 义务](行为规范001.lean#L536) · [第 18 条 · 义务](行为规范001.lean#L540) · [第 19 条 · 义务](行为规范001.lean#L544) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1417) · [第 21 条 · 义务](行为规范001.lean#L548) · [第 22 条 · 明示途径核对](条文补录2701.lean#L701) · [第 23 条 · 条件禁止](条文补录402.lean#L821) · [第 24 条 · 组织实施事项](条文补录1701.lean#L766) · [第 25 条 · 义务](行为规范001.lean#L552) · [第 26 条 · 义务接收对象核对](条文补录2901.lean#L166) · [第 27 条 · 并列义务](条文补录402.lean#L834) · [第 29 条 · 义务](行为规范001.lean#L556) · [第 30 条 · 义务](行为规范001.lean#L560) · [第 31 条 · 义务](行为规范001.lean#L564) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L698) · [第 33 条 · 列举情形择一核对](条文补录4201.lean#L711) · [第 34 条 · 履职行为行政处分核对](条文补录3401.lean#L278) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L182) |
+| [辽宁省防范和处置金融风险条例](原文/辽宁省防范和处置金融风险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171c89181cb0db4) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L390) · [第 2 条 · 地域和事项](条文补录302.lean#L1200) · [第 3 条 · 另有规定转致核对](条文补录3301.lean#L208) · [第 4 条 · 并列原则核对](条文补录1401.lean#L806) · [第 6 条 · 单类引用要求核对](条文补录5201.lean#L777) · [第 7 条 · 职责分工事项](条文补录801.lean#L1076) · [第 8 条 · 加强工作](条文补录1701.lean#L779) · [第 9 条 · 义务](行为规范004.lean#L533) · [第 10 条 · 义务](行为规范004.lean#L537) · [第 11 条 · 并列义务](条文补录402.lean#L847) · [第 12 条 · 义务](行为规范004.lean#L541) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L412) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L740) · [第 15 条 · 义务](行为规范004.lean#L545) · [第 16 条 · 两项义务分句核对](条文补录4901.lean#L114) · [第 17 条 · 义务](行为规范004.lean#L549) · [第 19 条 · 并列行为核对](条文补录2301.lean#L656) · [第 20 条 · 行动合法性核对](条文补录2501.lean#L819) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L1716) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L792) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L1195) · [第 24 条 · 建立或设立事项](条文补录1602.lean#L116) · [第 25 条 · 条件许可行为](条文补录901.lean#L1390) · [26](辽宁省防范和处置金融风险条例.lean#L11) · [第 28 条 · 列举行为择一核对](条文补录4201.lean#L725) · [第 29 条 · 已有规定转致核对](条文补录3301.lean#L222) · [第 30 条 · 施行日](条文补录003.lean#L748) |
 | [辽宁省公共安全技术防范条例](原文/辽宁省公共安全技术防范条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612805f7a647a5) | 37 | [第 2 条 · 地域和事项](条文补录301.lean#L339) · [第 4 条 · 普遍禁止](条文补录701.lean#L105) · [第 6 条 · 职责分工事项](条文补录801.lean#L131) · [第 11 条 · 分项义务](条文补录301.lean#L355) · [第 13 条 · 符合要求核对](条文补录3801.lean#L82) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 18 条 · 阶段义务](条文补录501.lean#L236) · [第 19 条 · 事后履责分支核对](条文补录3701.lean#L138) · [第 20 条 · 分项义务](条文补录301.lean#L374) · [第 21 条 · 禁止行为](条文补录001.lean#L471) · [第 22 条 · 禁止行为](条文补录001.lean#L489) · [第 23 条 · 数量下限](条文补录101.lean#L323) · [第 24 条 · 数量下限](条文补录101.lean#L335) · [第 26 条 · 义务](行为规范001.lean#L1089) · [第 27 条 · 阶段义务](条文补录501.lean#L249) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L208) |
 | [辽宁省公安机关警务辅助人员管理条例](原文/辽宁省公安机关警务辅助人员管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b377fc7521fd5) | 43 | [第 3 条 · 地域和事项](条文补录301.lean#L393) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L169) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 10 条 · 清单义务适用](条文补录2001.lean#L83) · [第 12 条 · 任一情形](条文补录001.lean#L506) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L102) · [第 22 条 · 义务](行为规范001.lean#L1096) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 26 条 · 义务](行为规范001.lean#L1100) · [第 28 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 31 条 · 义务](行为规范001.lean#L1104) · [第 32 条 · 义务](行为规范001.lean#L1108) · [第 33 条 · 义务](行为规范001.lean#L1112) · [第 34 条 · 义务](行为规范001.lean#L1116) · [第 35 条 · 条件义务](条文补录401.lean#L288) · [第 37 条 · 任一情形](条文补录001.lean#L525) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L221) · [第 42 条 · 参照执行与事项核对](条文补录8501.lean#L95) · [第 43 条 · 施行日](条文补录001.lean#L546) |
 | [辽宁省兵役工作条例](原文/辽宁省兵役工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017206cd986f3b3c) | 31 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L109) · [第 8 条 · 年满周岁](条文补录101.lean#L389) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 12 条 · 阶段义务](条文补录501.lean#L275) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L221) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L324) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L335) |
 | [辽宁省实施《中华人民共和国人民防空法》办法](原文/辽宁省实施《中华人民共和国人民防空法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fffe534141) | 26 | [第 2 条 · 义务](行为规范002.lean#L811) · [第 4 条 · 条件义务](条文补录401.lean#L977) · [第 7 条 · 义务](行为规范002.lean#L815) · [第 10 条 · 阶段义务](条文补录501.lean#L496) · [第 16 条 · 义务](行为规范002.lean#L819) · [第 21 条 · 罚款区间](数值规则.lean#L555) · [第 22 条 · 罚款区间](条文补录001.lean#L1934) · [第 23 条 · 刑事责任分支](条文补录1001.lean#L689) · [第 24 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L702) |
-| [辽宁省实施《中华人民共和国农民专业合作社法》办法](原文/辽宁省实施《中华人民共和国农民专业合作社法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e4d471932ce) | 36 | [第 3 条 · 遵守执行核对](条文补录3801.lean#L180) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L403) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L100) · [第 6 条 · 可选行为记录](条文补录9901.lean#L240) · [第 7 条 · 普遍禁止](条文补录701.lean#L274) · [第 9 条 · 比例下限](条文补录101.lean#L843) · [第 11 条 · 逐年办理](条文补录1201.lean#L741) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L559) · [第 13 条 · 鼓励事项](条文补录1501.lean#L488) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L573) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L587) · [第 16 条 · 明列依据与办理记录核对](条文补录7401.lean#L296) · [第 17 条 · 鼓励事项](条文补录1501.lean#L502) · [第 19 条 · 主体许可行为](条文补录901.lean#L688) · [第 20 条 · 义务](行为规范002.lean#L856) · [第 21 条 · 工作措施与目标分列核对](条文补录10401.lean#L335) · [第 22 条 · 分句条件义务](条文补录601.lean#L1028) · [第 23 条 · 义务](行为规范002.lean#L860) · [第 24 条 · 义务](行为规范002.lean#L864) · [第 25 条 · 义务](行为规范002.lean#L868) · [第 26 条 · 同一记录办理事项核对](条文补录6701.lean#L427) · [第 27 条 · 另有规定例外核对](条文补录8001.lean#L116) · [第 28 条 · 并列义务](条文补录401.lean#L1055) · [第 30 条 · 明示途径核对](条文补录2701.lean#L168) · [第 31 条 · 行动优先性核对](条文补录2501.lean#L273) · [第 34 条 · 任一情形](条文补录001.lean#L1998) · [第 35 条 · 参照执行与事项核对](条文补录8501.lean#L235) |
-| [辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法](原文/辽宁省实施《中华人民共和国各级人民代表大会常务委员会监督法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197968d33952f44) | 73 | [第 3 条 · 报告报送要求](条文补录2401.lean#L180) · [第 4 条 · 许可条件与完整事项](条文补录2101.lean#L337) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 义务](行为规范002.lean#L875) · [第 8 条 · 义务](行为规范002.lean#L879) · [第 9 条 · 义务](行为规范002.lean#L883) · [第 10 条 · 条件义务](条文补录401.lean#L1068) · [第 11 条 · 公告发布主体](条文补录2201.lean#L597) · [第 12 条 · 分句条件义务](条文补录601.lean#L1041) · [第 13 条 · 阶段义务](条文补录501.lean#L522) · [第 14 条 · 事前履责分支核对](条文补录3701.lean#L306) · [第 15 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 16 条 · 条件义务](条文补录401.lean#L1081) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L544) · [第 18 条 · 期限余量](数值规则.lean#L594) · [第 19 条 · 分句条件义务](条文补录601.lean#L1054) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L558) · [第 23 条 · 义务](行为规范002.lean#L887) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L350) · [第 25 条 · 条件义务](条文补录401.lean#L1094) · [第 26 条 · 义务](行为规范002.lean#L891) · [第 27 条 · 义务](行为规范002.lean#L895) · [第 28 条 · 义务](行为规范002.lean#L899) · [第 29 条 · 义务](行为规范002.lean#L903) · [第 30 条 · 义务](行为规范002.lean#L907) · [第 31 条 · 义务](行为规范002.lean#L911) · [第 32 条 · 义务](行为规范002.lean#L915) · [第 33 条 · 阶段义务](条文补录501.lean#L535) · [第 34 条 · 义务](行为规范002.lean#L919) · [第 36 条 · 明确事项核对](条文补录3001.lean#L155) · [第 37 条 · 事前授权分支核对](条文补录3701.lean#L320) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L363) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L376) · [第 40 条 · 如实提供](条文补录1201.lean#L754) · [第 41 条 · 及时办理](条文补录1201.lean#L767) · [第 42 条 · 事项发生阶段核对](条文补录7001.lean#L131) · [第 43 条 · 按明文援引核对办理](条文补录9401.lean#L221) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L458) · [第 45 条 · 依法办理主体核对](条文补录5501.lean#L40) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L443) · [第 48 条 · 义务](行为规范002.lean#L923) · [第 49 条 · 分句条件义务](条文补录601.lean#L1067) · [第 50 条 · 制定文件](条文补录1601.lean#L792) · [第 51 条 · 可选行为记录](条文补录9901.lean#L259) · [第 52 条 · 可选行为记录](条文补录9901.lean#L278) · [第 53 条 · 及时办理](条文补录1201.lean#L780) · [第 54 条 · 书面可选程序核对](条文补录5801.lean#L24) · [第 55 条 · 明示记载内容核对](条文补录3001.lean#L168) · [第 56 条 · 行使条件与完整事项](条文补录2101.lean#L389) · [第 57 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 60 条 · 许可条件与完整事项](条文补录2101.lean#L402) · [第 61 条 · 义务](行为规范002.lean#L927) · [第 62 条 · 条件义务](条文补录401.lean#L1107) · [第 63 条 · 义务](行为规范002.lean#L931) · [第 64 条 · 条件许可行为](条文补录901.lean#L701) · [第 65 条 · 决定审批主体](条文补录2201.lean#L610) · [第 66 条 · 正向行为及其限定核对](条文补录7601.lean#L460) · [第 67 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 68 条 · 过半数](条文补录101.lean#L857) · [第 70 条 · 可选行为逐份记录核对](条文补录9101.lean#L246) · [第 71 条 · 按项核对办理要求](条文补录9301.lean#L335) · [第 72 条 · 主体许可行为](条文补录901.lean#L714) · [第 73 条 · 施行日](条文补录001.lean#L2017) |
-| [辽宁省实施《中华人民共和国国家通用语言文字法》规定](原文/辽宁省实施《中华人民共和国国家通用语言文字法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810cd6f5136) | 15 | [第 2 条 · 列举前两项归类核对](条文补录6101.lean#L164) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L459) · [第 4 条 · 义务](行为规范001.lean#L316) · [第 5 条 · 义务](行为规范001.lean#L320) · [第 6 条 · 同案履行及禁止核对](条文补录6001.lean#L220) · [第 7 条 · 参照事件与行动次序核对](条文补录8201.lean#L26) · [第 8 条 · 阶段义务](条文补录501.lean#L548) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L559) · [第 10 条 · 同案履行及禁止核对](条文补录6001.lean#L235) · [第 11 条 · 办理管理主体](条文补录2201.lean#L623) · [第 12 条 · 并列行为核对](条文补录2301.lean#L250) · [第 14 条 · 依法履行事项核对](条文补录5501.lean#L54) |
-| [辽宁省实施《中华人民共和国土地管理法》办法](原文/辽宁省实施《中华人民共和国土地管理法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0991362e2058) | 29 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L194) · [第 3 条 · 职责分工事项](条文补录801.lean#L521) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L311) · [第 5 条 · 会同办理](条文补录1201.lean#L793) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L264) · [第 8 条 · 层级职责核对](条文补录4701.lean#L103) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L352) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L334) · [第 12 条 · 条件义务](条文补录401.lean#L1120) · [第 13 条 · 并列三项任务](条文补录1101.lean#L611) · [第 14 条 · 文书及材料核对](条文补录3001.lean#L181) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L672) · [第 16 条 · 期限余量](数值规则.lean#L608) · [第 18 条 · 并列两项任务](条文补录1101.lean#L624) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L369) · [第 20 条 · 按项核对办理规定](条文补录9301.lean#L386) · [第 22 条 · 工作措施与目标分列核对](条文补录10401.lean#L354) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L601) · [第 24 条 · 分句条件义务](条文补录601.lean#L1080) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L181) · [第 26 条 · 制度建设动作核对](条文补录7201.lean#L116) · [第 27 条 · 加强工作](条文补录1701.lean#L298) · [第 28 条 · 义务](行为规范002.lean#L938) |
-| [辽宁省实施《中华人民共和国城乡规划法》办法](原文/辽宁省实施《中华人民共和国城乡规划法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe2d133f4b) | 55 | [第 3 条 · 规划方案核对](条文补录1401.lean#L351) · [第 4 条 · 职责分工事项](条文补录801.lean#L536) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L476) · [第 6 条 · 组织实施主体](条文补录2201.lean#L636) · [第 7 条 · 阶段义务](条文补录501.lean#L561) · [第 9 条 · 日数余量](条文补录001.lean#L2030) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L428) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L250) · [第 13 条 · 行动合法性核对](条文补录2501.lean#L286) · [第 14 条 · 并列义务](条文补录401.lean#L1133) · [第 15 条 · 主体许可行为](条文补录901.lean#L727) · [第 16 条 · 日数余量](条文补录001.lean#L2045) · [第 17 条 · 分项义务](条文补录301.lean#L1264) · [第 18 条 · 列举情形之一](条文补录301.lean#L1286) · [第 19 条 · 任一情形](条文补录001.lean#L2060) · [第 20 条 · 条件义务](条文补录401.lean#L1146) · [第 21 条 · 阶段义务](条文补录501.lean#L574) · [第 23 条 · 分句条件义务](条文补录601.lean#L1093) · [第 24 条 · 参照事件与行动次序核对](条文补录8201.lean#L41) · [第 25 条 · 条件义务](条文补录401.lean#L1159) · [第 27 条 · 日数余量](条文补录001.lean#L2076) · [第 28 条 · 办理管理主体](条文补录2201.lean#L649) · [第 29 条 · 期限余量](数值规则.lean#L623) · [第 31 条 · 日数余量](条文补录001.lean#L2089) · [第 32 条 · 日数余量](条文补录001.lean#L2104) · [第 33 条 · 日数余量](条文补录001.lean#L2119) · [第 34 条 · 任一情形](条文补录001.lean#L2135) · [第 35 条 · 日数余量](条文补录001.lean#L2156) · [第 36 条 · 任一情形](条文补录001.lean#L2170) · [第 37 条 · 日数余量](条文补录001.lean#L2188) · [第 38 条 · 数量上限](条文补录101.lean#L872) · [第 39 条 · 日数余量](条文补录001.lean#L2203) · [第 41 条 · 逐年办理](条文补录1201.lean#L806) · [第 42 条 · 义务和选项分句分别核对](条文补录10301.lean#L188) · [第 43 条 · 加强工作](条文补录1701.lean#L311) · [第 44 条 · 列举前两项归类核对](条文补录6101.lean#L181) · [第 45 条 · 义务](行为规范002.lean#L945) · [第 46 条 · 制定编制主体](条文补录2201.lean#L662) · [第 47 条 · 条件义务](条文补录401.lean#L1172) · [第 49 条 · 处分对象与直接责任核对](条文补录8701.lean#L107) · [第 50 条 · 处分对象与直接责任核对](条文补录8701.lean#L123) · [第 51 条 · 日数余量](条文补录001.lean#L2219) · [第 52 条 · 同版引条前件](条文补录10201.lean#L30) · [第 54 条 · 参照执行与事项核对](条文补录8501.lean#L249) |
-| [辽宁省实施《中华人民共和国妇女权益保障法》规定](原文/辽宁省实施《中华人民共和国妇女权益保障法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d672a78b01b1) | 24 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L641) · [第 2 条 · 义务](行为规范001.lean#L327) · [第 3 条 · 办理程度核对](条文补录2501.lean#L299) · [第 4 条 · 并列行为核对](条文补录2301.lean#L264) · [第 5 条 · 主语或事项与履行记录](条文补录10701.lean#L31) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L282) · [第 7 条 · 加强工作](条文补录1701.lean#L324) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L508) · [第 9 条 · 并列两项任务](条文补录1101.lean#L637) · [第 10 条 · 阶段禁止](条文补录501.lean#L587) · [第 11 条 · 义务](行为规范001.lean#L331) · [第 12 条 · 义务](行为规范001.lean#L335) · [第 13 条 · 义务](行为规范001.lean#L339) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L524) · [第 15 条 · 义务](行为规范001.lean#L343) · [第 17 条 · 条件禁令分支核对](条文补录3701.lean#L348) · [第 19 条 · 分句条件义务](条文补录601.lean#L1106) · [第 21 条 · 阶段义务](条文补录501.lean#L600) · [第 22 条 · 条件权利行使](条文补录901.lean#L753) |
-| [辽宁省实施《中华人民共和国工会法》规定](原文/辽宁省实施《中华人民共和国工会法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5c330018a1b1376ce734f) | 42 | [第 3 条 · 办理程度核对](条文补录2501.lean#L312) · [第 4 条 · 会同机构与办理环节](条文补录7501.lean#L56) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L540) · [第 6 条 · 选项和禁令分句分别核对](条文补录10301.lean#L204) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L586) · [第 8 条 · 支持职责核对](条文补录2801.lean#L416) · [第 9 条 · 许可条件与完整事项](条文补录2101.lean#L415) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L327) · [第 11 条 · 义务和禁令分句分别核对](条文补录10301.lean#L220) · [第 12 条 · 条件许可行为](条文补录901.lean#L766) · [第 13 条 · 期限余量](数值规则.lean#L637) · [第 14 条 · 数量上限](条文补录101.lean#L885) · [第 15 条 · 义务](行为规范002.lean#L952) · [第 16 条 · 组织职责核对](条文补录2801.lean#L429) · [第 17 条 · 阶段义务](条文补录501.lean#L613) · [第 18 条 · 如实提供](条文补录1201.lean#L819) · [第 19 条 · 阶段义务](条文补录501.lean#L626) · [第 20 条 · 同一记录可选事项核对](条文补录6701.lean#L475) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L712) · [第 22 条 · 会同职责核对](条文补录2801.lean#L442) · [第 23 条 · 支持职责核对](条文补录2801.lean#L455) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L300) · [第 27 条 · 条件授权分支核对](条文补录3701.lean#L362) · [第 28 条 · 许可条件与完整事项](条文补录2101.lean#L428) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L441) · [第 30 条 · 并列行为核对](条文补录2301.lean#L278) · [第 31 条 · 条件权利行使](条文补录901.lean#L779) · [第 32 条 · 可选行为逐份记录核对](条文补录9101.lean#L318) · [第 34 条 · 义务](行为规范002.lean#L956) · [第 36 条 · 日数余量](条文补录001.lean#L2232) · [第 37 条 · 应为事项正反记录核对](条文补录9701.lean#L732) · [第 38 条 · 义务](行为规范002.lean#L960) · [第 39 条 · 可选行为记录](条文补录9901.lean#L297) · [第 40 条 · 条件许可行为](条文补录901.lean#L792) |
-| [辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法](原文/辽宁省实施《中华人民共和国归侨侨眷权益保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286462152352) | 28 | [第 1 条 · 制定目的与具名依据核对](条文补录8301.lean#L192) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L263) · [第 4 条 · 办理事项与权限核对](条文补录9801.lean#L246) · [第 5 条 · 日数余量](条文补录001.lean#L2245) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L752) · [第 8 条 · 条件履责分支核对](条文补录3701.lean#L376) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 11 条 · 条件许可行为](条文补录901.lean#L805) · [第 12 条 · 行动合法性核对](条文补录2501.lean#L325) · [第 13 条 · 义务](行为规范002.lean#L967) · [第 14 条 · 分句条件义务](条文补录601.lean#L1119) · [第 16 条 · 条件权利行使](条文补录901.lean#L818) · [第 17 条 · 条件义务](条文补录401.lean#L1185) · [第 21 条 · 应为事项正反记录核对](条文补录9701.lean#L772) · [第 22 条 · 条件禁止](条文补录401.lean#L1198) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L572) · [第 24 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 25 条 · 办理管理主体](条文补录2201.lean#L688) · [第 26 条 · 期限余量](数值规则.lean#L650) · [第 27 条 · 参照执行与事项核对](条文补录8501.lean#L277) |
-| [辽宁省实施《中华人民共和国未成年人保护法》规定](原文/辽宁省实施《中华人民共和国未成年人保护法》规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128097b3d4b58) | 35 | [第 2 条 · 村居委员会职责](条文补录701.lean#L287) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L805) · [第 4 条 · 分句条件义务](条文补录601.lean#L1132) · [第 5 条 · 直接禁止行为](条文补录1301.lean#L585) · [第 6 条 · 列明手段与对应事项核对](条文补录9001.lean#L56) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L598) · [第 9 条 · 义务](行为规范002.lean#L974) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L454) · [第 11 条 · 规定要求核对](条文补录1401.lean#L364) · [第 12 条 · 同案履行及禁止核对](条文补录6001.lean#L265) · [第 13 条 · 加强工作](条文补录1701.lean#L337) · [第 15 条 · 并列行为核对](条文补录2301.lean#L292) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L556) · [第 17 条 · 条件义务](条文补录401.lean#L1211) · [第 18 条 · 办理程度核对](条文补录2501.lean#L338) · [第 19 条 · 对字限定与同案行为核对](条文补录8101.lean#L176) · [第 20 条 · 明示途径核对](条文补录2701.lean#L194) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L572) · [第 22 条 · 义务](行为规范002.lean#L978) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L491) · [第 24 条 · 立即办理](条文补录1201.lean#L832) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L611) · [第 27 条 · 同一记录办理事项核对](条文补录6701.lean#L507) · [第 28 条 · 条件权利行使](条文补录901.lean#L831) · [第 29 条 · 分句条件义务](条文补录601.lean#L1145) · [第 30 条 · 履行方式限定核对](条文补录6201.lean#L122) · [第 32 条 · 期限余量](数值规则.lean#L663) |
-| [辽宁省实施《中华人民共和国村民委员会组织法》办法](原文/辽宁省实施《中华人民共和国村民委员会组织法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f004e35f86c47) | 22 | [第 4 条 · 禁止行为逐份记录核对](条文补录9101.lean#L462) · [第 5 条 · 分项义务](条文补录301.lean#L1307) · [第 6 条 · 及时办理](条文补录1201.lean#L845) · [第 8 条 · 主体许可行为](条文补录901.lean#L844) · [第 9 条 · 明示承办与办理环节](条文补录6501.lean#L474) · [第 10 条 · 比例下限](条文补录101.lean#L896) · [第 11 条 · 清单职权适用](条文补录2001.lean#L251) · [第 12 条 · 另有规定援引核对](条文补录8001.lean#L131) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L600) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L624) · [第 15 条 · 过半数](条文补录101.lean#L911) · [第 16 条 · 数量下限](条文补录101.lean#L925) · [第 17 条 · 义务](行为规范001.lean#L350) · [第 18 条 · 并列义务](条文补录401.lean#L1224) · [第 19 条 · 并列两项任务](条文补录1101.lean#L650) · [第 20 条 · 条件义务](条文补录401.lean#L1237) · [第 21 条 · 组织实施主体](条文补录2201.lean#L727) |
-| [辽宁省实施《中华人民共和国民族区域自治法》办法](原文/辽宁省实施《中华人民共和国民族区域自治法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807eb3249ce) | 34 | [第 2 条 · 并列两项任务](条文补录1101.lean#L663) · [第 3 条 · 期限余量](数值规则.lean#L676) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L844) · [第 5 条 · 当时履责分支核对](条文补录3701.lean#L390) · [第 6 条 · 并列义务](条文补录401.lean#L1276) · [第 7 条 · 同案两步履行核对](条文补录6001.lean#L280) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L49) · [第 9 条 · 义务](行为规范002.lean#L985) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L1158) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L498) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L643) · [第 15 条 · 并列两项任务](条文补录1101.lean#L676) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L604) · [第 17 条 · 层级履行核对](条文补录4701.lean#L118) · [第 18 条 · 并列四项任务](条文补录1101.lean#L689) · [第 19 条 · 并列依据核对](条文补录2301.lean#L306) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1171) · [第 21 条 · 制定文件](条文补录1601.lean#L857) · [第 22 条 · 行动优先性核对](条文补录2501.lean#L364) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L620) · [第 24 条 · 并列两项任务](条文补录1101.lean#L702) · [第 25 条 · 阶段义务](条文补录501.lean#L639) · [第 26 条 · 加强工作力度核对](条文补录2801.lean#L481) · [第 27 条 · 并列三项任务](条文补录1101.lean#L715) · [第 29 条 · 加强工作](条文补录1701.lean#L363) · [第 30 条 · 许可条件与完整事项](条文补录2101.lean#L467) · [第 31 条 · 并列三项任务](条文补录1101.lean#L728) · [第 32 条 · 明示途径核对](条文补录2701.lean#L233) · [第 33 条 · 并列行为核对](条文补录2301.lean#L320) |
-| [辽宁省实施《中华人民共和国气象法》办法](原文/辽宁省实施《中华人民共和国气象法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285a490319aa) | 23 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L208) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L539) · [第 4 条 · 可选组织及规划](条文补录3101.lean#L614) · [第 5 条 · 义务](行为规范002.lean#L992) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L215) · [第 7 条 · 县级以上职责](条文补录701.lean#L313) · [第 8 条 · 条件义务](条文补录401.lean#L1289) · [第 9 条 · 条件禁止](条文补录401.lean#L1302) · [第 10 条 · 禁止事项正反记录核对](条文补录9701.lean#L832) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L663) · [第 12 条 · 并列行为核对](条文补录2301.lean#L334) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L454) · [第 14 条 · 义务](行为规范002.lean#L996) · [第 15 条 · 组织实施主体](条文补录2201.lean#L740) · [第 16 条 · 义务](行为规范002.lean#L1000) · [第 20 条 · 罚款上限](条文补录101.lean#L938) · [第 21 条 · 任一情形](条文补录001.lean#L2263) · [第 22 条 · 列举行为择一核对](条文补录4201.lean#L277) |
-| [辽宁省实施《中华人民共和国水法》办法](原文/辽宁省实施《中华人民共和国水法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c1e1cb0018c1ff485120d87) | 41 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L222) · [第 3 条 · 各级职责](条文补录701.lean#L326) · [第 4 条 · 列举前两项归类核对](条文补录6101.lean#L232) · [第 5 条 · 义务](行为规范002.lean#L1007) · [第 6 条 · 义务](行为规范002.lean#L1011) · [第 7 条 · 会同办理事项与权限核对](条文补录9801.lean#L264) · [第 8 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 9 条 · 规划方案核对](条文补录1401.lean#L390) · [第 10 条 · 阶段义务](条文补录501.lean#L652) · [第 11 条 · 条件禁止](条文补录401.lean#L1315) · [第 13 条 · 义务](行为规范002.lean#L1015) · [第 14 条 · 明示途径核对](条文补录2701.lean#L246) · [第 15 条 · 主体权利行使](条文补录901.lean#L857) · [第 16 条 · 明示途径核对](条文补录2701.lean#L259) · [第 17 条 · 办理管理主体](条文补录2201.lean#L753) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L676) · [第 19 条 · 禁止行为](条文补录001.lean#L2278) · [第 20 条 · 会同分工核对](条文补录4401.lean#L28) · [第 21 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 22 条 · 按明文援引核对办理](条文补录9401.lean#L240) · [第 23 条 · 条件义务](条文补录401.lean#L1328) · [第 24 条 · 明列依据与办理记录核对](条文补录7401.lean#L326) · [第 25 条 · 编制文件](条文补录1601.lean#L870) · [第 26 条 · 义务](行为规范002.lean#L1019) · [第 27 条 · 及时办理](条文补录1201.lean#L871) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L636) · [第 29 条 · 制定编制主体](条文补录2201.lean#L766) · [第 31 条 · 列举事迹择一核对](条文补录4201.lean#L291) · [第 33 条 · 罚款区间](数值规则.lean#L689) · [第 34 条 · 条件许可行为](条文补录901.lean#L870) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L715) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L728) · [第 39 条 · 履职行为行政处分核对](条文补录3401.lean#L138) |
-| [辽宁省实施《中华人民共和国献血法》办法](原文/辽宁省实施《中华人民共和国献血法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2e474f2f2ce4) | 22 | [第 3 条 · 鼓励事项](条文补录1501.lean#L544) · [第 5 条 · 义务](行为规范002.lean#L1026) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L341) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L490) · [第 9 条 · 可选办理方式](条文补录3101.lean#L628) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L689) · [第 11 条 · 清单权利适用](条文补录2001.lean#L265) · [第 13 条 · 阶段义务](条文补录501.lean#L665) · [第 15 条 · 任一情形](条文补录001.lean#L2301) · [第 19 条 · 刑事责任分支](条文补录1001.lean#L741) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L754) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L767) |
-| [辽宁省实施《中华人民共和国矿山安全法》办法](原文/辽宁省实施《中华人民共和国矿山安全法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128681fac26d3) | 59 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L236) · [第 3 条 · 加强工作](条文补录1701.lean#L376) · [第 6 条 · 义务](行为规范002.lean#L1033) · [第 8 条 · 为字限定与同案行为核对](条文补录8101.lean#L191) · [第 9 条 · 标准规范核对](条文补录1401.lean#L403) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L506) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L249) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L852) · [第 13 条 · 并列义务](条文补录401.lean#L1341) · [第 14 条 · 条件禁止](条文补录401.lean#L1354) · [第 16 条 · 编制文件](条文补录1601.lean#L883) · [第 17 条 · 禁止事项正反记录核对](条文补录9701.lean#L872) · [第 18 条 · 清单义务适用](条文补录2001.lean#L279) · [第 21 条 · 义务](行为规范002.lean#L1037) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L702) · [第 23 条 · 遵守执行核对](条文补录3801.lean#L250) · [第 24 条 · 择一事由和适用性核对](条文补录7901.lean#L61) · [第 25 条 · 义务](行为规范002.lean#L1041) · [第 26 条 · 列举情形择一核对](条文补录4201.lean#L305) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L272) · [第 29 条 · 列举前两项分别核对](条文补录6101.lean#L266) · [第 31 条 · 单项禁止记录核对](条文补录10101.lean#L152) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L896) · [第 34 条 · 列举前两项归类核对](条文补录6101.lean#L283) · [第 35 条 · 义务](行为规范002.lean#L1045) · [第 37 条 · 义务](行为规范002.lean#L1049) · [第 38 条 · 同案两步履行核对](条文补录6001.lean#L295) · [第 39 条 · 义务](行为规范002.lean#L1053) · [第 41 条 · 数量下限](条文补录101.lean#L954) · [第 42 条 · 义务](行为规范002.lean#L1057) · [第 43 条 · 正向行为及其限定核对](条文补录7601.lean#L652) · [第 44 条 · 义务](行为规范002.lean#L1061) · [第 45 条 · 义务](行为规范002.lean#L1065) · [第 46 条 · 义务](行为规范002.lean#L1069) · [第 47 条 · 分工和事项分别核对](条文补录6801.lean#L115) · [第 48 条 · 义务](行为规范002.lean#L1073) · [第 49 条 · 主语或事项与履行记录](条文补录10701.lean#L67) · [第 50 条 · 条件权利行使](条文补录901.lean#L883) · [第 52 条 · 列举情形择一核对](条文补录4201.lean#L319) · [第 54 条 · 任一情形](条文补录001.lean#L2317) · [第 56 条 · 条件许可行为](条文补录901.lean#L896) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L780) · [第 58 条 · 办理管理主体](条文补录2201.lean#L779) |
-| [辽宁省实施《中华人民共和国科学技术进步法》办法](原文/辽宁省实施《中华人民共和国科学技术进步法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ff30e8406d) | 56 | [第 2 条 · 另有规定例外核对](条文补录8001.lean#L146) · [第 3 条 · 实际情况和需要核对](条文补录7401.lean#L356) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L85) · [第 6 条 · 分工和明示地域核对](条文补录6801.lean#L130) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L657) · [第 12 条 · 办理程度核对](条文补录2501.lean#L377) · [第 13 条 · 办理程度核对](条文补录2501.lean#L390) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L909) · [第 15 条 · 并列两项任务](条文补录1101.lean#L741) · [第 16 条 · 同案两步履行核对](条文补录6001.lean#L310) · [第 17 条 · 义务](行为规范001.lean#L357) · [第 18 条 · 义务](行为规范001.lean#L361) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L671) · [第 20 条 · 义务](行为规范001.lean#L365) · [第 21 条 · 实际情况和需要核对](条文补录7401.lean#L371) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L685) · [第 24 条 · 并列行动分别核对](条文补录6001.lean#L325) · [第 25 条 · 可选事项正反记录核对](条文补录9701.lean#L892) · [第 26 条 · 会同机构与办理环节](条文补录7501.lean#L86) · [第 27 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L152) · [第 29 条 · 两类引用要求核对](条文补录5201.lean#L342) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L699) · [第 31 条 · 政策表述与事项](条文补录1901.lean#L713) · [第 33 条 · 主体许可行为](条文补录901.lean#L909) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L727) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L480) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L103) · [第 39 条 · 各级职责](条文补录701.lean#L339) · [第 40 条 · 可选行为记录](条文补录9901.lean#L316) · [第 42 条 · 应为事项正反记录核对](条文补录9701.lean#L912) · [第 43 条 · 明列依据与办理记录核对](条文补录7401.lean#L386) · [第 44 条 · 数量下限](条文补录101.lean#L970) · [第 47 条 · 明示承办与办理环节](条文补录6501.lean#L522) · [第 48 条 · 义务](行为规范001.lean#L369) · [第 49 条 · 政策表述与资格](条文补录1901.lean#L741) · [第 50 条 · 可选组织及规划](条文补录3101.lean#L642) · [第 51 条 · 义务](行为规范001.lean#L373) · [第 52 条 · 可选组织及规划](条文补录3101.lean#L656) · [第 53 条 · 事项发生阶段核对](条文补录7001.lean#L146) · [第 54 条 · 列举行为择一核对](条文补录4201.lean#L333) · [第 55 条 · 办理管理主体](条文补录2201.lean#L792) |
-| [辽宁省实施《中华人民共和国红十字会法》办法](原文/辽宁省实施《中华人民共和国红十字会法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197969600334d1c) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L671) · [第 3 条 · 许可条件与完整事项](条文补录2101.lean#L493) · [第 6 条 · 明示途径核对](条文补录2701.lean#L285) · [第 7 条 · 鼓励事项](条文补录1501.lean#L558) · [第 10 条 · 可选组织及规划](条文补录3101.lean#L670) · [第 11 条 · 可选办理方式](条文补录3101.lean#L684) · [第 12 条 · 条件下的义务与禁止](条文补录601.lean#L1184) · [第 13 条 · 同案两步履行核对](条文补录6001.lean#L340) · [第 14 条 · 并列行为核对](条文补录2301.lean#L348) · [第 17 条 · 禁止](行为规范001.lean#L380) · [第 18 条 · 明列依据与办理记录核对](条文补录7401.lean#L401) · [第 19 条 · 两类引用要求核对](条文补录5201.lean#L357) · [第 20 条 · 义务](行为规范001.lean#L384) |
-| [辽宁省实施《中华人民共和国野生动物保护法》办法](原文/辽宁省实施《中华人民共和国野生动物保护法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286a72572901) | 42 | [第 6 条 · 制定编制主体](条文补录2201.lean#L805) · [第 9 条 · 条件义务](条文补录401.lean#L1367) · [第 10 条 · 及时办理](条文补录1201.lean#L884) · [第 11 条 · 立即办理](条文补录1201.lean#L897) · [第 12 条 · 制定编制主体](条文补录2201.lean#L818) · [第 13 条 · 义务](行为规范002.lean#L1080) · [第 14 条 · 义务](行为规范002.lean#L1084) · [第 16 条 · 分句条件义务](条文补录601.lean#L1197) · [第 18 条 · 义务](行为规范002.lean#L1088) · [第 22 条 · 条件义务](条文补录401.lean#L1380) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L404) · [第 27 条 · 并列行为核对](条文补录2301.lean#L362) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L418) · [第 29 条 · 任一情形](条文补录001.lean#L2334) · [第 34 条 · 明列依据与办理记录核对](条文补录7401.lean#L416) · [第 35 条 · 明列依据与办理记录核对](条文补录7401.lean#L431) · [第 37 条 · 司法机关追究分支](条文补录1001.lean#L793) |
-| [辽宁省实施《中华人民共和国防洪法》办法](原文/辽宁省实施《中华人民共和国防洪法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e18101723a6467775954) | 46 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L264) · [第 4 条 · 义务](行为规范002.lean#L1095) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 6 条 · 义务和义务分句分别核对](条文补录10301.lean#L236) · [第 7 条 · 按项核对办理规定](条文补录9301.lean#L403) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L922) · [第 9 条 · 义务](行为规范002.lean#L1099) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L121) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L715) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L282) · [第 14 条 · 组织职责核对](条文补录2801.lean#L494) · [第 15 条 · 义务](行为规范002.lean#L1103) · [第 16 条 · 两类引用要求核对](条文补录5201.lean#L372) · [第 18 条 · 清单禁止适用](条文补录2001.lean#L293) · [第 19 条 · 依法办理主体核对](条文补录5501.lean#L82) · [第 20 条 · 标准规范核对](条文补录1401.lean#L416) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L728) · [第 23 条 · 义务](行为规范002.lean#L1107) · [第 24 条 · 义务](行为规范002.lean#L1111) · [第 25 条 · 义务](行为规范002.lean#L1115) · [第 26 条 · 义务](行为规范002.lean#L1119) · [第 27 条 · 义务履行逐份记录核对](条文补录9101.lean#L516) · [第 28 条 · 制定编制主体](条文补录2201.lean#L831) · [第 29 条 · 义务](行为规范002.lean#L1123) · [第 32 条 · 组织实施主体](条文补录2201.lean#L844) · [第 33 条 · 建立与健全事项](条文补录1601.lean#L935) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L668) · [第 35 条 · 义务](行为规范002.lean#L1127) · [第 36 条 · 义务](行为规范002.lean#L1131) · [第 37 条 · 义务](行为规范002.lean#L1135) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L755) · [第 39 条 · 办理程度核对](条文补录2501.lean#L403) · [第 40 条 · 罚款区间](数值规则.lean#L702) · [第 41 条 · 罚款上限](条文补录101.lean#L982) · [第 42 条 · 任一情形](条文补录001.lean#L2351) · [第 43 条 · 组织实施主体](条文补录2201.lean#L857) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L538) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L806) |
-| [辽宁省客运出租汽车管理条例](原文/辽宁省客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817a3c75839) | 64 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L210) · [第 2 条 · 地域和事项](条文补录301.lean#L1334) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 4 条 · 直接负责事项](条文补录801.lean#L566) · [第 5 条 · 行动优先性核对](条文补录2501.lean#L416) · [第 6 条 · 并列五项任务](条文补录1101.lean#L754) · [第 7 条 · 层级履行核对](条文补录4701.lean#L133) · [第 8 条 · 条件许可行为](条文补录901.lean#L922) · [第 9 条 · 决定审批主体](条文补录2201.lean#L870) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L432) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L741) · [第 12 条 · 清单义务适用](条文补录2001.lean#L307) · [第 13 条 · 清单义务适用](条文补录2001.lean#L321) · [第 14 条 · 分项义务](条文补录301.lean#L1350) · [第 15 条 · 日数余量](条文补录001.lean#L2366) · [第 16 条 · 行动与明示依据核对](条文补录2501.lean#L429) · [第 17 条 · 期限余量](数值规则.lean#L715) · [第 18 条 · 全部条件](条文补录001.lean#L2381) · [第 19 条 · 日数余量](条文补录001.lean#L2399) · [第 20 条 · 提前量](条文补录101.lean#L998) · [第 21 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L101) · [第 22 条 · 分项义务](条文补录301.lean#L1371) · [第 23 条 · 分项义务](条文补录301.lean#L1396) · [第 24 条 · 禁止行为](条文补录001.lean#L2412) · [第 25 条 · 登记备案要求](条文补录2401.lean#L193) · [第 26 条 · 义务](行为规范002.lean#L1142) · [第 27 条 · 分项义务](条文补录301.lean#L1422) · [第 28 条 · 分项义务](条文补录301.lean#L1442) · [第 29 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L116) · [第 30 条 · 分项义务](条文补录301.lean#L1460) · [第 31 条 · 分项义务](条文补录301.lean#L1485) · [第 32 条 · 两项禁止](条文补录601.lean#L1210) · [第 33 条 · 备案报送路径与载明机关](条文补录7801.lean#L55) · [第 34 条 · 签署事项核对](条文补录3001.lean#L194) · [第 35 条 · 列举前两项分别核对](条文补录6101.lean#L300) · [第 37 条 · 分项义务](条文补录301.lean#L1508) · [第 38 条 · 分项义务](条文补录301.lean#L1529) · [第 39 条 · 条件义务](条文补录401.lean#L1393) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L961) · [第 41 条 · 义务](行为规范002.lean#L1146) · [第 42 条 · 义务](行为规范002.lean#L1150) · [第 43 条 · 义务](行为规范002.lean#L1154) · [第 44 条 · 义务](行为规范002.lean#L1158) · [第 45 条 · 条件禁止](条文补录401.lean#L1406) · [第 46 条 · 任一情形](条文补录001.lean#L2429) · [第 47 条 · 任一情形](条文补录001.lean#L2445) · [第 48 条 · 禁止](行为规范002.lean#L1162) · [第 49 条 · 义务](行为规范002.lean#L1166) · [第 50 条 · 工作日数余量](条文补录001.lean#L2463) · [第 51 条 · 列举行为择一核对](条文补录4201.lean#L347) · [第 53 条 · 任一情形](条文补录001.lean#L2477) · [第 54 条 · 明示承办与办理环节](条文补录6501.lean#L554) · [第 55 条 · 列举行为择一核对](条文补录4201.lean#L361) · [第 56 条 · 条件许可行为](条文补录901.lean#L935) · [第 57 条 · 限期指令核对](条文补录2601.lean#L194) · [第 58 条 · 可选事项正反记录核对](条文补录9701.lean#L932) · [第 59 条 · 任一情形](条文补录001.lean#L2492) · [第 60 条 · 条件许可行为](条文补录901.lean#L948) · [第 61 条 · 任一情形](条文补录001.lean#L2508) · [第 62 条 · 法律法规转致](条文补录1001.lean#L819) · [第 63 条 · 列明手段与对应事项核对](条文补录9001.lean#L71) |
-| [辽宁省就业促进条例](原文/辽宁省就业促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862ca1421d6) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L686) · [第 2 条 · 地域和事项](条文补录301.lean#L1550) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L139) · [第 4 条 · 义务](行为规范003.lean#L12) · [第 5 条 · 直接负责事项](条文补录801.lean#L581) · [第 7 条 · 明列依据与办理记录核对](条文补录7401.lean#L446) · [第 8 条 · 事后授权分支核对](条文补录3701.lean#L446) · [第 9 条 · 阶段义务](条文补录501.lean#L678) · [第 10 条 · 义务](行为规范003.lean#L16) · [第 11 条 · 并列行为核对](条文补录2301.lean#L376) · [第 12 条 · 按明文援引核对办理](条文补录9401.lean#L259) · [第 13 条 · 义务](行为规范003.lean#L20) · [第 14 条 · 义务](行为规范003.lean#L24) · [第 15 条 · 义务](行为规范003.lean#L28) · [第 16 条 · 禁止行为](条文补录001.lean#L2526) · [第 17 条 · 按项核对权利行使](条文补录9301.lean#L420) · [第 18 条 · 义务](行为规范003.lean#L32) · [第 19 条 · 义务](行为规范003.lean#L36) · [第 20 条 · 义务](行为规范003.lean#L40) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L555) · [第 22 条 · 批准或同意等前提](条文补录501.lean#L691) · [第 23 条 · 原则适用核对](条文补录3801.lean#L278) · [第 24 条 · 并列三项任务](条文补录1101.lean#L767) · [第 25 条 · 禁止行为](条文补录001.lean#L2544) · [第 26 条 · 义务](行为规范003.lean#L44) · [第 27 条 · 义务](行为规范003.lean#L48) · [第 28 条 · 鼓励事项](条文补录1501.lean#L572) · [第 29 条 · 义务](行为规范003.lean#L52) · [第 30 条 · 义务](行为规范003.lean#L56) · [第 31 条 · 义务履行逐份记录核对](条文补录9101.lean#L534) · [第 32 条 · 义务](行为规范003.lean#L60) · [第 33 条 · 义务](行为规范003.lean#L64) · [第 34 条 · 明示办理依据核对](条文补录6301.lean#L26) · [第 35 条 · 许可条件与方式](条文补录2101.lean#L506) · [第 36 条 · 列举前两项分别核对](条文补录6101.lean#L317) · [第 38 条 · 列举行为行政处分核对](条文补录3401.lean#L152) |
-| [辽宁省市场中介组织管理条例](原文/辽宁省市场中介组织管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fe62723f86) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L228) · [第 2 条 · 地域和事项](条文补录301.lean#L1566) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L974) · [第 6 条 · 义务](行为规范003.lean#L71) · [第 7 条 · 义务](行为规范003.lean#L75) · [第 8 条 · 条件权利行使](条文补录901.lean#L961) · [第 9 条 · 法律法规转致](条文补录1001.lean#L832) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L1223) · [第 11 条 · 义务](行为规范003.lean#L79) · [第 12 条 · 两项禁止](条文补录601.lean#L1236) · [第 13 条 · 禁止行为逐份记录核对](条文补录9101.lean#L552) · [第 14 条 · 条件义务](条文补录401.lean#L1419) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L570) · [第 17 条 · 义务](行为规范003.lean#L83) · [第 18 条 · 加强工作](条文补录1701.lean#L389) · [第 19 条 · 禁止行为](条文补录001.lean#L2568) · [第 20 条 · 另有规定例外核对](条文补录8001.lean#L161) · [第 21 条 · 义务](行为规范003.lean#L87) · [第 22 条 · 及时办理](条文补录1201.lean#L910) · [第 23 条 · 阶段义务](条文补录501.lean#L704) · [第 24 条 · 办理程度核对](条文补录2501.lean#L442) · [第 25 条 · 登记备案要求](条文补录2401.lean#L206) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L684) · [第 28 条 · 义务](行为规范003.lean#L91) · [第 29 条 · 义务](行为规范003.lean#L95) · [第 30 条 · 条件下的两项禁止](条文补录601.lean#L1249) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L355) · [第 32 条 · 刑事责任分支](条文补录1001.lean#L845) · [第 33 条 · 罚款区间](数值规则.lean#L729) · [第 34 条 · 罚款区间](条文补录001.lean#L2591) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L375) · [第 36 条 · 直接适用与事项核对](条文补录8501.lean#L291) |
-| [辽宁省市政公用设施保护条例](原文/辽宁省市政公用设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288c126942af) | 42 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L701) · [第 4 条 · 职责分工事项](条文补录801.lean#L596) · [第 5 条 · 制定编制主体](条文补录2201.lean#L883) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L157) · [第 7 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L42) · [第 8 条 · 禁止行为](条文补录001.lean#L2604) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L1262) · [第 10 条 · 条件禁止](条文补录401.lean#L1432) · [第 11 条 · 禁止](行为规范003.lean#L102) · [第 12 条 · 禁止](行为规范003.lean#L106) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L923) · [第 14 条 · 义务](行为规范003.lean#L110) · [第 15 条 · 禁止行为](条文补录001.lean#L2621) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L936) · [第 17 条 · 条件义务](条文补录401.lean#L1445) · [第 18 条 · 禁止行为](条文补录001.lean#L2641) · [第 19 条 · 条件义务](条文补录401.lean#L1458) · [第 21 条 · 并列行为核对](条文补录2301.lean#L390) · [第 22 条 · 禁止行为](条文补录001.lean#L2660) · [第 23 条 · 必经手续要求](条文补录3501.lean#L41) · [第 24 条 · 禁止行为](条文补录001.lean#L2682) · [第 25 条 · 期限余量](数值规则.lean#L742) · [第 26 条 · 禁止](行为规范003.lean#L114) · [第 27 条 · 禁止行为](条文补录001.lean#L2701) · [第 28 条 · 禁止](行为规范003.lean#L118) · [第 29 条 · 必经手续要求](条文补录3501.lean#L55) · [第 30 条 · 履行时间限定核对](条文补录6201.lean#L154) · [第 31 条 · 禁止行为](条文补录001.lean#L2722) · [第 32 条 · 同案两步履行核对](条文补录6001.lean#L370) · [第 33 条 · 禁止](行为规范003.lean#L122) · [第 34 条 · 罚款上限](条文补录101.lean#L1010) · [第 35 条 · 罚款上限](条文补录101.lean#L1022) · [第 37 条 · 司法机关追究分支](条文补录1001.lean#L858) · [第 38 条 · 司法机关追究分支](条文补录1001.lean#L871) · [第 39 条 · 明列依据与办理记录核对](条文补录7401.lean#L461) · [第 40 条 · 可选行为逐份记录核对](条文补录9101.lean#L588) · [第 41 条 · 明示承办与办理环节](条文补录6501.lean#L570) |
-| [辽宁省建设工程质量条例](原文/辽宁省建设工程质量条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b897301979693d62b4d17) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L716) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L131) · [第 3 条 · 法律法规转致](条文补录1001.lean#L884) · [第 4 条 · 职责分工事项](条文补录801.lean#L611) · [第 5 条 · 制度运行与推行核对](条文补录7201.lean#L131) · [第 6 条 · 主体权利行使](条文补录901.lean#L974) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L507) · [第 10 条 · 阶段义务](条文补录501.lean#L717) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L949) · [第 12 条 · 禁止](行为规范001.lean#L391) · [第 13 条 · 义务](行为规范001.lean#L395) · [第 14 条 · 禁止](行为规范001.lean#L399) · [第 15 条 · 分句条件义务](条文补录601.lean#L1275) · [第 16 条 · 义务](行为规范001.lean#L403) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L754) · [第 18 条 · 并列两项任务](条文补录1101.lean#L780) · [第 19 条 · 义务和禁令分句分别核对](条文补录10301.lean#L252) · [第 20 条 · 分项义务](条文补录301.lean#L1582) · [第 21 条 · 义务](行为规范001.lean#L407) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L606) · [第 23 条 · 对字限定与同案行为核对](条文补录8101.lean#L206) · [第 24 条 · 分项义务](条文补录301.lean#L1600) · [第 25 条 · 阶段义务](条文补录501.lean#L730) · [第 26 条 · 明示前提的承办核对](条文补录10601.lean#L80) · [第 27 条 · 按项核对办理规定](条文补录9301.lean#L437) · [第 28 条 · 条件许可行为](条文补录901.lean#L987) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L387) · [第 30 条 · 义务](行为规范001.lean#L411) · [第 31 条 · 义务](行为规范001.lean#L415) · [第 32 条 · 单类引用要求核对](条文补录5201.lean#L402) · [第 33 条 · 义务](行为规范001.lean#L419) · [第 35 条 · 两类引用要求核对](条文补录5201.lean#L417) · [第 38 条 · 司法机关追究分支](条文补录1001.lean#L897) · [第 39 条 · 司法机关追究分支](条文补录1001.lean#L910) · [第 40 条 · 司法机关追究分支](条文补录1001.lean#L923) · [第 41 条 · 法律法规转致](条文补录1001.lean#L936) · [第 42 条 · 条件许可行为](条文补录901.lean#L1000) · [第 43 条 · 明示承办与办理环节](条文补录6501.lean#L586) |
-| [辽宁省开发区条例](原文/辽宁省开发区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd016882ab90dc1771) | 38 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L731) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L68) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L281) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L467) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L987) · [第 6 条 · 批准或同意等前提](条文补录501.lean#L743) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L1288) · [第 8 条 · 义务](行为规范001.lean#L426) · [第 9 条 · 可选办理方式](条文补录3101.lean#L698) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L769) · [第 11 条 · 义务](行为规范001.lean#L430) · [第 12 条 · 义务](行为规范001.lean#L434) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L480) · [第 15 条 · 列明手段与对应事项核对](条文补录9001.lean#L86) · [第 16 条 · 编制文件](条文补录1601.lean#L1000) · [第 17 条 · 建立与健全事项](条文补录1601.lean#L1013) · [第 18 条 · 鼓励事项](条文补录1501.lean#L586) · [第 19 条 · 可选行为记录](条文补录9901.lean#L335) · [第 20 条 · 义务](行为规范001.lean#L438) · [第 21 条 · 对字限定与同案行为核对](条文补录8101.lean#L221) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L952) · [第 23 条 · 逐项分工核对](条文补录4301.lean#L108) · [第 25 条 · 可选行为记录](条文补录9901.lean#L354) · [第 26 条 · 加强工作](条文补录1701.lean#L402) · [第 27 条 · 义务](行为规范001.lean#L442) · [第 28 条 · 应为事项正反记录核对](条文补录9701.lean#L972) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L298) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L783) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L797) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L493) · [第 34 条 · 建立与健全事项](条文补录1601.lean#L1026) · [第 35 条 · 义务](行为规范001.lean#L446) · [第 36 条 · 禁止](行为规范001.lean#L450) · [第 37 条 · 可选参照与事项核对](条文补录8501.lean#L305) |
-| [辽宁省志愿服务条例](原文/辽宁省志愿服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10171067d33c87931) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L746) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L101) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1039) · [第 4 条 · 并列义务](条文补录401.lean#L1471) · [第 5 条 · 同一记录办理事项核对](条文补录6701.lean#L571) · [第 7 条 · 定义的属类与限定语核对](条文补录7301.lean#L116) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L175) · [第 9 条 · 逐项权利核对](条文补录4301.lean#L124) · [第 10 条 · 分项义务](条文补录301.lean#L1619) · [第 11 条 · 可选组织及规划](条文补录3101.lean#L712) · [第 12 条 · 可选行为记录](条文补录9901.lean#L373) · [第 13 条 · 定义的属类与限定语核对](条文补录7301.lean#L131) · [第 14 条 · 周期办理](条文补录1201.lean#L962) · [第 15 条 · 义务](行为规范003.lean#L129) · [第 16 条 · 义务](行为规范003.lean#L133) · [第 17 条 · 义务](行为规范003.lean#L137) · [第 18 条 · 可选组织及规划](条文补录3101.lean#L726) · [第 19 条 · 明列依据与办理记录核对](条文补录7401.lean#L476) · [第 21 条 · 向字限定与同案行为核对](条文补录8101.lean#L236) · [第 22 条 · 适应关系核对](条文补录2701.lean#L311) · [第 23 条 · 任一情形](条文补录001.lean#L2743) · [第 24 条 · 清单义务适用](条文补录2001.lean#L335) · [第 25 条 · 条件履责分支核对](条文补录3701.lean#L460) · [第 26 条 · 阶段义务](条文补录501.lean#L756) · [第 27 条 · 阶段义务](条文补录501.lean#L769) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L700) · [第 29 条 · 公示公开要求](条文补录2401.lean#L219) · [第 30 条 · 两项禁止](条文补录601.lean#L1301) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L587) · [第 32 条 · 许可条件与完整事项](条文补录2101.lean#L519) · [第 33 条 · 工作措施与目标分列核对](条文补录10401.lean#L373) · [第 34 条 · 办理程度核对](条文补录2501.lean#L455) · [第 35 条 · 主体许可行为](条文补录901.lean#L1013) · [第 36 条 · 依法办理主体核对](条文补录5501.lean#L96) · [第 38 条 · 已有规定转致核对](条文补录3301.lean#L82) |
-| [辽宁省惩戒严重失信行为规定](原文/辽宁省惩戒严重失信行为规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b2e00eb5c2c2c) | 12 | [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L603) · [第 7 条 · 期限余量](数值规则.lean#L755) · [第 9 条 · 清单义务适用](条文补录2001.lean#L349) · [第 10 条 · 条件义务](条文补录401.lean#L1484) · [第 11 条 · 制定文件](条文补录1601.lean#L1052) · [第 12 条 · 施行日](条文补录001.lean#L2761) |
-| [辽宁省技术市场管理条例](原文/辽宁省技术市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612869a9bb283f) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L761) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L319) · [第 4 条 · 另有规定例外核对](条文补录8001.lean#L176) · [第 5 条 · 对应履行行为与禁止行为](条文补录9501.lean#L54) · [第 6 条 · 义务](行为规范003.lean#L144) · [第 8 条 · 清单许可适用](条文补录2001.lean#L363) · [第 10 条 · 禁止行为](条文补录001.lean#L2774) · [第 11 条 · 定义的属类与限定语核对](条文补录7301.lean#L146) · [第 12 条 · 全部条件](条文补录002.lean#L14) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L716) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L491) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L432) · [第 17 条 · 期限余量](数值规则.lean#L769) · [第 18 条 · 条件许可行为](条文补录901.lean#L1026) · [第 19 条 · 按明文援引核对办理](条文补录9401.lean#L278) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L532) · [第 23 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L72) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L811) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L949) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L962) |
-| [辽宁省文化市场管理条例](原文/辽宁省文化市场管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b8973019796951dec4d19) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L791) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L292) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L767) · [第 5 条 · 职责分工事项](条文补录801.lean#L641) · [第 7 条 · 单项禁止记录核对](条文补录10101.lean#L172) · [第 8 条 · 正向行为及其限定核对](条文补录7601.lean#L764) · [第 9 条 · 期限余量](数值规则.lean#L782) · [第 10 条 · 分句条件义务](条文补录601.lean#L1314) · [第 11 条 · 分项义务](条文补录301.lean#L1643) · [第 12 条 · 义务](行为规范003.lean#L151) · [第 13 条 · 未满周岁](条文补录101.lean#L1033) · [第 14 条 · 两类引用要求核对](条文补录5201.lean#L462) · [第 15 条 · 主体权利行使](条文补录901.lean#L1052) · [第 17 条 · 义务](行为规范003.lean#L155) · [第 18 条 · 分项义务](条文补录301.lean#L1667) · [第 19 条 · 会同机构与办理环节](条文补录7501.lean#L101) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L1001) · [第 22 条 · 任一情形](条文补录002.lean#L32) · [第 24 条 · 两类引用要求核对](条文补录5201.lean#L477) · [第 26 条 · 遵照依据核对](条文补录2701.lean#L324) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L1014) |
-| [辽宁省文明行为促进条例](原文/辽宁省文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d736ac1018d7c5440fc2cce) | 41 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L246) · [第 2 条 · 地域和事项](条文补录301.lean#L1686) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L161) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L56) · [第 5 条 · 义务](行为规范003.lean#L162) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L780) · [第 9 条 · 主语或事项与履行记录](条文补录10701.lean#L193) · [第 11 条 · 按项核对政策支持](条文补录9301.lean#L454) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L140) · [第 14 条 · 逐项履行核对](条文补录4301.lean#L156) · [第 15 条 · 逐项履行和适用性核对](条文补录7901.lean#L79) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L172) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L188) · [第 20 条 · 逐项履行核对](条文补录4301.lean#L204) · [第 21 条 · 逐项履行核对](条文补录4301.lean#L220) · [第 22 条 · 逐项履行核对](条文补录4301.lean#L236) · [第 23 条 · 县级以上职责](条文补录701.lean#L352) · [第 24 条 · 并列四项任务](条文补录1101.lean#L806) · [第 25 条 · 并列三项任务](条文补录1101.lean#L819) · [第 26 条 · 将字限定与同案行为核对](条文补录8101.lean#L266) · [第 27 条 · 义务](行为规范003.lean#L166) · [第 29 条 · 工作措施与目标分列核对](条文补录10401.lean#L411) · [第 30 条 · 鼓励事项](条文补录1501.lean#L600) · [第 31 条 · 义务](行为规范003.lean#L170) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L642) · [第 33 条 · 义务](行为规范003.lean#L174) · [第 35 条 · 行动合法性核对](条文补录2501.lean#L468) · [第 37 条 · 责令改正事项核对](条文补录8901.lean#L101) · [第 38 条 · 责任转致核对](条文补录3301.lean#L96) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L1027) · [第 41 条 · 施行日](条文补录002.lean#L50) |
-| [辽宁省旅游条例](原文/辽宁省旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efea803ae5935) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L806) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L333) · [第 3 条 · 并列四项任务](条文补录1101.lean#L832) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L651) · [第 5 条 · 直接负责事项](条文补录801.lean#L656) · [第 6 条 · 义务](行为规范003.lean#L181) · [第 7 条 · 规划方案核对](条文补录1401.lean#L429) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L825) · [第 9 条 · 结合情形核对](条文补录2701.lean#L337) · [第 11 条 · 并列两项任务](条文补录1101.lean#L845) · [第 12 条 · 鼓励事项](条文补录1501.lean#L614) · [第 13 条 · 实际情况和需要核对](条文补录7401.lean#L521) · [第 14 条 · 支持职责核对](条文补录2801.lean#L520) · [第 15 条 · 会同分工核对](条文补录4401.lean#L44) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L839) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L740) · [第 18 条 · 规划方案核对](条文补录1401.lean#L442) · [第 19 条 · 条件义务](条文补录401.lean#L1497) · [第 20 条 · 义务](行为规范003.lean#L185) · [第 21 条 · 并列三项任务](条文补录1101.lean#L858) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L853) · [第 23 条 · 并列原则核对](条文补录1401.lean#L455) · [第 24 条 · 逐项权利行使核对](条文补录7901.lean#L97) · [第 25 条 · 分项义务](条文补录301.lean#L1702) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L780) · [第 27 条 · 逐项权利核对](条文补录4301.lean#L252) · [第 28 条 · 逐项禁令核对](条文补录4301.lean#L268) · [第 29 条 · 义务](行为规范003.lean#L189) · [第 31 条 · 同案两步履行核对](条文补录6001.lean#L385) · [第 32 条 · 应为事项正反记录核对](条文补录9701.lean#L1012) · [第 33 条 · 分项义务](条文补录301.lean#L1723) · [第 34 条 · 组织职责核对](条文补录2801.lean#L533) · [第 35 条 · 义务](行为规范003.lean#L193) · [第 36 条 · 标准规范核对](条文补录1401.lean#L468) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L1327) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L1340) · [第 39 条 · 义务](行为规范003.lean#L197) · [第 40 条 · 并列两项任务](条文补录1101.lean#L871) · [第 42 条 · 并列行为核对](条文补录2301.lean#L418) · [第 43 条 · 期限余量](数值规则.lean#L795) · [第 44 条 · 义务](行为规范003.lean#L201) · [第 45 条 · 义务](行为规范003.lean#L205) · [第 46 条 · 条件与规范方向核对](条文补录7001.lean#L161) · [第 47 条 · 分句条件义务](条文补录601.lean#L1353) · [第 49 条 · 责令事项核对](条文补录2601.lean#L208) · [第 50 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 51 条 · 责令事项核对](条文补录2601.lean#L222) · [第 52 条 · 责令事项核对](条文补录2601.lean#L236) · [第 53 条 · 事项发生阶段核对](条文补录7001.lean#L176) · [第 54 条 · 任一情形](条文补录002.lean#L63) |
 | [辽宁省机关团体企业事业单位治安保卫工作条例](原文/辽宁省机关团体企业事业单位治安保卫工作条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128612cb2204b) | 21 | [第 12 条 · 直接禁止行为](条文补录1301.lean#L793) · [第 14 条 · 司法机关追究分支](条文补录1001.lean#L1040) · [第 15 条 · 罚款区间](数值规则.lean#L811) · [第 17 条 · 条件许可行为](条文补录901.lean#L1065) · [第 18 条 · 义务](行为规范003.lean#L212) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L602) |
-| [辽宁省机动车污染防治条例](原文/辽宁省机动车污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171ee0acc98082a) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L821) · [第 3 条 · 地域和事项](条文补录301.lean#L1742) · [第 4 条 · 将字限定与同案行为核对](条文补录8101.lean#L281) · [第 5 条 · 职责分工事项](条文补录801.lean#L671) · [第 6 条 · 标准规范核对](条文补录1401.lean#L481) · [第 7 条 · 并列三项任务](条文补录1101.lean#L884) · [第 8 条 · 遵照依据核对](条文补录2701.lean#L350) · [第 9 条 · 义务](行为规范003.lean#L219) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L806) · [第 11 条 · 标准规范核对](条文补录1401.lean#L494) · [第 12 条 · 层级权限核对](条文补录4701.lean#L148) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L1065) · [第 14 条 · 义务与禁止](条文补录601.lean#L1366) · [第 15 条 · 义务](行为规范003.lean#L223) · [第 16 条 · 义务](行为规范003.lean#L227) · [第 17 条 · 分项义务](条文补录301.lean#L1758) · [第 18 条 · 条件禁止](条文补录401.lean#L1510) · [第 19 条 · 期限余量](数值规则.lean#L824) · [第 20 条 · 分句条件义务](条文补录601.lean#L1379) · [第 21 条 · 义务](行为规范003.lean#L231) · [第 22 条 · 义务](行为规范003.lean#L235) · [第 23 条 · 主体许可行为](条文补录901.lean#L1078) · [第 24 条 · 义务](行为规范003.lean#L239) · [第 27 条 · 限期指令核对](条文补录2601.lean#L250) · [第 28 条 · 限期指令核对](条文补录2601.lean#L264) · [第 29 条 · 明示承办与办理环节](条文补录6501.lean#L618) · [第 30 条 · 罚款区间](条文补录002.lean#L83) |
-| [辽宁省村民委员会选举办法](原文/辽宁省村民委员会选举办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017f0046b5566bf7) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L836) · [第 2 条 · 普遍禁止](条文补录701.lean#L365) · [第 3 条 · 会议承办候选逐项核对](条文补录6601.lean#L58) · [第 4 条 · 及时办理](条文补录1201.lean#L975) · [第 5 条 · 年满周岁](条文补录101.lean#L1044) · [第 7 条 · 直接负责事项](条文补录801.lean#L686) · [第 9 条 · 办理事项与权限核对](条文补录9801.lean#L318) · [第 10 条 · 分项义务](条文补录301.lean#L1780) · [第 15 条 · 期限余量](数值规则.lean#L839) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L796) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L212) · [第 18 条 · 义务和义务分句分别核对](条文补录10301.lean#L268) · [第 19 条 · 主语或事项与履行记录](条文补录10701.lean#L230) · [第 20 条 · 条件义务](条文补录401.lean#L1523) · [第 22 条 · 数量上限](条文补录101.lean#L1055) · [第 23 条 · 选项和选项分句分别核对](条文补录10301.lean#L284) · [第 24 条 · 义务](行为规范003.lean#L246) · [第 25 条 · 可选组织及规划](条文补录3101.lean#L754) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L819) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L832) · [第 28 条 · 数量上限](条文补录101.lean#L1067) · [第 29 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 33 条 · 备案报送路径与载明机关](条文补录7801.lean#L70) · [第 34 条 · 日数余量](条文补录002.lean#L97) · [第 35 条 · 日数余量](条文补录002.lean#L110) · [第 38 条 · 数量下限](条文补录101.lean#L1080) · [第 39 条 · 明示前提的承办核对](条文补录10601.lean#L97) · [第 40 条 · 列举情形之一](条文补录301.lean#L1805) · [第 41 条 · 日数余量](条文补录002.lean#L125) · [第 42 条 · 任一情形](条文补录002.lean#L138) |
-| [辽宁省林业有害生物防治条例](原文/辽宁省林业有害生物防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401825da2ad1c2d56) | 52 | [第 2 条 · 地域和事项](条文补录301.lean#L1824) · [第 7 条 · 义务](行为规范003.lean#L253) · [第 9 条 · 义务](行为规范003.lean#L257) · [第 10 条 · 义务](行为规范003.lean#L261) · [第 11 条 · 阶段义务](条文补录501.lean#L808) · [第 12 条 · 义务](行为规范003.lean#L265) · [第 16 条 · 条件义务](条文补录401.lean#L1536) · [第 17 条 · 义务](行为规范003.lean#L269) · [第 24 条 · 擅自行为限制](条文补录1301.lean#L845) · [第 31 条 · 并列义务](条文补录401.lean#L1549) · [第 34 条 · 擅自行为限制](条文补录1301.lean#L858) · [第 35 条 · 依明示要求办理](条文补录1801.lean#L506) · [第 37 条 · 义务](行为规范003.lean#L273) · [第 41 条 · 义务](行为规范003.lean#L277) · [第 44 条 · 任一情形](条文补录002.lean#L153) · [第 45 条 · 罚款区间](条文补录002.lean#L171) · [第 46 条 · 罚款区间](条文补录002.lean#L184) · [第 47 条 · 罚款区间](数值规则.lean#L852) · [第 48 条 · 罚款区间](条文补录002.lean#L205) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1053) · [第 52 条 · 施行日](条文补录002.lean#L218) |
-| [辽宁省林木种子管理条例](原文/辽宁省林木种子管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817208270701723a56c2571874) | 30 | [第 3 条 · 职责分工事项](条文补录801.lean#L701) · [第 4 条 · 按明文援引核对办理](条文补录9401.lean#L297) · [第 5 条 · 义务](行为规范003.lean#L284) · [第 6 条 · 义务](行为规范003.lean#L288) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L519) · [第 8 条 · 义务](行为规范003.lean#L292) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L471) · [第 11 条 · 期限余量](数值规则.lean#L865) · [第 13 条 · 工作日数余量](条文补录002.lean#L231) · [第 14 条 · 事后授权分支核对](条文补录3701.lean#L488) · [第 16 条 · 工作日数余量](条文补录002.lean#L246) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L988) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L812) · [第 21 条 · 工作日数余量](条文补录002.lean#L262) · [第 23 条 · 制定编制主体](条文补录2201.lean#L896) · [第 24 条 · 条件义务](条文补录401.lean#L1562) · [第 25 条 · 可选行为及其限定核对](条文补录7601.lean#L828) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1078) · [第 27 条 · 条件义务](条文补录401.lean#L1575) · [第 29 条 · 列举行为行政处分核对](条文补录3401.lean#L166) |
-| [辽宁省档案条例](原文/辽宁省档案条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193255741443d57) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L851) · [第 2 条 · 地域和事项](条文补录301.lean#L1840) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L1032) · [第 4 条 · 并列三项任务](条文补录1101.lean#L897) · [第 5 条 · 支持事项](条文补录1501.lean#L628) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L642) · [第 7 条 · 并列两项任务](条文补录1101.lean#L910) · [第 8 条 · 分项义务](条文补录301.lean#L1857) · [第 9 条 · 分项义务](条文补录301.lean#L1879) · [第 10 条 · 分项义务](条文补录301.lean#L1897) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L546) · [第 12 条 · 明列依据与可选行为核对](条文补录7401.lean#L536) · [第 13 条 · 及时办理](条文补录1201.lean#L1001) · [第 14 条 · 与字限定与同案行为核对](条文补录8101.lean#L296) · [第 15 条 · 会同职责核对](条文补录2801.lean#L559) · [第 16 条 · 依指定依据办理](条文补录1201.lean#L1014) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L844) · [第 18 条 · 阶段义务](条文补录501.lean#L821) · [第 19 条 · 并列义务](条文补录401.lean#L1588) · [第 21 条 · 并列五项任务](条文补录1101.lean#L923) · [第 22 条 · 及时办理](条文补录1201.lean#L1027) · [第 23 条 · 两项禁止](条文补录601.lean#L1392) · [第 24 条 · 分句条件义务](条文补录601.lean#L1405) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L867) · [第 26 条 · 规定要求核对](条文补录1401.lean#L507) · [第 27 条 · 规定要求核对](条文补录1401.lean#L520) · [第 28 条 · 列明手段与对应事项核对](条文补录9001.lean#L101) · [第 29 条 · 并列三项任务](条文补录1101.lean#L936) · [第 31 条 · 规定要求核对](条文补录1401.lean#L533) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L1091) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L881) · [第 34 条 · 列举前两项分别核对](条文补录6101.lean#L334) · [第 35 条 · 及时办理](条文补录1201.lean#L1040) · [第 36 条 · 建立或设立事项](条文补录1601.lean#L1104) · [第 37 条 · 法律法规转致](条文补录1001.lean#L1066) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1079) · [第 40 条 · 施行日](条文补录002.lean#L279) |
-| [辽宁省母婴保健条例](原文/辽宁省母婴保健条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f1c5f1e4f) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L866) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L306) · [第 4 条 · 义务](行为规范003.lean#L299) · [第 5 条 · 村居委员会职责](条文补录701.lean#L378) · [第 6 条 · 办理程度核对](条文补录2501.lean#L481) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L667) · [第 11 条 · 阶段义务](条文补录501.lean#L834) · [第 12 条 · 任一情形](条文补录002.lean#L292) · [第 14 条 · 义务](行为规范003.lean#L303) · [第 15 条 · 义务](行为规范003.lean#L307) · [第 16 条 · 条件义务](条文补录401.lean#L1601) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L871) · [第 21 条 · 义务](行为规范003.lean#L311) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L248) · [第 29 条 · 义务](行为规范003.lean#L315) · [第 32 条 · 阶段义务](条文补录501.lean#L847) · [第 33 条 · 阶段义务](条文补录501.lean#L860) · [第 34 条 · 阶段义务](条文补录501.lean#L873) · [第 35 条 · 制定文件](条文补录1601.lean#L1117) · [第 36 条 · 主体许可行为](条文补录901.lean#L1091) · [第 39 条 · 任一情形](条文补录002.lean#L308) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L389) · [第 45 条 · 文书及材料核对](条文补录3001.lean#L207) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L1092) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L634) |
-| [辽宁省民办教育促进条例](原文/辽宁省民办教育促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285443b413c7) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L881) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L347) · [第 3 条 · 义务](行为规范003.lean#L322) · [第 5 条 · 义务](行为规范003.lean#L326) · [第 6 条 · 条件义务](条文补录401.lean#L1614) · [第 7 条 · 制定编制主体](条文补录2201.lean#L909) · [第 8 条 · 日数余量](条文补录002.lean#L324) · [第 9 条 · 规定要求核对](条文补录1401.lean#L546) · [第 10 条 · 日数余量](条文补录002.lean#L343) · [第 11 条 · 期限余量](数值规则.lean#L879) · [第 12 条 · 义务](行为规范003.lean#L330) · [第 13 条 · 义务](行为规范003.lean#L334) · [第 15 条 · 义务](行为规范003.lean#L338) · [第 16 条 · 主体许可行为](条文补录901.lean#L1104) · [第 17 条 · 义务](行为规范003.lean#L342) · [第 18 条 · 义务](行为规范003.lean#L346) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L400) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L1130) · [第 21 条 · 义务](行为规范003.lean#L350) · [第 22 条 · 日数余量](条文补录002.lean#L356) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L895) · [第 24 条 · 制定编制主体](条文补录2201.lean#L922) · [第 25 条 · 两项措施逐项核对](条文补录10401.lean#L430) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L545) · [第 27 条 · 工作措施与目标分列核对](条文补录10401.lean#L449) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L860) · [第 30 条 · 日数余量](条文补录002.lean#L369) · [第 33 条 · 单类引用要求核对](条文补录5201.lean#L492) |
-| [辽宁省气象灾害防御条例](原文/辽宁省气象灾害防御条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d40168829fb94c170a) | 34 | [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L361) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L296) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L572) · [第 5 条 · 直接负责事项](条文补录801.lean#L716) · [第 6 条 · 根据实际情况办理](条文补录1801.lean#L532) · [第 7 条 · 会同办理](条文补录1201.lean#L1053) · [第 9 条 · 及时办理](条文补录1201.lean#L1066) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L876) · [第 11 条 · 并列四项任务](条文补录1101.lean#L949) · [第 12 条 · 并列两项任务](条文补录1101.lean#L962) · [第 14 条 · 乡镇和街道职责](条文补录701.lean#L391) · [第 15 条 · 加强工作](条文补录1701.lean#L415) · [第 16 条 · 根据实际情况办理](条文补录1801.lean#L545) · [第 17 条 · 在字限定与同案行为核对](条文补录8101.lean#L311) · [第 19 条 · 擅自行为限制](条文补录1301.lean#L884) · [第 21 条 · 加强工作](条文补录1701.lean#L428) · [第 22 条 · 根据实际情况办理](条文补录1801.lean#L558) · [第 23 条 · 分句条件义务](条文补录601.lean#L1418) · [第 24 条 · 及时办理](条文补录1201.lean#L1079) · [第 25 条 · 义务](行为规范003.lean#L357) · [第 26 条 · 分句条件义务](条文补录601.lean#L1431) · [第 27 条 · 义务与禁止](条文补录601.lean#L1444) · [第 28 条 · 鼓励事项](条文补录1501.lean#L656) · [第 29 条 · 义务](行为规范003.lean#L361) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L909) · [第 32 条 · 罚款区间](数值规则.lean#L892) · [第 33 条 · 另有规定援引核对](条文补录8001.lean#L191) · [第 34 条 · 施行日](条文补录002.lean#L384) |
-| [辽宁省水产苗种管理条例](原文/辽宁省水产苗种管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612853c711135b) | 27 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L264) · [第 5 条 · 义务](行为规范003.lean#L368) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L660) · [第 8 条 · 义务](行为规范003.lean#L372) · [第 9 条 · 义务](行为规范003.lean#L376) · [第 10 条 · 义务](行为规范003.lean#L380) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L897) · [第 14 条 · 全部条件](条文补录002.lean#L397) · [第 15 条 · 义务](行为规范003.lean#L384) · [第 18 条 · 义务](行为规范003.lean#L388) · [第 20 条 · 期限余量](数值规则.lean#L905) · [第 21 条 · 普遍禁止](条文补录701.lean#L404) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L1143) · [第 23 条 · 任一情形](条文补录002.lean#L414) · [第 24 条 · 任一情形](条文补录002.lean#L430) · [第 25 条 · 机关承办候选逐项核对](条文补录6601.lean#L74) |
-| [辽宁省水利工程管理条例](原文/辽宁省水利工程管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b149d62017b29a2f3411ca8) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L896) · [第 2 条 · 地域和事项](条文补录301.lean#L1918) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L585) · [第 4 条 · 职责分工事项](条文补录801.lean#L731) · [第 5 条 · 并列两项任务](条文补录1101.lean#L975) · [第 6 条 · 阶段义务](条文补录501.lean#L886) · [第 7 条 · 规划方案核对](条文补录1401.lean#L559) · [第 8 条 · 对应履行行为与禁止行为](条文补录9501.lean#L75) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L494) · [第 10 条 · 依规办理核对](条文补录3801.lean#L320) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L683) · [第 13 条 · 条件禁止](条文补录401.lean#L1627) · [第 14 条 · 数量下限](条文补录101.lean#L1095) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L1156) · [第 16 条 · 建立与健全事项](条文补录1601.lean#L1169) · [第 17 条 · 鼓励事项](条文补录1501.lean#L670) · [第 20 条 · 决定审批主体](条文补录2201.lean#L935) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L507) · [第 24 条 · 清单禁止适用](条文补录2001.lean#L377) · [第 26 条 · 分句条件义务](条文补录601.lean#L1457) · [第 27 条 · 登记备案要求](条文补录2401.lean#L232) · [第 28 条 · 依规办理核对](条文补录3801.lean#L334) · [第 29 条 · 鼓励事项](条文补录1501.lean#L684) · [第 30 条 · 明列事项的承办核对](条文补录10601.lean#L114) · [第 31 条 · 分工和事项分别核对](条文补录6801.lean#L145) · [第 32 条 · 义务](行为规范003.lean#L395) · [第 33 条 · 义务](行为规范003.lean#L399) · [第 34 条 · 单类引用要求核对](条文补录5201.lean#L507) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L910) · [第 36 条 · 禁止](行为规范003.lean#L403) · [第 38 条 · 罚款区间](数值规则.lean#L919) · [第 40 条 · 罚款区间](条文补录002.lean#L446) · [第 41 条 · 罚款区间](条文补录002.lean#L459) · [第 42 条 · 任一情形](条文补录002.lean#L476) · [第 43 条 · 列举情形择一核对](条文补录4201.lean#L403) · [第 45 条 · 施行日](条文补录002.lean#L492) |
-| [辽宁省水土保持条例](原文/辽宁省水土保持条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171f6f1c02f1f8b) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L911) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L348) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L311) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L598) · [第 5 条 · 直接负责事项](条文补录801.lean#L746) · [第 6 条 · 义务](行为规范003.lean#L410) · [第 7 条 · 义务](行为规范003.lean#L414) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L571) · [第 11 条 · 协调关系核对](条文补录2701.lean#L363) · [第 12 条 · 规划方案核对](条文补录1401.lean#L572) · [第 13 条 · 条件履责分支核对](条文补录3701.lean#L502) · [第 15 条 · 列举前两项归类核对](条文补录6101.lean#L351) · [第 16 条 · 条件与规范方向核对](条文补录7001.lean#L191) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L522) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L699) · [第 19 条 · 行动与明示依据核对](条文补录2501.lean#L520) · [第 20 条 · 数量上限](条文补录101.lean#L1108) · [第 21 条 · 分项义务](条文补录301.lean#L1936) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L892) · [第 24 条 · 制度运行与推行核对](条文补录7201.lean#L146) · [第 25 条 · 并列行为核对](条文补录2301.lean#L432) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L923) · [第 27 条 · 会同办理义务核对](条文补录4401.lean#L60) · [第 28 条 · 在字限定与同案行为核对](条文补录8101.lean#L326) · [第 29 条 · 纳入或列入事项](条文补录1601.lean#L1182) · [第 30 条 · 义务](行为规范003.lean#L418) · [第 31 条 · 办理管理主体](条文补录2201.lean#L948) · [第 33 条 · 办理管理主体](条文补录2201.lean#L961) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L908) · [第 35 条 · 直接禁止行为](条文补录1301.lean#L936) · [第 36 条 · 开展活动](条文补录1701.lean#L441) · [第 37 条 · 义务](行为规范003.lean#L422) · [第 38 条 · 责令事项核对](条文补录2601.lean#L278) · [第 39 条 · 责令改正主体](条文补录2201.lean#L974) · [第 42 条 · 限期指令核对](条文补录2601.lean#L292) · [第 43 条 · 限期指令核对](条文补录2601.lean#L306) · [第 44 条 · 任一情形](条文补录002.lean#L505) · [第 45 条 · 处罚转致核对](条文补录3301.lean#L110) |
-| [辽宁省水文条例](原文/辽宁省水文条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202c599ac32bf) | 31 | [第 2 条 · 地域和事项](条文补录301.lean#L1954) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1195) · [第 4 条 · 分工和明示地域核对](条文补录6801.lean#L160) · [第 5 条 · 加强工作](条文补录1701.lean#L454) · [第 6 条 · 遵照依据核对](条文补录2701.lean#L376) · [第 7 条 · 依法办理主体核对](条文补录5501.lean#L110) · [第 8 条 · 规划方案核对](条文补录1401.lean#L585) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L715) · [第 10 条 · 义务](行为规范003.lean#L429) · [第 11 条 · 义务](行为规范003.lean#L433) · [第 12 条 · 义务](行为规范003.lean#L437) · [第 13 条 · 决定审批主体](条文补录2201.lean#L987) · [第 14 条 · 正向行为及其限定核对](条文补录7601.lean#L924) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L949) · [第 16 条 · 组织职责核对](条文补录2801.lean#L611) · [第 17 条 · 组织实施主体](条文补录2201.lean#L1000) · [第 18 条 · 制度运行与推行核对](条文补录7201.lean#L161) · [第 19 条 · 并列三项任务](条文补录1101.lean#L988) · [第 20 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L172) · [第 21 条 · 禁止](行为规范003.lean#L441) · [第 22 条 · 批准或同意等前提](条文补录501.lean#L899) · [第 23 条 · 并列义务](条文补录401.lean#L1640) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L650) · [第 27 条 · 罚款区间](数值规则.lean#L932) · [第 28 条 · 罚款区间](条文补录002.lean#L524) · [第 29 条 · 列举行为择一核对](条文补录4201.lean#L417) · [第 30 条 · 处罚转致核对](条文补录3301.lean#L124) |
-| [辽宁省水污染防治条例](原文/辽宁省水污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a61301811401fbbc0e21) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L926) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L72) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L266) · [第 4 条 · 及时办理](条文补录1201.lean#L1092) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L417) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L176) · [第 8 条 · 明示途径核对](条文补录2701.lean#L389) · [第 9 条 · 会同机构与办理环节](条文补录7501.lean#L116) · [第 10 条 · 建立与健全事项](条文补录1601.lean#L1208) · [第 11 条 · 并列三项任务](条文补录1101.lean#L1001) · [第 12 条 · 纳入或列入事项](条文补录1601.lean#L1221) · [第 13 条 · 及时办理](条文补录1201.lean#L1105) · [第 14 条 · 数量下限](条文补录101.lean#L1121) · [第 16 条 · 会同办理](条文补录1201.lean#L1118) · [第 17 条 · 分项禁止](条文补录301.lean#L1970) · [第 18 条 · 条件义务](条文补录401.lean#L1653) · [第 19 条 · 办理依据核对](条文补录3801.lean#L362) · [第 20 条 · 并列三项任务](条文补录1101.lean#L1014) · [第 21 条 · 并列两项任务](条文补录1101.lean#L1027) · [第 22 条 · 条件义务](条文补录401.lean#L1666) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L584) · [第 24 条 · 将字限定与同案行为核对](条文补录8101.lean#L341) · [第 25 条 · 条件义务](条文补录401.lean#L1679) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L597) · [第 28 条 · 义务](行为规范003.lean#L448) · [第 29 条 · 依明示要求办理](条文补录1801.lean#L610) · [第 31 条 · 条件义务](条文补录401.lean#L1692) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L678) · [第 34 条 · 条件履责分支核对](条文补录3701.lean#L516) · [第 35 条 · 普遍禁止](条文补录701.lean#L430) · [第 36 条 · 分项禁止](条文补录301.lean#L1991) · [第 37 条 · 分项禁止](条文补录302.lean#L14) · [第 38 条 · 分项禁止](条文补录302.lean#L37) · [第 39 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L192) · [第 40 条 · 制定文件](条文补录1601.lean#L1234) · [第 41 条 · 义务](行为规范003.lean#L452) · [第 42 条 · 许可条件与依据](条文补录2101.lean#L558) · [第 43 条 · 任一情形](条文补录002.lean#L542) · [第 44 条 · 罚款区间](条文补录002.lean#L561) · [第 45 条 · 罚款区间](条文补录002.lean#L577) · [第 46 条 · 罚款区间](条文补录002.lean#L595) · [第 47 条 · 罚款区间](条文补录002.lean#L608) · [第 48 条 · 罚款区间](数值规则.lean#L945) · [第 49 条 · 罚款区间](条文补录002.lean#L621) · [第 50 条 · 罚款区间](条文补录002.lean#L634) · [第 51 条 · 处罚转致核对](条文补录3301.lean#L138) |
-| [辽宁省河道管理条例](原文/辽宁省河道管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819951e0520199521ba0a40156) | 41 | [第 2 条 · 地域和事项](条文补录302.lean#L59) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L624) · [第 5 条 · 义务](行为规范003.lean#L459) · [第 6 条 · 按项核对办理规定](条文补录9301.lean#L488) · [第 7 条 · 加强工作](条文补录1701.lean#L467) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L537) · [第 9 条 · 办理管理主体](条文补录2201.lean#L1013) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L962) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L975) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L988) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L1470) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L284) · [第 18 条 · 普遍禁止](条文补录701.lean#L443) · [第 19 条 · 义务](行为规范003.lean#L463) · [第 20 条 · 衔接关系核对](条文补录2701.lean#L402) · [第 21 条 · 条件义务](条文补录401.lean#L1705) · [第 22 条 · 分句条件义务](条文补录601.lean#L1483) · [第 23 条 · 条件义务](条文补录401.lean#L1718) · [第 24 条 · 义务](行为规范003.lean#L467) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L415) · [第 26 条 · 数量上限](条文补录101.lean#L1133) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L571) · [第 28 条 · 按明文援引核对办理](条文补录9401.lean#L316) · [第 29 条 · 义务](行为规范003.lean#L471) · [第 30 条 · 义务与禁止](条文补录601.lean#L1496) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1001) · [第 32 条 · 并列三项任务](条文补录1101.lean#L1040) · [第 33 条 · 义务](行为规范003.lean#L475) · [第 34 条 · 义务](行为规范003.lean#L479) · [第 35 条 · 并列义务](条文补录401.lean#L1731) · [第 36 条 · 罚款区间](数值规则.lean#L958) · [第 37 条 · 罚款区间](条文补录002.lean#L651) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L1105) · [第 40 条 · 法律法规转致](条文补录1001.lean#L1118) · [第 41 条 · 施行日](条文补录002.lean#L664) |
-| [辽宁省河长湖长制条例](原文/辽宁省河长湖长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f8359ac1e3029) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L941) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1247) · [第 6 条 · 分项义务](条文补录302.lean#L75) · [第 7 条 · 两类引用要求核对](条文补录5201.lean#L552) · [第 8 条 · 公告发布主体](条文补录2201.lean#L1026) · [第 9 条 · 分项义务](条文补录302.lean#L98) · [第 10 条 · 分项义务](条文补录302.lean#L118) · [第 11 条 · 分项义务](条文补录302.lean#L138) · [第 12 条 · 分项义务](条文补录302.lean#L157) · [第 13 条 · 分项义务](条文补录302.lean#L177) · [第 14 条 · 履行时间限定核对](条文补录6201.lean#L170) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L696) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L623) · [第 17 条 · 建立或设立事项](条文补录1601.lean#L1260) · [第 18 条 · 加强工作](条文补录1701.lean#L480) · [第 19 条 · 并列两项任务](条文补录1101.lean#L1053) · [第 20 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 21 条 · 周期办理](条文补录1201.lean#L1131) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L1273) · [第 23 条 · 及时办理](条文补录1201.lean#L1144) · [第 25 条 · 任一情形](条文补录002.lean#L677) |
-| [辽宁省法律援助条例](原文/辽宁省法律援助条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612817a9a35842) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L956) · [第 2 条 · 地域和事项](条文补录302.lean#L197) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L456) · [第 4 条 · 直接负责事项](条文补录801.lean#L761) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1066) · [第 8 条 · 列举情形择一核对](条文补录4201.lean#L431) · [第 9 条 · 可选申请及提议](条文补录3101.lean#L768) · [第 10 条 · 任一情形](条文补录002.lean#L693) · [第 11 条 · 日数余量](条文补录002.lean#L710) · [第 12 条 · 条件义务](条文补录401.lean#L1744) · [第 14 条 · 日数余量](条文补录002.lean#L729) · [第 15 条 · 清单义务适用](条文补录2001.lean#L391) · [第 16 条 · 任一情形](条文补录002.lean#L747) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L1509) · [第 18 条 · 工作日数余量](条文补录002.lean#L767) · [第 19 条 · 任一情形](条文补录002.lean#L785) · [第 21 条 · 期限余量](数值规则.lean#L971) · [第 22 条 · 列举情形之一](条文补录302.lean#L213) · [第 23 条 · 任一情形](条文补录002.lean#L802) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L1286) · [第 25 条 · 日数余量](条文补录002.lean#L819) · [第 26 条 · 义务](行为规范003.lean#L486) · [第 27 条 · 制定编制主体](条文补录2201.lean#L1039) · [第 29 条 · 逐项权利核对](条文补录4301.lean#L284) · [第 30 条 · 分项义务](条文补录302.lean#L237) · [第 31 条 · 逐项权利核对](条文补录4301.lean#L300) · [第 32 条 · 分项义务](条文补录302.lean#L259) · [第 33 条 · 条件义务](条文补录401.lean#L1757) · [第 36 条 · 责令事项核对](条文补录2601.lean#L320) · [第 37 条 · 列举情形择一核对](条文补录4201.lean#L445) · [第 38 条 · 刑事责任分支](条文补录1001.lean#L1131) · [第 40 条 · 分项释义同一对象核对](条文补录9201.lean#L146) |
-| [辽宁省法治宣传教育条例](原文/辽宁省法治宣传教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817282cc930172930c5de80d00) | 35 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L282) · [第 2 条 · 地域和事项](条文补录302.lean#L278) · [第 4 条 · 鼓励事项](条文补录1501.lean#L698) · [第 5 条 · 属地管辖及办理职责核对](条文补录8401.lean#L41) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L731) · [第 7 条 · 遵照依据核对](条文补录2701.lean#L428) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L747) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L636) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L763) · [第 11 条 · 分句条件义务](条文补录601.lean#L1522) · [第 12 条 · 建立与健全事项](条文补录1601.lean#L1299) · [第 13 条 · 义务](行为规范001.lean#L457) · [第 14 条 · 工作措施与目标分列核对](条文补录10401.lean#L468) · [第 15 条 · 义务](行为规范001.lean#L461) · [第 16 条 · 周期办理](条文补录1201.lean#L1157) · [第 17 条 · 义务](行为规范001.lean#L465) · [第 18 条 · 义务](行为规范001.lean#L469) · [第 21 条 · 义务](行为规范001.lean#L473) · [第 22 条 · 加强工作](条文补录1701.lean#L493) · [第 23 条 · 两项义务分句核对](条文补录4901.lean#L63) · [第 24 条 · 义务](行为规范001.lean#L477) · [第 25 条 · 主语或事项与履行记录](条文补录10701.lean#L302) · [第 26 条 · 纳入或列入事项](条文补录1601.lean#L1312) · [第 27 条 · 结合情形核对](条文补录2701.lean#L441) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L940) · [第 29 条 · 义务限定核对·行为方式](条文补录10001.lean#L117) · [第 30 条 · 鼓励事项](条文补录1501.lean#L712) · [第 31 条 · 明示途径核对](条文补录2701.lean#L454) · [第 32 条 · 纳入或列入事项](条文补录1601.lean#L1325) · [第 33 条 · 主体许可行为](条文补录901.lean#L1117) · [第 34 条 · 列举行为择一核对](条文补录4201.lean#L459) |
-| [辽宁省流动人口管理条例](原文/辽宁省流动人口管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285d80e41cb9) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L971) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L375) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L326) · [第 4 条 · 政策表述与事项](条文补录1901.lean#L923) · [第 8 条 · 阶段义务](条文补录501.lean#L912) · [第 11 条 · 义务接收对象核对](条文补录2901.lean#L138) · [第 12 条 · 明示办理依据核对](条文补录6301.lean#L42) · [第 13 条 · 明示办理依据核对](条文补录6301.lean#L58) · [第 14 条 · 明示并列义务同案核对](条文补录8801.lean#L27) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L779) · [第 17 条 · 罚款上限](条文补录101.lean#L1145) · [第 18 条 · 罚款上限](条文补录101.lean#L1158) · [第 20 条 · 义务](行为规范001.lean#L484) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L666) |
-| [辽宁省测绘地理信息条例](原文/辽宁省测绘地理信息条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401759720a06a60a1) | 40 | [第 2 条 · 遵守执行核对](条文补录3801.lean#L376) · [第 3 条 · 并列行为核对](条文补录2301.lean#L446) · [第 5 条 · 鼓励职责核对](条文补录2801.lean#L637) · [第 6 条 · 加强工作](条文补录1701.lean#L506) · [第 7 条 · 义务](行为规范003.lean#L493) · [第 8 条 · 分项义务](条文补录302.lean#L294) · [第 9 条 · 义务](行为规范003.lean#L497) · [第 10 条 · 禁止](行为规范003.lean#L501) · [第 11 条 · 义务](行为规范003.lean#L505) · [第 14 条 · 数量上限](条文补录101.lean#L1171) · [第 15 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 16 条 · 并列行为核对](条文补录2301.lean#L460) · [第 17 条 · 条件义务](条文补录401.lean#L1770) · [第 18 条 · 义务](行为规范003.lean#L509) · [第 19 条 · 义务](行为规范003.lean#L513) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L1535) · [第 21 条 · 期限余量](数值规则.lean#L988) · [第 22 条 · 阶段义务](条文补录501.lean#L925) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L1170) · [第 24 条 · 两类引用要求核对](条文补录5201.lean#L567) · [第 25 条 · 义务](行为规范003.lean#L517) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L1052) · [第 27 条 · 并列义务](条文补录401.lean#L1783) · [第 28 条 · 条件义务](条文补录401.lean#L1796) · [第 29 条 · 义务](行为规范003.lean#L521) · [第 30 条 · 并列三项任务](条文补录1101.lean#L1079) · [第 31 条 · 义务](行为规范003.lean#L525) · [第 32 条 · 依明示要求办理](条文补录1801.lean#L649) · [第 33 条 · 对字限定与同案行为核对](条文补录8101.lean#L356) · [第 34 条 · 义务](行为规范003.lean#L529) · [第 35 条 · 义务](行为规范003.lean#L533) · [第 36 条 · 义务](行为规范003.lean#L537) · [第 37 条 · 义务](行为规范003.lean#L541) · [第 38 条 · 责令事项核对](条文补录2601.lean#L334) · [第 39 条 · 列举情形择一核对](条文补录4201.lean#L473) |
-| [辽宁省海洋渔业船舶安全条例](原文/辽宁省海洋渔业船舶安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a094cc4510099d) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L986) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L389) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L650) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L662) · [第 5 条 · 并列四项任务](条文补录1101.lean#L1092) · [第 6 条 · 义务](行为规范003.lean#L548) · [第 7 条 · 义务](行为规范003.lean#L552) · [第 8 条 · 分项禁止](条文补录302.lean#L312) · [第 9 条 · 义务](行为规范003.lean#L556) · [第 10 条 · 并列行为核对](条文补录2301.lean#L474) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L682) · [第 12 条 · 清单义务适用](条文补录2001.lean#L405) · [第 13 条 · 分项义务](条文补录302.lean#L333) · [第 15 条 · 义务](行为规范003.lean#L560) · [第 16 条 · 两项禁止](条文补录601.lean#L1548) · [第 17 条 · 同一记录办理事项核对](条文补录6701.lean#L795) · [第 18 条 · 条件义务](条文补录401.lean#L1809) · [第 19 条 · 义务](行为规范003.lean#L564) · [第 21 条 · 会同办理](条文补录1201.lean#L1183) · [第 22 条 · 并列两项任务](条文补录1101.lean#L1105) · [第 25 条 · 罚款区间](条文补录002.lean#L834) · [第 26 条 · 罚款区间](条文补录002.lean#L847) · [第 27 条 · 罚款区间](条文补录002.lean#L860) · [第 29 条 · 罚款区间](条文补录002.lean#L873) · [第 30 条 · 罚款区间](条文补录002.lean#L887) · [第 31 条 · 罚款区间](数值规则.lean#L1003) · [第 32 条 · 任一情形](条文补录002.lean#L900) · [第 33 条 · 明示办理依据核对](条文补录6301.lean#L74) · [第 34 条 · 参照执行与事项核对](条文补录8501.lean#L403) |
-| [辽宁省消费者权益保护条例](原文/辽宁省消费者权益保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a44101811403ef750ecf) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1001) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L390) · [第 3 条 · 原则适用核对](条文补录3801.lean#L404) · [第 5 条 · 并列行动分别核对](条文补录6001.lean#L415) · [第 6 条 · 主体权利行使](条文补录901.lean#L1130) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L811) · [第 8 条 · 分句条件义务](条文补录601.lean#L1561) · [第 10 条 · 两类引用要求核对](条文补录5201.lean#L582) · [第 11 条 · 同案两步履行核对](条文补录6001.lean#L430) · [第 12 条 · 立即办理](条文补录1201.lean#L1196) · [第 13 条 · 明示记载内容核对](条文补录3001.lean#L220) · [第 14 条 · 阶段义务](条文补录501.lean#L938) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L1338) · [第 16 条 · 禁止行为与对象同案核对](条文补录7601.lean#L956) · [第 18 条 · 日数余量](条文补录002.lean#L923) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L1351) · [第 20 条 · 多项原则分项复核](条文补录5901.lean#L341) · [第 21 条 · 禁止行为](条文补录002.lean#L938) · [第 22 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L117) · [第 23 条 · 任一情形](条文补录002.lean#L962) · [第 25 条 · 提前量](条文补录101.lean#L1188) · [第 27 条 · 义务](行为规范003.lean#L571) · [第 28 条 · 两项禁止](条文补录601.lean#L1574) · [第 29 条 · 任一情形](条文补录002.lean#L981) · [第 30 条 · 阶段禁止](条文补录501.lean#L951) · [第 31 条 · 条件义务](条文补录401.lean#L1822) · [第 32 条 · 另有规定转致核对](条文补录3301.lean#L152) · [第 33 条 · 同一记录办理事项核对](条文补录6701.lean#L827) · [第 34 条 · 主语或事项与履行记录](条文补录10701.lean#L321) · [第 35 条 · 义务](行为规范003.lean#L575) · [第 36 条 · 义务](行为规范003.lean#L579) · [第 37 条 · 义务](行为规范003.lean#L583) · [第 38 条 · 逐项可选行为核对](条文补录7901.lean#L139) · [第 39 条 · 许可条件与完整事项](条文补录2101.lean#L584) · [第 40 条 · 行动合法性核对](条文补录2501.lean#L533) · [第 42 条 · 条件许可行为](条文补录901.lean#L1143) · [第 43 条 · 许可条件与依据](条文补录2101.lean#L597) · [第 44 条 · 期限余量](数值规则.lean#L1016) · [第 45 条 · 单项政策用词核对](条文补录6401.lean#L67) · [第 46 条 · 工作日数余量](条文补录002.lean#L999) · [第 47 条 · 工作日数余量](条文补录002.lean#L1013) · [第 48 条 · 日数余量](条文补录002.lean#L1026) · [第 49 条 · 同案两步履行核对](条文补录6001.lean#L445) · [第 50 条 · 法律法规转致](条文补录1001.lean#L1144) · [第 51 条 · 可选行为及其限定核对](条文补录7601.lean#L972) · [第 52 条 · 法律法规转致](条文补录1001.lean#L1157) · [第 55 条 · 应为事项正反记录核对](条文补录9701.lean#L1072) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L1170) · [第 57 条 · 列举行为行政处分核对](条文补录3401.lean#L180) · [第 58 条 · 参照执行与事项核对](条文补录8501.lean#L417) |
-| [辽宁省消防条例](原文/辽宁省消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818225814401825da9490e2d96) | 67 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1016) · [第 2 条 · 地域和事项](条文补录302.lean#L355) · [第 4 条 · 各级职责](条文补录701.lean#L469) · [第 6 条 · 义务](行为规范003.lean#L590) · [第 8 条 · 逐项履行核对](条文补录4301.lean#L316) · [第 10 条 · 清单义务适用](条文补录2001.lean#L419) · [第 12 条 · 村居委员会职责](条文补录701.lean#L482) · [第 15 条 · 义务](行为规范003.lean#L594) · [第 17 条 · 分句条件义务](条文补录601.lean#L1587) · [第 20 条 · 义务](行为规范003.lean#L598) · [第 21 条 · 条件义务](条文补录402.lean#L15) · [第 22 条 · 分句条件义务](条文补录601.lean#L1600) · [第 23 条 · 条件义务](条文补录402.lean#L28) · [第 24 条 · 禁止行为](条文补录002.lean#L1040) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1014) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L1027) · [第 28 条 · 鼓励事项](条文补录1501.lean#L726) · [第 30 条 · 条件义务](条文补录402.lean#L41) · [第 34 条 · 鼓励事项](条文补录1501.lean#L740) · [第 35 条 · 义务](行为规范003.lean#L602) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L1040) · [第 37 条 · 义务](行为规范003.lean#L606) · [第 39 条 · 加强工作](条文补录1701.lean#L519) · [第 41 条 · 依指定依据办理](条文补录1201.lean#L1209) · [第 42 条 · 办理管理主体](条文补录2201.lean#L1052) · [第 43 条 · 周期办理](条文补录1201.lean#L1222) · [第 45 条 · 立即办理](条文补录1201.lean#L1235) · [第 46 条 · 许可条件与完整事项](条文补录2101.lean#L610) · [第 48 条 · 同案履行及禁止核对](条文补录6001.lean#L460) · [第 49 条 · 条件义务](条文补录402.lean#L54) · [第 50 条 · 另有规定转致核对](条文补录3301.lean#L166) · [第 52 条 · 期限余量](数值规则.lean#L1029) · [第 53 条 · 会同办理](条文补录1201.lean#L1248) · [第 54 条 · 工作日数余量](条文补录002.lean#L1057) · [第 55 条 · 义务](行为规范003.lean#L610) · [第 56 条 · 义务](行为规范003.lean#L614) · [第 58 条 · 依指定依据办理](条文补录1201.lean#L1261) · [第 59 条 · 加强工作](条文补录1701.lean#L532) · [第 60 条 · 鼓励事项](条文补录1501.lean#L754) · [第 61 条 · 任一情形](条文补录002.lean#L1073) · [第 62 条 · 任一情形](条文补录002.lean#L1088) · [第 63 条 · 任一情形](条文补录002.lean#L1103) · [第 64 条 · 罚款区间](条文补录002.lean#L1118) · [第 65 条 · 刑事责任分支](条文补录1001.lean#L1183) · [第 66 条 · 列举行为处分核对](条文补录3401.lean#L194) · [第 67 条 · 施行日](条文补录002.lean#L1131) |
-| [辽宁省涉案物品估价管理条例](原文/辽宁省涉案物品估价管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128690f0f27b4) | 24 | [第 3 条 · 地域和事项](条文补录302.lean#L371) · [第 6 条 · 义务](行为规范003.lean#L621) · [第 7 条 · 条件与规范方向核对](条文补录7001.lean#L206) · [第 8 条 · 另有规定援引核对](条文补录8001.lean#L206) · [第 9 条 · 并列行为核对](条文补录2301.lean#L488) · [第 11 条 · 期限余量](数值规则.lean#L1042) · [第 12 条 · 日数余量](条文补录002.lean#L1144) · [第 18 条 · 司法机关追究分支](条文补录1001.lean#L1196) · [第 20 条 · 司法机关追究分支](条文补录1001.lean#L1209) |
-| [辽宁省清真食品生产经营管理条例](原文/辽宁省清真食品生产经营管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612807ee7e49d2) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L300) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L161) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L418) · [第 4 条 · 职责分工事项](条文补录801.lean#L776) · [第 5 条 · 层级履行核对](条文补录4701.lean#L163) · [第 6 条 · 全部条件](条文补录002.lean#L1157) · [第 7 条 · 条件禁止](条文补录402.lean#L67) · [第 8 条 · 期限余量](数值规则.lean#L1057) · [第 9 条 · 条件义务](条文补录402.lean#L80) · [第 10 条 · 普遍禁止](条文补录701.lean#L495) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L714) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1053) · [第 13 条 · 并列行为核对](条文补录2301.lean#L502) · [第 14 条 · 组织实施主体](条文补录2201.lean#L1065) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L843) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L1066) · [第 17 条 · 禁止行为与对象同案核对](条文补录7601.lean#L988) · [第 18 条 · 条件义务](条文补录402.lean#L93) · [第 20 条 · 罚款区间](条文补录002.lean#L1173) · [第 21 条 · 罚款区间](条文补录002.lean#L1194) · [第 22 条 · 任一情形](条文补录002.lean#L1207) · [第 23 条 · 罚款区间](条文补录002.lean#L1229) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L1222) · [第 26 条 · 责令事项核对](条文补录2601.lean#L348) · [第 27 条 · 条件履责分支核对](条文补录3701.lean#L530) |
-| [辽宁省渔业船舶监督检验条例](原文/辽宁省渔业船舶监督检验条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859368a1898) | 23 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L1031) · [第 4 条 · 原则适用核对](条文补录3801.lean#L432) · [第 7 条 · 日数余量](条文补录002.lean#L1242) · [第 8 条 · 日数余量](条文补录002.lean#L1259) · [第 9 条 · 期限余量](数值规则.lean#L1070) · [第 10 条 · 明示承办与办理环节](条文补录6501.lean#L698) · [第 11 条 · 并列行为核对](条文补录2301.lean#L516) · [第 16 条 · 义务](行为规范003.lean#L628) · [第 17 条 · 义务与禁止](条文补录601.lean#L1613) · [第 18 条 · 条件许可行为](条文补录901.lean#L1156) · [第 19 条 · 任一情形](条文补录002.lean#L1274) · [第 21 条 · 义务](行为规范003.lean#L632) |
-| [辽宁省渔港管理条例](原文/辽宁省渔港管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285da7551ce1) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1046) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L446) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L859) · [第 5 条 · 直接负责事项](条文补录801.lean#L791) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L937) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L714) · [第 8 条 · 条件义务](条文补录402.lean#L106) · [第 10 条 · 事项发生阶段核对](条文补录7001.lean#L221) · [第 11 条 · 行动与明示依据核对](条文补录2501.lean#L546) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L1079) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1092) · [第 16 条 · 事前履责分支核对](条文补录3701.lean#L544) · [第 18 条 · 阶段禁止](条文补录501.lean#L964) · [第 19 条 · 办理管理主体](条文补录2201.lean#L1078) · [第 20 条 · 任一情形](条文补录002.lean#L1290) · [第 21 条 · 任一情形](条文补录002.lean#L1308) · [第 22 条 · 司法机关追究分支](条文补录1001.lean#L1235) · [第 23 条 · 司法机关追究分支](条文补录1001.lean#L1248) · [第 26 条 · 可选参照与事项核对](条文补录8501.lean#L431) |
-| [辽宁省渔船管理条例](原文/辽宁省渔船管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a8fd823700921) | 54 | [第 4 条 · 义务](行为规范001.lean#L491) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L1092) · [第 38 条 · 禁止](行为规范001.lean#L495) · [第 43 条 · 履行方式限定核对](条文补录6201.lean#L186) · [第 51 条 · 司法机关追究分支](条文补录1001.lean#L1261) |
-| [辽宁省湿地保护条例](原文/辽宁省湿地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd494019b34c8d8f3022e) | 42 | [第 2 条 · 数量上限](条文补录101.lean#L1200) · [第 3 条 · 并列原则核对](条文补录1401.lean#L598) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L508) · [第 5 条 · 直接负责事项](条文补录801.lean#L806) · [第 6 条 · 义务](行为规范003.lean#L639) · [第 7 条 · 并列依据核对](条文补录2301.lean#L530) · [第 8 条 · 周期办理](条文补录1201.lean#L1274) · [第 9 条 · 行动合法性核对](条文补录2501.lean#L559) · [第 10 条 · 登记备案要求](条文补录2401.lean#L245) · [第 11 条 · 义务](行为规范003.lean#L643) · [第 12 条 · 义务](行为规范003.lean#L647) · [第 13 条 · 义务](行为规范003.lean#L651) · [第 14 条 · 分句条件义务](条文补录601.lean#L1626) · [第 15 条 · 数量上限](条文补录101.lean#L1213) · [第 16 条 · 义务](行为规范003.lean#L655) · [第 17 条 · 义务限定核对·依据或标准](条文补录10001.lean#L138) · [第 18 条 · 禁止行为](条文补录002.lean#L1329) · [第 20 条 · 普遍禁止](条文补录701.lean#L521) · [第 21 条 · 义务](行为规范003.lean#L659) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L1112) · [第 23 条 · 义务](行为规范003.lean#L663) · [第 26 条 · 义务](行为规范003.lean#L667) · [第 27 条 · 主体许可行为](条文补录901.lean#L1169) · [第 28 条 · 标准规范核对](条文补录1401.lean#L611) · [第 29 条 · 办理程度核对](条文补录2501.lean#L572) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L1105) · [第 32 条 · 义务限定核对·依据或标准](条文补录10001.lean#L159) · [第 33 条 · 阶段义务](条文补录501.lean#L977) · [第 34 条 · 义务](行为规范003.lean#L671) · [第 35 条 · 并列三项任务](条文补录1101.lean#L1118) · [第 36 条 · 加强工作](条文补录1701.lean#L545) · [第 37 条 · 纳入或列入事项](条文补录1601.lean#L1364) · [第 39 条 · 罚款区间](数值规则.lean#L1083) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L1274) · [第 41 条 · 法律法规转致](条文补录1001.lean#L1287) · [第 42 条 · 施行日](条文补录002.lean#L1347) |
-| [辽宁省煤矿安全生产监督管理条例](原文/辽宁省煤矿安全生产监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a5d0018113f41abe0dc7) | 40 | [第 2 条 · 地域和事项](条文补录302.lean#L387) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L663) · [第 5 条 · 职责分工事项](条文补录801.lean#L821) · [第 6 条 · 制度运行与推行核对](条文补录7201.lean#L191) · [第 7 条 · 义务](行为规范003.lean#L678) · [第 9 条 · 数量下限](条文补录101.lean#L1225) · [第 10 条 · 义务](行为规范003.lean#L682) · [第 11 条 · 分项义务](条文补录302.lean#L403) · [第 13 条 · 条件义务](条文补录402.lean#L119) · [第 14 条 · 义务](行为规范003.lean#L686) · [第 15 条 · 义务](行为规范003.lean#L690) · [第 16 条 · 义务](行为规范003.lean#L694) · [第 17 条 · 义务](行为规范003.lean#L698) · [第 18 条 · 并列两项任务](条文补录1101.lean#L1131) · [第 19 条 · 阶段义务](条文补录501.lean#L990) · [第 20 条 · 义务](行为规范003.lean#L702) · [第 21 条 · 义务](行为规范003.lean#L706) · [第 23 条 · 义务](行为规范003.lean#L710) · [第 24 条 · 义务](行为规范003.lean#L714) · [第 27 条 · 义务](行为规范003.lean#L718) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L1287) · [第 29 条 · 义务](行为规范003.lean#L722) · [第 31 条 · 罚款区间](数值规则.lean#L1096) · [第 32 条 · 罚款区间](条文补录002.lean#L1360) · [第 33 条 · 罚款区间](条文补录002.lean#L1376) · [第 34 条 · 任一情形](条文补录002.lean#L1390) · [第 35 条 · 责令事项核对](条文补录2601.lean#L362) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L1300) · [第 38 条 · 列举行为行政处分核对](条文补录3401.lean#L208) · [第 39 条 · 直接禁止行为](条文补录1301.lean#L1118) |
-| [辽宁省爱国卫生管理条例](原文/辽宁省爱国卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288bce5c4269) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1061) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L176) · [第 5 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L102) · [第 6 条 · 义务](行为规范003.lean#L729) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L732) · [第 9 条 · 义务](行为规范003.lean#L733) · [第 11 条 · 加强工作力度核对](条文补录2801.lean#L676) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L206) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L1004) · [第 14 条 · 乡镇和街道职责](条文补录701.lean#L534) · [第 18 条 · 单项禁止记录核对](条文补录10101.lean#L192) · [第 19 条 · 制度运行与推行核对](条文补录7201.lean#L221) · [第 20 条 · 义务与禁止](条文补录601.lean#L1639) · [第 22 条 · 罚款区间](数值规则.lean#L1109) · [第 23 条 · 罚款区间](条文补录002.lean#L1405) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L236) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L1313) · [第 27 条 · 刑事责任分支](条文补录1001.lean#L1326) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L467) |
-| [辽宁省牛河梁遗址保护条例](原文/辽宁省牛河梁遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b341cc2086fa9) | 21 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1076) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L102) · [第 3 条 · 直接负责事项](条文补录801.lean#L836) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1377) · [第 6 条 · 义务](行为规范003.lean#L740) · [第 7 条 · 依法履行事项核对](条文补录5501.lean#L124) · [第 9 条 · 阶段义务](条文补录501.lean#L1003) · [第 10 条 · 义务](行为规范003.lean#L744) · [第 11 条 · 义务](行为规范003.lean#L748) · [第 12 条 · 义务履行逐份记录核对](条文补录9101.lean#L750) · [第 13 条 · 登记备案要求](条文补录2401.lean#L258) · [第 14 条 · 义务](行为规范003.lean#L752) · [第 15 条 · 支持职责核对](条文补录2801.lean#L689) · [第 16 条 · 鼓励事项](条文补录1501.lean#L768) · [第 17 条 · 义务](行为规范003.lean#L756) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L1339) · [第 19 条 · 罚款上限](条文补录101.lean#L1237) · [第 20 条 · 法律法规转致](条文补录1001.lean#L1352) · [第 21 条 · 施行日](条文补录002.lean#L1422) |
-| [辽宁省物业管理条例](原文/辽宁省物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197969848642f65) | 88 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1091) · [第 2 条 · 地域和事项](条文补录302.lean#L428) · [第 3 条 · 原则适用核对](条文补录3801.lean#L460) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L1390) · [第 5 条 · 职责分工事项](条文补录801.lean#L851) · [第 6 条 · 村居委员会职责](条文补录701.lean#L547) · [第 7 条 · 义务](行为规范003.lean#L763) · [第 8 条 · 条件义务](条文补录402.lean#L132) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L1652) · [第 10 条 · 数量下限](条文补录101.lean#L1248) · [第 11 条 · 义务](行为规范003.lean#L767) · [第 12 条 · 按项核对办理要求](条文补录9301.lean#L505) · [第 14 条 · 阶段义务](条文补录501.lean#L1016) · [第 15 条 · 条件义务](条文补录402.lean#L145) · [第 18 条 · 列举条件择一核对](条文补录4201.lean#L487) · [第 19 条 · 日数余量](条文补录002.lean#L1435) · [第 20 条 · 办理管理主体](条文补录2201.lean#L1091) · [第 21 条 · 日数余量](条文补录002.lean#L1449) · [第 22 条 · 清单义务适用](条文补录2001.lean#L433) · [第 23 条 · 日数余量](条文补录002.lean#L1464) · [第 24 条 · 按项核对审议与决定事项](条文补录9301.lean#L522) · [第 25 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 26 条 · 列举情形之一](条文补录302.lean#L444) · [第 27 条 · 分句条件义务](条文补录601.lean#L1665) · [第 28 条 · 义务履行逐份记录核对](条文补录9101.lean#L768) · [第 29 条 · 可选组织及规划](条文补录3101.lean#L782) · [第 31 条 · 日数余量](条文补录002.lean#L1485) · [第 32 条 · 日数余量](条文补录002.lean#L1506) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L623) · [第 34 条 · 分项义务](条文补录302.lean#L464) · [第 35 条 · 期限余量](数值规则.lean#L1125) · [第 36 条 · 条件义务](条文补录402.lean#L158) · [第 37 条 · 分项禁止](条文补录302.lean#L488) · [第 38 条 · 许可条件与完整事项](条文补录2101.lean#L636) · [第 40 条 · 日数余量](条文补录002.lean#L1526) · [第 41 条 · 义务](行为规范003.lean#L771) · [第 42 条 · 会同分工核对](条文补录4401.lean#L76) · [第 43 条 · 阶段义务](条文补录501.lean#L1029) · [第 44 条 · 条件下的两项义务](条文补录601.lean#L1678) · [第 45 条 · 分句条件义务](条文补录601.lean#L1691) · [第 46 条 · 日数余量](条文补录002.lean#L1541) · [第 47 条 · 义务](行为规范003.lean#L775) · [第 48 条 · 列举前两项归类核对](条文补录6101.lean#L368) · [第 50 条 · 阶段义务](条文补录501.lean#L1042) · [第 51 条 · 数量下限](条文补录101.lean#L1259) · [第 52 条 · 数量下限](条文补录101.lean#L1272) · [第 53 条 · 按项核对办理要求](条文补录9301.lean#L539) · [第 54 条 · 阶段禁止](条文补录501.lean#L1055) · [第 56 条 · 同一记录办理事项核对](条文补录6701.lean#L875) · [第 57 条 · 数量上限](条文补录101.lean#L1284) · [第 58 条 · 义务](行为规范003.lean#L779) · [第 60 条 · 日数余量](条文补录002.lean#L1562) · [第 61 条 · 义务](行为规范003.lean#L783) · [第 62 条 · 数量下限](条文补录101.lean#L1297) · [第 63 条 · 义务](行为规范003.lean#L787) · [第 65 条 · 条件义务](条文补录402.lean#L171) · [第 66 条 · 禁止行为与对象同案核对](条文补录7601.lean#L1020) · [第 67 条 · 并列行为核对](条文补录2301.lean#L544) · [第 68 条 · 禁止](行为规范003.lean#L791) · [第 69 条 · 数量上限](条文补录101.lean#L1311) · [第 70 条 · 条件下的两项义务](条文补录601.lean#L1704) · [第 71 条 · 分项禁止](条文补录302.lean#L510) · [第 72 条 · 条件与行为同案核对](条文补录8201.lean#L56) · [第 74 条 · 义务](行为规范003.lean#L795) · [第 75 条 · 条件义务](条文补录402.lean#L184) · [第 76 条 · 义务事项明示除外核对](条文补录8601.lean#L65) · [第 77 条 · 分句条件义务](条文补录601.lean#L1717) · [第 79 条 · 数量下限](条文补录101.lean#L1323) · [第 80 条 · 并列义务](条文补录402.lean#L197) · [第 81 条 · 义务履行逐份记录核对](条文补录9101.lean#L786) · [第 82 条 · 刑事责任分支](条文补录1001.lean#L1365) · [第 84 条 · 罚款区间](条文补录002.lean#L1576) · [第 85 条 · 罚款区间](条文补录002.lean#L1593) · [第 86 条 · 任一情形](条文补录002.lean#L1610) |
-| [辽宁省生活饮用水卫生监督管理条例](原文/辽宁省生活饮用水卫生监督管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016ae988540813cc) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1106) · [第 2 条 · 地域和事项](条文补录302.lean#L540) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1403) · [第 4 条 · 职责分工事项](条文补录801.lean#L866) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L560) · [第 6 条 · 组织开展活动](条文补录1701.lean#L558) · [第 7 条 · 对字限定与同案行为核对](条文补录8101.lean#L371) · [第 8 条 · 明示承办与办理环节](条文补录6501.lean#L730) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L1036) · [第 11 条 · 义务](行为规范003.lean#L802) · [第 12 条 · 数量下限](条文补录101.lean#L1342) · [第 14 条 · 并列义务](条文补录402.lean#L210) · [第 15 条 · 数量下限](条文补录101.lean#L1358) · [第 16 条 · 并列义务](条文补录402.lean#L223) · [第 18 条 · 两项禁止](条文补录601.lean#L1730) · [第 20 条 · 规定要求核对](条文补录1401.lean#L624) · [第 21 条 · 两项禁止](条文补录601.lean#L1743) · [第 22 条 · 义务](行为规范003.lean#L806) · [第 23 条 · 结合特定情况办理](条文补录1801.lean#L675) · [第 24 条 · 依规办理核对](条文补录3801.lean#L474) · [第 25 条 · 义务](行为规范003.lean#L810) · [第 27 条 · 义务](行为规范003.lean#L814) · [第 28 条 · 明列依据与办理记录核对](条文补录7401.lean#L551) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L558) · [第 30 条 · 义务](行为规范003.lean#L818) · [第 32 条 · 并列义务](条文补录402.lean#L236) · [第 33 条 · 罚款区间](条文补录002.lean#L1629) · [第 34 条 · 罚款区间](条文补录002.lean#L1654) · [第 35 条 · 罚款区间](数值规则.lean#L1142) · [第 36 条 · 报批后单项程序核对](条文补录4501.lean#L64) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L501) · [第 39 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 41 条 · 施行日](条文补录002.lean#L1678) |
-| [辽宁省电信管理条例](原文/辽宁省电信管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193ec70dc4c24aa) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1121) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L488) · [第 4 条 · 义务](行为规范003.lean#L825) · [第 5 条 · 条件禁止](条文补录402.lean#L249) · [第 6 条 · 全部条件](条文补录002.lean#L1691) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L1416) · [第 8 条 · 普遍禁止](条文补录701.lean#L573) · [第 9 条 · 禁止](行为规范003.lean#L829) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L1052) · [第 11 条 · 禁止](行为规范003.lean#L833) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L480) · [第 13 条 · 日数余量](条文补录002.lean#L1711) · [第 14 条 · 主体许可行为](条文补录901.lean#L1182) · [第 15 条 · 并列行动分别核对](条文补录6001.lean#L475) · [第 16 条 · 提前量](条文补录101.lean#L1371) · [第 17 条 · 禁止行为](条文补录002.lean#L1727) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L891) · [第 20 条 · 义务](行为规范003.lean#L837) · [第 21 条 · 纳入或列入事项](条文补录1601.lean#L1429) · [第 22 条 · 义务](行为规范003.lean#L841) · [第 23 条 · 依明示要求办理](条文补录1801.lean#L688) · [第 24 条 · 事前履责分支核对](条文补录3701.lean#L572) · [第 25 条 · 依规办理核对](条文补录3801.lean#L502) · [第 26 条 · 直接负责事项](条文补录801.lean#L881) · [第 27 条 · 依指定依据办理](条文补录1201.lean#L1300) · [第 28 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L212) · [第 29 条 · 禁止](行为规范003.lean#L845) · [第 31 条 · 并列义务](条文补录402.lean#L262) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L1131) · [第 33 条 · 义务](行为规范003.lean#L849) · [第 35 条 · 并列主体义务核对](条文补录5401.lean#L11) · [第 36 条 · 禁止行为](条文补录002.lean#L1746) · [第 38 条 · 向字限定与同案行为核对](条文补录8101.lean#L386) · [第 42 条 · 罚款区间](数值规则.lean#L1158) · [第 43 条 · 罚款区间](条文补录002.lean#L1770) · [第 45 条 · 同版引条前件](条文补录10201.lean#L48) · [第 46 条 · 限期指令核对](条文补录2601.lean#L376) · [第 47 条 · 同版引款前件](条文补录10201.lean#L66) · [第 48 条 · 限期指令核对](条文补录2601.lean#L390) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L1378) · [第 51 条 · 刑事责任分支](条文补录1001.lean#L1391) |
-| [辽宁省电力设施保护条例](原文/辽宁省电力设施保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff9a92f651e) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1136) · [第 2 条 · 地域和事项](条文补录302.lean#L556) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L356) · [第 5 条 · 并列两项任务](条文补录1101.lean#L1144) · [第 6 条 · 普遍禁止](条文补录701.lean#L586) · [第 7 条 · 阶段义务](条文补录501.lean#L1068) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L585) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L701) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L1756) · [第 19 条 · 条件权利行使](条文补录901.lean#L1195) · [第 21 条 · 同一记录办理事项核对](条文补录6701.lean#L907) · [第 24 条 · 分项禁止](条文补录302.lean#L573) · [第 25 条 · 日数余量](条文补录002.lean#L1784) · [第 26 条 · 分项义务](条文补录302.lean#L593) · [第 27 条 · 禁止](行为规范003.lean#L856) · [第 28 条 · 禁止](行为规范003.lean#L860) · [第 29 条 · 条件许可行为](条文补录901.lean#L1208) · [第 30 条 · 期限余量](数值规则.lean#L1171) · [第 31 条 · 任一情形](条文补录002.lean#L1802) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L1144) · [第 33 条 · 限期指令核对](条文补录2601.lean#L404) · [第 36 条 · 列举行为择一核对](条文补录4201.lean#L515) · [第 37 条 · 列举行为择一核对](条文补录4201.lean#L529) · [第 38 条 · 法律法规转致](条文补录1001.lean#L1404) · [第 39 条 · 列举行为行政处分核对](条文补录3401.lean#L222) · [第 40 条 · 明列依据与办理记录核对](条文补录7401.lean#L566) |
-| [辽宁省电梯安全管理条例](原文/辽宁省电梯安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d68dc13d027d) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1151) · [第 2 条 · 排除适用与事项核对](条文补录8501.lean#L445) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L371) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L599) · [第 6 条 · 并列行为核对](条文补录2301.lean#L558) · [第 7 条 · 义务](行为规范003.lean#L867) · [第 8 条 · 义务](行为规范003.lean#L871) · [第 9 条 · 义务](行为规范003.lean#L875) · [第 11 条 · 义务](行为规范003.lean#L879) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L923) · [第 13 条 · 分项义务](条文补录302.lean#L611) · [第 14 条 · 鼓励事项](条文补录1501.lean#L782) · [第 16 条 · 数量下限](条文补录101.lean#L1383) · [第 18 条 · 义务](行为规范003.lean#L883) · [第 20 条 · 清单义务适用](条文补录2001.lean#L447) · [第 21 条 · 禁止行为](条文补录002.lean#L1820) · [第 22 条 · 任一情形](条文补录002.lean#L1838) · [第 24 条 · 日数余量](条文补录002.lean#L1855) · [第 25 条 · 列举情形之一](条文补录302.lean#L633) · [第 26 条 · 并列三项任务](条文补录1101.lean#L1157) · [第 27 条 · 依明示要求办理](条文补录1801.lean#L714) · [第 28 条 · 义务](行为规范003.lean#L887) · [第 29 条 · 义务](行为规范003.lean#L891) · [第 30 条 · 义务](行为规范003.lean#L895) · [第 31 条 · 并列方式核对](条文补录2301.lean#L572) · [第 32 条 · 直接禁止行为](条文补录1301.lean#L1157) · [第 34 条 · 及时办理](条文补录1201.lean#L1313) · [第 35 条 · 工作日数余量](条文补录002.lean#L1868) · [第 36 条 · 督促职责核对](条文补录2801.lean#L702) · [第 37 条 · 建立与健全事项](条文补录1601.lean#L1442) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L1455) · [第 39 条 · 义务](行为规范003.lean#L899) · [第 40 条 · 义务](行为规范003.lean#L903) · [第 41 条 · 期限余量](数值规则.lean#L1185) · [第 42 条 · 履职行为处分核对](条文补录3401.lean#L236) · [第 43 条 · 罚款区间](条文补录002.lean#L1882) · [第 44 条 · 罚款区间](条文补录002.lean#L1895) · [第 45 条 · 罚款区间](条文补录002.lean#L1910) · [第 46 条 · 罚款区间](条文补录002.lean#L1927) · [第 47 条 · 罚款区间](条文补录002.lean#L1940) · [第 48 条 · 施行日](条文补录002.lean#L1956) |
-| [辽宁省畜禽产品质量安全管理条例](原文/辽宁省畜禽产品质量安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e2a97d219d) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1166) · [第 3 条 · 直接适用与事项核对](条文补录8501.lean#L459) · [第 5 条 · 职责分工事项](条文补录801.lean#L896) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1170) · [第 7 条 · 义务](行为规范003.lean#L910) · [第 8 条 · 根据实际情况办理](条文补录1801.lean#L727) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L1326) · [第 11 条 · 数量下限](条文补录101.lean#L1395) · [第 12 条 · 分句条件义务](条文补录601.lean#L1769) · [第 14 条 · 禁止行为](条文补录002.lean#L1969) · [第 15 条 · 阶段义务](条文补录501.lean#L1081) · [第 16 条 · 义务](行为规范003.lean#L914) · [第 17 条 · 条件义务](条文补录402.lean#L275) · [第 19 条 · 条件禁止](条文补录402.lean#L288) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1170) · [第 21 条 · 数量下限](条文补录101.lean#L1407) · [第 22 条 · 建立或设立事项](条文补录1601.lean#L1468) · [第 23 条 · 义务](行为规范003.lean#L918) · [第 24 条 · 数量下限](条文补录101.lean#L1419) · [第 26 条 · 逐项权限核对](条文补录4301.lean#L332) · [第 27 条 · 根据实际情况办理](条文补录1801.lean#L740) · [第 30 条 · 分句条件义务](条文补录601.lean#L1782) · [第 31 条 · 义务](行为规范003.lean#L922) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L1481) · [第 35 条 · 责令事项核对](条文补录2601.lean#L418) · [第 39 条 · 依法办理主体核对](条文补录5501.lean#L138) · [第 40 条 · 依法办理主体核对](条文补录5501.lean#L152) · [第 41 条 · 责令事项核对](条文补录2601.lean#L432) · [第 43 条 · 任一情形](条文补录002.lean#L1987) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L1417) |
-| [辽宁省畜禽屠宰管理条例](原文/辽宁省畜禽屠宰管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817217c6df01723aeed88112d6) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1181) · [第 2 条 · 地域和事项](条文补录302.lean#L655) · [第 5 条 · 两项措施逐项核对](条文补录10401.lean#L487) · [第 7 条 · 义务](行为规范003.lean#L929) · [第 8 条 · 义务](行为规范003.lean#L933) · [第 9 条 · 义务](行为规范003.lean#L937) · [第 10 条 · 全部条件](条文补录002.lean#L2006) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L1132) · [第 13 条 · 并列义务](条文补录402.lean#L301) · [第 14 条 · 普遍禁止](条文补录701.lean#L612) · [第 17 条 · 数量下限](条文补录101.lean#L1430) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L493) · [第 19 条 · 数量下限](条文补录101.lean#L1441) · [第 20 条 · 条件履责分支核对](条文补录3701.lean#L586) · [第 21 条 · 普遍禁止](条文补录701.lean#L625) · [第 22 条 · 数量下限](条文补录101.lean#L1456) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1183) · [第 25 条 · 分项义务](条文补录302.lean#L672) · [第 26 条 · 两项禁止](条文补录601.lean#L1795) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L1494) · [第 29 条 · 建立或设立事项](条文补录1601.lean#L1507) · [第 30 条 · 清单许可适用](条文补录2001.lean#L461) · [第 33 条 · 罚款区间](条文补录002.lean#L2027) · [第 34 条 · 罚款区间](条文补录002.lean#L2041) · [第 35 条 · 罚款区间](条文补录002.lean#L2054) · [第 36 条 · 罚款区间](条文补录002.lean#L2067) · [第 37 条 · 罚款区间](条文补录002.lean#L2081) · [第 38 条 · 罚款区间](条文补录002.lean#L2097) · [第 39 条 · 罚款区间](数值规则.lean#L1198) · [第 40 条 · 罚款区间](条文补录002.lean#L2110) · [第 41 条 · 罚款区间](条文补录002.lean#L2123) · [第 42 条 · 列举行为行政处分核对](条文补录3401.lean#L250) |
-| [辽宁省矛盾纠纷多元预防化解条例](原文/辽宁省矛盾纠纷多元预防化解条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401756d2a5e24399c) | 57 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1196) · [第 2 条 · 条件履责分支核对](条文补录3701.lean#L600) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L339) · [第 4 条 · 分项义务](条文补录302.lean#L693) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1520) · [第 8 条 · 行动与明示依据核对](条文补录2501.lean#L598) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L1152) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L753) · [第 11 条 · 及时办理](条文补录1201.lean#L1339) · [第 13 条 · 健全或完善事项](条文补录1601.lean#L1533) · [第 14 条 · 义务](行为规范003.lean#L944) · [第 15 条 · 多项原则分项复核](条文补录5901.lean#L386) · [第 16 条 · 加强工作](条文补录1701.lean#L571) · [第 17 条 · 周期办理](条文补录1201.lean#L1352) · [第 18 条 · 义务](行为规范003.lean#L948) · [第 19 条 · 义务](行为规范003.lean#L952) · [第 20 条 · 义务](行为规范003.lean#L956) · [第 21 条 · 义务](行为规范003.lean#L960) · [第 22 条 · 结合情形核对](条文补录2701.lean#L506) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L951) · [第 25 条 · 同一记录办理事项核对](条文补录6701.lean#L939) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1546) · [第 27 条 · 当时履责分支核对](条文补录3701.lean#L614) · [第 29 条 · 分句条件义务](条文补录601.lean#L1808) · [第 30 条 · 并列行为核对](条文补录2301.lean#L586) · [第 31 条 · 通知告知要求](条文补录2401.lean#L271) · [第 32 条 · 另有规定援引核对](条文补录8001.lean#L221) · [第 33 条 · 义务](行为规范003.lean#L964) · [第 34 条 · 逐项权限核对](条文补录4301.lean#L348) · [第 35 条 · 义务](行为规范003.lean#L968) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L965) · [第 37 条 · 义务](行为规范003.lean#L972) · [第 38 条 · 建立或设立事项](条文补录1601.lean#L1559) · [第 39 条 · 行动合法性核对](条文补录2501.lean#L611) · [第 40 条 · 许可条件与完整事项](条文补录2101.lean#L649) · [第 41 条 · 许可条件与完整事项](条文补录2101.lean#L662) · [第 42 条 · 同一记录办理事项核对](条文补录6701.lean#L955) · [第 43 条 · 按项核对政策支持](条文补录9301.lean#L556) · [第 46 条 · 可选委托、授权及邀请](条文补录3101.lean#L796) · [第 47 条 · 可选程序对象核对](条文补录2901.lean#L152) · [第 49 条 · 义务](行为规范003.lean#L976) · [第 50 条 · 两项义务分句核对](条文补录4901.lean#L80) · [第 51 条 · 明示途径核对](条文补录2701.lean#L519) · [第 52 条 · 列举情形择一核对](条文补录4201.lean#L543) · [第 53 条 · 应为事项正反记录核对](条文补录9701.lean#L1172) · [第 54 条 · 列举行为择一核对](条文补录4201.lean#L557) · [第 55 条 · 另有规定例外核对](条文补录8001.lean#L236) · [第 56 条 · 已有规定转致核对](条文补录3301.lean#L180) · [第 57 条 · 施行日](条文补录002.lean#L2140) |
-| [辽宁省知识产权保护条例](原文/辽宁省知识产权保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c8b2017c58f7702741ac) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1211) · [第 2 条 · 地域和事项](条文补录302.lean#L714) · [第 4 条 · 并列原则核对](条文补录1401.lean#L637) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L715) · [第 6 条 · 职责分工事项](条文补录801.lean#L911) · [第 7 条 · 义务](行为规范003.lean#L983) · [第 8 条 · 两类引用要求核对](条文补录5201.lean#L597) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L532) · [第 10 条 · 义务](行为规范003.lean#L987) · [第 11 条 · 义务](行为规范003.lean#L991) · [第 12 条 · 义务](行为规范003.lean#L995) · [第 13 条 · 义务](行为规范003.lean#L999) · [第 14 条 · 并列两项任务](条文补录1101.lean#L1183) · [第 15 条 · 义务](行为规范003.lean#L1003) · [第 17 条 · 并列两项任务](条文补录1101.lean#L1196) · [第 18 条 · 并列义务](条文补录402.lean#L314) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L804) · [第 20 条 · 并列两项任务](条文补录1101.lean#L1209) · [第 21 条 · 推进职责核对](条文补录2801.lean#L728) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L1821) · [第 24 条 · 行动合法性核对](条文补录2501.lean#L624) · [第 25 条 · 建立与健全事项](条文补录1601.lean#L1572) · [第 26 条 · 提前量](条文补录101.lean#L1468) · [第 27 条 · 义务](行为规范003.lean#L1007) · [第 28 条 · 义务](行为规范003.lean#L1011) · [第 29 条 · 加强工作力度核对](条文补录2801.lean#L741) · [第 30 条 · 批准或同意等前提](条文补录501.lean#L1094) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L1585) · [第 33 条 · 条件下的义务与禁止](条文补录602.lean#L14) · [第 34 条 · 鼓励事项](条文补录1501.lean#L796) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L979) · [第 36 条 · 义务](行为规范003.lean#L1015) · [第 37 条 · 义务](行为规范003.lean#L1019) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L971) · [第 40 条 · 义务](行为规范003.lean#L1023) · [第 43 条 · 清单义务适用](条文补录2001.lean#L475) · [第 44 条 · 及时办理](条文补录1201.lean#L1365) · [第 45 条 · 法律法规转致](条文补录1001.lean#L1430) · [第 46 条 · 任一情形](条文补录002.lean#L2153) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L1443) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L1456) · [第 49 条 · 施行日](条文补录002.lean#L2168) |
-| [辽宁省石油勘探开发环境保护条例](原文/辽宁省石油勘探开发环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710653cdae762a) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1226) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L516) · [第 4 条 · 职责分工事项](条文补录801.lean#L926) · [第 5 条 · 义务](行为规范003.lean#L1030) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 7 条 · 同一记录办理事项核对](条文补录6701.lean#L987) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L358) · [第 9 条 · 阶段义务](条文补录501.lean#L1107) · [第 10 条 · 工作日数余量](条文补录002.lean#L2181) · [第 11 条 · 义务](行为规范003.lean#L1034) · [第 13 条 · 日数余量](条文补录002.lean#L2195) · [第 15 条 · 义务](行为规范003.lean#L1038) · [第 17 条 · 义务](行为规范003.lean#L1042) · [第 18 条 · 正向行为及其限定核对](条文补录7601.lean#L1068) · [第 19 条 · 及时办理](条文补录1201.lean#L1378) · [第 20 条 · 义务](行为规范003.lean#L1046) · [第 21 条 · 义务](行为规范003.lean#L1050) · [第 22 条 · 在字限定与同案行为核对](条文补录8101.lean#L401) · [第 23 条 · 罚款区间](条文补录002.lean#L2208) · [第 24 条 · 罚款区间](数值规则.lean#L1211) · [第 25 条 · 罚款区间](条文补录002.lean#L2227) · [第 27 条 · 条件许可行为](条文补录901.lean#L1221) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L1469) |
-| [辽宁省矿产资源管理条例](原文/辽宁省矿产资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750bc6018f1511229e1ce9) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1241) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L473) · [第 3 条 · 加强工作力度核对](条文补录2801.lean#L754) · [第 4 条 · 分工和事项分别核对](条文补录6801.lean#L175) · [第 5 条 · 可选行为记录](条文补录9901.lean#L392) · [第 6 条 · 条件义务](条文补录402.lean#L327) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L1391) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L767) · [第 9 条 · 办理管理主体](条文补录2201.lean#L1104) · [第 11 条 · 清单义务适用](条文补录2001.lean#L489) · [第 12 条 · 义务](行为规范003.lean#L1057) · [第 13 条 · 义务](行为规范003.lean#L1061) · [第 14 条 · 义务](行为规范003.lean#L1065) · [第 15 条 · 数量上限](条文补录101.lean#L1481) · [第 16 条 · 任一情形](条文补录002.lean#L2240) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L628) · [第 18 条 · 义务](行为规范003.lean#L1069) · [第 20 条 · 法律法规转致](条文补录1001.lean#L1482) · [第 21 条 · 义务](行为规范003.lean#L1073) · [第 22 条 · 义务](行为规范003.lean#L1077) · [第 23 条 · 清单义务适用](条文补录2001.lean#L503) · [第 24 条 · 义务](行为规范003.lean#L1081) · [第 25 条 · 义务](行为规范003.lean#L1085) · [第 26 条 · 禁止事项正反记录核对](条文补录9701.lean#L1192) · [第 28 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 29 条 · 向字限定与同案行为核对](条文补录8101.lean#L416) · [第 31 条 · 义务](行为规范003.lean#L1089) · [第 33 条 · 义务](行为规范003.lean#L1093) · [第 34 条 · 明示办理依据核对](条文补录6301.lean#L90) · [第 35 条 · 依指定依据办理](条文补录1201.lean#L1404) · [第 36 条 · 义务](行为规范003.lean#L1097) · [第 37 条 · 加强工作](条文补录1701.lean#L584) · [第 39 条 · 限期指令核对](条文补录2601.lean#L446) · [第 40 条 · 罚款区间](条文补录002.lean#L2258) · [第 42 条 · 责令改正主体](条文补录2201.lean#L1117) · [第 45 条 · 罚款区间](数值规则.lean#L1224) · [第 47 条 · 机关承办候选逐项核对](条文补录6601.lean#L90) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L1495) |
-| [辽宁省矿山综合治理条例](原文/辽宁省矿山综合治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f832b01882f7b) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1256) · [第 2 条 · 地域和事项](条文补录302.lean#L730) · [第 3 条 · 原则适用核对](条文补录3801.lean#L530) · [第 4 条 · 根据实际情况办理](条文补录1801.lean#L766) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1598) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L993) · [第 8 条 · 另有规定例外核对](条文补录8001.lean#L251) · [第 9 条 · 规定要求核对](条文补录1401.lean#L650) · [第 10 条 · 任一情形](条文补录002.lean#L2271) · [第 11 条 · 依指定依据办理](条文补录1201.lean#L1417) · [第 12 条 · 条件下的两项禁止](条文补录602.lean#L27) · [第 13 条 · 条件义务](条文补录402.lean#L340) · [第 14 条 · 义务](行为规范003.lean#L1104) · [第 15 条 · 义务](行为规范003.lean#L1108) · [第 16 条 · 分句条件禁止](条文补录602.lean#L40) · [第 18 条 · 义务](行为规范003.lean#L1112) · [第 19 条 · 义务](行为规范003.lean#L1116) · [第 20 条 · 条件下的两项义务](条文补录602.lean#L53) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L746) · [第 22 条 · 行动合法性核对](条文补录2501.lean#L637) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L1611) · [第 24 条 · 义务](行为规范003.lean#L1120) · [第 25 条 · 条件禁止](条文补录402.lean#L353) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L1624) · [第 27 条 · 加强工作](条文补录1701.lean#L597) · [第 28 条 · 义务](行为规范003.lean#L1124) · [第 29 条 · 义务](行为规范003.lean#L1128) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1007) · [第 31 条 · 决定审批主体](条文补录2201.lean#L1130) · [第 32 条 · 义务和义务分句分别核对](条文补录10301.lean#L300) · [第 33 条 · 义务](行为规范003.lean#L1132) · [第 34 条 · 及时办理](条文补录1201.lean#L1430) · [第 35 条 · 罚款区间](条文补录002.lean#L2290) · [第 36 条 · 罚款区间](数值规则.lean#L1237) · [第 37 条 · 任一情形](条文补录002.lean#L2307) · [第 38 条 · 法律法规转致](条文补录1001.lean#L1508) |
-| [辽宁省社会信用条例](原文/辽宁省社会信用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e00906b017e0981fcf02039) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1271) · [第 2 条 · 地域和事项](条文补录302.lean#L746) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L176) · [第 4 条 · 并列原则核对](条文补录1401.lean#L663) · [第 5 条 · 分项义务](条文补录302.lean#L762) · [第 6 条 · 分项义务](条文补录302.lean#L783) · [第 7 条 · 分项义务](条文补录302.lean#L807) · [第 8 条 · 并列原则核对](条文补录1401.lean#L676) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L236) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L385) · [第 12 条 · 义务](行为规范004.lean#L12) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L1021) · [第 15 条 · 义务](行为规范004.lean#L16) · [第 16 条 · 义务](行为规范004.lean#L20) · [第 18 条 · 义务](行为规范004.lean#L24) · [第 19 条 · 义务](行为规范004.lean#L28) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L1637) · [第 22 条 · 清单许可适用](条文补录2001.lean#L517) · [第 23 条 · 义务](行为规范004.lean#L32) · [第 24 条 · 明确事项核对](条文补录3001.lean#L233) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1196) · [第 27 条 · 义务](行为规范004.lean#L36) · [第 29 条 · 条件义务](条文补录402.lean#L366) · [第 32 条 · 鼓励事项](条文补录1501.lean#L810) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1035) · [第 34 条 · 义务](行为规范004.lean#L40) · [第 35 条 · 并列义务](条文补录402.lean#L379) · [第 36 条 · 条件许可行为](条文补录901.lean#L1234) · [第 37 条 · 期限余量](数值规则.lean#L1250) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L1003) · [第 39 条 · 分句条件义务](条文补录602.lean#L66) · [第 40 条 · 并列三项任务](条文补录1101.lean#L1222) · [第 41 条 · 鼓励事项](条文补录1501.lean#L824) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L1049) · [第 43 条 · 义务](行为规范004.lean#L44) · [第 44 条 · 义务](行为规范004.lean#L48) · [第 45 条 · 义务](行为规范004.lean#L52) · [第 46 条 · 义务与禁止](条文补录602.lean#L79) · [第 47 条 · 义务](行为规范004.lean#L56) · [第 48 条 · 建立或设立事项](条文补录1601.lean#L1650) · [第 49 条 · 同一记录办理事项核对](条文补录6701.lean#L1019) · [第 50 条 · 义务](行为规范004.lean#L60) · [第 51 条 · 机关承办候选逐项核对](条文补录6601.lean#L106) · [第 52 条 · 列举行为择一核对](条文补录4201.lean#L571) · [第 53 条 · 罚款区间](条文补录002.lean#L2325) · [第 54 条 · 按明文援引核对办理](条文补录9401.lean#L335) |
-| [辽宁省禁毒条例](原文/辽宁省禁毒条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd63e019b34c496217f81) | 46 | [第 2 条 · 地域和事项](条文补录302.lean#L830) · [第 4 条 · 并列义务](条文补录402.lean#L392) · [第 7 条 · 结合情形核对](条文补录2701.lean#L545) · [第 9 条 · 义务](行为规范004.lean#L67) · [第 10 条 · 支持事项](条文补录1501.lean#L838) · [第 15 条 · 条件义务](条文补录402.lean#L405) · [第 20 条 · 分句条件义务](条文补录602.lean#L92) · [第 21 条 · 禁止](行为规范004.lean#L71) · [第 24 条 · 义务](行为规范004.lean#L75) · [第 26 条 · 分项义务](条文补录302.lean#L846) · [第 27 条 · 乡镇和街道职责](条文补录701.lean#L638) · [第 28 条 · 日数余量](条文补录002.lean#L2342) · [第 29 条 · 数量上限](条文补录101.lean#L1492) · [第 31 条 · 义务](行为规范004.lean#L79) · [第 32 条 · 按明文援引核对办理](条文补录9401.lean#L354) · [第 35 条 · 许可条件与方式](条文补录2101.lean#L675) · [第 36 条 · 义务](行为规范004.lean#L83) · [第 37 条 · 并列三项任务](条文补录1101.lean#L1235) · [第 38 条 · 义务](行为规范004.lean#L87) · [第 39 条 · 各级职责](条文补录701.lean#L651) · [第 40 条 · 建立或设立事项](条文补录1601.lean#L1663) · [第 42 条 · 罚款区间](数值规则.lean#L1264) · [第 44 条 · 法律行政法规转致](条文补录1001.lean#L1521) · [第 46 条 · 施行日](条文补录002.lean#L2357) |
-| [辽宁省科学技术协会条例](原文/辽宁省科学技术协会条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a75d40b96787f) | 37 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L318) · [第 2 条 · 地域和事项](条文补录302.lean#L867) · [第 4 条 · 并列原则分项复核](条文补录5901.lean#L401) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1676) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L780) · [第 9 条 · 所列场合的承办核对](条文补录10601.lean#L131) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L1035) · [第 11 条 · 明列依据与可选行为核对](条文补录7401.lean#L581) · [第 12 条 · 鼓励事项](条文补录1501.lean#L852) · [第 13 条 · 同一记录办理事项核对](条文补录6701.lean#L1051) · [第 14 条 · 推进职责核对](条文补录2801.lean#L793) · [第 15 条 · 组织职责核对](条文补录2801.lean#L806) · [第 16 条 · 组织开展职责核对](条文补录2801.lean#L819) · [第 17 条 · 协助职责核对](条文补录2801.lean#L832) · [第 18 条 · 加强工作力度核对](条文补录2801.lean#L845) · [第 20 条 · 组织职责核对](条文补录2801.lean#L858) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L1084) · [第 22 条 · 遵照依据核对](条文补录2701.lean#L558) · [第 23 条 · 义务](行为规范004.lean#L94) · [第 25 条 · 应为事项正反记录核对](条文补录9701.lean#L1212) · [第 26 条 · 鼓励与支持事项](条文补录1501.lean#L866) · [第 27 条 · 义务限定核对·用途限定](条文补录10001.lean#L180) · [第 28 条 · 并列两项任务](条文补录1101.lean#L1248) · [第 29 条 · 单类引用要求核对](条文补录5201.lean#L612) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L1063) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L1209) · [第 32 条 · 两类引用要求核对](条文补录5201.lean#L627) · [第 33 条 · 事项发生阶段核对](条文补录7001.lean#L251) · [第 34 条 · 责任转致核对](条文补录3301.lean#L194) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L585) · [第 36 条 · 刑事责任分支](条文补录1001.lean#L1534) · [第 37 条 · 施行日](条文补录002.lean#L2370) |
-| [辽宁省科技创新条例](原文/辽宁省科技创新条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c71c017c305e58c92b98) | 56 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1286) · [第 2 条 · 地域和事项](条文补录302.lean#L883) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L871) · [第 5 条 · 直接负责事项](条文补录801.lean#L941) · [第 8 条 · 支持事项](条文补录1501.lean#L880) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L1077) · [第 12 条 · 鼓励事项](条文补录1501.lean#L894) · [第 13 条 · 鼓励事项](条文补录1501.lean#L908) · [第 15 条 · 明列依据与办理记录核对](条文补录7401.lean#L596) · [第 16 条 · 比例下限](条文补录101.lean#L1506) · [第 17 条 · 可选行为及其限定核对](条文补录7601.lean#L1100) · [第 18 条 · 鼓励事项](条文补录1501.lean#L922) · [第 19 条 · 并列三项任务](条文补录1101.lean#L1261) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L688) · [第 21 条 · 数量下限](条文补录101.lean#L1519) · [第 22 条 · 比例下限](条文补录101.lean#L1532) · [第 23 条 · 比例下限](条文补录101.lean#L1546) · [第 24 条 · 另有规定援引核对](条文补录8001.lean#L266) · [第 25 条 · 比例上限](条文补录101.lean#L1560) · [第 26 条 · 明示途径核对](条文补录2701.lean#L571) · [第 28 条 · 办理程度核对](条文补录2501.lean#L650) · [第 29 条 · 按明文援引核对办理](条文补录9401.lean#L373) · [第 31 条 · 按明文援引核对办理](条文补录9401.lean#L392) · [第 32 条 · 主体许可行为](条文补录901.lean#L1247) · [第 33 条 · 可选组织及规划](条文补录3101.lean#L810) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L1091) · [第 35 条 · 工作措施与目标分列核对](条文补录10401.lean#L506) · [第 36 条 · 并列四项任务](条文补录1101.lean#L1274) · [第 37 条 · 许可条件与依据](条文补录2101.lean#L701) · [第 40 条 · 事项发生阶段核对](条文补录7001.lean#L266) · [第 41 条 · 制定编制主体](条文补录2201.lean#L1143) · [第 42 条 · 并列行动分别核对](条文补录6001.lean#L490) · [第 43 条 · 逐项禁止与行为发生核对](条文补录7901.lean#L158) · [第 45 条 · 依指定依据办理](条文补录1201.lean#L1443) · [第 46 条 · 明列依据与办理记录核对](条文补录7401.lean#L611) · [第 47 条 · 政策表述与事项](条文补录1901.lean#L1105) · [第 49 条 · 政策表述与事项](条文补录1901.lean#L1119) · [第 50 条 · 政策表述与事项](条文补录1901.lean#L1133) · [第 51 条 · 支持事项](条文补录1501.lean#L936) · [第 52 条 · 鼓励事项](条文补录1501.lean#L950) · [第 53 条 · 并列两项任务](条文补录1101.lean#L1287) · [第 54 条 · 鼓励事项](条文补录1501.lean#L964) |
-| [辽宁省突发事件应对条例](原文/辽宁省突发事件应对条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017202f8bea633a6) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1301) · [第 2 条 · 单类引用要求核对](条文补录5201.lean#L642) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L664) · [第 6 条 · 并列义务](条文补录402.lean#L418) · [第 7 条 · 鼓励事项](条文补录1501.lean#L978) · [第 8 条 · 并列两项任务](条文补录1101.lean#L1300) · [第 9 条 · 制定文件](条文补录1601.lean#L1689) · [第 11 条 · 可选议事与提交程序](条文补录3101.lean#L824) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L1702) · [第 14 条 · 并列义务](条文补录402.lean#L431) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L505) · [第 16 条 · 同一记录办理事项核对](条文补录6701.lean#L1067) · [第 17 条 · 分项义务](条文补录302.lean#L899) · [第 21 条 · 结合特定情况办理](条文补录1801.lean#L779) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L1715) · [第 23 条 · 并列三项任务](条文补录1101.lean#L1313) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L792) · [第 25 条 · 义务](行为规范001.lean#L502) · [第 27 条 · 立即办理](条文补录1201.lean#L1456) · [第 28 条 · 立即办理](条文补录1201.lean#L1469) · [第 29 条 · 同案履行及禁止核对](条文补录6001.lean#L520) · [第 30 条 · 及时办理](条文补录1201.lean#L1482) · [第 32 条 · 正向行为及其限定核对](条文补录7601.lean#L1116) · [第 34 条 · 遵照依据核对](条文补录2701.lean#L584) · [第 35 条 · 及时办理](条文补录1201.lean#L1495) · [第 36 条 · 清单职权适用](条文补录2001.lean#L531) · [第 37 条 · 立即办理](条文补录1201.lean#L1508) · [第 39 条 · 义务](行为规范001.lean#L506) · [第 41 条 · 条件义务](条文补录402.lean#L444) · [第 42 条 · 可选办理方式](条文补录3101.lean#L838) |
-| [辽宁省精神卫生条例](原文/辽宁省精神卫生条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818181951e170181a45217cb406d) | 20 | [第 3 条 · 纳入或列入事项](条文补录1601.lean#L1728) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1741) · [第 7 条 · 数量下限](条文补录101.lean#L1573) · [第 11 条 · 义务](行为规范004.lean#L101) · [第 13 条 · 组织职责核对](条文补录2801.lean#L884) · [第 16 条 · 机关承办候选逐项核对](条文补录6601.lean#L122) · [第 17 条 · 罚款区间](数值规则.lean#L1277) · [第 20 条 · 施行日](条文补录002.lean#L2383) |
-| [辽宁省绿色建筑条例](原文/辽宁省绿色建筑条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016882fd155918e3) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1316) · [第 2 条 · 地域和事项](条文补录302.lean#L920) · [第 3 条 · 推动职责核对](条文补录2801.lean#L897) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L1754) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1326) · [第 7 条 · 义务](行为规范004.lean#L108) · [第 8 条 · 义务](行为规范004.lean#L112) · [第 10 条 · 登记备案要求](条文补录2401.lean#L284) · [第 11 条 · 义务](行为规范004.lean#L116) · [第 12 条 · 义务](行为规范004.lean#L120) · [第 13 条 · 义务](行为规范004.lean#L124) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1222) · [第 15 条 · 编制文件](条文补录1601.lean#L1767) · [第 16 条 · 义务](行为规范004.lean#L128) · [第 17 条 · 义务](行为规范004.lean#L132) · [第 19 条 · 标准规范核对](条文补录1401.lean#L689) · [第 20 条 · 分项义务](条文补录302.lean#L936) · [第 21 条 · 义务](行为规范004.lean#L136) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L1132) · [第 23 条 · 制定编制主体](条文补录2201.lean#L1156) · [第 24 条 · 鼓励事项](条文补录1501.lean#L992) · [第 26 条 · 鼓励事项](条文补录1501.lean#L1006) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L1147) · [第 28 条 · 鼓励事项](条文补录1501.lean#L1020) · [第 29 条 · 鼓励事项](条文补录1501.lean#L1034) · [第 30 条 · 并列两项任务](条文补录1101.lean#L1339) · [第 31 条 · 加强工作](条文补录1701.lean#L610) · [第 32 条 · 鼓励与支持事项](条文补录1501.lean#L1048) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L1161) · [第 34 条 · 按项核对办理要求](条文补录9301.lean#L573) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L1175) · [第 36 条 · 结合情形核对](条文补录2701.lean#L597) · [第 37 条 · 鼓励事项](条文补录1501.lean#L1062) · [第 38 条 · 鼓励事项](条文补录1501.lean#L1076) · [第 39 条 · 任一情形](条文补录002.lean#L2396) · [第 40 条 · 罚款区间](条文补录002.lean#L2413) · [第 41 条 · 罚款区间](条文补录002.lean#L2429) · [第 42 条 · 责令事项核对](条文补录2601.lean#L460) · [第 43 条 · 责令事项核对](条文补录2601.lean#L474) · [第 44 条 · 罚款区间](数值规则.lean#L1292) · [第 45 条 · 责令事项核对](条文补录2601.lean#L488) · [第 46 条 · 另有规定援引核对](条文补录8001.lean#L281) · [第 47 条 · 定义的属类与限定语核对](条文补录7301.lean#L191) · [第 49 条 · 施行日](条文补录002.lean#L2443) |
-| [辽宁省罢免和补选各级人民代表大会代表程序的规定](原文/辽宁省罢免和补选各级人民代表大会代表程序的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128610bd3202d) | 25 | [第 2 条 · 主体权利行使](条文补录901.lean#L1260) · [第 3 条 · 明列事项的承办核对](条文补录10601.lean#L148) · [第 4 条 · 可选承办与办理环节](条文补录6501.lean#L762) · [第 5 条 · 书面可选程序核对](条文补录5801.lean#L38) · [第 6 条 · 列举前两项归类核对](条文补录6101.lean#L402) · [第 7 条 · 期限余量](数值规则.lean#L1305) · [第 12 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L1148) · [第 14 条 · 两条可选路径核对](条文补录5301.lean#L53) · [第 16 条 · 事项发生阶段核对](条文补录7001.lean#L281) · [第 20 条 · 明列事项的承办核对](条文补录10601.lean#L165) · [第 21 条 · 决定审批主体](条文补录2201.lean#L1169) · [第 24 条 · 办理事项与权限核对](条文补录9801.lean#L336) |
-| [辽宁省老年人权益保障条例](原文/辽宁省老年人权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5d4d80176d6795d1c01f7) | 55 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L336) · [第 2 条 · 地域和事项](条文补录302.lean#L957) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L206) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L1235) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L1780) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L1793) · [第 7 条 · 职责分工事项](条文补录801.lean#L956) · [第 8 条 · 组织开展活动](条文补录1701.lean#L623) · [第 9 条 · 依指定依据办理](条文补录1201.lean#L1521) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L663) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L1083) · [第 12 条 · 分句条件义务](条文补录602.lean#L105) · [第 13 条 · 单项政策用词核对](条文补录6401.lean#L86) · [第 15 条 · 及时办理](条文补录1201.lean#L1534) · [第 16 条 · 村居委员会职责](条文补录701.lean#L677) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L822) · [第 18 条 · 办理程度核对](条文补录2501.lean#L676) · [第 20 条 · 并列两项任务](条文补录1101.lean#L1352) · [第 21 条 · 办理程度核对](条文补录2501.lean#L689) · [第 22 条 · 分句条件义务](条文补录602.lean#L118) · [第 23 条 · 建立与健全事项](条文补录1601.lean#L1806) · [第 24 条 · 逐项履行核对](条文补录4301.lean#L364) · [第 25 条 · 并列三项任务](条文补录1101.lean#L1365) · [第 26 条 · 并列两项任务](条文补录1101.lean#L1378) · [第 27 条 · 加强工作](条文补录1701.lean#L636) · [第 28 条 · 义务](行为规范001.lean#L513) · [第 29 条 · 依指定依据办理](条文补录1201.lean#L1547) · [第 30 条 · 主体许可行为](条文补录901.lean#L1273) · [第 31 条 · 单类引用要求核对](条文补录5201.lean#L657) · [第 32 条 · 并列两项任务](条文补录1101.lean#L1391) · [第 33 条 · 纳入或列入事项](条文补录1601.lean#L1819) · [第 34 条 · 支持事项](条文补录1501.lean#L1090) · [第 35 条 · 并列三项任务](条文补录1101.lean#L1404) · [第 36 条 · 遵照依据核对](条文补录2701.lean#L610) · [第 37 条 · 加强工作](条文补录1701.lean#L649) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L1189) · [第 39 条 · 根据实际情况办理](条文补录1801.lean#L805) · [第 40 条 · 未满周岁](条文补录101.lean#L1591) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1203) · [第 42 条 · 遵照依据核对](条文补录2701.lean#L623) · [第 43 条 · 条件义务](条文补录402.lean#L457) · [第 44 条 · 支持事项](条文补录1501.lean#L1104) · [第 45 条 · 并列两项任务](条文补录1101.lean#L1417) · [第 46 条 · 依明示要求办理](条文补录1801.lean#L818) · [第 47 条 · 同一记录办理事项核对](条文补录6701.lean#L1099) · [第 48 条 · 鼓励事项](条文补录1501.lean#L1118) · [第 49 条 · 加强工作力度核对](条文补录2801.lean#L910) · [第 50 条 · 组织开展活动](条文补录1701.lean#L662) · [第 51 条 · 机关承办候选逐项核对](条文补录6601.lean#L138) · [第 53 条 · 刑事责任分支](条文补录1001.lean#L1547) · [第 54 条 · 有外部责任规定时转引](条文补录10501.lean#L31) |
-| [辽宁省职业教育条例](原文/辽宁省职业教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a75f548450eef) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1331) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L117) · [第 4 条 · 并列五项任务](条文补录1101.lean#L1430) · [第 5 条 · 职责分工事项](条文补录801.lean#L971) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L1560) · [第 7 条 · 政策表述与资格](条文补录1901.lean#L1217) · [第 8 条 · 鼓励事项](条文补录1501.lean#L1132) · [第 9 条 · 会同办理](条文补录1201.lean#L1573) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L831) · [第 11 条 · 并列四项任务](条文补录1101.lean#L1443) · [第 12 条 · 可选办理方式](条文补录3101.lean#L852) · [第 13 条 · 义务](行为规范004.lean#L143) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L1231) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L1245) · [第 16 条 · 两类引用要求核对](条文补录5201.lean#L672) · [第 17 条 · 会同机构与办理环节](条文补录7501.lean#L131) · [第 18 条 · 规定要求核对](条文补录1401.lean#L702) · [第 19 条 · 建立与健全事项](条文补录1602.lean#L12) · [第 20 条 · 义务](行为规范004.lean#L147) · [第 21 条 · 义务](行为规范004.lean#L151) · [第 22 条 · 义务](行为规范004.lean#L155) · [第 23 条 · 义务](行为规范004.lean#L159) · [第 24 条 · 单类引用要求核对](条文补录5201.lean#L687) · [第 25 条 · 禁止行为](条文补录002.lean#L2456) · [第 26 条 · 建立与健全事项](条文补录1602.lean#L25) · [第 27 条 · 鼓励事项](条文补录1501.lean#L1146) · [第 28 条 · 义务](行为规范004.lean#L163) · [第 29 条 · 义务](行为规范004.lean#L167) · [第 30 条 · 规定要求核对](条文补录1401.lean#L715) · [第 31 条 · 义务与禁止](条文补录602.lean#L131) · [第 32 条 · 禁止行为](条文补录002.lean#L2474) · [第 33 条 · 并列两项任务](条文补录1101.lean#L1456) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L1248) · [第 35 条 · 并列两项任务](条文补录1101.lean#L1469) · [第 36 条 · 支持事项](条文补录1501.lean#L1160) · [第 37 条 · 义务](行为规范004.lean#L171) · [第 38 条 · 依明示要求办理](条文补录1801.lean#L844) · [第 39 条 · 会同机构与办理环节](条文补录7501.lean#L146) · [第 40 条 · 义务](行为规范004.lean#L175) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L1259) · [第 42 条 · 建立与健全事项](条文补录1602.lean#L38) · [第 43 条 · 会同办理](条文补录1201.lean#L1586) · [第 44 条 · 加强工作](条文补录1701.lean#L675) · [第 45 条 · 政策表述与事项](条文补录1901.lean#L1273) · [第 46 条 · 应为事项正反记录核对](条文补录9701.lean#L1232) · [第 47 条 · 明列依据与办理记录核对](条文补录7401.lean#L626) · [第 48 条 · 正向行为及其限定核对](条文补录7601.lean#L1164) · [第 49 条 · 直接禁止行为](条文补录1301.lean#L1261) · [第 50 条 · 比例下限](条文补录101.lean#L1607) · [第 51 条 · 义务](行为规范004.lean#L179) · [第 52 条 · 条件许可行为](条文补录901.lean#L1286) · [第 53 条 · 制度建立和完善分项核对](条文补录7201.lean#L251) · [第 54 条 · 处分对象与直接责任核对](条文补录8701.lean#L139) · [第 55 条 · 责令改正事项核对](条文补录8901.lean#L116) · [第 56 条 · 刑事责任分支](条文补录1001.lean#L1560) · [第 57 条 · 法律行政法规转致](条文补录1001.lean#L1573) |
-| [辽宁省职工劳动权益保障条例](原文/辽宁省职工劳动权益保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101710674f39778ae) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1346) · [第 2 条 · 地域和事项](条文补录302.lean#L973) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L1115) · [第 5 条 · 义务](行为规范004.lean#L186) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L1252) · [第 7 条 · 条件履责分支核对](条文补录3701.lean#L642) · [第 8 条 · 义务](行为规范004.lean#L190) · [第 9 条 · 签署事项核对](条文补录3001.lean#L246) · [第 10 条 · 日数余量](条文补录002.lean#L2492) · [第 11 条 · 日数余量](条文补录002.lean#L2505) · [第 12 条 · 并列禁止记录核对](条文补录10101.lean#L212) · [第 13 条 · 禁止](行为规范004.lean#L194) · [第 14 条 · 义务](行为规范004.lean#L198) · [第 15 条 · 义务](行为规范004.lean#L202) · [第 16 条 · 义务](行为规范004.lean#L206) · [第 17 条 · 条件义务](条文补录402.lean#L470) · [第 18 条 · 日数余量](条文补录002.lean#L2518) · [第 19 条 · 日数余量](条文补录002.lean#L2532) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L1272) · [第 21 条 · 清单义务适用](条文补录2001.lean#L545) · [第 23 条 · 日数余量](条文补录002.lean#L2546) · [第 25 条 · 分句条件义务](条文补录602.lean#L144) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L1274) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L636) · [第 28 条 · 义务](行为规范004.lean#L210) · [第 29 条 · 遵照依据核对](条文补录2701.lean#L649) · [第 30 条 · 数量上限](条文补录101.lean#L1620) · [第 31 条 · 条件义务](条文补录402.lean#L483) · [第 32 条 · 层级履行核对](条文补录4701.lean#L178) · [第 33 条 · 制定编制主体](条文补录2201.lean#L1182) · [第 34 条 · 义务](行为规范004.lean#L214) · [第 35 条 · 及时办理](条文补录1201.lean#L1599) · [第 36 条 · 选项和选项分句分别核对](条文补录10301.lean#L316) · [第 37 条 · 日数余量](条文补录002.lean#L2559) · [第 39 条 · 期限余量](数值规则.lean#L1320) · [第 40 条 · 条件授权分支核对](条文补录3701.lean#L656) · [第 41 条 · 条件许可行为](条文补录901.lean#L1299) · [第 42 条 · 许可条件与完整事项](条文补录2101.lean#L714) · [第 43 条 · 并列行为核对](条文补录2301.lean#L600) · [第 44 条 · 分句条件义务](条文补录602.lean#L157) · [第 45 条 · 责令事项核对](条文补录2601.lean#L502) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L1586) · [第 48 条 · 履行时间限定核对](条文补录6201.lean#L202) |
 | [辽宁省节约用水条例](原文/辽宁省节约用水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce128016882fae06918d0) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1361) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L132) · [第 3 条 · 并列原则核对](条文补录1401.lean#L728) · [第 4 条 · 纳入或列入事项](条文补录1602.lean#L51) · [第 5 条 · 配合职责核对](条文补录2801.lean#L923) · [第 6 条 · 并列行为核对](条文补录2301.lean#L614) · [第 7 条 · 加强工作](条文补录1701.lean#L688) · [第 8 条 · 义务](行为规范004.lean#L221) · [第 9 条 · 义务](行为规范004.lean#L225) · [第 10 条 · 条件义务](条文补录402.lean#L496) · [第 11 条 · 义务](行为规范004.lean#L229) · [第 12 条 · 义务](行为规范004.lean#L233) · [第 13 条 · 条件义务](条文补录402.lean#L509) · [第 14 条 · 制定编制主体](条文补录2201.lean#L1195) · [第 15 条 · 根据实际情况办理](条文补录1801.lean#L857) · [第 16 条 · 两项措施逐项核对](条文补录10401.lean#L525) · [第 17 条 · 加强工作](条文补录1701.lean#L701) · [第 18 条 · 义务](行为规范004.lean#L237) · [第 19 条 · 行动优先性核对](条文补录2501.lean#L702) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L1180) · [第 21 条 · 义务](行为规范004.lean#L241) · [第 22 条 · 并列两项任务](条文补录1101.lean#L1482) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L1196) · [第 24 条 · 分句条件义务](条文补录602.lean#L170) · [第 25 条 · 制定文件](条文补录1602.lean#L64) · [第 26 条 · 条件义务](条文补录402.lean#L522) · [第 27 条 · 列明手段与对应事项核对](条文补录9001.lean#L116) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L1287) · [第 29 条 · 组织活动](条文补录1701.lean#L714) · [第 30 条 · 并列三项任务](条文补录1101.lean#L1495) · [第 31 条 · 并列两项任务](条文补录1101.lean#L1508) · [第 32 条 · 义务](行为规范004.lean#L245) · [第 33 条 · 并列两项任务](条文补录1101.lean#L1521) · [第 34 条 · 义务](行为规范004.lean#L249) · [第 35 条 · 罚款区间](条文补录002.lean#L2574) · [第 36 条 · 罚款区间](条文补录002.lean#L2587) · [第 37 条 · 罚款区间](数值规则.lean#L1333) · [第 38 条 · 罚款区间](条文补录002.lean#L2600) · [第 39 条 · 罚款区间](条文补录002.lean#L2613) · [第 40 条 · 履职行为行政处分核对](条文补录3401.lean#L264) · [第 41 条 · 法律法规转致](条文补录1001.lean#L1599) · [第 42 条 · 施行日](条文补录002.lean#L2630) |
-| [辽宁省节约能源条例](原文/辽宁省节约能源条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a1b122b7464ae) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1376) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L487) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L416) · [第 6 条 · 职责分工事项](条文补录801.lean#L986) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L936) · [第 11 条 · 办理程度核对](条文补录2501.lean#L715) · [第 12 条 · 条件禁止](条文补录402.lean#L535) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L870) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1300) · [第 15 条 · 义务](行为规范004.lean#L256) · [第 16 条 · 义务](行为规范004.lean#L260) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L1313) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L380) · [第 19 条 · 义务](行为规范004.lean#L264) · [第 20 条 · 义务](行为规范004.lean#L268) · [第 21 条 · 义务与禁止](条文补录602.lean#L183) · [第 22 条 · 标准规范核对](条文补录1401.lean#L741) · [第 23 条 · 制度运行与推行核对](条文补录7201.lean#L266) · [第 24 条 · 条件义务](条文补录402.lean#L548) · [第 25 条 · 义务](行为规范004.lean#L272) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L1292) · [第 27 条 · 义务](行为规范004.lean#L276) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L1287) · [第 30 条 · 义务](行为规范004.lean#L280) · [第 31 条 · 义务](行为规范004.lean#L284) · [第 32 条 · 义务](行为规范004.lean#L288) · [第 33 条 · 义务](行为规范004.lean#L292) · [第 34 条 · 罚款区间](数值规则.lean#L1346) · [第 35 条 · 依法办理主体核对](条文补录5501.lean#L166) · [第 36 条 · 罚款区间](条文补录002.lean#L2643) · [第 38 条 · 倍数罚款](条文补录101.lean#L1637) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L1612) |
-| [辽宁省行政审批中介服务管理条例](原文/辽宁省行政审批中介服务管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00dae5018c1ffa5c217495) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L354) · [第 3 条 · 地域和事项](条文补录302.lean#L990) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L949) · [第 5 条 · 依明示要求办理](条文补录1801.lean#L883) · [第 6 条 · 义务](行为规范004.lean#L299) · [第 8 条 · 组织活动](条文补录1701.lean#L727) · [第 9 条 · 明示办理依据核对](条文补录6301.lean#L106) · [第 10 条 · 义务](行为规范004.lean#L303) · [第 11 条 · 义务](行为规范004.lean#L307) · [第 12 条 · 义务](行为规范004.lean#L311) · [第 13 条 · 义务](行为规范004.lean#L315) · [第 14 条 · 禁止行为](条文补录002.lean#L2657) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L840) · [第 16 条 · 义务](行为规范004.lean#L319) · [第 17 条 · 并列四项任务](条文补录1101.lean#L1534) · [第 18 条 · 义务](行为规范004.lean#L323) · [第 19 条 · 办理程度核对](条文补录2501.lean#L728) · [第 21 条 · 义务](行为规范004.lean#L327) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L1312) · [第 23 条 · 义务与禁止](条文补录602.lean#L196) · [第 24 条 · 行动与明示依据核对](条文补录2501.lean#L741) · [第 25 条 · 义务与禁止](条文补录602.lean#L209) · [第 26 条 · 另有规定例外核对](条文补录8001.lean#L296) · [第 27 条 · 数量下限](条文补录101.lean#L1651) · [第 28 条 · 义务](行为规范004.lean#L331) · [第 29 条 · 义务](行为规范004.lean#L335) · [第 30 条 · 义务与禁止](条文补录602.lean#L222) · [第 31 条 · 行动合法性核对](条文补录2501.lean#L754) · [第 32 条 · 义务](行为规范004.lean#L339) · [第 33 条 · 义务](行为规范004.lean#L343) · [第 34 条 · 任一情形](条文补录002.lean#L2674) · [第 35 条 · 义务](行为规范004.lean#L347) · [第 36 条 · 罚款区间](数值规则.lean#L1359) · [第 37 条 · 任一情形](条文补录002.lean#L2693) · [第 38 条 · 清单许可适用](条文补录2001.lean#L559) · [第 39 条 · 另有规定援引核对](条文补录8001.lean#L311) |
-| [辽宁省行政执法条例](原文/辽宁省行政执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e1810171ede4c219076d) | 44 | [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L221) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L544) · [第 4 条 · 两类引用要求核对](条文补录5201.lean#L702) · [第 5 条 · 直接负责事项](条文补录801.lean#L1001) · [第 6 条 · 两项禁止](条文补录602.lean#L235) · [第 9 条 · 决定审批主体](条文补录2201.lean#L1208) · [第 10 条 · 另有规定例外核对](条文补录8001.lean#L326) · [第 11 条 · 禁止事项正反记录核对](条文补录9701.lean#L1332) · [第 12 条 · 义务](行为规范004.lean#L354) · [第 14 条 · 禁止事项正反记录核对](条文补录9701.lean#L1352) · [第 15 条 · 适应关系核对](条文补录2701.lean#L662) · [第 16 条 · 分句条件义务](条文补录602.lean#L248) · [第 17 条 · 条件义务](条文补录402.lean#L561) · [第 18 条 · 义务](行为规范004.lean#L358) · [第 19 条 · 列举情形择一核对](条文补录4201.lean#L599) · [第 20 条 · 参照事件与行动次序核对](条文补录8201.lean#L71) · [第 21 条 · 逐项禁令核对](条文补录4301.lean#L396) · [第 22 条 · 分句条件义务](条文补录602.lean#L261) · [第 23 条 · 办理程度核对](条文补录2501.lean#L767) · [第 24 条 · 期限余量](数值规则.lean#L1379) · [第 25 条 · 明示承办与办理环节](条文补录6501.lean#L778) · [第 26 条 · 义务](行为规范004.lean#L362) · [第 27 条 · 主语或事项与履行记录](条文补录10701.lean#L376) · [第 29 条 · 条件许可行为](条文补录901.lean#L1312) · [第 30 条 · 义务](行为规范004.lean#L366) · [第 31 条 · 义务](行为规范004.lean#L370) · [第 32 条 · 周期办理](条文补录1201.lean#L1612) · [第 33 条 · 义务](行为规范004.lean#L374) · [第 34 条 · 同一记录办理事项核对](条文补录6701.lean#L1131) · [第 35 条 · 分句条件义务](条文补录602.lean#L274) · [第 36 条 · 报告报送要求](条文补录2401.lean#L297) · [第 37 条 · 听取职责核对](条文补录2801.lean#L962) · [第 38 条 · 同案两步履行核对](条文补录6001.lean#L535) · [第 39 条 · 义务](行为规范004.lean#L378) · [第 40 条 · 并列义务](条文补录402.lean#L574) · [第 41 条 · 列举情形择一核对](条文补录4201.lean#L613) · [第 42 条 · 列举行为择一核对](条文补录4201.lean#L627) · [第 43 条 · 遵照依据核对](条文补录2701.lean#L675) |
-| [辽宁省计算机信息系统安全管理条例](原文/辽宁省计算机信息系统安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ef01872ed4) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1391) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L1212) · [第 5 条 · 禁令和禁令分句分别核对](条文补录10301.lean#L332) · [第 6 条 · 义务](行为规范004.lean#L385) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L281) · [第 8 条 · 多项原则分项复核](条文补录5901.lean#L431) · [第 9 条 · 依明示要求办理](条文补录1801.lean#L896) · [第 10 条 · 条件义务](条文补录402.lean#L587) · [第 11 条 · 期限余量](数值规则.lean#L1393) · [第 12 条 · 条件义务](条文补录402.lean#L600) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L1228) · [第 15 条 · 逐年办理](条文补录1201.lean#L1625) · [第 18 条 · 条件义务](条文补录402.lean#L613) · [第 20 条 · 阶段义务](条文补录501.lean#L1120) · [第 23 条 · 条件许可行为](条文补录901.lean#L1325) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L1625) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L1638) |
-| [辽宁省计量监督条例](原文/辽宁省计量监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171e9e181017206848dbd36aa) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1406) · [第 4 条 · 并列主体权利核对](条文补录5401.lean#L25) · [第 7 条 · 单类引用要求核对](条文补录5201.lean#L717) · [第 8 条 · 分项义务](条文补录302.lean#L1006) · [第 9 条 · 义务履行逐份记录核对](条文补录9101.lean#L858) · [第 10 条 · 同一记录办理事项核对](条文补录6701.lean#L1147) · [第 11 条 · 并列行为核对](条文补录2301.lean#L628) · [第 13 条 · 普遍禁止](条文补录701.lean#L690) · [第 14 条 · 普遍禁止](条文补录701.lean#L703) · [第 15 条 · 必经手续要求](条文补录3501.lean#L69) · [第 17 条 · 分句条件禁止](条文补录602.lean#L287) · [第 18 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L201) · [第 19 条 · 普遍禁止](条文补录701.lean#L716) · [第 20 条 · 按项核对明列禁止](条文补录9301.lean#L590) · [第 21 条 · 禁止行为](条文补录003.lean#L14) · [第 22 条 · 义务履行逐份记录核对](条文补录9101.lean#L876) · [第 23 条 · 分句条件禁止](条文补录602.lean#L300) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L1372) · [第 27 条 · 应为事项正反记录核对](条文补录9701.lean#L1392) · [第 28 条 · 阶段义务](条文补录501.lean#L1133) · [第 29 条 · 两项禁止](条文补录602.lean#L313) · [第 30 条 · 两条可选路径核对](条文补录5301.lean#L67) · [第 32 条 · 义务](行为规范004.lean#L392) · [第 33 条 · 阶段义务](条文补录501.lean#L1146) · [第 34 条 · 列举事迹择一核对](条文补录4201.lean#L641) · [第 35 条 · 罚款上限](条文补录101.lean#L1662) · [第 37 条 · 罚款上限](条文补录101.lean#L1673) · [第 38 条 · 罚款上限](条文补录101.lean#L1685) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L1651) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L1664) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L794) |
-| [辽宁省财政监督条例](原文/辽宁省财政监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fdd3863ee7) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1421) · [第 3 条 · 对字限定与同案行为核对](条文补录8101.lean#L431) · [第 4 条 · 义务](行为规范004.lean#L399) · [第 6 条 · 义务](行为规范004.lean#L403) · [第 7 条 · 并列义务](条文补录402.lean#L626) · [第 8 条 · 阶段义务](条文补录501.lean#L1159) · [第 9 条 · 义务与禁止](条文补录602.lean#L326) · [第 10 条 · 列举情形择一核对](条文补录4201.lean#L655) · [第 11 条 · 日数余量](条文补录003.lean#L34) · [第 13 条 · 期限余量](数值规则.lean#L1410) · [第 14 条 · 日数余量](条文补录003.lean#L51) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L670) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L866) · [第 18 条 · 条件许可行为](条文补录901.lean#L1338) · [第 19 条 · 依指定依据办理](条文补录1201.lean#L1638) · [第 21 条 · 刑事责任分支](条文补录1001.lean#L1677) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L1690) |
-| [辽宁省货物运输车辆超限超载治理条例](原文/辽宁省货物运输车辆超限超载治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b2e5074b332e1) | 36 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L372) · [第 2 条 · 地域和事项](条文补录302.lean#L1025) · [第 3 条 · 原则适用核对](条文补录3801.lean#L558) · [第 5 条 · 建立与健全事项](条文补录1602.lean#L77) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1547) · [第 7 条 · 条件义务](条文补录402.lean#L639) · [第 8 条 · 规定要求核对](条文补录1401.lean#L754) · [第 9 条 · 条件义务](条文补录402.lean#L652) · [第 10 条 · 分项义务](条文补录302.lean#L1042) · [第 11 条 · 禁止行为](条文补录003.lean#L69) · [第 12 条 · 及时办理](条文补录1201.lean#L1651) · [第 13 条 · 清单义务适用](条文补录2001.lean#L573) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L1326) · [第 15 条 · 义务](行为规范004.lean#L410) · [第 16 条 · 义务](行为规范004.lean#L414) · [第 19 条 · 分句条件义务](条文补录602.lean#L339) · [第 20 条 · 行动与明示依据核对](条文补录2501.lean#L780) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L793) · [第 22 条 · 条件义务](条文补录402.lean#L665) · [第 24 条 · 禁止事项正反记录核对](条文补录9701.lean#L1412) · [第 25 条 · 义务](行为规范004.lean#L418) · [第 27 条 · 义务](行为规范004.lean#L422) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L1163) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L669) · [第 31 条 · 任一情形](条文补录003.lean#L86) · [第 32 条 · 任一情形](条文补录003.lean#L103) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L1703) |
 | [辽宁省边境沿海地区边防管理条例](原文/辽宁省边境沿海地区边防管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba1254019dd1b7e1714083) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1436) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L572) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L446) · [第 4 条 · 加强工作力度核对](条文补录2801.lean#L975) · [第 6 条 · 直接负责事项](条文补录801.lean#L1016) · [第 7 条 · 加强工作](条文补录1701.lean#L740) · [第 8 条 · 条件义务](条文补录402.lean#L678) · [第 11 条 · 须事先取得批准](条文补录1301.lean#L1339) · [第 12 条 · 义务](行为规范004.lean#L429) · [第 13 条 · 日数余量](条文补录003.lean#L118) · [第 16 条 · 阶段义务](条文补录501.lean#L1172) · [第 17 条 · 并列行为核对](条文补录2301.lean#L642) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L1664) · [第 20 条 · 规定要求核对](条文补录1401.lean#L767) · [第 23 条 · 罚款区间](条文补录003.lean#L133) · [第 24 条 · 罚款区间](条文补录003.lean#L150) · [第 25 条 · 罚款区间](条文补录003.lean#L163) · [第 26 条 · 罚款区间](条文补录003.lean#L176) · [第 27 条 · 罚款区间](数值规则.lean#L1424) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L1716) · [第 30 条 · 法律法规转致](条文补录1001.lean#L1729) · [第 31 条 · 分项释义同一对象核对](条文补录9201.lean#L191) · [第 33 条 · 施行日](条文补录003.lean#L193) |
-| [辽宁省道路交通安全违法行为罚款执行标准规定](原文/辽宁省道路交通安全违法行为罚款执行标准规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f83691be03055) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1451) · [第 2 条 · 地域和事项](条文补录302.lean#L1063) · [第 4 条 · 履行时间限定核对](条文补录6201.lean#L218) · [第 5 条 · 条件许可行为](条文补录901.lean#L1351) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L1352) · [第 7 条 · 期限余量](数值规则.lean#L1437) · [第 8 条 · 任一情形](条文补录003.lean#L206) · [第 9 条 · 任一情形](条文补录003.lean#L222) · [第 10 条 · 任一情形](条文补录003.lean#L237) · [第 12 条 · 任一情形](条文补录003.lean#L255) · [第 13 条 · 任一情形](条文补录003.lean#L271) · [第 14 条 · 任一情形](条文补录003.lean#L287) · [第 15 条 · 任一情形](条文补录003.lean#L303) · [第 16 条 · 任一情形](条文补录003.lean#L321) · [第 17 条 · 任一情形](条文补录003.lean#L339) · [第 18 条 · 任一情形](条文补录003.lean#L357) · [第 19 条 · 任一情形](条文补录003.lean#L375) · [第 20 条 · 任一情形](条文补录003.lean#L394) · [第 23 条 · 任一情形](条文补录003.lean#L411) · [第 24 条 · 任一情形](条文补录003.lean#L429) · [第 25 条 · 列举情形之一](条文补录302.lean#L1079) · [第 26 条 · 任一情形](条文补录003.lean#L451) · [第 27 条 · 任一情形](条文补录003.lean#L473) · [第 28 条 · 任一情形](条文补录003.lean#L498) · [第 29 条 · 任一情形](条文补录003.lean#L517) |
-| [辽宁省道路运输管理条例](原文/辽宁省道路运输管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c1ff7fc1c6514) | 51 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L1466) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L206) · [第 5 条 · 义务](行为规范004.lean#L436) · [第 6 条 · 义务](行为规范004.lean#L440) · [第 7 条 · 条件下的两项义务](条文补录602.lean#L352) · [第 8 条 · 并列五项任务](条文补录1101.lean#L1560) · [第 9 条 · 义务](行为规范004.lean#L444) · [第 10 条 · 分句条件义务](条文补录602.lean#L365) · [第 11 条 · 义务](行为规范004.lean#L448) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1365) · [第 13 条 · 义务与禁止](条文补录602.lean#L378) · [第 14 条 · 义务](行为规范004.lean#L452) · [第 15 条 · 义务限定核对·依据或标准](条文补录10001.lean#L222) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L894) · [第 17 条 · 条件禁止](条文补录402.lean#L691) · [第 18 条 · 条件下的两项义务](条文补录602.lean#L391) · [第 19 条 · 条件义务](条文补录402.lean#L704) · [第 20 条 · 条件下的义务与禁止](条文补录602.lean#L404) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L727) · [第 22 条 · 主语或事项与履行记录](条文补录10701.lean#L394) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L1378) · [第 24 条 · 对应履行行为与禁止行为](条文补录9501.lean#L96) · [第 26 条 · 义务](行为规范004.lean#L456) · [第 27 条 · 分项禁止](条文补录302.lean#L1107) · [第 28 条 · 义务和禁令分句分别核对](条文补录10301.lean#L348) · [第 30 条 · 义务](行为规范004.lean#L460) · [第 31 条 · 条件义务](条文补录402.lean#L717) · [第 32 条 · 分句条件义务](条文补录602.lean#L417) · [第 33 条 · 普遍禁止](条文补录701.lean#L729) · [第 34 条 · 分项禁止](条文补录302.lean#L1131) · [第 35 条 · 义务](行为规范004.lean#L464) · [第 37 条 · 义务](行为规范004.lean#L468) · [第 38 条 · 规划方案核对](条文补录1401.lean#L780) · [第 39 条 · 条件义务](条文补录402.lean#L730) · [第 40 条 · 义务](行为规范004.lean#L472) · [第 41 条 · 义务](行为规范004.lean#L476) · [第 42 条 · 条件履责分支核对](条文补录3701.lean#L684) · [第 43 条 · 两类引用要求核对](条文补录5201.lean#L732) · [第 44 条 · 正向行为及其限定核对](条文补录7601.lean#L1244) · [第 45 条 · 义务](行为规范004.lean#L480) · [第 46 条 · 罚款区间](条文补录003.lean#L536) · [第 47 条 · 罚款区间](数值规则.lean#L1455) · [第 48 条 · 任一情形](条文补录003.lean#L553) · [第 49 条 · 日数余量](条文补录003.lean#L572) · [第 50 条 · 列举行为择一核对](条文补录4201.lean#L683) |
-| [辽宁省邮政条例](原文/辽宁省邮政条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb018a1b144c0764cb) | 44 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1481) · [第 2 条 · 地域和事项](条文补录302.lean#L1150) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L1301) · [第 4 条 · 单类引用要求核对](条文补录5201.lean#L747) · [第 5 条 · 职责分工事项](条文补录801.lean#L1031) · [第 6 条 · 义务](行为规范004.lean#L487) · [第 8 条 · 各级职责](条文补录701.lean#L742) · [第 9 条 · 义务](行为规范004.lean#L491) · [第 10 条 · 并列义务](条文补录402.lean#L743) · [第 11 条 · 禁止](行为规范004.lean#L495) · [第 12 条 · 义务](行为规范004.lean#L499) · [第 14 条 · 义务](行为规范004.lean#L503) · [第 15 条 · 日数余量](条文补录003.lean#L588) · [第 16 条 · 单类引用要求核对](条文补录5201.lean#L762) · [第 17 条 · 禁止行为](条文补录003.lean#L607) · [第 18 条 · 期限余量](数值规则.lean#L1470) · [第 19 条 · 批准或同意等前提](条文补录501.lean#L1185) · [第 20 条 · 并列三项任务](条文补录1101.lean#L1573) · [第 21 条 · 两项禁止](条文补录602.lean#L430) · [第 23 条 · 义务](行为规范004.lean#L507) · [第 24 条 · 日数余量](条文补录003.lean#L625) · [第 25 条 · 禁止行为](条文补录003.lean#L638) · [第 26 条 · 签署事项核对](条文补录3001.lean#L259) · [第 27 条 · 数量下限](条文补录101.lean#L1697) · [第 28 条 · 符合要求核对](条文补录3801.lean#L586) · [第 29 条 · 数量下限](条文补录101.lean#L1709) · [第 30 条 · 先义务后禁止分句核对](条文补录4901.lean#L97) · [第 31 条 · 并列义务](条文补录402.lean#L756) · [第 32 条 · 阶段义务](条文补录501.lean#L1198) · [第 33 条 · 条件许可行为](条文补录901.lean#L1364) · [第 34 条 · 数量下限](条文补录101.lean#L1720) · [第 35 条 · 罚款区间](条文补录003.lean#L655) · [第 36 条 · 罚款区间](条文补录003.lean#L668) · [第 37 条 · 罚款区间](条文补录003.lean#L683) · [第 38 条 · 罚款区间](条文补录003.lean#L696) · [第 39 条 · 责令事项核对](条文补录2601.lean#L516) · [第 40 条 · 罚款区间](条文补录003.lean#L709) · [第 41 条 · 罚款上限](条文补录101.lean#L1732) · [第 43 条 · 刑事责任分支](条文补录1001.lean#L1742) |
-| [辽宁省铁路安全管理条例](原文/辽宁省铁路安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808176d5cbce0176d6c6ac2b0362) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1496) · [第 2 条 · 地域和事项](条文补录302.lean#L1166) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L461) · [第 4 条 · 行动合法性核对](条文补录2501.lean#L806) · [第 5 条 · 直接负责事项](条文补录801.lean#L1046) · [第 6 条 · 职责分工事项](条文补录801.lean#L1061) · [第 7 条 · 义务](行为规范004.lean#L514) · [第 8 条 · 依明示要求办理](条文补录1801.lean#L909) · [第 9 条 · 加强工作](条文补录1701.lean#L753) · [第 10 条 · 周期办理](条文补录1201.lean#L1677) · [第 11 条 · 建立与健全事项](条文补录1602.lean#L90) · [第 12 条 · 并列三项任务](条文补录1101.lean#L1586) · [第 13 条 · 义务](行为规范004.lean#L518) · [第 15 条 · 义务](行为规范004.lean#L522) · [第 17 条 · 规定要求核对](条文补录1401.lean#L793) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L1432) · [第 20 条 · 及时办理](条文补录1201.lean#L1690) · [第 21 条 · 及时办理](条文补录1201.lean#L1703) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L1179) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L1391) · [第 26 条 · 条件义务](条文补录402.lean#L769) · [第 27 条 · 明列依据与办理记录核对](条文补录7401.lean#L641) · [第 28 条 · 期限余量](数值规则.lean#L1484) · [第 29 条 · 条件义务](条文补录402.lean#L782) · [第 31 条 · 条件义务](条文补录402.lean#L795) · [第 32 条 · 义务](行为规范004.lean#L526) · [第 33 条 · 条件权利行使](条文补录901.lean#L1377) · [第 34 条 · 明示办理依据核对](条文补录6301.lean#L122) · [第 35 条 · 列举行为择一核对](条文补录4201.lean#L697) · [第 36 条 · 责令改正事项核对](条文补录8901.lean#L131) · [第 37 条 · 罚款区间](条文补录003.lean#L722) · [第 38 条 · 参照执行与事项核对](条文补录8501.lean#L501) · [第 39 条 · 施行日](条文补录003.lean#L735) |
-| [辽宁省防沙治沙条例](原文/辽宁省防沙治沙条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612810c552512e) | 37 | [第 2 条 · 地域和事项](条文补录302.lean#L1182) · [第 3 条 · 明列依据与办理记录核对](条文补录7401.lean#L656) · [第 4 条 · 纳入或列入事项](条文补录1602.lean#L103) · [第 5 条 · 义务](行为规范001.lean#L520) · [第 6 条 · 义务](行为规范001.lean#L524) · [第 7 条 · 义务](行为规范001.lean#L528) · [第 8 条 · 条件下的两项义务](条文补录602.lean#L443) · [第 9 条 · 衔接关系核对](条文补录2701.lean#L688) · [第 10 条 · 明列依据与办理记录核对](条文补录7401.lean#L671) · [第 11 条 · 公告发布主体](条文补录2201.lean#L1221) · [第 13 条 · 条件义务](条文补录402.lean#L808) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L1404) · [第 16 条 · 义务](行为规范001.lean#L532) · [第 17 条 · 义务](行为规范001.lean#L536) · [第 18 条 · 义务](行为规范001.lean#L540) · [第 19 条 · 义务](行为规范001.lean#L544) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L1417) · [第 21 条 · 义务](行为规范001.lean#L548) · [第 22 条 · 明示途径核对](条文补录2701.lean#L701) · [第 23 条 · 条件禁止](条文补录402.lean#L821) · [第 24 条 · 组织实施事项](条文补录1701.lean#L766) · [第 25 条 · 义务](行为规范001.lean#L552) · [第 26 条 · 义务接收对象核对](条文补录2901.lean#L166) · [第 27 条 · 并列义务](条文补录402.lean#L834) · [第 29 条 · 义务](行为规范001.lean#L556) · [第 30 条 · 义务](行为规范001.lean#L560) · [第 31 条 · 义务](行为规范001.lean#L564) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L698) · [第 33 条 · 列举情形择一核对](条文补录4201.lean#L711) · [第 34 条 · 履职行为行政处分核对](条文补录3401.lean#L278) · [第 36 条 · 明列事项的承办核对](条文补录10601.lean#L182) |
-| [辽宁省防范和处置金融风险条例](原文/辽宁省防范和处置金融风险条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171c89181cb0db4) | 30 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L390) · [第 2 条 · 地域和事项](条文补录302.lean#L1200) · [第 3 条 · 另有规定转致核对](条文补录3301.lean#L208) · [第 4 条 · 并列原则核对](条文补录1401.lean#L806) · [第 6 条 · 单类引用要求核对](条文补录5201.lean#L777) · [第 7 条 · 职责分工事项](条文补录801.lean#L1076) · [第 8 条 · 加强工作](条文补录1701.lean#L779) · [第 9 条 · 义务](行为规范004.lean#L533) · [第 10 条 · 义务](行为规范004.lean#L537) · [第 11 条 · 并列义务](条文补录402.lean#L847) · [第 12 条 · 义务](行为规范004.lean#L541) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L412) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L740) · [第 15 条 · 义务](行为规范004.lean#L545) · [第 16 条 · 两项义务分句核对](条文补录4901.lean#L114) · [第 17 条 · 义务](行为规范004.lean#L549) · [第 19 条 · 并列行为核对](条文补录2301.lean#L656) · [第 20 条 · 行动合法性核对](条文补录2501.lean#L819) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L1716) · [第 22 条 · 单类引用要求核对](条文补录5201.lean#L792) · [第 23 条 · 同一记录办理事项核对](条文补录6701.lean#L1195) · [第 24 条 · 建立或设立事项](条文补录1602.lean#L116) · [第 25 条 · 条件许可行为](条文补录901.lean#L1390) · [第 28 条 · 列举行为择一核对](条文补录4201.lean#L725) · [第 29 条 · 已有规定转致核对](条文补录3301.lean#L222) · [第 30 条 · 施行日](条文补录003.lean#L748) |
 | [辽宁省防震减灾条例](原文/辽宁省防震减灾条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128014cb942c4) | 40 | [第 2 条 · 地域和事项](条文补录302.lean#L1216) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L755) · [第 4 条 · 直接负责事项](条文补录801.lean#L1091) · [第 5 条 · 组织开展活动](条文补录1701.lean#L792) · [第 6 条 · 鼓励支持职责核对](条文补录2801.lean#L988) · [第 7 条 · 义务](行为规范004.lean#L556) · [第 8 条 · 并列行为核对](条文补录2301.lean#L670) · [第 9 条 · 组织职责核对](条文补录2801.lean#L1001) · [第 10 条 · 义务](行为规范004.lean#L560) · [第 11 条 · 义务](行为规范004.lean#L564) · [第 12 条 · 两项义务分句核对](条文补录4901.lean#L131) · [第 13 条 · 义务](行为规范004.lean#L568) · [第 14 条 · 备案报送路径与载明机关](条文补录7801.lean#L85) · [第 15 条 · 可选程序对象核对](条文补录2901.lean#L180) · [第 16 条 · 加强工作](条文补录1701.lean#L805) · [第 17 条 · 普遍禁止](条文补录701.lean#L768) · [第 18 条 · 期限余量](数值规则.lean#L1498) · [第 19 条 · 义务](行为规范004.lean#L572) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L1211) · [第 21 条 · 加强工作](条文补录1701.lean#L818) · [第 22 条 · 义务](行为规范004.lean#L576) · [第 23 条 · 义务](行为规范004.lean#L580) · [第 24 条 · 组织活动](条文补录1701.lean#L831) · [第 25 条 · 周期办理](条文补录1201.lean#L1729) · [第 26 条 · 并列两项任务](条文补录1101.lean#L1599) · [第 27 条 · 并列四项任务](条文补录1101.lean#L1612) · [第 28 条 · 义务](行为规范004.lean#L584) · [第 29 条 · 并列两项任务](条文补录1101.lean#L1625) · [第 31 条 · 并列三项任务](条文补录1101.lean#L1638) · [第 32 条 · 依规办理核对](条文补录3801.lean#L600) · [第 33 条 · 事后履责分支核对](条文补录3701.lean#L712) · [第 34 条 · 立即办理](条文补录1201.lean#L1742) · [第 35 条 · 及时办理](条文补录1201.lean#L1755) · [第 36 条 · 义务](行为规范004.lean#L588) · [第 37 条 · 阶段义务](条文补录501.lean#L1211) · [第 38 条 · 事后履责分支核对](条文补录3701.lean#L726) |
 | [辽宁省非物质文化遗产条例](原文/辽宁省非物质文化遗产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fab5613b8c) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1511) · [第 2 条 · 地域和事项](条文补录302.lean#L1232) · [第 5 条 · 并列义务](条文补录402.lean#L860) · [第 6 条 · 直接负责事项](条文补录801.lean#L1106) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L1315) · [第 8 条 · 工作措施与目标分列核对](条文补录10401.lean#L544) · [第 9 条 · 分项义务](条文补录302.lean#L1248) · [第 10 条 · 条件许可行为](条文补录901.lean#L1403) · [第 11 条 · 条件义务](条文补录402.lean#L873) · [第 12 条 · 数量下限](条文补录101.lean#L1745) · [第 13 条 · 根据实际情况办理](条文补录1801.lean#L922) · [第 14 条 · 并列行为核对](条文补录2301.lean#L684) · [第 15 条 · 全部条件](条文补录003.lean#L761) · [第 16 条 · 逐项权利核对](条文补录4301.lean#L412) · [第 17 条 · 分项义务](条文补录302.lean#L1268) · [第 18 条 · 向字限定与同案行为核对](条文补录8101.lean#L446) · [第 19 条 · 清单义务适用](条文补录2001.lean#L587) · [第 20 条 · 逐项权利核对](条文补录4301.lean#L428) · [第 21 条 · 数量下限](条文补录101.lean#L1758) · [第 22 条 · 条件许可行为](条文补录901.lean#L1416) · [第 23 条 · 会同办理](条文补录1201.lean#L1768) · [第 26 条 · 可选组织及规划](条文补录3101.lean#L880) · [第 28 条 · 条件义务](条文补录402.lean#L886) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L1329) · [第 30 条 · 明示途径核对](条文补录2701.lean#L714) · [第 31 条 · 明示途径核对](条文补录2701.lean#L727) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L1755) · [第 34 条 · 列举行为行政处分核对](条文补录3401.lean#L292) · [第 35 条 · 施行日](条文补录003.lean#L780) |
-| [辽宁省预算审查监督条例](原文/辽宁省预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193ec64d309245f) | 52 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L408) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L515) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L476) · [第 4 条 · 健全或完善事项](条文补录1602.lean#L129) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L190) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1651) · [第 7 条 · 并列两项任务](条文补录1101.lean#L1664) · [第 8 条 · 如实提供](条文补录1201.lean#L1781) · [第 9 条 · 主体许可行为](条文补录901.lean#L1429) · [第 10 条 · 并列两项任务](条文补录1101.lean#L1677) · [第 11 条 · 按明文援引核对办理](条文补录9401.lean#L411) · [第 12 条 · 阶段义务](条文补录501.lean#L1224) · [第 13 条 · 并列两项任务](条文补录1101.lean#L1690) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L912) · [第 15 条 · 日数余量](条文补录003.lean#L793) · [第 16 条 · 按项核对审议与决定事项](条文补录9301.lean#L607) · [第 17 条 · 阶段义务](条文补录501.lean#L1237) · [第 18 条 · 清单义务适用](条文补录2001.lean#L601) · [第 19 条 · 分项义务](条文补录302.lean#L1291) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L894) · [第 21 条 · 日数余量](条文补录003.lean#L808) · [第 22 条 · 逐项履行核对](条文补录4301.lean#L444) · [第 23 条 · 逐年办理](条文补录1201.lean#L1794) · [第 24 条 · 及时办理](条文补录1201.lean#L1807) · [第 25 条 · 说明与告知内容核对](条文补录3001.lean#L272) · [第 27 条 · 日数余量](条文补录003.lean#L822) · [第 28 条 · 清单义务适用](条文补录2001.lean#L615) · [第 29 条 · 分项义务](条文补录302.lean#L1315) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L740) · [第 31 条 · 清单义务适用](条文补录2001.lean#L629) · [第 32 条 · 日数余量](条文补录003.lean#L836) · [第 33 条 · 阶段义务](条文补录501.lean#L1250) · [第 34 条 · 分项义务](条文补录302.lean#L1337) · [第 35 条 · 期限余量](数值规则.lean#L1513) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L930) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L1260) · [第 38 条 · 按项核对审议与决定事项](条文补录9301.lean#L624) · [第 39 条 · 及时办理](条文补录1201.lean#L1820) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L740) · [第 41 条 · 并列行为核对](条文补录2301.lean#L698) · [第 42 条 · 按项核对办理要求](条文补录9301.lean#L641) · [第 43 条 · 可选申请及提议](条文补录3101.lean#L908) · [第 44 条 · 日数提前量核对](条文补录3201.lean#L54) · [第 45 条 · 报告报送要求](条文补录2401.lean#L310) · [第 46 条 · 阶段义务](条文补录501.lean#L1263) · [第 47 条 · 列举行为择一核对](条文补录4201.lean#L739) · [第 48 条 · 法律法规转致](条文补录1001.lean#L1768) · [第 49 条 · 行动与明示依据核对](条文补录2501.lean#L832) · [第 50 条 · 及时办理](条文补录1202.lean#L13) · [第 51 条 · 主语或事项与履行记录](条文补录10701.lean#L430) · [第 52 条 · 施行日](条文补录003.lean#L850) |
+| [辽宁省预算审查监督条例](原文/辽宁省预算审查监督条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f09310193ec64d309245f) | 52 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L408) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L515) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L476) · [第 4 条 · 健全或完善事项](条文补录1602.lean#L129) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L190) · [第 6 条 · 并列两项任务](条文补录1101.lean#L1651) · [第 7 条 · 并列两项任务](条文补录1101.lean#L1664) · [第 8 条 · 如实提供](条文补录1201.lean#L1781) · [第 9 条 · 主体许可行为](条文补录901.lean#L1429) · [第 10 条 · 并列两项任务](条文补录1101.lean#L1677) · [第 11 条 · 按明文援引核对办理](条文补录9401.lean#L411) · [第 12 条 · 阶段义务](条文补录501.lean#L1224) · [第 13 条 · 并列两项任务](条文补录1101.lean#L1690) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L912) · [第 15 条 · 日数余量](条文补录003.lean#L793) · [第 16 条 · 按项核对审议与决定事项](条文补录9301.lean#L607) · [第 17 条 · 阶段义务](条文补录501.lean#L1237) · [第 18 条 · 清单义务适用](条文补录2001.lean#L601) · [第 19 条 · 分项义务](条文补录302.lean#L1291) · [第 20 条 · 可选组织及规划](条文补录3101.lean#L894) · [第 21 条 · 日数余量](条文补录003.lean#L808) · [第 22 条 · 逐项履行核对](条文补录4301.lean#L444) · [第 23 条 · 逐年办理](条文补录1201.lean#L1794) · [第 24 条 · 及时办理](条文补录1201.lean#L1807) · [第 25 条 · 说明与告知内容核对](条文补录3001.lean#L272) · [第 26 条 · 明示办理依据和办理记录](条文补录10901.lean#L97) · [第 27 条 · 日数余量](条文补录003.lean#L822) · [第 28 条 · 清单义务适用](条文补录2001.lean#L615) · [第 29 条 · 分项义务](条文补录302.lean#L1315) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L740) · [第 31 条 · 清单义务适用](条文补录2001.lean#L629) · [第 32 条 · 日数余量](条文补录003.lean#L836) · [第 33 条 · 阶段义务](条文补录501.lean#L1250) · [第 34 条 · 分项义务](条文补录302.lean#L1337) · [第 35 条 · 期限余量](数值规则.lean#L1513) · [第 36 条 · 义务履行逐份记录核对](条文补录9101.lean#L930) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L1260) · [第 38 条 · 按项核对审议与决定事项](条文补录9301.lean#L624) · [第 39 条 · 及时办理](条文补录1201.lean#L1820) · [第 40 条 · 遵照依据核对](条文补录2701.lean#L740) · [第 41 条 · 并列行为核对](条文补录2301.lean#L698) · [第 42 条 · 按项核对办理要求](条文补录9301.lean#L641) · [第 43 条 · 可选申请及提议](条文补录3101.lean#L908) · [第 44 条 · 日数提前量核对](条文补录3201.lean#L54) · [第 45 条 · 报告报送要求](条文补录2401.lean#L310) · [第 46 条 · 阶段义务](条文补录501.lean#L1263) · [第 47 条 · 列举行为择一核对](条文补录4201.lean#L739) · [第 48 条 · 法律法规转致](条文补录1001.lean#L1768) · [第 49 条 · 行动与明示依据核对](条文补录2501.lean#L832) · [第 50 条 · 及时办理](条文补录1202.lean#L13) · [第 51 条 · 主语或事项与履行记录](条文补录10701.lean#L430) · [第 52 条 · 施行日](条文补录003.lean#L850) |
 | [辽宁省风景名胜保护管理暂行条例](原文/辽宁省风景名胜保护管理暂行条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161286c942e2af9) | 23 | [第 3 条 · 依明示要求办理](条文补录1801.lean#L935) · [第 4 条 · 明列事项的承办核对](条文补录10601.lean#L199) · [第 5 条 · 按明文援引核对办理](条文补录9401.lean#L430) · [第 6 条 · 直接禁止行为](条文补录1301.lean#L1430) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L1443) · [第 9 条 · 禁止](行为规范001.lean#L571) · [第 11 条 · 列举前两项分别核对](条文补录6101.lean#L419) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L810) · [第 13 条 · 主语或事项与履行记录](条文补录10701.lean#L448) · [第 14 条 · 办理管理主体](条文补录2201.lean#L1234) · [第 15 条 · 单项禁止记录核对](条文补录10101.lean#L232) · [第 17 条 · 单项禁止记录核对](条文补录10101.lean#L252) · [第 19 条 · 按项核对政策支持](条文补录9301.lean#L658) · [第 22 条 · 备案报送路径与载明机关](条文补录7801.lean#L100) |
 | [辽宁省食品安全条例](原文/辽宁省食品安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819dba131e019dd1d9f1fa4fec) | 86 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L1526) · [第 2 条 · 地域和事项](条文补录302.lean#L1358) · [第 4 条 · 明列依据与办理记录核对](条文补录7401.lean#L686) · [第 5 条 · 建立或设立事项](条文补录1602.lean#L142) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L781) · [第 7 条 · 并列三项任务](条文补录1101.lean#L1703) · [第 8 条 · 义务](行为规范004.lean#L595) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L550) · [第 10 条 · 并列三项任务](条文补录1101.lean#L1716) · [第 11 条 · 主体权利行使](条文补录901.lean#L1442) · [第 12 条 · 义务](行为规范004.lean#L599) · [第 13 条 · 数量下限](条文补录101.lean#L1774) · [第 14 条 · 义务](行为规范004.lean#L603) · [第 15 条 · 义务](行为规范004.lean#L607) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L1343) · [第 18 条 · 义务](行为规范004.lean#L611) · [第 19 条 · 登记备案要求](条文补录2401.lean#L323) · [第 20 条 · 并列四项任务](条文补录1101.lean#L1729) · [第 21 条 · 工作日数余量](条文补录003.lean#L863) · [第 22 条 · 条件义务](条文补录402.lean#L899) · [第 23 条 · 条件义务](条文补录402.lean#L912) · [第 25 条 · 义务履行逐份记录核对](条文补录9101.lean#L948) · [第 26 条 · 会同办理](条文补录1202.lean#L26) · [第 27 条 · 条件下的两项义务](条文补录602.lean#L456) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L1357) · [第 29 条 · 条件履责分支核对](条文补录3701.lean#L754) · [第 30 条 · 期限余量](数值规则.lean#L1527) · [第 31 条 · 分项义务](条文补录302.lean#L1374) · [第 32 条 · 分项义务](条文补录302.lean#L1399) · [第 33 条 · 分句条件义务](条文补录602.lean#L469) · [第 34 条 · 条件义务](条文补录402.lean#L925) · [第 35 条 · 义务](行为规范004.lean#L615) · [第 36 条 · 禁止事项正反记录核对](条文补录9701.lean#L1452) · [第 37 条 · 义务](行为规范004.lean#L619) · [第 38 条 · 条件义务](条文补录402.lean#L938) · [第 40 条 · 数量下限](条文补录101.lean#L1787) · [第 42 条 · 正向行为及其限定核对](条文补录7601.lean#L1276) · [第 43 条 · 直接禁止行为](条文补录1301.lean#L1456) · [第 45 条 · 分句条件义务](条文补录602.lean#L482) · [第 46 条 · 正向行为及其限定核对](条文补录7601.lean#L1292) · [第 49 条 · 正向行为及其限定核对](条文补录7601.lean#L1308) · [第 50 条 · 义务](行为规范004.lean#L623) · [第 51 条 · 义务](行为规范004.lean#L627) · [第 52 条 · 明示承办与办理环节](条文补录6501.lean#L826) · [第 54 条 · 立即办理](条文补录1202.lean#L39) · [第 55 条 · 条件义务](条文补录402.lean#L951) · [第 56 条 · 条件义务](条文补录402.lean#L964) · [第 57 条 · 制定文件](条文补录1602.lean#L155) · [第 58 条 · 义务](行为规范004.lean#L631) · [第 59 条 · 并列三项任务](条文补录1101.lean#L1742) · [第 60 条 · 加强工作](条文补录1701.lean#L844) · [第 61 条 · 并列两项任务](条文补录1101.lean#L1755) · [第 62 条 · 义务](行为规范004.lean#L635) · [第 64 条 · 加强工作力度核对](条文补录2801.lean#L1014) · [第 65 条 · 义务](行为规范004.lean#L639) · [第 66 条 · 立即办理](条文补录1202.lean#L52) · [第 67 条 · 条件义务](条文补录402.lean#L977) · [第 68 条 · 并列四项任务](条文补录1101.lean#L1768) · [第 69 条 · 义务](行为规范004.lean#L643) · [第 70 条 · 并列三项任务](条文补录1101.lean#L1781) · [第 71 条 · 罚款区间](条文补录003.lean#L877) · [第 72 条 · 罚款区间](条文补录003.lean#L890) · [第 73 条 · 责令事项核对](条文补录2601.lean#L530) · [第 74 条 · 罚款区间](条文补录003.lean#L903) · [第 75 条 · 罚款区间](条文补录003.lean#L919) · [第 76 条 · 罚款区间](条文补录003.lean#L933) · [第 78 条 · 罚款区间](条文补录003.lean#L948) · [第 80 条 · 明示承办与办理环节](条文补录6501.lean#L842) · [第 82 条 · 罚款区间](条文补录003.lean#L966) · [第 83 条 · 列举行为择一核对](条文补录4201.lean#L753) · [第 84 条 · 处分对象与直接责任核对](条文补录8701.lean#L155) · [第 86 条 · 施行日](条文补录003.lean#L979) |
 | [辽宁省高速公路管理条例](原文/辽宁省高速公路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128681c2826cf) | 39 | [第 1 条 · 并列立法目的分项核对](条文补录7101.lean#L1541) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L529) · [第 3 条 · 并列原则核对](条文补录1401.lean#L819) · [第 4 条 · 直接负责事项](条文补录801.lean#L1121) · [第 5 条 · 义务](行为规范004.lean#L650) · [第 6 条 · 义务](行为规范004.lean#L654) · [第 7 条 · 阶段义务](条文补录501.lean#L1276) · [第 8 条 · 及时办理](条文补录1202.lean#L65) · [第 9 条 · 加强工作](条文补录1701.lean#L857) · [第 10 条 · 禁止行为](条文补录003.lean#L992) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L1469) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L1289) · [第 14 条 · 擅自行为禁止核对](条文补录6901.lean#L25) · [第 16 条 · 标准规范核对](条文补录1401.lean#L832) · [第 17 条 · 禁止事项明示除外核对](条文补录8601.lean#L83) · [第 18 条 · 分句条件义务](条文补录602.lean#L495) · [第 19 条 · 阶段义务](条文补录501.lean#L1302) · [第 20 条 · 主语或事项与履行记录](条文补录10701.lean#L466) · [第 22 条 · 阶段禁止](条文补录501.lean#L1315) · [第 23 条 · 条件义务](条文补录402.lean#L990) · [第 24 条 · 阶段义务](条文补录501.lean#L1328) · [第 26 条 · 行动与明示依据核对](条文补录2501.lean#L845) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L1482) · [第 29 条 · 直接禁止行为](条文补录1301.lean#L1495) · [第 30 条 · 逐项禁令核对](条文补录4301.lean#L460) · [第 31 条 · 任一情形](条文补录003.lean#L1013) · [第 36 条 · 条件许可行为](条文补录901.lean#L1455) · [第 37 条 · 刑事责任分支](条文补录1001.lean#L1781) |
