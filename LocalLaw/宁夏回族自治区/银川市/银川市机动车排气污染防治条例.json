@@ -1,0 +1,25 @@
+{
+  "title": "银川市机动车排气污染防治条例",
+  "authority": "银川市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-05，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a037cb1c2a474b",
+  "total": 21,
+  "articles": [
+    {
+      "number": 6,
+      "part": "本市执行的机动车污染物排放标准来源",
+      "rule": "在国家标准和市自定标准的来源选项上，执行国家标准。",
+      "claim": "市自定标准来源不符合本条。",
+      "theorem": "LocalLaw.«宁夏回族自治区».«银川市».«银川市机动车排气污染防治条例».municipalStandardRejectsSeparateLocalStandard",
+      "text": "第六条　本市机动车污染物排放标准执行国家机动车污染物排放标准。"
+    },
+    {
+      "number": 10,
+      "part": "注册登记和转移登记中的排放标准拒办条件",
+      "rule": "车辆未达到所办登记适用标准时，公安机关交通管理部门不予办理。",
+      "claim": "本条的拒办条件同时适用于两个登记种类。",
+      "theorem": "LocalLaw.«宁夏回族自治区».«银川市».«银川市机动车排气污染防治条例».bothRegistrationKindsRefusedBelowStandard",
+      "text": "第十条　未达到本市机动车注册登记、转移登记执行的机动车污染物排放标准的机动车，公安机关交通管理部门不予办理注册登记、转移登记。"
+    }
+  ]
+}

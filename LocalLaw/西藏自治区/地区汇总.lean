@@ -1,7 +1,9 @@
 import LocalLaw.«西藏自治区».«山南市».«山南市城乡社区治理促进条例»
 import LocalLaw.«西藏自治区».«山南市».«山南市城乡绿化条例»
 import LocalLaw.«西藏自治区».«山南市».«山南市城市建设管理条例»
+import LocalLaw.«西藏自治区».«山南市».«山南市实施河长制湖长制条例»
 import LocalLaw.«西藏自治区».«山南市».«山南市文化旅游融合发展促进条例»
+import LocalLaw.«西藏自治区».«山南市».«山南市文明行为促进条例»
 import LocalLaw.«西藏自治区».«山南市».«山南市沙棘林保护条例»
 import LocalLaw.«西藏自治区».«山南市».«山南市砂石料开采管理条例»
 import LocalLaw.«西藏自治区».«山南市».«山南市立法条例»
@@ -118,8 +120,11 @@ import LocalLaw.«西藏自治区».«山南市».«条文补录9401»
 import LocalLaw.«西藏自治区».«山南市».«条文补录9701»
 import LocalLaw.«西藏自治区».«山南市».«条文补录9801»
 import LocalLaw.«西藏自治区».«山南市».«行为规范001»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市中心城区水系保护条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会代表工作条例»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会常务委员会议事规则»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市人民代表大会议事规则»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市城乡规划条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市塑料购物袋管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市市容环境卫生管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市拉鲁湿地国家级自然保护区管理条例»
@@ -127,6 +132,7 @@ import LocalLaw.«西藏自治区».«拉萨市».«拉萨市拉鲁湿地管理�
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市机动车停车场条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市民族团结进步条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市爱国卫生管理条例»
+import LocalLaw.«西藏自治区».«拉萨市».«拉萨市网格化服务管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«数值规则»
 import LocalLaw.«西藏自治区».«拉萨市».«施行日期»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录001»
@@ -214,6 +220,7 @@ import LocalLaw.«西藏自治区».«拉萨市».«条文补录21501»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录21701»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2201»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2301»
+import LocalLaw.«西藏自治区».«拉萨市».«条文补录23501»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2401»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2501»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录2601»
@@ -291,8 +298,12 @@ import LocalLaw.«西藏自治区».«日喀则市».«数值规则»
 import LocalLaw.«西藏自治区».«日喀则市».«施行日期»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市“门前三包”责任制管理条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市人民代表大会常务委员会执法检查办法»
+import LocalLaw.«西藏自治区».«日喀则市».«日喀则市人民代表大会常务委员会议事规则»
+import LocalLaw.«西藏自治区».«日喀则市».«日喀则市人民代表大会议事规则»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市城乡规划条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市城镇供水用水条例»
+import LocalLaw.«西藏自治区».«日喀则市».«日喀则市城镇排水与污水处理条例»
+import LocalLaw.«西藏自治区».«日喀则市».«日喀则市文明行为促进条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市河道采砂管理条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市犬只管理条例»
 import LocalLaw.«西藏自治区».«日喀则市».«日喀则市租赁住房管理条例»
@@ -412,6 +423,7 @@ import LocalLaw.«西藏自治区».«昌都市».«施行日期»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市地方立法条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市城市绿化条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市市容环境卫生管理条例»
+import LocalLaw.«西藏自治区».«昌都市».«昌都市文明行为促进条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市河道采砂管理条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市爱国卫生管理条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市红色资源保护传承条例»
@@ -651,7 +663,17 @@ import LocalLaw.«西藏自治区».«本级».«条文补录21801»
 import LocalLaw.«西藏自治区».«本级».«条文补录21901»
 import LocalLaw.«西藏自治区».«本级».«条文补录2201»
 import LocalLaw.«西藏自治区».«本级».«条文补录2301»
+import LocalLaw.«西藏自治区».«本级».«条文补录23101»
+import LocalLaw.«西藏自治区».«本级».«条文补录23201»
+import LocalLaw.«西藏自治区».«本级».«条文补录23301»
+import LocalLaw.«西藏自治区».«本级».«条文补录23401»
+import LocalLaw.«西藏自治区».«本级».«条文补录23501»
+import LocalLaw.«西藏自治区».«本级».«条文补录23601»
+import LocalLaw.«西藏自治区».«本级».«条文补录23701»
+import LocalLaw.«西藏自治区».«本级».«条文补录23801»
+import LocalLaw.«西藏自治区».«本级».«条文补录24001»
 import LocalLaw.«西藏自治区».«本级».«条文补录2401»
+import LocalLaw.«西藏自治区».«本级».«条文补录24101»
 import LocalLaw.«西藏自治区».«本级».«条文补录2501»
 import LocalLaw.«西藏自治区».«本级».«条文补录2601»
 import LocalLaw.«西藏自治区».«本级».«条文补录2701»

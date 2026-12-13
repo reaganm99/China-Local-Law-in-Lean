@@ -1,0 +1,17 @@
+{
+  "title": "克拉玛依市城区路面防滑规定",
+  "authority": "克拉玛依市人民代表大会常务委员会",
+  "version": "索引公布日 2023-10-17，施行日 2024-03-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081818c00e12e018c13e646cd337c",
+  "total": 7,
+  "articles": [
+    {
+      "number": 7,
+      "part": "施行日",
+      "rule": "以公历日期的 YYYYMMDD 编码比较原文所定的施行起点。仅按档案正文的起点核对，不推断现行效力或修订起点。",
+      "claim": "给定起点及之后的编码满足施行日起点条件",
+      "theorem": "LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«克拉玛依市城区路面防滑规定».roadSlipRuleStartDate",
+      "text": "第七条　本规定于2024年3月1日起施行。"
+    }
+  ]
+}

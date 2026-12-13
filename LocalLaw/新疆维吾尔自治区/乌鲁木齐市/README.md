@@ -2,7 +2,7 @@
 
 [返回新疆维吾尔自治区](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **42 件**。其中 41 件合计 **1,443 条**，1 件条数待核。已开始 41 件，含 1339 条规则和 38 条施行日。
+候选 **42 件**。其中 41 件合计 **1,443 条**，1 件条数待核。已开始 41 件，含 1358 条规则和 38 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -55,6 +55,96 @@ theorem mustReplyWithPlanAndDeadlineCase : mustReplyWithPlanAndDeadline true tru
 
 example : mustReplyWithPlanAndDeadline true true true = true := by decide
 example : mustReplyWithPlanAndDeadline true true false = false := by decide
+```
+
+</details>
+
+### [乌鲁木齐市公共场所禁止吸烟规定](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612856d4091622)
+
+国家库快照版本 4028abcc6127779301612856d4091622。
+
+> 第二条　本市公共场所禁止吸烟工作实行"限定场所，单位负责，加强引导，严格管理"的原则。
+
+[第 2 条 · 禁烟工作原则 · 查看 Lean 形式化](乌鲁木齐市公共场所禁止吸烟规定.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 禁烟工作原则。按限定场所、单位负责、加强引导和严格管理实施。 -/
+inductive StatedprincipleItem where
+  | unitResponsibility
+  | limitedPlaces
+  | guidance
+  | strictManagement
+  | universalPlaces
+
+def statedPrinciple : StatedprincipleItem → Bool
+  | .unitResponsibility => true
+  | .limitedPlaces => true
+  | .guidance => true
+  | .strictManagement => true
+  | .universalPlaces => false
+
+theorem unitResponsibilityListed  : statedPrinciple .unitResponsibility = true := by
+  rfl
+
+example : statedPrinciple .strictManagement = true := by decide
+example : statedPrinciple .universalPlaces = false := by decide
+```
+
+</details>
+
+> 第六条　在禁止吸烟的公共场所，公民有权要求吸烟者停止吸烟，有权举报违反本规定的行为。
+
+[第 6 条 · 公民权利 · 查看 Lean 形式化](乌鲁木齐市公共场所禁止吸烟规定.lean#L36)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公民权利。在禁烟公共场所可以要求吸烟者停止吸烟，也可举报违规行为。 -/
+inductive CitizenAction where
+  | requestStop | reportViolation | imposeFine
+
+def citizenMayAct (smokeFreePublicPlace : Bool) : CitizenAction → Bool
+  | .requestStop => smokeFreePublicPlace
+  | .reportViolation => smokeFreePublicPlace
+  | .imposeFine => false
+
+theorem citizenMayRequestAndReport  : citizenMayAct true .requestStop = true ∧ citizenMayAct true .reportViolation = true := by
+  exact ⟨rfl, rfl⟩
+
+example : citizenMayAct true .reportViolation = true := by decide
+example : citizenMayAct false .requestStop = false := by decide
+```
+
+</details>
+
+> 第九条　卫生行政主管机关对禁止吸烟公共场所的经营、管理单位做出行政处罚时，应出具统一制作的行政处罚决定书。卫生监督员及受卫生行政主管机关委托的卫生检查员依据本规定对在禁止吸烟的公共场所的吸烟者处罚时，应出具执法证件，并使用统一印制的罚款单据。
+
+[第 9 条 · 处罚凭证 · 查看 Lean 形式化](乌鲁木齐市公共场所禁止吸烟规定.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 处罚凭证。处罚经营管理单位时须出具统一制作的处罚决定书；法定监督或受委托检查人员处罚吸烟者时须出具执法证件并使用统一罚款单据。 -/
+-- 适用于本条所指行政机关对相应场所经营、管理单位作出处罚的案件。
+def operatorPenaltyDocuments (decisionIssued uniformDecision : Bool) : Bool :=
+  decisionIssued && uniformDecision
+
+example : operatorPenaltyDocuments true true = true := rfl
+example : operatorPenaltyDocuments false true = false := rfl
+
+def smokerFineDocuments (credentials uniformReceipt : Bool) : Bool :=
+  credentials && uniformReceipt
+
+theorem smokerFineStillNeedsReceipt (receipt : Bool) : smokerFineDocuments true receipt = receipt := by
+  rfl
+
+example : smokerFineDocuments true true = true := by decide
+example : smokerFineDocuments true false = false := by decide
 ```
 
 </details>
@@ -1108,6 +1198,341 @@ example : projectProhibition true true false true false = true := by decide
 
 </details>
 
+### [乌鲁木齐甘泉堡经济技术开发区（工业区）条例](https://flk.npc.gov.cn/detail?id=ff8081818180a22501818abeb43a5d3b)
+
+索引公布日 2022-06-14，施行日 2022-07-01。
+
+> 第二条　经国务院批准设立的乌鲁木齐甘泉堡经济技术开发区和经自治区人民政府批准设立的乌鲁木齐市甘泉堡工业区（乌鲁木齐市行政区域范围内）的开发、建设和管理，适用本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](乌鲁木齐甘泉堡经济技术开发区（工业区）条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。国务院批准设立的经开区和自治区政府批准设立且在乌鲁木齐市行政区内的工业区，其开发、建设和管理适用条例。 -/
+inductive ZoneActivity where
+  | develop | construct | manage | unrelated
+
+def zoneCovered (economicZone nationalApproval regionalApproval inCity : Bool)
+    (activity : ZoneActivity) : Bool :=
+  let approved := if economicZone then nationalApproval else regionalApproval && inCity
+  match activity with
+  | .develop | .construct | .manage => approved
+  | .unrelated => false
+
+theorem industrialZoneNeedsCityLocation (inCity : Bool) : zoneCovered false false true inCity .manage = inCity := by
+  rfl
+
+example : zoneCovered true true false true .construct = true := by decide
+example : zoneCovered false false true false .develop = false := by decide
+```
+
+</details>
+
+> 第四条　开发区管委会是自治区人民政府的派出机构，受市人民政府委托，行使市一级经济管理权限和行政管理职能。
+
+[第 4 条 · 管委会职能 · 查看 Lean 形式化](乌鲁木齐甘泉堡经济技术开发区（工业区）条例.lean#L32)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 管委会职能。管委会是自治区人民政府派出机构，受市政府委托行使市一级经济管理权限和行政管理职能。 -/
+inductive DelegatedPower where
+  | cityEconomy | cityAdministration | regionalAdministration
+
+inductive AppointingGovernment where
+  | region | city
+  deriving DecidableEq
+
+def dispatchedByRegionalGovernment (issuer : AppointingGovernment) : Bool :=
+  decide (issuer = .region)
+example : dispatchedByRegionalGovernment .region = true := rfl
+example : dispatchedByRegionalGovernment .city = false := rfl
+
+def delegatedPower (cityEntrusted : Bool) : DelegatedPower → Bool
+  | .cityEconomy | .cityAdministration => cityEntrusted
+  | .regionalAdministration => false
+
+theorem delegationCoversCityAdministration  : delegatedPower true .cityAdministration = true := by
+  rfl
+
+example : delegatedPower true .cityEconomy = true := by decide
+example : delegatedPower false .cityEconomy = false := by decide
+```
+
+</details>
+
+### [乌鲁木齐经济技术开发区管理条例](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017627435d0b5665)
+
+索引公布日 2020-11-19，施行日 2021-01-01。
+
+> 第二条　经国务院批准设立的乌鲁木齐经济技术开发区（以下简称经开区）的建设、开发、管理适用于本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](乌鲁木齐经济技术开发区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。国务院批准设立的经开区的建设、开发和管理纳入条例范围。 -/
+def coveredActivity (stateCouncilApproved : Bool) (activity : Nat) : Bool :=
+  stateCouncilApproved && decide (activity < 3)
+
+theorem approvedEconomicZoneActivitiesCovered  : coveredActivity true 0 = true ∧ coveredActivity true 1 = true ∧ coveredActivity true 2 = true := by
+  exact ⟨rfl, rfl, rfl⟩
+
+example : coveredActivity true 2 = true := by decide
+example : coveredActivity false 2 = false := by decide
+```
+
+</details>
+
+> 第十二条　经开区管委会支持银行、证券、保险、信托等金融机构在经开区设立总部或分支机构，支持设立律师、公证、会计、信用、认证、检测、审计、评估、信息咨询、代理等中介服务机构，为生产经营和创新创业活动提供服务。
+
+[第 12 条 · 机构设立支持 · 查看 Lean 形式化](乌鲁木齐经济技术开发区管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 机构设立支持。管委会支持区内金融机构总部、分支机构及列举的中介服务机构设立。 -/
+inductive EstablishmentsupportItem where
+  | financialHeadquarters
+  | financialBranch
+  | intermediaryService
+  | outOfZoneHeadquarters
+
+def establishmentSupport : EstablishmentsupportItem → Bool
+  | .financialHeadquarters => true
+  | .financialBranch => true
+  | .intermediaryService => true
+  | .outOfZoneHeadquarters => false
+
+theorem financialHeadquartersSupported  : establishmentSupport .financialHeadquarters = true := by
+  rfl
+
+example : establishmentSupport .intermediaryService = true := by decide
+example : establishmentSupport .outOfZoneHeadquarters = false := by decide
+```
+
+</details>
+
+> 第十三条　经开区管委会建立健全外商投资促进体系，支持整合外商交流和经贸合作资源，建设开放战略通道和对外合作平台，建立与国际贸易投资通行规则相衔接的制度体系和监管服务模式。
+
+[第 13 条 · 外商投资促进 · 查看 Lean 形式化](乌鲁木齐经济技术开发区管理条例.lean#L48)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 外商投资促进。管委会建立健全促进体系，支持资源整合、建设开放通道和平台，并衔接国际贸易投资通行规则。 -/
+inductive PromotionmeasureItem where
+  | cooperationPlatform
+  | promotionSystem
+  | resourceIntegration
+  | strategicChannel
+  | alignedFramework
+  | unconditionalSubsidy
+
+def promotionMeasure : PromotionmeasureItem → Bool
+  | .cooperationPlatform => true
+  | .promotionSystem => true
+  | .resourceIntegration => true
+  | .strategicChannel => true
+  | .alignedFramework => true
+  | .unconditionalSubsidy => false
+
+theorem cooperationPlatformListed  : promotionMeasure .cooperationPlatform = true := by
+  rfl
+
+example : promotionMeasure .alignedFramework = true := by decide
+example : promotionMeasure .unconditionalSubsidy = false := by decide
+```
+
+</details>
+
+> 第十五条　经开区管委会结合产业发展方向，依法制定相应的招商引资优惠政策和产业支持政策，加大对高新技术产业、战略性新兴产业等产业的支持力度。
+
+[第 15 条 · 产业政策 · 查看 Lean 形式化](乌鲁木齐经济技术开发区管理条例.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 产业政策。管委会结合产业发展方向依法制定招商引资优惠及产业支持政策，并加大对高新技术和战略性新兴产业的支持。 -/
+inductive NamedindustryItem where
+  | highTechnology
+  | strategicEmerging
+  | unspecified
+
+def namedIndustry : NamedindustryItem → Bool
+  | .highTechnology => true
+  | .strategicEmerging => true
+  | .unspecified => false
+
+theorem highTechnologyIndustryListed  : namedIndustry .highTechnology = true := by
+  rfl
+
+example : namedIndustry .strategicEmerging = true := by decide
+example : namedIndustry .unspecified = false := by decide
+```
+
+</details>
+
+> 第十六条　经开区管委会支持市场主体创新能力建设，支持多渠道增加创新投入，支持众创空间、科技企业孵化器和加速器建设和发展，推动产学研协同创新，促进科技成果产业化。
+
+[第 16 条 · 创新支持 · 查看 Lean 形式化](乌鲁木齐经济技术开发区管理条例.lean#L96)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 创新支持。管委会支持创新能力建设、多渠道投入、创新载体发展，推动产学研协同并促进成果产业化。 -/
+inductive InnovationmeasureItem where
+  | incubator
+  | capability
+  | fundingChannels
+  | makerspace
+  | accelerator
+  | collaboration
+  | industrialization
+  | guaranteedFunding
+
+def innovationMeasure : InnovationmeasureItem → Bool
+  | .incubator => true
+  | .capability => true
+  | .fundingChannels => true
+  | .makerspace => true
+  | .accelerator => true
+  | .collaboration => true
+  | .industrialization => true
+  | .guaranteedFunding => false
+
+theorem incubatorDevelopmentListed  : innovationMeasure .incubator = true := by
+  rfl
+
+example : innovationMeasure .industrialization = true := by decide
+example : innovationMeasure .guaranteedFunding = false := by decide
+```
+
+</details>
+
+> 第十八条　经开区创新选人用人机制，经批准可实行聘任制、绩效考核制等，允许实行兼职兼薪、年薪制、协议工资制等多种分配方式。
+
+[第 18 条 · 选人用人机制 · 查看 Lean 形式化](乌鲁木齐经济技术开发区管理条例.lean#L127)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 选人用人机制。聘任制、绩效考核制经批准可以实行，条文并列举允许采用的多种分配方式。 -/
+inductive PersonnelMeasure where
+  | appointment | performanceReview | concurrentPay | annualSalary | negotiatedPay
+
+def mayUseMeasure (approved : Bool) : PersonnelMeasure → Bool
+  | .appointment | .performanceReview => approved
+  | .concurrentPay | .annualSalary | .negotiatedPay => true
+
+theorem appointmentRequiresApproval (approved : Bool) : mayUseMeasure approved .appointment = approved := by
+  rfl
+
+example : mayUseMeasure true .performanceReview = true := by decide
+example : mayUseMeasure false .appointment = false := by decide
+```
+
+</details>
+
+### [乌鲁木齐高新技术产业开发区管理条例](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017627495d074a3d)
+
+索引公布日 2020-11-18，施行日 2021-01-01。
+
+> 第二条　经国务院批准设立的乌鲁木齐高新技术产业开发区（以下简称高新区）的建设、开发、管理适用于本条例。
+
+[第 2 条 · 适用范围 · 查看 Lean 形式化](乌鲁木齐高新技术产业开发区管理条例.lean#L11)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 适用范围。国务院批准设立的高新区的建设、开发和管理纳入条例范围。 -/
+def coveredActivity (stateCouncilApproved : Bool) (activity : Nat) : Bool :=
+  stateCouncilApproved && decide (activity < 3)
+
+theorem approvedHighTechZoneActivitiesCovered  : coveredActivity true 0 = true ∧ coveredActivity true 1 = true ∧ coveredActivity true 2 = true := by
+  exact ⟨rfl, rfl, rfl⟩
+
+example : coveredActivity true 2 = true := by decide
+example : coveredActivity true 3 = false := by decide
+```
+
+</details>
+
+> 第十三条　高新区管委会应发挥协调职能，重点支持新一代信息技术、新材料、现代服务业、大健康等产业的发展，构建产业体系。
+
+[第 13 条 · 产业支持 · 查看 Lean 形式化](乌鲁木齐高新技术产业开发区管理条例.lean#L25)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 产业支持。高新区管委会发挥协调职能，重点支持列举的产业并构建产业体系。 -/
+inductive NamedpriorityItem where
+  | informationTechnology
+  | newMaterials
+  | modernServices
+  | healthIndustry
+  | unspecified
+
+def namedPriority : NamedpriorityItem → Bool
+  | .informationTechnology => true
+  | .newMaterials => true
+  | .modernServices => true
+  | .healthIndustry => true
+  | .unspecified => false
+
+theorem informationTechnologyPriority  : namedPriority .informationTechnology = true := by
+  rfl
+
+example : namedPriority .healthIndustry = true := by decide
+example : namedPriority .unspecified = false := by decide
+```
+
+</details>
+
+> 第十四条　高新区管委会建立资源共享激励机制，支持大型科学仪器设备、科技文献、科技数据、实验室等科技资源开放共享，引导各类科技资源面向社会提供服务。
+
+[第 14 条 · 科技资源共享 · 查看 Lean 形式化](乌鲁木齐高新技术产业开发区管理条例.lean#L50)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 科技资源共享。高新区管委会建立资源共享激励机制，支持列举的科技资源开放并引导各类科技资源面向社会服务。 -/
+inductive NamedresourceItem where
+  | largeInstruments
+  | scientificLiterature
+  | scientificData
+  | laboratories
+  | unspecified
+
+def namedResource : NamedresourceItem → Bool
+  | .largeInstruments => true
+  | .scientificLiterature => true
+  | .scientificData => true
+  | .laboratories => true
+  | .unspecified => false
+
+theorem largeScientificInstrumentsListed  : namedResource .largeInstruments = true := by
+  rfl
+
+example : namedResource .laboratories = true := by decide
+example : namedResource .unspecified = false := by decide
+```
+
+</details>
+
 ### [乌鲁木齐市客运出租汽车管理条例](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b539fbb966ed1)
 
 索引公布日 2025-12-15。
@@ -1140,14 +1565,17 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
 | [乌鲁木齐市人民代表大会代表建议、批评、意见办理规则](原文/乌鲁木齐市人民代表大会代表建议、批评、意见办理规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a501914b8328b621fd) | 25 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [2](乌鲁木齐市人民代表大会代表建议、批评、意见办理规则.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 义务](行为规范001.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L16) · [第 6 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 7 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 8 条 · 加强工作](条文补录1701.lean#L12) · [第 9 条 · 办理管理主体](条文补录2201.lean#L12) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 11 条 · 可选行为记录](条文补录9901.lean#L12) · [第 12 条 · 健全或完善事项](条文补录1601.lean#L12) · [第 13 条 · 义务](行为规范001.lean#L20) · [第 14 条 · 阶段义务](条文补录501.lean#L28) · [15](乌鲁木齐市人民代表大会代表建议、批评、意见办理规则.lean#L24) · [第 16 条 · 数量上限](条文补录101.lean#L13) · [第 17 条 · 条件义务](条文补录401.lean#L28) · [第 18 条 · 条件义务](条文补录401.lean#L41) · [第 19 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 20 条 · 义务](行为规范001.lean#L24) · [第 21 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 22 条 · 并列两项任务](条文补录1101.lean#L13) · [第 23 条 · 义务](行为规范001.lean#L28) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 25 条 · 施行日](条文补录14201.lean#L31) |
+| [乌鲁木齐市公共场所禁止吸烟规定](原文/乌鲁木齐市公共场所禁止吸烟规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612856d4091622) | 14 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L27) · [2](乌鲁木齐市公共场所禁止吸烟规定.lean#L11) · [第 3 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 4 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 5 条 · 分项义务](条文补录301.lean#L89) · [6](乌鲁木齐市公共场所禁止吸烟规定.lean#L36) · [第 7 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 8 条 · 罚款区间](数值规则.lean#L11) · [9](乌鲁木齐市公共场所禁止吸烟规定.lean#L55) · [第 10 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 11 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 12 条 · 分句明示条件·完整前件与可选分支](条文补录18001.lean#L11) · [第 13 条 · 办理管理主体](条文补录2201.lean#L25) · [第 14 条 · 施行日](条文补录14201.lean#L59) |
 | [乌鲁木齐市制定地方性法规条例](原文/乌鲁木齐市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b89730197ce9bc3683f94) | 66 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 5 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 8 条 · 义务](行为规范001.lean#L97) · [第 9 条 · 主体许可行为](条文补录901.lean#L25) · [第 10 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L12) · [第 11 条 · 并列两项任务](条文补录1101.lean#L39) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 14 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 15 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 17 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 18 条 · 派员职责核对](条文补录2801.lean#L26) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 20 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 21 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 22 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 23 条 · 过半数](条文补录101.lean#L67) · [第 24 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 25 条 · 条件义务](条文补录401.lean#L67) · [第 26 条 · 分句条件义务](条文补录601.lean#L27) · [第 27 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 28 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 29 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 30 条 · 决定审批主体](条文补录2201.lean#L38) · [第 31 条 · 决定审批主体](条文补录2201.lean#L51) · [第 32 条 · 决定审批主体](条文补录2201.lean#L64) · [第 33 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 34 条 · 事前授权分支核对](条文补录3701.lean#L82) · [第 35 条 · 条件义务](条文补录401.lean#L80) · [第 36 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 37 条 · 可选组织及规划](条文补录3101.lean#L54) · [38](乌鲁木齐市制定地方性法规条例.lean#L13) · [第 39 条 · 并列行为核对](条文补录2301.lean#L12) · [第 40 条 · 可选决策程序](条文补录3101.lean#L68) · [第 41 条 · 可选决策程序](条文补录3101.lean#L82) · [第 42 条 · 可选办理方式](条文补录3101.lean#L96) · [第 43 条 · 过半数](条文补录101.lean#L80) · [第 44 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 45 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 46 条 · 决定审批主体](条文补录2201.lean#L77) · [第 47 条 · 交付表决与表决记录](条文补录11601.lean#L13) · [第 48 条 · 过半数](条文补录101.lean#L93) · [第 49 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 50 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 51 条 · 明示途径核对](条文补录2701.lean#L51) · [第 52 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 53 条 · 组织职责核对](条文补录2801.lean#L39) · [第 54 条 · 行动时效性核对](条文补录2501.lean#L13) · [第 55 条 · 并列行为核对](条文补录2301.lean#L26) · [第 56 条 · 日数余量](条文补录001.lean#L182) · [第 57 条 · 未通过议案重新提出](条文补录18601.lean#L26) · [第 58 条 · 及时办理](条文补录1201.lean#L39) · [第 59 条 · 条件义务](条文补录401.lean#L93) · [第 60 条 · 会同办理许可核对](条文补录4401.lean#L12) · [第 61 条 · 日数余量](条文补录001.lean#L195) · [第 62 条 · 义务](行为规范001.lean#L101) · [第 63 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 64 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 65 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 66 条 · 施行日](条文补录14201.lean#L101) |
 | [乌鲁木齐市国防教育条例](原文/乌鲁木齐市国防教育条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128645dfe234e) | 20 | [1](乌鲁木齐市国防教育条例.lean#L11) · [2](乌鲁木齐市国防教育条例.lean#L24) · [3](乌鲁木齐市国防教育条例.lean#L37) · [4](乌鲁木齐市国防教育条例.lean#L50) · [5](乌鲁木齐市国防教育条例.lean#L63) · [6](乌鲁木齐市国防教育条例.lean#L77) · [7](乌鲁木齐市国防教育条例.lean#L95) · [8](乌鲁木齐市国防教育条例.lean#L114) · [9](乌鲁木齐市国防教育条例.lean#L127) · [10](乌鲁木齐市国防教育条例.lean#L140) · [11](乌鲁木齐市国防教育条例.lean#L154) · [12](乌鲁木齐市国防教育条例.lean#L173) · [13](乌鲁木齐市国防教育条例.lean#L191) · [第 14 条 · 可选办理方式](条文补录3101.lean#L110) · [第 15 条 · 义务](行为规范001.lean#L35) · [16](乌鲁木齐市国防教育条例.lean#L204) · [第 17 条 · 刑事责任分支](条文补录1001.lean#L78) · [18](乌鲁木齐市国防教育条例.lean#L217) · [19](乌鲁木齐市国防教育条例.lean#L230) · [20](乌鲁木齐市国防教育条例.lean#L243) |
 | [乌鲁木齐市突发公共卫生事件应急条例](原文/乌鲁木齐市突发公共卫生事件应急条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017cda35a9a56297) | 49 | [1](乌鲁木齐市突发公共卫生事件应急条例.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [3](乌鲁木齐市突发公共卫生事件应急条例.lean#L24) · [4](乌鲁木齐市突发公共卫生事件应急条例.lean#L38) · [第 5 条 · 并列两项任务](条文补录1101.lean#L117) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 8 条 · 开展活动](条文补录1701.lean#L77) · [第 9 条 · 建立与健全事项](条文补录1601.lean#L194) · [10](乌鲁木齐市突发公共卫生事件应急条例.lean#L51) · [第 11 条 · 遵照依据核对](条文补录2701.lean#L129) · [第 12 条 · 制定文件](条文补录1601.lean#L207) · [13](乌鲁木齐市突发公共卫生事件应急条例.lean#L65) · [第 14 条 · 制定文件](条文补录1601.lean#L220) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L233) · [第 16 条 · 并列四项任务](条文补录1101.lean#L130) · [第 17 条 · 并列两项任务](条文补录1101.lean#L143) · [18](乌鲁木齐市突发公共卫生事件应急条例.lean#L80) · [第 19 条 · 并列两项任务](条文补录1101.lean#L156) · [第 20 条 · 义务](行为规范001.lean#L42) · [第 21 条 · 义务](行为规范001.lean#L46) · [第 22 条 · 依明示要求办理](条文补录1801.lean#L51) · [23](乌鲁木齐市突发公共卫生事件应急条例.lean#L94) · [第 24 条 · 依明示要求办理](条文补录1801.lean#L64) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L142) · [第 26 条 · 主体权利行使](条文补录901.lean#L194) · [27](乌鲁木齐市突发公共卫生事件应急条例.lean#L108) · [第 28 条 · 遵照依据核对](条文补录2701.lean#L155) · [29](乌鲁木齐市突发公共卫生事件应急条例.lean#L121) · [30](乌鲁木齐市突发公共卫生事件应急条例.lean#L143) · [第 31 条 · 清单义务适用](条文补录2001.lean#L97) · [32](乌鲁木齐市突发公共卫生事件应急条例.lean#L156) · [33](乌鲁木齐市突发公共卫生事件应急条例.lean#L176) · [第 34 条 · 阶段义务](条文补录501.lean#L197) · [第 35 条 · 义务](行为规范001.lean#L50) · [第 36 条 · 行动与明示依据核对](条文补录2501.lean#L117) · [第 37 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 38 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 39 条 · 义务](行为规范001.lean#L54) · [第 40 条 · 义务和义务分句分别核对](条文补录10301.lean#L60) · [第 41 条 · 建立或设立事项](条文补录1601.lean#L246) · [第 42 条 · 政策表述与事项](条文补录1901.lean#L97) · [43](乌鲁木齐市突发公共卫生事件应急条例.lean#L189) · [第 44 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 45 条 · 义务](行为规范001.lean#L58) · [46](乌鲁木齐市突发公共卫生事件应急条例.lean#L202) · [47](乌鲁木齐市突发公共卫生事件应急条例.lean#L215) · [48](乌鲁木齐市突发公共卫生事件应急条例.lean#L232) · [第 49 条 · 施行日](条文补录14401.lean#L28) |
 | [乌鲁木齐市道路交通安全管理条例](原文/乌鲁木齐市道路交通安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f9444e39f6) | 27 | [1](乌鲁木齐市道路交通安全管理条例.lean#L11) · [第 2 条 · 义务](行为规范001.lean#L470) · [第 3 条 · 层级职责核对](条文补录4701.lean#L88) · [第 4 条 · 直接负责事项](条文补录801.lean#L311) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 6 条 · 义务](行为规范001.lean#L474) · [第 7 条 · 条件下的两项义务](条文补录601.lean#L482) · [8](乌鲁木齐市道路交通安全管理条例.lean#L24) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L298) · [10](乌鲁木齐市道路交通安全管理条例.lean#L37) · [第 11 条 · 义务](行为规范001.lean#L478) · [12](乌鲁木齐市道路交通安全管理条例.lean#L50) · [第 13 条 · 并列主体的行为义务](条文补录14804.lean#L11) · [14](乌鲁木齐市道路交通安全管理条例.lean#L63) · [第 15 条 · 清单义务适用](条文补录2001.lean#L111) · [16](乌鲁木齐市道路交通安全管理条例.lean#L76) · [第 17 条 · 义务](行为规范001.lean#L482) · [18](乌鲁木齐市道路交通安全管理条例.lean#L95) · [第 19 条 · 任一情形](条文补录001.lean#L1706) · [第 20 条 · 罚款区间](条文补录001.lean#L1728) · [第 21 条 · 罚款区间](数值规则.lean#L375) · [22](乌鲁木齐市道路交通安全管理条例.lean#L114) · [23](乌鲁木齐市道路交通安全管理条例.lean#L127) · [24](乌鲁木齐市道路交通安全管理条例.lean#L140) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L299) · [26](乌鲁木齐市道路交通安全管理条例.lean#L153) · [第 27 条 · 施行日](条文补录14201.lean#L387) |
-| [乌鲁木齐市高新技术产业开发区管理条例](原文/乌鲁木齐市高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6739fb99606a) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 10 条 · 义务](行为规范001.lean#L65) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 13 条 · 地方治理明确措施的记录](条文补录21101.lean#L107) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 15 条 · 组织实施主体](条文补录2201.lean#L311) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 19 条 · 前件和对应事项之事后办理](条文补录19501.lean#L80) · [20](乌鲁木齐市高新技术产业开发区管理条例.lean#L11) · [第 21 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L372) · [第 22 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L390) · [23](乌鲁木齐市高新技术产业开发区管理条例.lean#L31) · [第 24 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L408) · [第 27 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 28 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 29 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [第 31 条 · 单项政策用词核对](条文补录6401.lean#L29) |
+| [乌鲁木齐市高新技术产业开发区管理条例](原文/乌鲁木齐市高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d6739fb99606a) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L356) · [第 2 条 · 本地文件明列的适用事项或地域](条文补录23901.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 4 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L88) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 9 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 10 条 · 义务](行为规范001.lean#L65) · [第 11 条 · 列举前两项归类核对](条文补录6101.lean#L96) · [第 13 条 · 地方治理明确措施的记录](条文补录21101.lean#L107) · [第 14 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L107) · [第 15 条 · 组织实施主体](条文补录2201.lean#L311) · [第 16 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L199) · [第 17 条 · 制度运行与推行核对](条文补录7201.lean#L86) · [第 19 条 · 前件和对应事项之事后办理](条文补录19501.lean#L80) · [20](乌鲁木齐市高新技术产业开发区管理条例.lean#L11) · [第 21 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L372) · [第 22 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L390) · [23](乌鲁木齐市高新技术产业开发区管理条例.lean#L31) · [第 24 条 · 列举事项的分项归属](条文补录12801.lean#L63) · [第 25 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L408) · [第 27 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 28 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 29 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [第 31 条 · 单项政策用词核对](条文补录6401.lean#L29) |
+| [乌鲁木齐甘泉堡经济技术开发区（工业区）条例](原文/乌鲁木齐甘泉堡经济技术开发区（工业区）条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a22501818abeb43a5d3b) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [2](乌鲁木齐甘泉堡经济技术开发区（工业区）条例.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L286) · [4](乌鲁木齐甘泉堡经济技术开发区（工业区）条例.lean#L32) · [第 5 条 · 分项义务](条文补录301.lean#L14) · [第 6 条 · 健全或完善事项](条文补录1601.lean#L337) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 10 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 11 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L389) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 19 条 · 制定文件](条文补录1601.lean#L402) · [第 20 条 · 规定要求核对](条文补录1401.lean#L299) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L142) · [第 22 条 · 明示途径核对](条文补录2701.lean#L181) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 24 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 25 条 · 司法机关追究分支](条文补录1001.lean#L338) · [第 26 条 · 施行日](条文补录14201.lean#L415) |
+| [乌鲁木齐经济技术开发区管理条例](原文/乌鲁木齐经济技术开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017627435d0b5665) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [2](乌鲁木齐经济技术开发区管理条例.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 推进职责核对](条文补录2801.lean#L104) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 6 条 · 并列原则分项复核](条文补录5901.lean#L131) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 8 条 · 分项义务](条文补录301.lean#L39) · [第 9 条 · 可选行为及其限定核对](条文补录7601.lean#L316) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L348) · [12](乌鲁木齐经济技术开发区管理条例.lean#L25) · [13](乌鲁木齐经济技术开发区管理条例.lean#L48) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [15](乌鲁木齐经济技术开发区管理条例.lean#L75) · [16](乌鲁木齐经济技术开发区管理条例.lean#L96) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [18](乌鲁木齐经济技术开发区管理条例.lean#L127) · [第 19 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L216) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L428) · [第 21 条 · 施行日](条文补录14201.lean#L429) |
+| [乌鲁木齐高新技术产业开发区管理条例](原文/乌鲁木齐高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017627495d074a3d) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [2](乌鲁木齐高新技术产业开发区管理条例.lean#L11) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 4 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L75) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 6 条 · 并列原则分项复核](条文补录5901.lean#L146) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 8 条 · 分项义务](条文补录301.lean#L64) · [第 9 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 11 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [13](乌鲁木齐高新技术产业开发区管理条例.lean#L25) · [14](乌鲁木齐高新技术产业开发区管理条例.lean#L50) · [第 15 条 · 鼓励事项](条文补录1501.lean#L152) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 17 条 · 促进职责核对](条文补录2801.lean#L130) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L441) · [第 23 条 · 施行日](条文补录14201.lean#L443) |
 | [乌鲁木齐市人大常委会讨论、决定重大事项](原文/乌鲁木齐市人大常委会讨论、决定重大事项.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016d6b93c2a52c3f) | 14 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 3 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 4 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 5 条 · 转引依据与办理记录](条文补录13501.lean#L10) · [第 6 条 · 清单义务适用](条文补录2001.lean#L13) · [第 7 条 · 转引依据与办理记录](条文补录13501.lean#L26) · [第 8 条 · 办理场合与履行记录](条文补录10701.lean#L12) · [第 10 条 · 阶段义务](条文补录501.lean#L15) · [第 11 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 12 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 14 条 · 施行日](条文补录14201.lean#L14) |
 | [乌鲁木齐市人民代表大会代表议案处理办法](原文/乌鲁木齐市人民代表大会代表议案处理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817a9a3557017a9f6227de1e2b) | 19 | [第 1 条 · 制定目的与明列依据核对](条文补录12201.lean#L29) · [第 2 条 · 制度和政策行动的记录与成效分核](条文补录18002.lean#L12) · [第 3 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 4 条 · 全部条件](条文补录001.lean#L14) · [第 5 条 · 列举事项的分项归属](条文补录12801.lean#L12) · [第 6 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 7 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 8 条 · 义务](行为规范001.lean#L72) · [第 9 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 10 条 · 条件授权分支核对](条文补录3701.lean#L54) · [第 11 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 13 条 · 议程及表决前阶段核对](条文补录5101.lean#L12) · [第 14 条 · 义务限定核对·所涉对象](条文补录10001.lean#L12) · [第 15 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 16 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 17 条 · 明确事项核对](条文补录3001.lean#L12) · [第 19 条 · 施行日](条文补录14201.lean#L45) |
-| [乌鲁木齐市公共场所禁止吸烟规定](原文/乌鲁木齐市公共场所禁止吸烟规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612856d4091622) | 14 | [第 1 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 3 条 · 列举首项与共同条件之按项核对列明范围](条文补录18701.lean#L12) · [第 4 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 5 条 · 分项义务](条文补录301.lean#L89) · [第 7 条 · 处罚条件及认定核对](条文补录13701.lean#L11) · [第 8 条 · 罚款区间](数值规则.lean#L11) · [第 10 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 11 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 12 条 · 分句明示条件·完整前件与可选分支](条文补录18001.lean#L11) · [第 13 条 · 办理管理主体](条文补录2201.lean#L25) · [第 14 条 · 施行日](条文补录14201.lean#L59) |
 | [乌鲁木齐市公共场所禁止穿戴蒙面罩袍的规定](原文/乌鲁木齐市公共场所禁止穿戴蒙面罩袍的规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f2bd86095) | 13 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 4 条 · 分句前提与独立禁止事项核查](条文补录19701.lean#L11) · [第 5 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 6 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 8 条 · 分项义务](条文补录301.lean#L108) · [第 9 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L9) · [第 10 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 11 条 · 罚款区间](数值规则.lean#L24) · [第 12 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 13 条 · 施行日](条文补录14201.lean#L73) |
 | [乌鲁木齐市公共文明行为条例](原文/乌鲁木齐市公共文明行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0cd8d35a63ab) | 22 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L125) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 建立与健全事项](条文补录1601.lean#L25) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 7 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 8 条 · 清单禁止适用](条文补录2001.lean#L27) · [第 9 条 · 禁止](行为规范001.lean#L79) · [第 10 条 · 同句分段核对权利与义务](条文补录13001.lean#L12) · [第 11 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 12 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 13 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 14 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 15 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 16 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 17 条 · 罚款区间](数值规则.lean#L37) · [第 18 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 19 条 · 处罚条件及认定核对](条文补录13701.lean#L65) · [第 20 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 21 条 · 明列前提下的处分对象及认定核对](条文补录17101.lean#L11) · [第 22 条 · 施行日](条文补录001.lean#L30) |
 | [乌鲁木齐市养犬管理条例](原文/乌鲁木齐市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f22608e380564) | 45 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L141) · [第 3 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 4 条 · 并列三项任务](条文补录1101.lean#L26) · [第 5 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 6 条 · 明示途径核对](条文补录2701.lean#L12) · [第 7 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 8 条 · 主体权利行使](条文补录901.lean#L12) · [第 10 条 · 日数余量](条文补录001.lean#L43) · [第 11 条 · 义务](行为规范001.lean#L86) · [第 12 条 · 全部条件](条文补录001.lean#L56) · [第 13 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 14 条 · 工作日数余量](条文补录001.lean#L73) · [第 15 条 · 日数余量](条文补录001.lean#L86) · [第 16 条 · 日数余量](条文补录001.lean#L99) · [第 17 条 · 义务](行为规范001.lean#L90) · [第 18 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 19 条 · 数量上限](条文补录101.lean#L26) · [第 20 条 · 分句条件义务](条文补录601.lean#L14) · [第 21 条 · 明示途径核对](条文补录2701.lean#L25) · [第 22 条 · 立即办理](条文补录1201.lean#L13) · [第 23 条 · 鼓励事项](条文补录1501.lean#L12) · [第 24 条 · 条件义务](条文补录401.lean#L54) · [第 25 条 · 立即办理](条文补录1201.lean#L26) · [第 27 条 · 层级履行核对](条文补录4701.lean#L13) · [第 28 条 · 工作日数余量](条文补录001.lean#L115) · [第 30 条 · 期限余量](数值规则.lean#L50) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 32 条 · 明示途径核对](条文补录2701.lean#L38) · [第 33 条 · 罚款区间](条文补录001.lean#L129) · [第 34 条 · 数量上限](条文补录101.lean#L43) · [第 35 条 · 罚款区间](条文补录001.lean#L142) · [第 36 条 · 罚款区间](条文补录001.lean#L155) · [第 37 条 · 罚款区间](条文补录001.lean#L169) · [第 38 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L28) · [第 39 条 · 罚款上限](条文补录101.lean#L56) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 42 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 43 条 · 定义的列明主体择一核对](条文补录7301.lean#L26) · [第 45 条 · 施行日](条文补录14201.lean#L87) |
@@ -1161,8 +1589,8 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [乌鲁木齐市城市管理行政综合执法条例](原文/乌鲁木齐市城市管理行政综合执法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016daa9e67ff65d9) | 33 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L46) · [第 4 条 · 公告发布主体](条文补录2201.lean#L220) · [第 5 条 · 并列原则核对](条文补录1401.lean#L143) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 7 条 · 义务](行为规范001.lean#L214) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 9 条 · 分句条件义务](条文补录601.lean#L144) · [第 10 条 · 日数余量](条文补录001.lean#L759) · [第 11 条 · 条件义务](条文补录401.lean#L249) · [第 12 条 · 任一情形](条文补录001.lean#L773) · [第 13 条 · 条件义务](条文补录401.lean#L262) · [第 14 条 · 条件义务](条文补录401.lean#L275) · [第 15 条 · 日数余量](条文补录001.lean#L790) · [第 16 条 · 按条内指引核对完整前件与禁止分支](条文补录18501.lean#L11) · [第 17 条 · 条件履责分支核对](条文补录3701.lean#L180) · [第 18 条 · 期限余量](数值规则.lean#L159) · [第 19 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 20 条 · 办理管理主体](条文补录2201.lean#L233) · [第 21 条 · 日数余量](条文补录001.lean#L803) · [第 22 条 · 日数余量](条文补录001.lean#L821) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L194) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 25 条 · 加强工作](条文补录1701.lean#L51) · [第 26 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 27 条 · 义务](行为规范001.lean#L218) · [第 28 条 · 义务](行为规范001.lean#L222) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L156) · [第 30 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 31 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 32 条 · 条件许可行为](条文补录901.lean#L90) · [第 33 条 · 施行日](条文补录14201.lean#L219) |
 | [乌鲁木齐市城市绿化条例](原文/乌鲁木齐市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d170bdb018d35d4f059431a) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 3 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 依指定依据办理](条文补录1201.lean#L143) · [第 7 条 · 主体许可行为](条文补录901.lean#L103) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 9 条 · 组织实施主体](条文补录2201.lean#L246) · [第 10 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 11 条 · 条件义务](条文补录401.lean#L288) · [第 12 条 · 条件义务](条文补录401.lean#L301) · [第 13 条 · 阶段义务](条文补录501.lean#L93) · [第 14 条 · 配套多阶段核对](条文补录5601.lean#L24) · [第 15 条 · 鼓励事项](条文补录1501.lean#L54) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L208) · [第 17 条 · 义务](行为规范001.lean#L229) · [第 18 条 · 条件下的义务与禁止](条文补录601.lean#L157) · [第 19 条 · 加强工作](条文补录1701.lean#L64) · [第 20 条 · 条件义务](条文补录401.lean#L314) · [第 21 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 22 条 · 分项义务](条文补录301.lean#L371) · [第 23 条 · 禁止](行为规范001.lean#L233) · [第 24 条 · 并列行为核对](条文补录2301.lean#L124) · [第 25 条 · 禁止](行为规范001.lean#L237) · [第 26 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 27 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L62) · [第 28 条 · 并列五项任务](条文补录1101.lean#L65) · [第 29 条 · 罚款上限](条文补录101.lean#L216) · [第 30 条 · 罚款区间](数值规则.lean#L172) · [第 31 条 · 罚款上限](条文补录101.lean#L227) · [第 32 条 · 罚款上限](条文补录101.lean#L242) · [第 33 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L65) · [第 34 条 · 定义的属类与限定语核对](条文补录7301.lean#L41) · [第 35 条 · 施行日](条文补录14201.lean#L233) |
 | [乌鲁木齐市城市节约用水管理条例](原文/乌鲁木齐市城市节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f2227791c026b) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L210) · [第 3 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 4 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 5 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L228) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 7 条 · 义务履行逐份记录核对](条文补录9101.lean#L192) · [第 8 条 · 义务](行为规范001.lean#L244) · [第 9 条 · 报批后单项程序核对](条文补录4501.lean#L25) · [第 10 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录18001.lean#L28) · [第 11 条 · 日数余量](条文补录001.lean#L835) · [第 12 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L246) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L210) · [第 15 条 · 经准许或通过后的事项时序](条文补录11201.lean#L49) · [第 16 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L264) · [第 17 条 · 分句条件禁止](条文补录601.lean#L170) · [第 18 条 · 分句条件禁止](条文补录601.lean#L183) · [第 19 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 21 条 · 义务履行逐份记录核对](条文补录9101.lean#L228) · [第 22 条 · 义务](行为规范001.lean#L248) · [第 23 条 · 罚款区间](数值规则.lean#L185) · [第 24 条 · 罚款区间](条文补录001.lean#L848) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 26 条 · 分句明示条件·完整前件与可选分支](条文补录18001.lean#L45) · [第 27 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 28 条 · 施行日](条文补录14201.lean#L247) |
-| [乌鲁木齐市城市道路照明设施管理条例](原文/乌鲁木齐市城市道路照明设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288213443b2f) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 8 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 9 条 · 并列行为核对](条文补录2301.lean#L138) · [第 10 条 · 条件禁止](条文补录401.lean#L15) · [第 11 条 · 标准规范核对](条文补录1401.lean#L156) · [第 12 条 · 列举首项与共同条件之按项核对办理规定](条文补录18701.lean#L33) · [第 13 条 · 并列行为核对](条文补录2301.lean#L152) · [第 14 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L54) · [第 15 条 · 必经手续要求](条文补录3501.lean#L55) · [第 16 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 17 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L282) · [第 19 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L83) · [第 21 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L96) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 23 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L28) · [第 24 条 · 施行日](条文补录14201.lean#L261) |
-| [乌鲁木齐市城市道路管理条例](原文/乌鲁木齐市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612861fc9c2110) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [第 5 条 · 原则的逐项及关联记录](条文补录11101.lean#L46) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 7 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 8 条 · 办理程度核对](条文补录2501.lean#L39) · [第 9 条 · 禁止行为](条文补录001.lean#L868) · [第 10 条 · 禁止](行为规范001.lean#L255) · [第 11 条 · 事前手续条件分支](条文补录3501.lean#L69) · [第 13 条 · 必经手续要求](条文补录14801.lean#L13) · [第 14 条 · 分项义务](条文补录301.lean#L393) · [第 15 条 · 前件合读与选择办理](条文补录15301.lean#L137) · [第 16 条 · 必经手续要求](条文补录3501.lean#L83) · [第 17 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L300) · [第 19 条 · 罚款区间](条文补录001.lean#L887) · [第 20 条 · 罚款区间](数值规则.lean#L198) · [第 21 条 · 罚款上限](条文补录101.lean#L253) · [第 22 条 · 处理依据转引核对](条文补录13701.lean#L137) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 25 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 26 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L113) · [第 27 条 · 施行日](条文补录14201.lean#L275) |
+| [乌鲁木齐市城市道路照明设施管理条例](原文/乌鲁木齐市城市道路照明设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161288213443b2f) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L47) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 7 条 · 报批后单项程序核对](条文补录4501.lean#L38) · [第 8 条 · 同案两步履行核对](条文补录6001.lean#L55) · [第 9 条 · 并列行为核对](条文补录2301.lean#L138) · [第 10 条 · 条件禁止](条文补录401.lean#L15) · [第 11 条 · 标准规范核对](条文补录1401.lean#L156) · [第 12 条 · 列举首项与共同条件之按项核对办理规定](条文补录18701.lean#L33) · [第 13 条 · 并列行为核对](条文补录2301.lean#L152) · [第 14 条 · 列举首项与共同条件之按项核对明列禁止](条文补录18701.lean#L54) · [第 15 条 · 必经手续要求](条文补录3501.lean#L55) · [第 16 条 · 前件和对应事项之事实前提](条文补录19501.lean#L44) · [第 17 条 · 单字义务词与前件与履行记录](条文补录18301.lean#L282) · [第 18 条 · 明示条件下不受特定限制](条文补录23201.lean#L8) · [第 19 条 · 明示条件分句·赔偿和致损归属核对](条文补录15501.lean#L83) · [第 21 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L96) · [第 22 条 · 刑事责任分支](条文补录1001.lean#L182) · [第 23 条 · 按条内指引核对完整前件与指定办理分支](条文补录18501.lean#L28) · [第 24 条 · 施行日](条文补录14201.lean#L261) |
+| [乌鲁木齐市城市道路管理条例](原文/乌鲁木齐市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612861fc9c2110) | 27 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [第 5 条 · 原则的逐项及关联记录](条文补录11101.lean#L46) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L50) · [第 7 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 8 条 · 办理程度核对](条文补录2501.lean#L39) · [第 9 条 · 禁止行为](条文补录001.lean#L868) · [第 10 条 · 禁止](行为规范001.lean#L255) · [第 11 条 · 事前手续条件分支](条文补录3501.lean#L69) · [第 12 条 · 明示必要前提与行为顺序](条文补录23301.lean#L8) · [第 13 条 · 必经手续要求](条文补录14801.lean#L13) · [第 14 条 · 分项义务](条文补录301.lean#L393) · [第 15 条 · 前件合读与选择办理](条文补录15301.lean#L137) · [第 16 条 · 必经手续要求](条文补录3501.lean#L83) · [第 17 条 · 单字义务词与办理场合与履行记录](条文补录18301.lean#L300) · [第 18 条 · 明示条件下不受特定限制](条文补录23201.lean#L29) · [第 19 条 · 罚款区间](条文补录001.lean#L887) · [第 20 条 · 罚款区间](数值规则.lean#L198) · [第 21 条 · 罚款上限](条文补录101.lean#L253) · [第 22 条 · 处理依据转引核对](条文补录13701.lean#L137) · [第 24 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 25 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 26 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L113) · [第 27 条 · 施行日](条文补录14201.lean#L275) |
 | [乌鲁木齐市客运出租汽车管理条例](原文/乌鲁木齐市客运出租汽车管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b539fbb966ed1) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和事项](条文补录301.lean#L413) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 职责分工事项](条文补录801.lean#L161) · [第 5 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L69) · [第 6 条 · 义务](行为规范001.lean#L262) · [第 7 条 · 条件义务](条文补录401.lean#L327) · [第 8 条 · 全部条件](条文补录001.lean#L906) · [第 9 条 · 全部条件](条文补录001.lean#L926) · [第 10 条 · 条件义务](条文补录401.lean#L340) · [第 11 条 · 全部条件](条文补录001.lean#L943) · [第 12 条 · 全部条件](条文补录001.lean#L962) · [第 13 条 · 全部条件](条文补录001.lean#L981) · [第 14 条 · 分句条件义务](条文补录601.lean#L196) · [第 15 条 · 提前量](条文补录101.lean#L264) · [第 16 条 · 分项义务](条文补录301.lean#L430) · [第 17 条 · 分项义务](条文补录301.lean#L451) · [第 18 条 · 分项义务](条文补录301.lean#L475) · [第 19 条 · 任一情形](条文补录001.lean#L1000) · [第 20 条 · 分项义务](条文补录301.lean#L498) · [第 21 条 · 并列行为核对](条文补录2301.lean#L166) · [第 22 条 · 日数余量](条文补录001.lean#L1020) · [第 23 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 24 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 25 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L130) · [第 26 条 · 罚款区间](条文补录001.lean#L1033) · [第 27 条 · 罚款区间](条文补录001.lean#L1046) · [第 28 条 · 罚款区间](条文补录001.lean#L1059) · [第 29 条 · 转引依据与办理记录](条文补录13501.lean#L58) · [30](施行日期.lean#L1) |
 | [乌鲁木齐市居家养老服务条例](原文/乌鲁木齐市居家养老服务条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281fc2576142) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 5 条 · 分项义务](条文补录301.lean#L520) · [第 6 条 · 直接负责事项](条文补录801.lean#L176) · [第 7 条 · 列举事项的分项归属](条文补录12801.lean#L29) · [第 8 条 · 列举事项的分项归属](条文补录12801.lean#L46) · [第 9 条 · 鼓励事项](条文补录1501.lean#L68) · [第 10 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 12 条 · 禁止](行为规范001.lean#L269) · [第 13 条 · 分句条件义务](条文补录601.lean#L209) · [第 14 条 · 标准规范核对](条文补录1401.lean#L169) · [第 15 条 · 义务](行为规范001.lean#L273) · [第 16 条 · 义务](行为规范001.lean#L277) · [第 17 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 19 条 · 义务](行为规范001.lean#L281) · [第 20 条 · 公示公开要求](条文补录2401.lean#L37) · [第 21 条 · 并列两项任务](条文补录1101.lean#L78) · [第 22 条 · 罚款区间](数值规则.lean#L215) · [第 23 条 · 罚款区间](条文补录001.lean#L1072) · [第 24 条 · 履职行为行政处分核对](条文补录3401.lean#L26) |
 | [乌鲁木齐市建筑节能管理条例](原文/乌鲁木齐市建筑节能管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f2b031e5f) | 43 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L65) · [第 2 条 · 地域和事项](条文补录301.lean#L543) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L56) · [第 4 条 · 职责分工事项](条文补录801.lean#L191) · [第 5 条 · 会同办理](条文补录1201.lean#L156) · [第 6 条 · 层级履行核对](条文补录4701.lean#L28) · [第 7 条 · 鼓励事项](条文补录1501.lean#L82) · [第 8 条 · 义务](行为规范001.lean#L288) · [第 9 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 10 条 · 期限余量](数值规则.lean#L228) · [第 11 条 · 分句条件禁止](条文补录601.lean#L222) · [第 12 条 · 义务](行为规范001.lean#L292) · [第 13 条 · 分句条件禁止](条文补录601.lean#L235) · [第 14 条 · 并列行为核对](条文补录2301.lean#L180) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L246) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L248) · [第 17 条 · 义务限定核对·依据或标准](条文补录10001.lean#L33) · [第 18 条 · 会同办理](条文补录1201.lean#L169) · [第 19 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L54) · [第 20 条 · 制定文件](条文补录1601.lean#L116) · [第 21 条 · 另有约定例外核对](条文补录8001.lean#L41) · [第 22 条 · 决定审批主体](条文补录2201.lean#L259) · [第 23 条 · 义务](行为规范001.lean#L296) · [第 24 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L131) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 26 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [第 27 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 28 条 · 并列依据核对](条文补录2301.lean#L194) · [第 29 条 · 办理程度核对](条文补录2501.lean#L65) · [第 30 条 · 办理程度核对](条文补录2501.lean#L78) · [第 31 条 · 义务](行为规范001.lean#L300) · [第 32 条 · 任一情形](条文补录001.lean#L1085) · [第 33 条 · 罚款区间](条文补录001.lean#L1102) · [第 34 条 · 罚款区间](条文补录001.lean#L1115) · [第 35 条 · 罚款区间](条文补录001.lean#L1130) · [第 36 条 · 罚款区间](条文补录001.lean#L1146) · [第 37 条 · 罚款区间](条文补录001.lean#L1159) · [第 38 条 · 罚款区间](条文补录001.lean#L1172) · [第 39 条 · 罚款区间](条文补录001.lean#L1185) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 42 条 · 条件许可行为](条文补录901.lean#L116) · [第 43 条 · 施行日](条文补录14201.lean#L289) |
@@ -1172,12 +1600,9 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [乌鲁木齐市机动车和非道路移动机械排气污染防治条例](原文/乌鲁木齐市机动车和非道路移动机械排气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba681ce0d401683cd8218609b1) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L236) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 4 条 · 义务](行为规范001.lean#L388) · [第 5 条 · 职责分工事项](条文补录801.lean#L236) · [第 6 条 · 义务](行为规范001.lean#L392) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L155) · [第 8 条 · 义务](行为规范001.lean#L396) · [第 9 条 · 地方治理明确措施的记录](条文补录21101.lean#L69) · [第 10 条 · 许可条件与依据](条文补录2101.lean#L116) · [第 11 条 · 鼓励事项](条文补录1501.lean#L96) · [第 12 条 · 鼓励事项](条文补录1501.lean#L110) · [第 13 条 · 条件义务](条文补录401.lean#L418) · [第 14 条 · 周期办理](条文补录1201.lean#L208) · [第 15 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 16 条 · 义务](行为规范001.lean#L400) · [第 17 条 · 主体许可行为](条文补录901.lean#L168) · [第 18 条 · 条件禁止](条文补录401.lean#L431) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L286) · [第 20 条 · 分项义务](条文补录301.lean#L647) · [第 21 条 · 并列行为核对](条文补录2301.lean#L236) · [第 22 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 23 条 · 义务](行为规范001.lean#L404) · [第 24 条 · 标准规范核对](条文补录1401.lean#L195) · [第 25 条 · 分项义务](条文补录301.lean#L669) · [第 26 条 · 层级权限核对](条文补录4701.lean#L43) · [第 27 条 · 会同办理许可核对](条文补录4401.lean#L76) · [第 28 条 · 罚款区间](数值规则.lean#L294) · [第 29 条 · 罚款区间](条文补录001.lean#L1362) · [第 30 条 · 责令事项核对](条文补录2601.lean#L40) · [第 31 条 · 责令事项及前提核对](条文补录13701.lean#L155) · [第 32 条 · 任一情形](条文补录001.lean#L1375) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L260) · [第 34 条 · 处罚条件及认定核对](条文补录13701.lean#L173) · [第 35 条 · 释义及其明列示例核对](条文补录9201.lean#L56) · [第 36 条 · 施行日](条文补录14201.lean#L331) |
 | [乌鲁木齐市水资源管理条例](原文/乌鲁木齐市水资源管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f5cdb1360d) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L251) · [第 2 条 · 地域和事项](条文补录301.lean#L689) · [第 3 条 · 直接负责事项](条文补录801.lean#L251) · [第 4 条 · 并列原则核对](条文补录1401.lean#L208) · [第 5 条 · 义务履行逐份记录核对](条文补录9101.lean#L318) · [第 6 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L336) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L56) · [第 8 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L299) · [第 10 条 · 直接禁止行为](条文补录1301.lean#L312) · [第 11 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 16 条 · 义务](行为规范001.lean#L411) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L192) · [第 18 条 · 同案两步履行核对](条文补录6001.lean#L85) · [第 19 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L354) · [第 20 条 · 决定审批主体](条文补录2201.lean#L272) · [第 22 条 · 罚款区间](条文补录001.lean#L1391) · [第 23 条 · 罚款区间](数值规则.lean#L307) · [第 24 条 · 责令事项核对](条文补录2601.lean#L54) · [第 26 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 27 条 · 分句明示条件·完整前件与可选分支](条文补录16101.lean#L181) · [第 28 条 · 施行日](条文补录14201.lean#L345) |
 | [乌鲁木齐市消防条例](原文/乌鲁木齐市消防条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760194023407661fed) | 34 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L266) · [第 2 条 · 地域和事项](条文补录301.lean#L705) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 职责分工事项](条文补录801.lean#L266) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 义务](行为规范001.lean#L418) · [第 8 条 · 条件义务](条文补录401.lean#L444) · [第 10 条 · 阶段义务](条文补录501.lean#L132) · [第 11 条 · 明示主体的整句选择办理](条文补录14901.lean#L11) · [第 12 条 · 前件合读与禁止行为](条文补录15301.lean#L227) · [第 13 条 · 鼓励事项](条文补录1501.lean#L124) · [第 14 条 · 首项明确行为的履行义务](条文补录18401.lean#L62) · [第 15 条 · 前件合读与履行义务](条文补录15301.lean#L245) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L325) · [第 17 条 · 数量下限](条文补录101.lean#L346) · [第 18 条 · 分句条件义务](条文补录601.lean#L352) · [第 19 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 20 条 · 分项义务](条文补录301.lean#L721) · [第 21 条 · 规定要求核对](条文补录1401.lean#L221) · [第 22 条 · 普遍禁止](条文补录701.lean#L40) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L338) · [第 24 条 · 普遍禁止](条文补录701.lean#L53) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 26 条 · 根据实际情况办理](条文补录1801.lean#L25) · [第 27 条 · 条件义务](条文补录401.lean#L457) · [第 28 条 · 两项禁止](条文补录601.lean#L365) · [第 29 条 · 制定文件](条文补录1601.lean#L168) · [第 30 条 · 罚款区间](数值规则.lean#L320) · [第 31 条 · 罚款区间](条文补录001.lean#L1407) · [第 32 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L101) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 34 条 · 施行日](条文补录14401.lean#L14) |
-| [乌鲁木齐市物业管理条例](原文/乌鲁木齐市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612861e0e020f4) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L740) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L281) · [第 5 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 6 条 · 事前授权分支核对](条文补录3701.lean#L250) · [第 7 条 · 按项核对权利行使](条文补录9301.lean#L97) · [第 8 条 · 清单义务适用](条文补录2001.lean#L83) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 10 条 · 任一情形](条文补录001.lean#L1423) · [第 11 条 · 条件许可行为](条文补录901.lean#L181) · [第 12 条 · 日数余量](条文补录001.lean#L1438) · [第 13 条 · 办理管理主体](条文补录2201.lean#L285) · [第 14 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 15 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 16 条 · 分项义务](条文补录301.lean#L756) · [第 17 条 · 数量上限](条文补录101.lean#L357) · [第 18 条 · 期限余量](数值规则.lean#L334) · [第 19 条 · 分句条件义务](条文补录601.lean#L378) · [第 20 条 · 日数余量](条文补录001.lean#L1451) · [第 21 条 · 周期办理](条文补录1201.lean#L221) · [第 22 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 23 条 · 明示途径核对](条文补录2701.lean#L116) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 26 条 · 阶段义务](条文补录501.lean#L145) · [第 27 条 · 计量要求的包含式下限](条文补录11701.lean#L11) · [第 28 条 · 义务](行为规范001.lean#L425) · [第 29 条 · 日数余量](条文补录001.lean#L1471) · [第 30 条 · 阶段义务](条文补录501.lean#L158) · [第 31 条 · 批准或同意等前提](条文补录501.lean#L171) · [第 32 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L30) · [第 33 条 · 条件义务](条文补录401.lean#L470) · [第 34 条 · 条件义务](条文补录401.lean#L483) · [第 35 条 · 日数余量](条文补录001.lean#L1485) · [第 36 条 · 制度运行与推行核对](条文补录14803.lean#L11) · [第 37 条 · 分句条件义务](条文补录601.lean#L417) · [第 38 条 · 并列两项任务](条文补录1101.lean#L104) · [第 39 条 · 义务](行为规范001.lean#L429) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 41 条 · 分句条件义务](条文补录601.lean#L430) · [第 42 条 · 禁止行为](条文补录001.lean#L1503) · [第 43 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 44 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 45 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 46 条 · 及时办理](条文补录1201.lean#L234) · [第 47 条 · 依规办理核对](条文补录3801.lean#L40) · [第 48 条 · 条件义务](条文补录401.lean#L496) · [第 49 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 50 条 · 会同分工核对](条文补录4401.lean#L92) · [第 51 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 52 条 · 义务](行为规范001.lean#L433) · [第 53 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 54 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 55 条 · 编制文件](条文补录1601.lean#L181) · [第 56 条 · 可选办理方式](条文补录3101.lean#L152) · [第 57 条 · 阶段义务](条文补录501.lean#L184) · [第 58 条 · 罚款上限](条文补录101.lean#L368) · [第 59 条 · 罚款区间](条文补录001.lean#L1523) · [第 60 条 · 罚款区间](条文补录001.lean#L1536) · [第 61 条 · 罚款区间](条文补录001.lean#L1549) · [第 62 条 · 罚款区间](条文补录001.lean#L1562) · [第 63 条 · 罚款区间](条文补录001.lean#L1579) · [第 64 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L119) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 68 条 · 施行日](条文补录14201.lean#L359) |
+| [乌鲁木齐市物业管理条例](原文/乌鲁木齐市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612861e0e020f4) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L281) · [第 2 条 · 地域和事项](条文补录301.lean#L740) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L71) · [第 4 条 · 直接负责事项](条文补录801.lean#L281) · [第 5 条 · 机构身份与职责记录](条文补录13401.lean#L10) · [第 6 条 · 事前授权分支核对](条文补录3701.lean#L250) · [第 7 条 · 按项核对权利行使](条文补录9301.lean#L97) · [第 8 条 · 清单义务适用](条文补录2001.lean#L83) · [第 9 条 · 同案两步履行核对](条文补录6001.lean#L100) · [第 10 条 · 任一情形](条文补录001.lean#L1423) · [第 11 条 · 条件许可行为](条文补录901.lean#L181) · [第 12 条 · 日数余量](条文补录001.lean#L1438) · [第 13 条 · 办理管理主体](条文补录2201.lean#L285) · [第 14 条 · 义务和义务分句分别核对](条文补录10301.lean#L44) · [第 15 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 16 条 · 分项义务](条文补录301.lean#L756) · [第 17 条 · 数量上限](条文补录101.lean#L357) · [第 18 条 · 期限余量](数值规则.lean#L334) · [第 19 条 · 分句条件义务](条文补录601.lean#L378) · [第 20 条 · 日数余量](条文补录001.lean#L1451) · [第 21 条 · 周期办理](条文补录1201.lean#L221) · [第 22 条 · 定义的属类与限定语核对](条文补录7301.lean#L86) · [第 23 条 · 明示途径核对](条文补录2701.lean#L116) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L391) · [第 25 条 · 条件下的两项义务](条文补录601.lean#L404) · [第 26 条 · 阶段义务](条文补录501.lean#L145) · [第 27 条 · 计量要求的包含式下限](条文补录11701.lean#L11) · [第 28 条 · 义务](行为规范001.lean#L425) · [第 29 条 · 日数余量](条文补录001.lean#L1471) · [第 30 条 · 阶段义务](条文补录501.lean#L158) · [第 31 条 · 批准或同意等前提](条文补录501.lean#L171) · [第 32 条 · 相邻行为分别核对可选行为与禁止](条文补录17701.lean#L30) · [第 33 条 · 条件义务](条文补录401.lean#L470) · [第 34 条 · 条件义务](条文补录401.lean#L483) · [第 35 条 · 日数余量](条文补录001.lean#L1485) · [第 36 条 · 制度运行与推行核对](条文补录14803.lean#L11) · [第 37 条 · 分句条件义务](条文补录601.lean#L417) · [第 38 条 · 并列两项任务](条文补录1101.lean#L104) · [第 39 条 · 义务](行为规范001.lean#L429) · [第 40 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 41 条 · 分句条件义务](条文补录601.lean#L430) · [第 42 条 · 禁止行为](条文补录001.lean#L1503) · [第 43 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 44 条 · 可选委托、授权及邀请](条文补录3101.lean#L138) · [第 45 条 · 对应履行行为与禁止行为](条文补录9501.lean#L33) · [第 46 条 · 及时办理](条文补录1201.lean#L234) · [第 47 条 · 依规办理核对](条文补录3801.lean#L40) · [第 48 条 · 条件义务](条文补录401.lean#L496) · [第 49 条 · 禁止行为与对象同案核对](条文补录7601.lean#L188) · [第 50 条 · 会同分工核对](条文补录4401.lean#L92) · [第 51 条 · 在字限定与同案行为核对](条文补录8101.lean#L41) · [第 52 条 · 义务](行为规范001.lean#L433) · [第 53 条 · 应为事项正反记录核对](条文补录9701.lean#L212) · [第 54 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 55 条 · 编制文件](条文补录1601.lean#L181) · [第 56 条 · 可选办理方式](条文补录3101.lean#L152) · [第 57 条 · 阶段义务](条文补录501.lean#L184) · [第 58 条 · 罚款上限](条文补录101.lean#L368) · [第 59 条 · 罚款区间](条文补录001.lean#L1523) · [第 60 条 · 罚款区间](条文补录001.lean#L1536) · [第 61 条 · 罚款区间](条文补录001.lean#L1549) · [第 62 条 · 罚款区间](条文补录001.lean#L1562) · [第 63 条 · 罚款区间](条文补录001.lean#L1579) · [第 64 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L119) · [第 66 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 67 条 · 地方文件明列术语与完整释义](条文补录24001.lean#L12) · [第 68 条 · 施行日](条文补录14201.lean#L359) |
 | [乌鲁木齐市节约用水管理条例](原文/乌鲁木齐市节约用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cd2f293274b06) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L296) · [第 2 条 · 地域和事项](条文补录301.lean#L777) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L86) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L259) · [第 5 条 · 直接负责事项](条文补录801.lean#L296) · [第 6 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 7 条 · 表彰适用对象核对](条文补录4801.lean#L27) · [第 8 条 · 报批后单项程序核对](条文补录4501.lean#L51) · [第 9 条 · 制度运行与推行核对](条文补录7201.lean#L71) · [第 11 条 · 条件义务](条文补录401.lean#L509) · [第 12 条 · 期限余量](数值规则.lean#L347) · [第 13 条 · 条件义务](条文补录401.lean#L522) · [第 14 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 15 条 · 义务](行为规范001.lean#L440) · [第 16 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 17 条 · 编制文件](条文补录1601.lean#L272) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 19 条 · 分句条件义务](条文补录601.lean#L443) · [第 20 条 · 标准规范核对](条文补录1401.lean#L234) · [第 21 条 · 并列行为核对](条文补录2301.lean#L250) · [第 22 条 · 周期办理](条文补录1201.lean#L247) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L351) · [第 25 条 · 可选办理方式](条文补录3101.lean#L166) · [第 26 条 · 并列义务](条文补录401.lean#L535) · [第 27 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 28 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 29 条 · 层级履行核对](条文补录4701.lean#L58) · [第 30 条 · 层级履行核对](条文补录4701.lean#L73) · [第 31 条 · 鼓励事项](条文补录1501.lean#L138) · [第 32 条 · 按项核对办理要求](条文补录9301.lean#L114) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 34 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 35 条 · 同案履行及禁止核对](条文补录6001.lean#L115) · [第 36 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 37 条 · 罚款区间](条文补录001.lean#L1592) · [第 38 条 · 罚款区间](条文补录001.lean#L1605) · [第 39 条 · 罚款区间](条文补录001.lean#L1618) · [第 40 条 · 罚款区间](条文补录001.lean#L1631) · [第 41 条 · 罚款区间](条文补录001.lean#L1644) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L286) · [第 43 条 · 处罚条件及认定核对](条文补录13701.lean#L191) · [第 44 条 · 分项释义同一对象核对](条文补录9201.lean#L71) · [第 45 条 · 施行日](条文补录001.lean#L1659) |
 | [乌鲁木齐市轨道交通管理条例](原文/乌鲁木齐市轨道交通管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196ce6ff69b6b8d) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L311) · [第 2 条 · 地域和事项](条文补录301.lean#L793) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L101) · [第 4 条 · 义务](行为规范001.lean#L447) · [第 5 条 · 义务](行为规范001.lean#L451) · [第 6 条 · 决定审批主体](条文补录2201.lean#L298) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L232) · [第 8 条 · 义务](行为规范001.lean#L455) · [第 9 条 · 并列依据核对](条文补录2301.lean#L264) · [第 10 条 · 条件义务](条文补录401.lean#L548) · [第 11 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 12 条 · 并列义务](条文补录401.lean#L561) · [第 13 条 · 列举前两项归类核对](条文补录6101.lean#L79) · [第 14 条 · 义务](行为规范001.lean#L459) · [第 15 条 · 行动时效性核对](条文补录2501.lean#L130) · [第 16 条 · 条件义务](条文补录401.lean#L574) · [第 17 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 18 条 · 条件义务](条文补录401.lean#L587) · [第 19 条 · 工作日数余量](条文补录001.lean#L1672) · [第 20 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 21 条 · 期限余量](数值规则.lean#L361) · [第 22 条 · 分句前提与独立义务核查](条文补录19701.lean#L28) · [第 23 条 · 条件义务](条文补录401.lean#L600) · [第 24 条 · 分项禁止](条文补录301.lean#L809) · [第 25 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L147) · [第 26 条 · 对应履行行为与禁止行为](条文补录9501.lean#L54) · [第 27 条 · 首项明确行为的履行义务](条文补录18401.lean#L79) · [第 28 条 · 分句条件义务](条文补录601.lean#L456) · [第 29 条 · 义务](行为规范001.lean#L463) · [第 30 条 · 会同办理](条文补录1201.lean#L260) · [第 31 条 · 前件合读与履行义务](条文补录15301.lean#L263) · [第 32 条 · 分句条件义务](条文补录601.lean#L469) · [第 33 条 · 罚款区间](条文补录001.lean#L1693) · [第 34 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L137) · [第 35 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L86) · [第 36 条 · 施行日](条文补录14201.lean#L373) |
 | [乌鲁木齐市邮政管理条例](原文/乌鲁木齐市邮政管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c1016fcc5bb9d41fef) | 30 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L326) · [第 2 条 · 地域和事项](条文补录301.lean#L838) · [第 3 条 · 职责分工事项](条文补录801.lean#L326) · [第 4 条 · 首项明确行为的履行义务](条文补录18401.lean#L96) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L311) · [第 6 条 · 经准许或通过后的事项时序](条文补录11201.lean#L67) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 8 条 · 义务](行为规范001.lean#L489) · [第 9 条 · 义务](行为规范001.lean#L493) · [第 10 条 · 义务](行为规范001.lean#L497) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 12 条 · 标准规范核对](条文补录1401.lean#L247) · [第 13 条 · 正向行为及其限定核对](条文补录7601.lean#L268) · [第 14 条 · 征求职责核对](条文补录2801.lean#L91) · [第 15 条 · 义务与禁止](条文补录601.lean#L495) · [第 16 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 18 条 · 义务](行为规范001.lean#L501) · [第 19 条 · 义务](行为规范001.lean#L505) · [第 20 条 · 并列两项任务](条文补录1101.lean#L169) · [第 21 条 · 并列分句核对义务与义务](条文补录16501.lean#L12) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L284) · [第 23 条 · 期限余量](数值规则.lean#L388) · [第 24 条 · 义务](行为规范001.lean#L509) · [第 25 条 · 罚款区间](条文补录001.lean#L1741) · [第 26 条 · 罚款区间](条文补录001.lean#L1754) · [第 27 条 · 罚款上限](条文补录101.lean#L379) · [第 28 条 · 处罚条件及认定核对](条文补录13701.lean#L209) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 30 条 · 施行日](条文补录001.lean#L1767) |
 | [乌鲁木齐市防雷减灾管理条例](原文/乌鲁木齐市防雷减灾管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816f21a161016f285e69511161) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L341) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 直接负责事项](条文补录801.lean#L341) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L116) · [第 5 条 · 加强工作](条文补录1701.lean#L90) · [第 6 条 · 地方治理明确措施的记录](条文补录21101.lean#L88) · [第 7 条 · 义务](行为规范001.lean#L516) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L364) · [第 9 条 · 义务](行为规范001.lean#L520) · [第 10 条 · 两项禁止](条文补录601.lean#L508) · [第 12 条 · 首项核对办理要求](条文补录17501.lean#L33) · [第 13 条 · 并列行为核对](条文补录2301.lean#L278) · [第 14 条 · 规定要求核对](条文补录1401.lean#L260) · [第 15 条 · 制度运行与推行核对](条文补录14803.lean#L26) · [第 16 条 · 义务](行为规范001.lean#L524) · [第 17 条 · 通知告知要求](条文补录2401.lean#L50) · [第 18 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 19 条 · 规定要求核对](条文补录1401.lean#L273) · [第 20 条 · 义务](行为规范001.lean#L528) · [第 21 条 · 阶段义务](条文补录501.lean#L210) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L324) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L300) · [第 24 条 · 及时办理](条文补录1201.lean#L273) · [第 25 条 · 立即办理](条文补录1201.lean#L286) · [第 26 条 · 义务](行为规范001.lean#L532) · [第 27 条 · 义务](行为规范001.lean#L536) · [第 28 条 · 义务](行为规范001.lean#L540) · [第 29 条 · 罚款区间](条文补录001.lean#L1780) · [第 30 条 · 罚款区间](数值规则.lean#L402) · [第 31 条 · 罚款上限](条文补录101.lean#L390) · [第 32 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L28) · [第 33 条 · 本项后果与明列前提下的处罚条件及认定核对](条文补录19301.lean#L10) · [第 34 条 · 刑事责任分支](条文补录1001.lean#L325) · [第 35 条 · 施行日](条文补录14201.lean#L401) |
-| [乌鲁木齐甘泉堡经济技术开发区（工业区）条例](原文/乌鲁木齐甘泉堡经济技术开发区（工业区）条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818180a22501818abeb43a5d3b) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 3 条 · 并列原则核对](条文补录1401.lean#L286) · [第 5 条 · 分项义务](条文补录301.lean#L14) · [第 6 条 · 健全或完善事项](条文补录1601.lean#L337) · [第 7 条 · 建立或设立事项](条文补录1601.lean#L350) · [第 8 条 · 义务履行逐份记录核对](条文补录9101.lean#L336) · [第 9 条 · 遵照依据核对](条文补录2701.lean#L168) · [第 10 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 11 条 · 行动合法性核对](条文补录2501.lean#L143) · [第 12 条 · 建立或设立事项](条文补录1601.lean#L363) · [第 13 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 14 条 · 建立或设立事项](条文补录1601.lean#L376) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L389) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 19 条 · 制定文件](条文补录1601.lean#L402) · [第 20 条 · 规定要求核对](条文补录1401.lean#L299) · [第 21 条 · 许可条件与依据](条文补录2101.lean#L142) · [第 22 条 · 明示途径核对](条文补录2701.lean#L181) · [第 23 条 · 建立或设立事项](条文补录1601.lean#L415) · [第 24 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 25 条 · 司法机关追究分支](条文补录1001.lean#L338) · [第 26 条 · 施行日](条文补录14201.lean#L415) |
-| [乌鲁木齐经济技术开发区管理条例](原文/乌鲁木齐经济技术开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017627435d0b5665) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L102) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 推进职责核对](条文补录2801.lean#L104) · [第 5 条 · 加强工作力度核对](条文补录2801.lean#L117) · [第 6 条 · 并列原则分项复核](条文补录5901.lean#L131) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 8 条 · 分项义务](条文补录301.lean#L39) · [第 9 条 · 可选行为及其限定核对](条文补录7601.lean#L316) · [第 10 条 · 正向行为及其限定核对](条文补录7601.lean#L332) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L348) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 19 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L216) · [第 20 条 · 建立与健全事项](条文补录1601.lean#L428) · [第 21 条 · 施行日](条文补录14201.lean#L429) |
-| [乌鲁木齐高新技术产业开发区管理条例](原文/乌鲁木齐高新技术产业开发区管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd4017627495d074a3d) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L371) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 4 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L75) · [第 5 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 6 条 · 并列原则分项复核](条文补录5901.lean#L146) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 8 条 · 分项义务](条文补录301.lean#L64) · [第 9 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 11 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 12 条 · 工作措施与目标分列核对](条文补录10401.lean#L69) · [第 15 条 · 鼓励事项](条文补录1501.lean#L152) · [第 16 条 · 工作措施与目标分列核对](条文补录10401.lean#L88) · [第 17 条 · 促进职责核对](条文补录2801.lean#L130) · [第 18 条 · 工作措施与目标分列核对](条文补录10401.lean#L107) · [第 19 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 20 条 · 工作措施与目标分列核对](条文补录10401.lean#L126) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L223) · [第 22 条 · 建立与健全事项](条文补录1601.lean#L441) · [第 23 条 · 施行日](条文补录14201.lean#L443) |
 | [乌鲁木齐市查处违法建筑条例](原文/乌鲁木齐市查处违法建筑条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281f289f6091) | 待核 | — |

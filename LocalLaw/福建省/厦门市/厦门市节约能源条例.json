@@ -1,0 +1,17 @@
+{
+  "title": "厦门市节约能源条例",
+  "authority": "厦门市人民代表大会常务委员会",
+  "version": "索引公布日 2019-10-02，施行日 2019-10-02",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfcc73d45afc",
+  "total": 40,
+  "articles": [
+    {
+      "number": 12,
+      "part": "依法实行能效标识的产品",
+      "rule": "生产者和进口商须在产品明显部位标注统一标识。销售者须解释其含义且不得误导。",
+      "claim": "仅作解释在误导消费者时仍不能满足销售义务。",
+      "theorem": "LocalLaw.«福建省».«厦门市».«厦门市节约能源条例».misleadingExplanationDoesNotComply",
+      "text": "第十二条　对依法实行能源效率标识的产品，生产者、进口商应当在产品明显部位标注统一的能源效率标识，销售者应当向消费者解释能源效率标识的含义，不得误导消费者。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "日照市海上交通安全条例",
+  "authority": "日照市人民代表大会常务委员会",
+  "version": "索引公布日 2026-01-27，施行日 2026-05-01",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819c46fdc3019c5494989e55cd",
+  "total": 49,
+  "articles": [
+    {
+      "number": 48,
+      "part": "条例适用范围的排除",
+      "rule": "本条排除军事管理范围内列明的三类管理事项。",
+      "claim": "列明的三类事项各自足以触发不适用。",
+      "theorem": "LocalLaw.«山东省».«日照市».«日照市海上交通安全条例».any_listed_category_excludes_application",
+      "text": "第四十八条　海上军事管辖区和军用船舶、海上设施的内部海上交通安全管理，军用航标的设立和管理，以及为军事目的进行作业或者水上水下活动的管理，不适用本条例。"
+    }
+  ]
+}

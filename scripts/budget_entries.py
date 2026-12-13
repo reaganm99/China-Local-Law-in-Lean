@@ -37,6 +37,35 @@ def select(text):
         r=parse(q)
         if r and x.count(q)==1:return [r[0],q,list(map(len,r[2:]))]
 
+EXPENSE_LABEL={k:'指定经费与列支范围之'+v for k,v in LABEL.items()}
+EXPENSE_KINDS=set(EXPENSE_LABEL.values())
+KINDS.update(EXPENSE_KINDS)
+def expense_parse(q):
+    from scoped_acts import claim_safe,balanced
+    if not claim_safe(q) or re.search('未列入|未纳入|未编入|不予|未按|不得|不再|不纳入|不列入|禁止|，但|除外|有条件|具体办法|是否|或者列入|或者纳入|或者编入|或由|可列入|可以|一般应|所称|另有|建议列入|经审核|申请|报送|提出.*预算|规定的除外|上报审批|提交审议|报请|审议通过|不属于|预算草案|预算报告|批准前|预算调整|不含|原则上|已列入|已经列入|已纳入|已经纳入|除.*外|并报|不安排|不宜|由.*决定|暂不|[，,]未|不符合',q):return
+    marks=list(re.finditer('列入|纳入|编入',q))
+    if len(marks)!=1:return
+    tag=marks[0]
+    pre,verb,right=q[:tag.start()],q[tag.start():tag.end()],q[tag.end():-1]
+    if not 4<=len(pre)<=161 or not balanced(pre) or not re.search('经费|经费和补贴|费用|工作所需|保障资金|所需资金|专项资金|资金|补助|开支|支出|投入|补贴|奖励金|生活费|津贴|办公费|补偿金|报酬',pre):return
+    if re.search('^(?:由.*审批|监督|审查|未|根据有关.*应由|查处|严格|审议|对未)|(?:[不未将的或及和与向无要]|建议|不得|承担的|必须报|审批|需要|计划|以及|准予|无须|并非|尚未|可|属于|决定是否|提议|申请|等|报请|委托|依照|按照|原则上|临时|已|一并报)$|列入.*规定|是否|违反|检查.*情况|年度计划|应当提出',pre):return
+    m=re.fullmatch(r'([^，,]{0,61}预算)([，,].*)?',right)
+    if not m:return
+    name,tail=m.groups('')
+    if not balanced(name) or re.search('(?:的|和|及|与|或者|以上|以下|以外|相关规定|列支|执行情况|一般收入|范围|各类|开支|财政部门|组织安排|编制|决算|标准|安排|包括|额度|支出责任|设立|建设计划|范围内|超收|备案|批准|法定|实施|纳入|列入|编入|保证|落实|规定|经费|条件|专项资金|按照|依法|审核|由.*负责|部门.*审查|政府.*编制|按照.*要求|报.*审批|是|审议|财政预算的|年度预算的|财政预算和)',name) and not re.fullmatch('(?:本级|同级|各级|本级人民政府的|同级人民政府的|本级政府的|同级政府的|县级以上人民政府的|县级政府的|本级的|同级的)?(?:年度)?(?:财政|部门|政府|一般公共)?预算',name):return
+    if re.search('^，(?:但|或者|如|若|否则|除|未|必要时|不纳入|不得|不能|可以不)',tail):return
+    if re.search('本级|同级',name):code='local'
+    elif '各级' in name:code='levels'
+    elif '部门' in name or '单位' in name:code='office'
+    else:code='named'
+    return EXPENSE_LABEL[code],code,pre,verb,name,tail
+def expense_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if '预算' not in q or x.count(q)!=1:continue
+        r=expense_parse(q)
+        if r:return [r[0],q,list(map(len,r[2:]))]
+
 INTRO='''import LocalLaw.BudgetEntries
 
 /- 只核对所引经费是否在对应的每份预算中列明。先在外部核对单位、年份、地区、层级和经费项目，
@@ -50,8 +79,8 @@ open LocalLaw.BudgetEntries
 '''
 
 def render_clause(tag,kind,quote):
-    typ,mode,pre,verb,name,rest=parse(quote)
-    assert kind==typ and pre+verb+name+rest+'。'==quote
+    typ,mode,pre,verb,name,rest=expense_parse(quote) if kind in EXPENSE_KINDS else parse(quote)
+    assert kind==typ and pre+verb+name+rest+quote[-1]==quote
     option='set_option maxRecDepth 4096 in\n' if len(pre)>65 else ''
     return f'''def check_{tag} : Rule :=
   ⟨"{pre}", "{name}", .{mode}⟩

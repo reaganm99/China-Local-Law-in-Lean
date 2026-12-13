@@ -142,6 +142,30 @@ def group_term_select(text):
         z=group_term_parse(q)
         if z:return [z[0],q,list(map(len,z[1:]))]
 
+GLOSS_TERM='地方文件明列术语与完整释义'
+GLOSS_KINDS={GLOSS_TERM}
+KINDS.update(GLOSS_KINDS)
+GLOSS=re.compile(r'(本(?:条例|规定|实施办法|决定|办法|规则|实施细则|细则|规程|章|条)(?:中)?所称(?:的)?|（[一二三四五六七八九十百]+）)([^：，；。]{1,55}?)(，是指|是指|，指|,是指|,指)([^：。；;]{3,320})[。；;]')
+def gloss_parse(q):
+    from consequence_checks import SKIP,EXTRA,FILTER
+    from scoped_acts import balanced
+    if any(r.search(q) for r in (SKIP,EXTRA,FILTER)) or re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff{}\[\]]|武器|枪|炮|生物|消毒|化学|剧毒|病原|致病|血液|药品|医疗技术|军用|侦测|武装|恐怖|防空|技防|安防|安全防范|实验|生化|病虫|遗传|育种|培育|疫病|传播|品种|种质|危险物|操作|检测技术|DNA|转基因|种源|成分|试剂|急救技术|生殖|组织培养|繁殖|投放|毒品|网络安全|爆|安检|技术方法|有害物|袭击|排爆|麻醉|军工|防护措施|本条第|，但|除外|下列|有下列|作出解释|依照前|其他规定|另有规定|必须|不得|可以不|不包括|不含|不属于|应当|是指.*是指|不适用|，其中|但不|本条所称.*本条所称|除.*外',q):return
+    m=GLOSS.fullmatch(q)
+    if not m:return
+    pre,term,link,meaning=m.groups()
+    if link in ('，指',',指') and meaning.startswith(('导','定','挥','示','出','标','派','令','认','引','向','控')):return
+    if re.search('安死术|涉密|技术防范|接种|射线|安防|情报|武警|攻击|核事故|保卫|生物|艾滋|生化|防盗|疫苗|检测原理|遗传|安乐死|处置方法',q):return
+    if not balanced(term) or not balanced(meaning) or re.search('所称|对.*的规定|含义|以下简称|[^、]及|、|关于|^的|法律规定|规定的|规定是|^：|^，|[与和或及，]$',term):return
+    if re.search('^(?:是指|和|、|在本条例中规定|按照本条例规定的|下列)|[，、：及和与或]$|[：:]|本条例另|有以下',meaning):return
+    return GLOSS_TERM,pre,term,link,meaning
+def gloss_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;：]+[。；;]',x):
+        if '指' not in q or x.count(q)!=1:continue
+        if q.startswith('（') and not re.search('用语|词语|术语|含义|释义|名词|解释|下列.*指|所称',x[:x.index(q)]):continue
+        z=gloss_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
 INTRO='''import LocalLaw.LocalDefinitions
 
 /- 仅检查本地定义与个案用语的一致性。按引文限定的法规、章、条或款核对用语范围。
@@ -165,8 +189,8 @@ def render_clause(tag,kind,quote):
         typ,prefix,term,link,meaning=description_parse(quote)
         assert typ==kind and prefix+term+link+meaning+quote[-1]==quote
         if kind==INCLUSION:return include_render(tag,term,meaning)
-    typ,prefix,term,link,meaning=description_parse(quote) if kind in DEFINITION_KINDS else local_term_parse(quote) if kind in LOCAL_TERM_KINDS else parse(quote)
-    assert kind==typ and prefix+term+link+meaning+'。'==quote
+    typ,prefix,term,link,meaning=gloss_parse(quote) if kind in GLOSS_KINDS else description_parse(quote) if kind in DEFINITION_KINDS else local_term_parse(quote) if kind in LOCAL_TERM_KINDS else parse(quote)
+    assert kind==typ and prefix+term+link+meaning+quote[-1]==quote
     return f'''def check_{tag} : Rule :=
   ⟨"{term}", "{meaning}"⟩
 theorem rule_{tag} (e : Review) :

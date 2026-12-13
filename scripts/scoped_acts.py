@@ -590,6 +590,102 @@ def requirement_select(text):
         z=requirement_parse(q)
         if z:return [z[0],q,list(map(len,z[2:]))]
 
+RELATION_MODES={'保护':('受保护事项及适用前提','protectedMatter'),'监督':('监督主体与受监督对象','oversight'),'领导':('领导关系与事项归属','leadership'),'限制':('明示条件下不受特定限制','restrictionLifted'),'追究':('特定发言或表决不受追究','noLiabilityForSpeech')}
+RELATION_KINDS={name for name,_ in RELATION_MODES.values()}
+KINDS.update(RELATION_KINDS)
+RELATION_INTRO='''import LocalLaw.ScopedActs
+
+/- 识别节选中明示的保护、监督、领导或限制排除关系。必须另核同一主体和事项、完整法定前提与例外。
+仅排除指定限制时，其他资格、审批条件和法律后果仍按原文判断。发言表决限明确规定的会议和职务范围。
+“受保护”不能据此认定已经侵权，“受监督”也不等于已实际履行监督。自动节选，待人工复核。 -/
+namespace LocalLaw.Supplement
+
+'''
+def relation_parse(q):
+    if not claim_safe(q) or re.search('除外|非经|另有|原则上|，但|依法追究|有权|不能|不是|免于|依法不|经批准|所称|下列|是指|违反.*的，|是否|不应该|不应当|不再享有|不能|没有|批评|尚未|有下列|不得.*受|应受|不予|不适用|不按照|未取得|没有履行|免除|除.*外|不履行|构成犯罪|可以不|视为|方可|法律另有|不受理',q):return
+    m=re.search(r'(不受|接受|受)([^，,；;。]{1,101}?)(保护|监督和指导|指导和监督|监督检查|监督管理|监督|领导和监督|领导|限制|追究)(?=[，,。；;])',q)
+    if not m:return
+    op,source,detail=m.groups()
+    left=q[:m.start()]
+    if detail in ('限制','追究'):
+        if op!='不受':return
+        if detail=='追究' and not (source=='法律' and '代表' in left and ('发言' in left or '表决' in left)):return
+    elif op=='不受':return
+    if detail=='保护' and (op!='受' or not re.fullmatch('(?:国家|法律|法律法规|国家法律|国家法律法规|国家和地方政府|国家有关法律法规|法律、法规|法律、法规和规章|国家法律、法规|宪法和法律|中华人民共和国法律|法律和法规|法律和国家|法律及法规)(?:的)?',source)):return
+    if detail=='领导和监督':return
+    mode='监督' if '监督' in detail else detail
+    term=source.rstrip('的')
+    if not balanced(left) or not balanced(source) or len(term)<2 or len(left)>203 or len(left)<2:return
+    if re.search('^(?:[、的或及和]|或者|经过|办理|向|在.*的，|组织.*开展)|接受|受到|应当|不得|负责|配合|督促|依法进行|按照|依照|采取|享有|参加|实行|没有|所有权.*受到|限于|监督管理部门.*依法|查处|应予|受理|聘用|依法开展|依法保护|经营活动.*受|取得|进行|委托|保障|使用.*的|作为|提供|依法接受|未履行|受到|保护.*的保护|必须',source):return
+    if mode in ('监督','领导') and not re.search('政府|国家|集体|行政|部门|机关|选区|选民|委员会|代表|选举单位|公众|群众|职工|社会|工会|人大|机构|联社|大会|人民|成员|主任|司法|公民|居民|村民|监事|上级|基层|办公室|各界|同级|公众|业主|局|院|协会|代表团|党组|新闻|舆论|委员',term):return
+    if re.search('^(?:[、及和]|或者|因未|对不|为了|禁止)|(?:[、与及由和不为向从在未尚非可免的或须]|可以|不得|未曾|依法不|不再|依照|未能|拒绝|不予|拒不|无权|无须|无需|有权|认为|取消|依法应当|规定的|应予|受到|享有|应当不|履行|决定|负责|监督|组织的|要求|确定|根据|按照)$|应当.*的，|不再|不在|不受|未按|擅自|依法处理|不予|未接受|不服|申请.*被|未.*的，|不承担|不具备|仅限|不.*依法|不符|未经|符合.*后.*才能|应当接受|保证.*接受|保障.*接受|承诺|被依法',left):return
+    if mode in ('监督','领导','保护') and re.search('拒绝|拒不|不接受|应否|逃避|阻碍|妨碍|任何.*不得|应当由|下达|进行.*时|接受.*的|免受|排除|无需|免于|应当.*受|不愿|没有|不.*可以|允许.*接受',left):return
+    if re.search('^[，,](?:除|若|如|但是|但|否则|须经|方可|仍须|不在此限|必要时|并非|不得不|具体由)',q[m.end():]):return
+    return RELATION_MODES[mode][0],mode,left,op,source,detail
+
+def relation_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if '受' not in q or x.count(q)!=1:continue
+        z=relation_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+def relation_render(tag,kind,quote):
+    label,mode,left,op,source,detail=relation_parse(quote)
+    assert label==kind and left+op+source+detail in quote
+    r=RELATION_MODES[mode][1]
+    return f'''inductive ExpressRelation_{tag} where
+  | protectedMatter | oversight | leadership | restrictionLifted | noLiabilityForSpeech
+  deriving DecidableEq
+def check_{tag} (applies : String → Bool) (sameMatter hasException : Bool) :
+    Option (ExpressRelation_{tag} × String) :=
+  if sameMatter && applies "{left}" && !hasException then some (.{r}, "{source}{detail}") else none
+theorem rule_{tag} (s : String → Bool) (linked excepted : Bool) :
+    check_{tag} s linked excepted = some (.{r}, "{source}{detail}") ↔
+    linked = true ∧ s "{left}" = true ∧ excepted = false := by
+  simp [check_{tag}, and_assoc]
+example : check_{tag} (fun _ => true) true false = some (.{r}, "{source}{detail}") := rfl
+example : check_{tag} (fun _ => true) true true = none := rfl
+example : check_{tag} (fun _ => false) true false = none := rfl
+example : check_{tag} (fun _ => true) false false = none := rfl'''
+
+PUBLIC_LABEL={k:'同一事项的主体范围与'+v for k,v in NAMES.items()}
+PUBLIC_KINDS=set(PUBLIC_LABEL.values())
+KINDS.update(PUBLIC_KINDS)
+PUBLIC_SKIP=re.compile(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff{}\[\]]|战备|国防|军|武器|射击|战斗|手榴|射程|侦查|侦察|空袭|民兵|防空|炸|爆|雷管|火工|武装|枪|刀具|暴力|袭击|危化|危险化学|放射|剧毒|易制毒|恐怖|安防|安检|侦测|防范设施|防护设施|警械|保卫|演练|排查技术|防盗|防爆|监控|报警|警报|反间谍|涉密|防卫|布控|巡逻|人体|器官|配型|职业暴露|配制|剂量|采集血|献血|采血|输血|传染|防疫|检疫|疫源|疫情|病原|有害生物|动物疫|畜禽疫|生物|消毒|病虫|菌|病毒|药物|用药|试剂|制剂|毒品|毒株|样本|检材|疫苗|实验|核酸|操作|疫病|基因|试验|免疫|繁殖|培育|培养|育种|接种|网络安全|漏洞|入侵|攻击|计算机信息系统|网络安全|技术防范|物防|技防|查缉|缉毒|血|艾滋|标本|样品|种质|种子|药|物种|技术规程|安保|安全检查|防护器材|红外|安全防范|武力|安检|侦查|制暴|制伏|技术措施|临床|诊断|治疗|处方|处置技术|动物诊疗|病|生物|防治|隔离|有毒|危险废物|伤害|废弃物处理|无害化处理|医疗废物|疫|动物卫生|兽医|灭杀|毒性|狩猎|捕杀|检测技术|防护装备|农业技术|尸体|化学|警戒|疾病控制|遗传|病害|病媒|寄生虫|致病|化验|防控技术|扑杀|传病|隔离|病理|病例|病种|毒素|农药|有毒|急救技术|抢救|诊疗技术|医疗技术|诊断标准|化学品|治疗方法|诊疗方案|设施布局|救治措施|刑事侦|武警|应急处置技术|危险物品|防护装置')
+def public_safe(q):
+    from consequence_checks import SKIP,EXTRA,FILTER
+    return len(q)<=330 and not any(g.search(q) for g in (SKIP,EXTRA,FILTER,PUBLIC_SKIP)) and balanced(q)
+PUBLIC_REL=re.compile('应当|必须|不得|可以|禁止(?!性|区|范围|目录|标志|标识|性规定)|有权(?!人|利|属|机关|机构|部门|单位|组织|企业|证|的|方|代表|转让|登记)')
+PUBLIC_MANNER=re.compile('^(?:依法及时|依法主动|依法公开|及时主动|无正当理由|未经许可|未经批准|未经同意|擅自|及时|依法|如实|主动|立即|定期|按期|按时|免费|无偿|书面|直接|自行|共同|分别|自愿|优先|事先|公开|严格|逐级|同步|统一|独立|全面|合理|适时|依规)')
+def public_parse(q):
+    if not public_safe(q) or re.search('的其他|所称|是指|本条规定的|下列|之一的|：|另有|除外|但是|，但|前款|以上所称|应否|是否|不予|无须|无需|除.+外|免于|免予|可以不|不得不|无权|不应当|并非|不必|不可以|违法行为的|未按照|未依法|未履行|依法应当|原应当|本应当|不履行|应当履行的|原则上|一般应当|不再|有权要求其|未取得.*可.*的|并不|否则|追究刑事|规定应当|违反.*规定的，|应当.*，方可|处罚|罚款|处分|以外的|以外，|不是|立法目的|对.*规定的行为|作出.*决定的，|除非|有下列|禁止性|“|”',q):return
+    ops=list(PUBLIC_REL.finditer(q))
+    if len(ops)!=1:return
+    m=ops[0];op=m[0];head=q[:m.start()];act=q[m.end():-1]
+    if len(head)>140 or len(act)<3 or not balanced(head) or not balanced(act):return
+    if re.search('^(?:为了|为使|如果|凡是|违反|对未|对于未|其他|加强对|责令|没有|依法对|禁止|各类违反)|(?:以|不|或|未|对|无|有|为|属于|依据|按照|除|或是|之外|没有|取消|其他|是否|认为|不能|规定|关于|宣布|提出|列明|确定|一些|县级以上|包括|经|针对|适用|对于|依法确定|符合|指|明知|应|审查|或者|法律法规规定|向|与|造成|以及|相应|依照|有关|和|予以|而|要求|准许|、|及|的其他|也不|不属于|应当由)$|因.*未|未按|根据.*规定的|致使|本指引|设立.*的条件|按照.*要求的|明确.*义务|管理范围|如未|概念|不准|不属|不包括|是由|经常需|未对|依法没有',head):return
+    if re.search('^(?:的|和|与|、|或者|其|以外|已|有关规定的|在内|由.*的，.*的|情形|行为|事项|要求的|提交的|凭.*证的|标志|性|类别|提供的|报送的|予以的|符合的|采取的|予以保护的|具备的|遵守的|禁止|遵循的|享有的|履行的|承担的|作出的|执行的)|(?:的|的行为|情形|行为的|除外|未履行|不履行|情形的|规定的行为|情形之一|方可.*|才能.*)$|[，,](?:但|除|否则|可以|然而|无须|需要.*的，|有权|方可|如有|按照.*规定处理|向.*申请的，)|的情况下|的情形|的除外|未按.*的，|属于.*的，|应予|可不|视为|是指|不享有|属实的，|，由.*责令|违反.*的，|有权利|明知|其余的|不受.*限制|经.*批准的，|条件之一|法定情形',act):return
+    if op=='禁止' and (head and not head.endswith(('，','内','市','县','区','范围','场所','区域','地方','乡','镇','地','期间','本省','境内','流域','段','水域','本州'))):return
+    if op!='禁止' and (len(head)<2 or head in ('也','并','还','均','省','县','市','都','或')):return
+    context,_,party=head.rpartition('，')
+    if not balanced(context) or not balanced(party):return
+    if party.endswith('方') or re.search('方可|方能|应当.*的标准|有权得到的|应当.*等行为|依法可以|在.*的过程中，.*的，.*应当|或者可以|有权对.*的决定|其他应当|不能.*应当|设立禁止|经批准可以.*的|可以作为.*的依据的|可以.*为由|不得已|可以.*应',q):return
+    if re.fullmatch(r'（[一二三四五六七八九十]+）',party) or len(party)<3 or op=='禁止' or party.endswith(('的','时','后','前','内','期间','情况下','其中','情形','范围','情形下')) or party.startswith(('按照','在','经','从','依照','根据','对','为了','依据','关于','因','由')):
+        context=head.rstrip('，') or '条文适用范围'
+        party='依原条核实的行为主体或事项'
+    else:
+        context=context or '依原条确定的共同前提与适用范围'
+    manner=PUBLIC_MANNER.match(act)
+    modal=manner[0] if manner and len(act)-manner.end()>=3 and not act[manner.end():].startswith(('的','与','和','、','或','，','性','化','地','及','向','权')) else ''
+    mode=OPS[op]
+    return PUBLIC_LABEL[mode],mode,context,party,op,modal,act[len(modal):]
+def public_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if x.count(q)!=1 or not PUBLIC_REL.search(q):continue
+        z=public_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
 INTRO='''import LocalLaw.ScopedActs
 
 /- 按整句核对适用语境、主体、例外、行为和明示方式。共同前提和省略的主体必须结合上下文另核。
@@ -603,7 +699,10 @@ open LocalLaw.ScopedActs
 '''
 def render_clause(tag,kind,quote):
     suffix=''
-    if kind in REQUIREMENT_KINDS:
+    if kind in RELATION_KINDS:return relation_render(tag,kind,quote)
+    if kind in PUBLIC_KINDS:
+        typ,mode,context,party,op,qual,act=public_parse(quote)
+    elif kind in REQUIREMENT_KINDS:
         typ,mode,context,party,op,qual,act,suffix=requirement_parse(quote)
     elif kind in CLAIM_KINDS:
         typ,mode,context,party,op,qual,act,suffix=claim_parse(quote)
@@ -625,7 +724,11 @@ def render_clause(tag,kind,quote):
         typ,mode,context,party,op,qual,act=topic_parse(quote)
     else:
         typ,mode,context,party,op,qual,act=admin_parse(quote) if kind in ADMIN_KINDS else parse(quote)
-    assert typ==kind and (context+'，' if context else '')+party+op+qual+act+suffix+quote[-1]==quote and quote[-1] in '。；;，'
+    assert typ==kind and quote[-1] in '。；;，'
+    if kind in PUBLIC_KINDS:
+        assert quote.endswith(op+qual+act+quote[-1]) and (party in quote or party=='依原条核实的行为主体或事项')
+    else:
+        assert (context+'，' if context else '')+party+op+qual+act+suffix+quote[-1]==quote
     if kind in LEAD_KINDS|UNIT_KINDS|CLAUSE_KINDS|INITIAL_KINDS|ENTITLEMENT_KINDS|DISTINCT_KINDS|CLAIM_KINDS|REQUIREMENT_KINDS and not (party and (ADMIN_PARTY.search(party) or TOPIC.search(party))):
         context=(context+'，' if context else '')+party
         party='本分句依上下文确定的适用主体'

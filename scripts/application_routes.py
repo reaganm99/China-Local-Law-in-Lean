@@ -117,6 +117,38 @@ def scope_select(text):
         z=scope_parse(q)
         if z:return [z[0],q,list(map(len,z[2:]))]
 
+DIRECT_FIELD={'direct':'本地文件明列的适用事项或地域','exclude':'本地文件明列的不适用事项','byReference':'本地文件明列的参照事项','optional':'本地文件明列的可选参照事项'}
+DIRECT_KINDS=set(DIRECT_FIELD.values())
+KINDS.update(DIRECT_KINDS)
+FIELD_DOC=r'本(?:条例|实施办法|实施细则|细则|规定|规则|办法|自治条例|规程|决定|议事规则)(?:关于[^：。；]{1,92}的规定|第[一二三四五六七八九十百零千〇0-9条款项、和及第至]{1,90}条(?:第[一二三四五六七八九十百零千〇0-9]+款)?(?:的规定)?)?'
+def direct_parse(q):
+    from consequence_checks import SKIP,EXTRA,FILTER
+    from scoped_acts import balanced
+    if any(r.search(q) for r in (SKIP,EXTRA,FILTER)) or re.search(r'["\\/#*|\x00-\x1f<>\ue000-\uf8ff{}\[\]]|国防|军|雷管|侦查|防空|枪|实验|反恐|安防|制备|处置技术|毒物|毒品|爆|技术防范|微生物|犯罪侦查|遗传|计划免疫|生物技术|生物安全|武装|爆破|检测技术|化学品|危险物品|检疫|防疫|药物|病原|恐怖|技术规程|侵入|射击|，但|但是|除外|另有|从其|按其|外，|不再|原则上|一般|另行|是否|另作|以及其他有关|法律法规规定|可不|部分适用|法律、法规有|其他规定|特殊规定|所称|可以不|不予|下列|：|未作规定|未规定|没有规定|以外另有|其他法律|另有规定|不得|应当|有权|仅限于|规定的除外|与.*不一致|另有安排|不包括|不含|可以.*不适用|未明确|优先适用|实施前|发生冲突',q):return
+    if q.count('适用')!=1:return
+    forward=re.fullmatch('('+FIELD_DOC+')(，?)(不适用于|适用于|适用)(.{3,226})[。；;]',q)
+    if forward:
+        doc,sep,rel,matter=forward.groups()
+        code='exclude' if rel.startswith('不') else 'direct'
+        if re.search('(?:规定|办法|条例|规则|标准|要求|情形|条件|除外|规定执行|法律|活动的|条款|情形的|适用的|依法办理|的)$|^于|《|除.*之外，|参照|实施本|执行本|实施日期',matter):return
+    else:
+        reverse=re.fullmatch('(.{2,198}?)(，?)(可以参照适用|可参照适用|参照适用|不适用|适用)('+FIELD_DOC+')[。；;]',q)
+        if not reverse:return
+        matter,sep,rel,doc=reverse.groups()
+        if re.search('(?:，|在|可|不能|未|该|将|应|须|选|均不|尚|除|免于|依法|不|并非|不宜|或者|参照|必须|禁止|可以|暂不|暂|比照|一般不|暂时|其他|已|统一|不再|以外|直接|原则上|选择|属于|一并|也|需|可以不|包括|另行|仍然|同样|均|亦)$|^在.*规定的|^但|^凡.*规定|^参照|若|如果|^依照|^按照|前款|未|不适|根据|另行|实行|以.*为准|^规定|^适宜|同意|可以|决定是否|^(?:关于|是指)|除.*外',matter):return
+        code={'不适用':'exclude','适用':'direct','参照适用':'byReference','可以参照适用':'optional','可参照适用':'optional'}[rel]
+    if not balanced(doc) or not balanced(matter) or '适用于本' in matter or len(matter)<3:return
+    m=re.match('((?:在)?(?:本省|本州|本市|本自治区|本区|本县|自治州|自治区|自治县|本自治州|本自治县)(?:行政区域|范围|辖区)内)(.{4,})$',matter)
+    area=''
+    if m and not re.match('[，、及和与的]|或者|以及|除|，',m[2]):area,matter=m.groups()
+    return DIRECT_FIELD[code],code,area,matter,sep,'',rel,doc,'',''
+def direct_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if '适用' not in q or x.count(q)!=1:continue
+        z=direct_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+
 INTRO='''import LocalLaw.ApplicationRoutes
 
 /- 仅核对该分句指定的适用方式。先核实主体、事项、完整地域、版本、其他前提及例外。
@@ -130,7 +162,7 @@ open LocalLaw.ApplicationRoutes
 '''
 
 def render_clause(tag,kind,quote):
-    label,code,area,matter,_,_,_,doc,extent,act=scope_parse(quote) if kind in SCOPE_KINDS else route_parse(quote) if kind in ROUTE_KINDS else parse(quote)
+    label,code,area,matter,_,_,_,doc,extent,act=direct_parse(quote) if kind in DIRECT_KINDS else scope_parse(quote) if kind in SCOPE_KINDS else route_parse(quote) if kind in ROUTE_KINDS else parse(quote)
     assert kind==label
     region='some "'+area+'"' if area else 'none'
     relevant=extent in ('的有关规定','有关规定','的相关规定','相关规定')

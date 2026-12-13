@@ -94,6 +94,33 @@ def policy_goal_select(text):
     r=policy_goal(q)
     if r:return [r[0],q,[1,len(r[1][0]),len(r[2]),len(r[3])]]
 
+PURPOSE_SET='立法目的中相邻的多项目标'
+PURPOSE_KINDS={PURPOSE_SET}
+KINDS.update(PURPOSE_KINDS)
+AIM_START=re.compile(r'^(?:保护|加强|推动|保障|发展|维护|规范|促进|提高|增进|落实|贯彻|增强|推进|引导|改善|适应|预防|防止|减少|制止|完善|传承|弘扬|坚持|支持|确保|保证|巩固|鼓励|加快|建立|健全|实现|治理|构建|加大|发挥|深化|激发|优化|节约|防治|有效|服务|提升|防范|惩治|遏制|加速|倡导|建设|培育|培植|繁荣|合理|进一步|强化|推进|推行|全面|深入|统一|增进|控制|管理|扩大|科学|保持|协调|推进|严格|动员|加快|扶持|保卫|体现|营造|巩固|利用|防御|开发|推行|适应|推动|消除|发挥|妥善|做好|倡导|创建|筑牢|发展|实行|实施|坚持|监管|引领|提高|便利)')
+def purpose_span(q):
+    from scoped_acts import balanced
+    from consequence_checks import SKIP,EXTRA,FILTER
+    if re.search(r'["/\\#*<>{}\[\]|]|技术操作|侦查|武器|化学品|实验|基因|微生物|培养|制备|感染|繁殖|攻防|病原|处置方法|毒素|战斗|军队|安检|警报|暴力袭击|反恐|涉及国家秘密|爆炸|传染|采血|标本|致病|毒品|放射|射击',q) or any(r.search(q) for r in (SKIP,EXTRA,FILTER)):return
+    goals=re.split('[，,]',re.sub(r'^为了?', '',q))
+    if not 2<=len(goals)<=12:return
+    for item in goals:
+        if not 4<=len(item)<=115 or not AIM_START.match(item) or not balanced(item):return
+        if re.search('制定本|法》|根据|依照|按照|《|结合|联系本|依据|规定的|应当|可以|不得|下列|依据|作为|[:：]|[与和及、或的为]$',item):return
+    return PURPOSE_SET,goals,'',''
+def purpose_span_select(text):
+    if not text.startswith('第一条　'):return
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    if not re.match('^为了?',body) or '制定' not in body:return
+    head=re.split('[，,](?=根据|依照|依据|按照|遵照|参照|结合|联系|特制定|制定|依宪|遵循|经|依《|贯彻实施《)|[。；;]',body)[0]
+    spans=list(re.finditer('[^，,]+',head))
+    for n in range(min(len(spans),12),1,-1):
+        for start in range(len(spans)-n+1):
+            q=head[spans[start].start():spans[start+n-1].end()]
+            if len(q)>275 or body.count(q)!=1:continue
+            r=purpose_span(q)
+            if r:return [r[0],q,[len(r[1]),*map(len,r[1])]]
+
 INTRO='''import LocalLaw.EnactmentPurpose
 
 /- 仅核对本法规第一条列明的立法目的及相关依据和地方背景。按原文分段保留共同限定和列举内容。
@@ -107,7 +134,7 @@ open LocalLaw.EnactmentPurpose
 '''
 
 def render_clause(tag,kind,quote):
-    typ,goals,basis,local=policy_goal(quote) if kind in GOAL_KINDS else compound(quote) if kind==COMPOUND else parse(quote)
+    typ,goals,basis,local=purpose_span(quote) if kind in PURPOSE_KINDS else policy_goal(quote) if kind in GOAL_KINDS else compound(quote) if kind==COMPOUND else parse(quote)
     assert typ==kind
     fields=', '.join('"'+s+'"' for s in goals)
     opt=lambda s:'some "'+s+'"' if s else 'none'

@@ -1,0 +1,17 @@
+{
+  "title": "德州市文物保护条例",
+  "authority": "德州市人民代表大会常务委员会",
+  "version": "索引公布日 2018-12-03，施行日 2019-01-01",
+  "source": "https://flk.npc.gov.cn/detail?id=2c90e5b9681cdbbd01686003a03612ff",
+  "total": 41,
+  "articles": [
+    {
+      "number": 41,
+      "part": "施行日",
+      "rule": "用公历年月日的顺序表示档案原文所载的施行日期。仅按档案正文的起点核对，不推断现行效力或修订起点。",
+      "claim": "2019年1月1日满足施行日期界限，2018年12月31日不满足。",
+      "theorem": "LocalLaw.«山东省».«德州市».«德州市文物保护条例».culturalRelicsStartBoundary",
+      "text": "第四十一条　本条例自2019年1月1日起施行"
+    }
+  ]
+}

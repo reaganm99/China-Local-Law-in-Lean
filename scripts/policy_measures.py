@@ -229,6 +229,31 @@ def guide_select(text):
         z=guide_parse(q)
         if z:return [z[0],q,list(map(len,z[1:]))]
 
+MEASURE_REC='地方措施的行为与目标分别核实'
+MEASURE_BOTH='同一对象的两项工作措施分别核实'
+MEASURE_KINDS={MEASURE_REC,MEASURE_BOTH}
+KINDS.update(MEASURE_KINDS)
+MEASURE_STEP=r'鼓励|支持|引导|倡导|提倡|促进|推动|推进|建立健全|加强|完善|推广|扶持|保障|建立|健全|开展|加大|落实|实行|统筹|实施|发展|培育|优化|组织开展|加快|坚持|维护|规范|保护|积极推进|依法保护|依法保障|普及|宣传|强化'
+MEASURE_HEAD=r'(?:（[一二三四五六七八九十百]+）)?(?:本省|本市|本州|本区|本县|全省|全市|自治区|本自治区|自治县|本自治县|自治州|本自治州|特区|本特区|自贸试验区|试验区|全社会|[^，：；]{1,69}(?:政府|部门|单位|学校|组织|协会|机关|委员会|联合会|工会|机构|街道办事处|团体|企业|公司|合作社|行业协会|管委会|大会|办事处))?(?:应当|应|要|积极|大力|依法)?'
+MEASURE_PAIR=re.compile('^('+MEASURE_HEAD+')('+MEASURE_STEP+')(?:([和及、与])('+MEASURE_STEP+'))?(.{4,216})[。；;]')
+def measure_parse(q):
+    from scoped_acts import public_safe,balanced
+    if not public_safe(q) or re.search('：|《|；.*；|^为了|^为[^，]*，|责任的|但|除外|应当.*应当|不予|不得|不再|不宜|不应|可以|禁止|必须|应予|需要|有权|无权|其他.*情形|原则上|工作由|涉嫌|条件下|法律规定的|^[^，]*应当[^，]*的，|所称|是指|下列|有下|依照前款|本条第|未按|擅自|处罚|罚款|承担责任|对.*行为的|受到.*的|用于.*的|本条例规定的其他|除.*外|指导意见|监督检查.*情况|造成|不履行|未履行|所需经费|应急救援|接种|生殖|射线|化工|病|处置方案|药|放射|试验技术|临床|农作物|种养|养殖|农业技术|生态防控|野生动物种群|屠宰|技术防范|动植物|血|生产技术|检测方法|机密|染疫|口岸技术|分级保护|反恐|防护体系|治理技术|国家秘密|技术规范|防控|公共卫生事件|杀虫|除害|救援技术|应急预案|检测技术|演习',q):return
+    m=MEASURE_PAIR.fullmatch(q)
+    if not m:return
+    head,v,sep,w,obj=m.groups('')
+    if not balanced(head) or not balanced(obj) or re.search('^(?:应|是|关于|对|督促|为|支持|建立|禁止|指定|责令|由|协助|鼓励|委托|经|会同|加强|推广|参加|组织开展|指导|主动|涉及|在|报|与|向|依照|按照|帮助|配合|推荐|任何|需要|组织|受|实施|享受|保障|通过|完善|接受|设立|从事|给予|提供|负责|认定|研究|各项)|是|包括|向|通知|对|配合|申请|受理|支持|推动|指导|负责|加强|授权|依据|属于|提请|开展|参加|不得|未按|规定|要求|批准|奖励|使用|引导|所需|与其|下达|本级.*的.*机构|县级以下.*的|协助|积极.*单位|履行|纳入|设立',head):return
+    if re.search('^(?:的|将.*列为|和|与|性|、|及|区|范围|资金|措施|工作由|制度由|委员会|办法|单位|人员|监督部门|扶持政策|条例|技术人员|工作人员|部门|经费|机构|工作的|用地|基金|服务的|，|或者|项目的|主体|责任人|性政策|对象|工作实行|工作应|企业的|责任制的|活动应)|(?:的|相关规定|情形|除外|之一|实施方案的|和|、|或|等情况|等事项|情况|等工作内容)$|的费用|的情况|享有|的单位|的企业|的事项|的人员|，由|是由|，凡|责任制，.*负责|依法受到|，将.*纳入|应当|的职责|依法.*权利的|按规定.*补助|办理.*手续的|报.*批准|不属于|下列情形|一般为|适用于|审批的|分别由|作为.*依据|的行为|属于|依法取得.*的|应由|即为|按.*原则|以上人民政府|部门负责|的组织|是指|^.*是.*的|[）)]的.+规定|当地人民政府应|负责实施|必须符合|应予以|，设立.*的|限于|活动的|规定的其他|相关责任',obj):return
+    if re.search('（[一二三四五六七八九十百]+）|其他措施|紧急关闭|洗消|发展改革|^2[.]|主管部门作为|防护.*功能|围绕年度|部门会同|政府发展和改革|政府发展计划|^依法保护|部门进行.*的|^鼓励和扶持农民专业合作社，按照|规划和建设部门|边防|育苗|应急救护|防卫|防护网|标本|触发|监测设备|治安防范|宣传.*防范和打击|警报|照射|侦|检测技术|制备|排放检验|生物|警戒|急救|执法|农作物|防身|安全技术|技术保护|安全防护|原料|特种设备|火灾|救援|预警系统|安全防范|受伤|监控|社会治安防控',q):return
+    if not head and v not in ('鼓励','支持','提倡','引导','倡导','推动','推广','扶持'):return
+    return MEASURE_BOTH if w else MEASURE_REC,head,v,sep,w,obj
+def measure_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if x.count(q)!=1 or not re.search(MEASURE_STEP,q):continue
+        z=measure_parse(q)
+        if z:return [z[0],q,list(map(len,z[1:]))]
+
 INTRO='''import LocalLaw.PolicyMeasures
 
 /- 只核对明列的工作措施。主体省略时，结合完整条文核实主体、权限、条件和例外。
@@ -248,8 +273,8 @@ def render_clause(tag,kind,quote):
         assert head+verb+act+tail+quote[-1]==quote
         head=head or '按原文核实本地适用主体、条件及例外'
     else:
-        typ,head,verb,link,second,act=direct_parse(quote) if kind in DIRECT_KINDS else implementation_parse(quote) if kind in IMPLEMENT_KINDS else local_parse(quote) if kind in LOCAL_KINDS else parse(quote)
-    if kind in LOCAL_KINDS|IMPLEMENT_KINDS|DIRECT_KINDS:
+        typ,head,verb,link,second,act=measure_parse(quote) if kind in MEASURE_KINDS else direct_parse(quote) if kind in DIRECT_KINDS else implementation_parse(quote) if kind in IMPLEMENT_KINDS else local_parse(quote) if kind in LOCAL_KINDS else parse(quote)
+    if kind in LOCAL_KINDS|IMPLEMENT_KINDS|DIRECT_KINDS|MEASURE_KINDS:
         assert head+verb+link+second+act+quote[-1]==quote
         head=head or "本分句适用的主体和语境，由原条文核定"
     assert typ==kind

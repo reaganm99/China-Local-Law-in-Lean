@@ -1,0 +1,17 @@
+{
+  "title": "南宁市地方性法规制定条例",
+  "authority": "南宁市人民代表大会",
+  "version": "索引公布日 2026-04-03，施行日 2026-04-03",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819dba0be4019dbea683821485",
+  "total": 70,
+  "articles": [
+    {
+      "number": 5,
+      "part": "立法经费的预算层级",
+      "rule": "检查预算编列事项是否为立法经费，并且预算层级是否为市本级。",
+      "claim": "即使编列于市本级预算，其他事项也不能充作本条所要求编列的立法经费。",
+      "theorem": "LocalLaw.«广西壮族自治区».«南宁市».«南宁市地方性法规制定条例».municipalBudgetEntryMustCoverLegislativeExpenses",
+      "text": "第五条　立法经费列入市本级预算。"
+    }
+  ]
+}

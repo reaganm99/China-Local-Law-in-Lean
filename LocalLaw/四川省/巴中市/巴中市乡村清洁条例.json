@@ -1,0 +1,17 @@
+{
+  "title": "巴中市乡村清洁条例",
+  "authority": "巴中市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-06，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04781b00a3735",
+  "total": 41,
+  "articles": [
+    {
+      "number": 40,
+      "part": "乡村生活污水事项的法规适用",
+      "rule": "排放、处理和设施建设这三类明确列举的乡村生活污水事项，适用《巴中市城乡污水处理条例》的有关规定。",
+      "claim": "对乡村生活污水排放、处理和设施建设，所适用的转引法规均为《巴中市城乡污水处理条例》。",
+      "theorem": "LocalLaw.«四川省».«巴中市».«巴中市乡村清洁条例».listedRuralDomesticSewageMattersReferToTreatmentRegulation",
+      "text": "第四十条　乡村生活污水的排放、处理和设施建设等适用《巴中市城乡污水处理条例》的有关规定。"
+    }
+  ]
+}

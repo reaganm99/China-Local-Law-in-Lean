@@ -1,0 +1,17 @@
+{
+  "title": "潍坊市海岸带保护条例",
+  "authority": "潍坊市人民代表大会常务委员会",
+  "version": "索引公布日 2026-07-27，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a023deea9b7cee",
+  "total": 39,
+  "articles": [
+    {
+      "number": 18,
+      "part": "海岸带内优化利用区域划分",
+      "rule": "海岸带内并且不属于严格保护或限制开发区域的，划为优化利用区域",
+      "claim": "海岸带内未落入两类排除区域的地块属于优化利用区域",
+      "theorem": "LocalLaw.«山东省».«潍坊市».«潍坊市海岸带保护条例».unprotectedCoastalAreaQualifies",
+      "text": "第十八条　在海岸带范围内，除严格保护区域和限制开发区域外，划为优化利用区域。"
+    }
+  ]
+}

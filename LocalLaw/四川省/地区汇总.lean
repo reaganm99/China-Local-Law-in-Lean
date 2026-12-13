@@ -297,6 +297,7 @@ import LocalLaw.«四川省».«凉山彝族自治州».«条文补录21101»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录21601»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2201»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2301»
+import LocalLaw.«四川省».«凉山彝族自治州».«条文补录23501»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2401»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2501»
 import LocalLaw.«四川省».«凉山彝族自治州».«条文补录2801»
@@ -331,6 +332,7 @@ import LocalLaw.«四川省».«南充市».«南充市人民代表大会及其�
 import LocalLaw.«四川省».«南充市».«南充市传统地方戏剧保护条例»
 import LocalLaw.«四川省».«南充市».«南充市城市园林绿化条例»
 import LocalLaw.«四川省».«南充市».«南充市城市道路车辆通行管理条例»
+import LocalLaw.«四川省».«南充市».«南充市城镇环境卫生管理条例»
 import LocalLaw.«四川省».«南充市».«南充市文明行为促进条例»
 import LocalLaw.«四川省».«南充市».«南充市朱德纪念地保护条例»
 import LocalLaw.«四川省».«南充市».«南充市生活垃圾管理条例»
@@ -453,10 +455,12 @@ import LocalLaw.«四川省».«宜宾市».«宜宾市农村生活环境保护�
 import LocalLaw.«四川省».«宜宾市».«宜宾市南广河流域生态环境保护条例»
 import LocalLaw.«四川省».«宜宾市».«宜宾市城市地下管线管理条例»
 import LocalLaw.«四川省».«宜宾市».«宜宾市城镇绿化条例»
+import LocalLaw.«四川省».«宜宾市».«宜宾市文明行为促进条例»
 import LocalLaw.«四川省».«宜宾市».«宜宾市机动车停车条例»
 import LocalLaw.«四川省».«宜宾市».«宜宾市李庄古镇保护条例»
 import LocalLaw.«四川省».«宜宾市».«宜宾市白酒历史文化保护条例»
 import LocalLaw.«四川省».«宜宾市».«宜宾市翠屏山保护条例»
+import LocalLaw.«四川省».«宜宾市».«宜宾市蜀南竹海风景名胜区保护条例»
 import LocalLaw.«四川省».«宜宾市».«数值规则»
 import LocalLaw.«四川省».«宜宾市».«施行日期»
 import LocalLaw.«四川省».«宜宾市».«条文补录001»
@@ -508,6 +512,7 @@ import LocalLaw.«四川省».«宜宾市».«条文补录2001»
 import LocalLaw.«四川省».«宜宾市».«条文补录2101»
 import LocalLaw.«四川省».«宜宾市».«条文补录2201»
 import LocalLaw.«四川省».«宜宾市».«条文补录2301»
+import LocalLaw.«四川省».«宜宾市».«条文补录23501»
 import LocalLaw.«四川省».«宜宾市».«条文补录2401»
 import LocalLaw.«四川省».«宜宾市».«条文补录2501»
 import LocalLaw.«四川省».«宜宾市».«条文补录2601»
@@ -567,6 +572,7 @@ import LocalLaw.«四川省».«宜宾市».«条文补录9601»
 import LocalLaw.«四川省».«宜宾市».«条文补录9701»
 import LocalLaw.«四川省».«宜宾市».«条文补录9901»
 import LocalLaw.«四川省».«宜宾市».«行为规范001»
+import LocalLaw.«四川省».«巴中市».«巴中市乡村清洁条例»
 import LocalLaw.«四川省».«巴中市».«巴中市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«四川省».«巴中市».«巴中市城乡污水处理条例»
 import LocalLaw.«四川省».«巴中市».«巴中市城市道路交通秩序管理条例»
@@ -674,6 +680,7 @@ import LocalLaw.«四川省».«巴中市».«条文补录9601»
 import LocalLaw.«四川省».«巴中市».«条文补录9701»
 import LocalLaw.«四川省».«巴中市».«条文补录9801»
 import LocalLaw.«四川省».«巴中市».«行为规范001»
+import LocalLaw.«四川省».«广元市».«广元市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«四川省».«广元市».«广元市优化营商环境条例»
 import LocalLaw.«四川省».«广元市».«广元市剑门蜀道保护条例»
 import LocalLaw.«四川省».«广元市».«广元市城市园林绿化条例»
@@ -790,6 +797,8 @@ import LocalLaw.«四川省».«广安市».«广安市城市公共汽车客运�
 import LocalLaw.«四川省».«广安市».«广安市城市绿化条例»
 import LocalLaw.«四川省».«广安市».«广安市市容环境卫生条例»
 import LocalLaw.«四川省».«广安市».«广安市文明行为促进条例»
+import LocalLaw.«四川省».«广安市».«广安市红色资源保护传承条例»
+import LocalLaw.«四川省».«广安市».«广安市西溪河岸线保护条例»
 import LocalLaw.«四川省».«广安市».«广安市集中式饮用水安全管理条例»
 import LocalLaw.«四川省».«广安市».«数值规则»
 import LocalLaw.«四川省».«广安市».«施行日期»
@@ -1003,8 +1012,12 @@ import LocalLaw.«四川省».«成都市».«成都市《中华人民共和国�
 import LocalLaw.«四川省».«成都市».«成都市人民代表大会常务委员会执法检查条例»
 import LocalLaw.«四川省».«成都市».«成都市供水管理条例»
 import LocalLaw.«四川省».«成都市».«成都市公共场所控制吸烟条例»
+import LocalLaw.«四川省».«成都市».«成都市养犬管理条例»
+import LocalLaw.«四川省».«成都市».«成都市城乡规划条例»
 import LocalLaw.«四川省».«成都市».«成都市妇女权益保障条例»
 import LocalLaw.«四川省».«成都市».«成都市实施《中华人民共和国集会游行示威法》办法»
+import LocalLaw.«四川省».«成都市».«成都市摩托车管理规定»
+import LocalLaw.«四川省».«成都市».«成都市未成年人安全保护条例»
 import LocalLaw.«四川省».«成都市».«成都市烟花爆竹燃放管理规定»
 import LocalLaw.«四川省».«成都市».«成都市爱国卫生管理规定»
 import LocalLaw.«四川省».«成都市».«数值规则»
@@ -1133,6 +1146,8 @@ import LocalLaw.«四川省».«成都市».«条文补录21601»
 import LocalLaw.«四川省».«成都市».«条文补录21901»
 import LocalLaw.«四川省».«成都市».«条文补录2201»
 import LocalLaw.«四川省».«成都市».«条文补录2301»
+import LocalLaw.«四川省».«成都市».«条文补录23501»
+import LocalLaw.«四川省».«成都市».«条文补录24001»
 import LocalLaw.«四川省».«成都市».«条文补录2401»
 import LocalLaw.«四川省».«成都市».«条文补录2501»
 import LocalLaw.«四川省».«成都市».«条文补录2601»
@@ -1268,6 +1283,7 @@ import LocalLaw.«四川省».«攀枝花市».«条文补录19701»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2101»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2201»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2301»
+import LocalLaw.«四川省».«攀枝花市».«条文补录23501»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2401»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2501»
 import LocalLaw.«四川省».«攀枝花市».«条文补录2701»
@@ -1494,7 +1510,18 @@ import LocalLaw.«四川省».«本级».«条文补录21701»
 import LocalLaw.«四川省».«本级».«条文补录21901»
 import LocalLaw.«四川省».«本级».«条文补录2201»
 import LocalLaw.«四川省».«本级».«条文补录2301»
+import LocalLaw.«四川省».«本级».«条文补录23101»
+import LocalLaw.«四川省».«本级».«条文补录23201»
+import LocalLaw.«四川省».«本级».«条文补录23301»
+import LocalLaw.«四川省».«本级».«条文补录23401»
+import LocalLaw.«四川省».«本级».«条文补录23501»
+import LocalLaw.«四川省».«本级».«条文补录23601»
+import LocalLaw.«四川省».«本级».«条文补录23701»
+import LocalLaw.«四川省».«本级».«条文补录23801»
+import LocalLaw.«四川省».«本级».«条文补录23901»
+import LocalLaw.«四川省».«本级».«条文补录24001»
 import LocalLaw.«四川省».«本级».«条文补录2401»
+import LocalLaw.«四川省».«本级».«条文补录24101»
 import LocalLaw.«四川省».«本级».«条文补录2501»
 import LocalLaw.«四川省».«本级».«条文补录2601»
 import LocalLaw.«四川省».«本级».«条文补录2701»
@@ -1643,6 +1670,8 @@ import LocalLaw.«四川省».«泸州市».«条文补录2001»
 import LocalLaw.«四川省».«泸州市».«条文补录2101»
 import LocalLaw.«四川省».«泸州市».«条文补录2201»
 import LocalLaw.«四川省».«泸州市».«条文补录2301»
+import LocalLaw.«四川省».«泸州市».«条文补录23501»
+import LocalLaw.«四川省».«泸州市».«条文补录24001»
 import LocalLaw.«四川省».«泸州市».«条文补录2401»
 import LocalLaw.«四川省».«泸州市».«条文补录2501»
 import LocalLaw.«四川省».«泸州市».«条文补录2701»
@@ -1704,14 +1733,18 @@ import LocalLaw.«四川省».«泸州市».«条文补录9601»
 import LocalLaw.«四川省».«泸州市».«条文补录9701»
 import LocalLaw.«四川省».«泸州市».«条文补录9801»
 import LocalLaw.«四川省».«泸州市».«条文补录9901»
+import LocalLaw.«四川省».«泸州市».«泸州市中心城区山体保护条例»
 import LocalLaw.«四川省».«泸州市».«泸州市人民代表大会及其常务委员会立法条例»
 import LocalLaw.«四川省».«泸州市».«泸州市加强基层社会治理网格化服务管理条例»
 import LocalLaw.«四川省».«泸州市».«泸州市历史风貌建筑保护条例»
 import LocalLaw.«四川省».«泸州市».«泸州市城区农贸市场管理条例»
 import LocalLaw.«四川省».«泸州市».«泸州市市容和环境卫生管理条例»
+import LocalLaw.«四川省».«泸州市».«泸州市文化旅游发展促进条例»
+import LocalLaw.«四川省».«泸州市».«泸州市文明行为促进条例»
 import LocalLaw.«四川省».«泸州市».«泸州市物业管理条例»
 import LocalLaw.«四川省».«泸州市».«泸州市生活垃圾分类管理条例»
 import LocalLaw.«四川省».«泸州市».«泸州市白酒历史文化遗产保护和发展条例»
+import LocalLaw.«四川省».«泸州市».«泸州市红色资源保护传承条例»
 import LocalLaw.«四川省».«泸州市».«泸州市违法建设治理条例»
 import LocalLaw.«四川省».«泸州市».«行为规范001»
 import LocalLaw.«四川省».«甘孜藏族自治州».«数值规则»
@@ -1863,6 +1896,7 @@ import LocalLaw.«四川省».«眉山市».«条文补录2001»
 import LocalLaw.«四川省».«眉山市».«条文补录2101»
 import LocalLaw.«四川省».«眉山市».«条文补录2201»
 import LocalLaw.«四川省».«眉山市».«条文补录2301»
+import LocalLaw.«四川省».«眉山市».«条文补录23501»
 import LocalLaw.«四川省».«眉山市».«条文补录2401»
 import LocalLaw.«四川省».«眉山市».«条文补录2501»
 import LocalLaw.«四川省».«眉山市».«条文补录2701»
@@ -1923,7 +1957,9 @@ import LocalLaw.«四川省».«眉山市».«眉山市三苏遗址遗迹保护�
 import LocalLaw.«四川省».«眉山市».«眉山市优化营商环境条例»
 import LocalLaw.«四川省».«眉山市».«眉山市农村人居环境治理条例»
 import LocalLaw.«四川省».«眉山市».«眉山市地方立法条例»
+import LocalLaw.«四川省».«眉山市».«眉山市城乡规划条例»
 import LocalLaw.«四川省».«眉山市».«眉山市大气污染防治条例»
+import LocalLaw.«四川省».«眉山市».«眉山市市容和环境卫生管理条例»
 import LocalLaw.«四川省».«眉山市».«眉山市文明行为促进条例»
 import LocalLaw.«四川省».«眉山市».«眉山市物业管理条例»
 import LocalLaw.«四川省».«眉山市».«眉山市集中式饮用水水源地保护条例»
@@ -1974,6 +2010,7 @@ import LocalLaw.«四川省».«绵阳市».«条文补录2001»
 import LocalLaw.«四川省».«绵阳市».«条文补录2101»
 import LocalLaw.«四川省».«绵阳市».«条文补录2201»
 import LocalLaw.«四川省».«绵阳市».«条文补录2301»
+import LocalLaw.«四川省».«绵阳市».«条文补录23501»
 import LocalLaw.«四川省».«绵阳市».«条文补录2401»
 import LocalLaw.«四川省».«绵阳市».«条文补录2501»
 import LocalLaw.«四川省».«绵阳市».«条文补录2701»
@@ -2083,6 +2120,7 @@ import LocalLaw.«四川省».«自贡市».«条文补录2001»
 import LocalLaw.«四川省».«自贡市».«条文补录2101»
 import LocalLaw.«四川省».«自贡市».«条文补录2201»
 import LocalLaw.«四川省».«自贡市».«条文补录2301»
+import LocalLaw.«四川省».«自贡市».«条文补录23501»
 import LocalLaw.«四川省».«自贡市».«条文补录2401»
 import LocalLaw.«四川省».«自贡市».«条文补录2501»
 import LocalLaw.«四川省».«自贡市».«条文补录2601»
@@ -2146,6 +2184,7 @@ import LocalLaw.«四川省».«自贡市».«自贡市恐龙地质遗迹保护�
 import LocalLaw.«四川省».«自贡市».«自贡市文明行为促进条例»
 import LocalLaw.«四川省».«自贡市».«自贡市机动车公共停车场管理条例»
 import LocalLaw.«四川省».«自贡市».«自贡市物业管理条例»
+import LocalLaw.«四川省».«自贡市».«自贡市集中式饮用水水源地保护条例»
 import LocalLaw.«四川省».«自贡市».«行为规范001»
 import LocalLaw.«四川省».«资阳市».«数值规则»
 import LocalLaw.«四川省».«资阳市».«施行日期»
@@ -2200,6 +2239,7 @@ import LocalLaw.«四川省».«资阳市».«条文补录2101»
 import LocalLaw.«四川省».«资阳市».«条文补录21601»
 import LocalLaw.«四川省».«资阳市».«条文补录2201»
 import LocalLaw.«四川省».«资阳市».«条文补录2301»
+import LocalLaw.«四川省».«资阳市».«条文补录23501»
 import LocalLaw.«四川省».«资阳市».«条文补录2401»
 import LocalLaw.«四川省».«资阳市».«条文补录2501»
 import LocalLaw.«四川省».«资阳市».«条文补录2601»
@@ -2254,10 +2294,12 @@ import LocalLaw.«四川省».«资阳市».«行为规范001»
 import LocalLaw.«四川省».«资阳市».«资阳市中心城区山体保护条例»
 import LocalLaw.«四川省».«资阳市».«资阳市中心城区市容和环境卫生管理条例»
 import LocalLaw.«四川省».«资阳市».«资阳市人民代表大会及其常务委员会立法条例»
+import LocalLaw.«四川省».«资阳市».«资阳市优化营商环境条例»
 import LocalLaw.«四川省».«资阳市».«资阳市农贸市场管理条例»
 import LocalLaw.«四川省».«资阳市».«资阳市城区机动车停车条例»
 import LocalLaw.«四川省».«资阳市».«资阳市大气污染防治条例»
 import LocalLaw.«四川省».«资阳市».«资阳市安岳石刻保护条例»
+import LocalLaw.«四川省».«资阳市».«资阳市文明行为促进条例»
 import LocalLaw.«四川省».«资阳市».«资阳市村级河湖长制条例»
 import LocalLaw.«四川省».«资阳市».«资阳市物业管理条例»
 import LocalLaw.«四川省».«达州市».«数值规则»
@@ -2310,6 +2352,7 @@ import LocalLaw.«四川省».«达州市».«条文补录2001»
 import LocalLaw.«四川省».«达州市».«条文补录2101»
 import LocalLaw.«四川省».«达州市».«条文补录2201»
 import LocalLaw.«四川省».«达州市».«条文补录2301»
+import LocalLaw.«四川省».«达州市».«条文补录23501»
 import LocalLaw.«四川省».«达州市».«条文补录2401»
 import LocalLaw.«四川省».«达州市».«条文补录2501»
 import LocalLaw.«四川省».«达州市».«条文补录2601»
@@ -2373,6 +2416,7 @@ import LocalLaw.«四川省».«达州市».«达州市物业管理条例»
 import LocalLaw.«四川省».«达州市».«达州市红色文化遗存保护利用条例»
 import LocalLaw.«四川省».«达州市».«达州市莲花湖湿地保护条例»
 import LocalLaw.«四川省».«达州市».«达州市野生药用植物保护与利用条例»
+import LocalLaw.«四川省».«达州市».«达州市集中式饮用水水源保护管理条例»
 import LocalLaw.«四川省».«遂宁市».«数值规则»
 import LocalLaw.«四川省».«遂宁市».«施行日期»
 import LocalLaw.«四川省».«遂宁市».«条文补录001»
@@ -2485,6 +2529,7 @@ import LocalLaw.«四川省».«遂宁市».«遂宁市城市管理条例»
 import LocalLaw.«四川省».«遂宁市».«遂宁市文明行为促进条例»
 import LocalLaw.«四川省».«遂宁市».«遂宁市海绵城市建设管理条例»
 import LocalLaw.«四川省».«遂宁市».«遂宁市观音湖保护条例»
+import LocalLaw.«四川省».«遂宁市».«遂宁市集中式饮用水水源保护条例»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«数值规则»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«施行日期»
 import LocalLaw.«四川省».«阿坝藏族羌族自治州».«条文补录001»
@@ -2689,3 +2734,4 @@ import LocalLaw.«四川省».«雅安市».«雅安市电动车停放充电消�
 import LocalLaw.«四川省».«雅安市».«雅安市绿色（有机）农产品基地保护若干规定»
 import LocalLaw.«四川省».«雅安市».«雅安市自然灾害应急避险若干规定»
 import LocalLaw.«四川省».«雅安市».«雅安市蒙顶山茶文化保护条例»
+import LocalLaw.«四川省».«雅安市».«雅安市青衣江流域水环境保护条例»

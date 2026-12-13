@@ -168,6 +168,13 @@ import LocalLaw.«重庆市».«本级».«条文补录21701»
 import LocalLaw.«重庆市».«本级».«条文补录21901»
 import LocalLaw.«重庆市».«本级».«条文补录2201»
 import LocalLaw.«重庆市».«本级».«条文补录2301»
+import LocalLaw.«重庆市».«本级».«条文补录23101»
+import LocalLaw.«重庆市».«本级».«条文补录23201»
+import LocalLaw.«重庆市».«本级».«条文补录23301»
+import LocalLaw.«重庆市».«本级».«条文补录23501»
+import LocalLaw.«重庆市».«本级».«条文补录23601»
+import LocalLaw.«重庆市».«本级».«条文补录23701»
+import LocalLaw.«重庆市».«本级».«条文补录24001»
 import LocalLaw.«重庆市».«本级».«条文补录2401»
 import LocalLaw.«重庆市».«本级».«条文补录2501»
 import LocalLaw.«重庆市».«本级».«条文补录2601»
@@ -305,6 +312,10 @@ import LocalLaw.«重庆市».«本级».«重庆市文明行为促进条例»
 import LocalLaw.«重庆市».«本级».«重庆市林地保护管理条例»
 import LocalLaw.«重庆市».«本级».«重庆市标准化条例»
 import LocalLaw.«重庆市».«本级».«重庆市档案条例»
+import LocalLaw.«重庆市».«本级».«重庆市植物检疫条例»
+import LocalLaw.«重庆市».«本级».«重庆市民兵预备役工作条例»
+import LocalLaw.«重庆市».«本级».«重庆市献血条例»
+import LocalLaw.«重庆市».«本级».«重庆市禁毒条例»
 import LocalLaw.«重庆市».«本级».«重庆市科学技术协会条例»
 import LocalLaw.«重庆市».«本级».«重庆市科学技术普及条例»
 import LocalLaw.«重庆市».«本级».«重庆市科技创新促进条例»

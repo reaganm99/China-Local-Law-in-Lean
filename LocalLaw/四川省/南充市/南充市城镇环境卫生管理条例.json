@@ -1,0 +1,25 @@
+{
+  "title": "南充市城镇环境卫生管理条例",
+  "authority": "南充市人民代表大会常务委员会",
+  "version": "索引公布日 2026-08-04，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0473a7d3e7d2b",
+  "total": 52,
+  "articles": [
+    {
+      "number": 34,
+      "part": "列举三类废弃物的分类处置行政要求",
+      "rule": "工业垃圾、医疗垃圾及其他有毒有害废弃物须按国家规定标准分类处置。以布尔值抽象记录是否合规。",
+      "claim": "涵盖的废弃物缺少按国家标准分类处置时，不满足本条行政要求。",
+      "theorem": "LocalLaw.«四川省».«南充市».«南充市城镇环境卫生管理条例».coveredWasteFailsWithoutStandard",
+      "text": "第三十四条　工业垃圾、医疗垃圾及其他有毒、有害废弃物，按照国家规定的标准分类处置。"
+    },
+    {
+      "number": 52,
+      "part": "条文所载起算日期",
+      "rule": "以有效公历日期的年月日整数编码比较，起点为2017年12月1日。",
+      "claim": "原文日期达到起点，2017年11月30日尚未达到。",
+      "theorem": "LocalLaw.«四川省».«南充市».«南充市城镇环境卫生管理条例».statedStartIncludesFirstDayExcludesPredecessor",
+      "text": "第五十二条　本条例自2017年12月1日起。"
+    }
+  ]
+}

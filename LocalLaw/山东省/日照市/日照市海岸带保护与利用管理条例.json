@@ -1,0 +1,17 @@
+{
+  "title": "日照市海岸带保护与利用管理条例",
+  "authority": "日照市人民代表大会常务委员会",
+  "version": "索引公布日 2026-07-27，施行日 2026-08-15",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0240f72da6911",
+  "total": 56,
+  "articles": [
+    {
+      "number": 16,
+      "part": "海岸带内优化利用区域的划分",
+      "rule": "海岸带内且不属于严格保护区域或者限制开发区域的区域，划为优化利用区域。",
+      "claim": "海岸带内，任一排除类别均阻止划为优化利用区域。",
+      "theorem": "LocalLaw.«山东省».«日照市».«日照市海岸带保护与利用管理条例».protected_or_restricted_excludes_optimized_use",
+      "text": "第十六条　在海岸带范围内，除严格保护区域和限制开发区域以外的区域，划为优化利用区域。"
+    }
+  ]
+}

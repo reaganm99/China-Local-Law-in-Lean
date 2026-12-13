@@ -273,6 +273,65 @@ example : check_{tag} true (fun _ => false) false {anchor} = none := rfl
 example : check_{tag} true (fun _ => true) true {anchor} = none := rfl
 example : check_{tag} {str(bool(anchor)).lower()} (fun _ => true) false {bad} = none := rfl'''
 
+PREREQ_KINDS={'明示必要前提与行为顺序','未经许可的禁止事项','但书及除外情形与一般规则'}
+KINDS.update(PREREQ_KINDS)
+PREREQ_INTRO='''import LocalLaw.Conditional
+/- 仅核实一个明示前提或一组除外情形。行为人、时点、前提中的并列与择一、上位依据和其他例外另核。
+“方可”只给必要条件。前提满足不代表当然获准。未经许可的禁令仅在确认缺少该许可时进入；
+除外情形成立时只排除所引限制，不表示相反行为获准。材料不足时不作肯定判断。自动节选，待人工复核。 -/
+namespace LocalLaw.Supplement
+open LocalLaw.Conditional (Fact)
+
+'''
+def prereq_parse(q):
+    from scoped_acts import claim_safe,balanced
+    if not claim_safe(q) or re.search('是否|尚未|有下列|所称|应否|下列|不同意|本条例所指|另有约定除外的|不再|不予|不必|无须|从其规定|不符合|如有|违反.*规定|未按|除非|不在此限|之一的|另行规定的除外|未履行|拒不|依法追究|任何.*或.*另|没收|未能|之一，|处罚|处以|罚款|除.*外.*除.*外',q):return
+    if q.endswith(('除外。','除外；','除外;')):
+        m=re.fullmatch(r'(.{5,210})，但(?:是)?，?([^，]{2,128})除外[。；;]',q)
+        if not m:return
+        ordinary,ex=m.groups()
+        if not re.search('不得|禁止|不受|严禁|不能|免予|不适用|不得|不属于|不溯及|不计算|不再|不超过|应当|必须|应由|不设|不包括|方可|一律|不高于|不低于|不承担|由.*承担|可以|不得超过|不予|不准|限制|免费|不计入',ordinary):return
+        if re.search('^但|但是|除.*外|另有|，由|，未|，但|另行决定|经.*同意.*的.*的，|有下列|，或者|；',ordinary) or re.search('^除|除.*外|以下|但|上述|前款|不属|另有.*另有',ex):return
+        if not balanced(ordinary) or not balanced(ex):return
+        return '但书及除外情形与一般规则','outside',ex,ordinary
+    if '但' in q or '除' in q or '另有' in q or '不经' in q:return
+    if '未经' in q and '不得' in q:
+        m=re.fullmatch(r'([^；;。]{0,88}?)未经([^，；;。]{2,110}(?:许可|批准|同意|审核|审查|授权|核准|登记|认可|评估|签字|核实|审定|确认|备案|验收|认证|书面同意|检验合格))，?([^，；;。]{0,42})不得([^。；;]{2,157})[。；;]',q)
+        if not m:return
+        before,proof,subject,act=m.groups()
+        if q.count('不得')!=1 or re.search('或者经|或者未|以及未|未取得|未履行|经.*后|，.*(可以|严禁|不得|方可|应当|必须|由|但|另|未|需要|涉及|法律)|[，、的和或与前后时]$|，若|，如|行为的|下列|未经|方可|办理.*手续的|尚未|不能|应当|许可的|，经',act) or re.search('未经|应当|可以|不得|同意或未经|不能|，但|违反|未|不需|不经|方可|经.*的，|没有',before+proof+subject):return
+        if not all(balanced(w) for w in (before,proof,subject,act)):return
+        return '未经许可的禁止事项','permission',proof,before+'未经'+proof+('，' if '未经'+proof+'，' in q else '')+subject+'不得'+act
+    if q.count('方可')+q.count('才能')+q.count('始得')+q.count('方能')!=1:return
+    m=re.fullmatch(r'(.{4,205}?)(?:，?)(方可|才能|始得|方能)([^。；;]{2,158})[。；;]',q)
+    if not m:return
+    left,op,act=m.groups()
+    if not all(balanced(w) for w in (left,act)):return
+    if re.search('未经|否则|^(?:下列|需要报|违反|但|为|对于未|若)|未按|未取得|应否|不得|不经|或者由|不应|不符合|视为|以外|不再|无须|无需|没有|拒绝|有权|不予|需要.*的，.*可以|不具备|应当.*不得',left):return
+    if not re.search('经|取得|获得|完成|登记|批准|同意|审查|确认|认定|核实|公示|审议|表决|履行|培训|合格|备案|通过|符合|具备|申请|签订|授予|期满|决定|评估|考核|办理|满足|选举|报请|达到|出具|颁发|报送|出示|许可|验收|缴纳',left):return
+    if re.search('^(?:[与、和或及的]|或者|属于|在.*时，)|[和或与，、的及前后时]$|之一|不得|应当|必须|否则|，由|，若|，如|，并|，经|，依|，不|，在|，对|，可以|，未|，其|，报|，具体|，属|，须|，需要|，可|经批准后|除外|，当事人|，法律|，未按|，.*才能|条件下|之日起',act):return
+    return '明示必要前提与行为顺序','required',left,act
+def prereq_select(text):
+    x=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for q in re.findall(r'[^。；;]+[。；;]',x):
+        if not re.search('除外|方可|才能|始得|方能|未经',q) or x.count(q)!=1:continue
+        z=prereq_parse(q)
+        if z:return [z[0],q,list(map(len,z[2:]))]
+def prereq_render(tag,kind,quote):
+    label,mode,key,topic=prereq_parse(quote)
+    assert label==kind and key in quote and topic in quote
+    value='yes' if mode=='required' else 'no'
+    wrong='no' if value=='yes' else 'yes'
+    return f'''def check_{tag} (inScope : String → Bool) (condition : String → Fact) (sameCase : Bool) : Bool :=
+  sameCase && inScope "{topic}" && (condition "{key}" == .{value})
+theorem rule_{tag} (s : String → Bool) (f : String → Fact) (linked : Bool) :
+    check_{tag} s f linked = true ↔ linked = true ∧ s "{topic}" = true ∧ f "{key}" = .{value} := by
+  simp [check_{tag}, and_assoc]
+example : check_{tag} (fun _ => true) (fun _ => .{value}) true = true := rfl
+example : check_{tag} (fun _ => true) (fun _ => .{wrong}) true = false := rfl
+example : check_{tag} (fun _ => true) (fun _ => .unknown) true = false := rfl
+example : check_{tag} (fun _ => true) (fun _ => .{value}) false = false := rfl'''
+
 INTRO='''import LocalLaw.ConditionalRoutes
 
 /- 仅判断完整条件成立时是否进入相应后件。前件内的否定、并列、择一、期限和交叉引用须整体核实。
@@ -285,6 +344,7 @@ open LocalLaw.ConditionalRoutes
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in PREREQ_KINDS:return prereq_render(tag,kind,quote)
     if kind in STEP_KINDS:return step_render(tag,kind,quote)
     typ,mode,left,right=allocation_parse(quote) if kind in ALLOCATION_KINDS else procedural_parse(quote) if kind in PROCEDURAL_KINDS else frame_route_parse(quote) if kind in FRAME_ROUTE_KINDS else case_parse(quote) if kind in CASE_KINDS else parse(quote)
     assert typ==kind and quote==left+('' if kind in ALLOCATION_KINDS else '，')+right+quote[-1] and quote[-1] in '。；'

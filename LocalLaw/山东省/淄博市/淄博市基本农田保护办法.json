@@ -1,0 +1,17 @@
+{
+  "title": "淄博市基本农田保护办法",
+  "authority": "淄博市人民代表大会常务委员会",
+  "version": "索引公布日 2018-09-25，施行日 2018-09-25",
+  "source": "https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec092b11d02e7",
+  "total": 32,
+  "articles": [
+    {
+      "number": 3,
+      "part": "基本农田保护方针",
+      "rule": "基本农田保护并行贯彻全面规划、合理利用、用养结合和严格管理。",
+      "claim": "判定条件成立当且仅当对应的条文条件成立。",
+      "theorem": "LocalLaw.«山东省».«淄博市».«淄博市基本农田保护办法».implementsFarmlandPolicyConditions",
+      "text": "第三条　基本农田保护应当贯彻\"全面规划、合理利用、用养结合、严格管理\"的方针。"
+    }
+  ]
+}

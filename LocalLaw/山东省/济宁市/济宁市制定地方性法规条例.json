@@ -1,0 +1,17 @@
+{
+  "title": "济宁市制定地方性法规条例",
+  "authority": "济宁市人民代表大会",
+  "version": "索引公布日 2016-03-30",
+  "source": "https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c641090710",
+  "total": 62,
+  "articles": [
+    {
+      "number": 8,
+      "part": "地方性法规制定中的一般规则",
+      "rule": "上位法已经明确规定的内容一般不重复规定",
+      "claim": "上位法规定明确且拟重复的情形触发一般规则",
+      "theorem": "LocalLaw.«山东省».«济宁市».«济宁市制定地方性法规条例».clearDuplicateTriggersDefault",
+      "text": "第八条　制定地方性法规，对上位法已经明确规定的内容，一般不作重复性规定。"
+    }
+  ]
+}

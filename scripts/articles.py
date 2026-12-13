@@ -213,6 +213,18 @@ def local_start(text):
     except ValueError:return
     if 1900<=d.year<=2100:return ['原文指定施行日',q,[int(d.strftime('%Y%m%d'))]]
 
+def printed_start(text):
+    """末条中明确印出的日期。兼容全角数字、末句没有句号以及起算句省略“自”的版式。"""
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    m=re.match(r'本(?:条例|办法|规定|规则|决定|细则|实施办法|实施细则|守则|准则|议事规则|规程|决议|自治条例|章程)(?:自|从|于)?(?:公布之日[（(])?([0-9０-９]{4})年([0-9０-９]{1,2})月([0-9０-９]{1,2})日[）)]?起(?:施行|实施|执行|生效)(?:[。，,；;]|$)',body)
+    if not m:return
+    if ('公布之日' in m[0]) != bool(re.search('[）)]',m[0])):return
+    try:
+        start=date(*map(int,m.groups()))
+    except ValueError:return
+    if 1900<=start.year<=2100:return ['原文指定施行日',m[0],[int(start.strftime('%Y%m%d'))]]
+
+
 def commencement_fragment(text):
     """只翻译末条首句的起算条件。修订时间与原始起算日期可以不同。"""
     body = text.split('　', 1)[1]
@@ -676,6 +688,12 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = scoped_acts.REQUIREMENT_INTRO
     if model is meeting_terms and all(r[2] in meeting_terms.BALLOT_KINDS for r in records):
         intro = meeting_terms.BALLOT_INTRO
+    if model is meeting_terms and all(r[2] in meeting_terms.APPOINT_KINDS for r in records):
+        intro = meeting_terms.APPOINT_INTRO
+    if model is scoped_acts and all(r[2] in scoped_acts.RELATION_KINDS for r in records):
+        intro = scoped_acts.RELATION_INTRO
+    if model is conditional_routes and all(r[2] in conditional_routes.PREREQ_KINDS for r in records):
+        intro = conditional_routes.PREREQ_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -692,7 +710,7 @@ def generate(file, city, inv, ids, names, out, imports, module):
         if family(kind) is not model:
             raise ValueError((file,'不同类别的模型需分卷保存'))
         if kind in START_LABELS or kind == '原文指定施行日':
-            found = (commencement_fragment(text) or local_start(text)) if k == len(marks) else None
+            found = (commencement_fragment(text) or local_start(text) or printed_start(text)) if k == len(marks) else None
         elif model is scoped_acts and kind in scoped_acts.ADMIN_KINDS:
             found = scoped_acts.admin_select(independent_sentences(text))
         elif model is office_remits and kind in office_remits.PUBLIC_KINDS:
@@ -793,6 +811,26 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = meeting_terms.ballot_select(text)
         elif model is item_reviews and kind in item_reviews.SPECIFIC_KINDS:
             found = item_reviews.specific_select(text)
+        elif model is meeting_terms and kind in meeting_terms.APPOINT_KINDS:
+            found = meeting_terms.appoint_select(text)
+        elif model is scoped_acts and kind in scoped_acts.RELATION_KINDS:
+            found = scoped_acts.relation_select(text)
+        elif model is conditional_routes and kind in conditional_routes.PREREQ_KINDS:
+            found = conditional_routes.prereq_select(text)
+        elif model is budget_entries and kind in budget_entries.EXPENSE_KINDS:
+            found = budget_entries.expense_select(text)
+        elif model is scoped_acts and kind in scoped_acts.PUBLIC_KINDS:
+            found = scoped_acts.public_select(text)
+        elif model is office_remits and kind in office_remits.ALLOCATION_KINDS:
+            found = office_remits.allocation_select(text)
+        elif model is enactment_purpose and kind in enactment_purpose.PURPOSE_KINDS:
+            found = enactment_purpose.purpose_span_select(text)
+        elif model is application_routes and kind in application_routes.DIRECT_KINDS:
+            found = application_routes.direct_select(text)
+        elif model is local_definitions and kind in local_definitions.GLOSS_KINDS:
+            found = local_definitions.gloss_select(text)
+        elif model is policy_measures and kind in policy_measures.MEASURE_KINDS:
+            found = policy_measures.measure_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

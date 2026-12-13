@@ -61,6 +61,7 @@ import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录21201»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录21301»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录2201»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录2301»
+import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录23401»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录2401»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录2501»
 import LocalLaw.«内蒙古自治区».«乌兰察布市».«条文补录2701»
@@ -346,6 +347,10 @@ import LocalLaw.«内蒙古自治区».«包头市».«条文补录21301»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录21401»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录2201»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录2301»
+import LocalLaw.«内蒙古自治区».«包头市».«条文补录23101»
+import LocalLaw.«内蒙古自治区».«包头市».«条文补录23201»
+import LocalLaw.«内蒙古自治区».«包头市».«条文补录23701»
+import LocalLaw.«内蒙古自治区».«包头市».«条文补录23801»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录2401»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录2501»
 import LocalLaw.«内蒙古自治区».«包头市».«条文补录2601»
@@ -704,7 +709,15 @@ import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录21501»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录21901»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录2201»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录2301»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录23101»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录23201»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录23301»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录23501»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录23601»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录23701»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录23901»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录2401»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录24101»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录2501»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录2601»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录2701»
@@ -1232,6 +1245,13 @@ import LocalLaw.«内蒙古自治区».«本级».«条文补录21801»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录21901»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录2201»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录2301»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录23101»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录23201»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录23401»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录23501»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录23601»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录23701»
+import LocalLaw.«内蒙古自治区».«本级».«条文补录24001»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录2401»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录2501»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录2601»
@@ -1374,6 +1394,7 @@ import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录2101»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录21301»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录2201»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录2301»
+import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录23501»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录2401»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录2501»
 import LocalLaw.«内蒙古自治区».«赤峰市».«条文补录2601»
@@ -1500,6 +1521,7 @@ import LocalLaw.«内蒙古自治区».«通辽市».«条文补录2001»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录2101»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录2201»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录2301»
+import LocalLaw.«内蒙古自治区».«通辽市».«条文补录23701»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录2401»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录2501»
 import LocalLaw.«内蒙古自治区».«通辽市».«条文补录2601»
