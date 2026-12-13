@@ -44,3 +44,40 @@ example : ¬ emergencyRoadRepairProcedure true true 25 := by unfold emergencyRoa
 example : ¬ emergencyRoadRepairProcedure true false 12 := by unfold emergencyRoadRepairProcedure; decide
 
 end LocalLaw.«福建省».«厦门市».«厦门市市政工程设施管理条例»
+
+
+/- 《厦门市市政工程设施管理条例》
+厦门市人民代表大会常务委员会 · 索引公布日 2019-10-02，施行日 2019-10-02
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfc8cb6c59bc
+-/
+
+namespace LocalLaw.«福建省».«厦门市».«厦门市市政工程设施管理条例».Extra16
+
+/- 原文
+第十六条　市政行政主管部门对其管理的市政工程设施，按照市政工程设施的等级、数量及养护、维修的定额，逐年核定养护、维修经费，由财政部门按有关规定核拨，并由市政行政主管部门统一安排养护、维修资金。
+-/
+
+/- 市政行政主管部门管理的市政工程设施。市政行政主管部门据设施等级、数量及养护维修定额逐年核定经费，财政部门依规核拨，市政行政主管部门统一安排资金 -/
+structure FundingProcess where
+  assessedAnnuallyByMunicipalAuthority : Bool
+  considersFacilityGrade : Bool
+  considersFacilityQuantity : Bool
+  considersMaintenanceQuota : Bool
+  considersRepairQuota : Bool
+  allocatedByFinanceDepartmentUnderRules : Bool
+  centrallyArrangedByMunicipalAuthority : Bool
+
+def fundingRequirementsMet (managedByMunicipalAuthority : Bool) (process : FundingProcess) : Bool :=
+  !managedByMunicipalAuthority ||
+    (process.assessedAnnuallyByMunicipalAuthority && process.considersFacilityGrade &&
+      process.considersFacilityQuantity && process.considersMaintenanceQuota &&
+      process.considersRepairQuota && process.allocatedByFinanceDepartmentUnderRules &&
+      process.centrallyArrangedByMunicipalAuthority)
+
+theorem missing_repair_quota_leaves_basis_incomplete :
+    fundingRequirementsMet true ⟨true, true, true, true, false, true, true⟩ = false := by decide
+
+example : fundingRequirementsMet true ⟨true, true, true, true, true, true, true⟩ = true := by decide
+example : fundingRequirementsMet true ⟨true, true, true, true, true, false, true⟩ = false := by decide
+
+end LocalLaw.«福建省».«厦门市».«厦门市市政工程设施管理条例».Extra16

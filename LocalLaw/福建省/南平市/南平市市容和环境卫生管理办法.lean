@@ -37,3 +37,43 @@ example : ¬ meetsBayMarkingRestrictions false true false false false false := b
   decide
 
 end LocalLaw.«福建省».«南平市».«南平市市容和环境卫生管理办法»
+
+
+/- 《南平市市容和环境卫生管理办法》
+南平市人民代表大会常务委员会 · 索引公布日 2026-10-09，施行日 2026-10-09
+https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19b65652a0b38
+-/
+
+namespace LocalLaw.«福建省».«南平市».«南平市市容和环境卫生管理办法».Extra3
+
+/- 原文
+第三条　市容和环境卫生工作坚持统一领导、分级负责、属地管理、公众参与、社会监督的原则。
+-/
+
+/- 全文。市容和环境卫生工作应同时体现统一领导、分级负责、属地管理、公众参与和社会监督五项原则。 -/
+structure SanitationGovernance where
+  unifiedLeadership : Bool
+  tieredResponsibility : Bool
+  territorialManagement : Bool
+  publicParticipation : Bool
+  socialOversight : Bool
+
+def SatisfiesPrinciples (work : SanitationGovernance) : Prop :=
+  work.unifiedLeadership = true ∧ work.tieredResponsibility = true ∧
+    work.territorialManagement = true ∧ work.publicParticipation = true ∧
+    work.socialOversight = true
+
+theorem requiresParticipationAndOversight (work : SanitationGovernance)
+    (h : SatisfiesPrinciples work) :
+    work.publicParticipation = true ∧ work.socialOversight = true :=
+  h.2.2.2
+
+example : SatisfiesPrinciples ⟨true, true, true, true, true⟩ := by
+  unfold SatisfiesPrinciples
+  decide
+
+example : ¬ SatisfiesPrinciples ⟨true, true, true, true, false⟩ := by
+  unfold SatisfiesPrinciples
+  decide
+
+end LocalLaw.«福建省».«南平市».«南平市市容和环境卫生管理办法».Extra3

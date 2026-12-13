@@ -29,3 +29,29 @@ example : arrivesOnTime 3600 false := by unfold arrivesOnTime; decide
 example : ¬ arrivesOnTime 3601 false := by unfold arrivesOnTime; decide
 
 end LocalLaw.«安徽省».«芜湖市».«电梯安全»
+
+
+/- 《芜湖市电梯安全管理条例》
+芜湖市人民代表大会常务委员会 · 索引公布日 2018-12-06，施行日 2019-03-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167e31e7c4745bf
+-/
+
+namespace LocalLaw.«安徽省».«芜湖市».«芜湖市电梯安全管理条例».Extra3
+
+/- 原文
+第三条　本条例所称电梯，是指动力驱动，利用沿刚性导轨运行的箱体或者沿固定线路运行的梯级（踏步），进行升降或者平行运送人、货物的机电设备，包括载人（货）电梯、自动扶梯、自动人行道等，但不包括仅供单一住户使用的家用电梯。
+-/
+
+/- 电梯定义及家用电梯排除。在机电设备、动力驱动、运行方式、运输方向与运送对象均符合时纳入定义，但排除仅供单一住户使用的家用电梯。 -/
+def elevator (electromechanical powered guidedCab fixedRouteSteps lifts movesHorizontally carriesPeople carriesGoods singleHouseholdHome : Bool) : Bool :=
+  electromechanical && powered && (guidedCab || fixedRouteSteps) &&
+    (lifts || movesHorizontally) && (carriesPeople || carriesGoods) && !singleHouseholdHome
+
+theorem single_household_home_elevator_excluded (m p cab steps lift horiz people goods : Bool) :
+    elevator m p cab steps lift horiz people goods true = false := by
+  simp [elevator]
+
+example : elevator true true false true false true true false false = true := by decide
+example : elevator true true true false true false true false true = false := by decide
+
+end LocalLaw.«安徽省».«芜湖市».«芜湖市电梯安全管理条例».Extra3

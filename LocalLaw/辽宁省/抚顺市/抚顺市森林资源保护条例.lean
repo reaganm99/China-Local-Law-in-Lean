@@ -48,3 +48,44 @@ example : ¬ unusedQuotaCarryover false true 3 := by
   decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市森林资源保护条例»
+
+
+/- 《抚顺市森林资源保护条例》
+抚顺市人民代表大会常务委员会 · 索引公布日 2025-12-19，施行日 2026-03-12
+https://flk.npc.gov.cn/detail?id=ff8081819bdff3f7019bf820725010f6
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市森林资源保护条例».Extra2
+
+/- 原文
+第二条　凡在本市行政区域内从事森林、林木的保护、培育、利用和森林、林木、林地的经营管理活动，均须遵守本条例。
+-/
+
+/- 地域及活动范围。市域内森林、林木的保护、培育、利用及森林、林木、林地经营管理均适用。 -/
+def forestryActivityInScope (withinCity : Bool) (forestOrTrees : Bool) (protection : Bool) (cultivation : Bool) (utilization : Bool) (forestTreesOrLand : Bool) (management : Bool) : Bool := withinCity && ((forestOrTrees && (protection || cultivation || utilization)) || (forestTreesOrLand && management))
+
+theorem forestryActivityInScope_criterion (withinCity : Bool) (forestOrTrees : Bool) (protection : Bool) (cultivation : Bool) (utilization : Bool) (forestTreesOrLand : Bool) (management : Bool) :
+    forestryActivityInScope withinCity forestOrTrees protection cultivation utilization forestTreesOrLand management = true ↔ (withinCity && ((forestOrTrees && (protection || cultivation || utilization)) || (forestTreesOrLand && management))) = true := by
+  simp [forestryActivityInScope]
+
+example : forestryActivityInScope true false false false false true true = true := by decide
+example : forestryActivityInScope false true true true true true true = false := by decide
+
+/- 原文
+第三十条　对下列林木优先安排采伐指标：
+（一）因病虫、火烧、风倒和雪压等灾害，需要及时清理的林木；
+（二）旨在加强森林保护和培育试验性质采伐的林木；
+（三）国家规定的其他应当优先安排采伐的林木。
+-/
+
+/- 优先安排采伐指标。灾害后需要及时清理、为加强森林保护和培育作试验采伐、国家规定的其他优先情形均优先。 -/
+def hasHarvestPriority (disaster : Bool) (urgentClearance : Bool) (protectionAndCultivationTrial : Bool) (nationalPriority : Bool) : Bool := (disaster && urgentClearance) || protectionAndCultivationTrial || nationalPriority
+
+theorem hasHarvestPriority_criterion (disaster : Bool) (urgentClearance : Bool) (protectionAndCultivationTrial : Bool) (nationalPriority : Bool) :
+    hasHarvestPriority disaster urgentClearance protectionAndCultivationTrial nationalPriority = true ↔ ((disaster && urgentClearance) || protectionAndCultivationTrial || nationalPriority) = true := by
+  simp [hasHarvestPriority]
+
+example : hasHarvestPriority true true false false = true := by decide
+example : hasHarvestPriority true false false false = false := by decide
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市森林资源保护条例».Extra2

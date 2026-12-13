@@ -54,3 +54,45 @@ example : confidentialityRequired true false false = false := by decide
 example : confidentialityRequired false true true = false := by decide
 
 end LocalLaw.«安徽省».«马鞍山市».«马鞍山市文明行为促进条例»
+
+
+/- 《马鞍山市文明行为促进条例》
+马鞍山市人民代表大会常务委员会 · 索引公布日 2019-10-16，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5ba6e2138c7016e24e754a60073
+-/
+
+namespace LocalLaw.«安徽省».«马鞍山市».«马鞍山市文明行为促进条例».Extra11
+
+/- 原文
+第十一条　鼓励和支持无偿献血，捐献造血干细胞、遗体、人体器官（组织）的行为。
+尊重和保护捐献人的捐献意愿、捐献行为和人格尊严。
+-/
+
+/- 本条所列捐献的捐献人。对捐献人的捐献意愿、捐献行为和人格尊严均予尊重和保护。仅建模第二款。 -/
+structure «捐献人保障» where
+  «尊重意愿» : Bool
+  «保护意愿» : Bool
+  «尊重行为» : Bool
+  «保护行为» : Bool
+  «尊重人格尊严» : Bool
+  «保护人格尊严» : Bool
+
+def «满足捐献人保障» («保障» : «捐献人保障») : Prop :=
+  «保障».«尊重意愿» = true ∧ «保障».«保护意愿» = true ∧
+  «保障».«尊重行为» = true ∧ «保障».«保护行为» = true ∧
+  «保障».«尊重人格尊严» = true ∧ «保障».«保护人格尊严» = true
+
+theorem donor_dignity_is_required («保障» : «捐献人保障»)
+    (h : «满足捐献人保障» «保障») :
+    «保障».«尊重人格尊严» = true ∧ «保障».«保护人格尊严» = true :=
+  h.2.2.2.2
+
+example : «满足捐献人保障» ⟨true, true, true, true, true, true⟩ := by
+  unfold «满足捐献人保障»
+  decide
+
+example : ¬ «满足捐献人保障» ⟨true, true, true, true, true, false⟩ := by
+  unfold «满足捐献人保障»
+  decide
+
+end LocalLaw.«安徽省».«马鞍山市».«马鞍山市文明行为促进条例».Extra11

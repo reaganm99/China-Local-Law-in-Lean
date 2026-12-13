@@ -52,3 +52,46 @@ example : ¬ meetsMandatoryChargingRequirements false true true false false true
   decide
 
 end LocalLaw.«安徽省».«蚌埠市».«电动自行车管理»
+
+
+/- 《蚌埠市电动自行车管理规定》
+蚌埠市人民代表大会常务委员会 · 索引公布日 2023-10-09，施行日 2023-12-01
+https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b8481307152d7
+-/
+
+namespace LocalLaw.«安徽省».«蚌埠市».«蚌埠市电动自行车管理规定».Extra9
+
+/- 原文
+第九条　驾驶电动自行车上道路行驶，不得有下列妨碍安全驾驶的行为：
+（一）醉酒驾驶、服用国家管制的精神药品或者麻醉药品后驾驶；
+（二）逆向行驶、追逐竞驶；
+（三）牵引动物、浏览电子设备、以手持方式拨打接听电话等；
+（四）牵引、助推车辆；
+（五）双手离把或者手中持物；
+（六）驶入高速公路、城市快速路等禁止非机动车通行的区域；
+（七）法律、法规规定的其他妨碍安全驾驶的行为。
+-/
+
+/- 电动自行车道路驾驶禁止行为。驾驶电动自行车上道路时，逐项禁止所列妨碍安全驾驶行为，保留第三项同类行为及其他依法禁止的妨碍安全驾驶行为 -/
+inductive DrivingConduct where
+  | drunkDriving | drivingAfterControlledPsychotropic | drivingAfterControlledNarcotic
+  | wrongWay | racing | towingAnimal | browsingDevice | handheldCall | similarDistraction
+  | towingVehicle | pushingVehicle | bothHandsOff | holdingObject
+  | enteringNonMotorVehicleRestrictedArea | otherStatutorySafetyInterference | other
+  deriving DecidableEq
+
+def prohibitedWhenRidingOnRoad (onRoadOnElectricBicycle : Bool)
+    (conduct : DrivingConduct) : Bool :=
+  match conduct with
+  | .other => false
+  | _ => onRoadOnElectricBicycle
+
+theorem enteringRestrictedAreaIsProhibited (onRoadOnElectricBicycle : Bool) :
+    prohibitedWhenRidingOnRoad onRoadOnElectricBicycle .enteringNonMotorVehicleRestrictedArea =
+      onRoadOnElectricBicycle := rfl
+
+example : prohibitedWhenRidingOnRoad true .handheldCall = true := by decide
+example : prohibitedWhenRidingOnRoad false .racing = false := by decide
+example : prohibitedWhenRidingOnRoad true .other = false := by decide
+
+end LocalLaw.«安徽省».«蚌埠市».«蚌埠市电动自行车管理规定».Extra9

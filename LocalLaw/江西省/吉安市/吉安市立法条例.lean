@@ -30,3 +30,52 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«江西省».«吉安市».«草案征求意见»
+
+
+/- 《吉安市立法条例》
+吉安市人民代表大会 · 索引公布日 2017-03-29，施行日 2017-03-29
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282344b86553
+-/
+
+namespace LocalLaw.«江西省».«吉安市».«吉安市立法条例».Extra60
+
+/- 原文
+第六十条　交付市人民代表大会全体会议表决未获得通过，或者虽然获得市人民代表大会会议通过但省人民代表大会常务委员会不予批准的法规案，如果提案人认为必须制定该法规，可以按照本条例规定的程序重新向市人民代表大会提出，由主席团决定是否列入市人民代表大会会议议程。
+交付市人民代表大会常务委员会会议表决未获得通过，或者虽然获得市人民代表大会常务委员会会议通过但省人民代表大会常务委员会不予批准的法规案，如果提案人认为必须制定该法规，可以按照本条例规定的程序重新向市人民代表大会常务委员会提出，由主任会议决定是否列入市人民代表大会常务委员会会议议程。
+-/
+
+/- 法规案重新提出程序。原表决未通过或原会议通过但省人大常委会不予批准，且提案人认为必须制定时，可以依程序向原审议机关重新提出。市人大主席团或市人大常委会主任会议决定是否列入本机关会议议程。 -/
+inductive CityLegislativeBody where
+  | peoplesCongress
+  | standingCommittee
+
+inductive OriginalBillOutcome where
+  | failedVote
+  | passedButProvinceStandingCommitteeRefusedApproval
+  | other
+
+inductive AgendaDecider where
+  | presidium
+  | directorsMeeting
+
+def resubmittedBillAgendaDecider (originalBody : CityLegislativeBody)
+    (outcome : OriginalBillOutcome) (sponsorFindsNecessary followsPrescribedProcedure : Bool) :
+    Option AgendaDecider :=
+  if sponsorFindsNecessary && followsPrescribedProcedure then
+    match outcome, originalBody with
+    | .other, _ => none
+    | _, .peoplesCongress => some .presidium
+    | _, .standingCommittee => some .directorsMeeting
+  else none
+
+theorem rejectedStandingCommitteeBillReturnsToDirectors :
+    resubmittedBillAgendaDecider .standingCommittee
+      .passedButProvinceStandingCommitteeRefusedApproval true true =
+      some .directorsMeeting := rfl
+
+example : resubmittedBillAgendaDecider .peoplesCongress .failedVote true true =
+    some .presidium := rfl
+example : resubmittedBillAgendaDecider .standingCommittee .failedVote false true = none := rfl
+example : resubmittedBillAgendaDecider .peoplesCongress .other true true = none := rfl
+
+end LocalLaw.«江西省».«吉安市».«吉安市立法条例».Extra60

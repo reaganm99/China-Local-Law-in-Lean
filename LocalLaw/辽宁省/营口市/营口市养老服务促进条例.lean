@@ -39,3 +39,53 @@ example : subsidyReferral False True True True True :=
 example : ¬ subsidyReferral True False True False True := noSubsidyReferralWithoutFraud id
 
 end LocalLaw.«辽宁省».«营口市».«营口市养老服务促进条例»
+
+
+/- 《营口市养老服务促进条例》
+营口市人民代表大会常务委员会 · 索引公布日 2026-02-11，施行日 2026-03-01
+https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d710a22c229d7
+-/
+
+namespace LocalLaw.«辽宁省».«营口市».«营口市养老服务促进条例».Extra6
+
+/- 原文
+第六条　工会、共青团、妇联、残联、红十字会等群团组织，以及养老服务行业协会、老年人社团、慈善组织、志愿服务组织等社会组织，依据各自职责或者章程，发挥资源与专业优势，积极参与养老服务工作。
+-/
+
+/- 养老服务参与主体。群团组织及有关社会组织依各自职责或章程，发挥资源与专业优势，积极参与养老服务。 -/
+def participationConforms
+    (groupOrganization socialOrganization : Bool)
+    (underDuties underCharter usesResources usesExpertise activeParticipation : Bool) : Bool :=
+  (groupOrganization || socialOrganization) && (underDuties || underCharter) &&
+    usesResources && usesExpertise && activeParticipation
+
+theorem socialOrganizationParticipation :
+    participationConforms false true false true true true true = true := by decide
+
+example : participationConforms true false true false true true true = true := by decide
+example : participationConforms true false false false true true true = false := by decide
+example : participationConforms false true false true true false true = false := by decide
+
+/- 原文
+第三十八条　养老机构内设医疗机构的执业医师、护士等专业技术人员，在执业资格、注册考核、职称评定、继续教育等方面，享受与医疗机构同类专业技术人员同等政策待遇。
+-/
+
+/- 养老机构内设医疗机构专业技术人员的政策待遇。以医疗机构同类专业技术人员为待遇比较对象，覆盖执业资格、注册考核、职称评定、继续教育。 -/
+inductive TreatmentMatter where
+  | practiceQualification | registrationAssessment | professionalTitle | continuingEducation
+
+def equalTreatmentRequired (inInternalMedicalInstitution isProfessional comparablePersonnel : Bool)
+    (matter : TreatmentMatter) : Bool :=
+  match matter with
+  | .practiceQualification | .registrationAssessment | .professionalTitle | .continuingEducation =>
+      inInternalMedicalInstitution && isProfessional && comparablePersonnel
+
+theorem samePolicyForContinuingEducation (matter : TreatmentMatter) :
+    equalTreatmentRequired true true true matter = true := by
+  cases matter <;> decide
+
+example : equalTreatmentRequired true true true .professionalTitle = true := by decide
+example : equalTreatmentRequired true false true .registrationAssessment = false := by decide
+example : equalTreatmentRequired true true false .practiceQualification = false := by decide
+
+end LocalLaw.«辽宁省».«营口市».«营口市养老服务促进条例».Extra6

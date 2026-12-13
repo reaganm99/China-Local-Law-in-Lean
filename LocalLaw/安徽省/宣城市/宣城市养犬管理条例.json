@@ -20,6 +20,14 @@
       "claim": "个人养犬时，同一户饲养两只及以上即超过本款数量限制",
       "theorem": "LocalLaw.«安徽省».«宣城市».«宣城市养犬管理条例».twoDogsExceedPersonalHouseholdLimit",
       "text": "第十条　个人养犬的，每户限养一只。\n禁止饲养烈性犬、大型犬，单位因文物保护、重要仓储护卫等确需饲养的除外。\n烈性犬、大型犬名录由市公安机关会同市农业农村部门确定，并向社会公布。"
+    },
+    {
+      "number": 12,
+      "part": "费用承担句",
+      "rule": "养犬人承担所养犬只的狂犬病疫苗接种费用",
+      "claim": "养犬人对该项费用负有承担义务",
+      "theorem": "LocalLaw.«安徽省».«宣城市».«宣城市养犬管理条例».Extra12.dogKeeperPaysRabiesVaccinationFee",
+      "text": "第十二条　养犬依法实行狂犬病免疫制度，狂犬病疫苗接种费用由养犬人承担。"
     }
   ]
 }

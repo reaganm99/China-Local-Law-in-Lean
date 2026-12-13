@@ -40,3 +40,31 @@ example : coastalConductProhibited false true false false = true := by decide
 example : coastalConductProhibited false false false true = false := by decide
 
 end LocalLaw.«山东省».«滨州市».«滨州市海岸带生态保护与利用条例»
+
+
+/- 《滨州市海岸带生态保护与利用条例》
+滨州市人民代表大会常务委员会 · 索引公布日 2026-07-27，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0245c74486b2c
+-/
+
+namespace LocalLaw.«山东省».«滨州市».«滨州市海岸带生态保护与利用条例».Extra14
+
+/- 原文
+第十四条　在海岸带范围内，除严格保护区域和限制开发区域外，划为优化利用区域。
+-/
+
+/- 海岸带区域分类。海岸带范围内，既非严格保护区域也非限制开发区域的区域划为优化利用区域。 -/
+def designatedForOptimizedUse (withinCoastalBelt strictProtection restrictedDevelopment : Bool) :
+    Bool :=
+  withinCoastalBelt && !strictProtection && !restrictedDevelopment
+
+theorem exceptionExcludesOptimizedUse (strict restricted : Bool)
+    (h : (strict || restricted) = true) :
+    designatedForOptimizedUse true strict restricted = false := by
+  cases strict <;> cases restricted <;> simp_all [designatedForOptimizedUse]
+
+example : designatedForOptimizedUse true false false = true := rfl
+example : designatedForOptimizedUse true false true = false := rfl
+example : designatedForOptimizedUse false false false = false := rfl
+
+end LocalLaw.«山东省».«滨州市».«滨州市海岸带生态保护与利用条例».Extra14

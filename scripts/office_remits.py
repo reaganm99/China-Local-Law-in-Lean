@@ -428,6 +428,296 @@ example : check_{tag} "{xs[0]}" "其他机关" true true false = false := rfl
 example : check_{tag} "{xs[0]}" "{office}" false true false = false := rfl
 example : check_{tag} "{xs[0]}" "{office}" true true true = false := rfl'''
 
+CONTACTS={'向':'接收方','报请':'报请对象','提请':'提请对象','报送':'报送对象','报':'呈报对象','征求':'征求意见对象','会同':'共同办理方','由':'办理方','移送':'移送对象','委托':'受托方','告知':'告知对象','通知':'通知对象','提交':'提交对象','听取':'听取意见对象','转交':'转交对象','交由':'办理方'}
+CONTACT_KINDS={'明示程序对象和机关层级范围'}
+KINDS.update(CONTACT_KINDS)
+CONTACT_REF={
+    '县级以上':('县级','地级','省级'),'县级以上地方':('县级','地级','省级'),'旗县级以上':('县级','地级','省级'),
+    '乡（镇）':('乡','镇'),'乡镇':('乡','镇'),'县（市、区）':('县','县级市','区'),
+    '市、县（区）':('市','县','区'),'市、县':('市','县'),'市、区':('市','区'),'省、市、县':('省','市','县'),
+    '省、自治区、直辖市':('省','自治区','直辖市'),'县（市）':('县','县级市'),'县（区）':('县','区'),
+    '市、区县':('市','区','县'),'市、县（市、区）':('市','县','县级市','区')}
+CONTACT_REF.update({s:(s,) for s in '省级 市级 县级 省 自治区 自治州 自治县 市 州 县 乡 镇 区 设区的市 本级 同级 上一级 上级 本市 本省 本自治区 当地 所在地 有关'.split()})
+CONTACT_BODY=r'(?:人民政府(?:有关部门|公安机关|教育行政部门|民政部门|财政部门|司法行政部门|卫生健康主管部门|自然资源主管部门|水行政主管部门|生态环境主管部门)?|人民代表大会常务委员会|人民代表大会常委会|人大常委会|人民代表大会|监察委员会|人民法院|人民检察院|公安机关(?:交通管理部门)?|民政部门|司法行政部门|街道办事处|居民委员会|村民委员会|常务委员会|主任会议|主席团|教育行政部门|财政部门|有关部门|仲裁机构|仲裁委员会|基层人民法院|劳动争议仲裁委员会|自然资源主管部门|水行政主管部门|生态环境主管部门|市场监督管理部门|卫生健康主管部门|行政机关|人民调解委员会)'
+CONTACT_RE=re.compile('('+'|'.join(sorted(CONTACTS,key=len,reverse=True))+')('+'|'.join(map(re.escape,sorted(CONTACT_REF,key=len,reverse=True)))+'|)('+CONTACT_BODY+')')
+CONTACT_INTRO='''import Std
+
+/- 按原文逐项匹配本程序中的办理方、受理或协作对象。仅判断所摘关系中的一个机关位置。
+   适用情形、例外、地域、上下级关系以及资格须先依原条核实。未限定层级表示本节选不作限制。
+   县级以上按地方层级列出。单个对象匹配不表示已完成联合办理，也不判断程序结果或责任。 -/
+namespace LocalLaw.Supplement
+
+'''
+def contact_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for segment in re.split('[。；;：]',src):
+        for m in CONTACT_RE.finditer(segment):
+            mark,area,who=m.groups()
+            left,right=segment[:m.start()],segment[m.end():]
+            if src.count(m[0])!=1:continue
+            if mark in ('由','交由') and (left.endswith('原') or re.search('组成|构成|担任|的负责人|选出|任命人员|负责.{0,24}的(?:部门|机构)|的代表',right)):continue
+            if right.startswith('负责') and re.search('机构|工作部门|工作机关|的组织|的单位|工作委员会',right[:24]):continue
+            if right.startswith(('和其','及其','或者其')):continue
+            if re.search(r'并非|不必|不予|未曾|无须|不得|不向|禁止|无需|未能|可不|未按|有无|是否|不再|不应|没有|未依法|不宜|未在|不经|拒不|不由|未经|不报|未向|不按照|不依照|不履行|[未不无转通申公汇呈提流意方导逆指反通上举瞒漏迟虚谎受面取出交发下重书呈情预简报宣传告新抵走动交移退责分编通受]$',left):continue
+            if mark=='报' and re.search('^(?:告|道|表|名|送|请|备|酬|刊|销)',right):continue
+            if mark in ('听取','征求') and not re.match('(?:的)?(?:意见|建议)',right):continue
+            if re.match(r'的(?:有关|工作|专门|派出|组成|法制|常务|办事|负责人|主任|法定|所属|职能|部门|指定|授权|委托|行政|代表|委员|下属|机构|主管|主要|内设|人事|有关部门|成员|会议|议案|决定|规定|要求|意见|批准)',right) and mark not in ('听取','征求'):continue
+            if right and not re.match(r'^(?:[，、和或及与]$|[，、]|或者|和|与|以及|及|提出|办理|报送|报告|申请|提供|提交|反映|备案|起诉|提起|请求|移交|告知|通报|投诉|举报|说明|登记|领取|缴纳|批准|审议|审查|决定|审定|讨论|处理|确定|公布|执行|给予|予以|责令|组织|按照|根据|依法|负责|指定|会同|制定|作出|监督|统一|受理|审理|认定|核准|处理|调解|进行|协调|依照|签发|查处|授予|裁决|审判|追究|选举|表决|通过|任免|任命|推选|制定|批准|审查|对|在|将|就|为|[^，]{0,1}意见|建议)',right):continue
+            if right.startswith('或者') and mark=='由' and not area:continue
+            if area=='' and who in ('人民政府','有关部门','常务委员会','行政机关','主席团','主任会议') and len(right)<2:continue
+            if mark=='向' and not re.match('提出|办理|报送|报告|申请|提供|提交|反映|备案|起诉|提起|请求|移交|告知|通报|投诉|举报|说明|登记|领取|缴纳|寻求|咨询|申诉|推荐',right):continue
+            if mark in ('提交','委托','告知','通知','报送','移送','转交') and not left and not right:continue
+            length=next((len(v) for v in ['提出申请','提起诉讼','提起行政诉讼','提起公诉','申请复议','申请仲裁','申请行政复议','的意见','的建议','提出','申请','提交','办理','备案','审议','审查','确定','负责','处理','批准','报告','组织','选举','决定','执行','依法','制定','起诉','予以','责令','监督','反映','通报','投诉','举报','意见','建议'] if right.startswith(v)),0)
+            q=m[0]+right[:length]
+            return ['明示程序对象和机关层级范围',q,[len(mark),len(area),len(who),length]]
+def contact_render(tag,kind,quote):
+    m=CONTACT_RE.match(quote)
+    mark,area,org=m.groups()
+    role=CONTACTS[mark]
+    scope=CONTACT_REF.get(area,())
+    cond='tier ∈ ['+', '.join('"'+v+'"' for v in scope)+']' if area else 'True'
+    opposite='接收方' if role!='接收方' else '办理方'
+    pos=scope[0] if scope else '本级'
+    return f'''def participant_{tag} (applies sameMatter : Bool) (role tier body : String) : Bool :=
+  decide (applies = true ∧ sameMatter = true ∧ role = "{role}" ∧ body = "{org}" ∧ {cond})
+theorem rule_{tag} (a s : Bool) (r tier b : String) :
+    participant_{tag} a s r tier b = true ↔
+    a = true ∧ s = true ∧ r = "{role}" ∧ b = "{org}" ∧ {cond} := by
+  simp [participant_{tag}]
+example : participant_{tag} true true "{role}" "{pos}" "{org}" = true := by decide
+example : participant_{tag} true true "{opposite}" "{pos}" "{org}" = false := by decide
+example : participant_{tag} true true "{role}" "{pos}" "其他主体" = false := by decide
+example : participant_{tag} false true "{role}" "{pos}" "{org}" = false := by decide'''
+
+UNDERTAKING = {
+    '应当':('明示应办分句的履行与缺失', '已履行本分句', '未履行本分句'),
+    '必须':('明示必办分句的履行与缺失', '已履行本分句', '未履行本分句'),
+    '不得':('明示禁止分句的触发与排除', '命中禁止事项', '未发生所禁行为'),
+    '严禁':('明示严禁分句的触发与排除', '命中禁止事项', '未发生所禁行为'),
+    '禁止':('禁止性分句的行为核对', '命中禁止事项', '未发生所禁行为'),
+    '可以':('明示选择分句的行使与保留', '已选择此路径', '未选择此路径'),
+    '有权':('明示权利分句的行使与保留', '已行使该权利', '未行使该权利'),
+    '鼓励':('明示鼓励分句的参与记录', '落实鼓励事项', '未落实鼓励事项')}
+UNDERTAKING_KINDS={v[0] for v in UNDERTAKING.values()}
+KINDS.update(UNDERTAKING_KINDS)
+UNDERTAKING_INTRO='''import Std
+
+/- 仅核对所引分句中的一项行为。主体、事项、地域、期限、前置条件和其他限定先按完整条文核实。
+   对同一对象和时段，some true 表示已查实该项事实，some false 表示已确认未发生，none 表示材料不足。
+   适用前提欠缺或例外成立时不作判断。各项组合按所引文字整体判断，不拆成独立义务。
+   选择权或鼓励事项的未行使不等于违反义务。结果不推定最终违法、免责或法律责任。 -/
+namespace LocalLaw.Supplement
+
+'''
+UNDERTAKING_OP=re.compile('|'.join(UNDERTAKING))
+UNDERTAKING_STOP=re.compile(r'应当|不得|禁止|有权|必须|严禁|可以|鼓励|但是|条件下|下列|除外|另有规定|情形之一|本条规定|规定的其他|之一的|经批准的|不适用|应予|责令|要求的|是指|且不|如有|否则|或者其他|以及其他|以下情形|包括|行为的|而未|不符合|未按照|未经|不按照|应由|依照前|是否|可以不|不得不|可能|易燃|急救|火灾|扑救|飞行|事故现场|演练|预案|警报|警卫|毒|血|危险|易爆|军|武|侦|反恐|安保|安防|监控|恐怖|防空|卫星|保密|安检|防范|防护|枪|刀具|警械|炸|防盗|治安|安全防|战备|救援|反间|网络|信息安全|攻击|入侵|系统安全|漏洞|设施安全|弹药|破坏|动物|遗传|卫生检|传染|感染|药|制剂|菌|种质|引种|生物|疫|病原|标本|样品|检验|消毒|隔离|繁育|种苗|医疗|临床|治疗|输血|采集|救治|急诊|手术|育种|基因|种植|养殖|实验|污染物处置|病害|有害生|防治|病虫|实验室|卫生技术|尸|化学|病媒|检测|杀灭|协议约定的|负责的|下列|按照有关规定的|\d{5}|[/:：*<>^#\[\]{}"\\|=\ue000-\uf8ff]')
+def undertaking_parse(q):
+    m=UNDERTAKING_OP.search(q)
+    if not m:return
+    who,op,act=q[:m.start()],m[0],q[m.end():]
+    if not 3<=len(act)<=100 or len(who)>45:return
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if any(x.search(q) for x in (SKIP,FILTER,EXTRA)) or UNDERTAKING_STOP.search(who+act):return
+    if re.search(r'烟花|爆竹|消杀|血液|有害生物|除害|疫情|无害化|畜禽|饲养|医师|兽医|屠宰|标识牌|种业|育种|农作物种子|卫生防护|种子|防艾|疾病|放射|武器|战备|火工|防控|携带|有害物|公共安全|拍摄|反间|警务|禁运|证件检查|检查站|技防|身份查验|客户身份|查验身份|安全检查|设施配置|操作|应急|防止破坏|火工|助燃|辐射|网络|保卫|通信|用户身份|人员身份|涉案人员|公安机关.*(?:犯罪|调查|取证|侦查)|反洗钱|交易信息|防火|保安|消防|密码|信息基础设施|操作|战时|公安.*辨认|种畜|病畜|筛查|预防接种|人体器官|诊疗|器材|报警|应当责任方',q):return
+    if re.search(r'法律|法规|[.0-9]|^第[一二三四五六七八九十百]+|^（[一二三四五六七八九十]+）|侵害|提出|致使|议案|依照|按照|^(?:从事|有|在|就|经|对|由|组织|指导|依据|发出|承担|协调|向|作为|未经|通过|加强|各类|凡|当|申请|允许|执行|建立|坚持|列入|设置|负责|不得|是|以|实施|可|建设|支持|认定|采取|履行|设立|报送|制止|协助|开展|推动|加快|行使|禁止|具有|办理)',who):return
+    if re.search('征兵|系谱|防腐蚀|征召|狩猎|猎捕|食用农产品|开采作业|投抛|投掷|无人机|围猎|火攻|防渗|防挥发|查验|屏蔽|断开连|名录|逃逸|驯养|野生|生殖|菌|检验|害虫|病症|疫情|感染|防御|防护|食源|作物|培育|禁止性|防御|保密|涉密|烟火|突发事件',q):return
+    if re.fullmatch('(?:(?:依法|立即|及时|严格|迅速|有效|积极|主动|分别|立即依法|先行|予以|应急|同时))*采取(?:有效|必要|相应|合理|适当|有关|相关|紧急|其他)?措施|严格保护|依法甄别|依法处理|按照规定|继续办理|加强管理|另行规定|明确管理|依法依规|进行登记|按时完成|履行职责|依法办理|予以处理|依法执行|限期完成|作出处理|立即处理|有关规定|依法落实|相应处理|予以确认',act):return
+    if act.startswith(('、','被申请','责任方','其他','以及','根据','依照','依据','按照','结合','会同','经','的','和','本条例','采取下列','禁止','由','予以支持','尊重并','所在','由其','按照','有权','在规定','并','属于','向有关部门','是','负责','提出有关','及','作为','享有以下','因','基于','取得有关','严格按照','严格依照','随意在','自','利用下列','严格根据','先行取得','已经','事先征得','依法按照','依法经','考虑','以其','被','从其','凭','按照有关','采取措施','接受以下')):return
+    if re.search(r'负责的|[一二三四五六七八九十百千万〇零0-9]+(?:个工作|个|工作)?(?:日|小时|年|月|天)内|(?:情形下|范围|以内|日起|之前|之中|之时|届满|情形|申请人|配偶|近亲属|关系人|在内|为限|为准|为主|条件下|的地点|期间|基础|环境下|流程|方法|处所|的单位|地点|所在地区|的原则|其他单位|的规定进行|的要求进行|的要求|的情况下|的原则|之一|当中|的范围|方面|以及|配套|^逐步|等部门|的基础上|、|……)$',act):return
+    if act.startswith(('在','向','以','对','通过','为','把','将','就','待','按','由','于','凡','当','从','同','用','除','针对','依法向','严格执行','有关','关于','为本','依据')) and re.search(r'地点|下$|起$|处$|事项$|条件$|上午$|月底$|年底$|内$|达到$|时限$|时间$|方式$|日$|期限$|单位$|行为$|申请人$|承载$|导向$|范围$|区域$|地点$|部门$|以下$|标准$|原则$|依据$|任务$|情况$|需要$|制度$|许可$|规定$|方案$|渠道$|批准$|目标$|工作$|对象$|措施$|要求$|不同$|政府$|人员$|场所$|内容$|程序$|精神$|培训$|名义$|单位$|规定的|停止时|为基础|为目的|为条件|为前提|为重点|为依托|为目标|为核心',act):return
+    if re.search('^(?:禁止|严禁)',op) and (who and not who.endswith(('地区','区域','本市','本省','本自治区','全市','区域内','本县','内','范围内','本州','一律','也')) or re.search('^(?:在|向|为|类|采用)|^.*(?:目录|清单|标[志识]|规定)$',act)):return
+    if re.search(r'义务|认为|可能|取消|不再|除非|除.*之外|未履行|告知|不受|不予|无须|公布|不要求|有下|保障|不承担|督促|要求|属于|依法履行|情形|资格|监督|确实|未按|作出|明确|确保|确定|依法享有|规定|违反|如果|^由|^对|^依|^根据|(?:不|未|上|的|所|如|非|是|但|或|与|有|、|和|应|须|以|也|受|并非|其他|除|加强|已|划定|划为|设为|从事|设立|设置|为|制定|严格|任何|取消|擅自|限于|文件|关于|公布|其中|实行|落实|予以|采取|有关|明确|实施|执行|列入|确定|依法|协助|违反|使用|建设|实行|能够|造成|合理|提高|推进|设置|完善|国家|发表|需|责任|未经|必须|声明|享受|行使|引导|支持|包含|处理|发现|认为|开展|建立|一律|下列|加大|设定|规定|范围内的|依照|保护|措施|依据|允许|是否|示范|授权|没有|按照|发挥|采取|参与|积极)$',who):return
+    if re.search(r'^(?:之|不再|不予|不按|的|在下列|有下列|以(?:下|及)|和|及|地|为主|并且|或|与|有|为|由$|将$|是|做出|区域|范围|准予|按规定$|按照规定$|按照国家|符合下列|在本条例|限于|情形|行为|设置的|经营的|要求的|事项|[（(][一二三四])|(?:的|的除外|条件|之一|等|为|以|与|和|及|，|或|也|期限内|时间内|程序|过程中|范围内|基础上|之日起|情况下|以后|之后|之时|必要时|期间|同时|之内|后|前|情形|时|区域内|、|起|按照|通过|根据|依照|但|未经批准|行为人|之|方式|原因|场所内|规定执行的|或者)$',act):return
+    if op=='禁止' and re.search(r'^(?:性|区|标志|行为|令|目录|事项|类|名录|清单|限[制行])|^.*的(?:行为|规定|区域|活动|项目|事项|范围|场所|措施|物品|目录|标志|要求|制度)$',act):return
+    if op in ('可以','有权') and re.search('^(?:导致|产生|直接影响|认定为|作为|证明|反映|预见|表明|显示|用于|分为|享受的)|可供|可能性',act):return
+    if op=='鼓励' and who not in ('','本省','本市','本自治区','本州','本区','本县','国家','社会','省','政府','各级人民政府','县级以上人民政府'):return
+    from scoped_acts import balanced
+    if not balanced(who) or not balanced(act):return
+    return who,op,act
+def undertaking_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',src):
+        if re.search('另有规定|不适用|除外|不受.*限制|是指|所称|情形之一|是否|下列|免于|以下|若未|未履行|不符合|违反|有下列|不得不|不应当|可以不|无需|未按照|应当而|或者不|未按|规定的除外',seg):continue
+        for i,q in enumerate(re.split('[，,]',seg)):
+            if not q or src.count(q)!=1 or not UNDERTAKING_OP.search(q):continue
+            if i and not re.match(r'(?:应当|必须|不得|严禁|可以|有权|鼓励|禁止)',q):continue
+            if i and re.search('列入|属于|认定为|有权要求|需要|未履行|未按|要求|明确|依据.*的规定|任何|判决|下列|按照.*的要求|履行.*的义务|督促|监督|认为|依法确定|委托|是否|禁止性|取消|适用|作为|在.*中规定|公告|发布|不再|含有|有.*之一|尚未|可以不|解释',seg.split(q)[0]):continue
+            tail=seg.split(q,1)[1]
+            if re.match('[，,](?:或者|或|方可|才能|以及|视为|否则|但|[并且还]?未|是指|情形|也可|除|另一|无需|不必|造成|影响|以致|导致|构成|属于|认定为|违反|视情|的|免予|可以不|给予|处以?|责令|由.*处罚)',tail):continue
+            data=undertaking_parse(q)
+            if not data:continue
+            who,op,act=data
+            return [UNDERTAKING[op][0],q,[len(who),len(op),len(act)]]
+def undertaking_render(tag,kind,quote):
+    who,op,act=undertaking_parse(quote)
+    typ,yes,no=UNDERTAKING[op]
+    assert kind==typ
+    return f'''def assess_{tag} (inScope sameCase exceptionApplies : Bool)
+    (facts : String → Option Bool) : Option String :=
+  if inScope && sameCase && !exceptionApplies then
+    (facts "{act}").map fun occurred => if occurred then "{yes}" else "{no}"
+  else none
+theorem rule_{tag} (s c e : Bool) (f : String → Option Bool) :
+    assess_{tag} s c e f = some "{yes}" ↔
+    s = true ∧ c = true ∧ e = false ∧ f "{act}" = some true := by
+  cases h : f "{act}" with
+  | none => simp [assess_{tag}, h]
+  | some v => cases v <;> simp [assess_{tag}, h, and_assoc]
+example : assess_{tag} true true false (fun _ => some true) = some "{yes}" := by decide
+example : assess_{tag} true true false (fun _ => some false) = some "{no}" := by decide
+example : assess_{tag} true true false (fun _ => none) = none := by decide
+example : assess_{tag} true true true (fun _ => some true) = none := by decide
+example : assess_{tag} true false false (fun _ => some true) = none := by decide'''
+
+CLASS_SETS={
+    '单位 个人':['单位和个人','单位或者个人','单位、个人','单位或个人','单位及个人'],
+    '个人 单位':['个人和单位','个人或者单位','个人、单位','个人或单位'],
+    '组织 个人':['组织和个人','组织或者个人','组织、个人','组织或个人','组织及个人'],
+    '公民 法人 其他组织':['公民、法人和其他组织','公民、法人或者其他组织','公民、法人及其他组织','公民、法人、其他组织'],
+    '公民 法人 非法人组织':['公民、法人和非法人组织','公民、法人或者非法人组织','公民、法人、非法人组织'],
+    '法人 其他组织':['法人和其他组织','法人或者其他组织','法人、其他组织'],
+    '法人 非法人组织':['法人和非法人组织','法人或者非法人组织','法人、非法人组织'],
+    '企业 事业单位':['企业、事业单位','企业和事业单位','企业事业单位','企业、事业单位等单位'],
+    '机关 团体 企业 事业单位':['机关、团体、企业事业单位','机关、团体、企业、事业单位','机关、团体、企业和事业单位','机关、团体、企业事业单位等单位'],
+    '国家机关 企业 事业单位 社会团体':['国家机关、企业事业单位、社会团体','国家机关、企业、事业单位和社会团体','国家机关、企业事业单位和社会团体'],
+    '村民委员会 居民委员会':['村民委员会、居民委员会','居民委员会、村民委员会','村民委员会和居民委员会','居民委员会和村民委员会','村民委员会或者居民委员会','居民委员会或者村民委员会','村委会、居委会','居委会、村委会'],
+    '乡人民政府 镇人民政府 街道办事处':['乡镇人民政府、街道办事处','乡镇人民政府和街道办事处','乡（镇）人民政府、街道办事处','乡、镇人民政府和街道办事处','乡、镇人民政府、街道办事处','乡镇人民政府或者街道办事处','乡（镇）人民政府和街道办事处'],
+    '乡人民政府 镇人民政府':['乡、镇人民政府','乡（镇）人民政府','乡镇人民政府','乡和镇人民政府'],
+    '人民法院 人民检察院':['人民法院、人民检察院','人民法院和人民检察院','人民法院或者人民检察院','人民法院、人民检察院等机关'],
+    '监察委员会 人民法院 人民检察院':['监察委员会、人民法院、人民检察院','监察委员会、人民法院和人民检察院'],
+    '人民政府 人民法院 人民检察院':['人民政府、人民法院、人民检察院','人民政府、人民法院和人民检察院'],
+    '人民政府 监察委员会 人民法院 人民检察院':['人民政府、监察委员会、人民法院、人民检察院','人民政府、监察委员会、人民法院和人民检察院'],
+    '工会 共产主义青年团 妇女联合会':['工会、共产主义青年团、妇女联合会','工会、共青团、妇联','工会、共青团、妇女联合会','工会、共产主义青年团和妇女联合会'],
+    '市人民政府 县人民政府':['市、县人民政府','市和县人民政府'],
+    '市人民政府 县人民政府 区人民政府':['市、县（区）人民政府','市、县、区人民政府'],
+    '市人民政府 县人民政府 县级市人民政府 区人民政府':['市、县（市、区）人民政府'],
+    '县人民政府 县级市人民政府 区人民政府':['县（市、区）人民政府'],
+    '市人民政府 区人民政府':['市、区人民政府','市和区人民政府'],
+    '省人民政府 市人民政府 县人民政府':['省、市、县人民政府'],
+    '常务委员会主任 常务委员会副主任 常务委员会秘书长 常务委员会委员':['常务委员会主任、副主任、秘书长、委员','常务委员会主任、副主任、秘书长和委员']}
+CLASS_TABLE={s:labels.split() for labels,choices in CLASS_SETS.items() for s in choices}
+CLASS_PATTERN=re.compile('|'.join(map(re.escape,sorted(CLASS_TABLE,key=len,reverse=True))))
+CLASS_VERB={'应当':'应办事项','有权':'权利事项','可以':'可选事项','必须':'必办事项','不得':'禁止事项','禁止':'禁止事项','严禁':'禁止事项','鼓励':'鼓励事项','负责':'职责范围','享有':'享有事项','履行':'履行事项','承担':'承担事项','给予表彰':'表彰对象','给予奖励':'奖励对象','予以表彰':'表彰对象','予以奖励':'奖励对象'}
+CLASS_KINDS={'地方分句所列主体与事项类别','按并列称谓核对人员和机关范围'}
+KINDS.update(CLASS_KINDS)
+CLASS_INTRO='''import Std
+
+/- 仅判断一个人、单位或机关能否列入本条所摘的对象分支。按原文确定前后修饰语、资格、地域、层级和例外，
+   将简称对应到下列规范称谓。所列类别可各自命中，未列出的对象另核。若为共同职责，匹配一方不代表各方已履职。
+   摘录中的义务、许可、禁止、奖励仅用于区分该事项，具体行为、条件和后果须回到本条其余文字核实。 -/
+namespace LocalLaw.Supplement
+
+'''
+def class_extract(seg):
+    for m in CLASS_PATTERN.finditer(seg):
+        s=m[0]
+        names=CLASS_TABLE[s]
+        before,after=seg[:m.start()],seg[m.end():]
+        if re.search('(?:[副非下从本同上]级以上的?|企业的|个体工商户和|建筑施工|施工|承包|承办|生产经营|用人|用工|经营|有关行政|各该|责任|个人和|经营者和|相关的|行政执法|开发建设|负责|生产|管理|租赁|建设|实施|作业|服务|承运|所有|承租|行政|企事业|事业|医疗|监测|部门和|专门|该|公安|基层|市场|专业|从业|执法|审计|受聘|经营性|污染|运输|培训|派出|责任主体|部队|接收|社会|人民|群众|经济|单位和|集体|农村|企业|行业|基层群众性自治|非营利|人民团体和|以上的|违法|境外|主管|受托|乡镇|街道|劳动|环保|村民|所指的|不含|不包括|属于|以外|违反|禁止设立|排除|未经|禁止成立)$',before) and names[0] in ('单位','组织','个人'):continue
+        if names[0] in ('单位','组织','个人') and not (not before or re.search('(?:[，、：:）]|的|任何|一切|有关|各|其他|所有|相关|对|给|向|允许|禁止|严禁|鼓励|支持|动员|组织|各类|相关|涉及|委托|要求|有权要求|帮助|引导|会同|以及|及|和)$',before)):continue
+        if re.search('不包括|不适用|排除|除外|系指|不属于|不得由|以外|不含|所称|以下统称|另有规定',seg):continue
+        if re.match('^(?:的?负责人|的?工作(?:部门|人员|机构)|的?组成|的?代表|办公室|的?主要|的?专门|的?所属|有关部门|有关负责人|主管|部门|代表|的?选举|的?办事机构|的?委员|的?职工|的?人员|所属|任免|的?成员|组成人员|以外|除外|之外|及其工作人员|负责的|负责[人制]|领导|的?派出|或者个人的|的?聘用|的?法定|专职|的?负责人员|的?应当|法定|的?雇员|的?管理人员|的?职权|的?职责|的?代理人|的?管辖|的?书记|主任|副主任|的?职务|的?职责|其他成员|的?组建|的?主管|的?实际|和个人的|机关|设立的|以上|的?职能)',after):continue
+        if re.search('社会团体和其他|其他法人或|有关单位或|个人以外|公民[及和]$|社会团体、社会$|[^，、和及或（）]非法$|村民小组和$|县级$|非$|每一个$|股份合作$|股份制$|市场经营$|党政$|的组织和$|只有$|行政执法机关的$|事业$|申请设立$|任命$|乡镇$|特定的$|检察机关以外$|有关组织$|不得以$|同意$|仅限$|特定$|草案$|各部门$|住房城乡建设$|公民个人和$|禁止任何人以$',before):continue
+        pre=re.search(r'(禁止|严禁|鼓励)(任何|所有|一切|各类|有关)?$',before)
+        post=re.match(r'(，?)(?:都|也|均|还|依法|分别|，依法|，均)?(应当|有权|必须|不得|可以|享有|承担|履行|负责(?!人|制|的)|给予表彰|予以表彰|给予奖励|予以奖励)',after)
+        if post and not pre:
+            q=s+post[0]
+            return q,s,CLASS_VERB[post[2]]
+        if pre and not post:
+            return pre[0]+s,s,CLASS_VERB[pre[1]]
+        if re.search('的|以|[一-龥]单位和个人',after[:1]):continue
+        if not re.match('^(?:[，、。；;：:]|和|或|以及|等|及其|依法|$|共同|联合|在|对|有义务|应|要|按照|根据|开展|建立|参与|发现|协助|组织|提供|落实|主管|分别|实施|加强|履行|支持|指导|实行|保证|处理|执行|主管|依照|享受|办理|提出|受理|检查|审理|进行|维护|做好|配合|决定|负责|制定|调查|制止|报告|需要|因|查处|依|管理|批准|和其他|与|有权|违反|自|作出|参加|缴纳|经|从事|无权|依|通过|处理|实行|报告|有|将|未)',after):continue
+        return s,s,'原文并列范围'
+def class_select(text):
+    src=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',src):
+        z=class_extract(seg)
+        if not z:continue
+        q,s,role=z
+        if src.count(q)!=1:continue
+        return ['地方分句所列主体与事项类别' if role!='原文并列范围' else '按并列称谓核对人员和机关范围',q,[len(CLASS_TABLE[s]),len(s),len(q)]]
+def class_render(tag,kind,quote):
+    q,s,role=class_extract(quote)
+    assert q==quote and (kind=='地方分句所列主体与事项类别')==(role!='原文并列范围')
+    names=CLASS_TABLE[s]
+    xs='['+', '.join('"'+n+'"' for n in names)+']'
+    return f'''def participants_{tag} : List String := {xs}
+def inClass_{tag} (sameProvision qualifiersMet excluded : Bool) (category : String) : Bool :=
+  sameProvision && qualifiersMet && !excluded && decide (category ∈ participants_{tag})
+def roleFor_{tag} (p q e : Bool) (cat : String) : Option String :=
+  if inClass_{tag} p q e cat then some "{role}" else none
+theorem rule_{tag} (p q e : Bool) (cat : String) :
+    roleFor_{tag} p q e cat = some "{role}" ↔
+    p = true ∧ q = true ∧ e = false ∧ cat ∈ participants_{tag} := by
+  simp [roleFor_{tag}, inClass_{tag}, and_assoc]
+example : roleFor_{tag} true true false "{names[0]}" = some "{role}" := by decide
+example : roleFor_{tag} true true false "{names[-1]}" = some "{role}" := by decide
+example : roleFor_{tag} true true false "未列入的其他类别" = none := by decide
+example : roleFor_{tag} true false false "{names[0]}" = none := by decide
+example : roleFor_{tag} true true true "{names[0]}" = none := by decide'''
+
+LOCAL_TIERS={'县级以上':'县级以上地方机关的种类和层级','同级':'同级机关与参照层级的匹配','上一级':'上一级机关与直接上级的匹配','本级':'本级机关与本地层级的匹配'}
+LOCAL_TIER_KINDS=set(LOCAL_TIERS.values())
+KINDS.update(LOCAL_TIER_KINDS)
+LOCAL_TIER_INTRO='''import Std
+
+/- 按原文核对机关种类及其在地方层级中的位置，核对一个必要条件。主体在分句中的角色、权限事项、辖区和限定范围另核。
+   只在已查清的地方建制内，县级含旗县，地级含自治州，省级含自治区和直辖市。具体市和区的行政级别须另核。
+   本级、同级以原条所指参照机关为准。上一级取已核实的直属关系，省直管等情形不按固定级差计算。
+   不据此推断某机关独立享有完整权限，未匹配也不排除其他条款。 -/
+namespace LocalLaw.Supplement
+
+'''
+LOCAL_TIER_HEAD=re.compile(r'((?:旗)?县级以上(?:地方)?(?:各级)?|本级|同级|上一级)((?:地方)?人民代表大会常务委员会|人民代表大会常委会|人民代表大会|人大常委会|人民检察院|监察委员会|人民法院|(?:人民政府)?(?:有关主管部门|有关部门|公安机关(?:交通管理部门)?|财政部门|司法行政部门|民政部门|市场监督管理部门|审计机关|教育督导委员会|[一-龥]{1,12}?(?:行政主管部门|行政管理部门|监督管理部门|主管部门|行政部门|管理机构|主管机构|管理部门|主管机关|执法部门|监督机构|工作委员会|工作机构))|人民政府)')
+def local_tier_parts(q):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if any(z.search(q) for z in (SKIP,FILTER,EXTRA)):return
+    m=LOCAL_TIER_HEAD.fullmatch(q)
+    if not m:return
+    level,office=m.groups()
+    if '县级' in level:level='县级以上'
+    dept=office.removeprefix('人民政府')
+    if re.search('参加|报告|经由|应当|其他|本级|同级|有关单位|会同|应急|政府|委托|或者|上级|依法|批准|机关的|行政机关的|设立|按照|涉及|确定|负责|授权|组织|由|下级|领导|和其他|制定|提出|必要|指定|在|设置|所属|以上|作出|下设|指导|检验|检疫|防疫|应|兵役|主管部门的|有关的|武装|检验|相关的|监测|血液|传染|疾病|防空|军事|卫生防疫|枪|军|监察机构的|及其|生物|认定|有关工作|按照|安排|推动|明确|批准|中负责|协同|同|部门的|和有关|的|分别|规划和建设|该|所辖|级别|及有关|牵头|交由|登记|转交|报送|提出|对|依法|要求|后|处理|派出|向|将|通知|规定|根据|从事',dept):return
+    if dept.startswith(('或','与','和','其','委托','由','主管部门','行政管理部门','行政主管部门','管理部门')) and not office.startswith('人民政府'):return
+    return level,office
+def local_tier_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',body):
+        if re.search('《[^》]*(?:县级以上|本级|同级|上一级)|不包括|除外|不适用',seg):continue
+        for m in LOCAL_TIER_HEAD.finditer(seg):
+            q=m[0]
+            if body.count(q)!=1:continue
+            tail=seg[m.end():]
+            if not re.match(r'^(?:$|[，、]|参加|和|或者|以及|及其|等|依法|组织|负责|会同|按照|规定|承担|制定|指定|设立|成立|向|委托|交办|报送|批准|审议|审查|处理|执行|进行|根据|作出|主管|具有|实施|监督|有权|保障|加强|主办|建立|统筹|统一|任免|任命|决定|召集|选举|提出|应当|必须|可以|不得|受理|予以|依照|对|在|将|认定|安排|及时|给予|定期|采取|下达|管理|要|研究|审定|开展|通过|依照|负责|编制|备案|协调|责令|履行|直接|公布|报告|提交|责成|派出|指导|分别|审计|调查|检查|所属|分管|办理|确定|批准|或者|为|查处|确认|的)',tail):continue
+            if tail.startswith(('负责人','负责的','所属的','选举委员会','组成人员','的有关部门','的业务主管','的负责人','的派出','的工作机构','的职能','的主管','的其他','的有关主管','的专门','及其工作人员','及其主要','主管部门','组织部门','管理部门','的组成人员','会议','负责此','负责该')):continue
+            v=local_tier_parts(q)
+            if v:return [LOCAL_TIERS[v[0]],q,[len(m[1]),len(m[2])]]
+def local_tier_render(tag,kind,quote):
+    level,office=local_tier_parts(quote)
+    assert LOCAL_TIERS[level]==kind
+    if level=='县级以上':
+        pred='tier ∈ ["县级", "地级", "省级"]'
+        good,bad='县级','乡级'
+    elif level=='上一级':
+        pred='directSuperior = some tier'
+        good,bad='地级','县级'
+    else:
+        pred='tier = reference'
+        good,bad='县级','地级'
+    ref='reference' if level in ('同级','本级') else '_reference'
+    parent='directSuperior' if level=='上一级' else '_directSuperior'
+    return f'''def tierCheck_{tag} (localMatter jurisdiction : Bool)
+    (body tier {ref} : String) ({parent} : Option String) : Bool :=
+  decide (localMatter = true ∧ jurisdiction = true ∧ body = "{office}" ∧ {pred})
+theorem rule_{tag} (m j : Bool) (o tier reference : String) (directSuperior : Option String) :
+    tierCheck_{tag} m j o tier reference directSuperior = true ↔
+    m = true ∧ j = true ∧ o = "{office}" ∧ {pred} := by
+  simp [tierCheck_{tag}]
+example : tierCheck_{tag} true true "{office}" "{good}" "县级" (some "地级") = true := by decide
+example : tierCheck_{tag} true true "{office}" "{bad}" "县级" (some "地级") = false := by decide
+example : tierCheck_{tag} true true "其他机关" "{good}" "县级" (some "地级") = false := by decide
+example : tierCheck_{tag} true false "{office}" "{good}" "县级" (some "地级") = false := by decide'''
+
 INTRO='''import LocalLaw.OfficeRemits
 
 /- 按句中明示的主体和整段事项核对记录。身份、权限地域、适用条件和例外另查。
@@ -439,6 +729,10 @@ open LocalLaw.OfficeRemits
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in LOCAL_TIER_KINDS:return local_tier_render(tag,kind,quote)
+    if kind in CLASS_KINDS:return class_render(tag,kind,quote)
+    if kind in UNDERTAKING_KINDS:return undertaking_render(tag,kind,quote)
+    if kind in CONTACT_KINDS:return contact_render(tag,kind,quote)
     if kind in LEVEL_KINDS:return level_render(tag,kind,quote)
     if kind in ALLOCATION_KINDS:return allocation_render(tag,kind,quote)
     if kind in MANDATE_KINDS|PORTFOLIO_KINDS:return mandate_render(tag,kind,quote)

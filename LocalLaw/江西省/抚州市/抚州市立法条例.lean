@@ -51,3 +51,49 @@ example : ¬ terminationRequired true false true true 0 2 := by
   decide
 
 end LocalLaw.«江西省».«抚州市».«抚州市立法条例»
+
+
+/- 《抚州市立法条例》
+抚州市人民代表大会 · 索引公布日 2017-03-31，施行日 2017-03-31
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127ebed102b9d
+-/
+
+namespace LocalLaw.«江西省».«抚州市».«抚州市立法条例».Extra56
+
+/- 原文
+第五十六条　交付市人民代表大会全体会议表决未获得通过，或者虽然获得市人民代表大会会议通过但省人民代表大会常务委员会不予批准的法规案，如果提案人认为必须制定该法规，可以按照本条例规定的程序重新向市人民代表大会提出，由主席团决定是否列入市人民代表大会会议议程。
+交付市人民代表大会常务委员会会议表决未获得通过，或者虽然获得市人民代表大会常务委员会会议通过但省人民代表大会常务委员会不予批准的法规案，如果提案人认为必须制定该法规，可以按照本条例规定的程序重新向市人民代表大会常务委员会提出，由主任会议决定是否列入市人民代表大会常务委员会会议议程。
+-/
+
+/- 两款全文。原机关未通过或省人大常委会不予批准时，提案人认为必须制定且遵照规定程序的，可以向原机关重提。市人大会议议程由主席团决定，市人大常委会会议议程由主任会议决定。 -/
+inductive LegislativeBody where
+  | congress | standingCommittee
+
+inductive ReviewOutcome where
+  | failedLocalVote | deniedProvincialApproval | approved
+
+inductive AgendaAuthority where
+  | presidium | councilOfChairpersons
+
+def resubmission (body : LegislativeBody) (outcome : ReviewOutcome)
+    (proposerConsidersNecessary followsPrescribedProcedure : Bool) :
+    Option (LegislativeBody × AgendaAuthority) :=
+  match outcome with
+  | .approved => none
+  | .failedLocalVote | .deniedProvincialApproval =>
+    if proposerConsidersNecessary && followsPrescribedProcedure then
+      match body with
+      | .congress => some (.congress, .presidium)
+      | .standingCommittee => some (.standingCommittee, .councilOfChairpersons)
+    else none
+
+theorem standing_committee_resubmission :
+    resubmission .standingCommittee .deniedProvincialApproval true true =
+      some (.standingCommittee, .councilOfChairpersons) := rfl
+
+example : resubmission .congress .failedLocalVote true true =
+    some (.congress, .presidium) := rfl
+example : resubmission .congress .deniedProvincialApproval true false = none := rfl
+example : resubmission .standingCommittee .approved true true = none := rfl
+
+end LocalLaw.«江西省».«抚州市».«抚州市立法条例».Extra56

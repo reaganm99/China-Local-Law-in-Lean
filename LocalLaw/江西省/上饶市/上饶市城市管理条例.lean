@@ -46,3 +46,66 @@ example : ¬ transferComplies true false true 6 :=
   lateRequiredTransferFails true false true 6 (Or.inl rfl) (by decide)
 
 end LocalLaw.«江西省».«上饶市».«上饶市城市管理条例»
+
+
+/- 《上饶市城市管理条例》
+上饶市人民代表大会常务委员会 · 索引公布日 2017-12-15，施行日 2018-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282ca2ed6fc3
+-/
+
+namespace LocalLaw.«江西省».«上饶市».«上饶市城市管理条例».Extra27
+
+/- 原文
+第二十七条　禁止下列破坏公共排水设施的行为：
+1.  堵塞、占压、拆卸、移动、挖掘公共排水设施；
+2.  向公共排水设施倾倒垃圾、渣水、施工泥浆等废弃物；
+（三）在雨水、污水分流地区将污水排入雨水管网；
+（四）其他破坏公共排水设施的行为。
+-/
+
+/- 公共排水设施及雨污分流地区的雨水管网。列举破坏排水设施的行为，另包含向公共排水设施倾倒废弃物、雨污分流地区将污水排入雨水管网及其他破坏行为 -/
+inductive PublicDrainageConduct where
+  | block | occupyOrPress | dismantle | move | excavate | dumpWaste
+  | sewageIntoStormSewer (separatedArea : Bool)
+  | otherDamage | other
+
+def drainageConductProhibited : PublicDrainageConduct → Bool
+  | .sewageIntoStormSewer separatedArea => separatedArea
+  | .other => false
+  | _ => true
+
+theorem separatedStormSewerDischargeProhibited :
+    drainageConductProhibited (.sewageIntoStormSewer true) = true := by decide
+
+example : drainageConductProhibited (.sewageIntoStormSewer false) = false := by decide
+example : drainageConductProhibited .dumpWaste = true := by decide
+
+/- 原文
+第四十九条　禁止下列造成环境污染的行为：
+1.  对树木、花草喷洒剧毒、高毒农药；
+（二）露天焚烧秸秆、落叶等产生烟尘污染的物质；
+（三）焚烧沥青、油毡、橡胶、塑料、皮革、垃圾以及其他产生有毒有害烟尘和恶臭气体的物质；
+（四）在县级以上人民政府禁止的时段和区域内燃放烟花爆竹。
+-/
+
+/- 污染行为，第一项农药毒性按既定类别输入。禁止对树木花草喷洒剧毒、高毒农药，露天焚烧产生烟尘污染的物质，焚烧列举物质或其他产生有毒有害烟尘和恶臭气体的物质，以及在县级以上政府禁止的时段和区域内燃放烟花爆竹 -/
+inductive PollutingConduct where
+  | sprayPlants (extremeOrHighToxicity : Bool)
+  | openBurning (causesSmokePollution : Bool)
+  | burning (listedMaterial toxicHarmfulSmokeAndOdor : Bool)
+  | fireworks (countyLevelOrAbove prohibitedTime prohibitedArea : Bool)
+
+def pollutionProhibited : PollutingConduct → Bool
+  | .sprayPlants toxic => toxic
+  | .openBurning smoke => smoke
+  | .burning listed smokeAndOdor => listed || smokeAndOdor
+  | .fireworks government time area => government && time && area
+
+theorem fireworksInRestrictedTimeAndAreaProhibited :
+    pollutionProhibited (.fireworks true true true) = true := by decide
+
+example : pollutionProhibited (.fireworks true true false) = false := by decide
+example : pollutionProhibited (.openBurning true) = true := by decide
+example : pollutionProhibited (.sprayPlants false) = false := by decide
+
+end LocalLaw.«江西省».«上饶市».«上饶市城市管理条例».Extra27

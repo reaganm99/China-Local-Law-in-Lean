@@ -2,7 +2,7 @@
 
 [返回黑龙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **26 件**。其中 24 件合计 **805 条**，2 件条数待核。已开始 24 件，含 759 条规则和 24 条施行日。
+候选 **26 件**。其中 24 件合计 **805 条**，2 件条数待核。已开始 24 件，含 770 条规则和 24 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -126,6 +126,28 @@ example : legislativeDraftReadyForPublication true true false = false := by deci
 ### [齐齐哈尔市人民代表大会常务委员会议事规则](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585199c701259)
 
 索引公布日 2022-12-27，施行日 2023-01-01。
+
+> 第四条　常务委员会审议议案、报告和决定事项，实行民主集中制原则，充分发扬民主，集体行使职权**。
+
+[第 4 条 · 常务委员会审议议案、报告和决定事项 · 查看 Lean 形式化](齐齐哈尔市人民代表大会常务委员会议事规则.lean#L78)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常务委员会审议议案、报告和决定事项。实行民主集中制，充分发扬民主，集体行使职权。 -/
+def deliberationPrinciples (democraticCentralism fullDemocracy collectiveAuthority : Bool) : Bool :=
+  democraticCentralism && fullDemocracy && collectiveAuthority
+
+theorem deliberationPrinciplesTogether (democraticCentralism fullDemocracy collectiveAuthority : Bool) :
+    deliberationPrinciples democraticCentralism fullDemocracy collectiveAuthority = true ↔ democraticCentralism = true ∧ fullDemocracy = true ∧ collectiveAuthority = true := by
+  simp [deliberationPrinciples, Bool.and_eq_true, and_assoc]
+
+example : deliberationPrinciples true true true = true := by decide
+example : deliberationPrinciples true true false = false := by decide
+```
+
+</details>
 
 > 第十七条　法规案应当在常务委员会会议召开四十五日前，其他议案应当在会议召开十日前，送交有关专门委员会或者常务委员会工作机构。临时召集的常务委员会会议除外。
 > 向常务委员会提出议案，应当同时提出议案文本和说明。
@@ -512,6 +534,54 @@ example : ¬ waterProcedureCompliant false false true false false false := by
 
 索引公布日 2017-08-30，施行日 2017-08-30。
 
+> 第三条　城市供热应当遵循"统一规划、属地管理、安全运营、规范服务、保证质量、节能环保"的原则。
+
+[第 3 条 · 城市供热原则中非安全操作部分 · 查看 Lean 形式化](齐齐哈尔市城市供热管理规定.lean#L60)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 城市供热原则中非安全操作部分。城市供热遵循统一规划、属地管理、规范服务、保证质量及节能环保原则。 -/
+def heatingPrinciples (unifiedPlanning localManagement standardService qualityAssurance energySaving environmentalProtection : Bool) : Bool :=
+  unifiedPlanning && localManagement && standardService && qualityAssurance && energySaving && environmentalProtection
+
+theorem heatingPrinciplesTogether (unifiedPlanning localManagement standardService qualityAssurance energySaving environmentalProtection : Bool) :
+    heatingPrinciples unifiedPlanning localManagement standardService qualityAssurance energySaving environmentalProtection = true ↔ unifiedPlanning = true ∧ localManagement = true ∧ standardService = true ∧ qualityAssurance = true ∧ energySaving = true ∧ environmentalProtection = true := by
+  simp [heatingPrinciples, Bool.and_eq_true, and_assoc]
+
+example : heatingPrinciples true true true true true true = true := by decide
+example : heatingPrinciples true true true true true false = false := by decide
+```
+
+</details>
+
+> 第十一条　本市供热的起止时间为当年10月15日至次年4月15日。
+
+[第 11 条 · 本市跨年度供热起止日期 · 查看 Lean 形式化](齐齐哈尔市城市供热管理规定.lean#L75)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本市跨年度供热起止日期。按月日排序，10月15日开始，次年4月15日结束。 -/
+def heatingDate (seasonYear year month day : Nat) : Bool :=
+  let monthDay := month * 100 + day
+  decide ((year = seasonYear ∧ 1015 ≤ monthDay) ∨
+    (year = seasonYear + 1 ∧ monthDay ≤ 415))
+
+theorem heatingEndpointsIncluded (seasonYear : Nat) :
+    heatingDate seasonYear seasonYear 10 15 = true ∧
+      heatingDate seasonYear (seasonYear + 1) 4 15 = true := by
+  simp [heatingDate]
+
+example : heatingDate 2020 2021 4 15 = true := by decide
+example : heatingDate 2020 2020 10 14 = false := by decide
+example : heatingDate 2020 2021 4 16 = false := by decide
+```
+
+</details>
+
 > 第十二条　热用户办理供热合同更名的，原热用户应当在办理更名手续前，与供热单位结清热费。
 
 [第 12 条 · 供热合同更名时原用户的结费义务 · 查看 Lean 形式化](齐齐哈尔市城市供热管理规定.lean#L11)
@@ -537,6 +607,34 @@ example : heatRenameCompliant true true 3 4 := by
 example : ¬ heatRenameCompliant true true 4 4 := by
   unfold heatRenameCompliant
   decide
+```
+
+</details>
+
+> 第十八条　未实行热计量收费的房屋，层高超过3.2米的，每超过0.1米，加收基本热价的3%。文化、教育、体育以及保护建筑等公共事业性建筑加收至100%为上限。
+
+[第 18 条 · 未实行热计量收费且层高在整分米刻度的房屋 · 查看 Lean 形式化](齐齐哈尔市城市供热管理规定.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 未实行热计量收费且层高在整分米刻度的房屋。以32分米为基准，每多1分米加收基本热价的3%；公共事业性建筑加收上限为100%。 -/
+def heatingSurchargePercent (metered publicBuilding : Bool) (heightDm : Nat) : Nat :=
+  if metered then 0
+  else
+    let percent := (heightDm - 32) * 3
+    if publicBuilding then min percent 100 else percent
+
+theorem publicBuildingSurchargeCapped (heightDm : Nat) :
+    heatingSurchargePercent false true heightDm ≤ 100 := by
+  exact Nat.min_le_right _ _
+
+example : heatingSurchargePercent false false 33 = 3 := by decide
+example : heatingSurchargePercent false false 32 = 0 := by decide
+example : heatingSurchargePercent true false 33 = 0 := by decide
+example : heatingSurchargePercent false true 66 = 100 := by decide
+example : heatingSurchargePercent false false 66 = 102 := by decide
 ```
 
 </details>
@@ -616,6 +714,28 @@ example : roadParkingRequirementsMet true false true = false := by decide
 ### [齐齐哈尔市市容和环境卫生管理条例](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183d3f7adea37c9)
 
 索引公布日 2022-08-30，施行日 2022-10-01。
+
+> 第三条　本市市容和环境卫生工作，实行统一领导、分级负责、公众参与、社会监督、绿色安全的原则。
+
+[第 3 条 · 市容和环境卫生工作原则 · 查看 Lean 形式化](齐齐哈尔市市容和环境卫生管理条例.lean#L46)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市容和环境卫生工作原则。实行统一领导、分级负责、公众参与、社会监督、绿色安全。 -/
+def sanitationPrinciples (unifiedLeadership tieredResponsibility publicParticipation socialOversight greenSafety : Bool) : Bool :=
+  unifiedLeadership && tieredResponsibility && publicParticipation && socialOversight && greenSafety
+
+theorem sanitationPrinciplesTogether (unifiedLeadership tieredResponsibility publicParticipation socialOversight greenSafety : Bool) :
+    sanitationPrinciples unifiedLeadership tieredResponsibility publicParticipation socialOversight greenSafety = true ↔ unifiedLeadership = true ∧ tieredResponsibility = true ∧ publicParticipation = true ∧ socialOversight = true ∧ greenSafety = true := by
+  simp [sanitationPrinciples, Bool.and_eq_true, and_assoc]
+
+example : sanitationPrinciples true true true true true = true := by decide
+example : sanitationPrinciples true true true true false = false := by decide
+```
+
+</details>
 
 > 第二十三条　道路维修与养护，供水、排水、供电、供热、供气、通信等管线工程建设、维护、清疏，以及更换各类公共设施等可能产生废弃物的，施工单位应当在施工前向市容环境卫生行政主管部门备案，施工后应当及时清理，恢复场地原貌，不得乱堆乱放。
 
@@ -733,6 +853,97 @@ example : tourismApprovalPrerequisites true true false true = false := by decide
 
 施行日 1998-08-18。
 
+> 第一条　根据《中华人民共和国宪法》和《黑龙江省城市民族工作条例》，结合梅里斯达斡尔族区政治、经济、文化等情况和特点，制定本条例。
+
+[第 1 条 · 制定依据及地方情况 · 查看 Lean 形式化](齐齐哈尔市梅里斯达斡尔族区条例.lean#L88)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 制定依据及地方情况。同时体现宪法、省条例依据及本区政治、经济、文化等情况和特点。 -/
+def enactmentFactors (constitution provincialRule districtCharacteristics : Bool) : Bool :=
+  constitution && provincialRule && districtCharacteristics
+
+theorem enactmentFactorsTogether (constitution provincialRule districtCharacteristics : Bool) :
+    enactmentFactors constitution provincialRule districtCharacteristics = true ↔ constitution = true ∧ provincialRule = true ∧ districtCharacteristics = true := by
+  simp [enactmentFactors, Bool.and_eq_true, and_assoc]
+
+example : enactmentFactors true true true = true := by decide
+example : enactmentFactors true true false = false := by decide
+```
+
+</details>
+
+> 第二条　梅里斯达斡尔族区是经国务院批准恢复的民族区，是由齐齐哈尔市管辖的市辖区。
+
+[第 2 条 · 梅里斯达斡尔族区的法定地位 · 查看 Lean 形式化](齐齐哈尔市梅里斯达斡尔族区条例.lean#L103)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 梅里斯达斡尔族区的法定地位。经国务院批准恢复的民族区，由齐齐哈尔市管辖。 -/
+def districtStatus (restoredAsEthnicDistrict : Bool) (approver municipality : String) : Bool :=
+  restoredAsEthnicDistrict && approver == "国务院" && municipality == "齐齐哈尔市"
+
+theorem districtStatusEstablished : districtStatus true "国务院" "齐齐哈尔市" = true := by decide
+
+example : districtStatus true "国务院" "齐齐哈尔市" = true := by decide
+example : districtStatus true "省人民政府" "齐齐哈尔市" = false := by decide
+example : districtStatus true "国务院" "哈尔滨市" = false := by decide
+```
+
+</details>
+
+> 第四条　梅里斯达斡尔族区国家机关保证宪法和法律在本地执行，积极完成市人民政府交给的各项任务。
+
+[第 4 条 · 梅里斯达斡尔族区国家机关 · 查看 Lean 形式化](齐齐哈尔市梅里斯达斡尔族区条例.lean#L117)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 梅里斯达斡尔族区国家机关。保证宪法和法律在当地执行，积极完成市人民政府交给的各项任务。 -/
+def districtDuties (enforceConstitution enforceLaws activelyCompleteCityTasks : Bool) : Bool :=
+  enforceConstitution && enforceLaws && activelyCompleteCityTasks
+
+theorem districtDutiesTogether (enforceConstitution enforceLaws activelyCompleteCityTasks : Bool) :
+    districtDuties enforceConstitution enforceLaws activelyCompleteCityTasks = true ↔ enforceConstitution = true ∧ enforceLaws = true ∧ activelyCompleteCityTasks = true := by
+  simp [districtDuties, Bool.and_eq_true, and_assoc]
+
+example : districtDuties true true true = true := by decide
+example : districtDuties true true false = false := by decide
+```
+
+</details>
+
+> 第六条　梅里斯达斡尔族区各民族都有使用和发展本民族语言文字的自由，都有保持或者改革自己风俗习惯的自由。
+
+[第 6 条 · 本区各民族 · 查看 Lean 形式化](齐齐哈尔市梅里斯达斡尔族区条例.lean#L132)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本区各民族。保障各民族使用和发展自己语言文字、保持或改革自己风俗习惯的自由。 -/
+inductive CulturalAction where
+  | useLanguage | developLanguage | retainCustom | reformCustom | other
+  deriving DecidableEq
+
+def culturalFreedom (action : CulturalAction) (actorGroup subjectGroup : Nat) : Bool :=
+  (actorGroup == subjectGroup) && decide (action ≠ .other)
+
+theorem ownLanguageDevelopmentProtected (group : Nat) :
+    culturalFreedom .developLanguage group group = true := by
+  simp [culturalFreedom]
+
+example : culturalFreedom .reformCustom 2 2 = true := by decide
+example : culturalFreedom .retainCustom 2 3 = false := by decide
+```
+
+</details>
+
 > 第九条　梅里斯达斡尔族区人民代表大会代表中，各民族都应当有适当的名额，其中达斡尔族代表应占百分之二十以上。
 
 [第 9 条 · 区人大代表民族名额 · 查看 Lean 形式化](齐齐哈尔市梅里斯达斡尔族区条例.lean#L11)
@@ -817,6 +1028,60 @@ example : governmentComposition true 1 true true := by
 example : ¬ governmentComposition true 1 true false := by
   unfold governmentComposition
   decide
+```
+
+</details>
+
+> 第十八条　梅里斯达斡尔族区的农业、牧业、渔业及其他重要产业所需生产资料的供应应列入计划，并给予优先安排，适当照顾。
+
+[第 18 条 · 本区农业、牧业、渔业及其他重要产业所需生产资料 · 查看 Lean 形式化](齐齐哈尔市梅里斯达斡尔族区条例.lean#L151)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本区农业、牧业、渔业及其他重要产业所需生产资料。该类生产资料的供应须列入计划，并优先安排和适当照顾。 -/
+inductive DistrictIndustry where
+  | agriculture | animalHusbandry | fisheries | otherImportant | other
+
+def supplyRuleApplies (industry : DistrictIndustry) (needed : Bool) : Bool :=
+  match industry with
+  | .other => false
+  | _ => needed
+
+def supplyArrangements (planned prioritized accommodated : Bool) : Bool :=
+  planned && prioritized && accommodated
+
+theorem importantIndustrySuppliesCovered :
+    supplyRuleApplies .otherImportant true = true ∧
+      supplyArrangements true true false = false := by decide
+
+example : supplyRuleApplies .fisheries true = true ∧
+    supplyArrangements true true true = true := by decide
+example : supplyRuleApplies .other true = false := by decide
+example : supplyRuleApplies .agriculture false = false := by decide
+```
+
+</details>
+
+> 第二十三条　梅里斯达斡尔族区国家机关和事业单位的人员经费标准应高于其他市辖区。
+
+[第 23 条 · 本区国家机关和事业单位人员经费标准 · 查看 Lean 形式化](齐齐哈尔市梅里斯达斡尔族区条例.lean#L176)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 本区国家机关和事业单位人员经费标准。标准须严格高于其他市辖区的标准。 -/
+def fundingStandardHigher (districtStandard otherDistrictStandard : Nat) : Bool :=
+  decide (otherDistrictStandard < districtStandard)
+
+theorem equalFundingFails (standard : Nat) :
+    fundingStandardHigher standard standard = false := by
+  simp [fundingStandardHigher]
+
+example : fundingStandardHigher 101 100 = true := by decide
+example : fundingStandardHigher 100 100 = false := by decide
 ```
 
 </details>
@@ -1061,19 +1326,19 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 |---|---|---:|---|
 | [齐齐哈尔市中小学校用地保护条例](原文/齐齐哈尔市中小学校用地保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818aabe5969) | 18 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 直接负责事项](条文补录801.lean#L11) · [第 4 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L12) · [6](齐齐哈尔市中小学校用地保护条例.lean#L11) · [第 7 条 · 条件义务](条文补录401.lean#L15) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 10 条 · 禁止](行为规范001.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L28) · [第 12 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 13 条 · 擅自行为限制](条文补录1301.lean#L52) · [第 14 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 15 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 16 条 · 限期指令核对](条文补录2601.lean#L12) · [第 17 条 · 履职行为行政处分核对](条文补录3401.lean#L12) · [第 18 条 · 施行日](条文补录14202.lean#L14) |
 | [齐齐哈尔市人民代表大会及其常务委员会立法条例](原文/齐齐哈尔市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181968021090196a33f753b4890) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 7 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 8 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [10](齐齐哈尔市人民代表大会及其常务委员会立法条例.lean#L11) · [11](齐齐哈尔市人民代表大会及其常务委员会立法条例.lean#L27) · [第 12 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 14 条 · 主体许可行为](条文补录901.lean#L12) · [15](齐齐哈尔市人民代表大会及其常务委员会立法条例.lean#L43) · [第 16 条 · 直接负责事项](条文补录801.lean#L26) · [第 17 条 · 可选承办与办理环节](条文补录6501.lean#L10) · [第 18 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 21 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 22 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 23 条 · 派员职责核对](条文补录2801.lean#L13) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 27 条 · 过半数](条文补录101.lean#L13) · [第 28 条 · 主体许可行为](条文补录901.lean#L25) · [第 29 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 30 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 31 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 32 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 33 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 34 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 35 条 · 条件义务](条文补录401.lean#L41) · [第 36 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 37 条 · 邀请职责核对](条文补录2801.lean#L26) · [第 38 条 · 数量下限](条文补录101.lean#L26) · [第 39 条 · 阶段义务](条文补录501.lean#L15) · [第 40 条 · 事前授权分支核对](条文补录3701.lean#L12) · [第 41 条 · 可选决策程序](条文补录3101.lean#L26) · [第 42 条 · 过半数](条文补录101.lean#L38) · [第 43 条 · 条件义务](条文补录401.lean#L54) · [第 44 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 45 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 46 条 · 阶段义务](条文补录501.lean#L28) · [第 47 条 · 期限余量](数值规则.lean#L11) · [第 48 条 · 报告报送要求](条文补录2401.lean#L11) · [第 49 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 50 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 51 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 52 条 · 施行日](条文补录14202.lean#L28) |
-| [齐齐哈尔市人民代表大会常务委员会议事规则](原文/齐齐哈尔市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585199c701259) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 5 条 · 办理程度核对](条文补录2501.lean#L13) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 7 条 · 过半数](条文补录101.lean#L53) · [第 8 条 · 决定审批主体](条文补录2201.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L26) · [第 10 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 11 条 · 邀请职责核对](条文补录2801.lean#L52) · [第 12 条 · 及时办理](条文补录1201.lean#L13) · [第 13 条 · 条件义务](条文补录401.lean#L67) · [第 14 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 15 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [17](齐齐哈尔市人民代表大会常务委员会议事规则.lean#L11) · [第 18 条 · 可选办理方式](条文补录3101.lean#L68) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 20 条 · 附件内容核对](条文补录3001.lean#L12) · [第 21 条 · 按项核对审议与决定事项](条文补录9301.lean#L12) · [22](齐齐哈尔市人民代表大会常务委员会议事规则.lean#L40) · [第 23 条 · 可选委托记录](条文补录9901.lean#L12) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 25 条 · 期限余量](数值规则.lean#L26) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 27 条 · 义务](行为规范001.lean#L30) · [第 28 条 · 及时办理](条文补录1201.lean#L26) · [第 29 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 30 条 · 报告报送要求](条文补录2401.lean#L24) · [第 31 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 32 条 · 可选行为记录](条文补录9901.lean#L31) · [第 33 条 · 过半数](条文补录101.lean#L66) · [第 34 条 · 及时办理](条文补录1201.lean#L39) · [第 35 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 36 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 37 条 · 施行日](条文补录14202.lean#L42) |
+| [齐齐哈尔市人民代表大会常务委员会议事规则](原文/齐齐哈尔市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585199c701259) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 3 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [4](齐齐哈尔市人民代表大会常务委员会议事规则.lean#L78) · [第 5 条 · 办理程度核对](条文补录2501.lean#L13) · [第 6 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 7 条 · 过半数](条文补录101.lean#L53) · [第 8 条 · 决定审批主体](条文补录2201.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L26) · [第 10 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 11 条 · 邀请职责核对](条文补录2801.lean#L52) · [第 12 条 · 及时办理](条文补录1201.lean#L13) · [第 13 条 · 条件义务](条文补录401.lean#L67) · [第 14 条 · 专门事项的工作原则与地方行动](条文补录18901.lean#L12) · [第 15 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L54) · [17](齐齐哈尔市人民代表大会常务委员会议事规则.lean#L11) · [第 18 条 · 可选办理方式](条文补录3101.lean#L68) · [第 19 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 20 条 · 附件内容核对](条文补录3001.lean#L12) · [第 21 条 · 按项核对审议与决定事项](条文补录9301.lean#L12) · [22](齐齐哈尔市人民代表大会常务委员会议事规则.lean#L40) · [第 23 条 · 可选委托记录](条文补录9901.lean#L12) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 25 条 · 期限余量](数值规则.lean#L26) · [第 26 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 27 条 · 义务](行为规范001.lean#L30) · [第 28 条 · 及时办理](条文补录1201.lean#L26) · [第 29 条 · 书面可选程序核对](条文补录5801.lean#L10) · [第 30 条 · 报告报送要求](条文补录2401.lean#L24) · [第 31 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 32 条 · 可选行为记录](条文补录9901.lean#L31) · [第 33 条 · 过半数](条文补录101.lean#L66) · [第 34 条 · 及时办理](条文补录1201.lean#L39) · [第 35 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 36 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 37 条 · 施行日](条文补录14202.lean#L42) |
 | [齐齐哈尔市住宅物业管理条例](原文/齐齐哈尔市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190b9360c8f405e) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [5](齐齐哈尔市住宅物业管理条例.lean#L11) · [第 6 条 · 鼓励事项](条文补录1501.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L37) · [第 8 条 · 同案履行及禁止核对](条文补录6001.lean#L25) · [第 9 条 · 鼓励事项](条文补录1501.lean#L26) · [第 10 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 11 条 · 日数余量](条文补录001.lean#L14) · [第 12 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 13 条 · 期限余量](数值规则.lean#L40) · [第 14 条 · 日数余量](条文补录001.lean#L28) · [第 15 条 · 业主参与及四分之三同意](条文补录201.lean#L13) · [第 16 条 · 分句条件义务](条文补录601.lean#L14) · [第 17 条 · 遵守执行核对](条文补录3801.lean#L26) · [第 18 条 · 日数余量](条文补录001.lean#L42) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 20 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 21 条 · 依指定依据办理](条文补录1201.lean#L52) · [第 22 条 · 及时办理](条文补录1201.lean#L65) · [23](齐齐哈尔市住宅物业管理条例.lean#L37) · [第 24 条 · 义务](行为规范001.lean#L41) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 26 条 · 并列原则核对](条文补录1401.lean#L13) · [第 27 条 · 分句条件义务](条文补录601.lean#L27) · [第 28 条 · 罚款区间](条文补录001.lean#L57) · [第 29 条 · 罚款区间](条文补录001.lean#L70) · [第 30 条 · 罚款区间](条文补录001.lean#L83) · [第 31 条 · 已有规定转致核对](条文补录3301.lean#L40) · [第 32 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [33](齐齐哈尔市住宅物业管理条例.lean#L52) |
 | [齐齐哈尔市再生资源回收利用管理条例](原文/齐齐哈尔市再生资源回收利用管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a4410180f4acf8e12c02) | 34 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 3 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L48) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 7 条 · 义务](行为规范001.lean#L52) · [8](齐齐哈尔市再生资源回收利用管理条例.lean#L11) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 10 条 · 规划方案核对](条文补录1401.lean#L26) · [第 11 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 12 条 · 期限余量](数值规则.lean#L54) · [第 13 条 · 分项义务](条文补录301.lean#L30) · [第 15 条 · 规定要求核对](条文补录1401.lean#L39) · [第 16 条 · 阶段义务](条文补录501.lean#L41) · [18](齐齐哈尔市再生资源回收利用管理条例.lean#L28) · [第 19 条 · 义务](行为规范001.lean#L56) · [第 20 条 · 分项义务](条文补录301.lean#L52) · [第 21 条 · 鼓励事项](条文补录1501.lean#L40) · [第 22 条 · 日数余量](条文补录001.lean#L96) · [第 23 条 · 规定要求核对](条文补录1401.lean#L52) · [第 24 条 · 分句条件义务](条文补录601.lean#L40) · [第 25 条 · 义务](行为规范001.lean#L60) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 27 条 · 义务](行为规范001.lean#L64) · [第 28 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 29 条 · 罚款区间](条文补录001.lean#L109) · [第 30 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 31 条 · 并列行为核对](条文补录2301.lean#L12) · [第 32 条 · 条件许可行为](条文补录901.lean#L38) · [第 33 条 · 处分对象及认定核对](条文补录14802.lean#L11) · [第 34 条 · 施行日](条文补录14202.lean#L56) |
 | [齐齐哈尔市农业技术推广条例](原文/齐齐哈尔市农业技术推广条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161281bd7235cf9) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L54) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L30) · [第 4 条 · 分项义务](条文补录301.lean#L74) · [第 5 条 · 职责分工事项](条文补录801.lean#L56) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [第 7 条 · 义务](行为规范001.lean#L71) · [第 8 条 · 列举条件择一核对](条文补录4201.lean#L11) · [第 10 条 · 首项核对列明范围](条文补录17501.lean#L12) · [第 11 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 12 条 · 加强工作](条文补录1701.lean#L12) · [第 13 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 16 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 17 条 · 义务](行为规范001.lean#L75) · [第 18 条 · 义务](行为规范001.lean#L79) · [第 19 条 · 数量下限](条文补录101.lean#L80) · [第 20 条 · 义务](行为规范001.lean#L83) · [第 21 条 · 鼓励事项](条文补录1501.lean#L68) · [22](齐齐哈尔市农业技术推广条例.lean#L11) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 24 条 · 许可条件与方式](条文补录2101.lean#L77) · [第 25 条 · 组织活动](条文补录1701.lean#L25) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 27 条 · 义务和禁令分句分别核对](条文补录10301.lean#L12) · [第 28 条 · 义务](行为规范001.lean#L87) · [第 29 条 · 机构身份与应办事项记录](条文补录15001.lean#L10) · [第 30 条 · 义务](行为规范001.lean#L91) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 32 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 33 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L27) · [35](齐齐哈尔市农业技术推广条例.lean#L34) · [第 36 条 · 办理程度核对](条文补录2501.lean#L26) · [第 37 条 · 首项核对列明范围](条文补录17501.lean#L33) · [第 38 条 · 责令事项及前提核对](条文补录13701.lean#L29) · [第 39 条 · 施行日](条文补录001.lean#L124) |
 | [齐齐哈尔市历史街区历史建筑保护条例](原文/齐齐哈尔市历史街区历史建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a5d00180f4b182b22b60) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 3 条 · 原则适用核对](条文补录3801.lean#L68) · [第 4 条 · 职责分工事项](条文补录801.lean#L71) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 6 条 · 指定办理主体与事项](条文补录19601.lean#L7) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [第 8 条 · 鼓励事项](条文补录1501.lean#L82) · [第 9 条 · 周期办理](条文补录1201.lean#L78) · [第 10 条 · 义务](行为规范001.lean#L98) · [第 11 条 · 办理管理主体](条文补录2201.lean#L25) · [第 12 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 13 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 14 条 · 可选行为记录](条文补录9901.lean#L50) · [第 15 条 · 列举条件择一核对](条文补录4201.lean#L25) · [第 16 条 · 分句条件义务](条文补录601.lean#L53) · [第 17 条 · 义务](行为规范001.lean#L102) · [第 18 条 · 事前手续条件分支](条文补录3501.lean#L13) · [第 19 条 · 办理程度核对](条文补录2501.lean#L39) · [第 20 条 · 层级履行核对](条文补录4701.lean#L28) · [第 21 条 · 同案履行及禁止核对](条文补录6001.lean#L40) · [第 23 条 · 条件义务](条文补录401.lean#L80) · [第 24 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 25 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 26 条 · 阶段义务](条文补录501.lean#L54) · [第 27 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 28 条 · 制定编制主体](条文补录2201.lean#L38) · [第 29 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 30 条 · 工作日数余量](条文补录001.lean#L137) · [31](齐齐哈尔市历史街区历史建筑保护条例.lean#L11) · [第 32 条 · 及时办理](条文补录1201.lean#L91) · [第 34 条 · 决定审批主体](条文补录2201.lean#L51) · [第 35 条 · 日数余量](条文补录001.lean#L151) · [第 36 条 · 分项义务](条文补录301.lean#L95) · [第 37 条 · 会同机构与办理环节](条文补录7501.lean#L26) · [第 38 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 39 条 · 清单义务适用](条文补录2001.lean#L13) · [第 40 条 · 期限余量](数值规则.lean#L67) · [第 41 条 · 分句前提与独立义务核查](条文补录19701.lean#L11) · [第 42 条 · 分项禁止](条文补录301.lean#L114) · [第 43 条 · 分句条件义务](条文补录601.lean#L66) · [第 44 条 · 普遍禁止](条文补录701.lean#L14) · [45](齐齐哈尔市历史街区历史建筑保护条例.lean#L26) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 47 条 · 罚款区间](条文补录001.lean#L164) · [第 48 条 · 罚款区间](条文补录001.lean#L182) · [第 49 条 · 处罚条件及认定核对](条文补录13701.lean#L47) · [第 50 条 · 可选行为逐份记录核对](条文补录9101.lean#L48) · [第 53 条 · 施行日](条文补录14202.lean#L70) |
 | [齐齐哈尔市城乡规划条例](原文/齐齐哈尔市城乡规划条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a6130180f4b83ced2b9d) | 61 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L82) · [第 3 条 · 并列原则核对](条文补录1401.lean#L65) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 制定编制主体](条文补录2201.lean#L64) · [第 6 条 · 义务](行为规范001.lean#L109) · [第 7 条 · 加强工作](条文补录1701.lean#L51) · [第 8 条 · 决定审批主体](条文补录2201.lean#L77) · [第 9 条 · 必经手续要求](条文补录3501.lean#L27) · [第 10 条 · 决定审批主体](条文补录2201.lean#L90) · [第 11 条 · 规定要求核对](条文补录1401.lean#L78) · [第 12 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 13 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 14 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 15 条 · 征求职责核对](条文补录2801.lean#L65) · [第 16 条 · 阶段义务](条文补录501.lean#L67) · [第 17 条 · 数量下限](条文补录101.lean#L91) · [第 18 条 · 期限余量](数值规则.lean#L80) · [第 19 条 · 规定要求核对](条文补录1401.lean#L91) · [第 20 条 · 周期办理](条文补录1201.lean#L104) · [第 21 条 · 条件义务](条文补录401.lean#L93) · [第 22 条 · 事前手续条件分支](条文补录3501.lean#L41) · [第 23 条 · 列举情形之一](条文补录301.lean#L134) · [第 24 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 25 条 · 办理程度核对](条文补录2501.lean#L52) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 27 条 · 衔接关系核对](条文补录2701.lean#L12) · [第 28 条 · 规划方案核对](条文补录1401.lean#L104) · [第 29 条 · 分句条件义务](条文补录601.lean#L79) · [第 30 条 · 义务](行为规范001.lean#L113) · [第 31 条 · 规划方案核对](条文补录1401.lean#L117) · [第 32 条 · 事前履责分支核对](条文补录3701.lean#L26) · [第 33 条 · 清单义务适用](条文补录2001.lean#L27) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 35 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 36 条 · 制定编制主体](条文补录2201.lean#L103) · [第 37 条 · 条件义务](条文补录401.lean#L106) · [38](齐齐哈尔市城乡规划条例.lean#L11) · [第 39 条 · 可选行为记录](条文补录9901.lean#L69) · [第 40 条 · 数量上限](条文补录101.lean#L104) · [第 41 条 · 条件禁止](条文补录401.lean#L119) · [第 42 条 · 义务接收对象核对](条文补录2901.lean#L40) · [第 43 条 · 数量上限](条文补录101.lean#L116) · [第 44 条 · 阶段义务](条文补录501.lean#L80) · [第 45 条 · 义务](行为规范001.lean#L117) · [第 46 条 · 义务](行为规范001.lean#L121) · [第 47 条 · 逐项可选行为核对](条文补录7901.lean#L12) · [第 48 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 49 条 · 条件与规范方向核对](条文补录7001.lean#L26) · [第 50 条 · 及时办理](条文补录1201.lean#L117) · [第 51 条 · 任一情形](条文补录001.lean#L198) · [第 52 条 · 限期指令核对](条文补录2601.lean#L26) · [第 53 条 · 限期指令核对](条文补录2601.lean#L40) · [第 54 条 · 限期指令核对](条文补录2601.lean#L54) · [第 55 条 · 责令事项核对](条文补录2601.lean#L68) · [第 56 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 57 条 · 罚款区间](条文补录001.lean#L218) · [第 58 条 · 罚款区间](条文补录001.lean#L232) · [第 59 条 · 数量下限](条文补录101.lean#L127) · [第 60 条 · 处罚条件及认定核对](条文补录13701.lean#L65) · [第 61 条 · 施行日](条文补录14202.lean#L84) |
 | [齐齐哈尔市城市供水用水管理条例](原文/齐齐哈尔市城市供水用水管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080817703add20177182e00b81b45) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L96) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 职责分工事项](条文补录801.lean#L101) · [第 5 条 · 义务](行为规范001.lean#L128) · [第 6 条 · 相邻行为分别核对权利与权利](条文补录17701.lean#L12) · [第 7 条 · 层级履行核对](条文补录4701.lean#L43) · [第 8 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 9 条 · 普遍禁止](条文补录701.lean#L27) · [第 10 条 · 并列两项任务](条文补录1101.lean#L13) · [第 11 条 · 鼓励事项](条文补录1501.lean#L96) · [第 12 条 · 条件义务](条文补录401.lean#L132) · [第 13 条 · 分句条件义务](条文补录601.lean#L92) · [第 14 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 15 条 · 义务](行为规范001.lean#L132) · [第 16 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 17 条 · 并列行为核对](条文补录2301.lean#L26) · [第 18 条 · 及时办理](条文补录1201.lean#L130) · [第 19 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 20 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 21 条 · 逐项禁令核对](条文补录4301.lean#L44) · [第 22 条 · 条件许可行为](条文补录901.lean#L51) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L130) · [24](齐齐哈尔市城市供水用水管理条例.lean#L11) · [第 25 条 · 义务](行为规范001.lean#L136) · [第 26 条 · 义务](行为规范001.lean#L140) · [第 27 条 · 义务](行为规范001.lean#L144) · [第 28 条 · 义务](行为规范001.lean#L148) · [第 29 条 · 提前量](条文补录101.lean#L140) · [第 30 条 · 按时办理](条文补录1201.lean#L143) · [第 31 条 · 义务](行为规范001.lean#L152) · [第 32 条 · 禁止行为](条文补录001.lean#L247) · [第 33 条 · 数量下限](条文补录101.lean#L153) · [第 34 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 35 条 · 义务](行为规范001.lean#L156) · [第 36 条 · 罚款区间](数值规则.lean#L94) · [第 37 条 · 罚款区间](条文补录001.lean#L268) · [第 38 条 · 罚款区间](条文补录001.lean#L281) · [第 39 条 · 罚款区间](条文补录001.lean#L294) · [第 40 条 · 罚款区间](条文补录001.lean#L307) · [第 41 条 · 责令事项及前提核对](条文补录14802.lean#L29) · [第 42 条 · 列明范围的单向归入](条文补录19401.lean#L12) · [第 43 条 · 施行日](条文补录14202.lean#L98) |
-| [齐齐哈尔市城市供热管理规定](原文/齐齐哈尔市城市供热管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161d019351a088c) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L110) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 标准规范核对](条文补录1401.lean#L130) · [第 6 条 · 指定主体实际经办的核对](条文补录14204.lean#L10) · [第 7 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 10 条 · 办理管理主体](条文补录2201.lean#L116) · [12](齐齐哈尔市城市供热管理规定.lean#L11) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 14 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 15 条 · 任一情形](条文补录001.lean#L320) · [第 16 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [19](齐齐哈尔市城市供热管理规定.lean#L33) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 21 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 22 条 · 罚款区间](数值规则.lean#L107) · [第 23 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 24 条 · 施行日](条文补录14202.lean#L112) |
+| [齐齐哈尔市城市供热管理规定](原文/齐齐哈尔市城市供热管理规定.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161d019351a088c) | 24 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L110) · [3](齐齐哈尔市城市供热管理规定.lean#L60) · [第 4 条 · 直接负责事项](条文补录801.lean#L116) · [第 5 条 · 标准规范核对](条文补录1401.lean#L130) · [第 6 条 · 指定主体实际经办的核对](条文补录14204.lean#L10) · [第 7 条 · 义务和义务分句分别核对](条文补录10301.lean#L28) · [第 8 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 9 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 10 条 · 办理管理主体](条文补录2201.lean#L116) · [11](齐齐哈尔市城市供热管理规定.lean#L75) · [12](齐齐哈尔市城市供热管理规定.lean#L11) · [第 13 条 · 建立或设立事项](条文补录1601.lean#L25) · [第 14 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 15 条 · 任一情形](条文补录001.lean#L320) · [第 16 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 17 条 · 明列依据与办理记录核对](条文补录7401.lean#L41) · [18](齐齐哈尔市城市供热管理规定.lean#L94) · [19](齐齐哈尔市城市供热管理规定.lean#L33) · [第 20 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 21 条 · 依法办理主体核对](条文补录5501.lean#L26) · [第 22 条 · 罚款区间](数值规则.lean#L107) · [第 23 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 24 条 · 施行日](条文补录14202.lean#L112) |
 | [齐齐哈尔市城市道路管理条例](原文/齐齐哈尔市城市道路管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016128123bef52ca) | 42 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 职责分工事项](条文补录801.lean#L146) · [第 5 条 · 并列工作原则逐项记录](条文补录11101.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L182) · [第 7 条 · 正向行为及其限定核对](条文补录14806.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L186) · [第 9 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 10 条 · 条件义务](条文补录401.lean#L158) · [第 11 条 · 协调关系核对](条文补录2701.lean#L38) · [第 12 条 · 可选行为记录](条文补录9901.lean#L88) · [第 13 条 · 经指定机关办理的程序前提](条文补录29201.lean#L8) · [第 14 条 · 义务](行为规范001.lean#L190) · [第 15 条 · 办理管理主体](条文补录2201.lean#L142) · [第 16 条 · 及时办理](条文补录1201.lean#L156) · [第 17 条 · 条件许可行为](条文补录901.lean#L64) · [第 18 条 · 主语或事项与履行记录](条文补录14803.lean#L12) · [第 19 条 · 禁止](行为规范001.lean#L194) · [第 20 条 · 分句条件义务](条文补录601.lean#L144) · [第 21 条 · 任一情形](条文补录001.lean#L382) · [第 22 条 · 数量上限](条文补录101.lean#L206) · [第 23 条 · 分句条件义务](条文补录601.lean#L157) · [第 24 条 · 分句条件义务](条文补录601.lean#L170) · [25](齐齐哈尔市城市道路管理条例.lean#L11) · [第 26 条 · 分句条件义务](条文补录601.lean#L183) · [27](齐齐哈尔市城市道路管理条例.lean#L27) · [第 28 条 · 禁止行为](条文补录001.lean#L405) · [第 29 条 · 普遍禁止](条文补录701.lean#L40) · [第 30 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 32 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 33 条 · 数量上限](条文补录101.lean#L217) · [第 34 条 · 条件义务](条文补录401.lean#L171) · [第 35 条 · 同案履行及禁止核对](条文补录6001.lean#L55) · [第 36 条 · 义务](行为规范001.lean#L198) · [第 37 条 · 明示并列义务同案核对](条文补录14804.lean#L11) · [第 38 条 · 罚款区间](数值规则.lean#L123) · [第 39 条 · 罚款区间](条文补录001.lean#L423) · [第 40 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 41 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 42 条 · 施行日](条文补录14202.lean#L129) |
-| [齐齐哈尔市市容和环境卫生管理条例](原文/齐齐哈尔市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183d3f7adea37c9) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L186) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L228) · [第 7 条 · 义务](行为规范001.lean#L232) · [第 8 条 · 标准规范核对](条文补录1401.lean#L169) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 11 条 · 制定编制主体](条文补录2201.lean#L155) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 13 条 · 普遍禁止](条文补录701.lean#L66) · [第 14 条 · 普遍禁止](条文补录701.lean#L79) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 16 条 · 及时办理](条文补录1201.lean#L182) · [第 17 条 · 禁止](行为规范001.lean#L236) · [第 18 条 · 义务与禁止](条文补录601.lean#L235) · [第 19 条 · 两项禁止](条文补录601.lean#L248) · [第 20 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 21 条 · 义务](行为规范001.lean#L240) · [第 22 条 · 义务](行为规范001.lean#L244) · [23](齐齐哈尔市市容和环境卫生管理条例.lean#L11) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 25 条 · 义务](行为规范001.lean#L248) · [第 26 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 28 条 · 首项核对办理要求](条文补录17501.lean#L54) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 30 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 31 条 · 条件许可行为](条文补录901.lean#L77) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 34 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 35 条 · 罚款区间](数值规则.lean#L152) · [第 36 条 · 罚款区间](条文补录001.lean#L486) · [第 37 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 38 条 · 已有规定转致核对](条文补录3301.lean#L110) · [第 39 条 · 可选参照与事项核对](条文补录8501.lean#L109) · [第 40 条 · 施行日](条文补录14202.lean#L143) |
+| [齐齐哈尔市市容和环境卫生管理条例](原文/齐齐哈尔市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183d3f7adea37c9) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 地域和事项](条文补录301.lean#L186) · [3](齐齐哈尔市市容和环境卫生管理条例.lean#L46) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L228) · [第 7 条 · 义务](行为规范001.lean#L232) · [第 8 条 · 标准规范核对](条文补录1401.lean#L169) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 10 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 11 条 · 制定编制主体](条文补录2201.lean#L155) · [第 12 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 13 条 · 普遍禁止](条文补录701.lean#L66) · [第 14 条 · 普遍禁止](条文补录701.lean#L79) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 16 条 · 及时办理](条文补录1201.lean#L182) · [第 17 条 · 禁止](行为规范001.lean#L236) · [第 18 条 · 义务与禁止](条文补录601.lean#L235) · [第 19 条 · 两项禁止](条文补录601.lean#L248) · [第 20 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 21 条 · 义务](行为规范001.lean#L240) · [第 22 条 · 义务](行为规范001.lean#L244) · [23](齐齐哈尔市市容和环境卫生管理条例.lean#L11) · [第 24 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 25 条 · 义务](行为规范001.lean#L248) · [第 26 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 27 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 28 条 · 首项核对办理要求](条文补录17501.lean#L54) · [第 29 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 30 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 31 条 · 条件许可行为](条文补录901.lean#L77) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 33 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 34 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 35 条 · 罚款区间](数值规则.lean#L152) · [第 36 条 · 罚款区间](条文补录001.lean#L486) · [第 37 条 · 首项核对列明范围](条文补录17501.lean#L75) · [第 38 条 · 已有规定转致核对](条文补录3301.lean#L110) · [第 39 条 · 可选参照与事项核对](条文补录8501.lean#L109) · [第 40 条 · 施行日](条文补录14202.lean#L143) |
 | [齐齐哈尔市文明行为促进条例](原文/齐齐哈尔市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818f19d612018f60699dc8227a) | 21 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L202) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 7 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 8 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [第 10 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 11 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 12 条 · 清单义务适用](条文补录2001.lean#L41) · [13](齐齐哈尔市文明行为促进条例.lean#L11) · [第 14 条 · 义务履行逐份记录核对](条文补录9101.lean#L84) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 16 条 · 并列两项任务](条文补录1101.lean#L39) · [第 17 条 · 办理程度核对](条文补录2501.lean#L65) · [第 18 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 19 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 20 条 · 已有规定转致核对](条文补录3301.lean#L124) · [第 21 条 · 施行日](条文补录001.lean#L499) |
 | [齐齐哈尔市旅游条例](原文/齐齐哈尔市旅游条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eca6f36e83aa1) | 25 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L66) · [第 2 条 · 义务限定核对·依据或标准](条文补录10001.lean#L12) · [第 3 条 · 各级职责](条文补录701.lean#L105) · [4](齐齐哈尔市旅游条例.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L255) · [第 6 条 · 规划方案核对](条文补录1401.lean#L182) · [第 7 条 · 鼓励事项](条文补录1501.lean#L124) · [第 8 条 · 义务](行为规范001.lean#L259) · [第 9 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 10 条 · 普遍禁止](条文补录701.lean#L118) · [11](齐齐哈尔市旅游条例.lean#L29) · [第 12 条 · 义务](行为规范001.lean#L263) · [第 13 条 · 批准或同意等前提](条文补录501.lean#L106) · [第 14 条 · 义务](行为规范001.lean#L267) · [第 15 条 · 义务](行为规范001.lean#L271) · [第 16 条 · 义务](行为规范001.lean#L275) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 19 条 · 任一情形](条文补录001.lean#L512) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 21 条 · 任一情形](条文补录001.lean#L530) · [第 22 条 · 分句条件义务](条文补录601.lean#L261) · [第 23 条 · 行动合法性核对](条文补录2501.lean#L78) · [第 24 条 · 罚款区间](数值规则.lean#L165) · [第 25 条 · 施行日](条文补录14202.lean#L157) |
-| [齐齐哈尔市梅里斯达斡尔族区条例](原文/齐齐哈尔市梅里斯达斡尔族区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818edf959b5) | 35 | [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 5 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L27) · [9](齐齐哈尔市梅里斯达斡尔族区条例.lean#L11) · [10](齐齐哈尔市梅里斯达斡尔族区条例.lean#L31) · [11](齐齐哈尔市梅里斯达斡尔族区条例.lean#L56) · [第 12 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 14 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 15 条 · 为字限定与同案行为核对](条文补录8101.lean#L26) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L42) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 21 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 22 条 · 前件和对应事项之同时办理](条文补录19501.lean#L8) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 25 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 26 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 27 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 28 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 29 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [第 30 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 31 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 32 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 33 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 35 条 · 施行日](条文补录18101.lean#L14) |
+| [齐齐哈尔市梅里斯达斡尔族区条例](原文/齐齐哈尔市梅里斯达斡尔族区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612818edf959b5) | 35 | [1](齐齐哈尔市梅里斯达斡尔族区条例.lean#L88) · [2](齐齐哈尔市梅里斯达斡尔族区条例.lean#L103) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [4](齐齐哈尔市梅里斯达斡尔族区条例.lean#L117) · [第 5 条 · 单独分句中的禁止行为](条文补录16401.lean#L29) · [6](齐齐哈尔市梅里斯达斡尔族区条例.lean#L132) · [第 7 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 8 条 · 单类引用要求核对](条文补录5201.lean#L27) · [9](齐齐哈尔市梅里斯达斡尔族区条例.lean#L11) · [10](齐齐哈尔市梅里斯达斡尔族区条例.lean#L31) · [11](齐齐哈尔市梅里斯达斡尔族区条例.lean#L56) · [第 12 条 · 报请批准或通过与结果记录](条文补录11601.lean#L13) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L120) · [第 14 条 · 同句分段核对义务与义务](条文补录13001.lean#L12) · [第 15 条 · 为字限定与同案行为核对](条文补录8101.lean#L26) · [第 16 条 · 义务履行逐份记录核对](条文补录9101.lean#L138) · [第 17 条 · 单类引用要求核对](条文补录5201.lean#L42) · [18](齐齐哈尔市梅里斯达斡尔族区条例.lean#L151) · [第 19 条 · 义务履行逐份记录核对](条文补录9101.lean#L156) · [第 20 条 · 义务履行逐份记录核对](条文补录9101.lean#L174) · [第 21 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 22 条 · 前件和对应事项之同时办理](条文补录19501.lean#L8) · [23](齐齐哈尔市梅里斯达斡尔族区条例.lean#L176) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 25 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L9) · [第 26 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 27 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 28 条 · 指定主体实际经办的核对](条文补录13901.lean#L61) · [第 29 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L26) · [第 30 条 · 指定主体实际经办的核对](条文补录13901.lean#L78) · [第 31 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [第 32 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L30) · [第 33 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 35 条 · 施行日](条文补录18101.lean#L14) |
 | [齐齐哈尔市残疾人保障条例](原文/齐齐哈尔市残疾人保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba74201736f28c73502c9) | 44 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L255) · [第 3 条 · 指定主体实际经办的核对](条文补录13901.lean#L95) · [第 4 条 · 义务](行为规范001.lean#L289) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 鼓励事项](条文补录1501.lean#L138) · [第 7 条 · 适用语境与履行义务](条文补录14807.lean#L11) · [第 8 条 · 结合特定情况办理](条文补录1801.lean#L51) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 11 条 · 义务](行为规范001.lean#L293) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 13 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L30) · [第 14 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 15 条 · 义务](行为规范001.lean#L297) · [第 16 条 · 转引依据与办理记录](条文补录14805.lean#L10) · [第 17 条 · 义务](行为规范001.lean#L301) · [第 18 条 · 依指定依据办理](条文补录1201.lean#L208) · [第 19 条 · 条件义务](条文补录401.lean#L210) · [第 20 条 · 逐年办理](条文补录1201.lean#L221) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 22 条 · 义务](行为规范001.lean#L305) · [第 23 条 · 相邻行为分别核对义务与可选行为](条文补录17701.lean#L48) · [第 24 条 · 义务](行为规范001.lean#L309) · [第 25 条 · 义务](行为规范001.lean#L313) · [26](齐齐哈尔市残疾人保障条例.lean#L11) · [第 27 条 · 义务](行为规范001.lean#L317) · [第 28 条 · 周期办理](条文补录1201.lean#L234) · [第 29 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L221) · [31](齐齐哈尔市残疾人保障条例.lean#L33) · [第 32 条 · 义务](行为规范001.lean#L321) · [第 33 条 · 义务](行为规范001.lean#L325) · [第 34 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 35 条 · 明确转引的办理依据及事项](条文补录21601.lean#L10) · [第 36 条 · 特定人享有权益或待遇的条件](条文补录21401.lean#L43) · [第 37 条 · 适用语境与履行义务](条文补录14807.lean#L28) · [第 38 条 · 义务](行为规范001.lean#L329) · [第 39 条 · 并列行为核对](条文补录2301.lean#L68) · [第 40 条 · 并列行为核对](条文补录2301.lean#L82) · [第 41 条 · 并列义务](条文补录401.lean#L223) · [第 42 条 · 对字限定与同案行为核对](条文补录14801.lean#L11) · [第 43 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 44 条 · 施行日](条文补录001.lean#L561) |
 | [齐齐哈尔市殡葬管理条例](原文/齐齐哈尔市殡葬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc6127779301612879308a368e) | 29 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 地域和事项](条文补录301.lean#L271) · [第 3 条 · 直接负责事项](条文补录801.lean#L221) · [第 4 条 · 应为事项正反记录核对](条文补录9701.lean#L172) · [第 5 条 · 同句分段核对义务与禁止](条文补录13001.lean#L30) · [第 6 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L46) · [7](齐齐哈尔市殡葬管理条例.lean#L11) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 9 条 · 义务和禁令分句分别核对](条文补录10301.lean#L44) · [第 10 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 11 条 · 条件义务](条文补录401.lean#L236) · [第 12 条 · 单项政策用词核对](条文补录6401.lean#L29) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L234) · [第 14 条 · 并列行为核对](条文补录2301.lean#L96) · [第 15 条 · 分项义务](条文补录301.lean#L287) · [第 16 条 · 向字限定与同案行为核对](条文补录8101.lean#L41) · [第 17 条 · 制定编制主体](条文补录2201.lean#L168) · [第 18 条 · 批准或同意等前提](条文补录501.lean#L119) · [第 19 条 · 列举禁令的行为命中](条文补录12801.lean#L12) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L247) · [第 21 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 22 条 · 罚款区间](数值规则.lean#L178) · [第 23 条 · 罚款区间](条文补录001.lean#L574) · [第 24 条 · 罚款上限](条文补录101.lean#L229) · [第 25 条 · 单类引用要求核对](条文补录5201.lean#L57) · [第 26 条 · 任一情形](条文补录001.lean#L588) · [第 27 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 28 条 · 追责前提及认定核对](条文补录13701.lean#L83) · [第 29 条 · 施行日](条文补录14401.lean#L28) |
 | [齐齐哈尔市违法建设治理条例](原文/齐齐哈尔市违法建设治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818cfd7b15018d0ac54f7626fc) | 21 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L102) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [3](齐齐哈尔市违法建设治理条例.lean#L11) · [第 4 条 · 并列原则核对](条文补录1401.lean#L208) · [第 5 条 · 机构身份与应办事项记录](条文补录13401.lean#L10) · [6](齐齐哈尔市违法建设治理条例.lean#L31) · [第 7 条 · 组织开展职责核对](条文补录2801.lean#L91) · [第 8 条 · 工作日数余量](条文补录001.lean#L696) · [第 9 条 · 并列三项任务](条文补录1101.lean#L91) · [第 10 条 · 义务](行为规范001.lean#L355) · [第 11 条 · 直接禁止行为](条文补录1301.lean#L260) · [第 12 条 · 期限余量](数值规则.lean#L209) · [第 13 条 · 数量下限](条文补录101.lean#L240) · [14](齐齐哈尔市违法建设治理条例.lean#L56) · [第 15 条 · 限期指令核对](条文补录2601.lean#L82) · [第 16 条 · 完整前件与可选分支](条文补录13201.lean#L11) · [第 17 条 · 同一记录可选事项核对](条文补录6701.lean#L107) · [第 18 条 · 阶段义务](条文补录501.lean#L145) · [第 19 条 · 层级履行核对](条文补录4701.lean#L58) · [第 20 条 · 已有规定转致核对](条文补录3301.lean#L152) · [第 21 条 · 施行日](条文补录001.lean#L709) |

@@ -45,3 +45,98 @@ example : carrierRequiresPublicServiceAds true false false = true := by decide
 example : carrierRequiresPublicServiceAds false false false = false := by decide
 
 end LocalLaw.«河南省».«焦作市».«焦作市文明行为促进条例»
+
+
+/- 《焦作市文明行为促进条例》
+焦作市人民代表大会常务委员会 · 索引公布日 2022-08-18，施行日 2022-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d90301838318c6b45623
+-/
+
+namespace LocalLaw.«河南省».«焦作市».«焦作市文明行为促进条例».Extra18
+
+/- 原文
+第十八条　遇自然灾害、事故灾难等突发事件，服从现场指挥，配合应急处置，有序疏散，不聚集、不围观；不得编造、传播有关突发事件事态发展或者应急处置工作的虚假信息。
+鼓励单位、个人开展应急救护、逃生避险知识和技能宣传教育活动，提高公民预防、避险、自救、互救和减灾能力。
+-/
+
+/- 两款。突发事件时服从现场指挥、配合应急处置、有序疏散，不聚集、不围观，并不得编造或传播有关事态发展或应急处置工作的虚假信息。 鼓励单位和个人开展应急救护、逃生避险知识与技能的宣传教育，以提高公民预防、避险、自救、互救和减灾能力。 -/
+def emergencyConduct (emergency : Bool) ( obeyCommand : Bool) ( cooperate : Bool) ( evacuateOrderly : Bool) ( avoidGathering : Bool) ( avoidWatching : Bool) ( avoidFabrication : Bool) ( avoidDissemination : Bool) : Bool :=
+  !emergency || (obeyCommand && cooperate && evacuateOrderly && avoidGathering && avoidWatching && avoidFabrication && avoidDissemination)
+
+theorem emergencyConduct_when_applicable ( obeyCommand : Bool) ( cooperate : Bool) ( evacuateOrderly : Bool) ( avoidGathering : Bool) ( avoidWatching : Bool) ( avoidFabrication : Bool) ( avoidDissemination : Bool) :
+    emergencyConduct true obeyCommand cooperate evacuateOrderly avoidGathering avoidWatching avoidFabrication avoidDissemination = true ↔ obeyCommand = true ∧ cooperate = true ∧ evacuateOrderly = true ∧ avoidGathering = true ∧ avoidWatching = true ∧ avoidFabrication = true ∧ avoidDissemination = true := by
+  simp [emergencyConduct, Bool.and_eq_true, and_assoc]
+
+example : emergencyConduct true true true true true true true true = true := by decide
+example : emergencyConduct true true true true true true true false = false := by decide
+example : emergencyConduct false true true true true true true false = true := by decide
+
+inductive emergencyEducationActor where
+  | unit
+  | individual
+  | other
+
+inductive emergencyEducationActivity where
+  | firstAidEducation
+  | escapeAndRiskEducation
+  | other
+
+def emergencyEducation (emergencyeducationActor : emergencyEducationActor) (activity : emergencyEducationActivity) : Bool :=
+  match emergencyeducationActor, activity with
+  | .unit, .firstAidEducation => true
+  | .unit, .escapeAndRiskEducation => true
+  | .individual, .firstAidEducation => true
+  | .individual, .escapeAndRiskEducation => true
+  | _, _ => false
+
+theorem emergencyEducation_matching_actor_needed (activity : emergencyEducationActivity) :
+    emergencyEducation .other activity = false := by
+  cases activity <;> rfl
+
+example : emergencyEducation .unit .firstAidEducation = true := by decide
+example : emergencyEducation .unit .other = false := by decide
+
+/- 原文
+第十九条　鼓励单位、个人开展爱国主义、革命传统教育和拥军优属等活动，营造爱护红色文化遗存、尊崇革命英雄人物、传承红色基因的社会氛围，弘扬"特别能战斗"精神。
+挖掘和利用农业农耕文化、治黄兴水文化、历史名人文化、太极功夫文化等特色资源，依托焦作山水，打造高能级文旅。
+-/
+
+/- 第一款及第二款的文旅发展方向。鼓励单位和个人开展爱国主义、革命传统教育和拥军优属等活动，营造爱护红色文化遗存、尊崇革命英雄、传承红色基因的社会氛围，弘扬特别能战斗精神。第二款列出特色资源挖掘利用、依托焦作山水及文旅发展方向。 -/
+inductive patrioticActivityActor where
+  | unit
+  | individual
+  | other
+
+inductive patrioticActivityActivity where
+  | patriotismEducation
+  | revolutionaryTraditionEducation
+  | supportMilitaryFamilies
+  | other
+
+def patrioticActivity (patrioticactivityActor : patrioticActivityActor) (activity : patrioticActivityActivity) : Bool :=
+  match patrioticactivityActor, activity with
+  | .unit, .patriotismEducation => true
+  | .unit, .revolutionaryTraditionEducation => true
+  | .unit, .supportMilitaryFamilies => true
+  | .individual, .patriotismEducation => true
+  | .individual, .revolutionaryTraditionEducation => true
+  | .individual, .supportMilitaryFamilies => true
+  | _, _ => false
+
+theorem patrioticActivity_matching_actor_needed (activity : patrioticActivityActivity) :
+    patrioticActivity .other activity = false := by
+  cases activity <;> rfl
+
+example : patrioticActivity .unit .patriotismEducation = true := by decide
+example : patrioticActivity .unit .other = false := by decide
+
+def culturalTourismDirection (developLocalResources useLocalLandscapes buildCulturalTourism : Bool) : Bool :=
+  developLocalResources && useLocalLandscapes && buildCulturalTourism
+
+theorem direction_requires_local_resources (landscapes tourism : Bool) :
+    culturalTourismDirection false landscapes tourism = false := rfl
+
+example : culturalTourismDirection true true true = true := by decide
+example : culturalTourismDirection true false true = false := by decide
+
+end LocalLaw.«河南省».«焦作市».«焦作市文明行为促进条例».Extra18

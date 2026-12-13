@@ -41,3 +41,65 @@ example : hotlineConfidentialityRequired true false false true false false = fal
 example : hotlineConfidentialityRequired true true false false false false = false := rfl
 
 end LocalLaw.«山东省».«潍坊市».«潍坊市12345政务服务便民热线条例»
+
+
+/- 《潍坊市12345政务服务便民热线条例》
+潍坊市人民代表大会常务委员会 · 索引公布日 2021-12-06，施行日 2021-12-15
+https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e0a5c0ba52738
+-/
+
+namespace LocalLaw.«山东省».«潍坊市».«潍坊市12345政务服务便民热线条例».Extra13
+
+/- 原文
+第十三条　服务对象对其提出的热线事项办理进度和办理结果享有知情权，但涉及国家秘密、商业秘密、个人隐私以及有关个人信息的除外。
+-/
+
+/- 服务对象本人提出的热线事项的进度与结果。四类保密或个人权益事项属于知情权例外。 -/
+inductive HotlineUpdate where
+  | progress | outcome
+
+def hasHotlineRightToKnow (_update : HotlineUpdate) (ownRequest stateSecret
+    tradeSecret privacy personalInformation : Bool) : Bool :=
+  ownRequest && !(stateSecret || tradeSecret || privacy || personalInformation)
+
+theorem personalInformationExcludesRight (update : HotlineUpdate)
+    (stateSecret tradeSecret privacy : Bool) :
+    hasHotlineRightToKnow update true stateSecret tradeSecret privacy true = false := by
+  cases stateSecret <;> cases tradeSecret <;> cases privacy <;> rfl
+
+example : hasHotlineRightToKnow .outcome true false false false false = true := rfl
+example : hasHotlineRightToKnow .progress true false true false false = false := rfl
+example : hasHotlineRightToKnow .outcome false false false false false = false := rfl
+
+/- 原文
+第十七条　12345热线提供二十四小时（含节假日）人工服务，全时段受理热线事项。
+-/
+
+/- 12345热线人工服务及受理时段。以每日从零点起计的分钟表示时段，节假日与其他日期均全时段人工服务并受理热线事项。 -/
+def hotlineStaffedAndAcceptingAt (_holiday : Bool) (minuteOfDay : Nat) : Bool :=
+  decide (minuteOfDay < 24 * 60)
+
+theorem holidayMinuteIsCovered (minuteOfDay : Nat) (h : minuteOfDay < 1440) :
+    hotlineStaffedAndAcceptingAt true minuteOfDay = true :=
+  decide_eq_true h
+
+example : hotlineStaffedAndAcceptingAt true 1439 = true := by decide
+example : hotlineStaffedAndAcceptingAt false 0 = true := by decide
+example : hotlineStaffedAndAcceptingAt true 1440 = false := by decide
+
+/- 原文
+第三十九条　本条例所称非紧急类事项是指除应当通过110、119、120、122等紧急热线反映的事项之外的其他事项。
+-/
+
+/- 非紧急类事项的定义。应当通过列明或其他紧急热线反映的事项排除在非紧急类事项之外。 -/
+def isNonEmergencyMatter (police fire medical traffic otherEmergencyLine : Bool) : Bool :=
+  !(police || fire || medical || traffic || otherEmergencyLine)
+
+theorem otherEmergencyLineExcludesNonEmergency (police fire medical traffic : Bool) :
+    isNonEmergencyMatter police fire medical traffic true = false := by
+  cases police <;> cases fire <;> cases medical <;> cases traffic <;> rfl
+
+example : isNonEmergencyMatter false false false false false = true := rfl
+example : isNonEmergencyMatter false false false true false = false := rfl
+
+end LocalLaw.«山东省».«潍坊市».«潍坊市12345政务服务便民热线条例».Extra13

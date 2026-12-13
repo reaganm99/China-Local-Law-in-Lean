@@ -33,3 +33,30 @@ example : MeetsOperatingAreaRequirement false (1999 / 2) := by
   simp [MeetsOperatingAreaRequirement]
 
 end LocalLaw.«江西省».«宜春市».«农贸市场管理»
+
+
+/- 《宜春市城区农贸市场管理条例》
+宜春市人民代表大会常务委员会 · 索引公布日 2022-12-07，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181857bbb7601857befbd30014a
+-/
+
+namespace LocalLaw.«江西省».«宜春市».«宜春市城区农贸市场管理条例».Extra22
+
+/- 原文
+第二十二条　农贸市场所在地发生传染病疫情的，农贸市场开办者应当按照传染病防治的有关要求及时关闭市场、封存被污染的食用农产品以及相关设施等措施，配合卫生健康等部门做好密切接触者追踪、流行病学调查和环境卫生消杀等工作。
+-/
+
+/- 第22条节选，及时关闭市场。农贸市场所在地发生传染病疫情时，市场开办者应按传染病防治有关要求及时关闭市场 -/
+def mustCloseMarket (localOutbreak marketOperator : Bool) : Bool :=
+  localOutbreak && marketOperator
+
+theorem mustCloseMarket_iff (localOutbreak marketOperator : Bool) :
+    mustCloseMarket localOutbreak marketOperator = true ↔
+      localOutbreak = true ∧ marketOperator = true := by
+  cases localOutbreak <;> cases marketOperator <;> decide
+
+example : mustCloseMarket true true = true := by decide
+example : mustCloseMarket false true = false := by decide
+example : mustCloseMarket true false = false := by decide
+
+end LocalLaw.«江西省».«宜春市».«宜春市城区农贸市场管理条例».Extra22

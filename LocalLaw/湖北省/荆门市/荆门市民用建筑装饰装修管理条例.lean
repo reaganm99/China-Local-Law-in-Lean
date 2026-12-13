@@ -64,3 +64,31 @@ example : renovationNoticeComplete true true true true := by unfold renovationNo
 example : ¬ renovationNoticeComplete true true false true := by unfold renovationNoticeComplete; decide
 
 end LocalLaw.«湖北省».«荆门市».«荆门市民用建筑装饰装修管理条例»
+
+
+/- 《荆门市民用建筑装饰装修管理条例》
+荆门市人民代表大会常务委员会 · 索引公布日 2023-10-27，施行日 2023-10-27
+https://flk.npc.gov.cn/detail?id=ff8081818bd2739d018bfebe28172326
+-/
+
+namespace LocalLaw.«湖北省».«荆门市».«荆门市民用建筑装饰装修管理条例».Extra25
+
+/- 原文
+第二十五条　依法可以不办理施工许可的公共建筑装饰装修工程，除适用本条例第二十三条的规定之外，同时适用本条例有关住宅装饰装修的管理规定。
+-/
+
+/- 不需施工许可的公共建筑装饰装修工程。公共建筑装饰装修工程依法可以不办理施工许可的，适用第二十三条以及本条例有关住宅装饰装修的管理规定。 -/
+def additionalRulesUnderArticle25 (publicBuildingRenovation permitExempt : Bool) :
+    List String :=
+  if publicBuildingRenovation && permitExempt then ["第二十三条", "有关住宅装饰装修的管理规定"]
+  else []
+
+theorem permitExemptPublicRenovationFollowsBothRules :
+    additionalRulesUnderArticle25 true true = ["第二十三条", "有关住宅装饰装修的管理规定"] := by rfl
+
+example : additionalRulesUnderArticle25 true true =
+    ["第二十三条", "有关住宅装饰装修的管理规定"] := by rfl
+example : additionalRulesUnderArticle25 true false = [] := by rfl
+example : additionalRulesUnderArticle25 false true = [] := by rfl
+
+end LocalLaw.«湖北省».«荆门市».«荆门市民用建筑装饰装修管理条例».Extra25

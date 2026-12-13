@@ -49,3 +49,80 @@ example : phasedExitRequired true true false false = false := by decide
 example : phasedExitRequired true true true true = false := by decide
 
 end LocalLaw.«福建省».«宁德市».«宁德市霍童溪流域保护条例»
+
+
+/- 《宁德市霍童溪流域保护条例》
+宁德市人民代表大会常务委员会 · 索引公布日 2026-09-29，施行日 2026-09-29
+https://flk.npc.gov.cn/detail?id=ff808181a144173201a19ba8cf7a4f0c
+-/
+
+namespace LocalLaw.«福建省».«宁德市».«宁德市霍童溪流域保护条例».Extra10
+
+/- 原文
+第十条　市、相关县（区）人民政府每年向同级人民代表大会常务委员会报告流域保护工作情况。
+-/
+
+/- 全条。市和相关县（区）人民政府每年向同级人大常委会报告流域保护工作情况。 -/
+inductive GovernmentLevel where
+  | city
+  | relevantCountyOrDistrict
+  | other
+  deriving DecidableEq
+
+def AnnualReportCompliant (government committee : GovernmentLevel)
+    (reportCount : Nat) (reportsBasinProtection : Bool) : Prop :=
+  (government = .city ∨ government = .relevantCountyOrDistrict) ∧
+  committee = government ∧ 1 ≤ reportCount ∧ reportsBasinProtection = true
+
+theorem annualReportRequirements (government committee : GovernmentLevel)
+    (reportCount : Nat) (reportsBasinProtection : Bool)
+    (h : AnnualReportCompliant government committee reportCount reportsBasinProtection) :
+    committee = government ∧ 1 ≤ reportCount ∧ reportsBasinProtection = true :=
+  h.2
+
+example : AnnualReportCompliant .relevantCountyOrDistrict .relevantCountyOrDistrict 1 true := by
+  unfold AnnualReportCompliant
+  decide
+
+example : ¬ AnnualReportCompliant .relevantCountyOrDistrict .city 1 true := by
+  unfold AnnualReportCompliant
+  decide
+
+example : ¬ AnnualReportCompliant .city .city 0 true := by
+  unfold AnnualReportCompliant
+  decide
+
+/- 原文
+第三十六条　本条例所称流域干流为：棠口溪、霍童溪；主要一级支流为：赤溪、北溪、吴松溪、三涧溪、西山溪、金造溪、后垄溪、梅溪、前溪、双溪、洋中溪、白玉溪、黛溪、金山溪、桃源溪等河流。
+-/
+
+/- 全条中的干流定义与具名主要一级支流。干流为棠口溪和霍童溪。主要一级支流名录含十五条具名河流，等字保留将其他河流纳入的可能。 -/
+def IsMainStem (river : String) : Prop :=
+  river = "棠口溪" ∨ river = "霍童溪"
+
+def namedPrimaryTributaries : List String :=
+  ["赤溪", "北溪", "吴松溪", "三涧溪", "西山溪", "金造溪", "后垄溪", "梅溪",
+   "前溪", "双溪", "洋中溪", "白玉溪", "黛溪", "金山溪", "桃源溪"]
+
+def IsMainPrimaryTributary (additional : String → Prop) (river : String) : Prop :=
+  river ∈ namedPrimaryTributaries ∨ additional river
+
+theorem namedTributaryIncluded (additional : String → Prop) (river : String)
+    (h : river ∈ namedPrimaryTributaries) : IsMainPrimaryTributary additional river :=
+  Or.inl h
+
+example : IsMainStem "棠口溪" := by
+  unfold IsMainStem
+  decide
+
+example : ¬ IsMainStem "白玉溪" := by
+  unfold IsMainStem
+  decide
+
+example (additional : String → Prop) : IsMainPrimaryTributary additional "桃源溪" := by
+  apply namedTributaryIncluded
+  decide
+
+example : ¬ ("霍童溪" ∈ namedPrimaryTributaries) := by decide
+
+end LocalLaw.«福建省».«宁德市».«宁德市霍童溪流域保护条例».Extra10

@@ -2,7 +2,7 @@
 
 [返回安徽省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **17 件**。其中 16 件合计 **493 条**，1 件条数待核。已开始 16 件，含 471 条规则和 16 条施行日。
+候选 **17 件**。其中 16 件合计 **493 条**，1 件条数待核。已开始 16 件，含 476 条规则和 16 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -39,6 +39,44 @@ example : gradualAlterationOrRemoval false true = false := by decide
 
 </details>
 
+> 第二十四条　徽州古城保护范围内的山体，应当做好植树造林、封山育林、森林防火、森林病虫害防治、地质灾害防治和殡葬整治等工作。
+
+[第 24 条 · 第二十四条植树造林、封山育林、森林防火、地质灾害防治和殡葬整治部分 · 查看 Lean 形式化](歙县徽州古城保护条例.lean#L56)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十四条植树造林、封山育林、森林防火、地质灾害防治和殡葬整治部分。徽州古城保护范围内的山体应做好所列工作 -/
+def mountainWorkApplies (inProtectionArea isMountain : Bool) : Prop :=
+  (inProtectionArea && isMountain) = true
+
+structure MountainWork where
+  afforestation : Prop
+  forestRegenerationThroughClosure : Prop
+  forestFirePrevention : Prop
+  geologicDisasterPrevention : Prop
+  funeralAndBurialRectification : Prop
+
+def coveredMountainWorkDone (work : MountainWork) : Prop :=
+  work.afforestation ∧ work.forestRegenerationThroughClosure ∧
+  work.forestFirePrevention ∧ work.geologicDisasterPrevention ∧
+  work.funeralAndBurialRectification
+
+theorem mountainWorkIncludesForestRegeneration (work : MountainWork)
+    (done : coveredMountainWorkDone work) :
+    work.forestRegenerationThroughClosure := done.2.1
+
+example : mountainWorkApplies true true := by unfold mountainWorkApplies; decide
+example : ¬ mountainWorkApplies false true := by unfold mountainWorkApplies; decide
+example : coveredMountainWorkDone ⟨True, True, True, True, True⟩ :=
+  ⟨trivial, trivial, trivial, trivial, trivial⟩
+example : ¬ coveredMountainWorkDone ⟨True, False, True, True, True⟩ :=
+  fun h => h.2.1
+```
+
+</details>
+
 > 第二十六条　徽州古城核心保护区内的中和街、斗山街、大北街、小北街、打箍井街、渔梁街为机动车禁行区域，公安、消防、救护、抢险等特殊车辆除外，其他机动车未经批准不得通行。电动车、自行车、人力三轮车等非机动车在限定时间不得骑行。
 > 经批准的机动车应当按限定的路线、时间、载荷通行。
 
@@ -61,6 +99,49 @@ theorem unapprovedOrdinaryMotorVehicleProhibited (onListedStreet specialVehicle 
 example : motorVehiclePassageProhibited true false false = true := by decide
 example : motorVehiclePassageProhibited true true false = false := by decide
 example : motorVehiclePassageProhibited true false true = false := by decide
+```
+
+</details>
+
+> 第三十四条　鼓励和支持公民、法人以及其他组织依法取得历史建筑的所有权或者使用权，在符合保护规划的前提下，开展以旅游业、文化产业和传统手工业为主的经营活动。
+> 鼓励历史建筑的所有权人或者使用权人将历史建筑对公众开放。
+
+[第 34 条 · 第三十四条两款 · 查看 Lean 形式化](歙县徽州古城保护条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十四条两款。鼓励支持公民、法人及其他组织依法取得历史建筑所有权或使用权，在符合保护规划前提下开展以旅游业、文化产业和传统手工业为主的经营；鼓励权利人向公众开放历史建筑 -/
+inductive HistoricBuildingOperator where
+  | citizen
+  | legalPerson
+  | otherOrganization
+
+structure HistoricBusiness where
+  operator : HistoricBuildingOperator
+  lawfullyObtainedOwnership : Bool
+  lawfullyObtainedUseRight : Bool
+  compliesWithProtectionPlan : Bool
+  focusesOnListedIndustries : Bool
+
+def businessEncouragedAndSupported (b : HistoricBusiness) : Prop :=
+  (b.lawfullyObtainedOwnership || b.lawfullyObtainedUseRight) = true ∧
+  b.compliesWithProtectionPlan = true ∧ b.focusesOnListedIndustries = true
+
+def publicOpeningEncouraged (holdsOwnership holdsUseRight : Bool) : Prop :=
+  (holdsOwnership || holdsUseRight) = true
+
+theorem encouragedBusinessRequiresPlanCompliance (b : HistoricBusiness)
+    (h : businessEncouragedAndSupported b) : b.compliesWithProtectionPlan = true :=
+  h.2.1
+
+example : businessEncouragedAndSupported ⟨.otherOrganization, false, true, true, true⟩ :=
+  by unfold businessEncouragedAndSupported; decide
+example : ¬ businessEncouragedAndSupported ⟨.legalPerson, true, false, false, true⟩ :=
+  by unfold businessEncouragedAndSupported; decide
+example : publicOpeningEncouraged false true := by unfold publicOpeningEncouraged; decide
+example : ¬ publicOpeningEncouraged false false := by unfold publicOpeningEncouraged; decide
 ```
 
 </details>
@@ -255,6 +336,73 @@ theorem injuryTriggersRecordingAndReporting (nuisanceBarking : Bool) :
 
 example : mustRecordAndReportToPolice true true false = true := by decide
 example : mustRecordAndReportToPolice false true true = false := by decide
+```
+
+</details>
+
+> 第七条　对饲养的犬只依法实行狂犬病免疫制度。犬只犬龄满三个月或者免疫间隔期满前，应当接受狂犬病免疫接种。
+> 农业农村部门应当按照合理布局、方便接种的原则设置狂犬病免疫点，也可以委托符合条件的动物诊疗机构、宠物服务场所开展犬只狂犬病免疫接种工作，并向社会公布。
+> 农业农村部门应当对已接种狂犬病疫苗的犬只发放狂犬病免疫证。
+> 免疫机构或者场所工作人员应当对接种狂犬病疫苗的犬只健康基本状况进行评估，发现狂犬病疫犬或者疑似狂犬病疫犬的，应当立即报告有关管理部门处理。
+
+[第 7 条 · 第七条第三款 · 查看 Lean 形式化](黄山市养犬管理条例.lean#L89)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第七条第三款。农业农村部门应当对已接种狂犬病疫苗的犬只发放狂犬病免疫证 -/
+def certificateRequired (vaccinatedAgainstRabies : Bool) : Prop :=
+  vaccinatedAgainstRabies = true
+
+theorem certificateRequiredAfterVaccination :
+    certificateRequired true := rfl
+
+example : certificateRequired true := certificateRequiredAfterVaccination
+example : ¬ certificateRequired false := by unfold certificateRequired; decide
+```
+
+</details>
+
+> 第二十六条　未登记犬只、无主犬只，经农业农村部门检疫合格的，可以由符合本条例规定条件的个人或者单位领养。
+> 被领养的犬只应当按照规定接受狂犬病免疫，办理养犬登记并植入电子标识。
+
+[第 26 条 · 第二十六条第一款及第二款登记部分 · 查看 Lean 形式化](黄山市养犬管理条例.lean#L106)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二十六条第一款及第二款登记部分。未登记或无主犬只经农业农村部门检疫合格后，可由符合法定条件的个人或单位领养；领养后应当办理养犬登记 -/
+inductive AdopterKind where
+  | individual
+  | entity
+
+structure AdoptionCase where
+  adopterKind : AdopterKind
+  eligibleUnderRegulation : Bool
+  unregistered : Bool
+  ownerless : Bool
+  clearedByAgricultureDepartment : Bool
+
+def mayAdopt (c : AdoptionCase) : Prop :=
+  (c.unregistered || c.ownerless) = true ∧
+  c.clearedByAgricultureDepartment = true ∧
+  c.eligibleUnderRegulation = true
+
+def adoptionRegistrationRequired (hasAdopted : Bool) : Prop :=
+  hasAdopted = true
+
+theorem adoptionRequiresClearance (c : AdoptionCase) (h : mayAdopt c) :
+    c.clearedByAgricultureDepartment = true :=
+  h.2.1
+
+example : mayAdopt ⟨.entity, true, false, true, true⟩ := by unfold mayAdopt; decide
+example : mayAdopt ⟨.individual, true, true, false, true⟩ := by unfold mayAdopt; decide
+example : ¬ mayAdopt ⟨.individual, true, true, true, false⟩ := by unfold mayAdopt; decide
+example : ¬ mayAdopt ⟨.entity, false, true, false, true⟩ := by unfold mayAdopt; decide
+example : adoptionRegistrationRequired true := by unfold adoptionRegistrationRequired; decide
+example : ¬ adoptionRegistrationRequired false := by unfold adoptionRegistrationRequired; decide
 ```
 
 </details>
@@ -764,6 +912,55 @@ example : prohibitedStreetConduct true false false false false false false false
 
 </details>
 
+> 第十五条　积极探索应用物联网、视联网、人工智能、大数据等先进技术，提升屯溪老街消防技防水平。
+> 区人民政府应当组建屯溪老街专职消防队伍，开展日常消防宣传、安全检查，定期开展消防演练。
+> 屯溪老街保护范围内建筑物、构筑物所有权人、使用权人应当确保建筑物、构筑物内的电气线路和设备符合消防安全标准，配备必要的消防设施，并开展定期检查和维护，保障消防安全。
+
+[第 15 条 · 第十五条第二款组建队伍与日常宣传部分及第三款一般责任 · 查看 Lean 形式化](黄山市屯溪老街历史文化街区保护条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十五条第二款组建队伍与日常宣传部分及第三款一般责任。区人民政府应组建专职消防队伍开展日常消防宣传；保护范围内建筑物或构筑物的所有权人、使用权人承担消防设施配置、定期检查维护及电气线路和设备标准方面的责任 -/
+structure DistrictFireAdministration where
+  hasDedicatedTeam : Prop
+  conductsRoutineEducation : Prop
+
+def meetsTeamAndEducationDuties (a : DistrictFireAdministration) : Prop :=
+  a.hasDedicatedTeam ∧ a.conductsRoutineEducation
+
+structure ProtectedPremises where
+  inProtectionArea : Bool
+  buildingOrStructure : Bool
+  owner : Bool
+  holderOfUseRight : Bool
+
+def fireSafetyDutiesApply (p : ProtectedPremises) : Prop :=
+  (p.inProtectionArea && p.buildingOrStructure &&
+    (p.owner || p.holderOfUseRight)) = true
+
+structure PremisesFireSafety where
+  wiringAndEquipmentMeetStandards : Prop
+  necessaryFacilitiesProvided : Prop
+  regularInspectionsAndMaintenance : Prop
+
+def fulfillsPremisesDuties (s : PremisesFireSafety) : Prop :=
+  s.wiringAndEquipmentMeetStandards ∧ s.necessaryFacilitiesProvided ∧
+    s.regularInspectionsAndMaintenance
+
+theorem useRightTriggersDuties : fireSafetyDutiesApply ⟨true, true, false, true⟩ :=
+  rfl
+
+example : fireSafetyDutiesApply ⟨true, true, true, false⟩ := by unfold fireSafetyDutiesApply; decide
+example : ¬ fireSafetyDutiesApply ⟨false, true, true, true⟩ := by unfold fireSafetyDutiesApply; decide
+example : ¬ fireSafetyDutiesApply ⟨true, true, false, false⟩ := by unfold fireSafetyDutiesApply; decide
+example : meetsTeamAndEducationDuties ⟨True, True⟩ := ⟨trivial, trivial⟩
+example : ¬ meetsTeamAndEducationDuties ⟨True, False⟩ := fun h => h.2
+```
+
+</details>
+
 > 第二十八条　本条例自2025年9月1日起施行。
 
 [第 28 条 · 施行日 · 查看 Lean 形式化](施行日期.lean#L1)
@@ -1143,16 +1340,16 @@ example : inboundFilingProcessCheck true false true = false := rfl
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [歙县徽州古城保护条例](原文/歙县徽州古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d9196117fb) | 42 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L39) · [第 6 条 · 义务](行为规范001.lean#L43) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L47) · [第 10 条 · 普遍禁止](条文补录701.lean#L14) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 13 条 · 规定要求核对](条文补录1401.lean#L13) · [第 14 条 · 编制文件](条文补录1601.lean#L12) · [第 15 条 · 编制文件](条文补录1601.lean#L25) · [第 16 条 · 并列行为核对](条文补录2301.lean#L12) · [第 17 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [第 18 条 · 条件许可行为](条文补录901.lean#L12) · [19](歙县徽州古城保护条例.lean#L11) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 22 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 23 条 · 鼓励事项](条文补录1501.lean#L12) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [26](歙县徽州古城保护条例.lean#L27) · [第 27 条 · 禁止行为](条文补录001.lean#L14) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 29 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 30 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 32 条 · 义务](行为规范001.lean#L51) · [第 33 条 · 加强工作力度核对](条文补录2801.lean#L13) · [第 35 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 36 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 37 条 · 罚款区间](条文补录001.lean#L31) · [第 38 条 · 罚款区间](数值规则.lean#L11) · [第 39 条 · 罚款区间](条文补录001.lean#L44) · [第 40 条 · 罚款区间](条文补录001.lean#L57) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 42 条 · 施行日](条文补录001.lean#L70) |
+| [歙县徽州古城保护条例](原文/歙县徽州古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d9196117fb) | 42 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L39) · [第 6 条 · 义务](行为规范001.lean#L43) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 9 条 · 义务](行为规范001.lean#L47) · [第 10 条 · 普遍禁止](条文补录701.lean#L14) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 13 条 · 规定要求核对](条文补录1401.lean#L13) · [第 14 条 · 编制文件](条文补录1601.lean#L12) · [第 15 条 · 编制文件](条文补录1601.lean#L25) · [第 16 条 · 并列行为核对](条文补录2301.lean#L12) · [第 17 条 · 未办手续禁止分支](条文补录3501.lean#L13) · [第 18 条 · 条件许可行为](条文补录901.lean#L12) · [19](歙县徽州古城保护条例.lean#L11) · [第 20 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 21 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 22 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 23 条 · 鼓励事项](条文补录1501.lean#L12) · [24](歙县徽州古城保护条例.lean#L56) · [第 25 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [26](歙县徽州古城保护条例.lean#L27) · [第 27 条 · 禁止行为](条文补录001.lean#L14) · [第 28 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 29 条 · 擅自行为限制](条文补录1301.lean#L26) · [第 30 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 32 条 · 义务](行为规范001.lean#L51) · [第 33 条 · 加强工作力度核对](条文补录2801.lean#L13) · [34](歙县徽州古城保护条例.lean#L87) · [第 35 条 · 按项核对政策支持](条文补录9301.lean#L12) · [第 36 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 37 条 · 罚款区间](条文补录001.lean#L31) · [第 38 条 · 罚款区间](数值规则.lean#L11) · [第 39 条 · 罚款区间](条文补录001.lean#L44) · [第 40 条 · 罚款区间](条文补录001.lean#L57) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 42 条 · 施行日](条文补录001.lean#L70) |
 | [黄山市人民代表大会及其常务委员会立法程序规定](原文/黄山市人民代表大会及其常务委员会立法程序规定.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282a34026d18) | 34 | [1](黄山市人民代表大会及其常务委员会立法程序规定.lean#L11) · [2](黄山市人民代表大会及其常务委员会立法程序规定.lean#L23) · [第 3 条 · 主体许可行为](条文补录901.lean#L25) · [第 4 条 · 义务](行为规范001.lean#L58) · [第 5 条 · 报告报送要求](条文补录2401.lean#L11) · [第 6 条 · 组织实施主体](条文补录2201.lean#L12) · [第 7 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 8 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 9 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 10 条 · 条件义务](条文补录401.lean#L15) · [第 11 条 · 明确事项核对](条文补录3001.lean#L12) · [第 12 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 14 条 · 可选议事与提交程序](条文补录3101.lean#L12) · [第 15 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 16 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 17 条 · 过半数](条文补录101.lean#L13) · [第 18 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 19 条 · 条件义务](条文补录401.lean#L28) · [第 20 条 · 过半数](条文补录101.lean#L26) · [第 21 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 22 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 23 条 · 阶段义务](条文补录501.lean#L15) · [第 24 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 25 条 · 议案搁置与暂缓表决期限核对](条文补录4101.lean#L12) · [第 26 条 · 期限余量](数值规则.lean#L24) · [第 27 条 · 日数余量](条文补录001.lean#L83) · [第 28 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 29 条 · 决定审批主体](条文补录2201.lean#L25) · [第 30 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 31 条 · 过半数](条文补录101.lean#L42) · [第 32 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 33 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 34 条 · 施行日](条文补录14202.lean#L14) |
 | [黄山市优化营商环境条例](原文/黄山市优化营商环境条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b849b30484182) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 适用语境与履行义务](条文补录14204.lean#L11) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 5 条 · 并列公开核对](条文补录2301.lean#L26) · [第 6 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [第 8 条 · 加强工作](条文补录1701.lean#L12) · [第 9 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 10 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 11 条 · 义务与禁止](条文补录601.lean#L14) · [第 12 条 · 工作日数余量](条文补录001.lean#L97) · [第 13 条 · 期限余量](数值规则.lean#L37) · [第 14 条 · 义务](行为规范001.lean#L65) · [第 15 条 · 健全或完善事项](条文补录1601.lean#L51) · [第 16 条 · 义务](行为规范001.lean#L69) · [第 17 条 · 并列四项任务](条文补录1101.lean#L13) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 19 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 22 条 · 义务分支的明文例外](条文补录11501.lean#L12) · [第 23 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 24 条 · 义务](行为规范001.lean#L73) · [第 25 条 · 分句条件义务](条文补录601.lean#L40) · [第 26 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [27](黄山市优化营商环境条例.lean#L11) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 29 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 31 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 32 条 · 许可条件与方式](条文补录2101.lean#L12) · [第 33 条 · 追责前提及认定核对](条文补录14201.lean#L11) · [34](黄山市优化营商环境条例.lean#L33) · [第 35 条 · 法律法规转致](条文补录1001.lean#L26) · [第 36 条 · 施行日](条文补录001.lean#L112) |
 | [黄山市传统名茶保护条例](原文/黄山市传统名茶保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f127601932d7d6dec5d3f) | 26 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 并列三项任务](条文补录1101.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L26) · [第 6 条 · 并列四项任务](条文补录1101.lean#L39) · [第 7 条 · 行动合法性核对](条文补录2501.lean#L13) · [第 8 条 · 并列两项任务](条文补录1101.lean#L52) · [第 9 条 · 登记备案要求](条文补录2401.lean#L24) · [第 10 条 · 加强工作](条文补录1701.lean#L25) · [第 11 条 · 鼓励事项](条文补录1501.lean#L26) · [第 12 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 13 条 · 支持事项](条文补录1501.lean#L40) · [第 14 条 · 义务](行为规范001.lean#L80) · [第 15 条 · 并列两项任务](条文补录1101.lean#L65) · [第 16 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [19](黄山市传统名茶保护条例.lean#L11) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 21 条 · 罚款区间](条文补录001.lean#L125) · [第 22 条 · 罚款区间](条文补录001.lean#L138) · [第 23 条 · 罚款区间](条文补录001.lean#L151) · [第 24 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 25 条 · 法律法规转致](条文补录1001.lean#L39) · [第 26 条 · 施行日](条文补录001.lean#L164) |
-| [黄山市养犬管理条例](原文/黄山市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01844fcc8d1432c1) | 38 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [3](黄山市养犬管理条例.lean#L11) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [5](黄山市养犬管理条例.lean#L31) · [第 6 条 · 主体权利行使](条文补录901.lean#L38) · [第 8 条 · 社会公开](条文补录1201.lean#L13) · [第 9 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 10 条 · 全部条件](条文补录001.lean#L177) · [第 11 条 · 工作日数余量](条文补录001.lean#L194) · [第 12 条 · 日数余量](条文补录001.lean#L207) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 14 条 · 日数余量](条文补录001.lean#L223) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 18 条 · 分项义务](条文补录301.lean#L30) · [第 19 条 · 立即办理](条文补录1201.lean#L26) · [第 20 条 · 条件义务](条文补录401.lean#L41) · [第 21 条 · 立即办理](条文补录1201.lean#L39) · [第 23 条 · 义务](行为规范001.lean#L87) · [第 24 条 · 工作日数余量](条文补录001.lean#L238) · [第 25 条 · 期限余量](数值规则.lean#L51) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 28 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 29 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 30 条 · 罚款区间](条文补录001.lean#L252) · [第 31 条 · 罚款上限](条文补录101.lean#L55) · [第 32 条 · 倍数罚款](条文补录101.lean#L66) · [第 33 条 · 罚款区间](条文补录001.lean#L266) · [34](黄山市养犬管理条例.lean#L48) · [第 35 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 36 条 · 法律法规转致](条文补录1001.lean#L52) · [第 37 条 · 定义的列明主体择一核对](条文补录7301.lean#L11) · [第 38 条 · 施行日](条文补录14202.lean#L28) |
+| [黄山市养犬管理条例](原文/黄山市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec01844fcc8d1432c1) | 38 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [3](黄山市养犬管理条例.lean#L11) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [5](黄山市养犬管理条例.lean#L31) · [第 6 条 · 主体权利行使](条文补录901.lean#L38) · [7](黄山市养犬管理条例.lean#L89) · [第 8 条 · 社会公开](条文补录1201.lean#L13) · [第 9 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 10 条 · 全部条件](条文补录001.lean#L177) · [第 11 条 · 工作日数余量](条文补录001.lean#L194) · [第 12 条 · 日数余量](条文补录001.lean#L207) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 14 条 · 日数余量](条文补录001.lean#L223) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 18 条 · 分项义务](条文补录301.lean#L30) · [第 19 条 · 立即办理](条文补录1201.lean#L26) · [第 20 条 · 条件义务](条文补录401.lean#L41) · [第 21 条 · 立即办理](条文补录1201.lean#L39) · [第 23 条 · 义务](行为规范001.lean#L87) · [第 24 条 · 工作日数余量](条文补录001.lean#L238) · [第 25 条 · 期限余量](数值规则.lean#L51) · [26](黄山市养犬管理条例.lean#L106) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 28 条 · 批准或同意等前提](条文补录501.lean#L28) · [第 29 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 30 条 · 罚款区间](条文补录001.lean#L252) · [第 31 条 · 罚款上限](条文补录101.lean#L55) · [第 32 条 · 倍数罚款](条文补录101.lean#L66) · [第 33 条 · 罚款区间](条文补录001.lean#L266) · [34](黄山市养犬管理条例.lean#L48) · [第 35 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 36 条 · 法律法规转致](条文补录1001.lean#L52) · [第 37 条 · 定义的列明主体择一核对](条文补录7301.lean#L11) · [第 38 条 · 施行日](条文补录14202.lean#L28) |
 | [黄山市农药安全管理条例](原文/黄山市农药安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a6d07235dbb) | 29 | [1](黄山市农药安全管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L54) · [3](黄山市农药安全管理条例.lean#L23) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [6](黄山市农药安全管理条例.lean#L35) · [7](黄山市农药安全管理条例.lean#L49) · [8](黄山市农药安全管理条例.lean#L62) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [10](黄山市农药安全管理条例.lean#L76) · [第 11 条 · 义务](行为规范001.lean#L94) · [第 12 条 · 规定要求核对](条文补录1401.lean#L26) · [13](黄山市农药安全管理条例.lean#L88) · [第 14 条 · 并列两项任务](条文补录1101.lean#L78) · [第 15 条 · 义务](行为规范001.lean#L98) · [16](黄山市农药安全管理条例.lean#L100) · [17](黄山市农药安全管理条例.lean#L112) · [18](黄山市农药安全管理条例.lean#L125) · [第 19 条 · 及时办理](条文补录1201.lean#L52) · [第 20 条 · 制定文件](条文补录1601.lean#L77) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 22 条 · 罚款区间](数值规则.lean#L64) · [第 23 条 · 罚款区间](条文补录001.lean#L279) · [第 24 条 · 罚款区间](条文补录001.lean#L292) · [第 25 条 · 罚款区间](条文补录001.lean#L305) · [第 26 条 · 罚款区间](条文补录001.lean#L318) · [27](黄山市农药安全管理条例.lean#L138) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L65) · [29](黄山市农药安全管理条例.lean#L154) |
 | [黄山市制止餐饮浪费行为条例](原文/黄山市制止餐饮浪费行为条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a6c185b5db5) | 26 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [第 2 条 · 地域和事项](条文补录301.lean#L70) · [3](黄山市制止餐饮浪费行为条例.lean#L11) · [第 4 条 · 并列四项任务](条文补录1101.lean#L91) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 加强工作](条文补录1701.lean#L51) · [第 7 条 · 义务](行为规范001.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L16) · [第 9 条 · 义务](行为规范001.lean#L20) · [第 10 条 · 义务](行为规范001.lean#L24) · [第 11 条 · 义务](行为规范001.lean#L28) · [第 12 条 · 两项禁止](条文补录601.lean#L66) · [第 13 条 · 义务](行为规范001.lean#L32) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 18 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 19 条 · 并列三项任务](条文补录1101.lean#L104) · [第 20 条 · 并列义务](条文补录401.lean#L54) · [第 21 条 · 及时办理](条文补录1201.lean#L65) · [第 22 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 23 条 · 责令事项核对](条文补录2601.lean#L12) · [第 24 条 · 倍数罚款](条文补录101.lean#L80) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 26 条 · 施行日](条文补录14202.lean#L42) |
 | [黄山市太平湖风景名胜区条例](原文/黄山市太平湖风景名胜区条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08a6c6c3b5123) | 30 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 5 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 6 条 · 征求职责核对](条文补录2801.lean#L26) · [第 7 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [8](黄山市太平湖风景名胜区条例.lean#L11) · [9](黄山市太平湖风景名胜区条例.lean#L31) · [第 10 条 · 及时办理](条文补录1201.lean#L78) · [11](黄山市太平湖风景名胜区条例.lean#L53) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 13 条 · 原列首项的适用要件与按项核对列明范围](条文补录21901.lean#L12) · [第 14 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 15 条 · 条件义务](条文补录401.lean#L67) · [第 16 条 · 适用语境与禁止行为](条文补录13801.lean#L11) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 18 条 · 并列行为核对](条文补录2301.lean#L40) · [第 19 条 · 条件义务](条文补录401.lean#L80) · [第 20 条 · 规定要求核对](条文补录1401.lean#L39) · [第 21 条 · 罚款区间](数值规则.lean#L77) · [第 22 条 · 罚款区间](条文补录001.lean#L331) · [第 23 条 · 罚款区间](条文补录001.lean#L344) · [第 24 条 · 罚款区间](条文补录001.lean#L357) · [第 25 条 · 罚款区间](条文补录001.lean#L377) · [第 26 条 · 条件许可行为](条文补录901.lean#L51) · [第 27 条 · 罚款区间](条文补录001.lean#L390) · [第 28 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 29 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 30 条 · 施行日](条文补录14202.lean#L56) |
 | [黄山市实施《中华人民共和国非物质文化遗产法》办法](原文/黄山市实施《中华人民共和国非物质文化遗产法》办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844230ec018560e91151727d) | 29 | [1](黄山市实施《中华人民共和国非物质文化遗产法》办法.lean#L11) · [2](黄山市实施《中华人民共和国非物质文化遗产法》办法.lean#L23) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 7 条 · 逐年活动指定周核对](条文补录11301.lean#L26) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 9 条 · 层级履行核对](条文补录4701.lean#L28) · [第 10 条 · 层级履行核对](条文补录4701.lean#L43) · [第 11 条 · 期限余量](数值规则.lean#L90) · [第 12 条 · 制定文件](条文补录1601.lean#L103) · [第 13 条 · 决定审批主体](条文补录2201.lean#L38) · [第 14 条 · 按项核对办理要求](条文补录9301.lean#L29) · [第 15 条 · 建立或设立事项](条文补录1601.lean#L116) · [第 16 条 · 制定文件](条文补录1601.lean#L129) · [第 17 条 · 会同办理](条文补录1201.lean#L91) · [第 18 条 · 建立或设立事项](条文补录1601.lean#L142) · [第 19 条 · 对应履行行为与禁止行为](条文补录9501.lean#L12) · [第 20 条 · 加强工作](条文补录1701.lean#L64) · [第 21 条 · 义务](行为规范001.lean#L105) · [第 22 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 23 条 · 会同职责核对](条文补录2801.lean#L39) · [第 24 条 · 组织职责核对](条文补录2801.lean#L52) · [第 25 条 · 依法履行事项核对](条文补录5501.lean#L12) · [第 26 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 27 条 · 任一情形](条文补录001.lean#L403) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 29 条 · 施行日](条文补录001.lean#L421) |
-| [黄山市屯溪老街历史文化街区保护条例](原文/黄山市屯溪老街历史文化街区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197522b9e103b68) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [6](黄山市屯溪老街历史文化街区保护条例.lean#L11) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 8 条 · 义务](行为规范001.lean#L112) · [9](黄山市屯溪老街历史文化街区保护条例.lean#L26) · [第 10 条 · 层级履行核对](条文补录4701.lean#L58) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 12 条 · 分项禁止](条文补录301.lean#L86) · [第 13 条 · 普遍禁止](条文补录701.lean#L40) · [第 14 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 16 条 · 并列两项任务](条文补录1101.lean#L117) · [第 17 条 · 制定编制主体](条文补录2201.lean#L51) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 19 条 · 阶段义务](条文补录501.lean#L41) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 21 条 · 层级履行核对](条文补录4701.lean#L73) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 23 条 · 周期办理](条文补录1201.lean#L104) · [第 24 条 · 罚款区间](条文补录001.lean#L434) · [第 25 条 · 罚款区间](条文补录001.lean#L447) · [第 26 条 · 法律法规转致](条文补录1001.lean#L117) · [第 27 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [28](施行日期.lean#L1) |
+| [黄山市屯溪老街历史文化街区保护条例](原文/黄山市屯溪老街历史文化街区保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197522b9e103b68) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L52) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [6](黄山市屯溪老街历史文化街区保护条例.lean#L11) · [第 7 条 · 单项政策用词核对](条文补录6401.lean#L10) · [第 8 条 · 义务](行为规范001.lean#L112) · [9](黄山市屯溪老街历史文化街区保护条例.lean#L26) · [第 10 条 · 层级履行核对](条文补录4701.lean#L58) · [第 11 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 12 条 · 分项禁止](条文补录301.lean#L86) · [第 13 条 · 普遍禁止](条文补录701.lean#L40) · [第 14 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [15](黄山市屯溪老街历史文化街区保护条例.lean#L67) · [第 16 条 · 并列两项任务](条文补录1101.lean#L117) · [第 17 条 · 制定编制主体](条文补录2201.lean#L51) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 19 条 · 阶段义务](条文补录501.lean#L41) · [第 20 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 21 条 · 层级履行核对](条文补录4701.lean#L73) · [第 22 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 23 条 · 周期办理](条文补录1201.lean#L104) · [第 24 条 · 罚款区间](条文补录001.lean#L434) · [第 25 条 · 罚款区间](条文补录001.lean#L447) · [第 26 条 · 法律法规转致](条文补录1001.lean#L117) · [第 27 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [28](施行日期.lean#L1) |
 | [黄山市徽州古建筑保护条例](原文/黄山市徽州古建筑保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb613c838d0161462eff8f0031) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 同版术语与属类核对](条文补录10801.lean#L12) · [第 4 条 · 原则适用核对](条文补录3801.lean#L26) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 组织职责核对](条文补录2801.lean#L65) · [第 7 条 · 编制文件](条文补录1601.lean#L155) · [第 8 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 9 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 10 条 · 分项义务](条文补录301.lean#L106) · [第 11 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 12 条 · 立即办理](条文补录1201.lean#L117) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 条件许可行为](条文补录901.lean#L64) · [第 15 条 · 并列四项任务](条文补录1101.lean#L130) · [16](黄山市徽州古建筑保护条例.lean#L11) · [第 17 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 18 条 · 禁止行为](条文补录001.lean#L460) · [第 19 条 · 制定文件](条文补录1601.lean#L168) · [20](黄山市徽州古建筑保护条例.lean#L26) · [第 21 条 · 可选办理方式](条文补录3101.lean#L40) · [第 22 条 · 罚款区间](数值规则.lean#L104) · [第 23 条 · 限期指令核对](条文补录2601.lean#L26) · [第 24 条 · 罚款区间](条文补录001.lean#L481) · [第 25 条 · 罚款区间](条文补录001.lean#L494) · [第 26 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 27 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 28 条 · 施行日](条文补录14401.lean#L14) |
 | [黄山市徽州文书档案保护条例](原文/黄山市徽州文书档案保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d2b68ade8046c) | 30 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L125) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 加强工作](条文补录1701.lean#L77) · [第 5 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L53) · [7](黄山市徽州文书档案保护条例.lean#L11) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 9 条 · 前件合读与禁止行为](条文补录15301.lean#L101) · [第 10 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 11 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 12 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 13 条 · 公示公开要求](条文补录2401.lean#L37) · [第 14 条 · 加强工作](条文补录1701.lean#L90) · [第 15 条 · 并列两项任务](条文补录1101.lean#L143) · [第 16 条 · 并列两项任务](条文补录1101.lean#L156) · [第 17 条 · 逐年活动所在周核对](条文补录11301.lean#L41) · [第 18 条 · 加强工作](条文补录1701.lean#L103) · [第 19 条 · 前件合读与选择办理](条文补录15301.lean#L119) · [第 20 条 · 直接禁止行为](条文补录14802.lean#L13) · [第 21 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 22 条 · 可选办理方式](条文补录3101.lean#L54) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 24 条 · 并列三项任务](条文补录1101.lean#L169) · [第 25 条 · 并列三项任务](条文补录1101.lean#L182) · [第 26 条 · 罚款区间](数值规则.lean#L117) · [第 27 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 29 条 · 规定要求核对](条文补录1401.lean#L65) · [第 30 条 · 施行日](条文补录14401.lean#L28) |
 | [黄山市文明行为促进条例](原文/黄山市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d4301761ce0398f47d6) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域和事项](条文补录301.lean#L141) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L181) · [第 6 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 7 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L194) · [第 9 条 · 明列依据与办理记录核对](条文补录7401.lean#L26) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 11 条 · 首项核对政策支持](条文补录17501.lean#L12) · [第 12 条 · 禁止行为](条文补录001.lean#L507) · [13](黄山市文明行为促进条例.lean#L11) · [第 14 条 · 禁止行为](条文补录001.lean#L523) · [第 15 条 · 分项禁止](条文补录301.lean#L157) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 18 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 19 条 · 阶段义务](条文补录501.lean#L54) · [第 20 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 21 条 · 层级履行核对](条文补录4701.lean#L88) · [第 22 条 · 义务](行为规范001.lean#L119) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 24 条 · 职责分工事项](条文补录801.lean#L116) · [25](黄山市文明行为促进条例.lean#L35) · [第 26 条 · 同句分段核对权利与可选行为](条文补录14801.lean#L12) · [第 27 条 · 办理程度核对](条文补录2501.lean#L52) · [第 28 条 · 法律法规转致](条文补录1001.lean#L156) · [第 29 条 · 罚款区间](条文补录001.lean#L542) · [第 30 条 · 罚款区间](数值规则.lean#L130) · [第 31 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L45) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 33 条 · 施行日](条文补录14202.lean#L70) |

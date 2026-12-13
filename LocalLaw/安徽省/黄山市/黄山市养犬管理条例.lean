@@ -76,3 +76,66 @@ example : ¬ admissibleBarkingFine true false true 200 := by
   decide
 
 end LocalLaw.«安徽省».«黄山市».«黄山市养犬管理条例»
+
+
+/- 《黄山市养犬管理条例》
+黄山市人民代表大会常务委员会 · 索引公布日 2022-10-17，施行日 2022-10-17
+https://flk.npc.gov.cn/detail?id=ff808181844230ec01844fcc8d1432c1
+-/
+
+namespace LocalLaw.«安徽省».«黄山市».«黄山市养犬管理条例».Extra7
+
+/- 原文
+第七条　对饲养的犬只依法实行狂犬病免疫制度。犬只犬龄满三个月或者免疫间隔期满前，应当接受狂犬病免疫接种。
+农业农村部门应当按照合理布局、方便接种的原则设置狂犬病免疫点，也可以委托符合条件的动物诊疗机构、宠物服务场所开展犬只狂犬病免疫接种工作，并向社会公布。
+农业农村部门应当对已接种狂犬病疫苗的犬只发放狂犬病免疫证。
+免疫机构或者场所工作人员应当对接种狂犬病疫苗的犬只健康基本状况进行评估，发现狂犬病疫犬或者疑似狂犬病疫犬的，应当立即报告有关管理部门处理。
+-/
+
+/- 第七条第三款。农业农村部门应当对已接种狂犬病疫苗的犬只发放狂犬病免疫证 -/
+def certificateRequired (vaccinatedAgainstRabies : Bool) : Prop :=
+  vaccinatedAgainstRabies = true
+
+theorem certificateRequiredAfterVaccination :
+    certificateRequired true := rfl
+
+example : certificateRequired true := certificateRequiredAfterVaccination
+example : ¬ certificateRequired false := by unfold certificateRequired; decide
+
+/- 原文
+第二十六条　未登记犬只、无主犬只，经农业农村部门检疫合格的，可以由符合本条例规定条件的个人或者单位领养。
+被领养的犬只应当按照规定接受狂犬病免疫，办理养犬登记并植入电子标识。
+-/
+
+/- 第二十六条第一款及第二款登记部分。未登记或无主犬只经农业农村部门检疫合格后，可由符合法定条件的个人或单位领养；领养后应当办理养犬登记 -/
+inductive AdopterKind where
+  | individual
+  | entity
+
+structure AdoptionCase where
+  adopterKind : AdopterKind
+  eligibleUnderRegulation : Bool
+  unregistered : Bool
+  ownerless : Bool
+  clearedByAgricultureDepartment : Bool
+
+def mayAdopt (c : AdoptionCase) : Prop :=
+  (c.unregistered || c.ownerless) = true ∧
+  c.clearedByAgricultureDepartment = true ∧
+  c.eligibleUnderRegulation = true
+
+def adoptionRegistrationRequired (hasAdopted : Bool) : Prop :=
+  hasAdopted = true
+
+theorem adoptionRequiresClearance (c : AdoptionCase) (h : mayAdopt c) :
+    c.clearedByAgricultureDepartment = true :=
+  h.2.1
+
+example : mayAdopt ⟨.entity, true, false, true, true⟩ := by unfold mayAdopt; decide
+example : mayAdopt ⟨.individual, true, true, false, true⟩ := by unfold mayAdopt; decide
+example : ¬ mayAdopt ⟨.individual, true, true, true, false⟩ := by unfold mayAdopt; decide
+example : ¬ mayAdopt ⟨.entity, false, true, false, true⟩ := by unfold mayAdopt; decide
+example : adoptionRegistrationRequired true := by unfold adoptionRegistrationRequired; decide
+example : ¬ adoptionRegistrationRequired false := by unfold adoptionRegistrationRequired; decide
+
+end LocalLaw.«安徽省».«黄山市».«黄山市养犬管理条例».Extra7

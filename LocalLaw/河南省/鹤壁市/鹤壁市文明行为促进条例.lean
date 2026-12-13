@@ -42,3 +42,62 @@ example : discretionaryRelief true true true true = true := by decide
 example : discretionaryRelief true false true true = false := by decide
 
 end LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例»
+
+
+/- 《鹤壁市文明行为促进条例》
+鹤壁市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f273f63546c
+-/
+
+namespace LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例».Extra4
+
+/- 原文
+第四条　文明行为促进工作在党委的统一领导下，政府组织推进，部门各负其责，社会共同参与，形成共建、共治、共享的长效机制。
+-/
+
+/- 文明行为促进工作的领导、组织、分工、参与及机制。党委统一领导，政府组织推进，部门各负其责，社会共同参与，形成共建共治共享的长效机制。 -/
+def promotionFramework
+    (partyLeadership governmentPromotion departmentalResponsibility socialParticipation
+      jointBuilding jointGovernance jointBenefits lastingMechanism : Bool) : Bool :=
+  partyLeadership && governmentPromotion && departmentalResponsibility && socialParticipation &&
+    jointBuilding && jointGovernance && jointBenefits && lastingMechanism
+
+theorem promotion_requires_department_responsibility
+    (lead organize participate build govern benefit lasting : Bool) :
+    promotionFramework lead organize false participate build govern benefit lasting = false := by
+  simp [promotionFramework]
+
+example : promotionFramework true true true true true true true true = true := rfl
+example : promotionFramework true true false true true true true true = false := rfl
+
+/- 原文
+第十七条　学习和尊重中华文明史和中国革命史，崇尚和捍卫杰出历史人物、英雄烈士和模范人物。
+-/
+
+/- 两类历史与三类人物的行为规范。学习和尊重中华文明史及中国革命史，并对杰出历史人物、英雄烈士和模范人物均予以崇尚和捍卫。 -/
+structure HistoryConduct where
+  studies : Bool
+  respects : Bool
+
+structure FigureConduct where
+  honors : Bool
+  defends : Bool
+
+def historicalCivicConduct (civilization revolution : HistoryConduct)
+    (historicalFigures martyrs roleModels : FigureConduct) : Bool :=
+  civilization.studies && civilization.respects && revolution.studies && revolution.respects &&
+    historicalFigures.honors && historicalFigures.defends && martyrs.honors && martyrs.defends &&
+    roleModels.honors && roleModels.defends
+
+theorem honoring_without_defending_martyrs_is_insufficient
+    (civilization revolution : HistoryConduct) (historicalFigures roleModels : FigureConduct) :
+    historicalCivicConduct civilization revolution historicalFigures ⟨true, false⟩ roleModels =
+      false := by
+  simp [historicalCivicConduct]
+
+example : historicalCivicConduct ⟨true, true⟩ ⟨true, true⟩
+    ⟨true, true⟩ ⟨true, true⟩ ⟨true, true⟩ = true := rfl
+example : historicalCivicConduct ⟨true, true⟩ ⟨true, true⟩
+    ⟨true, true⟩ ⟨true, false⟩ ⟨true, true⟩ = false := rfl
+
+end LocalLaw.«河南省».«鹤壁市».«鹤壁市文明行为促进条例».Extra4

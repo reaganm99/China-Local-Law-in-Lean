@@ -52,3 +52,39 @@ example : isDischargeProhibited true true .municipalCentralTreatment true true =
 example : isDischargeProhibited true false .industrial false false = false := rfl
 
 end LocalLaw.«山东省».«烟台市».«烟台市养马岛生态环境保护条例»
+
+
+/- 《烟台市养马岛生态环境保护条例》
+烟台市人民代表大会常务委员会 · 索引公布日 2026-07-24，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a023d644825ef4
+-/
+
+namespace LocalLaw.«山东省».«烟台市».«烟台市养马岛生态环境保护条例».Extra14
+
+/- 原文
+第十四条　严格控制养马岛产业发展方向，有序搬迁岛内与海洋和旅游无关的工业项目。
+-/
+
+/- 养马岛产业发展与工业项目搬迁。严格控制养马岛产业发展方向，岛内与海洋和旅游均无关的工业项目须有序搬迁 -/
+structure IslandIndustry where
+  onIsland : Bool
+  industrialProject : Bool
+  marineRelated : Bool
+  tourismRelated : Bool
+
+def industrialDevelopmentConforms
+    (project : IslandIndustry) (directionStrictlyControlled relocatedOrderly : Bool) : Bool :=
+  let requiresRelocation :=
+    project.onIsland && project.industrialProject && !project.marineRelated && !project.tourismRelated
+  directionStrictlyControlled && (!requiresRelocation || relocatedOrderly)
+
+theorem unrelatedIslandIndustryRequiresOrderlyRelocation (control relocation : Bool) :
+    industrialDevelopmentConforms ⟨true, true, false, false⟩ control relocation =
+      (control && relocation) := rfl
+
+example : industrialDevelopmentConforms ⟨true, true, false, false⟩ true true = true := by decide
+example : industrialDevelopmentConforms ⟨true, true, false, false⟩ true false = false := by decide
+example : industrialDevelopmentConforms ⟨true, true, false, true⟩ true false = true := by decide
+example : industrialDevelopmentConforms ⟨true, true, true, false⟩ false false = false := by decide
+
+end LocalLaw.«山东省».«烟台市».«烟台市养马岛生态环境保护条例».Extra14

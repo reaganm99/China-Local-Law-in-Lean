@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **19 件**。其中 19 件合计 **863 条**，0 件条数待核。已开始 19 件，含 831 条规则和 18 条施行日。
+候选 **19 件**。其中 19 件合计 **863 条**，0 件条数待核。已开始 19 件，含 844 条规则和 18 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -169,6 +169,48 @@ example : freeOfListedTalentConstraints false true false false false = false := 
 
 索引公布日 2024-04-02，施行日 2024-04-02。
 
+> 第七条　主任会议的议题，由秘书长或者秘书长委托的副秘书长综合主任会议组成人员、专门委员会和常务委员会办事机构、工作机构的意见，提出建议，报请主任或者主任委托主持会议的副主任确定。
+
+[第 7 条 · 议题提出与确定 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 议题提出与确定。秘书长或受委托的副秘书长综合规定各方意见提出建议，报主任或受委托主持的副主任确定。 -/
+def agendaDetermination (secretary : Bool) (delegatedDeputy : Bool) (adviceCombined : Bool) (proposal : Bool) (director : Bool) (delegatedChair : Bool) : Bool :=
+  (secretary || delegatedDeputy) && adviceCombined && proposal && (director || delegatedChair)
+
+theorem agendaDeterminationSpec (secretary : Bool) (delegatedDeputy : Bool) (adviceCombined : Bool) (proposal : Bool) (director : Bool) (delegatedChair : Bool) :
+    agendaDetermination secretary delegatedDeputy adviceCombined proposal director delegatedChair = ((secretary || delegatedDeputy) && adviceCombined && proposal && (director || delegatedChair)) := rfl
+
+example : agendaDetermination false true true true false true = true := by decide
+example : agendaDetermination false false true true true false = false := by decide
+```
+
+</details>
+
+> 第十五条　讨论或者确定市人民代表大会会议的其他准备事项。
+
+[第 15 条 · 市人民代表大会会议筹备 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L69)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人民代表大会会议筹备。讨论或者确定市人民代表大会会议的其他准备事项。 -/
+def otherCongressPreparation (otherCongressMeetingPreparation : Bool) (discussed : Bool) (determined : Bool) : Bool :=
+  otherCongressMeetingPreparation && (discussed || determined)
+
+theorem otherCongressPreparationSpec (otherCongressMeetingPreparation : Bool) (discussed : Bool) (determined : Bool) :
+    otherCongressPreparation otherCongressMeetingPreparation discussed determined = (otherCongressMeetingPreparation && (discussed || determined)) := rfl
+
+example : otherCongressPreparation true false true = true := by decide
+example : otherCongressPreparation false true true = false := by decide
+```
+
+</details>
+
 > 第二十二条　可以在常务委员会组成人员中提出常务委员会代表资格审查委员会主任委员、副主任委员和委员人选名单草案，提请常务委员会任免。
 
 [第 22 条 · 代表资格审查委员会人选 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L11)
@@ -193,6 +235,27 @@ example : maySubmitNomination true false true = false := by decide
 
 </details>
 
+> 第二十三条　研究处理常务委员会会议审议中提出的意见。
+
+[第 23 条 · 常务委员会会议审议意见 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L83)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常务委员会会议审议意见。研究处理常务委员会会议审议中提出的意见。 -/
+def deliberationOpinionHandling (raisedDuringStandingCommitteeDeliberation : Bool) (studied : Bool) (handled : Bool) : Bool :=
+  raisedDuringStandingCommitteeDeliberation && studied && handled
+
+theorem deliberationOpinionHandlingSpec (raisedDuringStandingCommitteeDeliberation : Bool) (studied : Bool) (handled : Bool) :
+    deliberationOpinionHandling raisedDuringStandingCommitteeDeliberation studied handled = (raisedDuringStandingCommitteeDeliberation && studied && handled) := rfl
+
+example : deliberationOpinionHandling true true true = true := by decide
+example : deliberationOpinionHandling false true true = false := by decide
+```
+
+</details>
+
 > 第二十九条　可以同意提案人在交付表决前要求撤回已经列入常务委员会会议议程的议案。
 
 [第 29 条 · 撤回已列入常委会会议议程的议案 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L28)
@@ -213,6 +276,153 @@ theorem withdrawal_requires_agenda_and_request
 
 example : mayConsentToWithdrawal true true true = true := by decide
 example : mayConsentToWithdrawal true false true = false := by decide
+```
+
+</details>
+
+> 第三十二条　将常务委员会会议对各项报告的审议意见，交报告机关研究处理。
+
+[第 32 条 · 报告审议意见交办 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L97)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 报告审议意见交办。将常务委员会会议对报告的审议意见交报告机关研究处理。 -/
+def reportOpinionReferral (standingCommitteeOpinionOnReport : Bool) (referredToReportingBody : Bool) (forStudyAndHandling : Bool) : Bool :=
+  standingCommitteeOpinionOnReport && referredToReportingBody && forStudyAndHandling
+
+theorem reportOpinionReferralSpec (standingCommitteeOpinionOnReport : Bool) (referredToReportingBody : Bool) (forStudyAndHandling : Bool) :
+    reportOpinionReferral standingCommitteeOpinionOnReport referredToReportingBody forStudyAndHandling = (standingCommitteeOpinionOnReport && referredToReportingBody && forStudyAndHandling) := rfl
+
+example : reportOpinionReferral true true true = true := by decide
+example : reportOpinionReferral true false true = false := by decide
+```
+
+</details>
+
+> 第三十四条　讨论、决定常务委员会执法检查、视察、调查、专题询问等方案，组织市人民代表大会有关专门委员会和常务委员会办事机构、工作机构实施。
+
+[第 34 条 · 监督工作方案 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L111)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 监督工作方案。讨论、决定常务委员会执法检查、视察、调查、专题询问等方案，并组织有关专门委员会及办事机构、工作机构实施。 -/
+def oversightPlanHandling (standingCommitteeOversightPlan : Bool) (discussed : Bool) (decided : Bool) (relevantCommittees : Bool) (offices : Bool) (workingBodies : Bool) : Bool :=
+  standingCommitteeOversightPlan && discussed && decided && relevantCommittees && offices && workingBodies
+
+theorem oversightPlanHandlingSpec (standingCommitteeOversightPlan : Bool) (discussed : Bool) (decided : Bool) (relevantCommittees : Bool) (offices : Bool) (workingBodies : Bool) :
+    oversightPlanHandling standingCommitteeOversightPlan discussed decided relevantCommittees offices workingBodies = (standingCommitteeOversightPlan && discussed && decided && relevantCommittees && offices && workingBodies) := rfl
+
+example : oversightPlanHandling true true true true true true = true := by decide
+example : oversightPlanHandling true true true true false true = false := by decide
+```
+
+</details>
+
+> 第三十六条　指导、协调市人民代表大会各专门委员会的日常工作。听取各专门委员会关于年度工作计划和重要工作的汇报。
+
+[第 36 条 · 市人大各专门委员会工作 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L125)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市人大各专门委员会工作。指导、协调各专门委员会日常工作，并听取年度工作计划和重要工作的汇报。 -/
+def specialCommitteeWork (routineWorkGuided : Bool) (routineWorkCoordinated : Bool) (annualPlansHeard : Bool) (importantWorkHeard : Bool) : Bool :=
+  routineWorkGuided && routineWorkCoordinated && annualPlansHeard && importantWorkHeard
+
+theorem specialCommitteeWorkSpec (routineWorkGuided : Bool) (routineWorkCoordinated : Bool) (annualPlansHeard : Bool) (importantWorkHeard : Bool) :
+    specialCommitteeWork routineWorkGuided routineWorkCoordinated annualPlansHeard importantWorkHeard = (routineWorkGuided && routineWorkCoordinated && annualPlansHeard && importantWorkHeard) := rfl
+
+example : specialCommitteeWork true true true true = true := by decide
+example : specialCommitteeWork true true true false = false := by decide
+```
+
+</details>
+
+> 第三十七条　讨论、决定以常务委员会名义召开的会议的方案，组织市人民代表大会有关专门委员会和常务委员会办事机构、工作机构实施。
+
+[第 37 条 · 常务委员会名义召开的会议方案 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L139)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常务委员会名义召开的会议方案。讨论、决定会议方案，组织有关专门委员会和常务委员会办事机构、工作机构实施。 -/
+def meetingPlanHandling (inStandingCommitteeName : Bool) (discussed : Bool) (decided : Bool) (relevantCommittees : Bool) (offices : Bool) (workingBodies : Bool) : Bool :=
+  inStandingCommitteeName && discussed && decided && relevantCommittees && offices && workingBodies
+
+theorem meetingPlanHandlingSpec (inStandingCommitteeName : Bool) (discussed : Bool) (decided : Bool) (relevantCommittees : Bool) (offices : Bool) (workingBodies : Bool) :
+    meetingPlanHandling inStandingCommitteeName discussed decided relevantCommittees offices workingBodies = (inStandingCommitteeName && discussed && decided && relevantCommittees && offices && workingBodies) := rfl
+
+example : meetingPlanHandling true true true true true true = true := by decide
+example : meetingPlanHandling false true true true true true = false := by decide
+```
+
+</details>
+
+> 第三十九条　组织市人民代表大会有关专门委员会和常务委员会办事机构办理省人民代表大会常务委员会交付办理的事项。
+
+[第 39 条 · 省人大常委会交付事项 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L153)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 省人大常委会交付事项。组织市人大有关专门委员会和常务委员会办事机构办理交付事项。 -/
+def provinciallyAssignedBusiness (assignedByProvincialStandingCommittee : Bool) (relevantMunicipalCommittees : Bool) (organizedStandingCommitteeOffices : Bool) : Bool :=
+  assignedByProvincialStandingCommittee && relevantMunicipalCommittees && organizedStandingCommitteeOffices
+
+theorem provinciallyAssignedBusinessSpec (assignedByProvincialStandingCommittee : Bool) (relevantMunicipalCommittees : Bool) (organizedStandingCommitteeOffices : Bool) :
+    provinciallyAssignedBusiness assignedByProvincialStandingCommittee relevantMunicipalCommittees organizedStandingCommitteeOffices = (assignedByProvincialStandingCommittee && relevantMunicipalCommittees && organizedStandingCommitteeOffices) := rfl
+
+example : provinciallyAssignedBusiness true true true = true := by decide
+example : provinciallyAssignedBusiness true true false = false := by decide
+```
+
+</details>
+
+> 第四十条　讨论、决定常务委员会机关建设的重要事项。
+
+[第 40 条 · 常务委员会机关建设 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L167)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常务委员会机关建设。讨论、决定常务委员会机关建设的重要事项。 -/
+def institutionBuildingDecision (standingCommitteeInstitutionBuilding : Bool) (important : Bool) (discussed : Bool) (decided : Bool) : Bool :=
+  standingCommitteeInstitutionBuilding && important && discussed && decided
+
+theorem institutionBuildingDecisionSpec (standingCommitteeInstitutionBuilding : Bool) (important : Bool) (discussed : Bool) (decided : Bool) :
+    institutionBuildingDecision standingCommitteeInstitutionBuilding important discussed decided = (standingCommitteeInstitutionBuilding && important && discussed && decided) := rfl
+
+example : institutionBuildingDecision true true true true = true := by decide
+example : institutionBuildingDecision true false true true = false := by decide
+```
+
+</details>
+
+> 第四十一条　处理常务委员会的其他重要日常工作。
+
+[第 41 条 · 常务委员会其余日常工作 · 查看 Lean 形式化](通化市人民代表大会常务委员会主任会议工作规则.lean#L181)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 常务委员会其余日常工作。处理常务委员会的其他重要日常工作。 -/
+def otherRoutineBusiness (standingCommitteeRoutineWork : Bool) (other : Bool) (important : Bool) (handled : Bool) : Bool :=
+  standingCommitteeRoutineWork && other && important && handled
+
+theorem otherRoutineBusinessSpec (standingCommitteeRoutineWork : Bool) (other : Bool) (important : Bool) (handled : Bool) :
+    otherRoutineBusiness standingCommitteeRoutineWork other important handled = (standingCommitteeRoutineWork && other && important && handled) := rfl
+
+example : otherRoutineBusiness true true true true = true := by decide
+example : otherRoutineBusiness true true false true = false := by decide
 ```
 
 </details>
@@ -379,6 +589,37 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 ### [通化市养犬管理条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0477d61b6cfd)
 
 索引公布日 2025-10-09，施行日 2025-10-09。
+
+> 第十二条　养犬登记有效期为登记日至犬只狂犬病免疫有效期届满日。养犬人应当于养犬登记有效期届满前，凭养犬登记证和犬只狂犬病免疫证明向城市管理行政执法部门申请办理延续登记。
+
+[第 12 条 · 登记有效期与延续登记申请 · 查看 Lean 形式化](通化市养犬管理条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 登记有效期与延续登记申请。养犬登记有效期起于登记日，止于免疫有效期届满日。养犬人在登记有效期届满前，持两种凭证向城市管理行政执法部门申请。免疫有效期届满日取自凭证。 -/
+def registrationValid (registered expiration day : Nat) : Bool :=
+  decide (registered ≤ day ∧ day ≤ expiration)
+
+def renewalApplication (expiration day : Nat)
+    (registrationCertificate immunityCertificate cityEnforcementDepartment : Bool) : Bool :=
+  decide (day < expiration) && registrationCertificate && immunityCertificate &&
+    cityEnforcementDepartment
+
+theorem registrationEndBoundary (registered expiration : Nat) (h : registered ≤ expiration) :
+    registrationValid registered expiration expiration = true ∧
+    renewalApplication expiration expiration true true true = false := by
+  simp [registrationValid, renewalApplication, h]
+
+example : registrationValid 3 9 3 = true := by decide
+example : registrationValid 3 9 10 = false := by decide
+example : renewalApplication 9 8 true true true = true := by decide
+example : renewalApplication 9 8 true false true = false := by decide
+example : renewalApplication 9 9 true true true = false := by decide
+```
+
+</details>
 
 > 第十六条　本市市区、各县（市）人民政府所在地城区每户饲养犬只不得超过两只。
 > 本市市区、各县（市）人民政府所在地城区禁止饲养、经营列入禁养犬名录的犬只。禁养犬名录由市农业农村主管部门会同市城市管理行政执法部门、公安机关确定，并向社会公布。
@@ -564,6 +805,27 @@ example : registerPrevailsOnConflict true true true = false := rfl
 
 索引公布日 2025-10-09，施行日 2025-10-09。
 
+> 第十三条　立法规划和年度立法计划经常务委员会主任会议通过，印发常务委员会会议，并向社会公布。
+
+[第 13 条 · 立法规划和年度立法计划 · 查看 Lean 形式化](通化市地方立法条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 立法规划和年度立法计划。经常务委员会主任会议通过，印发常务委员会会议，并向社会公布。 -/
+def legislativePlanningProcedure (planOrAnnualProgram : Bool) (passedByChairMeeting : Bool) (circulatedToStandingCommitteeMeeting : Bool) (publiclyPublished : Bool) : Bool :=
+  planOrAnnualProgram && passedByChairMeeting && circulatedToStandingCommitteeMeeting && publiclyPublished
+
+theorem legislativePlanningProcedureSpec (planOrAnnualProgram : Bool) (passedByChairMeeting : Bool) (circulatedToStandingCommitteeMeeting : Bool) (publiclyPublished : Bool) :
+    legislativePlanningProcedure planOrAnnualProgram passedByChairMeeting circulatedToStandingCommitteeMeeting publiclyPublished = (planOrAnnualProgram && passedByChairMeeting && circulatedToStandingCommitteeMeeting && publiclyPublished) := rfl
+
+example : legislativePlanningProcedure true true true true = true := by decide
+example : legislativePlanningProcedure true true true false = false := by decide
+```
+
+</details>
+
 > 第五十九条　提请市人民代表大会及其常务委员会审议地方性法规的议案必须签署。市人民代表大会主席团提请的，由大会秘书长签署；常务委员会或者常务委员会主任会议提请的，由常务委员会主任或者主任委托的副主任签署；市人民政府提请的，由市长签署；市人民代表大会专门委员会提请的，由主任委员签署；市人民代表大会代表联名、常务委员会组成人员联名提请的，由参与联名人共同签署。
 
 [第 59 条 · 地方性法规议案的签署主体 · 查看 Lean 形式化](通化市地方立法条例.lean#L11)
@@ -600,6 +862,38 @@ example : proposalDulySigned .chairsMeeting false false true false false false :
 example : ¬ proposalDulySigned .standingCommittee true false false true true true := by
   exact standing_proposal_requires_chair_or_delegated_deputy
     true false false true true true rfl rfl
+```
+
+</details>
+
+> 第六十五条　地方性法规的修改、废止程序，适用本条例第三章、第四章、第五章的有关规定。
+
+[第 65 条 · 地方性法规修改、废止程序 · 查看 Lean 形式化](通化市地方立法条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 地方性法规修改、废止程序。对修改或废止适用第三章、第四章、第五章的有关规定。章内具体规定是否有关由个案给定。 -/
+inductive ProceduralAction where
+  | amend | repeal | other
+
+def relevantProcedureApplies (action : ProceduralAction) (chapter : Nat)
+    (relevant : Bool) : Bool :=
+  match action with
+  | .amend | .repeal => decide (3 ≤ chapter ∧ chapter ≤ 5) && relevant
+  | .other => false
+
+theorem amendmentAndRepealUseRelevantChapters (chapter : Nat) (relevant : Bool) :
+    relevantProcedureApplies .amend chapter relevant =
+      (decide (3 ≤ chapter ∧ chapter ≤ 5) && relevant) ∧
+    relevantProcedureApplies .repeal chapter relevant =
+      (decide (3 ≤ chapter ∧ chapter ≤ 5) && relevant) := ⟨rfl, rfl⟩
+
+example : relevantProcedureApplies .amend 3 true = true := by decide
+example : relevantProcedureApplies .repeal 5 true = true := by decide
+example : relevantProcedureApplies .repeal 6 true = false := by decide
+example : relevantProcedureApplies .amend 4 false = false := by decide
 ```
 
 </details>
@@ -1286,14 +1580,14 @@ example : ¬ SpecialRecruitmentInScope true true true true false true := by
 |---|---|---:|---|
 | [通化市人参产业高质量发展条例](原文/通化市人参产业高质量发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907350630190c8b2f6d94391) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 并列两项任务](条文补录1101.lean#L13) · [第 4 条 · 直接负责事项](条文补录801.lean#L11) · [第 5 条 · 规划方案核对](条文补录1401.lean#L13) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 7 条 · 加强工作](条文补录1701.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 办理程度核对](条文补录2501.lean#L13) · [第 10 条 · 层级履行核对](条文补录4701.lean#L13) · [11](通化市人参产业高质量发展条例.lean#L11) · [第 12 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 13 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [14](通化市人参产业高质量发展条例.lean#L27) · [第 15 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [16](通化市人参产业高质量发展条例.lean#L47) · [第 17 条 · 公示公开要求](条文补录2401.lean#L11) · [第 18 条 · 并列两项任务](条文补录1101.lean#L26) · [第 19 条 · 义务](行为规范001.lean#L16) · [第 20 条 · 社会公开](条文补录1201.lean#L13) · [第 21 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L20) · [第 23 条 · 分项禁止](条文补录301.lean#L14) · [第 24 条 · 层级履行核对](条文补录4701.lean#L28) · [第 25 条 · 并列两项任务](条文补录1101.lean#L39) · [26](通化市人参产业高质量发展条例.lean#L66) · [第 27 条 · 义务](行为规范001.lean#L24) · [第 28 条 · 鼓励事项](条文补录1501.lean#L26) · [第 29 条 · 加强工作](条文补录1701.lean#L25) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 31 条 · 层级履行核对](条文补录4701.lean#L43) · [第 32 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 33 条 · 层级履行核对](条文补录4701.lean#L58) · [第 34 条 · 数量下限](条文补录101.lean#L13) · [第 35 条 · 机构职责及分工核对](条文补录8401.lean#L11) · [第 36 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 37 条 · 并列两项任务](条文补录1101.lean#L52) · [第 38 条 · 追责前提及认定核对](条文补录13701.lean#L11) · [第 39 条 · 罚款区间](数值规则.lean#L11) · [第 40 条 · 明列经办方与办理记录](条文补录12401.lean#L12) · [第 41 条 · 有外部责任规定时转引](条文补录10501.lean#L12) · [第 42 条 · 施行日](条文补录001.lean#L14) |
 | [通化市人才发展促进条例](原文/通化市人才发展促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170853db55110ef) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [5](通化市人才发展促进条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L31) · [第 7 条 · 层级履行核对](条文补录4701.lean#L73) · [第 8 条 · 鼓励事项](条文补录1501.lean#L40) · [第 9 条 · 鼓励事项](条文补录1501.lean#L54) · [第 10 条 · 义务](行为规范001.lean#L35) · [第 11 条 · 可选办理依据核对](条文补录6301.lean#L10) · [第 12 条 · 支持事项](条文补录1501.lean#L68) · [第 13 条 · 可选办理方式](条文补录3101.lean#L12) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 15 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 16 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 17 条 · 单项政策用词核对](条文补录6401.lean#L10) · [18](通化市人才发展促进条例.lean#L27) · [第 19 条 · 义务](行为规范001.lean#L39) · [第 20 条 · 可选行为记录](条文补录9901.lean#L12) · [第 21 条 · 支持事项](条文补录1501.lean#L82) · [第 22 条 · 鼓励事项](条文补录1501.lean#L96) · [第 23 条 · 义务](行为规范001.lean#L43) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 26 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 27 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 28 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 29 条 · 阶段义务](条文补录501.lean#L15) · [第 30 条 · 条件许可行为](条文补录901.lean#L12) · [第 31 条 · 健全或完善事项](条文补录1601.lean#L38) · [第 32 条 · 可选行为记录](条文补录9901.lean#L31) · [第 33 条 · 主体许可行为](条文补录901.lean#L25) · [第 34 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 35 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 36 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 37 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 38 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 40 条 · 并列三项任务](条文补录1101.lean#L65) · [第 41 条 · 义务](行为规范001.lean#L47) · [第 42 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 43 条 · 并列两项任务](条文补录1101.lean#L78) · [第 44 条 · 义务](行为规范001.lean#L51) · [第 45 条 · 追责前提及认定核对](条文补录13701.lean#L29) · [第 46 条 · 施行日](条文补录001.lean#L27) |
-| [通化市人民代表大会常务委员会主任会议工作规则](原文/通化市人民代表大会常务委员会主任会议工作规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ef41aaa40679e) | 42 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 组织构成及任职来源](条文补录23101.lean#L8) · [第 3 条 · 列明单位的具体履职事项](条文补录23601.lean#L10) · [第 4 条 · 过半数](条文补录101.lean#L24) · [第 5 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 6 条 · 过半数](条文补录101.lean#L38) · [第 8 条 · 并列行为核对](条文补录2301.lean#L12) · [第 9 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 10 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 11 条 · 可选办理方式](条文补录3101.lean#L40) · [第 12 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 13 条 · 送交审议或审核与办理记录](条文补录11601.lean#L30) · [第 14 条 · 送交审议或审核与办理记录](条文补录11601.lean#L47) · [第 16 条 · 提请决定与决定记录](条文补录11601.lean#L64) · [第 17 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 18 条 · 送交审议或审核与办理记录](条文补录11601.lean#L81) · [第 19 条 · 送交审议或审核与办理记录](条文补录11601.lean#L98) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [22](通化市人民代表大会常务委员会主任会议工作规则.lean#L11) · [第 24 条 · 提请决定与决定记录](条文补录11601.lean#L115) · [第 25 条 · 可选申请及提议](条文补录3101.lean#L54) · [第 26 条 · 可选决策程序](条文补录3101.lean#L68) · [第 27 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 28 条 · 明示记载内容核对](条文补录3001.lean#L12) · [29](通化市人民代表大会常务委员会主任会议工作规则.lean#L28) · [第 30 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [第 31 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 33 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 38 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 42 条 · 施行日](条文补录14202.lean#L14) |
+| [通化市人民代表大会常务委员会主任会议工作规则](原文/通化市人民代表大会常务委员会主任会议工作规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ef41aaa40679e) | 42 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14203.lean#L11) · [第 2 条 · 组织构成及任职来源](条文补录23101.lean#L8) · [第 3 条 · 列明单位的具体履职事项](条文补录23601.lean#L10) · [第 4 条 · 过半数](条文补录101.lean#L24) · [第 5 条 · 可选事项正反记录核对](条文补录9701.lean#L12) · [第 6 条 · 过半数](条文补录101.lean#L38) · [7](通化市人民代表大会常务委员会主任会议工作规则.lean#L55) · [第 8 条 · 并列行为核对](条文补录2301.lean#L12) · [第 9 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 10 条 · 办理事项与权限核对](条文补录9801.lean#L12) · [第 11 条 · 可选办理方式](条文补录3101.lean#L40) · [第 12 条 · 送交审议或审核与办理记录](条文补录11601.lean#L13) · [第 13 条 · 送交审议或审核与办理记录](条文补录11601.lean#L30) · [第 14 条 · 送交审议或审核与办理记录](条文补录11601.lean#L47) · [15](通化市人民代表大会常务委员会主任会议工作规则.lean#L69) · [第 16 条 · 提请决定与决定记录](条文补录11601.lean#L64) · [第 17 条 · 向字限定与同案行为核对](条文补录8101.lean#L11) · [第 18 条 · 送交审议或审核与办理记录](条文补录11601.lean#L81) · [第 19 条 · 送交审议或审核与办理记录](条文补录11601.lean#L98) · [第 20 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [22](通化市人民代表大会常务委员会主任会议工作规则.lean#L11) · [23](通化市人民代表大会常务委员会主任会议工作规则.lean#L83) · [第 24 条 · 提请决定与决定记录](条文补录11601.lean#L115) · [第 25 条 · 可选申请及提议](条文补录3101.lean#L54) · [第 26 条 · 可选决策程序](条文补录3101.lean#L68) · [第 27 条 · 可选事项正反记录核对](条文补录9701.lean#L32) · [第 28 条 · 明示记载内容核对](条文补录3001.lean#L12) · [29](通化市人民代表大会常务委员会主任会议工作规则.lean#L28) · [第 30 条 · 向字限定与同案行为核对](条文补录8101.lean#L26) · [第 31 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [32](通化市人民代表大会常务委员会主任会议工作规则.lean#L97) · [第 33 条 · 前一环节结束后的事项时序](条文补录11201.lean#L30) · [34](通化市人民代表大会常务委员会主任会议工作规则.lean#L111) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [36](通化市人民代表大会常务委员会主任会议工作规则.lean#L125) · [37](通化市人民代表大会常务委员会主任会议工作规则.lean#L139) · [第 38 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [39](通化市人民代表大会常务委员会主任会议工作规则.lean#L153) · [40](通化市人民代表大会常务委员会主任会议工作规则.lean#L167) · [41](通化市人民代表大会常务委员会主任会议工作规则.lean#L181) · [第 42 条 · 施行日](条文补录14202.lean#L14) |
 | [通化市人民代表大会常务委员会议事规则](原文/通化市人民代表大会常务委员会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750883018ef40e90926677) | 41 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 4 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 5 条 · 条件许可行为](条文补录901.lean#L38) · [第 6 条 · 过半数](条文补录101.lean#L52) · [第 7 条 · 决定审批主体](条文补录2201.lean#L12) · [第 8 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 9 条 · 可选决策程序](条文补录3101.lean#L82) · [第 10 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 11 条 · 及时办理](条文补录1201.lean#L26) · [第 12 条 · 阶段禁止](条文补录501.lean#L28) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 14 条 · 通知告知要求](条文补录2401.lean#L24) · [第 15 条 · 分句条件义务](条文补录601.lean#L14) · [第 16 条 · 期间授权分支核对](条文补录3701.lean#L12) · [17](通化市人民代表大会常务委员会议事规则.lean#L11) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 19 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 20 条 · 可选办理方式](条文补录3101.lean#L96) · [第 21 条 · 期间授权分支核对](条文补录3701.lean#L26) · [22](通化市人民代表大会常务委员会议事规则.lean#L41) · [第 23 条 · 可选行为记录](条文补录9901.lean#L50) · [第 24 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 25 条 · 暂缓表决记录](条文补录9901.lean#L69) · [第 26 条 · 报告报送要求](条文补录2401.lean#L37) · [第 27 条 · 按项核对审议与决定事项](条文补录9301.lean#L12) · [第 28 条 · 可选委托记录](条文补录9901.lean#L88) · [第 29 条 · 报告报送要求](条文补录2401.lean#L50) · [第 30 条 · 当时履责分支核对](条文补录3701.lean#L40) · [第 31 条 · 报告报送要求](条文补录2401.lean#L63) · [第 32 条 · 可选行为记录](条文补录9901.lean#L107) · [第 33 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 34 条 · 分句条件义务](条文补录601.lean#L27) · [第 35 条 · 办理事项与权限核对](条文补录9801.lean#L30) · [第 36 条 · 过半数](条文补录101.lean#L66) · [第 37 条 · 修正案优先表决](条文补录18601.lean#L9) · [第 38 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 39 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 40 条 · 公告发布主体](条文补录2201.lean#L25) · [第 41 条 · 施行日](条文补录14202.lean#L31) |
 | [通化市人民代表大会议事规则](原文/通化市人民代表大会议事规则.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818e750aac018ef42493592ac7) | 61 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 转引依据与办理记录](条文补录14204.lean#L10) · [第 3 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 4 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 5 条 · 决定审批主体](条文补录2201.lean#L38) · [第 6 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 7 条 · 办理程度核对](条文补录2501.lean#L26) · [第 8 条 · 比例下限](条文补录101.lean#L81) · [第 9 条 · 及时办理](条文补录1201.lean#L39) · [第 10 条 · 决定审批主体](条文补录2201.lean#L51) · [第 11 条 · 可选行为记录](条文补录9901.lean#L126) · [第 12 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 13 条 · 办理事项与权限核对](条文补录9801.lean#L48) · [第 14 条 · 过半数](条文补录101.lean#L96) · [第 15 条 · 按项核对审议与决定事项](条文补录9301.lean#L29) · [第 16 条 · 办理事项与权限核对](条文补录9801.lean#L66) · [第 17 条 · 报告报送要求](条文补录2401.lean#L76) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L77) · [第 19 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 20 条 · 条件义务](条文补录401.lean#L15) · [第 21 条 · 通过字限定与同案行为核对](条文补录8101.lean#L41) · [第 22 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 23 条 · 明示记载内容核对](条文补录3001.lean#L38) · [第 24 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 25 条 · 义务接收对象核对](条文补录2901.lean#L12) · [第 26 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 27 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 28 条 · 阶段义务](条文补录501.lean#L41) · [第 29 条 · 数量上限](条文补录101.lean#L110) · [第 30 条 · 决定审批主体](条文补录2201.lean#L64) · [第 31 条 · 指定事件之后的办理记录](条文补录13601.lean#L10) · [第 32 条 · 阶段义务](条文补录501.lean#L54) · [第 33 条 · 义务接收对象核对](条文补录2901.lean#L26) · [34](通化市人民代表大会议事规则.lean#L11) · [第 35 条 · 按参照援引核对办理](条文补录9401.lean#L31) · [第 36 条 · 可选行为记录](条文补录9901.lean#L145) · [第 37 条 · 数量下限](条文补录101.lean#L121) · [第 38 条 · 如实提供](条文补录1201.lean#L52) · [第 39 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 40 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 41 条 · 明列事项的承办核对](条文补录10601.lean#L12) · [第 42 条 · 两类引用要求核对](条文补录5201.lean#L12) · [第 43 条 · 办理事项与权限核对](条文补录9801.lean#L84) · [第 44 条 · 明示记载内容核对](条文补录3001.lean#L51) · [第 45 条 · 明示记载内容核对](条文补录3001.lean#L64) · [第 46 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 47 条 · 阶段义务](条文补录501.lean#L67) · [第 48 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 49 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 50 条 · 明示记载内容核对](条文补录3001.lean#L77) · [第 51 条 · 分句条件义务](条文补录601.lean#L40) · [第 52 条 · 条件与行为同案核对](条文补录8201.lean#L11) · [第 53 条 · 主体许可行为](条文补录901.lean#L51) · [第 54 条 · 条件义务](条文补录401.lean#L28) · [第 55 条 · 代表发言表决范围](条文补录18601.lean#L26) · [第 56 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 57 条 · 期间授权分支核对](条文补录3701.lean#L54) · [第 58 条 · 过半数](条文补录101.lean#L135) · [第 59 条 · 投票表决方式与适用事项](条文补录23101.lean#L27) · [第 60 条 · 经准许或通过后的事项时序](条文补录11201.lean#L48) · [第 61 条 · 施行日](条文补录14202.lean#L48) |
 | [通化市住宅物业管理条例](原文/通化市住宅物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d89af2f4e36f5) | 78 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 并列义务](条文补录401.lean#L41) · [第 5 条 · 分项义务](条文补录301.lean#L34) · [第 6 条 · 村居委员会职责](条文补录701.lean#L14) · [第 7 条 · 职责分工事项](条文补录801.lean#L26) · [第 8 条 · 并列三项任务](条文补录1101.lean#L91) · [第 9 条 · 义务](行为规范001.lean#L58) · [第 10 条 · 加强工作](条文补录1701.lean#L38) · [第 11 条 · 数量下限](条文补录101.lean#L149) · [第 12 条 · 义务限定核对·时间地点或场合](条文补录10001.lean#L12) · [第 13 条 · 计量要求的包含式下限](条文补录11701.lean#L11) · [第 14 条 · 并列三项任务](条文补录1101.lean#L104) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 16 条 · 逐项权利核对](条文补录4301.lean#L12) · [第 17 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 18 条 · 明示前提的承办核对](条文补录10601.lean#L29) · [第 19 条 · 过半数](条文补录101.lean#L161) · [第 20 条 · 对字限定与同案行为核对](条文补录8101.lean#L56) · [第 21 条 · 条件许可行为](条文补录901.lean#L64) · [第 22 条 · 可选组织及规划](条文补录3101.lean#L124) · [第 23 条 · 业主参与及分类表决](条文补录201.lean#L13) · [第 24 条 · 义务履行逐份记录核对](条文补录9101.lean#L30) · [第 25 条 · 条件与规范方向核对](条文补录7001.lean#L11) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 27 条 · 办理程度核对](条文补录2501.lean#L39) · [第 28 条 · 分项义务](条文补录301.lean#L60) · [第 29 条 · 数量上限](条文补录101.lean#L176) · [第 30 条 · 数量下限](条文补录101.lean#L188) · [第 31 条 · 清单义务适用](条文补录2001.lean#L13) · [第 32 条 · 义务](行为规范001.lean#L62) · [第 33 条 · 列举情形之一](条文补录301.lean#L87) · [第 34 条 · 条件许可行为](条文补录901.lean#L77) · [第 35 条 · 列举情形之一](条文补录301.lean#L115) · [第 36 条 · 日数余量](条文补录001.lean#L40) · [第 37 条 · 义务](行为规范001.lean#L66) · [38](通化市住宅物业管理条例.lean#L11) · [第 39 条 · 日数余量](条文补录001.lean#L56) · [第 40 条 · 会同分工核对](条文补录4401.lean#L12) · [第 41 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 42 条 · 条件义务](条文补录401.lean#L54) · [第 43 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 44 条 · 阶段义务](条文补录501.lean#L80) · [第 45 条 · 分句条件义务](条文补录601.lean#L53) · [第 46 条 · 义务](行为规范001.lean#L70) · [第 47 条 · 条件下的两项义务](条文补录601.lean#L66) · [第 48 条 · 事项发生阶段核对](条文补录7001.lean#L26) · [第 49 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 50 条 · 条件义务](条文补录401.lean#L67) · [第 51 条 · 同一办理主体的机构身份与职责记录](条文补录17601.lean#L10) · [第 52 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 53 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 54 条 · 分句条件义务](条文补录601.lean#L79) · [第 55 条 · 分句条件义务](条文补录601.lean#L92) · [第 56 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 57 条 · 义务](行为规范001.lean#L74) · [第 58 条 · 及时办理](条文补录1201.lean#L65) · [第 59 条 · 鼓励事项](条文补录1501.lean#L124) · [第 60 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 61 条 · 并列义务](条文补录401.lean#L80) · [第 62 条 · 义务](行为规范001.lean#L78) · [第 63 条 · 条件义务](条文补录401.lean#L93) · [第 64 条 · 明列事项的承办核对](条文补录10601.lean#L46) · [第 65 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 66 条 · 条件禁令分支核对](条文补录3701.lean#L68) · [第 67 条 · 罚款区间](条文补录001.lean#L71) · [第 68 条 · 罚款区间](条文补录001.lean#L84) · [第 69 条 · 罚款上限](条文补录101.lean#L204) · [第 70 条 · 罚款区间](条文补录001.lean#L97) · [第 71 条 · 限期指令核对](条文补录2601.lean#L12) · [第 72 条 · 罚款区间](条文补录001.lean#L110) · [第 73 条 · 罚款区间](条文补录001.lean#L123) · [第 74 条 · 罚款区间](条文补录001.lean#L136) · [第 75 条 · 同版引款前件](条文补录10201.lean#L12) · [第 76 条 · 罚款上限](条文补录101.lean#L215) · [第 77 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [78](施行日期.lean#L1) |
-| [通化市养犬管理条例](原文/通化市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0477d61b6cfd) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 并列五项任务](条文补录1101.lean#L117) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 5 条 · 可选组织及规划](条文补录3101.lean#L138) · [第 6 条 · 义务](行为规范001.lean#L85) · [第 7 条 · 社会公开](条文补录1201.lean#L78) · [第 8 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 9 条 · 日数余量](条文补录001.lean#L162) · [第 10 条 · 任一情形](条文补录001.lean#L185) · [第 11 条 · 期限余量](数值规则.lean#L24) · [第 13 条 · 日数余量](条文补录001.lean#L202) · [第 14 条 · 义务](行为规范001.lean#L89) · [第 15 条 · 义务](行为规范001.lean#L93) · [16](通化市养犬管理条例.lean#L11) · [第 17 条 · 禁止行为](条文补录001.lean#L215) · [第 18 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 20 条 · 分项义务](条文补录301.lean#L135) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 22 条 · 明示途径核对](条文补录2701.lean#L12) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 24 条 · 适用语境与选择办理](条文补录13801.lean#L28) · [第 25 条 · 通知告知要求](条文补录2401.lean#L89) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 29 条 · 罚款区间](条文补录001.lean#L233) · [第 30 条 · 罚款区间](条文补录001.lean#L246) · [31](通化市养犬管理条例.lean#L28) · [第 32 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L11) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 34 条 · 罚款上限](条文补录101.lean#L226) · [第 35 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 36 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 37 条 · 追责前提及认定核对](条文补录13701.lean#L47) · [第 38 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 39 条 · 任一情形](条文补录001.lean#L260) · [第 40 条 · 施行日](条文补录14202.lean#L65) |
+| [通化市养犬管理条例](原文/通化市养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0477d61b6cfd) | 40 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 并列五项任务](条文补录1101.lean#L117) · [第 4 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 5 条 · 可选组织及规划](条文补录3101.lean#L138) · [第 6 条 · 义务](行为规范001.lean#L85) · [第 7 条 · 社会公开](条文补录1201.lean#L78) · [第 8 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 9 条 · 日数余量](条文补录001.lean#L162) · [第 10 条 · 任一情形](条文补录001.lean#L185) · [第 11 条 · 期限余量](数值规则.lean#L24) · [12](通化市养犬管理条例.lean#L58) · [第 13 条 · 日数余量](条文补录001.lean#L202) · [第 14 条 · 义务](行为规范001.lean#L89) · [第 15 条 · 义务](行为规范001.lean#L93) · [16](通化市养犬管理条例.lean#L11) · [第 17 条 · 禁止行为](条文补录001.lean#L215) · [第 18 条 · 逐项禁令核对](条文补录4301.lean#L28) · [第 19 条 · 许可条件与完整事项](条文补录2101.lean#L90) · [第 20 条 · 分项义务](条文补录301.lean#L135) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 22 条 · 明示途径核对](条文补录2701.lean#L12) · [第 23 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 24 条 · 适用语境与选择办理](条文补录13801.lean#L28) · [第 25 条 · 通知告知要求](条文补录2401.lean#L89) · [第 26 条 · 建立或设立事项](条文补录1601.lean#L103) · [第 27 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 28 条 · 依指定依据办理](条文补录1201.lean#L91) · [第 29 条 · 罚款区间](条文补录001.lean#L233) · [第 30 条 · 罚款区间](条文补录001.lean#L246) · [31](通化市养犬管理条例.lean#L28) · [第 32 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L11) · [第 33 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 34 条 · 罚款上限](条文补录101.lean#L226) · [第 35 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L11) · [第 36 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 37 条 · 追责前提及认定核对](条文补录13701.lean#L47) · [第 38 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L28) · [第 39 条 · 任一情形](条文补录001.lean#L260) · [第 40 条 · 施行日](条文补录14202.lean#L65) |
 | [通化市哈泥河饮用水水源保护条例](原文/通化市哈泥河饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0931019410d221e14968) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 5 条 · 义务](行为规范001.lean#L100) · [第 6 条 · 工作措施与目标分列核对](条文补录10401.lean#L50) · [第 7 条 · 协助职责核对](条文补录2801.lean#L13) · [第 8 条 · 并列两项任务](条文补录1101.lean#L130) · [第 9 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 10 条 · 报批后单项程序核对](条文补录4501.lean#L12) · [第 11 条 · 报批后两项程序核对](条文补录4501.lean#L25) · [12](通化市哈泥河饮用水水源保护条例.lean#L11) · [第 13 条 · 条件义务](条文补录401.lean#L106) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 15 条 · 义务](行为规范001.lean#L104) · [第 16 条 · 层级履行核对](条文补录4701.lean#L88) · [第 17 条 · 禁止行为](条文补录001.lean#L277) · [第 18 条 · 条件与规范方向核对](条文补录7001.lean#L41) · [第 19 条 · 分项禁止](条文补录301.lean#L157) · [第 20 条 · 分项禁止](条文补录301.lean#L183) · [第 21 条 · 清单义务适用](条文补录2001.lean#L27) · [第 22 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 23 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 24 条 · 义务](行为规范001.lean#L108) · [第 25 条 · 义务](行为规范001.lean#L112) · [第 26 条 · 层级履行核对](条文补录4701.lean#L103) · [第 27 条 · 鼓励事项](条文补录1501.lean#L138) · [第 28 条 · 条件义务](条文补录401.lean#L119) · [第 29 条 · 如实提供](条文补录1201.lean#L104) · [第 30 条 · 组织职责核对](条文补录2801.lean#L26) · [第 31 条 · 立即办理](条文补录1201.lean#L117) · [第 32 条 · 立即办理](条文补录1201.lean#L130) · [第 33 条 · 分句条件义务](条文补录601.lean#L105) · [第 34 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 35 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 36 条 · 义务](行为规范001.lean#L116) · [第 37 条 · 前件和对应事项之事实前提](条文补录19501.lean#L26) · [第 38 条 · 罚款区间](条文补录001.lean#L299) · [第 39 条 · 罚款区间](条文补录001.lean#L312) · [第 40 条 · 处罚条件及认定核对](条文补录13701.lean#L65) · [第 41 条 · 责令停止事项核对](条文补录8901.lean#L11) · [第 42 条 · 罚款区间](条文补录001.lean#L325) · [第 43 条 · 处理依据转引核对](条文补录13701.lean#L83) · [第 44 条 · 罚款上限](条文补录101.lean#L239) · [第 45 条 · 罚款区间](条文补录001.lean#L338) · [第 46 条 · 罚款区间](条文补录001.lean#L351) · [第 47 条 · 明列经办方与办理记录](条文补录12401.lean#L27) · [第 48 条 · 罚款区间](条文补录001.lean#L364) · [第 49 条 · 罚款区间](条文补录001.lean#L378) · [第 50 条 · 责令停止事项核对](条文补录8901.lean#L26) · [第 51 条 · 罚款区间](条文补录001.lean#L392) · [第 52 条 · 罚款区间](条文补录001.lean#L405) · [第 53 条 · 罚款上限](条文补录101.lean#L250) · [第 54 条 · 明列经办方与办理记录](条文补录12401.lean#L42) · [第 55 条 · 罚款区间](数值规则.lean#L39) · [第 56 条 · 另有规定援引核对](条文补录8001.lean#L11) · [第 57 条 · 义务](行为规范001.lean#L120) · [第 58 条 · 施行日](条文补录14202.lean#L79) |
 | [通化市国有土地上房屋征收与补偿条例](原文/通化市国有土地上房屋征收与补偿条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0476c31a5e5c) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [第 3 条 · 并列原则核对](条文补录1401.lean#L39) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 明列经办方与办理记录](条文补录14801.lean#L12) · [第 6 条 · 主体许可行为](条文补录901.lean#L90) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 8 条 · 义务](行为规范001.lean#L127) · [第 9 条 · 建立与健全事项](条文补录1601.lean#L129) · [第 10 条 · 及时办理](条文补录1201.lean#L143) · [第 11 条 · 分句条件义务](条文补录601.lean#L118) · [第 12 条 · 组织活动](条文补录1701.lean#L51) · [第 13 条 · 数量上限](条文补录101.lean#L261) · [第 14 条 · 阶段义务](条文补录501.lean#L93) · [第 15 条 · 数量下限](条文补录101.lean#L274) · [第 16 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 17 条 · 条件禁止](条文补录401.lean#L132) · [第 18 条 · 日数余量](条文补录001.lean#L418) · [第 19 条 · 两条可选路径核对](条文补录5301.lean#L25) · [第 20 条 · 义务](行为规范001.lean#L131) · [第 21 条 · 阶段义务](条文补录501.lean#L106) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 23 条 · 数量下限](条文补录101.lean#L294) · [第 24 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 25 条 · 义务](行为规范001.lean#L135) · [第 26 条 · 期限余量](数值规则.lean#L52) · [第 27 条 · 日数余量](条文补录001.lean#L441) · [第 28 条 · 明示承办与办理环节](条文补录6501.lean#L106) · [第 29 条 · 普遍禁止](条文补录701.lean#L27) · [第 30 条 · 明确事项核对](条文补录3001.lean#L90) · [31](通化市国有土地上房屋征收与补偿条例.lean#L11) · [第 32 条 · 条件义务](条文补录401.lean#L145) · [第 33 条 · 义务事项明示除外核对](条文补录8601.lean#L29) · [第 34 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 35 条 · 前件和对应事项之事后办理](条文补录19501.lean#L44) · [第 36 条 · 按项核对办理要求](条文补录9301.lean#L46) · [第 37 条 · 按项核对办理规定](条文补录9301.lean#L63) · [第 38 条 · 数量上限](条文补录101.lean#L309) · [39](通化市国有土地上房屋征收与补偿条例.lean#L30) · [第 40 条 · 应为事项正反记录核对](条文补录9701.lean#L132) · [第 41 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 42 条 · 明示前提的承办核对](条文补录10601.lean#L63) · [43](通化市国有土地上房屋征收与补偿条例.lean#L55) · [第 44 条 · 分句条件义务](条文补录601.lean#L131) · [第 45 条 · 条件履责分支核对](条文补录3701.lean#L96) · [第 46 条 · 条件授权分支核对](条文补录3701.lean#L110) · [第 47 条 · 两条可选路径核对](条文补录5301.lean#L39) · [第 48 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 49 条 · 条件义务](条文补录401.lean#L158) · [第 50 条 · 附件内容核对](条文补录3001.lean#L103) · [第 51 条 · 阶段义务](条文补录501.lean#L119) · [第 52 条 · 义务](行为规范001.lean#L139) · [第 53 条 · 有外部责任规定时转引](条文补录10501.lean#L31) · [第 54 条 · 列举行为择一核对](条文补录4201.lean#L11) · [第 55 条 · 转引依据与办理记录](条文补录14204.lean#L26) |
-| [通化市地方立法条例](原文/通化市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0475cbc35e46) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 7 条 · 义务](行为规范001.lean#L146) · [第 8 条 · 指定经费与列支范围之本级或同级预算列入核对](条文补录23401.lean#L11) · [第 9 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 10 条 · 义务](行为规范001.lean#L150) · [第 11 条 · 任一情形](条文补录001.lean#L455) · [第 12 条 · 阶段义务](条文补录501.lean#L132) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 15 条 · 报告报送要求](条文补录2401.lean#L102) · [第 16 条 · 可选行为记录](条文补录9901.lean#L164) · [第 17 条 · 行动时效性核对](条文补录2501.lean#L52) · [第 18 条 · 明示途径核对](条文补录2701.lean#L38) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L152) · [第 22 条 · 月数提前量核对](条文补录3201.lean#L26) · [第 23 条 · 派员职责核对](条文补录2801.lean#L39) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L166) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L180) · [第 28 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 29 条 · 过半数](条文补录101.lean#L326) · [第 30 条 · 过半数](条文补录101.lean#L339) · [第 31 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 32 条 · 条件义务](条文补录401.lean#L171) · [第 33 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 34 条 · 邀请职责核对](条文补录2801.lean#L52) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 36 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 37 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 38 条 · 报告报送要求](条文补录2401.lean#L115) · [第 39 条 · 阶段义务](条文补录501.lean#L145) · [第 40 条 · 可选决策程序](条文补录3101.lean#L194) · [第 41 条 · 可选决策程序](条文补录3101.lean#L208) · [第 42 条 · 派员职责核对](条文补录2801.lean#L65) · [第 43 条 · 数量下限](条文补录101.lean#L352) · [第 44 条 · 条件义务](条文补录401.lean#L184) · [第 45 条 · 前置时点下的可选路径记录](条文补录12301.lean#L13) · [第 46 条 · 过半数](条文补录101.lean#L363) · [第 47 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 48 条 · 可选决策程序](条文补录3101.lean#L222) · [第 49 条 · 可选办理方式](条文补录3101.lean#L236) · [第 50 条 · 报告报送要求](条文补录2401.lean#L128) · [第 51 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 52 条 · 文书及材料核对](条文补录3001.lean#L116) · [第 53 条 · 日数余量](条文补录001.lean#L473) · [第 54 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 56 条 · 决定审批主体](条文补录2201.lean#L77) · [第 57 条 · 所据情况和办理记录](条文补录10901.lean#L63) · [第 58 条 · 过半数](条文补录101.lean#L378) · [59](通化市地方立法条例.lean#L11) · [第 60 条 · 条件义务](条文补录401.lean#L197) · [第 61 条 · 期限余量](数值规则.lean#L66) · [第 62 条 · 主体许可行为](条文补录901.lean#L103) · [第 63 条 · 条件义务](条文补录401.lean#L210) · [第 64 条 · 可选程序对象核对](条文补录2901.lean#L68) · [第 66 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 67 条 · 明示办理依据和办理记录](条文补录10901.lean#L80) · [第 68 条 · 施行日](条文补录14202.lean#L93) |
+| [通化市地方立法条例](原文/通化市地方立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0475cbc35e46) | 68 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 另有规定援引核对](条文补录8001.lean#L26) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 5 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 6 条 · 应为事项正反记录核对](条文补录9701.lean#L152) · [第 7 条 · 义务](行为规范001.lean#L146) · [第 8 条 · 指定经费与列支范围之本级或同级预算列入核对](条文补录23401.lean#L11) · [第 9 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 10 条 · 义务](行为规范001.lean#L150) · [第 11 条 · 任一情形](条文补录001.lean#L455) · [第 12 条 · 阶段义务](条文补录501.lean#L132) · [13](通化市地方立法条例.lean#L54) · [第 14 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 15 条 · 报告报送要求](条文补录2401.lean#L102) · [第 16 条 · 可选行为记录](条文补录9901.lean#L164) · [第 17 条 · 行动时效性核对](条文补录2501.lean#L52) · [第 18 条 · 明示途径核对](条文补录2701.lean#L38) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L40) · [第 20 条 · 许可条件与完整事项](条文补录2101.lean#L103) · [第 21 条 · 可选委托、授权及邀请](条文补录3101.lean#L152) · [第 22 条 · 月数提前量核对](条文补录3201.lean#L26) · [第 23 条 · 派员职责核对](条文补录2801.lean#L39) · [第 24 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 25 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 26 条 · 可选议事与提交程序](条文补录3101.lean#L166) · [第 27 条 · 可选委托、授权及邀请](条文补录3101.lean#L180) · [第 28 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 29 条 · 过半数](条文补录101.lean#L326) · [第 30 条 · 过半数](条文补录101.lean#L339) · [第 31 条 · 可选程序对象核对](条文补录2901.lean#L54) · [第 32 条 · 条件义务](条文补录401.lean#L171) · [第 33 条 · 日数提前量核对](条文补录3201.lean#L40) · [第 34 条 · 邀请职责核对](条文补录2801.lean#L52) · [第 35 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 36 条 · 办理事项与权限核对](条文补录9801.lean#L102) · [第 37 条 · 会议议程入口核对](条文补录5101.lean#L68) · [第 38 条 · 报告报送要求](条文补录2401.lean#L115) · [第 39 条 · 阶段义务](条文补录501.lean#L145) · [第 40 条 · 可选决策程序](条文补录3101.lean#L194) · [第 41 条 · 可选决策程序](条文补录3101.lean#L208) · [第 42 条 · 派员职责核对](条文补录2801.lean#L65) · [第 43 条 · 数量下限](条文补录101.lean#L352) · [第 44 条 · 条件义务](条文补录401.lean#L184) · [第 45 条 · 前置时点下的可选路径记录](条文补录12301.lean#L13) · [第 46 条 · 过半数](条文补录101.lean#L363) · [第 47 条 · 表决前撤回程序核对](条文补录3901.lean#L57) · [第 48 条 · 可选决策程序](条文补录3101.lean#L222) · [第 49 条 · 可选办理方式](条文补录3101.lean#L236) · [第 50 条 · 报告报送要求](条文补录2401.lean#L128) · [第 51 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 52 条 · 文书及材料核对](条文补录3001.lean#L116) · [第 53 条 · 日数余量](条文补录001.lean#L473) · [第 54 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 55 条 · 许可条件与完整事项](条文补录2101.lean#L116) · [第 56 条 · 决定审批主体](条文补录2201.lean#L77) · [第 57 条 · 所据情况和办理记录](条文补录10901.lean#L63) · [第 58 条 · 过半数](条文补录101.lean#L378) · [59](通化市地方立法条例.lean#L11) · [第 60 条 · 条件义务](条文补录401.lean#L197) · [第 61 条 · 期限余量](数值规则.lean#L66) · [第 62 条 · 主体许可行为](条文补录901.lean#L103) · [第 63 条 · 条件义务](条文补录401.lean#L210) · [第 64 条 · 可选程序对象核对](条文补录2901.lean#L68) · [65](通化市地方立法条例.lean#L68) · [第 66 条 · 对字限定与同案行为核对](条文补录8101.lean#L71) · [第 67 条 · 明示办理依据和办理记录](条文补录10901.lean#L80) · [第 68 条 · 施行日](条文补录14202.lean#L93) |
 | [通化市城乡规划管理条例](原文/通化市城乡规划管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e12e742014) | 53 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 办理事项与权限核对](条文补录9801.lean#L120) · [第 3 条 · 直接负责事项](条文补录801.lean#L56) · [第 4 条 · 职责清单中适用项目的记录](条文补录12801.lean#L12) · [第 5 条 · 及时办理](条文补录1201.lean#L156) · [第 6 条 · 明示途径核对](条文补录2701.lean#L51) · [第 7 条 · 义务](行为规范001.lean#L157) · [第 8 条 · 事前履责分支核对](条文补录3701.lean#L138) · [第 9 条 · 决定审批主体](条文补录2201.lean#L90) · [第 10 条 · 规划方案核对](条文补录1401.lean#L52) · [第 11 条 · 组织实施主体](条文补录2201.lean#L103) · [第 12 条 · 阶段义务](条文补录501.lean#L158) · [第 13 条 · 可选组织及规划](条文补录3101.lean#L250) · [第 14 条 · 明列事项的承办核对](条文补录10601.lean#L80) · [第 15 条 · 符合要求核对](条文补录3801.lean#L12) · [第 16 条 · 制定文件](条文补录1601.lean#L142) · [第 17 条 · 机构身份与应办事项记录](条文补录14803.lean#L10) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 19 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 20 条 · 条件义务](条文补录401.lean#L223) · [第 21 条 · 规划方案核对](条文补录1401.lean#L65) · [第 22 条 · 条件与规范方向核对](条文补录7001.lean#L56) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 24 条 · 阶段义务](条文补录501.lean#L171) · [第 25 条 · 期限余量](数值规则.lean#L79) · [第 26 条 · 工作日数余量](条文补录001.lean#L488) · [第 27 条 · 符合要求核对](条文补录3801.lean#L26) · [第 28 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 29 条 · 规划方案核对](条文补录1401.lean#L78) · [第 30 条 · 适用语境与履行义务](条文补录14805.lean#L11) · [第 31 条 · 分句条件义务](条文补录601.lean#L157) · [第 32 条 · 条件义务](条文补录401.lean#L236) · [第 33 条 · 条件禁止](条文补录401.lean#L249) · [第 34 条 · 分句条件义务](条文补录601.lean#L170) · [35](通化市城乡规划管理条例.lean#L11) · [第 36 条 · 明示办理依据和办理记录](条文补录10901.lean#L97) · [第 37 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 38 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 39 条 · 同一记录可选事项核对](条文补录6701.lean#L75) · [第 40 条 · 机构身份与应办事项记录](条文补录14803.lean#L28) · [第 41 条 · 责令事项核对](条文补录2601.lean#L26) · [第 42 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 43 条 · 倍数罚款](条文补录101.lean#L392) · [第 44 条 · 责令事项核对](条文补录2601.lean#L40) · [第 45 条 · 责令事项核对](条文补录2601.lean#L54) · [46](通化市城乡规划管理条例.lean#L31) · [第 47 条 · 罚款区间](条文补录001.lean#L503) · [第 48 条 · 罚款区间](条文补录001.lean#L516) · [第 49 条 · 罚款区间](条文补录001.lean#L529) · [第 50 条 · 数量下限](条文补录101.lean#L406) · [第 51 条 · 前件和对应事项之事后办理](条文补录19501.lean#L62) · [52](通化市城乡规划管理条例.lean#L52) · [第 53 条 · 施行日](条文补录14202.lean#L110) |
 | [通化市城市供热条例](原文/通化市城市供热条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c29b14018824a1d0327734) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 并列原则核对](条文补录1401.lean#L91) · [第 4 条 · 义务](行为规范001.lean#L164) · [第 5 条 · 并列义务](条文补录401.lean#L262) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 7 条 · 义务](行为规范001.lean#L168) · [第 8 条 · 阶段义务](条文补录501.lean#L184) · [第 9 条 · 义务](行为规范001.lean#L172) · [第 10 条 · 禁止事项正反记录核对](条文补录9701.lean#L172) · [第 11 条 · 清单义务适用](条文补录2001.lean#L41) · [第 12 条 · 条件禁止](条文补录401.lean#L275) · [第 13 条 · 向字限定与同案行为核对](条文补录8101.lean#L86) · [第 14 条 · 制度运行与推行核对](条文补录7201.lean#L26) · [第 15 条 · 全部条件](条文补录001.lean#L543) · [第 16 条 · 期限余量](数值规则.lean#L93) · [第 17 条 · 必经手续要求](条文补录3501.lean#L13) · [第 18 条 · 条件义务](条文补录401.lean#L288) · [第 19 条 · 分项义务](条文补录301.lean#L206) · [第 20 条 · 禁止行为](条文补录001.lean#L561) · [第 21 条 · 禁止行为](条文补录001.lean#L581) · [第 22 条 · 条件义务](条文补录401.lean#L301) · [第 23 条 · 鼓励与支持事项](条文补录1501.lean#L152) · [第 24 条 · 阶段义务](条文补录501.lean#L197) · [第 25 条 · 条件义务](条文补录401.lean#L314) · [第 26 条 · 当时履责分支核对](条文补录3701.lean#L152) · [第 27 条 · 任一情形](条文补录001.lean#L599) · [第 28 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L45) · [29](通化市城市供热条例.lean#L11) · [第 30 条 · 行为限制对象与共同例外](条文补录27201.lean#L9) · [第 31 条 · 可选行为及其限定核对](条文补录7601.lean#L76) · [第 32 条 · 办理管理主体](条文补录2201.lean#L116) · [第 33 条 · 阶段义务](条文补录501.lean#L210) · [第 34 条 · 及时办理](条文补录1201.lean#L169) · [第 35 条 · 义务](行为规范001.lean#L176) · [第 36 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 37 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 38 条 · 义务](行为规范001.lean#L180) · [第 39 条 · 组织实施主体](条文补录2201.lean#L129) · [第 40 条 · 对字限定与同案行为核对](条文补录8101.lean#L101) · [第 41 条 · 义务](行为规范001.lean#L184) · [第 42 条 · 处理依据转引核对](条文补录13701.lean#L101) · [第 43 条 · 罚款区间](条文补录001.lean#L616) · [第 44 条 · 罚款区间](条文补录001.lean#L629) · [第 45 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L62) · [第 46 条 · 罚款区间](条文补录001.lean#L642) · [第 47 条 · 倍数罚款](条文补录101.lean#L418) · [第 48 条 · 罚款区间](条文补录001.lean#L655) · [第 49 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L79) · [第 50 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 51 条 · 可选参照与事项核对](条文补录8501.lean#L67) · [第 52 条 · 施行日](条文补录001.lean#L668) |
 | [通化市城市市容和环境卫生管理条例](原文/通化市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a175f243315674) | 49 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L232) · [第 3 条 · 原则的逐项及关联记录](条文补录11101.lean#L12) · [第 4 条 · 并列三项任务](条文补录1101.lean#L143) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 并列三项任务](条文补录1101.lean#L156) · [第 7 条 · 并列四项任务](条文补录1101.lean#L169) · [第 8 条 · 加强工作](条文补录1701.lean#L64) · [第 9 条 · 并列义务](条文补录401.lean#L327) · [第 10 条 · 制度运行与推行核对](条文补录7201.lean#L41) · [11](通化市城市市容和环境卫生管理条例.lean#L11) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 13 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 14 条 · 许可条件与完整事项](条文补录2101.lean#L129) · [第 15 条 · 罚款区间](条文补录001.lean#L681) · [第 16 条 · 罚款区间](条文补录001.lean#L699) · [第 17 条 · 罚款区间](条文补录001.lean#L713) · [第 18 条 · 罚款区间](条文补录001.lean#L728) · [第 19 条 · 罚款区间](条文补录001.lean#L743) · [第 20 条 · 罚款区间](条文补录001.lean#L758) · [第 21 条 · 罚款区间](条文补录001.lean#L772) · [第 22 条 · 罚款区间](条文补录001.lean#L790) · [第 23 条 · 规划方案核对](条文补录1401.lean#L104) · [第 24 条 · 罚款区间](数值规则.lean#L107) · [第 25 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 26 条 · 罚款区间](条文补录001.lean#L807) · [第 27 条 · 在字限定与同案行为核对](条文补录8101.lean#L116) · [第 28 条 · 罚款区间](条文补录001.lean#L824) · [第 29 条 · 罚款区间](条文补录001.lean#L839) · [第 30 条 · 并列三项任务](条文补录1101.lean#L182) · [第 31 条 · 罚款区间](条文补录001.lean#L854) · [第 32 条 · 罚款区间](条文补录001.lean#L870) · [第 33 条 · 罚款区间](条文补录001.lean#L884) · [第 34 条 · 制定编制主体](条文补录2201.lean#L142) · [第 35 条 · 层级履行核对](条文补录4701.lean#L118) · [第 36 条 · 罚款区间](条文补录001.lean#L899) · [第 37 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 38 条 · 罚款区间](条文补录001.lean#L913) · [39](通化市城市市容和环境卫生管理条例.lean#L36) · [第 40 条 · 罚款区间](条文补录001.lean#L928) · [第 41 条 · 义务与禁止](条文补录601.lean#L196) · [第 42 条 · 层级履行核对](条文补录4701.lean#L133) · [第 43 条 · 罚款区间](条文补录001.lean#L946) · [第 44 条 · 条件义务](条文补录401.lean#L340) · [第 45 条 · 罚款区间](条文补录001.lean#L961) · [46](通化市城市市容和环境卫生管理条例.lean#L50) · [第 47 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 48 条 · 刑事责任分支](条文补录1001.lean#L39) · [49](通化市城市市容和环境卫生管理条例.lean#L63) |

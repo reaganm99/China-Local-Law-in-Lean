@@ -43,3 +43,37 @@ example : crossingFine true true = 50 := rfl
 example : crossingFine true false = 0 := rfl
 
 end LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市文明行为促进条例»
+
+
+/- 《双鸭山市文明行为促进条例》
+双鸭山市人民代表大会常务委员会 · 索引公布日 2023-09-04，施行日 2023-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018ab1645efd5d08
+-/
+
+namespace LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市文明行为促进条例».Extra21
+
+/- 原文
+第二十一条　鼓励和支持参与扶贫、扶老、助残、助学、赈灾、疫情防控、环境保护等慈善公益活动，保护慈善公益活动当事人的合法权益。
+-/
+
+/- 慈善公益活动和权益保护。鼓励和支持参与慈善公益活动，保护活动当事人的合法权益。活动是否属于条文所指慈善公益活动由事实输入。 -/
+structure CharityArticleEffects where
+  encouragesParticipation : Bool
+  supportsParticipation : Bool
+  protectsRights : Bool
+
+def charityArticleEffects
+    (coveredActivity activityParty lawfulRight : Bool) : CharityArticleEffects :=
+  ⟨coveredActivity, coveredActivity, coveredActivity && activityParty && lawfulRight⟩
+
+theorem charitable_activity_participation_and_rights :
+    (charityArticleEffects true true true).encouragesParticipation = true ∧
+    (charityArticleEffects true true true).supportsParticipation = true ∧
+    (charityArticleEffects true true true).protectsRights = true := by decide
+
+example : (charityArticleEffects true true true).protectsRights = true := by decide
+example : (charityArticleEffects true false true).protectsRights = false := by decide
+example : (charityArticleEffects true true false).protectsRights = false := by decide
+example : (charityArticleEffects false true true).supportsParticipation = false := by decide
+
+end LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市文明行为促进条例».Extra21

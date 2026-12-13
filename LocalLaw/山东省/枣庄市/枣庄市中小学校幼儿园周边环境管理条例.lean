@@ -57,3 +57,44 @@ example : prohibitedDeviceService true true true false = true := by decide
 example : prohibitedDeviceService true false true false = false := by decide
 
 end LocalLaw.«山东省».«枣庄市».«枣庄市中小学校幼儿园周边环境管理条例»
+
+
+/- 《枣庄市中小学校幼儿园周边环境管理条例》
+枣庄市人民代表大会常务委员会 · 索引公布日 2025-11-24，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff8081819aedd759019b35685d6130af
+-/
+
+namespace LocalLaw.«山东省».«枣庄市».«枣庄市中小学校幼儿园周边环境管理条例».Extra6
+
+/- 原文
+第六条　公安、民政、司法行政、财政、人力资源和社会保障、生态环境、住房和城乡建设、交通运输、文化和旅游、卫生健康、应急管理、行政审批服务、市场监督管理、体育、城市管理、消防救援等部门单位按照各自职责，共同做好学校周边环境管理相关工作。
+-/
+
+/- 条文明列的部门、单位及其他相关部门、单位。公安、民政等相关部门、单位对学校周边环境管理事项按各自职责共同做好相关工作。 -/
+inductive Department where
+  | publicSecurity | civilAffairs | judicialAdministration | finance
+  | humanResourcesAndSocialSecurity | ecologyAndEnvironment
+  | housingAndUrbanRuralDevelopment | transport | cultureAndTourism
+  | health | emergencyManagement | administrativeApprovalServices
+  | marketRegulation | sports | urbanManagement | fireAndRescue
+  | other (covered : Bool)
+
+def coveredDepartment : Department → Bool
+  | .other covered => covered
+  | _ => true
+
+def participatesInJointManagement (department : Department)
+    (schoolSurroundingsManagement withinOwnRemit : Bool) : Bool :=
+  coveredDepartment department && schoolSurroundingsManagement && withinOwnRemit
+
+theorem coveredDepartmentParticipatesWithinItsRemit (department : Department)
+    (schoolSurroundingsManagement withinOwnRemit : Bool) :
+    participatesInJointManagement department schoolSurroundingsManagement withinOwnRemit = true ↔
+      (coveredDepartment department = true ∧ schoolSurroundingsManagement = true) ∧ withinOwnRemit = true := by
+  simp [participatesInJointManagement]
+
+example : participatesInJointManagement .marketRegulation true true = true := by decide
+example : participatesInJointManagement .finance true false = false := by decide
+example : participatesInJointManagement (.other false) true true = false := by decide
+
+end LocalLaw.«山东省».«枣庄市».«枣庄市中小学校幼儿园周边环境管理条例».Extra6

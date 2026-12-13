@@ -50,3 +50,48 @@ example : vesselSuspensionRequired true false = false := by decide
 example : vesselSuspensionRequired false true = false := by decide
 
 end LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州酉水河保护条例»
+
+
+/- 《恩施土家族苗族自治州酉水河保护条例》
+恩施土家族苗族自治州人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08e017d586c51
+-/
+
+namespace LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州酉水河保护条例».Extra6
+
+/- 原文
+第六条　酉水河流域实行河湖长制，州、县、乡（镇）各级河湖长负责本行政区域江河湖泊管理和保护相关工作。
+-/
+
+/- 酉水河流域河湖长制。州、县、乡镇各级河湖长负责本行政区域江河湖泊的管理保护。 -/
+inductive ChiefLevel where
+  | prefecture | county | township | other
+
+def riverChiefDuties (level : ChiefLevel) (youRiverBasin ownJurisdiction : Bool) : Bool × Bool :=
+  match level with
+  | .prefecture | .county | .township =>
+    let applies := youRiverBasin && ownJurisdiction
+    (applies, applies)
+  | .other => (false, false)
+
+theorem county_chief_local_duties :
+    riverChiefDuties .county true true = (true, true) := rfl
+
+example : riverChiefDuties .township true true = (true, true) := rfl
+example : riverChiefDuties .prefecture true false = (false, false) := rfl
+
+/- 原文
+第三十七条　本条例自2017年3月1日起施行。
+-/
+
+/- 施行日。自2017年3月1日起施行，日期参数为有效日历日期的年月日整数编码。仅按档案正文的起点核对，不推断现行效力或修订起点。 -/
+def atOrAfterEffectiveStart (yyyymmdd : Nat) : Bool :=
+  decide (20170301 ≤ yyyymmdd)
+
+theorem effective_start_boundary :
+    atOrAfterEffectiveStart 20170301 = true ∧ atOrAfterEffectiveStart 20170228 = false := by decide
+
+example : atOrAfterEffectiveStart 20170301 = true := by decide
+example : atOrAfterEffectiveStart 20170228 = false := by decide
+
+end LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州酉水河保护条例».Extra6

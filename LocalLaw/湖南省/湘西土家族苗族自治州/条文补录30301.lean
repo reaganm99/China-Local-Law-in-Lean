@@ -1,0 +1,29 @@
+import Std
+
+/- 仅判断一个人、单位或机关能否列入本条所摘的对象分支。按原文确定前后修饰语、资格、地域、层级和例外，
+   将简称对应到下列规范称谓。所列类别可各自命中，未列出的对象另核。若为共同职责，匹配一方不代表各方已履职。
+   摘录中的义务、许可、禁止、奖励仅用于区分该事项，具体行为、条件和后果须回到本条其余文字核实。 -/
+namespace LocalLaw.Supplement
+
+/- 《湘西土家族苗族自治州气象灾害防御条例》
+https://flk.npc.gov.cn/detail?id=2c90e5b96927fe9201692cfced2a04ef
+原文节选
+第二十三条（节选）　公民、法人和其他组织
+按并列称谓核对人员和机关范围
+-/
+def participants_3245bf218c37_23 : List String := ["公民", "法人", "其他组织"]
+def inClass_3245bf218c37_23 (sameProvision qualifiersMet excluded : Bool) (category : String) : Bool :=
+  sameProvision && qualifiersMet && !excluded && decide (category ∈ participants_3245bf218c37_23)
+def roleFor_3245bf218c37_23 (p q e : Bool) (cat : String) : Option String :=
+  if inClass_3245bf218c37_23 p q e cat then some "原文并列范围" else none
+theorem rule_3245bf218c37_23 (p q e : Bool) (cat : String) :
+    roleFor_3245bf218c37_23 p q e cat = some "原文并列范围" ↔
+    p = true ∧ q = true ∧ e = false ∧ cat ∈ participants_3245bf218c37_23 := by
+  simp [roleFor_3245bf218c37_23, inClass_3245bf218c37_23, and_assoc]
+example : roleFor_3245bf218c37_23 true true false "公民" = some "原文并列范围" := by decide
+example : roleFor_3245bf218c37_23 true true false "其他组织" = some "原文并列范围" := by decide
+example : roleFor_3245bf218c37_23 true true false "未列入的其他类别" = none := by decide
+example : roleFor_3245bf218c37_23 true false false "公民" = none := by decide
+example : roleFor_3245bf218c37_23 true true true "公民" = none := by decide
+
+end LocalLaw.Supplement

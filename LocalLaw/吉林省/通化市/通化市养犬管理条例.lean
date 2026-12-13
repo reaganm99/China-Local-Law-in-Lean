@@ -45,3 +45,37 @@ example : overLimitFine true false 4 = none := by decide
 example : overLimitFine true true 2 = none := by decide
 
 end LocalLaw.«吉林省».«通化市».«通化市养犬管理条例»
+
+
+/- 《通化市养犬管理条例》
+通化市人民代表大会常务委员会 · 索引公布日 2025-10-09，施行日 2025-10-09
+https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a0477d61b6cfd
+-/
+
+namespace LocalLaw.«吉林省».«通化市».«通化市养犬管理条例».Extra12
+
+/- 原文
+第十二条　养犬登记有效期为登记日至犬只狂犬病免疫有效期届满日。养犬人应当于养犬登记有效期届满前，凭养犬登记证和犬只狂犬病免疫证明向城市管理行政执法部门申请办理延续登记。
+-/
+
+/- 登记有效期与延续登记申请。养犬登记有效期起于登记日，止于免疫有效期届满日。养犬人在登记有效期届满前，持两种凭证向城市管理行政执法部门申请。免疫有效期届满日取自凭证。 -/
+def registrationValid (registered expiration day : Nat) : Bool :=
+  decide (registered ≤ day ∧ day ≤ expiration)
+
+def renewalApplication (expiration day : Nat)
+    (registrationCertificate immunityCertificate cityEnforcementDepartment : Bool) : Bool :=
+  decide (day < expiration) && registrationCertificate && immunityCertificate &&
+    cityEnforcementDepartment
+
+theorem registrationEndBoundary (registered expiration : Nat) (h : registered ≤ expiration) :
+    registrationValid registered expiration expiration = true ∧
+    renewalApplication expiration expiration true true true = false := by
+  simp [registrationValid, renewalApplication, h]
+
+example : registrationValid 3 9 3 = true := by decide
+example : registrationValid 3 9 10 = false := by decide
+example : renewalApplication 9 8 true true true = true := by decide
+example : renewalApplication 9 8 true false true = false := by decide
+example : renewalApplication 9 9 true true true = false := by decide
+
+end LocalLaw.«吉林省».«通化市».«通化市养犬管理条例».Extra12

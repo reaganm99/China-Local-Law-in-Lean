@@ -26,3 +26,40 @@ example : ¬ registrationRequired true true 3 := by unfold registrationRequired;
 example : ¬ registrationRequired false false 3 := by unfold registrationRequired; decide
 
 end LocalLaw.«安徽省».«六安市».«外地犬只登记»
+
+
+/- 《六安市养犬管理条例》
+六安市人民代表大会常务委员会 · 索引公布日 2021-12-02，施行日 2022-03-01
+https://flk.npc.gov.cn/detail?id=ff8081817dc2b0fd017dc62cd7240899
+-/
+
+namespace LocalLaw.«安徽省».«六安市».«六安市养犬管理条例».Extra20
+
+/- 原文
+第二十条　犬只繁殖致使超过限养数量、养犬人放弃饲养或者不符合条件无法办理养犬登记的犬只，养犬人应当通过送养等方式合理处置。
+-/
+
+/- 全条。繁殖导致超过限养数量、养犬人放弃饲养、或因不符合条件而无法办理登记时，养犬人应当以送养等方式合理处置犬只。 -/
+def article20MustArrangeReasonablePlacement
+    (breedingExceedsLimit keeperGivesUp cannotRegisterDueToIneligibility : Bool) : Bool :=
+  breedingExceedsLimit || keeperGivesUp || cannotRegisterDueToIneligibility
+
+inductive PlacementMethod where
+  | rehoming | otherReasonable | unreasonable
+
+def article20ReasonableMethod : PlacementMethod → Bool
+  | .rehoming | .otherReasonable => true
+  | .unreasonable => false
+
+theorem eachTriggerRequiresReasonablePlacement :
+    article20MustArrangeReasonablePlacement true false false = true ∧
+    article20MustArrangeReasonablePlacement false true false = true ∧
+    article20MustArrangeReasonablePlacement false false true = true :=
+  ⟨rfl, rfl, rfl⟩
+
+example : article20MustArrangeReasonablePlacement true true false = true := rfl
+example : article20MustArrangeReasonablePlacement false false false = false := rfl
+example : article20ReasonableMethod .rehoming = true := rfl
+example : article20ReasonableMethod .unreasonable = false := rfl
+
+end LocalLaw.«安徽省».«六安市».«六安市养犬管理条例».Extra20

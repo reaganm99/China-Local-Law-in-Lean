@@ -69,3 +69,70 @@ example : complyingWithDogTravel .taxi false false false true false false false 
 example : complyingWithDogTravel .crowdedPlace false false false false false false true = true := by decide
 
 end LocalLaw.«山东省».«济宁市».«济宁市养犬管理条例»
+
+
+/- 《济宁市养犬管理条例》
+济宁市人民代表大会常务委员会 · 索引公布日 2019-06-05，施行日 2019-09-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016bac59e0f62ab9
+-/
+
+namespace LocalLaw.«山东省».«济宁市».«济宁市养犬管理条例».Extra38
+
+/- 原文
+第三十八条　犬只经营、诊疗机构发现犬只感染、疑似感染狂犬病或者其他传染病的，应当立即采取隔离等控制措施，并向农业农村部门报告，由农业农村部门依据有关规定处置，犬只经营、诊疗机构不得擅自处置。
+-/
+
+/- 报告、部门处置权限及禁止擅自处置部分。犬只经营、诊疗机构发现犬只感染或疑似感染狂犬病或者其他传染病的，应向农业农村部门报告。该部门依据有关规定处置，相关机构不得擅自处置 -/
+inductive Actor where
+  | operator | clinic | agricultureDepartment | other
+  deriving DecidableEq
+
+inductive Finding where
+  | infected | suspected | neither
+  deriving DecidableEq
+
+def reportingTrigger (actor : Actor) (finding : Finding) : Prop :=
+  (actor = .operator ∨ actor = .clinic) ∧
+    (finding = .infected ∨ finding = .suspected)
+
+def reportRequired (actor : Actor) (finding : Finding) (recipient : Actor) : Prop :=
+  reportingTrigger actor finding ∧ recipient = .agricultureDepartment
+
+def departmentDisposal (actor : Actor) (followsApplicableRules : Prop) : Prop :=
+  actor = .agricultureDepartment ∧ followsApplicableRules
+
+def unauthorizedDisposalForbidden (actor : Actor) (finding : Finding)
+    (authorized : Bool) : Prop :=
+  reportingTrigger actor finding ∧ authorized = false
+
+theorem suspectedCaseAtClinicRequiresReportingAndBarsUnauthorizedDisposal :
+    reportRequired .clinic .suspected .agricultureDepartment ∧
+    unauthorizedDisposalForbidden .clinic .suspected false := by
+  unfold reportRequired unauthorizedDisposalForbidden reportingTrigger
+  decide
+
+example : reportRequired .operator .infected .agricultureDepartment := by
+  unfold reportRequired reportingTrigger
+  decide
+
+example : ¬ reportRequired .clinic .suspected .other := by
+  unfold reportRequired reportingTrigger
+  decide
+
+example : ¬ reportRequired .operator .neither .agricultureDepartment := by
+  unfold reportRequired reportingTrigger
+  decide
+
+example : departmentDisposal .agricultureDepartment True := by
+  unfold departmentDisposal
+  decide
+
+example : ¬ departmentDisposal .agricultureDepartment False := by
+  unfold departmentDisposal
+  decide
+
+example : ¬ unauthorizedDisposalForbidden .operator .infected true := by
+  unfold unauthorizedDisposalForbidden reportingTrigger
+  decide
+
+end LocalLaw.«山东省».«济宁市».«济宁市养犬管理条例».Extra38

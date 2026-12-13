@@ -43,3 +43,42 @@ example : fuelTradeProhibited true false false false = true := rfl
 example : fuelTradeProhibited true true false false = false := rfl
 
 end LocalLaw.«河南省».«濮阳市».«濮阳市大气污染防治条例»
+
+
+/- 《濮阳市大气污染防治条例》
+濮阳市人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08e32a10b6541
+-/
+
+namespace LocalLaw.«河南省».«濮阳市».«濮阳市大气污染防治条例».Extra16
+
+/- 原文
+第十六条　新建、改建、扩建耗煤项目实施煤炭消费减量或者等量替代，并将其作为项目节能审查的重要内容。
+-/
+
+/- 新建、改建、扩建耗煤项目。须实施煤炭消费减量或等量替代，并将该替代作为项目节能审查的重要内容。 -/
+inductive ProjectChange where
+  | newConstruction
+  | retrofit
+  | expansion
+  | other
+
+def article16Applies (change : ProjectChange) (consumesCoal : Bool) : Bool :=
+  match change with
+  | .newConstruction | .retrofit | .expansion => consumesCoal
+  | .other => false
+
+def article16Satisfied (change : ProjectChange) (consumesCoal reducedReplacement
+    equalReplacement importantReviewContent : Bool) : Bool :=
+  !article16Applies change consumesCoal ||
+    ((reducedReplacement || equalReplacement) && importantReviewContent)
+
+theorem retrofitWithoutReplacementFails :
+    article16Satisfied .retrofit true false false true = false := by decide
+
+example : article16Satisfied .newConstruction true true false true = true := by decide
+example : article16Satisfied .expansion true false true true = true := by decide
+example : article16Satisfied .expansion true false true false = false := by decide
+example : article16Satisfied .newConstruction false false false false = true := by decide
+
+end LocalLaw.«河南省».«濮阳市».«濮阳市大气污染防治条例».Extra16

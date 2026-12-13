@@ -41,3 +41,45 @@ example : jointCommunityCarePlanComplete true true true = true := by decide
 example : jointCommunityCarePlanComplete true true false = false := by decide
 
 end LocalLaw.«山东省».«临沂市».«临沂市养老服务条例»
+
+
+/- 《临沂市养老服务条例》
+临沂市人民代表大会常务委员会 · 索引公布日 2021-12-03，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff8081817e008eb5017e0a4af6642688
+-/
+
+namespace LocalLaw.«山东省».«临沂市».«临沂市养老服务条例».Extra7
+
+/- 原文
+第七条　工会、共产主义青年团、妇女联合会、残疾人联合会、红十字会等群团组织和养老服务行业协会、老年人组织、慈善组织、志愿服务组织等社会组织，根据职责或者章程参与养老服务工作。
+-/
+
+/- 群团组织及社会组织参与养老服务。列举组织归入相应类别，并为条文中的等保留同类组织；本条参与规则以职责或者章程为依据。 -/
+inductive ElderCareOrganization where
+  | laborUnion | communistYouthLeague | womensFederation | disabledPersonsFederation
+  | redCross | otherMassOrganization
+  | elderCareIndustryAssociation | olderPersonsOrganization | charity
+  | volunteerOrganization | otherSocialOrganization | outsideCategories
+  deriving DecidableEq
+
+def elderCareParticipationApplies (org : ElderCareOrganization)
+    (withinDuties withinCharter : Bool) : Prop :=
+  org ≠ .outsideCategories ∧ (withinDuties = true ∨ withinCharter = true)
+
+theorem associationCharterSuffices :
+    elderCareParticipationApplies .elderCareIndustryAssociation false true :=
+  ⟨by decide, Or.inr rfl⟩
+
+example : elderCareParticipationApplies .volunteerOrganization true false := by
+  unfold elderCareParticipationApplies
+  decide
+
+example : ¬ elderCareParticipationApplies .charity false false := by
+  unfold elderCareParticipationApplies
+  decide
+
+example : ¬ elderCareParticipationApplies .outsideCategories true true := by
+  unfold elderCareParticipationApplies
+  decide
+
+end LocalLaw.«山东省».«临沂市».«临沂市养老服务条例».Extra7

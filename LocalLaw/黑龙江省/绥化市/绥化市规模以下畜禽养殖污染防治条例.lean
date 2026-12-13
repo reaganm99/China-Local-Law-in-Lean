@@ -92,3 +92,45 @@ example : ¬ MustOrderCorrection false true true := by
   decide
 
 end LocalLaw.«黑龙江省».«绥化市».«绥化市规模以下畜禽养殖污染防治条例»
+
+
+/- 《绥化市规模以下畜禽养殖污染防治条例》
+绥化市人民代表大会常务委员会 · 索引公布日 2024-12-31，施行日 2025-03-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019467bb0e5e6014
+-/
+
+namespace LocalLaw.«黑龙江省».«绥化市».«绥化市规模以下畜禽养殖污染防治条例».Extra19
+
+/- 原文
+第十九条　任何单位和个人都有权对畜禽养殖废弃物直接排放、随意弃置和处理染疫畜禽或者病死畜禽等污染环境行为向负有监管职责的行政主管部门进行举报。
+-/
+
+/- 举报权。单位和个人均有权就列举的污染环境行为以及其他污染环境行为，向负有监管职责的行政主管部门举报。 -/
+inductive PollutionReporter where
+  | organization | individual
+
+inductive ReportedPollution where
+  | directLivestockWasteDischarge
+  | arbitraryDisposalOfAffectedOrDeadAnimals
+  | arbitraryHandlingOfAffectedOrDeadAnimals
+  | otherPollutingConduct
+  | nonpollutingConduct
+
+def hasPollutionReportRight (reporter : PollutionReporter) (conduct : ReportedPollution)
+    (competentAdministrativeAuthority : Bool) : Bool :=
+  let eligible := match reporter with
+    | .organization | .individual => true
+  eligible && competentAdministrativeAuthority &&
+    match conduct with
+    | .nonpollutingConduct => false
+    | _ => true
+
+theorem directDischargeReportByEither (reporter : PollutionReporter) :
+    hasPollutionReportRight reporter .directLivestockWasteDischarge true = true := by
+  cases reporter <;> rfl
+
+example : hasPollutionReportRight .individual .otherPollutingConduct true = true := by decide
+example : hasPollutionReportRight .organization .directLivestockWasteDischarge false = false := by decide
+example : hasPollutionReportRight .individual .nonpollutingConduct true = false := by decide
+
+end LocalLaw.«黑龙江省».«绥化市».«绥化市规模以下畜禽养殖污染防治条例».Extra19

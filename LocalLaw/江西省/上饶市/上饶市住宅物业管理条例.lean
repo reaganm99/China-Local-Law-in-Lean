@@ -53,3 +53,56 @@ example : areaAgencyHasOversight .sanqingMountain .sanqingMountain true = true :
 example : areaAgencyHasOversight .economicDevelopment .sanqingMountain true = false := by decide
 
 end LocalLaw.«江西省».«上饶市».«上饶市住宅物业管理条例»
+
+
+/- 《上饶市住宅物业管理条例》
+上饶市人民代表大会常务委员会 · 索引公布日 2024-06-19，施行日 2024-06-19
+https://flk.npc.gov.cn/detail?id=ff80818190735063019102dbc3d15caa
+-/
+
+namespace LocalLaw.«江西省».«上饶市».«上饶市住宅物业管理条例».Extra42
+
+/- 原文
+第四十二条　物业服务企业应当提供下列基本服务项目，并作为物业服务合同约定的内容：
+（一）电梯、消防设施、人防工程、防雷装置、安全防范设施等特殊设施设备的安全运行、校验检修、维护保养；
+（二）公共绿地、道路、场所等共用部位的养护、管理；
+（三）公共照明、健身设施等共用设施设备的使用管理和维修养护；
+（四）疏散通道、安全出口和消防车通道管理，车辆行驶和停放管理；
+（五）二次供水水箱（水池）定期清洗、消毒和水质检测；
+（六）环境卫生清扫保洁，病媒生物防制；
+（七）物业管理区域外来人员和车辆登记管理，二十四小时安保值班和定期巡逻，监控视频实时监视并留存图像信息三十日以上；
+（八）物业装饰装修活动管理；
+（九）对违反法律法规、管理规约规定的行为进行劝阻、报告，对物业使用纠纷进行调解；
+（十）物业共用部位、共用设施设备维修、改造费用的账务管理；
+（十一）治安和消防等安全防范、公共秩序维护等事项的协助管理服务。
+-/
+
+/- 物业服务企业的基本服务及合同约定，节选第（二）（三）（八）（九）（十）项及第（四）项车辆管理部分。共同部位养护管理、共用设备使用管理与维修养护、车辆行驶停放管理、装修管理、违规劝阻报告、物业使用纠纷调解和相关维修改造费用账务管理，应当提供且作为物业服务合同内容 -/
+inductive BasicPropertyService where
+  | commonAreaMaintenanceAndManagement
+  | sharedEquipmentUseManagementAndMaintenance
+  | vehicleTravelAndParkingManagement
+  | decorationAndRenovationManagement
+  | discourageAndReportViolations
+  | mediatePropertyUseDisputes
+  | accountsForSharedRepairAndRenovation
+  deriving DecidableEq
+
+def modeledPropertyServices : List BasicPropertyService :=
+  [.commonAreaMaintenanceAndManagement, .sharedEquipmentUseManagementAndMaintenance,
+   .vehicleTravelAndParkingManagement, .decorationAndRenovationManagement,
+   .discourageAndReportViolations, .mediatePropertyUseDisputes, .accountsForSharedRepairAndRenovation]
+
+def modeledPropertyServiceCompliance
+    (provided contracted : BasicPropertyService → Bool) : Bool :=
+  modeledPropertyServices.all (fun service => provided service && contracted service)
+
+theorem commonAreaMaintenanceMustBeContracted :
+    modeledPropertyServiceCompliance (fun _ => true)
+      (fun service => decide (service ≠ .commonAreaMaintenanceAndManagement)) = false := by decide
+
+example : modeledPropertyServiceCompliance (fun _ => true) (fun _ => true) = true := by decide
+example : modeledPropertyServiceCompliance
+    (fun service => decide (service ≠ .mediatePropertyUseDisputes)) (fun _ => true) = false := by decide
+
+end LocalLaw.«江西省».«上饶市».«上饶市住宅物业管理条例».Extra42

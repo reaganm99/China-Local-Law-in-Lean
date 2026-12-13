@@ -38,3 +38,39 @@ example : meetsSupportStandard .legal true true := ⟨Or.inr (Or.inr rfl), rfl, 
 example : ¬ meetsSupportStandard .legal true false := fun h => Bool.noConfusion h.2.2
 
 end LocalLaw.«安徽省».«滁州市».«滁州市养老服务促进条例»
+
+
+/- 《滁州市养老服务促进条例》
+滁州市人民代表大会常务委员会 · 索引公布日 2025-06-03，施行日 2025-10-01
+https://flk.npc.gov.cn/detail?id=ff808181971b8973019752275c352a6f
+-/
+
+namespace LocalLaw.«安徽省».«滁州市».«滁州市养老服务促进条例».Extra14
+
+/- 原文
+第十四条　加强智慧养老建设，推动人工智能、物联网、云计算、大数据等新一代信息技术在养老服务领域的应用，扶持安全防护、照料护理、健康促进、情感关爱等领域的智能产品、服务，提升老年人生活品质。
+-/
+
+/- 智慧养老建设中的信息技术应用和情感关爱扶持。推动人工智能、物联网、云计算和大数据等新一代信息技术在养老服务领域应用。扶持范围包括情感关爱领域的智能产品和服务，目标为提升老年人生活品质。 -/
+inductive Technology where
+  | artificialIntelligence | internetOfThings | cloudComputing | bigData
+  | otherNewGenerationIT | outsideNewGenerationIT
+  deriving DecidableEq
+inductive Offering where
+  | intelligentProduct | intelligentService | other
+  deriving DecidableEq
+def promotesTechnologyUse (technology : Technology) (usedInEldercare : Bool) : Bool :=
+  usedInEldercare && decide (technology ≠ .outsideNewGenerationIT)
+def supportsEmotionalCare (offering : Offering) (forElderEmotionalCare : Bool) : Bool :=
+  forElderEmotionalCare && decide (offering ≠ .other)
+theorem enumerated_technologies_in_eldercare (inEldercare : Bool) :
+    promotesTechnologyUse .artificialIntelligence inEldercare = inEldercare ∧
+    promotesTechnologyUse .internetOfThings inEldercare = inEldercare ∧
+    promotesTechnologyUse .cloudComputing inEldercare = inEldercare ∧
+    promotesTechnologyUse .bigData inEldercare = inEldercare := by
+  cases inEldercare <;> decide
+example : supportsEmotionalCare .intelligentService true = true := by decide
+example : supportsEmotionalCare .other true = false := by decide
+example : promotesTechnologyUse .bigData false = false := by decide
+
+end LocalLaw.«安徽省».«滁州市».«滁州市养老服务促进条例».Extra14

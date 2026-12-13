@@ -60,3 +60,53 @@ example : constitutesNoisePollution false true true = true := by decide
 example : constitutesNoisePollution true false false = false := by decide
 
 end LocalLaw.«江西省».«上饶市».«上饶市噪声污染防治条例»
+
+
+/- 《上饶市噪声污染防治条例》
+上饶市人民代表大会常务委员会 · 索引公布日 2024-04-16，施行日 2024-05-01
+https://flk.npc.gov.cn/detail?id=ff8081818f9594d6018fa9ab540613e7
+-/
+
+namespace LocalLaw.«江西省».«上饶市».«上饶市噪声污染防治条例».Extra10
+
+/- 原文
+第十条　生态环境主管部门会同公安机关根据声环境保护的需要，可以在医院、学校等噪声敏感建筑物周边划定禁止机动车行驶和使用喇叭等声响装置的路段和时间，向社会公告，并由公安机关交通管理部门依法设置相关标志、标线。
+-/
+
+/- 噪声敏感建筑物周边的禁行禁鸣路段及时间。生态环境主管部门会同公安机关根据保护需要可以划定周边禁行禁鸣路段及时间，划定后向社会公告并由公安机关交通管理部门依法设置标志、标线 -/
+def noiseRestrictionAvailable (nearSensitiveBuilding protectionNeeded jointDesignation : Bool) : Bool :=
+  nearSensitiveBuilding && protectionNeeded && jointDesignation
+
+def noiseRestrictionImplementation (designated publiclyAnnounced lawfullySignedAndMarked : Bool) : Bool :=
+  !designated || (publiclyAnnounced && lawfullySignedAndMarked)
+
+theorem mayDesignateNoiseRestriction : noiseRestrictionAvailable true true true = true := by decide
+
+theorem designationRequiresAnnouncement :
+    noiseRestrictionImplementation true false true = false := by decide
+
+example : noiseRestrictionAvailable true false true = false := by decide
+example : noiseRestrictionAvailable true true false = false := by decide
+example : noiseRestrictionImplementation true true true = true := by decide
+example : noiseRestrictionImplementation true true false = false := by decide
+
+/- 原文
+第十二条　机动车、非机动车防盗报警装置应当规范安装、合理使用，避免防盗报警装置长时间鸣响干扰他人正常生活、工作和学习。
+-/
+
+/- 机动车和非机动车防盗报警装置的噪声干扰。规范安装、合理使用，并避免装置长时间鸣响干扰正常生活、工作和学习。安装及使用是否合规范由外部给定 -/
+inductive AlarmVehicle where
+  | motor | nonMotor
+
+def alarmRule (_vehicle : AlarmVehicle)
+    (properInstallation reasonableUse prolongedSound disruptsLife disruptsWork disruptsStudy : Bool) : Bool :=
+  properInstallation && reasonableUse &&
+    !(prolongedSound && (disruptsLife || disruptsWork || disruptsStudy))
+
+theorem extendedAlarmInterferenceFails (vehicle : AlarmVehicle) :
+    alarmRule vehicle true true true false false true = false := by cases vehicle <;> decide
+
+example : alarmRule .nonMotor true true false false false false = true := by decide
+example : alarmRule .motor false true false false false false = false := by decide
+
+end LocalLaw.«江西省».«上饶市».«上饶市噪声污染防治条例».Extra10

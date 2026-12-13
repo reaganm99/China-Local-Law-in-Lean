@@ -45,3 +45,42 @@ example : article17_convenienceServices true true false = (true, false) := by de
 example : article17_convenienceServices false true true = (false, false) := by decide
 
 end LocalLaw.«福建省».«漳州市».«漳州市政务服务条例»
+
+
+/- 《漳州市政务服务条例》
+漳州市人民代表大会常务委员会 · 索引公布日 2022-11-29，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181842c261c018529fa291a2b9a
+-/
+
+namespace LocalLaw.«福建省».«漳州市».«漳州市政务服务条例».Extra15
+
+/- 原文
+第十五条　探索推进一业一证审批模式改革，除法律、法规另有规定外，将一个行业准入涉及的多张许可证整合为一张行业综合许可证，并由市、县（区）人民政府确定一个部门发放。
+-/
+
+/- 一业一证审批模式改革中涉及多张许可证的行业准入。无另行法律或法规规定时，探索将多张许可证整合为一张行业综合许可证，并由市或县（区）人民政府确定一个发放部门。 -/
+inductive DesignatingGovernment where
+  | city
+  | countyOrDistrict
+  deriving DecidableEq
+
+def integratedIssuancePlan (entryLicenses : Nat) (otherLaw otherRegulation : Bool)
+    (government : DesignatingGovernment) : Option (Nat × Nat × DesignatingGovernment) :=
+  if 1 < entryLicenses && !otherLaw && !otherRegulation then
+    some (1, 1, government)
+  else
+    none
+
+theorem reform_eligible_without_other_provisions (entryLicenses : Nat)
+    (government : DesignatingGovernment) (h : 1 < entryLicenses) :
+    integratedIssuancePlan entryLicenses false false government = some (1, 1, government) := by
+  simp [integratedIssuancePlan, h]
+
+example : integratedIssuancePlan 2 false false .city = some (1, 1, .city) := by decide
+example : integratedIssuancePlan 4 false false .countyOrDistrict =
+    some (1, 1, .countyOrDistrict) := by decide
+example : integratedIssuancePlan 1 false false .city = none := by decide
+example : integratedIssuancePlan 2 true false .city = none := by decide
+example : integratedIssuancePlan 2 false true .countyOrDistrict = none := by decide
+
+end LocalLaw.«福建省».«漳州市».«漳州市政务服务条例».Extra15

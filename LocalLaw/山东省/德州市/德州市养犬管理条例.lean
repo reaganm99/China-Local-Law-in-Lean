@@ -49,3 +49,32 @@ example : dogRegistrationBarred true true true true 0 = true := by decide
 example : dogRegistrationBarred true false true true 3 = false := by decide
 
 end LocalLaw.«山东省».«德州市».«德州市养犬管理条例»
+
+
+/- 《德州市养犬管理条例》
+德州市人民代表大会常务委员会 · 索引公布日 2020-07-31，施行日 2021-01-01
+https://flk.npc.gov.cn/detail?id=ff808081736bb19d01742dc86ccd786f
+-/
+
+namespace LocalLaw.«山东省».«德州市».«德州市养犬管理条例».Extra37
+
+/- 原文
+第三十七条　犬只死亡的，养犬人应当按照动物防疫相关规定，及时送至无害化处理机构处理，不得出售、掩埋、丢弃或者混入垃圾。
+-/
+
+/- 养犬人对死亡犬只的处理义务及禁止行为。犬只死亡后，养犬人应按动物防疫相关规定及时交由无害化处理机构处理，并不得出售、掩埋、丢弃或者混入垃圾。合规事实作为输入。 -/
+def dogDeathDutySatisfied (keeper dogDead timelyDeliveredToDesignatedProcessor
+    followsAnimalPreventionRules sold buried discarded mixedWithWaste : Bool) : Bool :=
+  !(keeper && dogDead) ||
+    (timelyDeliveredToDesignatedProcessor && followsAnimalPreventionRules &&
+      !(sold || buried || discarded || mixedWithWaste))
+
+theorem mixingWithWasteViolatesDuty :
+    dogDeathDutySatisfied true true true true false false false true = false := rfl
+
+example : dogDeathDutySatisfied true true true true false false false false = true := rfl
+example : dogDeathDutySatisfied true true false true false false false false = false := rfl
+example : dogDeathDutySatisfied true true true false false false false false = false := rfl
+example : dogDeathDutySatisfied true false false false false false false false = true := rfl
+
+end LocalLaw.«山东省».«德州市».«德州市养犬管理条例».Extra37

@@ -36,3 +36,38 @@ example : meetsFilingProcedure false true true = true := rfl
 example : meetsFilingProcedure false false true = false := rfl
 
 end LocalLaw.«山东省».«烟台市».«烟台市制定地方性法规条例»
+
+
+/- 《烟台市制定地方性法规条例》
+烟台市人民代表大会 · 索引公布日 2016-03-30
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e793f026c3
+-/
+
+namespace LocalLaw.«山东省».«烟台市».«烟台市制定地方性法规条例».Extra55
+
+/- 原文
+第五十五条　地方性法规的修改和废止程序，适用本条例第三章、第四章的有关规定。
+-/
+
+/- 地方性法规修改和废止的程序依据。地方性法规修改、废止均适用本条例第三章、第四章的有关规定 -/
+inductive LegislativeProcedure where
+  | amendment
+  | repeal
+  | other
+
+def art55RefersToChapter (procedure : LegislativeProcedure) (chapter : Nat) : Bool :=
+  match procedure with
+  | .amendment | .repeal => chapter == 3 || chapter == 4
+  | .other => false
+
+theorem amendmentAndRepealReferToBothChapters (chapter : Nat) :
+    (art55RefersToChapter .amendment chapter = true ∧
+      art55RefersToChapter .repeal chapter = true) ↔ chapter = 3 ∨ chapter = 4 := by
+  simp [art55RefersToChapter]
+
+example : art55RefersToChapter .amendment 3 = true := by decide
+example : art55RefersToChapter .repeal 4 = true := by decide
+example : art55RefersToChapter .repeal 2 = false := by decide
+example : art55RefersToChapter .other 3 = false := by decide
+
+end LocalLaw.«山东省».«烟台市».«烟台市制定地方性法规条例».Extra55

@@ -57,3 +57,38 @@ example : ¬ withdrawalFineWithinArticle true true false 30000 := by
   decide
 
 end LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州硒资源保护与利用条例»
+
+
+/- 《恩施土家族苗族自治州硒资源保护与利用条例》
+恩施土家族苗族自治州人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08e00fcd44961
+-/
+
+namespace LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州硒资源保护与利用条例».Extra29
+
+/- 原文
+第二十九条　违反本条例，在硒资源保护区内擅自采集、买卖或毁损聚硒种质资源的，由农业农村、林业等主管部门按照各自权限责令停止违法行为，依法没收种质资源和违法所得，并处五千元以上五万元以下的罚款。
+-/
+
+/- 保护区内聚硒种质资源的行政处罚。未经许可在保护区内采集、买卖或毁损聚硒种质资源时，有权限的主管部门责令停止，依法没收种质资源和违法所得，并处五千元至五万元罚款，含两端。 -/
+structure GermplasmSanctions where
+  stopViolation : Bool
+  confiscateResource : Bool
+  confiscateProceeds : Bool
+  minimumFine : Nat
+  maximumFine : Nat
+  deriving DecidableEq
+
+def germplasmSanctions (competent inProtectionArea seleniumGermplasm authorized collect trade damage : Bool) :
+    Option GermplasmSanctions :=
+  if competent && inProtectionArea && seleniumGermplasm && !authorized && (collect || trade || damage)
+  then some ⟨true, true, true, 5000, 50000⟩
+  else none
+
+theorem unauthorized_sale_triggers_sanctions :
+    germplasmSanctions true true true false false true false = some ⟨true, true, true, 5000, 50000⟩ := rfl
+
+example : germplasmSanctions true true true false false false true = some ⟨true, true, true, 5000, 50000⟩ := rfl
+example : germplasmSanctions true true true true true false false = none := rfl
+
+end LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州硒资源保护与利用条例».Extra29

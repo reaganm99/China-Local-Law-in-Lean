@@ -34,3 +34,29 @@ example : ¬ coordinationComplete True True True False := by
   decide
 
 end LocalLaw.«吉林省».«辽源市».«辽源市辽河流域协同保护条例»
+
+
+/- 《辽源市辽河流域协同保护条例》
+辽源市人民代表大会常务委员会 · 索引公布日 2023-12-15，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018c8a1bcdc1059d
+-/
+
+namespace LocalLaw.«吉林省».«辽源市».«辽源市辽河流域协同保护条例».Extra16
+
+/- 原文
+第十六条　本条例未规定的辽河流域水环境保护措施、保护责任、禁止情形和法律责任等，适用有关法律法规的规定。
+-/
+
+/- 辽河流域水环境事项的补充适用。本条例未规定的辽河流域水环境事项适用有关法律法规。所列事项包括保护措施、保护责任、禁止情形及法律责任。 -/
+def appliesRelevantLawsAsFallback (isLiaoBasinWaterMatter providedByOrdinance : Bool) :
+    Bool :=
+  isLiaoBasinWaterMatter && !providedByOrdinance
+
+theorem unaddressedRiverBasinWaterMatterUsesFallback :
+    appliesRelevantLawsAsFallback true false = true := rfl
+
+example : appliesRelevantLawsAsFallback true false = true := rfl
+example : appliesRelevantLawsAsFallback true true = false := rfl
+example : appliesRelevantLawsAsFallback false false = false := rfl
+
+end LocalLaw.«吉林省».«辽源市».«辽源市辽河流域协同保护条例».Extra16

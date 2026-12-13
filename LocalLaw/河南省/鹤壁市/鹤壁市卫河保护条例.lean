@@ -48,3 +48,56 @@ example : farmlandOrForestExitRequired true true true = true := by decide
 example : farmlandOrForestExitRequired true true false = false := by decide
 
 end LocalLaw.«河南省».«鹤壁市».«鹤壁市卫河保护条例»
+
+
+/- 《鹤壁市卫河保护条例》
+鹤壁市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f1c95945405
+-/
+
+namespace LocalLaw.«河南省».«鹤壁市».«鹤壁市卫河保护条例».Extra39
+
+/- 原文
+第三十九条　市人民政府与安阳市、新乡市、焦作市、濮阳市人民政府在省人民政府领导下，会同海河水利委员会及其所属管理机构共同建立卫河流域汛情险情通报机制，加强汛期监测预报预警、跨区域预报预警信息共享，实现上下游之间、海河水利委员会及其所属管理机构与地方人民政府之间及时互相通报汛情险情信息。
+-/
+
+/- 卫河流域跨区域汛情险情通报机制。在省人民政府领导下，鹤壁市和列举的四市人民政府会同海河水利委员会及其所属管理机构共同建立机制，加强汛期监测预报预警和跨区域共享，实现规定各方间及时互相通报。 -/
+structure WeiRiverParticipants where
+  provincialLeadership : Bool
+  hebi : Bool
+  anyang : Bool
+  xinxiang : Bool
+  jiaozuo : Bool
+  puyang : Bool
+  haiRiverCommission : Bool
+  affiliatedAuthorities : Bool
+
+structure WeiRiverReporting where
+  jointMechanism : Bool
+  floodSeasonMonitoring : Bool
+  floodSeasonForecasting : Bool
+  floodSeasonEarlyWarning : Bool
+  regionalForecastSharing : Bool
+  regionalEarlyWarningSharing : Bool
+  timelyReciprocalUpstreamDownstreamReporting : Bool
+  timelyReciprocalCommissionAndAgenciesLocalReporting : Bool
+
+def weiRiverReporting (p : WeiRiverParticipants) (r : WeiRiverReporting) : Bool :=
+  p.provincialLeadership && p.hebi && p.anyang && p.xinxiang && p.jiaozuo && p.puyang &&
+    p.haiRiverCommission && p.affiliatedAuthorities && r.jointMechanism &&
+    r.floodSeasonMonitoring && r.floodSeasonForecasting && r.floodSeasonEarlyWarning &&
+    r.regionalForecastSharing && r.regionalEarlyWarningSharing &&
+    r.timelyReciprocalUpstreamDownstreamReporting &&
+    r.timelyReciprocalCommissionAndAgenciesLocalReporting
+
+theorem reporting_requires_anyang_participation (p : WeiRiverParticipants)
+    (r : WeiRiverReporting) :
+    weiRiverReporting { p with anyang := false } r = false := by
+  simp [weiRiverReporting]
+
+example : weiRiverReporting ⟨true, true, true, true, true, true, true, true⟩
+    ⟨true, true, true, true, true, true, true, true⟩ = true := rfl
+example : weiRiverReporting ⟨true, true, false, true, true, true, true, true⟩
+    ⟨true, true, true, true, true, true, true, true⟩ = false := rfl
+
+end LocalLaw.«河南省».«鹤壁市».«鹤壁市卫河保护条例».Extra39

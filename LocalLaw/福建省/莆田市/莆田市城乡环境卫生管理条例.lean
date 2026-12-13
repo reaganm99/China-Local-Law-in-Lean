@@ -28,3 +28,35 @@ example : temporaryTwoWayAllowed true false = true := rfl
 example : temporaryTwoWayAllowed false false = false := rfl
 
 end LocalLaw.«福建省».«莆田市».«莆田市城乡环境卫生管理条例»
+
+
+/- 《莆田市城乡环境卫生管理条例》
+莆田市人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05583652f349e
+-/
+
+namespace LocalLaw.«福建省».«莆田市».«莆田市城乡环境卫生管理条例».Extra3
+
+/- 原文
+第三条　城乡环境卫生管理工作坚持统一领导、城乡统筹、分级负责、属地管理、部门配合、公众参与、社会监督相结合的原则。
+-/
+
+/- 城乡环境卫生管理工作的原则。将统一领导、城乡统筹、分级负责、属地管理、部门配合、公众参与和社会监督作为须合并体现的原则。 -/
+def environmentalSanitationPrinciples
+    (unifiedLeadership urbanRuralCoordination tieredResponsibility territorialManagement
+      departmentalCooperation publicParticipation socialOversight : Bool) : Bool :=
+  unifiedLeadership && urbanRuralCoordination && tieredResponsibility &&
+    territorialManagement && departmentalCooperation && publicParticipation && socialOversight
+
+theorem environmentalSanitationPrinciples_requireEveryPrinciple
+    (leadership coordination responsibility territory departments participation oversight : Bool) :
+    environmentalSanitationPrinciples leadership coordination responsibility territory
+      departments participation oversight = true ↔
+    leadership = true ∧ coordination = true ∧ responsibility = true ∧ territory = true ∧
+      departments = true ∧ participation = true ∧ oversight = true := by
+  simp [environmentalSanitationPrinciples, Bool.and_eq_true, and_assoc]
+
+example : environmentalSanitationPrinciples true true true true true true true = true := by decide
+example : environmentalSanitationPrinciples true true true true true false true = false := by decide
+
+end LocalLaw.«福建省».«莆田市».«莆田市城乡环境卫生管理条例».Extra3

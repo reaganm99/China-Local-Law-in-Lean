@@ -45,3 +45,33 @@ example : listedFinderOption true .localSubdistrict = true := by decide
 example : listedFinderOption true .other = false := by decide
 
 end LocalLaw.«江西省».«赣州市».«赣州市养犬管理条例»
+
+
+/- 《赣州市养犬管理条例》
+赣州市人民代表大会常务委员会 · 索引公布日 2026-08-04，施行日 2026-12-01
+https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a1b00d41c57791
+-/
+
+namespace LocalLaw.«江西省».«赣州市».«赣州市养犬管理条例».Extra17
+
+/- 原文
+第十七条　携带不在本市登记的犬只进入本市行政区域内的，应当持有效的犬只狂犬病免疫证明或者登记证明，并遵守本条例规定的养犬行为规范。无法提供有效证明的，应当携带犬只到狂犬病免疫接种点接种狂犬病疫苗。
+-/
+
+/- 携带未在本市登记的犬只进入本市行政区域时的证件及行为规范义务。应持有效免疫证明或登记证明，并遵守本条例养犬行为规范。此模型节选第一句 -/
+def entryDutiesMet (entering locallyRegistered validImmunityProof
+    validRegistrationProof followsConductRules : Bool) : Bool :=
+  !(entering && !locallyRegistered) ||
+    ((validImmunityProof || validRegistrationProof) && followsConductRules)
+
+theorem entryDuties_with_registrationProof (immunity conduct : Bool) :
+    entryDutiesMet true false immunity true conduct = conduct := by
+  cases immunity <;> rfl
+
+example : entryDutiesMet true false false true true = true := by decide
+
+example : entryDutiesMet true false true false false = false := by decide
+
+example : entryDutiesMet true false false false true = false := by decide
+
+end LocalLaw.«江西省».«赣州市».«赣州市养犬管理条例».Extra17

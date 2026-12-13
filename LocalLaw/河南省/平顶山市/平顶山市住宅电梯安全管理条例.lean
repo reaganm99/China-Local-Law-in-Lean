@@ -26,3 +26,44 @@ example : deadline true = some 1800 := by decide
 example : deadline false = some 3600 := by decide
 
 end LocalLaw.«河南省».«平顶山市».«电梯到场时间»
+
+
+/- 《平顶山市住宅电梯安全管理条例》
+平顶山市人民代表大会常务委员会 · 索引公布日 2025-01-02，施行日 2025-03-01
+https://flk.npc.gov.cn/detail?id=ff808181927f127601945eba13c0499d
+-/
+
+namespace LocalLaw.«河南省».«平顶山市».«平顶山市住宅电梯安全管理条例».Extra24
+
+/- 原文
+第二十四条　平顶山市城乡一体化示范区管委会、平顶山市高新技术产业开发区管委会根据市人民政府的授权，依据本条例做好本辖区住宅电梯安全管理工作。
+-/
+
+/- 两处管委会的管理权限。城乡一体化示范区和高新技术产业开发区的管委会依市人民政府授权，依据本条例管理本辖区住宅电梯安全。 -/
+inductive ElevatorAdministrationArea where
+  | urbanRuralIntegrationDemonstration
+  | highTechIndustrialDevelopment
+  deriving DecidableEq
+
+def committeeManagesResidentialElevator
+    (committeeArea elevatorArea : ElevatorAdministrationArea)
+    (authorizedByMunicipalGovernment isResidential : Bool) : Bool :=
+  authorizedByMunicipalGovernment && isResidential && decide (committeeArea = elevatorArea)
+
+theorem bothCommitteesManageWithinAuthorizedJurisdiction (area : ElevatorAdministrationArea) :
+    committeeManagesResidentialElevator area area true true = true := by
+  cases area <;> decide
+
+example : committeeManagesResidentialElevator .highTechIndustrialDevelopment
+    .highTechIndustrialDevelopment true true = true := by decide
+
+example : committeeManagesResidentialElevator .highTechIndustrialDevelopment
+    .urbanRuralIntegrationDemonstration true true = false := by decide
+
+example : committeeManagesResidentialElevator .urbanRuralIntegrationDemonstration
+    .urbanRuralIntegrationDemonstration false true = false := by decide
+
+example : committeeManagesResidentialElevator .urbanRuralIntegrationDemonstration
+    .urbanRuralIntegrationDemonstration true false = false := by decide
+
+end LocalLaw.«河南省».«平顶山市».«平顶山市住宅电梯安全管理条例».Extra24

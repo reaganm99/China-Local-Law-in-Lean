@@ -2,7 +2,7 @@
 
 [返回吉林省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 5 件，含 215 条规则和 5 条施行日。
+候选 **5 件**。其中 5 件合计 **228 条**，0 件条数待核。已开始 5 件，含 223 条规则和 5 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -35,6 +35,33 @@ theorem noticeOnTenthWorkingDay : dogComplaintNoticeTimely true 10 = true := by
 example : dogComplaintNoticeTimely true 9 = true := by decide
 example : dogComplaintNoticeTimely true 11 = false := by decide
 example : dogComplaintNoticeTimely false 2 = false := by decide
+```
+
+</details>
+
+> 第九条　养犬人应当对其饲养的犬只做好狂犬病免疫等防疫工作。养犬人应当在犬只出生满三个月或者犬只狂犬病免疫有效期届满前到犬只免疫机构为犬只接种兽用狂犬病疫苗，并领取农业农村部门制发的犬只免疫证明。
+
+[第 9 条 · 第二句犬只免疫证明子句 · 查看 Lean 形式化](延边朝鲜族自治州养犬管理条例.lean#L53)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二句犬只免疫证明子句。养犬人应领取农业农村部门制发的犬只免疫证明；单独检查证明的制发机关。 -/
+inductive CertificateIssuer where
+  | agricultureAndRuralAffairs
+  | other
+  deriving DecidableEq
+
+def satisfiesCertificateRequirement (received : Bool) (issuer : CertificateIssuer) : Bool :=
+  received && decide (issuer = .agricultureAndRuralAffairs)
+
+theorem otherIssuerDoesNotSatisfy (received : Bool) :
+    satisfiesCertificateRequirement received .other = false := by
+  cases received <;> decide
+
+example : satisfiesCertificateRequirement true .agricultureAndRuralAffairs = true := by decide
+example : satisfiesCertificateRequirement false .agricultureAndRuralAffairs = false := by decide
 ```
 
 </details>
@@ -210,6 +237,65 @@ example : requiresUnionInput false false false = false := rfl
 
 </details>
 
+> 第十一条　州、县（市）人民政府及其有关部门对在改善安全生产条件、防止或者减少生产安全事故、参加抢险救护、应急处置等安全生产工作中取得显著成绩的单位和个人，按照有关规定给予表彰或者奖励。
+
+[第 11 条 · 安全生产工作的表彰奖励 · 查看 Lean 形式化](延边朝鲜族自治州安全生产条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 安全生产工作的表彰奖励。由州、县（市）人民政府及其有关部门，对在安全生产工作中取得显著成绩的单位和个人，按照有关规定给予表彰或奖励。 -/
+inductive AwardAuthority where
+  | prefectureGovernment
+  | countyOrCityGovernment
+  | relevantDepartmentAtEitherLevel
+  | other
+
+inductive Candidate where
+  | organization
+  | individual
+  | other
+
+def triggersRecognition (authority : AwardAuthority) (candidate : Candidate)
+    (safetyProductionWork distinguished : Bool) : Bool :=
+  match authority, candidate with
+  | .other, _ | _, .other => false
+  | _, _ => safetyProductionWork && distinguished
+
+theorem noRecognitionTriggerWithoutDistinction (authority : AwardAuthority)
+    (candidate : Candidate) (safetyProductionWork : Bool) :
+    triggersRecognition authority candidate safetyProductionWork false = false := by
+  cases authority <;> cases candidate <;> cases safetyProductionWork <;> decide
+
+example : triggersRecognition .countyOrCityGovernment .individual true true = true := by decide
+example : triggersRecognition .other .organization true true = false := by decide
+```
+
+</details>
+
+> 第二十三条　危险化学品应当储存在专用仓库、专用场地或者专用储存室内，并由专人负责管理；剧毒化学品以及储存数量构成重大危险源的其他危险化学品，应当在专用仓库内单独存放，并实行双人收发、双人保管制度。
+> 危险化学品商店内只能存放民用小包装的危险化学品。
+
+[第 23 条 · 第一款专人管理子句 · 查看 Lean 形式化](延边朝鲜族自治州安全生产条例.lean#L115)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款专人管理子句。危险化学品应由专人负责管理；单独检查是否指定负责管理的人员。 -/
+def meetsAssignedManagerRequirement (hazardousChemical assignedManager : Bool) : Bool :=
+  !hazardousChemical || assignedManager
+
+theorem hazardousChemicalsWithoutManagerFail :
+    meetsAssignedManagerRequirement true false = false := by decide
+
+example : meetsAssignedManagerRequirement true true = true := by decide
+example : meetsAssignedManagerRequirement true false = false := by decide
+```
+
+</details>
+
 > 第三十二条　负有安全生产监督管理职责的部门应当按照国家有关规定建立举报奖励制度，并向社会公布。
 > 任何单位或者个人对事故隐患、安全生产违法行为可以向负有安全生产监督管理职责的部门报告、举报。收到报告、举报的部门应当及时组织核查，并依法处理。
 > 州、县（市）人民政府及其有关部门对报告重大事故隐患或者举报安全生产违法行为的有功人员，按照国家有关规定给予奖励。
@@ -342,6 +428,138 @@ example : communityNoiseRuleSatisfied true false false = false := by decide
 
 </details>
 
+> 第二十五条　鼓励无偿献血，自愿捐献造血干细胞、人体器官（组织），依法保障捐献者的合法权益。
+
+[第 25 条 · 捐献倡导及捐献者权益保障 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 捐献倡导及捐献者权益保障。区分无偿献血、造血干细胞自愿捐献和人体器官（组织）自愿捐献，另登记依法保障捐献者合法权益。 -/
+inductive DonationKind where
+  | blood
+  | hematopoieticStemCells
+  | organOrTissue
+
+def encouragesDonation (kind : DonationKind) (unpaid voluntary : Bool) : Bool :=
+  match kind with
+  | .blood => unpaid
+  | .hematopoieticStemCells | .organOrTissue => voluntary
+
+def triggersLawfulDonorRightsProtection (donor rightRecognizedByLaw : Bool) : Bool :=
+  donor && rightRecognizedByLaw
+
+theorem involuntaryOrganDonationNotEncouraged (unpaid : Bool) :
+    encouragesDonation .organOrTissue unpaid false = false := by
+  cases unpaid <;> decide
+
+example : encouragesDonation .blood true true = true := by decide
+example : encouragesDonation .organOrTissue true false = false := by decide
+example : triggersLawfulDonorRightsProtection true true = true := by decide
+example : triggersLawfulDonorRightsProtection true false = false := by decide
+```
+
+</details>
+
+> 第二十七条　倡导为他人提供必要的帮助或者救助，鼓励具备急救技能的公民，对需要急救的人员实施紧急现场救护。
+
+[第 27 条 · 为他人提供必要帮助或者救助的倡导 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L132)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 为他人提供必要帮助或者救助的倡导。为他人提供必要的帮助或者救助受倡导；单独区分必要性、行为类别和受助对象。 -/
+inductive AssistanceKind where
+  | help
+  | rescue
+  | other
+
+def advocatesAssistance (kind : AssistanceKind) (forOthers necessary : Bool) : Bool :=
+  match kind with
+  | .help | .rescue => forOthers && necessary
+  | .other => false
+
+theorem necessityRequiredForAssistance (kind : AssistanceKind) (forOthers : Bool) :
+    advocatesAssistance kind forOthers false = false := by
+  cases kind <;> cases forOthers <;> decide
+
+example : advocatesAssistance .rescue true true = true := by decide
+example : advocatesAssistance .help false true = false := by decide
+```
+
+</details>
+
+> 第二十八条　积极参加志愿服务活动，支持和发展各类志愿服务组织，倡导公民、法人和其他组织为开展志愿服务提供场所和其他便利条件。
+
+[第 28 条 · 志愿服务的参与、组织发展与便利条件 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L154)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 志愿服务的参与、组织发展与便利条件。积极参加志愿服务活动，支持和发展志愿服务组织，倡导公民、法人和其他组织为开展志愿服务提供场所或者其他便利。 -/
+inductive VolunteerAction where
+  | participate
+  | supportOrganization
+  | developOrganization
+  | provideVenue
+  | provideOtherConvenience
+  | other
+
+inductive Provider where
+  | citizen
+  | legalPerson
+  | otherOrganization
+  | other
+
+def coveredVolunteerAction (action : VolunteerAction) (relatesToVolunteerService : Bool) : Bool :=
+  match action with
+  | .participate | .supportOrganization | .developOrganization => relatesToVolunteerService
+  | _ => false
+
+def advocatesVolunteerConvenience (provider : Provider) (action : VolunteerAction)
+    (facilitatesVolunteerService : Bool) : Bool :=
+  match provider, action with
+  | .other, _ => false
+  | _, .provideVenue | _, .provideOtherConvenience => facilitatesVolunteerService
+  | _, _ => false
+
+theorem organizationVenueAdvocated :
+    advocatesVolunteerConvenience .otherOrganization .provideVenue true = true := by decide
+
+example : advocatesVolunteerConvenience .legalPerson .provideOtherConvenience true = true := by decide
+example : advocatesVolunteerConvenience .citizen .provideVenue false = false := by decide
+example : coveredVolunteerAction .developOrganization true = true := by decide
+example : coveredVolunteerAction .participate false = false := by decide
+```
+
+</details>
+
+> 第三十七条　公安机关应当在依法打击违法犯罪、开展治安防范、处置矛盾纠纷的过程中，加强法治教育，制止和纠正不文明行为。
+> 交通管理部门应当会同有关部门建设完善道路监控系统，保持道路交通信号灯、交通标志、交通标线等交通安全设施清晰、醒目、准确、完好，加强文明出行宣传，及时制止不文明行为。
+
+[第 37 条 · 第二款交通安全设施及文明出行宣传子句 · 查看 Lean 形式化](延边朝鲜族自治州文明行为促进条例.lean#L193)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第二款交通安全设施及文明出行宣传子句。交通管理部门应会同有关部门保持交通安全设施清晰、醒目、准确、完好，加强文明出行宣传；此处核对设施四项状态。 -/
+def meetsTrafficFacilityRequirements (clear noticeable accurate intact : Bool) : Bool :=
+  clear && noticeable && accurate && intact
+
+theorem inaccurateFacilityFails (clear noticeable intact : Bool) :
+    meetsTrafficFacilityRequirements clear noticeable false intact = false := by
+  simp [meetsTrafficFacilityRequirements]
+
+example : meetsTrafficFacilityRequirements true true true true = true := by decide
+example : meetsTrafficFacilityRequirements true false true true = false := by decide
+```
+
+</details>
+
 > 第四十五条　任何单位和个人有权劝阻和制止不文明行为，有权举报、投诉不文明行为和不履行文明行为促进工作职责的单位及工作人员，对文明行为促进工作提出意见和建议。
 > 机关、社会团体、企事业单位应当对其工作场所、营业场所或者服务区域内发生的不文明行为进行劝阻。属于违法行为的，应当及时制止，通知有关行政执法部门并协助取证。
 > 有关行政主管部门应当向社会公布受理举报、投诉的方式和途径。接到举报、投诉和意见建议的部门，应当依法及时调查处理，并将处理结果告知有关单位和个人。对举报人、投诉人的身份信息等应当予以保密。
@@ -399,6 +617,40 @@ example : publicityCondition true true false false false true false = false := b
 ### [延边朝鲜族自治州立法规定](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267)
 
 索引公布日 2024-06-11，施行日 2024-06-11。
+
+> 第六条　法规的规定应当明确、具体，结构严谨，条理清楚，语言文字符合规范，具有针对性和可行性，一般不作重复性规定，并与自治州制定的有关法规相衔接。
+
+[第 6 条 · 法规规定的起草要求 · 查看 Lean 形式化](延边朝鲜族自治州立法规定.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 法规规定的起草要求。明确具体、结构严谨、条理清楚、语言文字符合规范、具有针对性和可行性并与州内有关法规衔接；重复性规定通常不作，单列通常情形。 -/
+structure DraftQualities where
+  clearAndSpecific : Bool
+  rigorousStructure : Bool
+  orderly : Bool
+  standardLanguage : Bool
+  targeted : Bool
+  feasible : Bool
+  coordinatedWithPrefectureLaw : Bool
+
+def meetsDraftingRequirements (q : DraftQualities)
+    (ordinaryCase duplicatesRules : Bool) : Bool :=
+  q.clearAndSpecific && q.rigorousStructure && q.orderly &&
+  q.standardLanguage && q.targeted && q.feasible &&
+  q.coordinatedWithPrefectureLaw && (!ordinaryCase || !duplicatesRules)
+
+theorem ordinaryDraftExcludesDuplication (q : DraftQualities) :
+    meetsDraftingRequirements q true true = false := by
+  simp [meetsDraftingRequirements]
+
+example : meetsDraftingRequirements ⟨true, true, true, true, true, true, true⟩ true false = true := by decide
+example : meetsDraftingRequirements ⟨true, true, true, true, true, true, false⟩ true false = false := by decide
+```
+
+</details>
 
 > 第七条　代表大会根据下列情况可以制定自治条例和单行条例：
 > （一）国家法律、行政法规或者吉林省地方性法规原则规定，根据自治州实际需要作出具体规定的；
@@ -513,8 +765,8 @@ example : mayResubmitRejectedBill true false false = false := by decide
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [延边朝鲜族自治州养犬管理条例](原文/延边朝鲜族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054) | 37 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14015.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14034.lean#L11) · [第 4 条 · 指定主体实际经办的核对](条文补录14021.lean#L10) · [第 5 条 · 机构身份与应办事项记录](条文补录14024.lean#L10) · [第 6 条 · 主语或事项与履行记录](条文补录14014.lean#L12) · [第 7 条 · 适用语境与履行义务](条文补录14034.lean#L28) · [8](延边朝鲜族自治州养犬管理条例.lean#L11) · [第 10 条 · 直接禁止行为](条文补录14032.lean#L13) · [第 11 条 · 正向行为及其限定核对](条文补录14029.lean#L12) · [第 12 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 13 条 · 择一事由的触发](条文补录14016.lean#L12) · [第 14 条 · 正向行为及其限定核对](条文补录14029.lean#L28) · [第 15 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 16 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L28) · [第 17 条 · 整句前提与履行义务](条文补录27101.lean#L11) · [第 18 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [19](延边朝鲜族自治州养犬管理条例.lean#L27) · [第 20 条 · 明文义务的履行记录](条文补录19201.lean#L11) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 23 条 · 适用语境与选择办理](条文补录14034.lean#L45) · [第 24 条 · 说明与告知内容核对](条文补录14013.lean#L12) · [第 25 条 · 主语或事项与履行记录](条文补录14014.lean#L30) · [第 26 条 · 适用语境与禁止行为](条文补录14034.lean#L62) · [第 27 条 · 同句分段核对义务与禁止](条文补录14025.lean#L12) · [第 28 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 29 条 · 责令事项及前提核对](条文补录14011.lean#L11) · [第 30 条 · 责令事项及前提核对](条文补录14011.lean#L29) · [第 31 条 · 后续条件和初始情形分开核对](条文补录14009.lean#L12) · [第 32 条 · 列举行为择一核对](条文补录14004.lean#L11) · [第 33 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 34 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录14018.lean#L12) · [第 36 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [37](施行日期.lean#L1) |
+| [延边朝鲜族自治州养犬管理条例](原文/延边朝鲜族自治州养犬管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054) | 37 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14015.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录14034.lean#L11) · [第 4 条 · 指定主体实际经办的核对](条文补录14021.lean#L10) · [第 5 条 · 机构身份与应办事项记录](条文补录14024.lean#L10) · [第 6 条 · 主语或事项与履行记录](条文补录14014.lean#L12) · [第 7 条 · 适用语境与履行义务](条文补录14034.lean#L28) · [8](延边朝鲜族自治州养犬管理条例.lean#L11) · [9](延边朝鲜族自治州养犬管理条例.lean#L53) · [第 10 条 · 直接禁止行为](条文补录14032.lean#L13) · [第 11 条 · 正向行为及其限定核对](条文补录14029.lean#L12) · [第 12 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 13 条 · 择一事由的触发](条文补录14016.lean#L12) · [第 14 条 · 正向行为及其限定核对](条文补录14029.lean#L28) · [第 15 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 16 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L28) · [第 17 条 · 整句前提与履行义务](条文补录27101.lean#L11) · [第 18 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [19](延边朝鲜族自治州养犬管理条例.lean#L27) · [第 20 条 · 明文义务的履行记录](条文补录19201.lean#L11) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 23 条 · 适用语境与选择办理](条文补录14034.lean#L45) · [第 24 条 · 说明与告知内容核对](条文补录14013.lean#L12) · [第 25 条 · 主语或事项与履行记录](条文补录14014.lean#L30) · [第 26 条 · 适用语境与禁止行为](条文补录14034.lean#L62) · [第 27 条 · 同句分段核对义务与禁止](条文补录14025.lean#L12) · [第 28 条 · 原句承办机关与指定办理环节](条文补录27501.lean#L10) · [第 29 条 · 责令事项及前提核对](条文补录14011.lean#L11) · [第 30 条 · 责令事项及前提核对](条文补录14011.lean#L29) · [第 31 条 · 后续条件和初始情形分开核对](条文补录14009.lean#L12) · [第 32 条 · 列举行为择一核对](条文补录14004.lean#L11) · [第 33 条 · 条件或办理时点对应的完整前件与指定办理分支](条文补录17401.lean#L11) · [第 34 条 · 构成犯罪后依法追究的记录](条文补录19101.lean#L10) · [第 35 条 · 本法规术语与完整定义的双向比对](条文补录14018.lean#L12) · [第 36 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [37](施行日期.lean#L1) |
 | [延边朝鲜族自治州城市管理条例](原文/延边朝鲜族自治州城市管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190d810d3fd346d) | 45 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14015.lean#L29) · [第 2 条 · 直接适用与事项核对](条文补录14006.lean#L11) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 4 条 · 机构身份与应办事项记录](条文补录14024.lean#L28) · [第 5 条 · 指定主体实际经办的核对](条文补录14021.lean#L27) · [6](延边朝鲜族自治州城市管理条例.lean#L11) · [第 7 条 · 机构身份与应办事项记录](条文补录14024.lean#L46) · [第 8 条 · 机构身份与应办事项记录](条文补录14024.lean#L64) · [第 9 条 · 指定主体实际经办的核对](条文补录14021.lean#L44) · [第 10 条 · 并列主体的禁止行为](条文补录14028.lean#L11) · [11](延边朝鲜族自治州城市管理条例.lean#L27) · [第 12 条 · 机构身份与应办事项记录](条文补录14024.lean#L82) · [第 13 条 · 机构身份与应办事项记录](条文补录14024.lean#L100) · [第 14 条 · 义务和禁令分句分别核对](条文补录14035.lean#L12) · [第 15 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 16 条 · 机构身份与职责记录](条文补录14024.lean#L118) · [第 17 条 · 机构身份与应办事项记录](条文补录14024.lean#L136) · [18](延边朝鲜族自治州城市管理条例.lean#L44) · [第 19 条 · 机构身份与应办事项记录](条文补录14024.lean#L154) · [第 20 条 · 明列经办方与办理记录](条文补录14001.lean#L12) · [第 21 条 · 适用语境与履行义务](条文补录14034.lean#L79) · [第 22 条 · 同句分段核对义务与禁止](条文补录14025.lean#L30) · [第 23 条 · 机构身份与应办事项记录](条文补录14024.lean#L172) · [第 24 条 · 适用语境与禁止行为](条文补录14034.lean#L96) · [25](延边朝鲜族自治州城市管理条例.lean#L59) · [第 26 条 · 明示义务主体与共同条件](条文补录27201.lean#L9) · [第 27 条 · 义务和禁令分句分别核对](条文补录14035.lean#L28) · [第 28 条 · 列举禁令的行为命中](条文补录14016.lean#L29) · [第 29 条 · 机构身份与应办事项记录](条文补录14024.lean#L190) · [第 30 条 · 机构身份与应办事项记录](条文补录14024.lean#L208) · [第 31 条 · 同句分段核对义务与义务](条文补录14025.lean#L48) · [第 32 条 · 机构身份与应办事项记录](条文补录14024.lean#L226) · [第 33 条 · 明列依据与办理记录核对](条文补录14002.lean#L11) · [第 34 条 · 公示公开要求](条文补录14008.lean#L11) · [第 35 条 · 完整前件与适用依据分支](条文补录14010.lean#L11) · [第 36 条 · 责令事项及前提核对](条文补录14011.lean#L47) · [第 37 条 · 责令事项及前提核对](条文补录14011.lean#L65) · [第 38 条 · 责令事项及前提核对](条文补录14011.lean#L83) · [第 39 条 · 责令事项及前提核对](条文补录14011.lean#L101) · [第 40 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 41 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 42 条 · 指定单位办理及其前提](条文补录23601.lean#L10) · [第 43 条 · 责令事项及前提核对](条文补录14011.lean#L119) · [第 44 条 · 转引依据与办理记录](条文补录14019.lean#L10) · [第 45 条 · 施行日](条文补录14201.lean#L14) |
-| [延边朝鲜族自治州安全生产条例](原文/延边朝鲜族自治州安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9) | 48 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L28) · [第 3 条 · 适用语境与履行义务](条文补录14034.lean#L113) · [第 4 条 · 指定主体实际经办的核对](条文补录14021.lean#L61) · [第 5 条 · 机构身份与应办事项记录](条文补录14024.lean#L244) · [第 6 条 · 适用语境与履行义务](条文补录14034.lean#L130) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 8 条 · 正向行为及其限定核对](条文补录14029.lean#L44) · [第 9 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [10](延边朝鲜族自治州安全生产条例.lean#L11) · [第 12 条 · 条件与行为同案核对](条文补录14022.lean#L11) · [第 13 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 15 条 · 适用语境与履行义务](条文补录14034.lean#L147) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 17 条 · 单类引用要求核对](条文补录14801.lean#L12) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 21 条 · 工作措施与目标分列核对](条文补录14026.lean#L12) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 24 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 25 条 · 适用语境与履行义务](条文补录14034.lean#L164) · [第 26 条 · 单项政策用词核对](条文补录14027.lean#L10) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 29 条 · 遵照依据核对](条文补录14007.lean#L12) · [第 30 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L29) · [第 31 条 · 适用语境与禁止行为](条文补录14034.lean#L181) · [32](延边朝鲜族自治州安全生产条例.lean#L26) · [第 33 条 · 适用语境与履行义务](条文补录14034.lean#L198) · [34](延边朝鲜族自治州安全生产条例.lean#L43) · [第 35 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 36 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 37 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 38 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L48) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 40 条 · 计量要求的包含式上限](条文补录14020.lean#L11) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 42 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L46) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 44 条 · 首项核对列明范围](条文补录17501.lean#L12) · [45](延边朝鲜族自治州安全生产条例.lean#L58) · [第 46 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 47 条 · 完整前件与适用依据分支](条文补录14010.lean#L28) · [第 48 条 · 施行日](条文补录14201.lean#L31) |
-| [延边朝鲜族自治州文明行为促进条例](原文/延边朝鲜族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d) | 55 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14015.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14033.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录14003.lean#L11) · [第 4 条 · 同一义务下的连续要求记录](条文补录14003.lean#L28) · [第 5 条 · 机构身份与应办事项记录](条文补录14024.lean#L262) · [第 6 条 · 属地管辖及办理职责核对](条文补录14023.lean#L11) · [第 7 条 · 机构身份与应办事项记录](条文补录14024.lean#L280) · [第 8 条 · 并列主体的行为义务](条文补录14028.lean#L26) · [第 9 条 · 逐年活动月份核对](条文补录14005.lean#L11) · [第 10 条 · 适用语境与履行义务](条文补录14034.lean#L215) · [第 11 条 · 按项核对办理要求](条文补录14017.lean#L12) · [第 12 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L63) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 14 条 · 首项核对办理要求](条文补录17501.lean#L33) · [15](延边朝鲜族自治州文明行为促进条例.lean#L11) · [16](延边朝鲜族自治州文明行为促进条例.lean#L32) · [第 17 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L80) · [第 18 条 · 按项核对办理要求](条文补录14017.lean#L29) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 20 条 · 适用语境与履行义务](条文补录14034.lean#L232) · [第 21 条 · 同一义务下的连续要求记录](条文补录14003.lean#L45) · [第 22 条 · 适用语境与履行义务](条文补录14034.lean#L249) · [第 23 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 24 条 · 工作措施与目标分列核对](条文补录14026.lean#L31) · [第 26 条 · 工作措施与目标分列核对](条文补录14026.lean#L50) · [第 29 条 · 单项政策用词核对](条文补录14027.lean#L29) · [第 30 条 · 机构身份与应办事项记录](条文补录14024.lean#L298) · [第 31 条 · 职责清单中适用项目的记录](条文补录14016.lean#L46) · [第 32 条 · 职责清单中适用项目的记录](条文补录14016.lean#L63) · [第 33 条 · 按项核对办理要求](条文补录14017.lean#L46) · [第 34 条 · 机构身份与应办事项记录](条文补录14024.lean#L316) · [第 35 条 · 机构身份与应办事项记录](条文补录14024.lean#L334) · [第 36 条 · 机构身份与应办事项记录](条文补录14024.lean#L352) · [第 38 条 · 机构身份与应办事项记录](条文补录14024.lean#L370) · [第 39 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 40 条 · 义务履行逐份记录核对](条文补录14030.lean#L12) · [第 41 条 · 机构身份与应办事项记录](条文补录14024.lean#L388) · [第 42 条 · 机构身份与应办事项记录](条文补录14024.lean#L406) · [第 43 条 · 机构身份与应办事项记录](条文补录14024.lean#L424) · [第 44 条 · 机构身份与应办事项记录](条文补录14024.lean#L442) · [45](延边朝鲜族自治州文明行为促进条例.lean#L55) · [第 46 条 · 适用语境与履行义务](条文补录14034.lean#L266) · [47](延边朝鲜族自治州文明行为促进条例.lean#L75) · [第 48 条 · 机构身份与应办事项记录](条文补录14024.lean#L460) · [第 49 条 · 机构身份与应办事项记录](条文补录14024.lean#L478) · [第 50 条 · 完整前件与适用依据分支](条文补录14010.lean#L45) · [第 51 条 · 责令改正事项核对](条文补录14012.lean#L11) · [第 52 条 · 后续条件和初始情形分开核对](条文补录14009.lean#L30) · [第 53 条 · 刑事责任分支](条文补录14031.lean#L13) · [第 54 条 · 责令事项及前提核对](条文补录14011.lean#L137) · [第 55 条 · 施行日](条文补录14201.lean#L48) |
-| [延边朝鲜族自治州立法规定](原文/延边朝鲜族自治州立法规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L12) · [7](延边朝鲜族自治州立法规定.lean#L11) · [8](延边朝鲜族自治州立法规定.lean#L33) · [第 9 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 10 条 · 联名路径人数下限](条文补录11001.lean#L30) · [第 11 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 13 条 · 报告报送要求](条文补录2401.lean#L11) · [第 14 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 15 条 · 数量下限](条文补录101.lean#L13) · [第 16 条 · 前件和对应事项之事后办理](条文补录19501.lean#L8) · [第 17 条 · 清单义务适用](条文补录2001.lean#L13) · [第 18 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 19 条 · 可选行为记录](条文补录9901.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 报告报送要求](条文补录2401.lean#L24) · [23](延边朝鲜族自治州立法规定.lean#L54) · [第 24 条 · 清单义务适用](条文补录2001.lean#L27) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 26 条 · 条件义务](条文补录401.lean#L15) · [第 27 条 · 主体权利行使](条文补录901.lean#L12) · [第 28 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 29 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 30 条 · 可选决策程序](条文补录3101.lean#L40) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 32 条 · 办理管理主体](条文补录2201.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L28) · [第 34 条 · 比例下限](条文补录101.lean#L25) · [35](延边朝鲜族自治州立法规定.lean#L73) · [第 36 条 · 期限余量](数值规则.lean#L11) · [第 37 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 39 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 40 条 · 过半数](条文补录101.lean#L40) · [第 41 条 · 列举情形之一](条文补录301.lean#L14) · [第 42 条 · 主体许可行为](条文补录901.lean#L25) · [第 43 条 · 施行日](条文补录14201.lean#L65) |
+| [延边朝鲜族自治州安全生产条例](原文/延边朝鲜族自治州安全生产条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9) | 48 | [第 1 条 · 首条整组目的和明示背景核对](条文补录14971.lean#L11) · [第 2 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L28) · [第 3 条 · 适用语境与履行义务](条文补录14034.lean#L113) · [第 4 条 · 指定主体实际经办的核对](条文补录14021.lean#L61) · [第 5 条 · 机构身份与应办事项记录](条文补录14024.lean#L244) · [第 6 条 · 适用语境与履行义务](条文补录14034.lean#L130) · [第 7 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 8 条 · 正向行为及其限定核对](条文补录14029.lean#L44) · [第 9 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [10](延边朝鲜族自治州安全生产条例.lean#L11) · [11](延边朝鲜族自治州安全生产条例.lean#L85) · [第 12 条 · 条件与行为同案核对](条文补录14022.lean#L11) · [第 13 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 15 条 · 适用语境与履行义务](条文补录14034.lean#L147) · [第 16 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 17 条 · 单类引用要求核对](条文补录14801.lean#L12) · [第 18 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 19 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 21 条 · 工作措施与目标分列核对](条文补录14026.lean#L12) · [第 22 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [23](延边朝鲜族自治州安全生产条例.lean#L115) · [第 24 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 25 条 · 适用语境与履行义务](条文补录14034.lean#L164) · [第 26 条 · 单项政策用词核对](条文补录14027.lean#L10) · [第 27 条 · 前件合读与履行义务](条文补录15301.lean#L137) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 29 条 · 遵照依据核对](条文补录14007.lean#L12) · [第 30 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L29) · [第 31 条 · 适用语境与禁止行为](条文补录14034.lean#L181) · [32](延边朝鲜族自治州安全生产条例.lean#L26) · [第 33 条 · 适用语境与履行义务](条文补录14034.lean#L198) · [34](延边朝鲜族自治州安全生产条例.lean#L43) · [第 35 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 36 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L28) · [第 37 条 · 明示主体的整句履行义务](条文补录14901.lean#L45) · [第 38 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L48) · [第 39 条 · 前件合读与履行义务](条文补录15301.lean#L173) · [第 40 条 · 计量要求的包含式上限](条文补录14020.lean#L11) · [第 41 条 · 前件合读与履行义务](条文补录15301.lean#L191) · [第 42 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L46) · [第 43 条 · 前件合读与履行义务](条文补录15301.lean#L209) · [第 44 条 · 首项核对列明范围](条文补录17501.lean#L12) · [45](延边朝鲜族自治州安全生产条例.lean#L58) · [第 46 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [第 47 条 · 完整前件与适用依据分支](条文补录14010.lean#L28) · [第 48 条 · 施行日](条文补录14201.lean#L31) |
+| [延边朝鲜族自治州文明行为促进条例](原文/延边朝鲜族自治州文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d) | 55 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14015.lean#L47) · [第 2 条 · 地域边界与适用事项比对](条文补录14033.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录14003.lean#L11) · [第 4 条 · 同一义务下的连续要求记录](条文补录14003.lean#L28) · [第 5 条 · 机构身份与应办事项记录](条文补录14024.lean#L262) · [第 6 条 · 属地管辖及办理职责核对](条文补录14023.lean#L11) · [第 7 条 · 机构身份与应办事项记录](条文补录14024.lean#L280) · [第 8 条 · 并列主体的行为义务](条文补录14028.lean#L26) · [第 9 条 · 逐年活动月份核对](条文补录14005.lean#L11) · [第 10 条 · 适用语境与履行义务](条文补录14034.lean#L215) · [第 11 条 · 按项核对办理要求](条文补录14017.lean#L12) · [第 12 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L63) · [第 13 条 · 按引导语核对前两项的归属](条文补录16301.lean#L96) · [第 14 条 · 首项核对办理要求](条文补录17501.lean#L33) · [15](延边朝鲜族自治州文明行为促进条例.lean#L11) · [16](延边朝鲜族自治州文明行为促进条例.lean#L32) · [第 17 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L80) · [第 18 条 · 按项核对办理要求](条文补录14017.lean#L29) · [第 19 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 20 条 · 适用语境与履行义务](条文补录14034.lean#L232) · [第 21 条 · 同一义务下的连续要求记录](条文补录14003.lean#L45) · [第 22 条 · 适用语境与履行义务](条文补录14034.lean#L249) · [第 23 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L97) · [第 24 条 · 工作措施与目标分列核对](条文补录14026.lean#L31) · [25](延边朝鲜族自治州文明行为促进条例.lean#L105) · [第 26 条 · 工作措施与目标分列核对](条文补录14026.lean#L50) · [27](延边朝鲜族自治州文明行为促进条例.lean#L132) · [28](延边朝鲜族自治州文明行为促进条例.lean#L154) · [第 29 条 · 单项政策用词核对](条文补录14027.lean#L29) · [第 30 条 · 机构身份与应办事项记录](条文补录14024.lean#L298) · [第 31 条 · 职责清单中适用项目的记录](条文补录14016.lean#L46) · [第 32 条 · 职责清单中适用项目的记录](条文补录14016.lean#L63) · [第 33 条 · 按项核对办理要求](条文补录14017.lean#L46) · [第 34 条 · 机构身份与应办事项记录](条文补录14024.lean#L316) · [第 35 条 · 机构身份与应办事项记录](条文补录14024.lean#L334) · [第 36 条 · 机构身份与应办事项记录](条文补录14024.lean#L352) · [37](延边朝鲜族自治州文明行为促进条例.lean#L193) · [第 38 条 · 机构身份与应办事项记录](条文补录14024.lean#L370) · [第 39 条 · 明示主体的整句履行义务](条文补录14901.lean#L62) · [第 40 条 · 义务履行逐份记录核对](条文补录14030.lean#L12) · [第 41 条 · 机构身份与应办事项记录](条文补录14024.lean#L388) · [第 42 条 · 机构身份与应办事项记录](条文补录14024.lean#L406) · [第 43 条 · 机构身份与应办事项记录](条文补录14024.lean#L424) · [第 44 条 · 机构身份与应办事项记录](条文补录14024.lean#L442) · [45](延边朝鲜族自治州文明行为促进条例.lean#L55) · [第 46 条 · 适用语境与履行义务](条文补录14034.lean#L266) · [47](延边朝鲜族自治州文明行为促进条例.lean#L75) · [第 48 条 · 机构身份与应办事项记录](条文补录14024.lean#L460) · [第 49 条 · 机构身份与应办事项记录](条文补录14024.lean#L478) · [第 50 条 · 完整前件与适用依据分支](条文补录14010.lean#L45) · [第 51 条 · 责令改正事项核对](条文补录14012.lean#L11) · [第 52 条 · 后续条件和初始情形分开核对](条文补录14009.lean#L30) · [第 53 条 · 刑事责任分支](条文补录14031.lean#L13) · [第 54 条 · 责令事项及前提核对](条文补录14011.lean#L137) · [第 55 条 · 施行日](条文补录14201.lean#L48) |
+| [延边朝鲜族自治州立法规定](原文/延边朝鲜族自治州立法规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267) | 43 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L25) · [第 3 条 · 地方用语在完整释义下的个案归类](条文补录17301.lean#L12) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L12) · [6](延边朝鲜族自治州立法规定.lean#L100) · [7](延边朝鲜族自治州立法规定.lean#L11) · [8](延边朝鲜族自治州立法规定.lean#L33) · [第 9 条 · 联名路径人数下限](条文补录11001.lean#L13) · [第 10 条 · 联名路径人数下限](条文补录11001.lean#L30) · [第 11 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 12 条 · 任一情形](条文补录001.lean#L14) · [第 13 条 · 报告报送要求](条文补录2401.lean#L11) · [第 14 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 15 条 · 数量下限](条文补录101.lean#L13) · [第 16 条 · 前件和对应事项之事后办理](条文补录19501.lean#L8) · [第 17 条 · 清单义务适用](条文补录2001.lean#L13) · [第 18 条 · 可选申请及提议](条文补录3101.lean#L26) · [第 19 条 · 可选行为记录](条文补录9901.lean#L12) · [第 20 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 21 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 22 条 · 报告报送要求](条文补录2401.lean#L24) · [23](延边朝鲜族自治州立法规定.lean#L54) · [第 24 条 · 清单义务适用](条文补录2001.lean#L27) · [第 25 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 26 条 · 条件义务](条文补录401.lean#L15) · [第 27 条 · 主体权利行使](条文补录901.lean#L12) · [第 28 条 · 义务和选项分句分别核对](条文补录10301.lean#L12) · [第 29 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 30 条 · 可选决策程序](条文补录3101.lean#L40) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 32 条 · 办理管理主体](条文补录2201.lean#L12) · [第 33 条 · 条件义务](条文补录401.lean#L28) · [第 34 条 · 比例下限](条文补录101.lean#L25) · [35](延边朝鲜族自治州立法规定.lean#L73) · [第 36 条 · 期限余量](数值规则.lean#L11) · [第 37 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 38 条 · 条件义务](条文补录401.lean#L41) · [第 39 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 40 条 · 过半数](条文补录101.lean#L40) · [第 41 条 · 列举情形之一](条文补录301.lean#L14) · [第 42 条 · 主体许可行为](条文补录901.lean#L25) · [第 43 条 · 施行日](条文补录14201.lean#L65) |

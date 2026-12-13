@@ -33,3 +33,38 @@ example : ¬ dustEmergencyAdministration true true true false := by
   decide
 
 end LocalLaw.«福建省».«三明市».«三明市城市扬尘污染防治条例»
+
+
+/- 《三明市城市扬尘污染防治条例》
+三明市人民代表大会常务委员会 · 索引公布日 2026-09-29，施行日 2026-09-29
+https://flk.npc.gov.cn/detail?id=ff808181a144173201a1857aa70a6c24
+-/
+
+namespace LocalLaw.«福建省».«三明市».«三明市城市扬尘污染防治条例».Extra14
+
+/- 原文
+第十四条　建（构）筑物拆除施工，除按照第十一条规定外，还应当遵守下列扬尘污染防治规定：
+（一）城市主干道、景观地区、繁华区域的拆除工程设置防护排架并外挂双层密目式安全网；
+（二）采取择时、湿法作业，拆除过程中持续加压洒水或喷淋；
+（三）需要采取爆破拆除作业的，在作业区外围采取洒水、喷湿等抑尘措施，并在作业的三日前以公告等形式告知周围单位和居民。
+气象预报风速达到五级以上时，应当停止建（构）筑物爆破或者拆除作业。
+-/
+
+/- 节选第十四条首款第二项及第二款中普通拆除作业部分。普通拆除须择时并采取湿法，拆除过程中须持续加压洒水或持续喷淋；气象预报风速达到五级以上须停止普通拆除。 -/
+def ordinaryDemolitionDustWork (selectedTime wetWork continuousPressurizedWater
+    continuousSpraying : Bool) : Bool :=
+  selectedTime && wetWork && (continuousPressurizedWater || continuousSpraying)
+
+def mustStopOrdinaryDemolition (forecastWindLevel : Nat) : Bool :=
+  decide (5 ≤ forecastWindLevel)
+
+theorem fiveIsFirstForecastStopLevel (wind : Nat) :
+    mustStopOrdinaryDemolition wind = true ↔ 5 ≤ wind := by
+  simp [mustStopOrdinaryDemolition]
+
+example : ordinaryDemolitionDustWork true true false true = true := by decide
+example : ordinaryDemolitionDustWork true true false false = false := by decide
+example : mustStopOrdinaryDemolition 5 = true := by decide
+example : mustStopOrdinaryDemolition 4 = false := by decide
+
+end LocalLaw.«福建省».«三明市».«三明市城市扬尘污染防治条例».Extra14

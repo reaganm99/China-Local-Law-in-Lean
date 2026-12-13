@@ -54,3 +54,33 @@ example : ¬ householdDogLimitCompliant true 2 := by
   decide
 
 end LocalLaw.«安徽省».«宣城市».«宣城市养犬管理条例»
+
+
+/- 《宣城市养犬管理条例》
+宣城市人民代表大会常务委员会 · 索引公布日 2023-11-30，施行日 2024-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c8a35315953e7
+-/
+
+namespace LocalLaw.«安徽省».«宣城市».«宣城市养犬管理条例».Extra12
+
+/- 原文
+第十二条　养犬依法实行狂犬病免疫制度，狂犬病疫苗接种费用由养犬人承担。
+-/
+
+/- 费用承担句。养犬人承担所养犬只的狂犬病疫苗接种费用 -/
+inductive DogRelatedCost where
+  | rabiesVaccination
+  | other
+  deriving DecidableEq
+
+def bearsFeeUnderArticle12 (isDogKeeper : Bool) (cost : DogRelatedCost) : Bool :=
+  isDogKeeper && decide (cost = .rabiesVaccination)
+
+theorem dogKeeperPaysRabiesVaccinationFee :
+    bearsFeeUnderArticle12 true .rabiesVaccination = true := by decide
+
+example : bearsFeeUnderArticle12 true .rabiesVaccination = true := by decide
+example : bearsFeeUnderArticle12 false .rabiesVaccination = false := by decide
+example : bearsFeeUnderArticle12 true .other = false := by decide
+
+end LocalLaw.«安徽省».«宣城市».«宣城市养犬管理条例».Extra12

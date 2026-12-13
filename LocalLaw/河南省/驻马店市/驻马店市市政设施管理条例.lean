@@ -41,3 +41,33 @@ example : meetsLightingChangeDuty true true false true = true := by decide
 example : meetsLightingChangeDuty true true false false = false := by decide
 
 end LocalLaw.«河南省».«驻马店市».«驻马店市市政设施管理条例»
+
+
+/- 《驻马店市市政设施管理条例》
+驻马店市人民代表大会常务委员会 · 索引公布日 2020-12-31，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff80808176f4df370177189de9c73489
+-/
+
+namespace LocalLaw.«河南省».«驻马店市».«驻马店市市政设施管理条例».Extra33
+
+/- 原文
+第三十三条　从事爆破、钻探、打桩、顶进、挖掘等可能影响城市排水设施安全活动的，应当与设施产权人或者维护运营单位共同制定设施保护方案，并采取相应的安全保护措施。
+-/
+
+/- 可能影响城市排水设施安全的活动及其保护义务。以活动可能影响城市排水设施安全为触发条件。触发时，活动方须与产权人或者维护运营单位共同制定设施保护方案，并采取相应的安全保护措施。 -/
+def meetsDrainageProtectionRule (mayAffectDrainageSafety jointPlanWithOwner
+    jointPlanWithOperator correspondingMeasures : Bool) : Bool :=
+  !mayAffectDrainageSafety ||
+    ((jointPlanWithOwner || jointPlanWithOperator) && correspondingMeasures)
+
+theorem drainageProtectionRequiresMeasures (owner operator : Bool) :
+    meetsDrainageProtectionRule true owner operator false = false := by
+  cases owner <;> cases operator <;> decide
+
+example : meetsDrainageProtectionRule true true false true = true := by decide
+example : meetsDrainageProtectionRule true false true true = true := by decide
+example : meetsDrainageProtectionRule true false false true = false := by decide
+example : meetsDrainageProtectionRule true true false false = false := by decide
+example : meetsDrainageProtectionRule false false false false = true := by decide
+
+end LocalLaw.«河南省».«驻马店市».«驻马店市市政设施管理条例».Extra33

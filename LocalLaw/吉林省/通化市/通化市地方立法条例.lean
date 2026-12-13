@@ -41,3 +41,52 @@ example : ¬ proposalDulySigned .standingCommittee true false false true true tr
     true false false true true true rfl rfl
 
 end LocalLaw.«吉林省».«通化市».«通化市地方立法条例»
+
+
+/- 《通化市地方立法条例》
+通化市人民代表大会常务委员会 · 索引公布日 2025-10-09，施行日 2025-10-09
+https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a0475cbc35e46
+-/
+
+namespace LocalLaw.«吉林省».«通化市».«通化市地方立法条例».Extra13
+
+/- 原文
+第十三条　立法规划和年度立法计划经常务委员会主任会议通过，印发常务委员会会议，并向社会公布。
+-/
+
+/- 立法规划和年度立法计划。经常务委员会主任会议通过，印发常务委员会会议，并向社会公布。 -/
+def legislativePlanningProcedure (planOrAnnualProgram : Bool) (passedByChairMeeting : Bool) (circulatedToStandingCommitteeMeeting : Bool) (publiclyPublished : Bool) : Bool :=
+  planOrAnnualProgram && passedByChairMeeting && circulatedToStandingCommitteeMeeting && publiclyPublished
+
+theorem legislativePlanningProcedureSpec (planOrAnnualProgram : Bool) (passedByChairMeeting : Bool) (circulatedToStandingCommitteeMeeting : Bool) (publiclyPublished : Bool) :
+    legislativePlanningProcedure planOrAnnualProgram passedByChairMeeting circulatedToStandingCommitteeMeeting publiclyPublished = (planOrAnnualProgram && passedByChairMeeting && circulatedToStandingCommitteeMeeting && publiclyPublished) := rfl
+
+example : legislativePlanningProcedure true true true true = true := by decide
+example : legislativePlanningProcedure true true true false = false := by decide
+
+/- 原文
+第六十五条　地方性法规的修改、废止程序，适用本条例第三章、第四章、第五章的有关规定。
+-/
+
+/- 地方性法规修改、废止程序。对修改或废止适用第三章、第四章、第五章的有关规定。章内具体规定是否有关由个案给定。 -/
+inductive ProceduralAction where
+  | amend | repeal | other
+
+def relevantProcedureApplies (action : ProceduralAction) (chapter : Nat)
+    (relevant : Bool) : Bool :=
+  match action with
+  | .amend | .repeal => decide (3 ≤ chapter ∧ chapter ≤ 5) && relevant
+  | .other => false
+
+theorem amendmentAndRepealUseRelevantChapters (chapter : Nat) (relevant : Bool) :
+    relevantProcedureApplies .amend chapter relevant =
+      (decide (3 ≤ chapter ∧ chapter ≤ 5) && relevant) ∧
+    relevantProcedureApplies .repeal chapter relevant =
+      (decide (3 ≤ chapter ∧ chapter ≤ 5) && relevant) := ⟨rfl, rfl⟩
+
+example : relevantProcedureApplies .amend 3 true = true := by decide
+example : relevantProcedureApplies .repeal 5 true = true := by decide
+example : relevantProcedureApplies .repeal 6 true = false := by decide
+example : relevantProcedureApplies .amend 4 false = false := by decide
+
+end LocalLaw.«吉林省».«通化市».«通化市地方立法条例».Extra13

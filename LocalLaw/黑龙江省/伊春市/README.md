@@ -2,7 +2,7 @@
 
 [返回黑龙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **7 件**。其中 7 件合计 **280 条**，0 件条数待核。已开始 7 件，含 271 条规则和 7 条施行日。
+候选 **7 件**。其中 7 件合计 **280 条**，0 件条数待核。已开始 7 件，含 273 条规则和 7 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -390,6 +390,40 @@ example : conformingCivilConductPenalty true true false true = false := by decid
 
 索引公布日 2022-11-07，施行日 2023-01-01。
 
+> 第一条　为了加强对红松的保护，恢复和培育红松资源，突出"红松故乡"特色，根据《中华人民共和国森林法》《中华人民共和国野生植物保护条例》等有关法律、法规的规定，结合我市实际，制定本条例。
+
+[第 1 条 · 条例的立法目的 · 查看 Lean 形式化](伊春市红松保护条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 条例的立法目的。加强红松保护，恢复和培育红松资源，突出“红松故乡”特色。 -/
+inductive Article1Purpose where
+  | strengthenProtection
+  | restoreResources
+  | cultivateResources
+  | highlightHometownIdentity
+  | expandCommercialHarvest
+  deriving DecidableEq
+
+def article1StatesPurpose : Article1Purpose → Bool
+  | .strengthenProtection | .restoreResources | .cultivateResources
+  | .highlightHometownIdentity => true
+  | .expandCommercialHarvest => false
+
+theorem article1_purpose_iff (purpose : Article1Purpose) :
+    article1StatesPurpose purpose = true ↔
+      purpose = .strengthenProtection ∨ purpose = .restoreResources ∨
+      purpose = .cultivateResources ∨ purpose = .highlightHometownIdentity := by
+  cases purpose <;> decide
+
+example : article1StatesPurpose .highlightHometownIdentity = true := by decide
+example : article1StatesPurpose .expandCommercialHarvest = false := by decide
+```
+
+</details>
+
 > 第二条　本市行政区域内（不含城镇规划区）的红松保护活动，适用本条例。
 
 [第 2 条 · 红松保护活动的地域适用范围 · 查看 Lean 形式化](伊春市红松保护条例.lean#L11)
@@ -431,6 +465,40 @@ theorem article4OtherAuthorityNeedsAssignedDuty (relatedUnit : Bool) :
 
 example : article4Responsible false true true = true := by decide
 example : article4Responsible false true false = false := by decide
+```
+
+</details>
+
+> 第九条　停止天然红松商业性采伐。
+
+[第 9 条 · 红松的采伐活动 · 查看 Lean 形式化](伊春市红松保护条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 红松的采伐活动。停止天然红松商业性采伐。 -/
+inductive Article9Origin where
+  | natural
+  | planted
+  deriving DecidableEq
+
+inductive Article9Character where
+  | commercial
+  | noncommercial
+  deriving DecidableEq
+
+def article9RequiresStop (origin : Article9Origin) (character : Article9Character) : Bool :=
+  decide (origin = .natural ∧ character = .commercial)
+
+theorem article9_stop_iff (origin : Article9Origin) (character : Article9Character) :
+    article9RequiresStop origin character = true ↔
+      origin = .natural ∧ character = .commercial := by
+  simp [article9RequiresStop]
+
+example : article9RequiresStop .natural .commercial = true := by decide
+example : article9RequiresStop .planted .commercial = false := by decide
+example : article9RequiresStop .natural .noncommercial = false := by decide
 ```
 
 </details>
@@ -497,5 +565,5 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 | [伊春市城市绿化条例](原文/伊春市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a143b23c3d6b85) | 42 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 直接负责事项](条文补录801.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 6 条 · 组织开展活动](条文补录1701.lean#L12) · [第 7 条 · 层级履行核对](条文补录4701.lean#L13) · [第 8 条 · 并列两项任务](条文补录1101.lean#L13) · [第 9 条 · 并列义务](条文补录401.lean#L106) · [第 10 条 · 条件义务](条文补录401.lean#L119) · [第 11 条 · 义务](行为规范001.lean#L58) · [第 12 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 13 条 · 并列行为核对](条文补录2301.lean#L40) · [第 14 条 · 并列行为核对](条文补录2301.lean#L54) · [第 15 条 · 依法履行事项核对](条文补录5501.lean#L12) · [16](伊春市城市绿化条例.lean#L11) · [第 17 条 · 明确事项核对](条文补录3001.lean#L25) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 19 条 · 明列事项的承办核对](条文补录10601.lean#L29) · [第 20 条 · 义务](行为规范001.lean#L62) · [第 21 条 · 禁止](行为规范001.lean#L66) · [第 22 条 · 数量上限](条文补录101.lean#L89) · [第 23 条 · 并列行为核对](条文补录2301.lean#L68) · [第 24 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 25 条 · 分句条件义务](条文补录601.lean#L92) · [第 26 条 · 条件义务](条文补录401.lean#L132) · [第 27 条 · 日数余量](条文补录001.lean#L93) · [第 28 条 · 义务](行为规范001.lean#L70) · [第 29 条 · 义务](行为规范001.lean#L74) · [第 30 条 · 禁止行为](条文补录001.lean#L106) · [第 31 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 33 条 · 倍数罚款](条文补录101.lean#L102) · [第 34 条 · 限期指令核对](条文补录2601.lean#L12) · [第 35 条 · 限期指令核对](条文补录2601.lean#L26) · [36](伊春市城市绿化条例.lean#L39) · [第 37 条 · 罚款上限](条文补录101.lean#L116) · [第 38 条 · 责令事项及前提核对](条文补录13701.lean#L11) · [第 39 条 · 罚款区间](数值规则.lean#L39) · [第 40 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 41 条 · 另有规定转致核对](条文补录3301.lean#L26) · [第 42 条 · 施行日](条文补录14201.lean#L42) |
 | [伊春市废弃食用菌包污染环境防治条例](原文/伊春市废弃食用菌包污染环境防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a143b397756b97) | 22 | [1](伊春市废弃食用菌包污染环境防治条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 并列原则核对](条文补录1401.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 6 条 · 职责分工事项](条文补录801.lean#L56) · [第 7 条 · 加强工作力度核对](条文补录2801.lean#L65) · [8](伊春市废弃食用菌包污染环境防治条例.lean#L32) · [第 9 条 · 及时办理](条文补录1201.lean#L52) · [10](伊春市废弃食用菌包污染环境防治条例.lean#L60) · [第 11 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 12 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 13 条 · 鼓励职责核对](条文补录2801.lean#L78) · [第 14 条 · 及时办理](条文补录1201.lean#L65) · [第 15 条 · 规定要求核对](条文补录1401.lean#L39) · [第 16 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 17 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L11) · [第 18 条 · 如实提供](条文补录1201.lean#L78) · [第 19 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [20](伊春市废弃食用菌包污染环境防治条例.lean#L84) · [第 21 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 22 条 · 施行日](条文补录14401.lean#L14) |
 | [伊春市文明行为促进条例](原文/伊春市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7fb7017be310af763a6f) | 33 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L91) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 6 条 · 办理程度核对](条文补录2501.lean#L52) · [第 7 条 · 义务](行为规范001.lean#L81) · [第 8 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L85) · [第 10 条 · 义务](行为规范001.lean#L89) · [第 11 条 · 义务](行为规范001.lean#L93) · [第 12 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 13 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 14 条 · 政策表述与事项](条文补录14801.lean#L13) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 16 条 · 并列两项任务](条文补录1101.lean#L26) · [第 17 条 · 并列公开核对](条文补录2301.lean#L82) · [第 18 条 · 条件许可行为](条文补录901.lean#L38) · [第 19 条 · 义务](行为规范001.lean#L97) · [第 20 条 · 并列四项任务](条文补录1101.lean#L39) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 22 条 · 行动与明示依据核对](条文补录2501.lean#L65) · [第 23 条 · 鼓励事项](条文补录1501.lean#L12) · [第 24 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 25 条 · 并列两项任务](条文补录1101.lean#L52) · [第 26 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 27 条 · 并列行动分别核对](条文补录6001.lean#L10) · [第 28 条 · 主体权利行使](条文补录901.lean#L51) · [第 29 条 · 条件权利行使](条文补录901.lean#L64) · [30](伊春市文明行为促进条例.lean#L11) · [第 31 条 · 条件许可行为](条文补录901.lean#L77) · [第 32 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 33 条 · 施行日](条文补录001.lean#L126) |
-| [伊春市红松保护条例](原文/伊春市红松保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70184ac98399741f3) | 19 | [2](伊春市红松保护条例.lean#L11) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [4](伊春市红松保护条例.lean#L26) · [第 5 条 · 特定人义务与承担记录](条文补录21401.lean#L9) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 7 条 · 加强工作](条文补录1701.lean#L25) · [第 8 条 · 鼓励事项](条文补录1501.lean#L26) · [第 10 条 · 义务](行为规范001.lean#L104) · [第 11 条 · 义务](行为规范001.lean#L108) · [第 12 条 · 加强工作](条文补录1701.lean#L38) · [第 13 条 · 分句条件义务](条文补录601.lean#L105) · [第 14 条 · 义务](行为规范001.lean#L112) · [第 15 条 · 周期办理](条文补录1201.lean#L91) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 17 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 18 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 19 条 · 施行日](条文补录001.lean#L139) |
+| [伊春市红松保护条例](原文/伊春市红松保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f70184ac98399741f3) | 19 | [1](伊春市红松保护条例.lean#L52) · [2](伊春市红松保护条例.lean#L11) · [第 3 条 · 单字义务词与主语或事项与履行记录](条文补录18301.lean#L12) · [4](伊春市红松保护条例.lean#L26) · [第 5 条 · 特定人义务与承担记录](条文补录21401.lean#L9) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 7 条 · 加强工作](条文补录1701.lean#L25) · [第 8 条 · 鼓励事项](条文补录1501.lean#L26) · [9](伊春市红松保护条例.lean#L79) · [第 10 条 · 义务](行为规范001.lean#L104) · [第 11 条 · 义务](行为规范001.lean#L108) · [第 12 条 · 加强工作](条文补录1701.lean#L38) · [第 13 条 · 分句条件义务](条文补录601.lean#L105) · [第 14 条 · 义务](行为规范001.lean#L112) · [第 15 条 · 周期办理](条文补录1201.lean#L91) · [第 16 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 17 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 18 条 · 履职行为处分核对](条文补录3401.lean#L40) · [第 19 条 · 施行日](条文补录001.lean#L139) |
 | [伊春市餐厨废弃物管理条例](原文/伊春市餐厨废弃物管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a01e5cd9c054cf) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [3](伊春市餐厨废弃物管理条例.lean#L11) · [第 4 条 · 并列四项任务](条文补录1101.lean#L65) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 7 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 8 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 9 条 · 义务与禁止](条文补录601.lean#L118) · [第 10 条 · 分项义务](条文补录301.lean#L108) · [第 11 条 · 数量上限](条文补录101.lean#L127) · [第 12 条 · 分项义务](条文补录301.lean#L128) · [第 13 条 · 数量下限](条文补录101.lean#L145) · [第 14 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 16 条 · 义务](行为规范001.lean#L119) · [第 17 条 · 义务](行为规范001.lean#L123) · [第 18 条 · 罚款区间](条文补录001.lean#L152) · [第 19 条 · 任一情形](条文补录001.lean#L165) · [第 20 条 · 罚款上限](条文补录101.lean#L157) · [第 21 条 · 履职行为处分核对](条文补录3401.lean#L54) · [22](施行日期.lean#L1) |

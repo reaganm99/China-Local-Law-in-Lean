@@ -40,3 +40,50 @@ example : deemedVoteForMajority true true true false = true := by decide
 example : deemedVoteForMajority true true true true = false := by decide
 
 end LocalLaw.«江西省».«抚州市».«抚州市住宅区物业管理条例»
+
+
+/- 《抚州市住宅区物业管理条例》
+抚州市人民代表大会常务委员会 · 索引公布日 2024-06-14，施行日 2024-06-14
+https://flk.npc.gov.cn/detail?id=ff80818190735063019101b141f95746
+-/
+
+namespace LocalLaw.«江西省».«抚州市».«抚州市住宅区物业管理条例».Extra25
+
+/- 原文
+第二十五条　物业服务企业应当提供下列基本服务项目：
+（一）电梯、消防设施、人防工程、防雷装置、视频监控图像信息系统等特殊设施设备的安全运行、校验检修、维护保养，公共照明等其他共用部位和共用设施设备的使用管理、维修养护；
+（二）公共绿地、草木及绿化设施的养护、管理；
+（三）环境卫生清扫保洁；
+（四）疏散通道和消防车通道管理、车辆行驶和停放秩序管理；
+（五）住宅区进出人员和车辆管理，保卫值班及定期巡逻，监控视频实时监视并留存图像信息十五日以上；
+（六）对物业装修的管理，对物业使用中违反禁止规定的行为进行告知、劝阻、报告，对物业使用纠纷进行调解；
+（七）物业维修、改造费用的账务管理；
+（八）物业档案和物业服务、财务档案的保管与查询服务；
+（九）治安和消防等安全防范、公共秩序维护等事项的协助管理服务。
+-/
+
+/- 仅第（二）、（三）、（六）至（八）项。物业服务企业提供绿化养护管理、清扫保洁、装修和使用管理、维修改造费用账务管理及档案保管查询。 -/
+structure BasicServices where
+  greeneryCareAndManagement : Bool
+  sanitationCleaning : Bool
+  renovationManagement : Bool
+  notifyDiscourageAndReportProhibitedUse : Bool
+  mediateUseDisputes : Bool
+  repairAndAlterationAccounting : Bool
+  keepPropertyServiceAndFinancialArchives : Bool
+  offerArchiveAccess : Bool
+
+def requirementsMet (s : BasicServices) : Bool :=
+  s.greeneryCareAndManagement && s.sanitationCleaning && s.renovationManagement &&
+  s.notifyDiscourageAndReportProhibitedUse && s.mediateUseDisputes &&
+  s.repairAndAlterationAccounting && s.keepPropertyServiceAndFinancialArchives &&
+  s.offerArchiveAccess
+
+theorem archive_access_required (s : BasicServices) (h : s.offerArchiveAccess = false) :
+    requirementsMet s = false := by
+  simp [requirementsMet, h]
+
+example : requirementsMet ⟨true, true, true, true, true, true, true, true⟩ = true := rfl
+example : requirementsMet ⟨true, true, true, true, true, true, true, false⟩ = false := rfl
+
+end LocalLaw.«江西省».«抚州市».«抚州市住宅区物业管理条例».Extra25

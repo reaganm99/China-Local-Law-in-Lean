@@ -36,3 +36,38 @@ example : Art14Manager false = .designatedUnit := by decide
 example : Art14Manager true = .propertyServiceEnterprise := by decide
 
 end LocalLaw.«吉林省».«白山市».«白山市城市绿化管理条例»
+
+
+/- 《白山市城市绿化管理条例》
+白山市人民代表大会常务委员会 · 索引公布日 2025-08-01，施行日 2025-09-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f067e32c5f2b
+-/
+
+namespace LocalLaw.«吉林省».«白山市».«白山市城市绿化管理条例».Extra22
+
+/- 原文
+第二十二条　禁止使用未经检疫或者检疫不合格的植物进行城市绿化。
+城市绿化主管部门和植物检疫机构应当依法做好绿化植物的检疫和有害生物防治工作，建立有害生物疫情监测预报网络，制定有害生物灾害事件应急预案，健全有害生物预警预防控制体系。
+-/
+
+/- 第二十二条首句。城市绿化禁止使用未经检疫或检疫不合格的植物 -/
+inductive QuarantineStatus where
+  | uninspected
+  | failed
+  | passed
+
+def plantUseBarred (forUrbanGreening : Bool) (status : QuarantineStatus) : Bool :=
+  forUrbanGreening &&
+    match status with
+    | .uninspected | .failed => true
+    | .passed => false
+
+theorem urbanGreeningRequiresPassedQuarantine (status : QuarantineStatus) :
+    plantUseBarred true status = false ↔ status = .passed := by
+  cases status <;> simp [plantUseBarred]
+
+example : plantUseBarred true .uninspected = true := by decide
+example : plantUseBarred true .failed = true := by decide
+example : plantUseBarred true .passed = false := by decide
+
+end LocalLaw.«吉林省».«白山市».«白山市城市绿化管理条例».Extra22

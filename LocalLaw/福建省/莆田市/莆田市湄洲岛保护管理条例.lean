@@ -45,3 +45,32 @@ example : satisfiesWasteVehicleRequirement true true = true := by decide
 example : satisfiesWasteVehicleRequirement true false = false := by decide
 
 end LocalLaw.«福建省».«莆田市».«莆田市湄洲岛保护管理条例»
+
+
+/- 《莆田市湄洲岛保护管理条例》
+莆田市人民代表大会常务委员会 · 索引公布日 2019-08-01，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c73d9948907e4
+-/
+
+namespace LocalLaw.«福建省».«莆田市».«莆田市湄洲岛保护管理条例».Extra15
+
+/- 原文
+第十五条　推进"智慧湄洲岛"建设，完善信息基础建设和信息数据资源，建立应用平台，推广人工智能新技术、新产品。
+-/
+
+/- 智慧湄洲岛建设。将完善信息基础建设和信息数据资源、建立应用平台及推广人工智能新技术和新产品分别纳入建设任务。 -/
+def smartMeizhouTasks
+    (informationInfrastructure dataResources applicationPlatform
+      aiNewTechnology aiNewProducts : Bool) : Bool :=
+  informationInfrastructure && dataResources && applicationPlatform &&
+    aiNewTechnology && aiNewProducts
+
+theorem smartMeizhouTasks_requireNewProductPromotion
+    (infrastructure data platform technology : Bool) :
+    smartMeizhouTasks infrastructure data platform technology false = false := by
+  simp [smartMeizhouTasks]
+
+example : smartMeizhouTasks true true true true true = true := by decide
+example : smartMeizhouTasks true true false true true = false := by decide
+
+end LocalLaw.«福建省».«莆田市».«莆田市湄洲岛保护管理条例».Extra15

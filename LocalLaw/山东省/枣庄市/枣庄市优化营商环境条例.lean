@@ -54,3 +54,41 @@ example : serviceEvaluationMechanism true true true true = true := by decide
 example : serviceEvaluationMechanism true false true true = false := by decide
 
 end LocalLaw.«山东省».«枣庄市».«枣庄市优化营商环境条例»
+
+
+/- 《枣庄市优化营商环境条例》
+枣庄市人民代表大会常务委员会 · 索引公布日 2025-03-25，施行日 2025-03-25
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196482258451906
+-/
+
+namespace LocalLaw.«山东省».«枣庄市».«枣庄市优化营商环境条例».Extra21
+
+/- 原文
+第二十一条　在开发区、工业园区等重点区域，合理设置教育、医疗、养老、托幼、人才公寓、职工公寓、公共交通、停车场等设施，提高公共服务水平。
+-/
+
+/- 重点区域内公共服务设施的合理设置。开发区、工业园区等重点区域应合理设置条文列举的各类设施及其他适用设施，以提高公共服务水平。 -/
+inductive Area where
+  | developmentZone | industrialPark | otherPriorityArea | outsidePriorityArea
+
+inductive Facility where
+  | education | medicalCare | elderCare | childcare | talentApartments
+  | employeeApartments | transit | parking | other (covered : Bool)
+
+def coveredFacility : Facility → Bool
+  | .other covered => covered
+  | _ => true
+
+def reasonablePlacementRequirement (area : Area) (facility : Facility) : Bool :=
+  match area with
+  | .outsidePriorityArea => false
+  | _ => coveredFacility facility
+
+theorem industrialParkTransitIsCovered :
+    reasonablePlacementRequirement .industrialPark .transit = true := by decide
+
+example : reasonablePlacementRequirement .developmentZone .parking = true := by decide
+example : reasonablePlacementRequirement .otherPriorityArea .elderCare = true := by decide
+example : reasonablePlacementRequirement .outsidePriorityArea .parking = false := by decide
+
+end LocalLaw.«山东省».«枣庄市».«枣庄市优化营商环境条例».Extra21

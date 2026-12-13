@@ -44,3 +44,34 @@ example : creditReportRequired true true true true = true := by decide
 example : creditReportRequired true true true false = false := by decide
 
 end LocalLaw.«河南省».«信阳市».«信阳市文明行为促进条例»
+
+
+/- 《信阳市文明行为促进条例》
+信阳市人民代表大会常务委员会 · 索引公布日 2026-08-14，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08e77a80a6d66
+-/
+
+namespace LocalLaw.«河南省».«信阳市».«信阳市文明行为促进条例».Extra19
+
+/- 原文
+第十九条　鼓励公民在清明节、国家公祭日等时段，祭奠英烈，传承红色基因，弘扬大别山精神。
+-/
+
+/- 第十九条，清明节和国家公祭日两个明示时段。公民在这两个明示时段祭奠英烈、传承红色基因、弘扬大别山精神受到鼓励；其他时段是否属于等时段留待判断 -/
+inductive MemorialPeriod where
+  | qingming | nationalMemorialDay | other
+
+def statesEncouragementForCitizenCommemoration : MemorialPeriod → Option Bool
+  | .qingming | .nationalMemorialDay => some true
+  | .other => none
+
+theorem namedMemorialPeriods :
+    statesEncouragementForCitizenCommemoration .qingming = some true ∧
+      statesEncouragementForCitizenCommemoration .nationalMemorialDay = some true :=
+  ⟨rfl, rfl⟩
+
+example : statesEncouragementForCitizenCommemoration .nationalMemorialDay = some true :=
+  rfl
+example : statesEncouragementForCitizenCommemoration .other = none := rfl
+
+end LocalLaw.«河南省».«信阳市».«信阳市文明行为促进条例».Extra19

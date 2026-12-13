@@ -43,3 +43,36 @@ example : ¬ meetsSyncRule true ⟨true, true, true, false⟩ := by
     simp [aligned]
 
 end LocalLaw.«河南省».«开封市».«开封市中小学校幼儿园规划建设条例»
+
+
+/- 《开封市中小学校幼儿园规划建设条例》
+开封市人民代表大会常务委员会 · 索引公布日 2019-10-28，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=ff8080816f65c379016f8967c6813456
+-/
+
+namespace LocalLaw.«河南省».«开封市».«开封市中小学校幼儿园规划建设条例».Extra39
+
+/- 原文
+第三十九条　祥符区在全面履行区政府职能前按原职能执行本条例。
+-/
+
+/- 祥符区全面履行区政府职能前的过渡规则。祥符区在全面履行区政府职能之前，按原职能执行条例。 -/
+def originalFunctionsRuleApplies (isXiangfu : Bool) (date fullPerformanceStart : Nat) : Prop :=
+  isXiangfu = true ∧ date < fullPerformanceStart
+
+theorem xiangfuUsesOriginalFunctionsBeforeFullPerformance (date fullPerformanceStart : Nat) :
+    originalFunctionsRuleApplies true date fullPerformanceStart ↔
+      date < fullPerformanceStart := by
+  simp [originalFunctionsRuleApplies]
+
+example : originalFunctionsRuleApplies true 9 10 := by
+  unfold originalFunctionsRuleApplies
+  decide
+example : ¬ originalFunctionsRuleApplies true 10 10 := by
+  unfold originalFunctionsRuleApplies
+  decide
+example : ¬ originalFunctionsRuleApplies false 9 10 := by
+  unfold originalFunctionsRuleApplies
+  decide
+
+end LocalLaw.«河南省».«开封市».«开封市中小学校幼儿园规划建设条例».Extra39

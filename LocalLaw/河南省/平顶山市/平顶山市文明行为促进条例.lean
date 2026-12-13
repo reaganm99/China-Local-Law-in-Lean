@@ -48,3 +48,44 @@ example : violatesOnlineContentRule false false true true = true := rfl
 example : violatesOnlineContentRule true true true false = false := rfl
 
 end LocalLaw.«河南省».«平顶山市».«平顶山市文明行为促进条例»
+
+
+/- 《平顶山市文明行为促进条例》
+平顶山市人民代表大会常务委员会 · 索引公布日 2026-08-13，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bf46a8a4a1c
+-/
+
+namespace LocalLaw.«河南省».«平顶山市».«平顶山市文明行为促进条例».Extra24
+
+/- 原文
+第二十四条　鼓励和支持无偿献血，捐献造血干细胞、人体组织及器官等行为，尊重和保护捐献人的捐献意愿、捐献行为和人格尊严，依法保障捐献者的合法权益。
+-/
+
+/- 捐献行为的倡导及捐献者保护。鼓励和支持条文涵盖的捐献行为，尊重和保护捐献人的意愿、行为和人格尊严，依法保障捐献者的合法权益。以是否属于本条涵盖的捐献事项为前提。 -/
+inductive DonationMeasure where
+  | encourage
+  | support
+  | respectAndProtectWishes
+  | respectAndProtectConduct
+  | respectAndProtectDignity
+  | safeguardRightsAccordingToLaw
+
+def donationMeasureApplies (coveredByArticle : Bool)
+    (measure : DonationMeasure) (rightIsLawful : Bool) : Bool :=
+  match measure with
+  | .safeguardRightsAccordingToLaw => coveredByArticle && rightIsLawful
+  | _ => coveredByArticle
+
+theorem coveredDonationReceivesStatutoryProtections (measure : DonationMeasure) :
+    donationMeasureApplies true measure true = true := by
+  cases measure <;> decide
+
+example : donationMeasureApplies true .respectAndProtectWishes false = true := by decide
+
+example : donationMeasureApplies true .safeguardRightsAccordingToLaw true = true := by decide
+
+example : donationMeasureApplies true .safeguardRightsAccordingToLaw false = false := by decide
+
+example : donationMeasureApplies false .support true = false := by decide
+
+end LocalLaw.«河南省».«平顶山市».«平顶山市文明行为促进条例».Extra24

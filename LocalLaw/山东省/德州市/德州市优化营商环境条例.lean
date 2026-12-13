@@ -45,3 +45,45 @@ example : combinedInspectionRequired true true true 2 = false := by decide
 example : combinedInspectionRequired true true false 1 = false := by decide
 
 end LocalLaw.«山东省».«德州市».«德州市优化营商环境条例»
+
+
+/- 《德州市优化营商环境条例》
+德州市人民代表大会常务委员会 · 索引公布日 2021-10-08，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817d2837d2017d3670e4f64044
+-/
+
+namespace LocalLaw.«山东省».«德州市».«德州市优化营商环境条例».Extra30
+
+/- 原文
+第三十条　市人民政府依托12345政务服务便民热线，归并优化全市各类政务服务热线，对市场主体有关营商环境的咨询和投诉举报实现"一号响应"、"一线连通"。
+-/
+
+/- 市人民政府归并优化全市政务服务热线及市场主体营商环境来电的响应。市政府应依托12345归并优化全市各类政务服务热线；市场主体有关营商环境的咨询、投诉、举报应实现一号响应、一线连通。 -/
+inductive HotlineRequest where
+  | inquiry | complaint | report | other
+
+def cityHotlineDutySatisfied (reliesOn12345 consolidatedAndImproved : Bool) : Bool :=
+  reliesOn12345 && consolidatedAndImproved
+
+def hotlineRequestInScope (marketEntity businessEnvironment : Bool)
+    (kind : HotlineRequest) : Bool :=
+  marketEntity && businessEnvironment &&
+    match kind with
+    | .inquiry | .complaint | .report => true
+    | .other => false
+
+def hotlineResponseSatisfied (marketEntity businessEnvironment : Bool)
+    (kind : HotlineRequest) (singleNumber connectedLine : Bool) : Bool :=
+  !hotlineRequestInScope marketEntity businessEnvironment kind ||
+    (singleNumber && connectedLine)
+
+theorem businessReportNeedsConnectedLine :
+    hotlineResponseSatisfied true true .report true false = false := rfl
+
+example : hotlineResponseSatisfied true true .complaint true true = true := rfl
+example : hotlineResponseSatisfied true true .inquiry false true = false := rfl
+example : hotlineRequestInScope false true .report = false := rfl
+example : cityHotlineDutySatisfied true true = true := rfl
+example : cityHotlineDutySatisfied false true = false := rfl
+
+end LocalLaw.«山东省».«德州市».«德州市优化营商环境条例».Extra30

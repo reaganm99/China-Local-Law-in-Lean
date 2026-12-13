@@ -2,7 +2,7 @@
 
 [返回黑龙江省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **10 件**。其中 10 件合计 **407 条**，0 件条数待核。已开始 10 件，含 392 条规则和 10 条施行日。
+候选 **10 件**。其中 10 件合计 **407 条**，0 件条数待核。已开始 10 件，含 397 条规则和 10 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -344,6 +344,69 @@ example : jointHandlingRequired true true false false = false := rfl
 
 索引公布日 2021-08-23，施行日 2021-10-01。
 
+> 第八条　公民应当弘扬拥军优属的优良传统：
+> （一）关爱烈士遗属、因公牺牲军人遗属和残疾军人；
+> （二）尊重、宣扬军人功臣模范；
+> （三）尊重、关爱军人及其家属；
+> （四）积极为军人依法优先提供支持。
+
+[第 8 条 · 第八条四项公民行为规范 · 查看 Lean 形式化](佳木斯市文明行为促进条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第八条四项公民行为规范。分别核验对规定遗属和残疾军人的关爱、对军人功臣模范的尊重与宣扬、对军人及其家属的尊重与关爱，以及积极提供依法优先的支持。 -/
+def upholdsServiceMemberTradition
+    (caresForListedSurvivorsAndDisabledMembers respectsAndPromotesRoleModels
+      respectsAndCaresForMembersAndFamilies legalPriorityApplies
+      activelyProvidesPrioritySupport : Bool) : Bool :=
+  caresForListedSurvivorsAndDisabledMembers && respectsAndPromotesRoleModels &&
+    respectsAndCaresForMembersAndFamilies &&
+    (!legalPriorityApplies || activelyProvidesPrioritySupport)
+
+theorem prioritySupportRequiredWhenApplicable (support : Bool) :
+    upholdsServiceMemberTradition true true true true support = support := by
+  cases support <;> rfl
+
+example : upholdsServiceMemberTradition true true true false false = true := by decide
+example : upholdsServiceMemberTradition true true true true false = false := by decide
+```
+
+</details>
+
+> 第十条　在健康文明行为方面，遵守下列行为规范：
+> （一）使用公筷公勺，定期消毒餐具；
+> （二）咳嗽、打喷嚏时遮掩口鼻，患有流行性感冒等传染性呼吸道疾病时科学佩戴口罩；
+> （三）履行传染病防治相关义务，主动配合执行预防、控制以及应急措施，如实提供有关情况；
+> （四）文明就医，遵守各项诊疗服务制度，尊重和配合医护人员工作，通过合法途径解决医疗纠纷；
+> （五）不强迫性劝酒、不拼酒、不酗酒；
+> （六）不非法食用、买卖野生动物及其制品;
+> （七）其他健康文明行为规范。
+
+[第 10 条 · 第十条第五至七项节选 · 查看 Lean 形式化](佳木斯市文明行为促进条例.lean#L92)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第十条第五至七项节选。禁止强迫性劝酒、拼酒、酗酒，以及非法食用或买卖野生动物及其制品，并须遵守其他健康文明行为规范。 -/
+def observesSelectedHealthCivilityNorms
+    (pressuresOthersToDrink competitiveDrinking excessiveDrinking
+      illegalWildlifeConsumption illegalWildlifeTrade observesOtherNorms : Bool) : Bool :=
+  !pressuresOthersToDrink && !competitiveDrinking && !excessiveDrinking &&
+    !illegalWildlifeConsumption && !illegalWildlifeTrade && observesOtherNorms
+
+theorem illegalTradeViolatesSelectedNorms (other : Bool) :
+    observesSelectedHealthCivilityNorms false false false false true other = false := rfl
+
+example : observesSelectedHealthCivilityNorms false false false false false true = true := by decide
+example : observesSelectedHealthCivilityNorms true false false false false true = false := by decide
+example : observesSelectedHealthCivilityNorms false false false false false false = false := by decide
+```
+
+</details>
+
 > 第十二条　在生活文明行为方面，遵守下列行为规范：
 > （一）装修装饰作业，使用电器、乐器或者进行其他娱乐、体育锻炼等活动，应当遵守有关规定，避免干扰周边居民正常生活；
 > （二）不违反规定燃放烟花爆竹；
@@ -409,6 +472,40 @@ example : parkingFine true true false = none := by decide
 
 索引公布日 2024-07-01，施行日 2024-07-01。
 
+> 第三十五条　物业服务企业在物业管理活动中服务行为不规范，违反有关法律、法规规定或者强制性标准，被行政机关作出行政处罚或者其他行政处理决定，或者经司法机关认定违法的行为，应当认定为失信行为，由市物业管理行政主管部门记入企业信用档案。
+
+[第 35 条 · 第三十五条物业服务企业信用档案 · 查看 Lean 形式化](佳木斯市物业管理条例.lean#L66)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三十五条物业服务企业信用档案。物业服务企业在物业管理活动中的服务行为不规范且违反法律、法规规定或者强制性标准，并受到行政处罚或其他行政处理，或者经司法机关认定违法时，认定为失信并由市物业管理行政主管部门记入企业信用档案。 -/
+def propertyServiceDishonesty
+    (isPropertyServiceEnterprise duringPropertyManagement irregularService
+      violatesLawOrRegulation violatesMandatoryStandard administrativePenalty
+      otherAdministrativeDisposition judicialFindingOfIllegality : Bool) : Bool :=
+  isPropertyServiceEnterprise && duringPropertyManagement && irregularService &&
+    (violatesLawOrRegulation || violatesMandatoryStandard) &&
+    (administrativePenalty || otherAdministrativeDisposition || judicialFindingOfIllegality)
+
+def requiresMunicipalCreditEntry
+    (isPropertyServiceEnterprise duringPropertyManagement irregularService
+      violatesLawOrRegulation violatesMandatoryStandard administrativePenalty
+      otherAdministrativeDisposition judicialFindingOfIllegality : Bool) : Bool :=
+  propertyServiceDishonesty isPropertyServiceEnterprise duringPropertyManagement
+    irregularService violatesLawOrRegulation violatesMandatoryStandard administrativePenalty
+    otherAdministrativeDisposition judicialFindingOfIllegality
+
+theorem judicialFindingTriggersCreditEntry :
+    requiresMunicipalCreditEntry true true true true false false false true = true := rfl
+
+example : requiresMunicipalCreditEntry true true true false true false true false = true := by decide
+example : requiresMunicipalCreditEntry true true true true true false false false = false := by decide
+```
+
+</details>
+
 > 第四十六条　物业管理区域内不得有下列车辆停放行为：
 > （一）占用公共绿地、公共健身娱乐场地；
 > （二）堵塞安全出口、疏散通道、消防车通道和其他机动车通道；
@@ -434,6 +531,31 @@ theorem temporaryOfficialParkingExempt (constructionOrRepair : Bool) :
 
 example : largeVehicleParkingProhibited true true false true false = true := by decide
 example : largeVehicleParkingProhibited true true true false true = false := by decide
+```
+
+</details>
+
+> 第四十九条　物业管理区域内规划用于停放机动车辆的车库、车位所有权和使用权归属，由建设单位与物业买受人通过出售、附赠或者出租等方式约定，并优先满足业主的停车需求。
+
+[第 49 条 · 第四十九条物业管理区域内规划机动车库、车位 · 查看 Lean 形式化](佳木斯市物业管理条例.lean#L93)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第四十九条物业管理区域内规划机动车库、车位。由建设单位与物业买受人通过出售、附赠、出租等方式约定车库、车位的所有权和使用权归属，并优先满足业主停车需求。 -/
+def plannedParkingAllocationComplies
+    (inManagedArea plannedForMotorVehicles rightsAgreedByDeveloperAndBuyer
+      ownersParkingNeedsPrioritized : Bool) : Bool :=
+  !(inManagedArea && plannedForMotorVehicles) ||
+    (rightsAgreedByDeveloperAndBuyer && ownersParkingNeedsPrioritized)
+
+theorem agreementDoesNotRemoveOwnerPriority (ownerPriority : Bool) :
+    plannedParkingAllocationComplies true true true ownerPriority = ownerPriority := rfl
+
+example : plannedParkingAllocationComplies true true true true = true := by decide
+example : plannedParkingAllocationComplies true true true false = false := by decide
+example : plannedParkingAllocationComplies true true false true = false := by decide
 ```
 
 </details>
@@ -554,6 +676,42 @@ example : ¬ immediateInspectionReport True True False True False := by
 
 索引公布日 2023-12-25，施行日 2024-03-01。
 
+> 第三条　本条例所称的红色文化资源，是指新民主主义革命时期以来，中国共产党团结带领各族人民进行重要历史活动所遗留的，具有重要历史价值、文化价值、纪念意义、教育意义的下列物质资源和精神资源：
+> （一）重要机构、会议、事件、战斗的旧址或者遗址；
+> （二）重要人物和具有重要影响的英雄烈士的故居、旧居、活动地、墓地和殉难地；
+> （三）烈士陵园、纪念堂馆、碑、塔、雕塑、公园、广场等纪念设施或者场所；
+> （四）重要档案、文献、手稿、实物、口述历史记录、回忆记录、声像资料等可移动资源；
+> （五）与红色文化相关的具有先进性和代表性的文艺作品、人物事迹、革命精神、光荣传统、东北抗联精神和北大荒精神等红色文化精神资源。
+
+[第 3 条 · 第三条及各项所列类别 · 查看 Lean 形式化](佳木斯市红色文化资源保护利用条例.lean#L59)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第三条及各项所列类别。资源须源自新民主主义革命时期以来党团结带领各族人民开展的重要历史活动，并具原文列明的价值和意义，且属于所列物质或精神资源类别。 -/
+inductive ResourceCategory where
+  | historicSite | personOrMartyrSite | memorial | movableMaterial | redCultureSpirit | outside
+  deriving DecidableEq
+
+def isRedCultureResource
+    (fromRelevantHistoricalActivity hasHistoricalValue hasCulturalValue
+      hasCommemorativeSignificance hasEducationalSignificance : Bool)
+    (category : ResourceCategory) : Bool :=
+  fromRelevantHistoricalActivity && hasHistoricalValue && hasCulturalValue &&
+    hasCommemorativeSignificance && hasEducationalSignificance &&
+    decide (category ≠ .outside)
+
+theorem memorialNeedsHistoricalOrigin (h c m e : Bool) :
+    isRedCultureResource false h c m e .memorial = false := rfl
+
+example : isRedCultureResource true true true true true .movableMaterial = true := by decide
+example : isRedCultureResource true true true true true .outside = false := by decide
+example : isRedCultureResource true true false true true .memorial = false := by decide
+```
+
+</details>
+
 > 第十六条　不可移动红色文化资源自公布之日起一年内，由所在地县（市、区）人民政府合理划定建设控制地带并向社会公布。
 > 建设控制地带内禁止以下行为：
 > （一）建设污染不可移动红色文化资源及其环境的设施；
@@ -618,7 +776,7 @@ example : relocationProcedureMet true true true false true = false := by decide
 | [佳木斯市城市机动车停车条例](原文/佳木斯市城市机动车停车条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193667583f11b73) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L42) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L27) · [第 6 条 · 直接负责事项](条文补录801.lean#L56) · [第 7 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 8 条 · 义务](行为规范001.lean#L81) · [第 9 条 · 义务](行为规范001.lean#L85) · [第 10 条 · 义务](行为规范001.lean#L89) · [第 11 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 12 条 · 条件下的义务与禁止](条文补录601.lean#L40) · [第 13 条 · 限定方式与选择办理](条文补录13801.lean#L28) · [第 14 条 · 鼓励事项](条文补录1501.lean#L12) · [第 15 条 · 周期办理](条文补录1201.lean#L52) · [第 16 条 · 政策表述与资格](条文补录1901.lean#L27) · [第 17 条 · 选项中的两项关联记录](条文补录14802.lean#L12) · [第 18 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L11) · [19](佳木斯市城市机动车停车条例.lean#L12) · [第 20 条 · 阶段义务](条文补录501.lean#L41) · [第 21 条 · 制定文件](条文补录1601.lean#L25) · [第 22 条 · 完整前件与可选分支](条文补录14801.lean#L11) · [第 23 条 · 行动与明示依据核对](条文补录2501.lean#L26) · [第 24 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 25 条 · 加强工作](条文补录1701.lean#L25) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 27 条 · 条件义务](条文补录401.lean#L145) · [第 28 条 · 禁止行为](条文补录001.lean#L40) · [第 29 条 · 分项义务](条文补录301.lean#L37) · [第 30 条 · 数量上限](条文补录101.lean#L54) · [第 31 条 · 条件许可行为](条文补录901.lean#L38) · [第 32 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 33 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 34 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 35 条 · 已有规定转致核对](条文补录3301.lean#L12) · [36](施行日期.lean#L1) |
 | [佳木斯市城市绿化条例](原文/佳木斯市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818180e0a5d00180f4010a032a33) | 39 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 加强工作](条文补录1701.lean#L38) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 义务](行为规范001.lean#L96) · [第 7 条 · 主体许可行为](条文补录901.lean#L51) · [第 8 条 · 并列两项任务](条文补录1101.lean#L52) · [第 9 条 · 并列义务](条文补录401.lean#L158) · [第 10 条 · 条件义务](条文补录401.lean#L171) · [第 11 条 · 明示办理依据和办理记录](条文补录10901.lean#L46) · [第 12 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 13 条 · 并列行为核对](条文补录2301.lean#L40) · [第 14 条 · 义务](行为规范001.lean#L100) · [第 15 条 · 按项核对办理规定](条文补录9301.lean#L29) · [第 16 条 · 并列行为核对](条文补录2301.lean#L54) · [第 17 条 · 明示依据与义务适用事项](条文补录25501.lean#L9) · [第 18 条 · 义务](行为规范001.lean#L104) · [第 19 条 · 义务](行为规范001.lean#L108) · [第 20 条 · 阶段义务](条文补录501.lean#L54) · [第 21 条 · 义务](行为规范001.lean#L112) · [第 22 条 · 分项义务](条文补录301.lean#L58) · [第 23 条 · 层级履行核对](条文补录4701.lean#L28) · [24](佳木斯市城市绿化条例.lean#L11) · [第 25 条 · 并列两项任务](条文补录1101.lean#L65) · [第 26 条 · 义务](行为规范001.lean#L116) · [第 27 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 28 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 29 条 · 禁止](行为规范001.lean#L120) · [第 30 条 · 禁止](行为规范001.lean#L124) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 32 条 · 禁止行为](条文补录001.lean#L63) · [第 33 条 · 倍数罚款](条文补录101.lean#L65) · [第 34 条 · 罚款区间](条文补录001.lean#L83) · [第 35 条 · 罚款区间](数值规则.lean#L24) · [第 36 条 · 法律法规转致](条文补录1001.lean#L39) · [第 37 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 38 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 39 条 · 施行日](条文补录14201.lean#L28) |
 | [佳木斯市文明祭祀条例](原文/佳木斯市文明祭祀条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a143985d3512e6) | 19 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L57) · [第 3 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 4 条 · 鼓励事项](条文补录1501.lean#L26) · [第 5 条 · 职责分工事项](条文补录801.lean#L86) · [第 6 条 · 鼓励事项](条文补录1501.lean#L40) · [第 7 条 · 义务](行为规范001.lean#L131) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L39) · [10](佳木斯市文明祭祀条例.lean#L11) · [第 11 条 · 及时办理](条文补录1201.lean#L65) · [12](佳木斯市文明祭祀条例.lean#L36) · [第 13 条 · 罚款区间](数值规则.lean#L37) · [第 14 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L29) · [第 15 条 · 机关承办候选逐项核对](条文补录6601.lean#L10) · [第 16 条 · 机关承办候选逐项核对](条文补录6601.lean#L26) · [第 17 条 · 已有规定转致核对](条文补录3301.lean#L26) · [第 18 条 · 本法规术语与完整定义的双向比对](条文补录14202.lean#L12) · [第 19 条 · 施行日](条文补录14201.lean#L42) |
-| [佳木斯市文明行为促进条例](原文/佳木斯市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7fb7017be30bd3123a01) | 35 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L78) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 村居委员会职责](条文补录701.lean#L40) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 7 条 · 义务](行为规范001.lean#L138) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [第 11 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L12) · [12](佳木斯市文明行为促进条例.lean#L11) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 15 条 · 按项核对政策支持](条文补录9301.lean#L63) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 17 条 · 将字限定与同案行为核对](条文补录8101.lean#L41) · [第 18 条 · 层级履行核对](条文补录4701.lean#L43) · [第 19 条 · 层级履行核对](条文补录4701.lean#L58) · [第 20 条 · 并列四项任务](条文补录1101.lean#L78) · [第 21 条 · 并列三项任务](条文补录1101.lean#L91) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 25 条 · 分句条件义务](条文补录601.lean#L53) · [第 26 条 · 社会公开](条文补录1201.lean#L78) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 28 条 · 罚款区间](数值规则.lean#L51) · [第 29 条 · 罚款区间](条文补录001.lean#L96) · [30](佳木斯市文明行为促进条例.lean#L38) · [第 31 条 · 罚款区间](条文补录001.lean#L109) · [第 32 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 33 条 · 法律法规转致](条文补录1001.lean#L52) · [第 34 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 35 条 · 施行日](条文补录14201.lean#L56) |
-| [佳木斯市物业管理条例](原文/佳木斯市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a50190b93f8dc40c2f) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L72) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 4 条 · 村居委员会职责](条文补录701.lean#L53) · [第 5 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 7 条 · 义务](行为规范001.lean#L145) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 9 条 · 条件禁止](条文补录401.lean#L184) · [第 10 条 · 义务](行为规范001.lean#L149) · [第 11 条 · 义务](行为规范001.lean#L153) · [第 12 条 · 分句条件义务](条文补录601.lean#L66) · [第 13 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 14 条 · 及时办理](条文补录1201.lean#L91) · [第 15 条 · 日数余量](条文补录001.lean#L124) · [第 16 条 · 日数余量](条文补录001.lean#L137) · [第 17 条 · 可选组织及规划](条文补录3101.lean#L68) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 19 条 · 可选手段及所属事项核对](条文补录9001.lean#L11) · [第 20 条 · 组织实施主体](条文补录2201.lean#L64) · [第 21 条 · 日数余量](条文补录001.lean#L151) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 23 条 · 书面方式](条文补录1201.lean#L104) · [第 24 条 · 日数余量](条文补录001.lean#L175) · [第 25 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 26 条 · 分句条件义务](条文补录601.lean#L79) · [第 27 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 28 条 · 并列行为核对](条文补录2301.lean#L68) · [第 29 条 · 期限余量](数值规则.lean#L64) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 31 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 32 条 · 日数余量](条文补录001.lean#L188) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 34 条 · 义务](行为规范001.lean#L157) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 37 条 · 分句条件义务](条文补录601.lean#L105) · [第 38 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 39 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 40 条 · 日数余量](条文补录001.lean#L205) · [第 41 条 · 条件许可行为](条文补录901.lean#L64) · [第 42 条 · 会同办理](条文补录1201.lean#L117) · [第 43 条 · 制定编制主体](条文补录2201.lean#L77) · [第 44 条 · 义务](行为规范001.lean#L161) · [第 45 条 · 分项禁止](条文补录301.lean#L95) · [46](佳木斯市物业管理条例.lean#L11) · [第 47 条 · 阶段义务](条文补录501.lean#L67) · [第 48 条 · 阶段义务](条文补录501.lean#L80) · [第 50 条 · 并列行为核对](条文补录2301.lean#L82) · [第 51 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 52 条 · 并列原则核对](条文补录1401.lean#L52) · [第 53 条 · 分项义务](条文补录301.lean#L120) · [第 54 条 · 分项义务](条文补录301.lean#L142) · [第 55 条 · 分项义务](条文补录301.lean#L164) · [第 56 条 · 分项义务](条文补录301.lean#L187) · [第 57 条 · 义务](行为规范001.lean#L165) · [第 58 条 · 决定审批主体](条文补录2201.lean#L90) · [第 59 条 · 制定文件](条文补录1601.lean#L64) · [第 60 条 · 可选组织及规划](条文补录3101.lean#L82) · [第 61 条 · 在字限定与同案行为核对](条文补录8101.lean#L56) · [第 62 条 · 及时办理](条文补录1201.lean#L130) · [第 63 条 · 层级职责核对](条文补录4701.lean#L73) · [第 64 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 65 条 · 任一情形](条文补录001.lean#L225) · [66](佳木斯市物业管理条例.lean#L33) · [第 67 条 · 罚款区间](条文补录001.lean#L241) · [第 68 条 · 罚款区间](条文补录001.lean#L256) · [第 69 条 · 罚款区间](条文补录001.lean#L273) · [第 70 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 71 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 72 条 · 施行日](条文补录14201.lean#L70) |
+| [佳木斯市文明行为促进条例](原文/佳木斯市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bdd7fb7017be30bd3123a01) | 35 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L30) · [第 2 条 · 地域和事项](条文补录301.lean#L78) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L26) · [第 4 条 · 属地管辖及办理职责核对](条文补录8401.lean#L11) · [第 5 条 · 村居委员会职责](条文补录701.lean#L40) · [第 6 条 · 义务履行逐份记录核对](条文补录9101.lean#L66) · [第 7 条 · 义务](行为规范001.lean#L138) · [8](佳木斯市文明行为促进条例.lean#L68) · [第 9 条 · 按引导语核对前两项的归属](条文补录16301.lean#L28) · [10](佳木斯市文明行为促进条例.lean#L92) · [第 11 条 · 明确要求的办理场合与履行记录](条文补录17201.lean#L12) · [12](佳木斯市文明行为促进条例.lean#L11) · [第 13 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 14 条 · 按项核对办理规定](条文补录9301.lean#L46) · [第 15 条 · 按项核对政策支持](条文补录9301.lean#L63) · [第 16 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 17 条 · 将字限定与同案行为核对](条文补录8101.lean#L41) · [第 18 条 · 层级履行核对](条文补录4701.lean#L43) · [第 19 条 · 层级履行核对](条文补录4701.lean#L58) · [第 20 条 · 并列四项任务](条文补录1101.lean#L78) · [第 21 条 · 并列三项任务](条文补录1101.lean#L91) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 23 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 24 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 25 条 · 分句条件义务](条文补录601.lean#L53) · [第 26 条 · 社会公开](条文补录1201.lean#L78) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 28 条 · 罚款区间](数值规则.lean#L51) · [第 29 条 · 罚款区间](条文补录001.lean#L96) · [30](佳木斯市文明行为促进条例.lean#L38) · [第 31 条 · 罚款区间](条文补录001.lean#L109) · [第 32 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L47) · [第 33 条 · 法律法规转致](条文补录1001.lean#L52) · [第 34 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 35 条 · 施行日](条文补录14201.lean#L56) |
+| [佳木斯市物业管理条例](原文/佳木斯市物业管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181907351a50190b93f8dc40c2f) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L72) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L51) · [第 4 条 · 村居委员会职责](条文补录701.lean#L53) · [第 5 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 6 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 7 条 · 义务](行为规范001.lean#L145) · [第 8 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 9 条 · 条件禁止](条文补录401.lean#L184) · [第 10 条 · 义务](行为规范001.lean#L149) · [第 11 条 · 义务](行为规范001.lean#L153) · [第 12 条 · 分句条件义务](条文补录601.lean#L66) · [第 13 条 · 明示办理依据和办理记录](条文补录10901.lean#L63) · [第 14 条 · 及时办理](条文补录1201.lean#L91) · [第 15 条 · 日数余量](条文补录001.lean#L124) · [第 16 条 · 日数余量](条文补录001.lean#L137) · [第 17 条 · 可选组织及规划](条文补录3101.lean#L68) · [第 18 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 19 条 · 可选手段及所属事项核对](条文补录9001.lean#L11) · [第 20 条 · 组织实施主体](条文补录2201.lean#L64) · [第 21 条 · 日数余量](条文补录001.lean#L151) · [第 22 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 23 条 · 书面方式](条文补录1201.lean#L104) · [第 24 条 · 日数余量](条文补录001.lean#L175) · [第 25 条 · 事前授权分支核对](条文补录3701.lean#L40) · [第 26 条 · 分句条件义务](条文补录601.lean#L79) · [第 27 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 28 条 · 并列行为核对](条文补录2301.lean#L68) · [第 29 条 · 期限余量](数值规则.lean#L64) · [第 30 条 · 条件下的两项义务](条文补录601.lean#L92) · [第 31 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 32 条 · 日数余量](条文补录001.lean#L188) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L124) · [第 34 条 · 义务](行为规范001.lean#L157) · [35](佳木斯市物业管理条例.lean#L66) · [第 36 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 37 条 · 分句条件义务](条文补录601.lean#L105) · [第 38 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 39 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 40 条 · 日数余量](条文补录001.lean#L205) · [第 41 条 · 条件许可行为](条文补录901.lean#L64) · [第 42 条 · 会同办理](条文补录1201.lean#L117) · [第 43 条 · 制定编制主体](条文补录2201.lean#L77) · [第 44 条 · 义务](行为规范001.lean#L161) · [第 45 条 · 分项禁止](条文补录301.lean#L95) · [46](佳木斯市物业管理条例.lean#L11) · [第 47 条 · 阶段义务](条文补录501.lean#L67) · [第 48 条 · 阶段义务](条文补录501.lean#L80) · [49](佳木斯市物业管理条例.lean#L93) · [第 50 条 · 并列行为核对](条文补录2301.lean#L82) · [第 51 条 · 条件下的两项义务](条文补录601.lean#L118) · [第 52 条 · 并列原则核对](条文补录1401.lean#L52) · [第 53 条 · 分项义务](条文补录301.lean#L120) · [第 54 条 · 分项义务](条文补录301.lean#L142) · [第 55 条 · 分项义务](条文补录301.lean#L164) · [第 56 条 · 分项义务](条文补录301.lean#L187) · [第 57 条 · 义务](行为规范001.lean#L165) · [第 58 条 · 决定审批主体](条文补录2201.lean#L90) · [第 59 条 · 制定文件](条文补录1601.lean#L64) · [第 60 条 · 可选组织及规划](条文补录3101.lean#L82) · [第 61 条 · 在字限定与同案行为核对](条文补录8101.lean#L56) · [第 62 条 · 及时办理](条文补录1201.lean#L130) · [第 63 条 · 层级职责核对](条文补录4701.lean#L73) · [第 64 条 · 机关承办候选逐项核对](条文补录6601.lean#L42) · [第 65 条 · 任一情形](条文补录001.lean#L225) · [66](佳木斯市物业管理条例.lean#L33) · [第 67 条 · 罚款区间](条文补录001.lean#L241) · [第 68 条 · 罚款区间](条文补录001.lean#L256) · [第 69 条 · 罚款区间](条文补录001.lean#L273) · [第 70 条 · 履职行为行政处分核对](条文补录3401.lean#L40) · [第 71 条 · 处罚转致核对](条文补录3301.lean#L40) · [第 72 条 · 施行日](条文补录14201.lean#L70) |
 | [佳木斯市电梯安全条例](原文/佳木斯市电梯安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5bb681ce12801682742b283013c) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域和事项](条文补录301.lean#L210) · [第 3 条 · 加强工作](条文补录1701.lean#L51) · [第 4 条 · 直接负责事项](条文补录801.lean#L101) · [第 5 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 6 条 · 义务](行为规范001.lean#L172) · [第 7 条 · 鼓励事项](条文补录1501.lean#L54) · [第 8 条 · 义务](行为规范001.lean#L176) · [第 9 条 · 分项义务](条文补录301.lean#L227) · [第 10 条 · 条件义务](条文补录401.lean#L197) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [12](佳木斯市电梯安全条例.lean#L11) · [第 13 条 · 数量下限](条文补录101.lean#L79) · [第 14 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 15 条 · 条件义务](条文补录401.lean#L210) · [第 16 条 · 逐项履行和适用性核对](条文补录7901.lean#L46) · [第 17 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 18 条 · 日数余量](条文补录001.lean#L290) · [第 19 条 · 分项义务](条文补录301.lean#L245) · [第 20 条 · 分项禁止](条文补录301.lean#L264) · [第 21 条 · 期限余量](数值规则.lean#L77) · [22](佳木斯市电梯安全条例.lean#L42) · [第 23 条 · 数量下限](条文补录101.lean#L100) · [第 24 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 25 条 · 立即办理](条文补录1201.lean#L143) · [第 26 条 · 义务](行为规范001.lean#L180) · [第 27 条 · 明列前提下的责令事项及前提核对](条文补录17101.lean#L11) · [第 28 条 · 前件合读与选择办理](条文补录15301.lean#L11) · [第 29 条 · 任一情形](条文补录001.lean#L304) · [第 30 条 · 任一情形](条文补录001.lean#L319) · [第 31 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 32 条 · 任一情形](条文补录001.lean#L338) · [第 33 条 · 前件和对应事项之事实前提](条文补录19501.lean#L8) · [第 34 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 35 条 · 施行日](条文补录14201.lean#L84) |
-| [佳木斯市红色文化资源保护利用条例](原文/佳木斯市红色文化资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818cfd7b15018d0ac846e42731) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L187) · [第 10 条 · 并列两项任务](条文补录1101.lean#L104) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 12 条 · 登记备案要求](条文补录2401.lean#L24) · [第 13 条 · 报请批准或通过与结果记录](条文补录11601.lean#L30) · [第 14 条 · 普遍禁止](条文补录701.lean#L79) · [第 15 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [16](佳木斯市红色文化资源保护利用条例.lean#L11) · [17](佳木斯市红色文化资源保护利用条例.lean#L31) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 19 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 21 条 · 并列原则核对](条文补录1401.lean#L65) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 23 条 · 义务](行为规范001.lean#L191) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 25 条 · 加强工作](条文补录1701.lean#L64) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 27 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 28 条 · 鼓励事项](条文补录1501.lean#L68) · [第 29 条 · 义务](行为规范001.lean#L195) · [第 30 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 31 条 · 罚款区间](数值规则.lean#L92) · [第 32 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 34 条 · 法律法规转致](条文补录1001.lean#L65) · [第 35 条 · 施行日](条文补录001.lean#L354) |
+| [佳木斯市红色文化资源保护利用条例](原文/佳木斯市红色文化资源保护利用条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818cfd7b15018d0ac846e42731) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L87) · [3](佳木斯市红色文化资源保护利用条例.lean#L59) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L90) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 8 条 · 表彰或者奖励适用对象核对](条文补录4801.lean#L12) · [第 9 条 · 义务](行为规范001.lean#L187) · [第 10 条 · 并列两项任务](条文补录1101.lean#L104) · [第 11 条 · 根据实际情况办理](条文补录1801.lean#L38) · [第 12 条 · 登记备案要求](条文补录2401.lean#L24) · [第 13 条 · 报请批准或通过与结果记录](条文补录11601.lean#L30) · [第 14 条 · 普遍禁止](条文补录701.lean#L79) · [第 15 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [16](佳木斯市红色文化资源保护利用条例.lean#L11) · [17](佳木斯市红色文化资源保护利用条例.lean#L31) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 19 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 21 条 · 并列原则核对](条文补录1401.lean#L65) · [第 22 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 23 条 · 义务](行为规范001.lean#L191) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L52) · [第 25 条 · 加强工作](条文补录1701.lean#L64) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L140) · [第 27 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 28 条 · 鼓励事项](条文补录1501.lean#L68) · [第 29 条 · 义务](行为规范001.lean#L195) · [第 30 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L65) · [第 31 条 · 罚款区间](数值规则.lean#L92) · [第 32 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L83) · [第 33 条 · 履职行为处分核对](条文补录3401.lean#L54) · [第 34 条 · 法律法规转致](条文补录1001.lean#L65) · [第 35 条 · 施行日](条文补录001.lean#L354) |

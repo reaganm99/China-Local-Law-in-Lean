@@ -66,3 +66,77 @@ example : meetsHalfYearDuties 2 0 true = false := by decide
 example : meetsResumptionRequirements 3 true true false true true = false := by decide
 
 end LocalLaw.«河南省».«商丘市».«商丘市城市供水条例»
+
+
+/- 《商丘市城市供水条例》
+商丘市人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0807ea65172db
+-/
+
+namespace LocalLaw.«河南省».«商丘市».«商丘市城市供水条例».Extra12
+
+/- 原文
+第十二条　经验收合格的新建、改建、扩建的城市供水设施，建设单位应当进行清洗、消毒，并经具有相应资质的水质检测机构对水质进行检测，检测合格后，方可投入使用。
+-/
+
+/- 经验收合格的新建、改建、扩建城市供水设施。建设单位履行清洗和消毒义务，经相应资质机构检测水质且检测合格后方可投入使用。 -/
+inductive WaterFacilityProject where
+  | newBuild | reconstruction | expansion | other
+
+def waterFacilityUseGate (project : WaterFacilityProject)
+    (accepted cleaned disinfected qualifiedAgency waterPassed : Bool) : Bool :=
+  match project with
+  | .newBuild | .reconstruction | .expansion =>
+      accepted && cleaned && disinfected && qualifiedAgency && waterPassed
+  | .other => false
+
+theorem qualifiedTestingAgencyRequired :
+    waterFacilityUseGate .newBuild true true true false true = false := rfl
+
+example : waterFacilityUseGate .expansion true true true true true = true := rfl
+example : waterFacilityUseGate .reconstruction true true false true true = false := rfl
+
+/- 原文
+第二十六条　城市公共供水企业应当根据供用水合同约定，按照规范、安全、便民的原则，提供供水服务，履行下列义务：
+（一）使用符合国家、省有关饮用水卫生安全标准的净水剂、消毒剂等产品，并按照卫生规范要求定期对城市公共供水设施进行清洗、消毒及维护；
+（二）公开业务受理范围、办事程序、受理时限、服务承诺、投诉电话以及收费标准等服务内容，设立用户服务中心和二十四小时服务热线，向用户提供“一站式”服务，接受用户咨询、求助及投诉，并在规定时间内给予解决或者答复，不予受理的应当明确告知理由；
+（三）及时办理开户、更名、增加用水容量、改变用水性质、改变水表安装位置、非居民用户中止用水或者恢复用水等用户申请事项；
+（四）法律、法规规定以及合同约定的其他义务。
+-/
+
+/- 公共供水企业服务及用户事项处理义务。按合同及规范、安全、便民原则服务；使用符合标准的产品并按卫生规范定期清洗、消毒及维护；公开列明信息，设中心和二十四小时热线，提供一站式服务，接受用户咨询、求助和投诉，在规定时间内解决或答复，不予受理时说明理由；及时办理列明申请并履行其他法定及合同义务。 -/
+def waterUserHandling (accepted timelyResolved timelyAnswered rejectionReason : Bool) : Bool :=
+  if accepted then timelyResolved || timelyAnswered else rejectionReason
+
+structure WaterServiceChecks where
+  contractService : Bool
+  standardSafeConvenient : Bool
+  compliantProducts : Bool
+  periodicSanitaryCare : Bool
+  disclosedServiceContents : Bool
+  userServiceCenter : Bool
+  hotlineHours : Nat
+  oneStopService : Bool
+  takesInquiriesHelpComplaints : Bool
+  timelyApplications : Bool
+  otherLegalContractDuties : Bool
+
+def satisfiesWaterServiceDuties (checks : WaterServiceChecks)
+    (allUserMattersHandled : Bool) : Bool :=
+  checks.contractService && checks.standardSafeConvenient && checks.compliantProducts &&
+  checks.periodicSanitaryCare && checks.disclosedServiceContents &&
+  checks.userServiceCenter && decide (checks.hotlineHours = 24) &&
+  checks.oneStopService && checks.takesInquiriesHelpComplaints && allUserMattersHandled &&
+  checks.timelyApplications && checks.otherLegalContractDuties
+
+theorem rejectionRequiresReason (resolved answered : Bool) :
+    waterUserHandling false resolved answered false = false := rfl
+
+example : waterUserHandling true false true false = true := rfl
+example : waterUserHandling false true true false = false := rfl
+example : satisfiesWaterServiceDuties
+    ⟨true, true, true, true, true, true, 24, true, true, true, true⟩ true = true := rfl
+example : satisfiesWaterServiceDuties
+    ⟨true, true, true, true, true, true, 23, true, true, true, true⟩ true = false := rfl
+
+end LocalLaw.«河南省».«商丘市».«商丘市城市供水条例».Extra12

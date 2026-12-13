@@ -137,3 +137,100 @@ example : meetsTemporaryAdjustmentProcedure .cityGovernment true true true = tru
 example : meetsTemporaryAdjustmentProcedure .other true true true = false := by decide
 
 end LocalLaw.«辽宁省».«盘锦市».«盘锦市烟花爆竹燃放管理规定»
+
+
+/- 《盘锦市烟花爆竹燃放管理规定》
+盘锦市人民代表大会常务委员会 · 索引公布日 2023-08-08，施行日 2023-09-01
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a3c4f1f647b19
+-/
+
+namespace LocalLaw.«辽宁省».«盘锦市».«盘锦市烟花爆竹燃放管理规定».Extra5
+
+/- 原文
+第五条　本市全域范围内实行烟花爆竹限时燃放制度。
+农历腊月二十三、除夕至正月初五、正月十五，可以燃放烟花爆竹。
+其他时间和市人民政府发布的重污染天气预警期间，禁止燃放烟花爆竹。
+-/
+
+/- 全文。本市全域在指定农历日期以外或市政府发布的重污染天气预警期间禁止燃放。日期按所在年实际除夕及有效农历日认定。 -/
+inductive LunarDate where
+  | twelfthMonth (day : Nat) (isEve : Bool)
+  | firstMonth (day : Nat)
+  | otherMonth
+
+def withinFestivalWindow : LunarDate → Bool
+  | .twelfthMonth day isEve => day == 23 || isEve
+  | .firstMonth day => (1 ≤ day && day ≤ 5) || day == 15
+  | .otherMonth => false
+
+def fireworksTimeProhibited (inCity cityWarning : Bool) (date : LunarDate) : Bool :=
+  inCity && (cityWarning || !withinFestivalWindow date)
+
+theorem warningOverridesCalendar (date : LunarDate) :
+    fireworksTimeProhibited true true date = true := rfl
+
+example : fireworksTimeProhibited true false (.firstMonth 5) = false := by decide
+example : fireworksTimeProhibited true false (.firstMonth 6) = true := by decide
+example : fireworksTimeProhibited true false (.twelfthMonth 29 true) = false := by decide
+example : fireworksTimeProhibited true true (.firstMonth 15) = true := by decide
+example : fireworksTimeProhibited false true .otherMonth = false := by decide
+
+/- 原文
+第八条　下列地点禁止燃放烟花爆竹：
+（一）国家机关驻地；
+（二）文物保护单位；
+（三）车站、码头等交通枢纽，铁路线路安全保护区内；
+（四）易燃易爆物品生产、储存单位；
+（五）幼儿园、学校、养老机构、医疗机构；
+（六）输变电设施安全保护区内；
+（七）油田重要设施、苇田、稻田、林地、草原等重点防火区；
+（八）市、县（区）人民政府规定的禁止燃放烟花爆竹的其他地点。
+-/
+
+/- 全文。场所符合任一法定列举类别或由市、县（区）人民政府规定为禁放地点，即适用本条禁令。 -/
+structure FireworksSite where
+  governmentPremises : Bool := false
+  protectedCulturalSite : Bool := false
+  transportHub : Bool := false
+  railwayProtectionZone : Bool := false
+  flammableOrExplosiveProductionOrStorage : Bool := false
+  kindergarten : Bool := false
+  school : Bool := false
+  elderCareInstitution : Bool := false
+  medicalInstitution : Bool := false
+  powerTransmissionProtectionZone : Bool := false
+  keyFirePreventionZone : Bool := false
+  designatedByCityGovernment : Bool := false
+  designatedByCountyOrDistrictGovernment : Bool := false
+
+def fireworksSiteProhibited (site : FireworksSite) : Bool :=
+  site.governmentPremises || site.protectedCulturalSite || site.transportHub ||
+  site.railwayProtectionZone || site.flammableOrExplosiveProductionOrStorage ||
+  site.kindergarten || site.school || site.elderCareInstitution ||
+  site.medicalInstitution || site.powerTransmissionProtectionZone ||
+  site.keyFirePreventionZone || site.designatedByCityGovernment ||
+  site.designatedByCountyOrDistrictGovernment
+
+theorem schoolIsProhibited :
+    fireworksSiteProhibited { school := true } = true := by decide
+
+example : fireworksSiteProhibited { designatedByCountyOrDistrictGovernment := true } = true := by decide
+example : fireworksSiteProhibited {} = false := by decide
+
+/- 原文
+第九条　燃放烟花爆竹，应当按照燃放说明燃放，不得以危害公共安全和人身、财产安全的方式燃放。
+-/
+
+/- 全文。燃放行为必须遵守燃放说明，且方式不得危害公共、人身或财产安全。 -/
+def compliesWithFireworksConduct (followsInstructions endangersPublic
+    endangersPerson endangersProperty : Bool) : Bool :=
+  followsInstructions && !(endangersPublic || endangersPerson || endangersProperty)
+
+theorem propertyDangerDespiteInstructions (publicDanger personDanger : Bool) :
+    compliesWithFireworksConduct true publicDanger personDanger true = false := by
+  cases publicDanger <;> cases personDanger <;> decide
+
+example : compliesWithFireworksConduct true false false false = true := by decide
+example : compliesWithFireworksConduct false false false false = false := by decide
+
+end LocalLaw.«辽宁省».«盘锦市».«盘锦市烟花爆竹燃放管理规定».Extra5

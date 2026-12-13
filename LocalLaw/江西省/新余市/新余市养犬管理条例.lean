@@ -55,3 +55,87 @@ example : publicTransportDogEntryProhibited true false true true false = false :
 example : publicTransportDogEntryProhibited true false true false true = false := rfl
 
 end LocalLaw.«江西省».«新余市».«新余市养犬管理条例»
+
+
+/- 《新余市养犬管理条例》
+新余市人民代表大会常务委员会 · 索引公布日 2025-10-11，施行日 2026-01-01
+https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a299670091070
+-/
+
+namespace LocalLaw.«江西省».«新余市».«新余市养犬管理条例».Extra10
+
+/- 原文
+第十条　本市行政区域内实行犬只免疫和养犬登记制度。
+-/
+
+/- 本市行政区域内的养犬管理制度。本市行政区域内同时实行犬只免疫和养犬登记制度。模型只表示制度适用范围。 -/
+inductive DogKeepingSystem where
+  | immunization | registration
+
+def dogKeepingSystemApplies (inCity : Bool) (system : DogKeepingSystem) : Bool :=
+  match system with
+  | .immunization => inCity
+  | .registration => inCity
+
+theorem localKeepingSubjectToBothSystems :
+    dogKeepingSystemApplies true .immunization = true ∧
+    dogKeepingSystemApplies true .registration = true := by decide
+
+example : dogKeepingSystemApplies true .registration = true := by decide
+example : dogKeepingSystemApplies false .immunization = false := by decide
+
+/- 原文
+第十四条　市人民政府公安机关会同同级农业农村等部门建立养犬管理信息系统，共享养犬管理信息，提供养犬信息服务，实行犬只免疫和登记信息化管理。
+-/
+
+/- 市人民政府公安机关会同同级农业农村等部门的信息管理职责。有关部门共同建立养犬管理信息系统，共享管理信息、提供信息服务，并对犬只免疫和登记实施信息化管理。 -/
+structure DogInformationActivities where
+  publicSecurityParticipates : Bool
+  peerAgricultureAndOtherDepartmentsParticipate : Bool
+  establishesSystem : Bool
+  sharesManagementInformation : Bool
+  providesInformationServices : Bool
+  managesImmunizationDigitally : Bool
+  managesRegistrationDigitally : Bool
+
+def fulfillsDogInformationDuties (a : DogInformationActivities) : Prop :=
+  a.publicSecurityParticipates = true ∧
+  a.peerAgricultureAndOtherDepartmentsParticipate = true ∧
+  a.establishesSystem = true ∧
+  a.sharesManagementInformation = true ∧
+  a.providesInformationServices = true ∧
+  a.managesImmunizationDigitally = true ∧ a.managesRegistrationDigitally = true
+
+theorem informationDutiesRequireBothManagementFunctions (a : DogInformationActivities)
+    (h : fulfillsDogInformationDuties a) :
+    a.managesImmunizationDigitally = true ∧ a.managesRegistrationDigitally = true :=
+  h.2.2.2.2.2
+
+example : fulfillsDogInformationDuties ⟨true, true, true, true, true, true, true⟩ := by
+  unfold fulfillsDogInformationDuties
+  decide
+example : ¬ fulfillsDogInformationDuties ⟨true, true, true, true, true, true, false⟩ := by
+  unfold fulfillsDogInformationDuties
+  decide
+
+/- 原文
+第二十九条　对犬只收容留检场所的无主犬只，经检疫合格，符合养犬条件的养犬人可以免费领养。
+-/
+
+/- 犬只收容留检场所内无主犬只的免费领养。符合养犬条件的养犬人可以免费领养收容留检场所内经检疫合格的无主犬只。 -/
+def mayAdoptDogForFree (atFacility ownerless quarantinePassed eligibleKeeper : Bool) :
+    Prop :=
+  atFacility = true ∧ ownerless = true ∧ quarantinePassed = true ∧ eligibleKeeper = true
+
+theorem freeAdoptionRequiresEligibleKeeper (atFacility ownerless quarantinePassed eligibleKeeper : Bool)
+    (h : mayAdoptDogForFree atFacility ownerless quarantinePassed eligibleKeeper) :
+    eligibleKeeper = true := h.2.2.2
+
+example : mayAdoptDogForFree true true true true := by
+  unfold mayAdoptDogForFree
+  decide
+example : ¬ mayAdoptDogForFree true true false true := by
+  unfold mayAdoptDogForFree
+  decide
+
+end LocalLaw.«江西省».«新余市».«新余市养犬管理条例».Extra10

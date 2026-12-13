@@ -27,3 +27,36 @@ example : recyclablesComply false true false true = true := by decide
 example : recyclablesComply false false true true = false := by decide
 
 end LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市生活垃圾分类管理条例»
+
+
+/- 《葫芦岛市生活垃圾分类管理条例》
+葫芦岛市人民代表大会常务委员会 · 索引公布日 2026-08-19，施行日 2026-08-19
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0d860d3600534
+-/
+
+namespace LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市生活垃圾分类管理条例».Extra4
+
+/- 原文
+第四条　本市生活垃圾按照可回收物、厨余垃圾、有害垃圾、其他垃圾标准分类。
+-/
+
+/- 本市生活垃圾分类标准。分类标签须为可回收物、厨余垃圾、有害垃圾、其他垃圾四类之一。 -/
+inductive WasteLabel where
+  | recyclable | kitchen | hazardous | otherWaste | unspecified
+  deriving DecidableEq
+
+def articleFourLabels : List WasteLabel :=
+  [.recyclable, .kitchen, .hazardous, .otherWaste]
+
+def classificationAccepted : WasteLabel → Bool
+  | .unspecified => false
+  | _ => true
+
+theorem classification_matches_article_four (label : WasteLabel) :
+    classificationAccepted label = true ↔ label ∈ articleFourLabels := by
+  cases label <;> decide
+
+example : classificationAccepted .hazardous = true := rfl
+example : classificationAccepted .unspecified = false := rfl
+
+end LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市生活垃圾分类管理条例».Extra4

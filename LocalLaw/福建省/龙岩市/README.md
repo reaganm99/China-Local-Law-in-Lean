@@ -2,7 +2,7 @@
 
 [返回福建省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **22 件**。其中 20 件合计 **846 条**，2 件条数待核。已开始 20 件，含 818 条规则和 20 条施行日。
+候选 **22 件**。其中 20 件合计 **846 条**，2 件条数待核。已开始 20 件，含 825 条规则和 20 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,49 @@
 ### [龙岩市中小学校幼儿园规划建设条例](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dfb2a190f4f9c)
 
 索引公布日 2019-09-27，施行日 2020-01-01。
+
+> 第十六条　中小学校、幼儿园校门口规划应当满足学生治安安全、交通安全、接送便捷和应急疏散需要，门前及周围道路应当施划人行横道线，设置强制减速带和提示标志、标线以及防冲撞设施，并按有关规定合理设置家长接送区和临时停车区。
+
+[第 16 条 · 校门口规划的交通与接送部分 · 查看 Lean 形式化](龙岩市中小学校幼儿园规划建设条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 校门口规划的交通与接送部分。中小学校和幼儿园校门规划应满足学生交通安全和接送便捷需要，门前及周围道路应设置人行横道线、强制减速带和提示标志、标线，并按有关规定合理设置家长接送区和临时停车区。 -/
+structure Article16TrafficPlan where
+  meetsStudentTrafficSafetyNeeds : Bool
+  meetsConvenientPickupNeeds : Bool
+  crosswalksOnEntranceAndSurroundingRoads : Bool
+  speedBumpsOnEntranceAndSurroundingRoads : Bool
+  warningSignsOnEntranceAndSurroundingRoads : Bool
+  warningMarkingsOnEntranceAndSurroundingRoads : Bool
+  parentPickupZoneReasonableUnderApplicableRules : Bool
+  temporaryParkingZoneReasonableUnderApplicableRules : Bool
+
+def article16TrafficRequirements (plan : Article16TrafficPlan) : Bool :=
+  plan.meetsStudentTrafficSafetyNeeds && plan.meetsConvenientPickupNeeds &&
+  plan.crosswalksOnEntranceAndSurroundingRoads &&
+  plan.speedBumpsOnEntranceAndSurroundingRoads &&
+  plan.warningSignsOnEntranceAndSurroundingRoads &&
+  plan.warningMarkingsOnEntranceAndSurroundingRoads &&
+  plan.parentPickupZoneReasonableUnderApplicableRules &&
+  plan.temporaryParkingZoneReasonableUnderApplicableRules
+
+theorem article16_both_zones_required (plan : Article16TrafficPlan)
+    (adequate : article16TrafficRequirements plan = true) :
+    plan.parentPickupZoneReasonableUnderApplicableRules = true ∧
+    plan.temporaryParkingZoneReasonableUnderApplicableRules = true := by
+  simp only [article16TrafficRequirements, Bool.and_eq_true] at adequate
+  exact ⟨adequate.1.2, adequate.2⟩
+
+example : article16TrafficRequirements ⟨true, true, true, true, true, true, true, true⟩ =
+    true := by decide
+example : article16TrafficRequirements ⟨true, true, true, true, true, true, true, false⟩ =
+    false := by decide
+```
+
+</details>
 
 > 第二十四条　校内建筑因安全问题或学校发展需要拆除重建的，不超过原有高度或者超过原有高度但不影响周边采光、日照的，简化审批手续。
 
@@ -80,6 +123,38 @@ example : listedDevelopmentViolationRequiresHandling true false false false = fa
 
 按索引 2025-04-02 公布版本，2025-04-02 施行。
 
+> 第五条　坚持和完善党委领导、人大主导、政府依托、各方参与的立法工作格局，发挥市人民代表大会及其常务委员会在地方立法工作中的主导作用。
+
+[第 5 条 · 全条 · 查看 Lean 形式化](龙岩市人民代表大会及其常务委员会立法条例.lean#L43)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。立法工作格局包括党委领导、人大主导、政府依托、各方参与，并发挥市人民代表大会及其常务委员会在地方立法中的主导作用。 -/
+inductive Article5Role where
+  | partyLeadership | legislativeLead | governmentSupport | participation
+  deriving DecidableEq
+
+inductive Article5Actor where
+  | partyCommittee | municipalCongress | municipalStandingCommittee | government | participatingParties
+
+def article5Role : Article5Actor → Article5Role
+  | .partyCommittee => .partyLeadership
+  | .municipalCongress | .municipalStandingCommittee => .legislativeLead
+  | .government => .governmentSupport
+  | .participatingParties => .participation
+
+theorem article5_municipal_legislative_lead :
+    article5Role .municipalCongress = .legislativeLead ∧
+    article5Role .municipalStandingCommittee = .legislativeLead := by decide
+
+example : article5Role .partyCommittee = .partyLeadership := by decide
+example : article5Role .government ≠ .legislativeLead := by decide
+```
+
+</details>
+
 > 第三十九条　列入常务委员会会议议程的法规案，应当在常务委员会会议后将法规草案在常务委员会门户网站或者本市范围内发行的报纸上向社会公布，征求意见，但是经主任会议决定不公布的除外。向社会公布征求意见的时间一般不少于三十日。
 
 [第 39 条 · 公开征求意见的一般期限和不公布例外 · 查看 Lean 形式化](龙岩市人民代表大会及其常务委员会立法条例.lean#L13)
@@ -103,6 +178,46 @@ example : remaining true false true 29 = some 1 := by decide
 example : remaining true false true 30 = some 0 := by decide
 example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
+```
+
+</details>
+
+> 第四十七条　省人民代表大会常务委员会要求对合法性问题和不适当部分进行修改或者不予批准的法规，由法制委员会进行修改，经主任会议研究决定列入常务委员会会议议程，常务委员会会议审议表决通过后，再报请省人民代表大会常务委员会批准。
+
+[第 47 条 · 全条 · 查看 Lean 形式化](龙岩市人民代表大会及其常务委员会立法条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。省人大常委会要求作相应修改或者不予批准时，由法制委员会修改，经主任会议研究决定列入常委会会议议程，常委会会议审议表决通过后再报请省人大常委会批准。 -/
+inductive Article47ProvincialAction where
+  | requestedRevisionForLegalityOrImpropriety | withheldApproval | other
+
+def article47Applies : Article47ProvincialAction → Bool
+  | .requestedRevisionForLegalityOrImpropriety | .withheldApproval => true
+  | .other => false
+
+structure Article47Procedure where
+  revisedByLegalAffairsCommittee : Bool
+  placedOnAgendaByChairpersonsMeetingAfterRevision : Bool
+  deliberatedAndPassedByStandingCommitteeAfterAgenda : Bool
+
+def article47ReadyToResubmit (action : Article47ProvincialAction)
+    (procedure : Article47Procedure) : Bool :=
+  article47Applies action && procedure.revisedByLegalAffairsCommittee &&
+    procedure.placedOnAgendaByChairpersonsMeetingAfterRevision &&
+    procedure.deliberatedAndPassedByStandingCommitteeAfterAgenda
+
+theorem article47_resubmission_after_review (action : Article47ProvincialAction)
+    (trigger : article47Applies action = true) :
+    article47ReadyToResubmit action ⟨true, true, true⟩ = true := by
+  simp [article47ReadyToResubmit, trigger]
+
+example : article47ReadyToResubmit .withheldApproval ⟨true, true, true⟩ = true := by decide
+example : article47ReadyToResubmit .requestedRevisionForLegalityOrImpropriety
+    ⟨true, true, false⟩ = false := by decide
+example : article47ReadyToResubmit .withheldApproval ⟨true, false, true⟩ = false := by decide
 ```
 
 </details>
@@ -136,6 +251,68 @@ example : namingEligibility false false = false := by decide
 ### [龙岩市实施林长制条例](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a060e64960ccb)
 
 索引公布日 2025-10-10，施行日 2025-12-01。
+
+> 第六条　实施林长制应当推动下列工作：
+> （一）加强森林资源保护，严守生态红线，依法打击破坏森林资源的违法犯罪行为；
+> （二）科学推进国土绿化，加强森林生态修复，推广水土流失治理“长汀经验”，强化森林经营，提高森林质量；
+> （三）深化林业综合改革，巩固提升林改“武平经验”，发展绿色生态富民产业；
+> （四）加强森林资源监测监管，应用先进适用的科技手段，提高森林防火、防治林业有害生物、防范破坏森林资源行为等森林管护能力；
+> （五）加强基层基础建设，完善基础配套服务体系，充实基层管护力量，提升基层支撑保障能力；
+> （六）其他森林资源保护发展重点工作。
+
+[第 6 条 · 第一至三项、第四项的监测监管和科技应用、第五及第六项 · 查看 Lean 形式化](龙岩市实施林长制条例.lean#L41)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一至三项、第四项的监测监管和科技应用、第五及第六项。实施林长制时应推动所列资源保护、绿化修复与经营、综合改革、监测监管及科技应用、基层建设与其他森林资源保护发展重点工作。 -/
+structure Article6Work where
+  protectForestResources : Bool
+  observeEcologicalRedLines : Bool
+  combatForestResourceOffensesAccordingToLaw : Bool
+  advanceScientificLandGreening : Bool
+  restoreForestEcology : Bool
+  promoteChangtingErosionControlExperience : Bool
+  strengthenForestManagement : Bool
+  improveForestQuality : Bool
+  deepenForestryReform : Bool
+  consolidateAndImproveWupingReformExperience : Bool
+  developGreenIndustriesBenefitingResidents : Bool
+  monitorAndSuperviseForestResources : Bool
+  useAdvancedSuitableTechnology : Bool
+  strengthenLocalFoundations : Bool
+  improveBasicSupportServices : Bool
+  reinforceLocalForestCareStaffing : Bool
+  improveLocalSupportCapacity : Bool
+  advanceOtherKeyProtectionAndDevelopmentWork : Bool
+
+def article6CoveredWork (work : Article6Work) : Bool :=
+  work.protectForestResources && work.observeEcologicalRedLines &&
+  work.combatForestResourceOffensesAccordingToLaw && work.advanceScientificLandGreening &&
+  work.restoreForestEcology && work.promoteChangtingErosionControlExperience &&
+  work.strengthenForestManagement && work.improveForestQuality && work.deepenForestryReform &&
+  work.consolidateAndImproveWupingReformExperience && work.developGreenIndustriesBenefitingResidents &&
+  work.monitorAndSuperviseForestResources && work.useAdvancedSuitableTechnology &&
+  work.strengthenLocalFoundations && work.improveBasicSupportServices &&
+  work.reinforceLocalForestCareStaffing && work.improveLocalSupportCapacity &&
+  work.advanceOtherKeyProtectionAndDevelopmentWork
+
+theorem article6_monitoring_required (work : Article6Work)
+    (covered : article6CoveredWork work = true) :
+    work.monitorAndSuperviseForestResources = true := by
+  simp only [article6CoveredWork, Bool.and_eq_true] at covered
+  exact covered.1.1.1.1.1.1.2
+
+example : article6CoveredWork
+    ⟨true, true, true, true, true, true, true, true, true, true, true, true, true,
+     true, true, true, true, true⟩ = true := by decide
+example : article6CoveredWork
+    ⟨true, true, true, true, true, true, true, true, true, true, true, false, true,
+     true, true, true, true, true⟩ = false := by decide
+```
+
+</details>
 
 > 第二十三条　有下列表现之一的单位和个人，按照规定予以表扬奖励：
 > （一）在国土绿化和生态修复中作出突出贡献的；
@@ -316,6 +493,30 @@ example : frontageCareRequired false false true true = false := by decide
 
 </details>
 
+> 第二十条　鼓励公民无偿献血和自愿捐献造血干细胞、人体器官、骨髓、遗体，依法保护其合法权益。
+
+[第 20 条 · 合法权益保护分句 · 查看 Lean 形式化](龙岩市文明行为促进条例.lean#L54)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 合法权益保护分句。本条所指参与活动的公民，其合法权益依法受到保护。以是否为本条所指参与活动的公民和是否为该公民的合法权益来界定分句范围。 -/
+def article20ProtectionApplies (participatingCitizen lawfulInterest : Bool) : Bool :=
+  participatingCitizen && lawfulInterest
+
+theorem article20_protection_scope (participatingCitizen lawfulInterest : Bool) :
+    article20ProtectionApplies participatingCitizen lawfulInterest = true ↔
+    participatingCitizen = true ∧ lawfulInterest = true := by
+  simp [article20ProtectionApplies]
+
+example : article20ProtectionApplies true true = true := by decide
+example : article20ProtectionApplies false true = false := by decide
+example : article20ProtectionApplies true false = false := by decide
+```
+
+</details>
+
 > 第三十一条　违反本条例规定，一年内被依照本条例行政处罚五次以上且情节严重，或者拒不履行处罚决定的，有关行政执法部门应当告知行为人所在单位或者社区，作为对行为人年度绩效考评和取消评先评优资格的依据，并依法纳入本市社会信用信息共享平台和综治诚信信息系统。
 
 [第 31 条 · 执法部门告知义务的触发条件 · 查看 Lean 形式化](龙岩市文明行为促进条例.lean#L27)
@@ -336,6 +537,53 @@ theorem refusalTriggersNotice (penaltiesWithinYear : Nat) (serious : Bool) :
 example : enforcementNoticeRequired true 5 true false = true := by decide
 example : enforcementNoticeRequired true 4 true false = false := by decide
 example : enforcementNoticeRequired true 5 false false = false := by decide
+```
+
+</details>
+
+> 第四十七条　单位或者个人在人民政府划定的禁止燃放烟花爆竹的区域和时限内，有燃放烟花爆竹等禁止性行为的，依照《龙岩市烟花爆竹燃放管理条例》处罚。
+
+[第 47 条 · 全条 · 查看 Lean 形式化](龙岩市文明行为促进条例.lean#L71)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。单位或者个人在人民政府划定的禁放区域和时限内实施燃放烟花爆竹等禁止性行为的，处罚依据是《龙岩市烟花爆竹燃放管理条例》。 -/
+inductive Article47Actor where
+  | organization | individual
+
+inductive Article47Conduct where
+  | dischargedFireworks | otherProhibitedConduct | outsideProhibitedConduct
+
+inductive Article47PenaltyBasis where
+  | fireworksDischargeRegulation
+  deriving DecidableEq
+
+def article47ProhibitedConduct : Article47Conduct → Bool
+  | .dischargedFireworks | .otherProhibitedConduct => true
+  | .outsideProhibitedConduct => false
+
+def article47PenaltyBasis (_actor : Article47Actor) (conduct : Article47Conduct)
+    (inGovernmentDesignatedArea inGovernmentDesignatedPeriod : Bool) :
+    Option Article47PenaltyBasis :=
+  if article47ProhibitedConduct conduct && inGovernmentDesignatedArea &&
+      inGovernmentDesignatedPeriod then
+    some .fireworksDischargeRegulation
+  else
+    none
+
+theorem article47_cited_penalty_requires_place_and_time
+    (actor : Article47Actor) (conduct : Article47Conduct) (area period : Bool)
+    (prohibited : article47ProhibitedConduct conduct = true) :
+    article47PenaltyBasis actor conduct area period = some .fireworksDischargeRegulation ↔
+    area = true ∧ period = true := by
+  cases area <;> cases period <;> simp [article47PenaltyBasis, prohibited]
+
+example : article47PenaltyBasis .organization .dischargedFireworks true true =
+    some .fireworksDischargeRegulation := by decide
+example : article47PenaltyBasis .individual .otherProhibitedConduct true false = none := by decide
+example : article47PenaltyBasis .individual .outsideProhibitedConduct true true = none := by decide
 ```
 
 </details>
@@ -1238,21 +1486,21 @@ example : prohibitedDisposition .waters .leasing true true false = false := by d
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [龙岩市中小学校幼儿园规划建设条例](原文/龙岩市中小学校幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dfb2a190f4f9c) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 普遍禁止](条文补录701.lean#L14) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 11 条 · 数量上限](条文补录101.lean#L13) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 13 条 · 征求职责核对](条文补录2801.lean#L13) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L13) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 22 条 · 并列两项任务](条文补录1101.lean#L13) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L13) · [24](龙岩市中小学校幼儿园规划建设条例.lean#L11) · [第 25 条 · 分句条件义务](条文补录601.lean#L14) · [第 26 条 · 及时办理](条文补录1201.lean#L26) · [第 27 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 28 条 · 主体许可行为](条文补录901.lean#L12) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L11) · [31](龙岩市中小学校幼儿园规划建设条例.lean#L36) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 33 条 · 法律法规转致](条文补录1001.lean#L13) · [第 34 条 · 释义的正向归入](条文补录21201.lean#L12) · [第 35 条 · 施行日](条文补录001.lean#L14) |
-| [龙岩市人民代表大会及其常务委员会立法条例](原文/龙岩市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196675a0431083c) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 清单义务适用](条文补录2001.lean#L13) · [第 6 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 7 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 8 条 · 办理程度核对](条文补录2501.lean#L26) · [第 9 条 · 主体许可行为](条文补录901.lean#L25) · [第 10 条 · 报告报送要求](条文补录2401.lean#L11) · [第 11 条 · 组织实施主体](条文补录2201.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L38) · [第 13 条 · 主体许可行为](条文补录901.lean#L51) · [第 14 条 · 条件义务](条文补录401.lean#L28) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 20 条 · 条件义务](条文补录401.lean#L41) · [第 21 条 · 并列行为核对](条文补录2301.lean#L26) · [第 22 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 23 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 24 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 25 条 · 派员职责核对](条文补录2801.lean#L26) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 28 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 29 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 30 条 · 过半数](条文补录101.lean#L27) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 32 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 33 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 34 条 · 派员职责核对](条文补录2801.lean#L39) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 36 条 · 条件义务](条文补录401.lean#L54) · [第 37 条 · 阶段义务](条文补录501.lean#L15) · [第 38 条 · 报告报送要求](条文补录2401.lean#L24) · [39](龙岩市人民代表大会及其常务委员会立法条例.lean#L13) · [第 40 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 41 条 · 可选决策程序](条文补录3101.lean#L68) · [第 42 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 43 条 · 可选决策程序](条文补录3101.lean#L82) · [第 44 条 · 过半数](条文补录101.lean#L41) · [第 45 条 · 首项明确行为的选择办理](条文补录18401.lean#L11) · [第 46 条 · 日数余量](条文补录001.lean#L27) · [第 48 条 · 及时办理](条文补录1201.lean#L39) · [第 49 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 50 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 51 条 · 日数余量](条文补录001.lean#L40) · [第 52 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 53 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 54 条 · 义务](行为规范001.lean#L27) · [第 55 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 56 条 · 日数余量](条文补录001.lean#L55) · [第 57 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 58 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 59 条 · 分句前提与独立选择许可核查](条文补录19701.lean#L11) · [第 60 条 · 及时办理](条文补录1201.lean#L52) · [第 61 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 62 条 · 条件义务](条文补录401.lean#L67) · [第 63 条 · 事后履责分支核对](条文补录3701.lean#L54) · [第 64 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 65 条 · 公示公开要求](条文补录2401.lean#L37) · [第 66 条 · 分句条件义务](条文补录601.lean#L40) · [第 67 条 · 条件义务](条文补录401.lean#L80) · [第 68 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 69 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 70 条 · 机构身份与可选事项记录](条文补录13401.lean#L10) · [第 71 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 72 条 · 施行日](条文补录14201.lean#L14) |
+| [龙岩市中小学校幼儿园规划建设条例](原文/龙岩市中小学校幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dfb2a190f4f9c) | 35 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 普遍禁止](条文补录701.lean#L14) · [第 7 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 8 条 · 条件义务](条文补录401.lean#L15) · [第 9 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 11 条 · 数量上限](条文补录101.lean#L13) · [第 12 条 · 条件履责分支核对](条文补录3701.lean#L12) · [第 13 条 · 征求职责核对](条文补录2801.lean#L13) · [第 14 条 · 并列行为核对](条文补录2301.lean#L12) · [第 15 条 · 按共同前提逐项核对前两项归属](条文补录16901.lean#L11) · [16](龙岩市中小学校幼儿园规划建设条例.lean#L67) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 18 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 19 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 20 条 · 行动优先性核对](条文补录2501.lean#L13) · [第 21 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 22 条 · 并列两项任务](条文补录1101.lean#L13) · [第 23 条 · 依指定依据办理](条文补录1201.lean#L13) · [24](龙岩市中小学校幼儿园规划建设条例.lean#L11) · [第 25 条 · 分句条件义务](条文补录601.lean#L14) · [第 26 条 · 及时办理](条文补录1201.lean#L26) · [第 27 条 · 单项禁止记录核对](条文补录10101.lean#L12) · [第 28 条 · 主体许可行为](条文补录901.lean#L12) · [第 29 条 · 条件下的两项义务](条文补录601.lean#L27) · [第 30 条 · 列举情形择一核对](条文补录4201.lean#L11) · [31](龙岩市中小学校幼儿园规划建设条例.lean#L36) · [第 32 条 · 按引导语核对前两项的归属](条文补录16301.lean#L11) · [第 33 条 · 法律法规转致](条文补录1001.lean#L13) · [第 34 条 · 释义的正向归入](条文补录21201.lean#L12) · [第 35 条 · 施行日](条文补录001.lean#L14) |
+| [龙岩市人民代表大会及其常务委员会立法条例](原文/龙岩市人民代表大会及其常务委员会立法条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760196675a0431083c) | 72 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 独立分句的直接适用与事项核对](条文补录16801.lean#L11) · [第 3 条 · 同一义务下的连续要求记录](条文补录13301.lean#L11) · [第 4 条 · 清单义务适用](条文补录2001.lean#L13) · [5](龙岩市人民代表大会及其常务委员会立法条例.lean#L43) · [第 6 条 · 按项核对地方立法事项](条文补录9301.lean#L29) · [第 7 条 · 按项核对地方立法事项](条文补录9301.lean#L46) · [第 8 条 · 办理程度核对](条文补录2501.lean#L26) · [第 9 条 · 主体许可行为](条文补录901.lean#L25) · [第 10 条 · 报告报送要求](条文补录2401.lean#L11) · [第 11 条 · 组织实施主体](条文补录2201.lean#L12) · [第 12 条 · 主体许可行为](条文补录901.lean#L38) · [第 13 条 · 主体许可行为](条文补录901.lean#L51) · [第 14 条 · 条件义务](条文补录401.lean#L28) · [第 15 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L12) · [第 18 条 · 前一环节结束后的事项时序](条文补录11201.lean#L12) · [第 19 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 20 条 · 条件义务](条文补录401.lean#L41) · [第 21 条 · 并列行为核对](条文补录2301.lean#L26) · [第 22 条 · 日数提前量核对](条文补录3201.lean#L12) · [第 23 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 24 条 · 议程前撤回权核对](条文补录3901.lean#L12) · [第 25 条 · 派员职责核对](条文补录2801.lean#L26) · [第 26 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 27 条 · 可选议事与提交程序](条文补录3101.lean#L26) · [第 28 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 29 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 30 条 · 过半数](条文补录101.lean#L27) · [第 31 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 32 条 · 条件授权分支核对](条文补录3701.lean#L26) · [第 33 条 · 条件授权分支核对](条文补录3701.lean#L40) · [第 34 条 · 派员职责核对](条文补录2801.lean#L39) · [第 35 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 36 条 · 条件义务](条文补录401.lean#L54) · [第 37 条 · 阶段义务](条文补录501.lean#L15) · [第 38 条 · 报告报送要求](条文补录2401.lean#L24) · [39](龙岩市人民代表大会及其常务委员会立法条例.lean#L13) · [第 40 条 · 表决前撤回程序核对](条文补录3901.lean#L42) · [第 41 条 · 可选决策程序](条文补录3101.lean#L68) · [第 42 条 · 前件合读与选择办理](条文补录15301.lean#L29) · [第 43 条 · 可选决策程序](条文补录3101.lean#L82) · [第 44 条 · 过半数](条文补录101.lean#L41) · [第 45 条 · 首项明确行为的选择办理](条文补录18401.lean#L11) · [第 46 条 · 日数余量](条文补录001.lean#L27) · [47](龙岩市人民代表大会及其常务委员会立法条例.lean#L68) · [第 48 条 · 及时办理](条文补录1201.lean#L39) · [第 49 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 50 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 51 条 · 日数余量](条文补录001.lean#L40) · [第 52 条 · 地方解释的效力层级](条文补录18601.lean#L9) · [第 53 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 54 条 · 义务](行为规范001.lean#L27) · [第 55 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 56 条 · 日数余量](条文补录001.lean#L55) · [第 57 条 · 列举情形择一核对](条文补录4201.lean#L25) · [第 58 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 59 条 · 分句前提与独立选择许可核查](条文补录19701.lean#L11) · [第 60 条 · 及时办理](条文补录1201.lean#L52) · [第 61 条 · 许可条件与完整事项](条文补录2101.lean#L25) · [第 62 条 · 条件义务](条文补录401.lean#L67) · [第 63 条 · 事后履责分支核对](条文补录3701.lean#L54) · [第 64 条 · 事项发生阶段核对](条文补录7001.lean#L11) · [第 65 条 · 公示公开要求](条文补录2401.lean#L37) · [第 66 条 · 分句条件义务](条文补录601.lean#L40) · [第 67 条 · 条件义务](条文补录401.lean#L80) · [第 68 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 69 条 · 前件合读与选择办理](条文补录15301.lean#L47) · [第 70 条 · 机构身份与可选事项记录](条文补录13401.lean#L10) · [第 71 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 72 条 · 施行日](条文补录14201.lean#L14) |
 | [龙岩市城市绿化条例](原文/龙岩市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016f0e771473672e) | 49 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L64) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [8](龙岩市城市绿化条例.lean#L11) · [第 9 条 · 明文权利的行使记录](条文补录19201.lean#L11) · [第 10 条 · 组织活动](条文补录1701.lean#L12) · [第 11 条 · 义务](行为规范001.lean#L73) · [第 12 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 13 条 · 阶段义务](条文补录501.lean#L28) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L52) · [第 15 条 · 组织活动](条文补录1701.lean#L25) · [第 16 条 · 比例下限](条文补录101.lean#L54) · [第 17 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 18 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 19 条 · 同案两步履行核对](条文补录6001.lean#L10) · [第 20 条 · 分句条件义务](条文补录601.lean#L66) · [第 21 条 · 条件义务](条文补录401.lean#L106) · [第 22 条 · 可选办理方式](条文补录3101.lean#L96) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 24 条 · 并列义务](条文补录401.lean#L119) · [第 25 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L46) · [第 26 条 · 条件义务](条文补录401.lean#L132) · [第 27 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 29 条 · 禁止](行为规范001.lean#L77) · [第 30 条 · 条件义务](条文补录401.lean#L145) · [第 31 条 · 直接负责事项](条文补录801.lean#L56) · [第 32 条 · 并列义务](条文补录401.lean#L158) · [第 33 条 · 禁止行为](条文补录001.lean#L117) · [第 34 条 · 禁止行为](条文补录001.lean#L136) · [第 35 条 · 单独分句中的禁止行为](条文补录16401.lean#L11) · [第 36 条 · 办理要求中的列举方式核对](条文补录9001.lean#L11) · [第 37 条 · 相邻行为分别核对可选行为与义务](条文补录17701.lean#L12) · [第 38 条 · 罚款区间](条文补录001.lean#L161) · [第 39 条 · 罚款区间](数值规则.lean#L24) · [第 40 条 · 罚款区间](条文补录001.lean#L174) · [第 41 条 · 罚款区间](条文补录001.lean#L187) · [第 42 条 · 罚款上限](条文补录101.lean#L74) · [第 43 条 · 罚款区间](条文补录001.lean#L201) · [第 44 条 · 罚款区间](条文补录001.lean#L215) · [第 45 条 · 同版引条前件](条文补录10201.lean#L12) · [第 46 条 · 列举情形择一核对](条文补录4201.lean#L39) · [第 47 条 · 法律法规转致](条文补录1001.lean#L65) · [第 48 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L12) · [第 49 条 · 施行日](条文补录001.lean#L230) |
-| [龙岩市实施林长制条例](原文/龙岩市实施林长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a060e64960ccb) | 26 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L108) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 8 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 10 条 · 原列首项的适用要件与按项核对明列职责](条文补录21901.lean#L12) · [第 11 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L63) · [第 12 条 · 清单职责适用](条文补录2001.lean#L41) · [第 13 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 14 条 · 分期最低次数核对](条文补录5701.lean#L25) · [第 15 条 · 并列行为核对](条文补录2301.lean#L54) · [第 16 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 17 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 18 条 · 并列三项任务](条文补录1101.lean#L39) · [第 19 条 · 社会公开](条文补录1201.lean#L104) · [第 20 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 21 条 · 明示途径核对](条文补录2701.lean#L64) · [第 22 条 · 办理管理主体](条文补录2201.lean#L25) · [23](龙岩市实施林长制条例.lean#L11) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 25 条 · 本项后果与明列前提下的处分对象及认定核对](条文补录19301.lean#L10) · [第 26 条 · 施行日](条文补录001.lean#L314) |
+| [龙岩市实施林长制条例](原文/龙岩市实施林长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a060e64960ccb) | 26 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域和事项](条文补录301.lean#L108) · [第 3 条 · 并列原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 直接负责事项](条文补录801.lean#L86) · [第 5 条 · 加强工作](条文补录1701.lean#L38) · [6](龙岩市实施林长制条例.lean#L41) · [第 7 条 · 可选组织及规划](条文补录3101.lean#L110) · [第 8 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 10 条 · 原列首项的适用要件与按项核对明列职责](条文补录21901.lean#L12) · [第 11 条 · 连续编号分项核对·职责清单中适用项目的记录](条文补录15401.lean#L63) · [第 12 条 · 清单职责适用](条文补录2001.lean#L41) · [第 13 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 14 条 · 分期最低次数核对](条文补录5701.lean#L25) · [第 15 条 · 并列行为核对](条文补录2301.lean#L54) · [第 16 条 · 单独分句中的履行义务](条文补录16401.lean#L47) · [第 17 条 · 根据实际情况办理](条文补录1801.lean#L12) · [第 18 条 · 并列三项任务](条文补录1101.lean#L39) · [第 19 条 · 社会公开](条文补录1201.lean#L104) · [第 20 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 21 条 · 明示途径核对](条文补录2701.lean#L64) · [第 22 条 · 办理管理主体](条文补录2201.lean#L25) · [23](龙岩市实施林长制条例.lean#L11) · [第 24 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [第 25 条 · 本项后果与明列前提下的处分对象及认定核对](条文补录19301.lean#L10) · [第 26 条 · 施行日](条文补录001.lean#L314) |
 | [龙岩市实施河长制条例](原文/龙岩市实施河长制条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a19b7a087a4e03) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L126) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 5 条 · 并列两项任务](条文补录1101.lean#L52) · [第 6 条 · 政策表述与事项](条文补录1901.lean#L13) · [7](龙岩市实施河长制条例.lean#L11) · [8](龙岩市实施河长制条例.lean#L35) · [第 9 条 · 分项义务](条文补录301.lean#L142) · [第 10 条 · 分项义务](条文补录301.lean#L162) · [第 11 条 · 分项义务](条文补录301.lean#L182) · [第 12 条 · 分项义务](条文补录301.lean#L201) · [第 13 条 · 分项义务](条文补录301.lean#L221) · [第 14 条 · 分项义务](条文补录301.lean#L243) · [第 15 条 · 周期办理](条文补录1201.lean#L117) · [第 16 条 · 条件义务](条文补录401.lean#L184) · [第 17 条 · 组织职责核对](条文补录2801.lean#L117) · [第 18 条 · 按项核对办理要求](条文补录9301.lean#L97) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 20 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 21 条 · 并列义务](条文补录401.lean#L197) · [第 22 条 · 义务](行为规范001.lean#L99) · [第 23 条 · 并列三项任务](条文补录1101.lean#L65) · [第 24 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 25 条 · 周期办理](条文补录1201.lean#L130) · [第 26 条 · 制定文件](条文补录1601.lean#L77) · [第 27 条 · 两条可选路径核对](条文补录5301.lean#L11) · [第 28 条 · 列举行为择一核对](条文补录4201.lean#L53) · [第 29 条 · 任一情形](条文补录001.lean#L327) · [第 30 条 · 任一情形](条文补录001.lean#L344) · [第 31 条 · 参照执行与事项核对](条文补录8501.lean#L25) · [第 32 条 · 施行日](条文补录14201.lean#L31) |
 | [龙岩市客家文化保护条例](原文/龙岩市客家文化保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181844232f701852a0668da6cfa) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [第 2 条 · 完整前件与适用依据分支](条文补录13201.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L48) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L92) · [第 6 条 · 义务](行为规范001.lean#L106) · [第 7 条 · 报批后两项程序核对](条文补录4501.lean#L12) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 9 条 · 义务](行为规范001.lean#L110) · [第 10 条 · 衔接关系核对](条文补录2701.lean#L77) · [第 11 条 · 条件禁止](条文补录401.lean#L210) · [第 12 条 · 层级履行核对](条文补录4701.lean#L13) · [第 13 条 · 会同办理](条文补录1201.lean#L143) · [第 14 条 · 数量下限](条文补录101.lean#L88) · [第 15 条 · 列明手段与对应事项核对](条文补录9001.lean#L26) · [第 16 条 · 及时办理](条文补录1201.lean#L156) · [第 17 条 · 按项核对明列职责](条文补录9301.lean#L114) · [第 18 条 · 鼓励事项](条文补录1501.lean#L26) · [第 19 条 · 支持事项](条文补录1501.lean#L40) · [第 20 条 · 可选行为及其限定核对](条文补录7601.lean#L108) · [第 21 条 · 鼓励事项](条文补录1501.lean#L54) · [22](龙岩市客家文化保护条例.lean#L11) · [第 23 条 · 鼓励事项](条文补录1501.lean#L68) · [第 24 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 25 条 · 鼓励事项](条文补录1501.lean#L82) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 27 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 28 条 · 鼓励事项](条文补录1501.lean#L96) · [第 29 条 · 并列两项任务](条文补录1101.lean#L78) · [第 30 条 · 主体许可行为](条文补录901.lean#L64) · [第 31 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 32 条 · 义务](行为规范001.lean#L114) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 34 条 · 支持事项](条文补录1501.lean#L110) · [第 35 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 36 条 · 条件许可行为](条文补录901.lean#L77) · [第 37 条 · 罚款区间](条文补录001.lean#L361) · [第 38 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 39 条 · 罚款区间](数值规则.lean#L50) · [第 40 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 41 条 · 法律法规转致](条文补录1001.lean#L91) · [第 42 条 · 施行日](条文补录001.lean#L374) |
 | [龙岩市扬尘污染防治条例](原文/龙岩市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19b7af4e40aff) | 37 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 地域和事项](条文补录301.lean#L290) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L26) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L118) · [第 6 条 · 直接负责事项](条文补录801.lean#L101) · [第 7 条 · 并列行为核对](条文补录2301.lean#L68) · [第 8 条 · 明确事项核对](条文补录3001.lean#L12) · [第 9 条 · 列举前两项分别核对](条文补录6101.lean#L11) · [第 10 条 · 列举前两项分别核对](条文补录6101.lean#L28) · [第 11 条 · 清单义务适用](条文补录2001.lean#L55) · [第 12 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 13 条 · 清单义务适用](条文补录2001.lean#L69) · [第 14 条 · 清单义务适用](条文补录2001.lean#L83) · [第 15 条 · 义务和义务分句分别核对](条文补录10301.lean#L12) · [第 16 条 · 清单义务适用](条文补录2001.lean#L97) · [第 17 条 · 清单义务适用](条文补录2001.lean#L111) · [第 18 条 · 条件下的两项义务](条文补录601.lean#L131) · [第 19 条 · 加强工作力度核对](条文补录2801.lean#L130) · [第 20 条 · 并列行为核对](条文补录2301.lean#L82) · [第 21 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 22 条 · 义务限定核对·行为方式](条文补录10001.lean#L12) · [第 23 条 · 逐项履行核对](条文补录4301.lean#L28) · [第 24 条 · 同案两步履行核对](条文补录6001.lean#L25) · [第 25 条 · 并列行为核对](条文补录2301.lean#L96) · [26](龙岩市扬尘污染防治条例.lean#L11) · [第 27 条 · 同一记录可选事项核对](条文补录6701.lean#L59) · [第 28 条 · 办理程度核对](条文补录2501.lean#L65) · [第 29 条 · 义务](行为规范001.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L16) · [第 31 条 · 义务](行为规范001.lean#L20) · [第 32 条 · 组织活动](条文补录1701.lean#L51) · [第 33 条 · 并列三项任务](条文补录1101.lean#L91) · [第 34 条 · 法律法规转致](条文补录1001.lean#L130) · [第 35 条 · 单独分句中的禁止行为](条文补录16401.lean#L65) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L67) · [第 37 条 · 施行日](条文补录14401.lean#L28) |
-| [龙岩市文明行为促进条例](原文/龙岩市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a19b7785174df1) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L306) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 分项义务](条文补录301.lean#L322) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 7 条 · 办理程度核对](条文补录2501.lean#L78) · [第 8 条 · 义务](行为规范001.lean#L136) · [第 9 条 · 办理程度核对](条文补录2501.lean#L91) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 11 条 · 按引导语核对前两项义务](条文补录16301.lean#L79) · [第 12 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L97) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 14 条 · 按引导语核对前两项义务](条文补录16301.lean#L96) · [第 15 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L92) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L108) · [19](龙岩市文明行为促进条例.lean#L11) · [第 21 条 · 层级履行核对](条文补录4701.lean#L28) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 24 条 · 义务](行为规范001.lean#L140) · [第 25 条 · 义务](行为规范001.lean#L144) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 27 条 · 制定文件](条文补录1601.lean#L90) · [第 28 条 · 鼓励事项](条文补录1501.lean#L138) · [第 29 条 · 义务](行为规范001.lean#L148) · [第 30 条 · 会同办理](条文补录1201.lean#L182) · [31](龙岩市文明行为促进条例.lean#L27) · [第 32 条 · 周期办理](条文补录1201.lean#L195) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 34 条 · 可选行为记录](条文补录9901.lean#L12) · [第 35 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 36 条 · 健全或完善事项](条文补录1601.lean#L103) · [第 37 条 · 依法许可事项核对](条文补录5501.lean#L12) · [第 38 条 · 可选办理方式](条文补录3101.lean#L138) · [第 39 条 · 条件权利行使](条文补录901.lean#L90) · [第 40 条 · 任一情形](条文补录001.lean#L533) · [第 41 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 42 条 · 任一情形](条文补录001.lean#L550) · [第 43 条 · 罚款区间](数值规则.lean#L78) · [第 44 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L11) · [第 45 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 46 条 · 罚款区间](条文补录001.lean#L568) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 49 条 · 法律法规转致](条文补录1001.lean#L143) · [第 50 条 · 施行日](条文补录14201.lean#L45) |
+| [龙岩市文明行为促进条例](原文/龙岩市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a144173201a19b7785174df1) | 50 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L146) · [第 2 条 · 地域和事项](条文补录301.lean#L306) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L41) · [第 4 条 · 协同原则与两端核对](条文补录7701.lean#L11) · [第 5 条 · 分项义务](条文补录301.lean#L322) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L131) · [第 7 条 · 办理程度核对](条文补录2501.lean#L78) · [第 8 条 · 义务](行为规范001.lean#L136) · [第 9 条 · 办理程度核对](条文补录2501.lean#L91) · [第 10 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 11 条 · 按引导语核对前两项义务](条文补录16301.lean#L79) · [第 12 条 · 连续编号分项核对·逐项要求的履行记录](条文补录15401.lean#L97) · [第 13 条 · 逐项履行核对](条文补录4301.lean#L44) · [第 14 条 · 按引导语核对前两项义务](条文补录16301.lean#L96) · [第 15 条 · 逐项履行核对](条文补录4301.lean#L60) · [第 16 条 · 逐项履行核对](条文补录4301.lean#L76) · [第 17 条 · 逐项履行核对](条文补录4301.lean#L92) · [第 18 条 · 逐项履行核对](条文补录4301.lean#L108) · [19](龙岩市文明行为促进条例.lean#L11) · [20](龙岩市文明行为促进条例.lean#L54) · [第 21 条 · 层级履行核对](条文补录4701.lean#L28) · [第 22 条 · 鼓励与支持事项](条文补录1501.lean#L124) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 24 条 · 义务](行为规范001.lean#L140) · [第 25 条 · 义务](行为规范001.lean#L144) · [第 26 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 27 条 · 制定文件](条文补录1601.lean#L90) · [第 28 条 · 鼓励事项](条文补录1501.lean#L138) · [第 29 条 · 义务](行为规范001.lean#L148) · [第 30 条 · 会同办理](条文补录1201.lean#L182) · [31](龙岩市文明行为促进条例.lean#L27) · [第 32 条 · 周期办理](条文补录1201.lean#L195) · [第 33 条 · 按引导语核对前两项的归属](条文补录16301.lean#L113) · [第 34 条 · 可选行为记录](条文补录9901.lean#L12) · [第 35 条 · 可选行为逐份记录核对](条文补录9101.lean#L30) · [第 36 条 · 健全或完善事项](条文补录1601.lean#L103) · [第 37 条 · 依法许可事项核对](条文补录5501.lean#L12) · [第 38 条 · 可选办理方式](条文补录3101.lean#L138) · [第 39 条 · 条件权利行使](条文补录901.lean#L90) · [第 40 条 · 任一情形](条文补录001.lean#L533) · [第 41 条 · 处理依据转引核对](条文补录13701.lean#L11) · [第 42 条 · 任一情形](条文补录001.lean#L550) · [第 43 条 · 罚款区间](数值规则.lean#L78) · [第 44 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L11) · [第 45 条 · 事项与原文指定办理方](条文补录18801.lean#L28) · [第 46 条 · 罚款区间](条文补录001.lean#L568) · [47](龙岩市文明行为促进条例.lean#L71) · [第 48 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 49 条 · 法律法规转致](条文补录1001.lean#L143) · [第 50 条 · 施行日](条文补录14201.lean#L45) |
 | [龙岩市暴雨灾害预警与响应条例](原文/龙岩市暴雨灾害预警与响应条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72c4f019a0605cece753e) | 47 | [1](龙岩市暴雨灾害预警与响应条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L344) · [3](龙岩市暴雨灾害预警与响应条例.lean#L23) · [第 4 条 · 层级职责核对](条文补录4701.lean#L43) · [第 5 条 · 并列义务](条文补录401.lean#L249) · [第 6 条 · 直接负责事项](条文补录801.lean#L116) · [第 7 条 · 义务](行为规范001.lean#L155) · [第 8 条 · 并列两项任务](条文补录1101.lean#L104) · [第 9 条 · 义务](行为规范001.lean#L159) · [第 10 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 层级履行核对](条文补录4701.lean#L58) · [12](龙岩市暴雨灾害预警与响应条例.lean#L35) · [13](龙岩市暴雨灾害预警与响应条例.lean#L47) · [第 14 条 · 义务](行为规范001.lean#L163) · [第 15 条 · 普遍禁止](条文补录701.lean#L144) · [第 16 条 · 阶段义务](条文补录501.lean#L41) · [17](龙岩市暴雨灾害预警与响应条例.lean#L63) · [18](龙岩市暴雨灾害预警与响应条例.lean#L75) · [第 19 条 · 及时办理](条文补录1201.lean#L208) · [20](龙岩市暴雨灾害预警与响应条例.lean#L96) · [第 21 条 · 组织职责核对](条文补录2801.lean#L143) · [第 22 条 · 加强工作力度核对](条文补录2801.lean#L156) · [第 23 条 · 义务](行为规范001.lean#L167) · [24](龙岩市暴雨灾害预警与响应条例.lean#L109) · [第 25 条 · 及时办理](条文补录1201.lean#L221) · [26](龙岩市暴雨灾害预警与响应条例.lean#L121) · [第 27 条 · 阶段义务](条文补录501.lean#L54) · [28](龙岩市暴雨灾害预警与响应条例.lean#L134) · [第 29 条 · 并列两项任务](条文补录1101.lean#L117) · [第 30 条 · 主体许可行为](条文补录901.lean#L103) · [第 31 条 · 义务](行为规范001.lean#L171) · [第 32 条 · 鼓励事项](条文补录1501.lean#L152) · [第 33 条 · 依指定依据办理](条文补录1201.lean#L234) · [第 34 条 · 并列两项任务](条文补录1101.lean#L130) · [第 35 条 · 普遍禁止](条文补录701.lean#L157) · [第 36 条 · 层级履行核对](条文补录4701.lean#L73) · [第 37 条 · 会同机构与办理环节](条文补录7501.lean#L11) · [第 38 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 39 条 · 与字限定与同案行为核对](条文补录8101.lean#L26) · [40](龙岩市暴雨灾害预警与响应条例.lean#L146) · [第 41 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 42 条 · 法律法规转致](条文补录1001.lean#L156) · [第 43 条 · 罚款区间](条文补录001.lean#L582) · [第 44 条 · 罚款上限](条文补录101.lean#L127) · [第 45 条 · 刑事责任分支](条文补录1001.lean#L169) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L182) · [47](施行日期.lean#L1) |
 | [龙岩市汀江保护条例](原文/龙岩市汀江保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19b7e91850b06) | 55 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 遵守执行核对](条文补录3801.lean#L40) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 4 条 · 义务](行为规范001.lean#L178) · [第 5 条 · 直接负责事项](条文补录801.lean#L131) · [第 6 条 · 鼓励与支持事项](条文补录1501.lean#L166) · [第 7 条 · 会同办理](条文补录1201.lean#L247) · [第 8 条 · 报批后两项程序核对](条文补录4501.lean#L25) · [第 9 条 · 义务](行为规范001.lean#L182) · [第 10 条 · 义务](行为规范001.lean#L186) · [第 11 条 · 义务](行为规范001.lean#L190) · [第 12 条 · 义务](行为规范001.lean#L194) · [第 13 条 · 组织活动](条文补录1701.lean#L64) · [第 14 条 · 会同办理](条文补录1201.lean#L260) · [第 15 条 · 加强工作](条文补录1701.lean#L77) · [第 16 条 · 并列三项任务](条文补录1101.lean#L143) · [第 17 条 · 加强工作](条文补录1701.lean#L90) · [第 18 条 · 适用语境与禁止行为](条文补录13801.lean#L45) · [第 19 条 · 条件义务](条文补录401.lean#L262) · [第 20 条 · 分项禁止](条文补录301.lean#L360) · [第 21 条 · 组织活动](条文补录1701.lean#L103) · [第 22 条 · 条件义务](条文补录401.lean#L275) · [第 23 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 24 条 · 义务](行为规范001.lean#L198) · [第 25 条 · 义务](行为规范001.lean#L202) · [第 26 条 · 义务](行为规范001.lean#L206) · [第 27 条 · 并列行为核对](条文补录2301.lean#L110) · [第 28 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 29 条 · 条件义务](条文补录401.lean#L288) · [第 30 条 · 条件履责分支核对](条文补录3701.lean#L82) · [第 31 条 · 并列行为核对](条文补录2301.lean#L124) · [第 32 条 · 组织开展活动](条文补录1701.lean#L116) · [第 33 条 · 禁止行为](条文补录001.lean#L597) · [第 34 条 · 义务](行为规范001.lean#L210) · [第 35 条 · 加强工作](条文补录1701.lean#L129) · [第 36 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L29) · [第 37 条 · 义务](行为规范001.lean#L214) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L116) · [39](龙岩市汀江保护条例.lean#L11) · [第 40 条 · 义务](行为规范001.lean#L218) · [第 41 条 · 义务](行为规范001.lean#L222) · [第 42 条 · 并列两项任务](条文补录1101.lean#L156) · [第 43 条 · 义务](行为规范001.lean#L226) · [第 44 条 · 义务](行为规范001.lean#L230) · [第 45 条 · 两项政策用词核对](条文补录6401.lean#L29) · [第 46 条 · 周期办理](条文补录1201.lean#L273) · [第 47 条 · 法律法规转致](条文补录1001.lean#L195) · [第 48 条 · 任一情形](条文补录001.lean#L616) · [第 49 条 · 罚款区间](数值规则.lean#L92) · [第 50 条 · 罚款区间](条文补录001.lean#L631) · [第 51 条 · 任一情形](条文补录001.lean#L645) · [第 52 条 · 刑事责任分支](条文补录1001.lean#L208) · [第 53 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L56) · [第 54 条 · 参照执行与事项核对](条文补录8501.lean#L39) · [第 55 条 · 施行日](条文补录14201.lean#L59) |
 | [龙岩市海绵城市条例](原文/龙岩市海绵城市条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b2884d0018b425562295fc9) | 34 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L30) · [2](龙岩市海绵城市条例.lean#L11) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L26) · [第 4 条 · 同一记录办理事项核对](条文补录6701.lean#L75) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 6 条 · 职责分工事项](条文补录801.lean#L146) · [第 7 条 · 单位及个人监督权核对](条文补录4001.lean#L56) · [第 8 条 · 义务](行为规范001.lean#L237) · [第 9 条 · 阶段义务](条文补录501.lean#L67) · [第 10 条 · 义务](行为规范001.lean#L241) · [第 11 条 · 义务](行为规范001.lean#L245) · [第 12 条 · 明确事项核对](条文补录3001.lean#L25) · [第 13 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 14 条 · 按项核对办理要求](条文补录9301.lean#L131) · [第 15 条 · 办理程度核对](条文补录2501.lean#L117) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 17 条 · 义务](行为规范001.lean#L249) · [第 18 条 · 当时履责分支核对](条文补录3701.lean#L96) · [第 19 条 · 条件义务](条文补录401.lean#L301) · [第 20 条 · 义务](行为规范001.lean#L253) · [第 21 条 · 阶段义务](条文补录501.lean#L80) · [22](龙岩市海绵城市条例.lean#L23) · [23](龙岩市海绵城市条例.lean#L40) · [24](龙岩市海绵城市条例.lean#L53) · [第 25 条 · 并列三项任务](条文补录1101.lean#L169) · [第 26 条 · 义务](行为规范001.lean#L257) · [第 27 条 · 义务](行为规范001.lean#L261) · [第 28 条 · 义务](行为规范001.lean#L265) · [第 29 条 · 义务](行为规范001.lean#L269) · [第 30 条 · 义务](行为规范001.lean#L273) · [第 31 条 · 法律法规转致](条文补录1001.lean#L221) · [第 32 条 · 处罚条件及认定核对](条文补录13701.lean#L29) · [第 33 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 34 条 · 施行日](条文补录001.lean#L662) |
 | [龙岩市烟花爆竹燃放管理条例](原文/龙岩市烟花爆竹燃放管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a19b7fc5150b0d) | 32 | [1](龙岩市烟花爆竹燃放管理条例.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L382) · [3](龙岩市烟花爆竹燃放管理条例.lean#L23) · [4](龙岩市烟花爆竹燃放管理条例.lean#L35) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 乡镇和街道职责](条文补录701.lean#L170) · [第 7 条 · 义务](行为规范001.lean#L280) · [8](龙岩市烟花爆竹燃放管理条例.lean#L47) · [9](龙岩市烟花爆竹燃放管理条例.lean#L61) · [第 10 条 · 条件义务](条文补录401.lean#L314) · [11](龙岩市烟花爆竹燃放管理条例.lean#L84) · [12](龙岩市烟花爆竹燃放管理条例.lean#L96) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L286) · [第 14 条 · 分项义务](条文补录301.lean#L398) · [15](龙岩市烟花爆竹燃放管理条例.lean#L109) · [16](龙岩市烟花爆竹燃放管理条例.lean#L121) · [17](龙岩市烟花爆竹燃放管理条例.lean#L135) · [18](龙岩市烟花爆竹燃放管理条例.lean#L147) · [19](龙岩市烟花爆竹燃放管理条例.lean#L159) · [20](龙岩市烟花爆竹燃放管理条例.lean#L171) · [第 21 条 · 及时办理](条文补录1201.lean#L299) · [第 22 条 · 法律法规转致](条文补录1001.lean#L247) · [第 23 条 · 条件义务](条文补录401.lean#L327) · [24](龙岩市烟花爆竹燃放管理条例.lean#L183) · [第 25 条 · 罚款区间](条文补录001.lean#L675) · [第 26 条 · 罚款区间](条文补录001.lean#L689) · [第 27 条 · 罚款区间](数值规则.lean#L106) · [第 28 条 · 罚款区间](条文补录001.lean#L703) · [第 29 条 · 罚款区间](条文补录001.lean#L716) · [第 30 条 · 罚款区间](条文补录001.lean#L729) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L260) · [32](龙岩市烟花爆竹燃放管理条例.lean#L198) |
 | [龙岩市红色文化遗存保护条例](原文/龙岩市红色文化遗存保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=4028abcc612777930161282cf74f701e) | 41 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L48) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L26) · [3](龙岩市红色文化遗存保护条例.lean#L11) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L71) · [第 5 条 · 直接负责事项](条文补录801.lean#L191) · [第 6 条 · 义务](行为规范001.lean#L298) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L155) · [8](龙岩市红色文化遗存保护条例.lean#L28) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L71) · [第 10 条 · 加强工作](条文补录1701.lean#L142) · [第 11 条 · 并列四项任务](条文补录1101.lean#L182) · [第 12 条 · 报告报送要求](条文补录2401.lean#L50) · [第 13 条 · 义务](行为规范001.lean#L302) · [第 14 条 · 组织实施主体](条文补录2201.lean#L51) · [第 15 条 · 日数余量](条文补录001.lean#L809) · [第 16 条 · 义务](行为规范001.lean#L306) · [第 17 条 · 义务](行为规范001.lean#L310) · [第 18 条 · 条件下的义务与禁止](条文补录601.lean#L183) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L52) · [20](龙岩市红色文化遗存保护条例.lean#L40) · [第 21 条 · 条件下的两项义务](条文补录601.lean#L196) · [第 22 条 · 擅自行为限制](条文补录1301.lean#L65) · [第 23 条 · 条件下的义务与禁止](条文补录601.lean#L209) · [第 24 条 · 加强工作力度核对](条文补录2801.lean#L169) · [第 25 条 · 层级职责核对](条文补录4701.lean#L88) · [第 26 条 · 及时办理](条文补录1201.lean#L312) · [第 27 条 · 并列两项任务](条文补录1101.lean#L195) · [第 28 条 · 鼓励事项](条文补录1501.lean#L222) · [第 29 条 · 鼓励事项](条文补录1501.lean#L236) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 31 条 · 鼓励事项](条文补录1501.lean#L250) · [第 32 条 · 两项义务分句核对](条文补录4901.lean#L12) · [第 33 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 34 条 · 层级履行核对](条文补录4701.lean#L103) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L299) · [第 36 条 · 任一情形](条文补录001.lean#L823) · [第 37 条 · 罚款区间](数值规则.lean#L133) · [第 38 条 · 罚款区间](条文补录001.lean#L845) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L312) · [第 40 条 · 参照执行与事项核对](条文补录8501.lean#L67) · [第 41 条 · 施行日](条文补录001.lean#L858) |
 | [龙岩市长汀历史文化名城保护条例](原文/龙岩市长汀历史文化名城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd401757278f3954077) | 48 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L40) · [第 3 条 · 并列原则核对](条文补录1401.lean#L130) · [第 4 条 · 机构身份与职责记录](条文补录13401.lean#L28) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 分项义务](条文补录301.lean#L522) · [第 7 条 · 指定主体实际经办的核对](条文补录14202.lean#L10) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 10 条 · 加强工作力度核对](条文补录2801.lean#L182) · [第 11 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 13 条 · 义务](行为规范001.lean#L317) · [第 14 条 · 事前履责分支核对](条文补录3701.lean#L110) · [第 15 条 · 期限余量](数值规则.lean#L146) · [第 16 条 · 分句条件义务](条文补录601.lean#L222) · [第 17 条 · 义务](行为规范001.lean#L321) · [第 18 条 · 支持职责核对](条文补录2801.lean#L195) · [第 19 条 · 逐项履行核对](条文补录4301.lean#L140) · [第 20 条 · 单项禁止记录核对](条文补录10101.lean#L32) · [第 21 条 · 按项核对办理要求](条文补录9301.lean#L148) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L78) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L91) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L104) · [25](龙岩市长汀历史文化名城保护条例.lean#L11) · [第 26 条 · 义务](行为规范001.lean#L325) · [第 27 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 28 条 · 完整前件与适用依据分支](条文补录14801.lean#L11) · [第 29 条 · 义务](行为规范001.lean#L329) · [第 30 条 · 同一记录办理事项核对](条文补录6701.lean#L91) · [第 31 条 · 按引导语核对前两项的归属](条文补录16301.lean#L130) · [32](龙岩市长汀历史文化名城保护条例.lean#L30) · [第 33 条 · 义务](行为规范001.lean#L333) · [第 34 条 · 义务](行为规范001.lean#L337) · [第 35 条 · 义务](行为规范001.lean#L341) · [第 36 条 · 规划方案核对](条文补录1401.lean#L143) · [第 37 条 · 加强工作力度核对](条文补录2801.lean#L208) · [第 38 条 · 并列行为核对](条文补录2301.lean#L138) · [第 39 条 · 义务](行为规范001.lean#L345) · [第 40 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 41 条 · 义务](行为规范001.lean#L349) · [第 42 条 · 法律法规转致](条文补录1001.lean#L325) · [第 43 条 · 罚款区间](条文补录001.lean#L871) · [第 44 条 · 罚款区间](条文补录001.lean#L888) · [第 45 条 · 罚款区间](条文补录001.lean#L901) · [第 46 条 · 处分对象与直接责任核对](条文补录8701.lean#L27) · [第 47 条 · 按引导语核对前两项的归属](条文补录16301.lean#L147) · [第 48 条 · 施行日](条文补录001.lean#L914) |
-| [龙岩市长汀水土流失区生态文明建设促进条例](原文/龙岩市长汀水土流失区生态文明建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420174250103387176) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 并列行为核对](条文补录2301.lean#L152) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 8 条 · 义务](行为规范001.lean#L356) · [第 9 条 · 分句条件义务](条文补录601.lean#L235) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 12 条 · 机构身份与应办事项记录](条文补录13401.lean#L46) · [第 13 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L114) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 15 条 · 条件义务](条文补录401.lean#L340) · [第 16 条 · 条件义务](条文补录401.lean#L353) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [18](龙岩市长汀水土流失区生态文明建设促进条例.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L366) · [第 20 条 · 阶段义务](条文补录501.lean#L93) · [第 21 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 22 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 23 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 24 条 · 并列四项任务](条文补录1101.lean#L208) · [第 25 条 · 义务](行为规范001.lean#L360) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 27 条 · 义务](行为规范001.lean#L364) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 29 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 31 条 · 办理程度核对](条文补录2501.lean#L143) · [第 32 条 · 义务](行为规范001.lean#L368) · [第 33 条 · 并列两项任务](条文补录1101.lean#L221) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 35 条 · 加强工作](条文补录1701.lean#L155) · [第 36 条 · 加强工作](条文补录1701.lean#L168) · [第 37 条 · 办理依据核对](条文补录3801.lean#L54) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 39 条 · 主语或事项与履行记录](条文补录10701.lean#L103) · [第 40 条 · 并列行为核对](条文补录2301.lean#L166) · [第 41 条 · 倍数罚款](条文补录101.lean#L170) · [第 42 条 · 罚款区间](数值规则.lean#L159) · [第 43 条 · 列举行为择一核对](条文补录4201.lean#L95) · [第 44 条 · 法律法规转致](条文补录1001.lean#L338) · [第 45 条 · 参照执行与事项核对](条文补录8501.lean#L95) · [第 46 条 · 施行日](条文补录001.lean#L927) |
+| [龙岩市长汀水土流失区生态文明建设促进条例](原文/龙岩市长汀水土流失区生态文明建设促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081736ba7420174250103387176) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L206) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L81) · [第 3 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 5 条 · 直接负责事项](条文补录801.lean#L221) · [第 6 条 · 并列行为核对](条文补录2301.lean#L152) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 8 条 · 义务](行为规范001.lean#L356) · [第 9 条 · 分句条件义务](条文补录601.lean#L235) · [第 10 条 · 条件履责分支核对](条文补录3701.lean#L124) · [第 11 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 12 条 · 机构身份与应办事项记录](条文补录13401.lean#L46) · [第 13 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L114) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 15 条 · 条件义务](条文补录401.lean#L340) · [第 16 条 · 条件义务](条文补录401.lean#L353) · [第 17 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [18](龙岩市长汀水土流失区生态文明建设促进条例.lean#L11) · [第 19 条 · 条件义务](条文补录401.lean#L366) · [第 20 条 · 阶段义务](条文补录501.lean#L93) · [第 21 条 · 两项义务分句核对](条文补录4901.lean#L29) · [第 22 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 23 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 24 条 · 并列四项任务](条文补录1101.lean#L208) · [第 25 条 · 义务](行为规范001.lean#L360) · [第 26 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 27 条 · 义务](行为规范001.lean#L364) · [第 28 条 · 条件履责分支核对](条文补录3701.lean#L138) · [第 29 条 · 行动合法性核对](条文补录2501.lean#L130) · [第 30 条 · 按并列称谓核对人员和机关范围](条文补录30301.lean#L8) · [第 31 条 · 办理程度核对](条文补录2501.lean#L143) · [第 32 条 · 义务](行为规范001.lean#L368) · [第 33 条 · 并列两项任务](条文补录1101.lean#L221) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 35 条 · 加强工作](条文补录1701.lean#L155) · [第 36 条 · 加强工作](条文补录1701.lean#L168) · [第 37 条 · 办理依据核对](条文补录3801.lean#L54) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 39 条 · 主语或事项与履行记录](条文补录10701.lean#L103) · [第 40 条 · 并列行为核对](条文补录2301.lean#L166) · [第 41 条 · 倍数罚款](条文补录101.lean#L170) · [第 42 条 · 罚款区间](数值规则.lean#L159) · [第 43 条 · 列举行为择一核对](条文补录4201.lean#L95) · [第 44 条 · 法律法规转致](条文补录1001.lean#L338) · [第 45 条 · 参照执行与事项核对](条文补录8501.lean#L95) · [第 46 条 · 施行日](条文补录001.lean#L927) |
 | [龙岩市饮用水水源保护条例](原文/龙岩市饮用水水源保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19b78f5c30bbc) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 地域和事项](条文补录301.lean#L546) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L66) · [第 4 条 · 原则适用核对](条文补录3801.lean#L68) · [第 5 条 · 乡镇和街道职责](条文补录701.lean#L196) · [第 6 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 7 条 · 村居委员会职责](条文补录701.lean#L209) · [第 8 条 · 并列三项任务](条文补录1101.lean#L234) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L86) · [第 10 条 · 层级履行核对](条文补录4701.lean#L118) · [第 11 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 12 条 · 制度建设动作核对](条文补录7201.lean#L11) · [第 13 条 · 制定编制主体](条文补录2201.lean#L64) · [第 14 条 · 义务](行为规范001.lean#L375) · [第 15 条 · 禁止行为](条文补录001.lean#L940) · [第 16 条 · 分项禁止](条文补录301.lean#L562) · [第 17 条 · 分项禁止](条文补录301.lean#L591) · [第 18 条 · 条件义务](条文补录401.lean#L379) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L194) · [第 20 条 · 事前履责分支核对](条文补录3701.lean#L152) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L79) · [第 22 条 · 义务](行为规范001.lean#L379) · [23](龙岩市饮用水水源保护条例.lean#L11) · [第 25 条 · 明示途径核对](条文补录2701.lean#L103) · [第 26 条 · 周期办理](条文补录1201.lean#L325) · [第 27 条 · 加强工作](条文补录1701.lean#L181) · [第 28 条 · 组织职责核对](条文补录2801.lean#L221) · [第 29 条 · 分句条件义务](条文补录601.lean#L248) · [第 30 条 · 组织活动](条文补录1701.lean#L194) · [第 31 条 · 并列两项任务](条文补录1101.lean#L247) · [第 32 条 · 加强工作](条文补录1701.lean#L207) · [第 33 条 · 会同办理](条文补录1201.lean#L338) · [第 34 条 · 法律法规转致](条文补录1001.lean#L351) · [第 35 条 · 分句条件义务](条文补录601.lean#L261) · [第 36 条 · 罚款区间](数值规则.lean#L172) · [第 37 条 · 罚款区间](条文补录001.lean#L963) · [第 38 条 · 列举情形择一核对](条文补录4201.lean#L109) · [第 39 条 · 施行日](条文补录14201.lean#L73) |
 | [龙岩市农村人居环境治理条例](原文/龙岩市农村人居环境治理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19b7cbb410bcc) | 59 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L30) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 原则适用核对](条文补录3801.lean#L12) · [第 5 条 · 义务](行为规范001.lean#L34) · [第 6 条 · 直接负责事项](条文补录801.lean#L26) · [第 7 条 · 义务](行为规范001.lean#L38) · [第 8 条 · 各级职责](条文补录701.lean#L27) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 11 条 · 义务](行为规范001.lean#L42) · [第 12 条 · 会同办理](条文补录1201.lean#L78) · [第 13 条 · 行动与明示依据核对](条文补录2501.lean#L39) · [第 14 条 · 义务](行为规范001.lean#L46) · [第 15 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 16 条 · 标准规范核对](条文补录1401.lean#L26) · [第 17 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 18 条 · 乡镇和街道职责](条文补录701.lean#L40) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 20 条 · 并列义务](条文补录401.lean#L93) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 22 条 · 义务](行为规范001.lean#L50) · [第 23 条 · 义务](行为规范001.lean#L54) · [第 24 条 · 并列行为核对](条文补录2301.lean#L40) · [第 25 条 · 引导职责核对](条文补录2801.lean#L52) · [第 26 条 · 按项核对办理要求](条文补录9301.lean#L63) · [第 27 条 · 禁止行为](条文补录001.lean#L69) · [第 28 条 · 义务](行为规范001.lean#L58) · [第 29 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 30 条 · 乡镇和街道职责](条文补录701.lean#L66) · [第 31 条 · 按项核对办理规定](条文补录9301.lean#L80) · [第 32 条 · 乡镇和街道职责](条文补录701.lean#L79) · [第 33 条 · 分项义务](条文补录301.lean#L46) · [第 34 条 · 连续编号分项核对·列举禁令的行为命中](条文补录15401.lean#L29) · [第 35 条 · 义务](行为规范001.lean#L62) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 37 条 · 鼓励事项](条文补录1501.lean#L12) · [第 38 条 · 完整引文语境下的履行义务](条文补录17801.lean#L11) · [第 39 条 · 禁止行为](条文补录001.lean#L85) · [第 40 条 · 义务](行为规范001.lean#L66) · [第 41 条 · 规定要求核对](条文补录1401.lean#L39) · [第 42 条 · 加强工作力度核对](条文补录2801.lean#L65) · [第 43 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 44 条 · 分项禁止](条文补录301.lean#L66) · [第 45 条 · 推进职责核对](条文补录2801.lean#L78) · [第 46 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 47 条 · 同一事项的两项地方行动记录](条文补录15601.lean#L12) · [第 48 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 49 条 · 并列两项任务](条文补录1101.lean#L26) · [第 50 条 · 指导职责核对](条文补录2801.lean#L91) · [第 51 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 52 条 · 清单禁止适用](条文补录2001.lean#L27) · [第 53 条 · 法律法规转致](条文补录1001.lean#L26) · [第 54 条 · 后续条件和初始情形分开核对](条文补录12501.lean#L12) · [第 55 条 · 罚款区间](条文补录001.lean#L104) · [第 56 条 · 罚款区间](数值规则.lean#L11) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 59 条 · 施行日](条文补录14401.lean#L14) |
 | [龙岩市奇和洞遗址保护条例](原文/龙岩市奇和洞遗址保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817d283644017d370f5df33a0a) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录12701.lean#L30) · [第 4 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 5 条 · 职责分工事项](条文补录801.lean#L71) · [第 6 条 · 分项义务](条文补录301.lean#L86) · [第 7 条 · 规划方案核对](条文补录1401.lean#L52) · [第 8 条 · 明列依据与办理记录核对](条文补录7401.lean#L11) · [第 9 条 · 禁止行为](条文补录001.lean#L243) · [第 10 条 · 行动合法性核对](条文补录2501.lean#L52) · [第 11 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 12 条 · 立即办理](条文补录1201.lean#L91) · [第 13 条 · 禁止行为与对象同案核对](条文补录7601.lean#L92) · [第 14 条 · 义务](行为规范001.lean#L84) · [第 15 条 · 义务](行为规范001.lean#L88) · [第 16 条 · 义务](行为规范001.lean#L92) · [第 17 条 · 规划方案核对](条文补录1401.lean#L65) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 19 条 · 并列原则分项复核](条文补录5901.lean#L26) · [第 20 条 · 条件义务](条文补录401.lean#L171) · [第 21 条 · 加强工作力度核对](条文补录2801.lean#L104) · [第 22 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 23 条 · 条件履责分支核对](条文补录3701.lean#L68) · [第 24 条 · 罚款区间](条文补录001.lean#L266) · [第 25 条 · 罚款区间](数值规则.lean#L37) · [第 26 条 · 任一情形](条文补录001.lean#L282) · [第 27 条 · 法律法规转致](条文补录1001.lean#L78) · [第 28 条 · 施行日](条文补录001.lean#L301) |

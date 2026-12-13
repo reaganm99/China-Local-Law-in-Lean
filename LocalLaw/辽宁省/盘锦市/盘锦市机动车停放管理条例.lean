@@ -75,3 +75,37 @@ example : parkingFineAmount true true true true = 100 := by decide
 example : parkingFineAmount true false false false = 0 := by decide
 
 end LocalLaw.«辽宁省».«盘锦市».«盘锦市机动车停放管理条例»
+
+
+/- 《盘锦市机动车停放管理条例》
+盘锦市人民代表大会常务委员会 · 索引公布日 2024-10-09，施行日 2024-12-01
+https://flk.npc.gov.cn/detail?id=ff808181927f12760193519d64605d85
+-/
+
+namespace LocalLaw.«辽宁省».«盘锦市».«盘锦市机动车停放管理条例».Extra5
+
+/- 原文
+第五条　公安机关交通管理、自然资源、发展改革、住房和城乡建设、民政、城市管理行政执法、市场监督管理、应急管理、交通运输等部门，按照各自职责，做好机动车停放管理的相关工作。
+-/
+
+/- 全文。列举的部门在各自职责内承担机动车停放管理相关工作，其他部门可依法具有相关职责。 -/
+inductive ParkingAuthority where
+  | trafficPolice | naturalResources | developmentReform | housingConstruction
+  | civilAffairs | urbanEnforcement | marketRegulation | emergencyManagement
+  | transport | other
+  deriving DecidableEq
+
+def parkingManagementDuty (authority : ParkingAuthority)
+    (withinRemit otherRelevantDepartment : Bool) : Bool :=
+  withinRemit && (authority != .other || otherRelevantDepartment)
+
+theorem naturalResourcesWithinRemit (withinRemit : Bool) :
+    parkingManagementDuty .naturalResources withinRemit false = withinRemit := by
+  cases withinRemit <;> decide
+
+example : parkingManagementDuty .trafficPolice true false = true := by decide
+example : parkingManagementDuty .transport false false = false := by decide
+example : parkingManagementDuty .other true true = true := by decide
+example : parkingManagementDuty .other true false = false := by decide
+
+end LocalLaw.«辽宁省».«盘锦市».«盘锦市机动车停放管理条例».Extra5

@@ -41,3 +41,44 @@ example : scenicWaterActivityProhibited true true false false true false = false
 example : scenicWaterActivityProhibited true true false false false true = false := by decide
 
 end LocalLaw.«山东省».«泰安市».«泰山风景名胜区生态保护条例»
+
+
+/- 《泰山风景名胜区生态保护条例》
+泰安市人民代表大会常务委员会 · 索引公布日 2018-01-23，施行日 2018-05-01
+https://flk.npc.gov.cn/detail?id=2c90e5b9617a3e490161db626a930cad
+-/
+
+namespace LocalLaw.«山东省».«泰安市».«泰山风景名胜区生态保护条例».Extra5
+
+/- 原文
+第五条　市住房和城乡建设、发展改革、教育、公安、民政、财政、国土资源、规划、交通运输、水利和渔业、农业、文化广电新闻出版、环境保护、民族宗教、林业、旅游、食品药品监管、工商行政管理、城市管理等有关部门按照各自职责，配合做好泰山景区生态保护工作。
+-/
+
+/- 市有关部门在各自职责范围内配合泰山景区生态保护。列举的市部门及其他有关部门，按各自职责配合做好景区生态保护工作。 -/
+inductive MunicipalDepartment where
+  | housingConstruction | developmentReform | education | publicSecurity
+  | civilAffairs | finance | landResources | planning | transport
+  | waterFisheries | agriculture | cultureMediaPublishing | environmentalProtection
+  | ethnicReligiousAffairs | forestry | tourism | foodDrugRegulation
+  | industryCommerceAdministration | urbanManagement | other (relevant : Bool)
+
+def isRelevantDepartment : MunicipalDepartment → Bool
+  | .other relevant => relevant
+  | _ => true
+
+def mustAssistTaishanEcologicalProtection
+    (department : MunicipalDepartment) (withinOwnDuties : Bool) : Bool :=
+  isRelevantDepartment department && withinOwnDuties
+
+theorem listed_department_cooperates_iff_within_duties
+    (department : MunicipalDepartment) (withinOwnDuties : Bool)
+    (listed : isRelevantDepartment department = true) :
+    mustAssistTaishanEcologicalProtection department withinOwnDuties = true ↔
+      withinOwnDuties = true := by
+  simp [mustAssistTaishanEcologicalProtection, listed]
+
+example : mustAssistTaishanEcologicalProtection .forestry true = true := by decide
+example : mustAssistTaishanEcologicalProtection .forestry false = false := by decide
+example : mustAssistTaishanEcologicalProtection (.other false) true = false := by decide
+
+end LocalLaw.«山东省».«泰安市».«泰山风景名胜区生态保护条例».Extra5

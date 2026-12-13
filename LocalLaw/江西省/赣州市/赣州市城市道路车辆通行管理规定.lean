@@ -56,3 +56,35 @@ example : failureToClearFine true false true = some 200 := by decide
 example : failureToClearFine true false false = none := by decide
 
 end LocalLaw.«江西省».«赣州市».«赣州市城市道路车辆通行管理规定»
+
+
+/- 《赣州市城市道路车辆通行管理规定》
+赣州市人民代表大会常务委员会 · 索引公布日 2020-04-20，施行日 2020-04-20
+https://flk.npc.gov.cn/detail?id=ff808181a1cf04ce01a1ec5ef54b6f09
+-/
+
+namespace LocalLaw.«江西省».«赣州市».«赣州市城市道路车辆通行管理规定».Extra15
+
+/- 原文
+第十五条　公安机关交通管理部门发放非机动车牌证、临时通行标志，不收取任何费用。
+-/
+
+/- 公安机关交通管理部门发放非机动车牌证、临时通行标志。两类证件的发放均不得收取任何费用 -/
+inductive NonmotorIssuance
+  | registrationCredential | temporaryPassMark
+
+def issuanceFeeComplies (_document : NonmotorIssuance) (fee : Nat) : Prop :=
+  fee = 0
+
+theorem issuanceFeeComplies_iff_zero (document : NonmotorIssuance) (fee : Nat) :
+    issuanceFeeComplies document fee ↔ fee = 0 := Iff.rfl
+
+example : issuanceFeeComplies .registrationCredential 0 := by
+  unfold issuanceFeeComplies
+  decide
+
+example : ¬ issuanceFeeComplies .temporaryPassMark 1 := by
+  unfold issuanceFeeComplies
+  decide
+
+end LocalLaw.«江西省».«赣州市».«赣州市城市道路车辆通行管理规定».Extra15

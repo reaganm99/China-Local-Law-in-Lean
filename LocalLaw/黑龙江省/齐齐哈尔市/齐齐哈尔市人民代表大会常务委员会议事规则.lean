@@ -65,3 +65,28 @@ example : meetingReportCompliant true false false false 0 0 := by
   decide
 
 end LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市人民代表大会常务委员会议事规则»
+
+
+/- 《齐齐哈尔市人民代表大会常务委员会议事规则》
+齐齐哈尔市人民代表大会常务委员会 · 索引公布日 2022-12-27，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181857bbb76018585199c701259
+-/
+
+namespace LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市人民代表大会常务委员会议事规则».Extra4
+
+/- 原文
+第四条　常务委员会审议议案、报告和决定事项，实行民主集中制原则，充分发扬民主，集体行使职权**。
+-/
+
+/- 常务委员会审议议案、报告和决定事项。实行民主集中制，充分发扬民主，集体行使职权。 -/
+def deliberationPrinciples (democraticCentralism fullDemocracy collectiveAuthority : Bool) : Bool :=
+  democraticCentralism && fullDemocracy && collectiveAuthority
+
+theorem deliberationPrinciplesTogether (democraticCentralism fullDemocracy collectiveAuthority : Bool) :
+    deliberationPrinciples democraticCentralism fullDemocracy collectiveAuthority = true ↔ democraticCentralism = true ∧ fullDemocracy = true ∧ collectiveAuthority = true := by
+  simp [deliberationPrinciples, Bool.and_eq_true, and_assoc]
+
+example : deliberationPrinciples true true true = true := by decide
+example : deliberationPrinciples true true false = false := by decide
+
+end LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市人民代表大会常务委员会议事规则».Extra4

@@ -51,3 +51,36 @@ example : windowCommitmentCompliant false true false false false = false := rfl
 example : windowCommitmentCompliant false false false false false = true := rfl
 
 end LocalLaw.«河南省».«南阳市».«南阳市文明行为促进条例»
+
+
+/- 《南阳市文明行为促进条例》
+南阳市人民代表大会常务委员会 · 索引公布日 2021-06-07，施行日 2021-07-01
+https://flk.npc.gov.cn/detail?id=ff8081817a763f82017a7938398d016a
+-/
+
+namespace LocalLaw.«河南省».«南阳市».«南阳市文明行为促进条例».Extra43
+
+/- 原文
+第四十三条　城乡一体化示范区、高新技术产业开发区、官庄工区、鸭河工区和卧龙综合保税区等管委会根据市人民政府的授权，依据本条例做好本辖区文明行为促进工作。
+-/
+
+/- 城乡一体化示范区、高新技术产业开发区、官庄工区、鸭河工区和卧龙综合保税区等管委会。有关管委会根据市人民政府授权，依本条例在本辖区开展文明行为促进工作。 -/
+inductive ZoneCommittee where
+  | urbanRuralDemonstration
+  | highTechDevelopment
+  | guanzhuang
+  | yahe
+  | wolongBonded
+  | otherCovered
+
+def localPromotionImplemented (_committee : ZoneCommittee)
+    (cityAuthorization ownJurisdiction followsRegulation : Bool) : Bool :=
+  cityAuthorization && ownJurisdiction && followsRegulation
+
+theorem committeeNeedsCityAuthorization (committee : ZoneCommittee) :
+    localPromotionImplemented committee false true true = false := rfl
+
+example : localPromotionImplemented .guanzhuang true true true = true := by decide
+example : localPromotionImplemented .yahe true false true = false := by decide
+
+end LocalLaw.«河南省».«南阳市».«南阳市文明行为促进条例».Extra43

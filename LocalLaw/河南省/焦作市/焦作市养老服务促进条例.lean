@@ -39,3 +39,33 @@ example : meetingDutiesMet true true true true true = true := by decide
 example : meetingDutiesMet true true false true true = false := by decide
 
 end LocalLaw.«河南省».«焦作市».«焦作市养老服务促进条例»
+
+
+/- 《焦作市养老服务促进条例》
+焦作市人民代表大会常务委员会 · 索引公布日 2022-11-03，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181842c261c0184ec34c66e59fa
+-/
+
+namespace LocalLaw.«河南省».«焦作市».«焦作市养老服务促进条例».Extra20
+
+/- 原文
+第二十条　承担基本公共卫生服务项目的基层医疗卫生机构应当为老年人提供下列服务：
+（一）加强老年人健康管理，建立个人健康档案，为老年人提供定期免费体检、健康评估、医疗咨询、疾病防治等服务；
+（二）完善基层用药管理制度，保证基层医疗卫生机构药品配备，为老年人治疗用药提供方便；
+（三）健全家庭医生签约制度，为患常见病、慢性病的老年人提供跟踪防治服务，为行动不便的老年人提供上门巡诊服务；
+（四）法律、法规规定的其他公共卫生服务。
+-/
+
+/- 第一项个人健康档案部分。承担基本公共卫生服务项目的基层医疗卫生机构应为老年人建立个人健康档案。 -/
+def elderlyHealthRecord (primaryInstitutionWithBasicPublicHealthProject : Bool) ( olderPerson : Bool) ( createPersonalRecord : Bool) : Bool :=
+  !(primaryInstitutionWithBasicPublicHealthProject && olderPerson) || createPersonalRecord
+
+theorem elderlyHealthRecord_when_applicable (createPersonalRecord : Bool) :
+    elderlyHealthRecord true true createPersonalRecord = true ↔ createPersonalRecord = true := by
+  rfl
+
+example : elderlyHealthRecord true true true = true := by decide
+example : elderlyHealthRecord true true false = false := by decide
+example : elderlyHealthRecord true false false = true := by decide
+
+end LocalLaw.«河南省».«焦作市».«焦作市养老服务促进条例».Extra20

@@ -53,3 +53,59 @@ example : requiresTransfer true true true true := by simp [requiresTransfer, req
 example : ¬ requiresTransfer true true true false := by simp [requiresTransfer, requiresCustody]
 
 end LocalLaw.«辽宁省».«本溪市».«本溪湖工业遗产群保护条例»
+
+
+/- 《本溪湖工业遗产群保护条例》
+本溪市人民代表大会常务委员会 · 索引公布日 2021-04-12，施行日 2021-05-01
+https://flk.npc.gov.cn/detail?id=ff80818179c0e42e0179c525a679035f
+-/
+
+namespace LocalLaw.«辽宁省».«本溪市».«本溪湖工业遗产群保护条例».Extra5
+
+/- 原文
+第五条　市文化旅游部门为本溪湖工业遗产群保护管理机构，承担本溪湖工业遗产群的普查认定、制定实施保护利用规划、组织科学研究和对外宣传等文物保护职能。
+-/
+
+/- 全条。市文旅部门承担条文列举的文保职能。 -/
+inductive Department where
+  | municipalCultureTourism | other
+  deriving DecidableEq
+
+inductive ProtectionTask where
+  | surveyAndIdentification | protectionUsePlanning | researchOrganization | publicOutreach
+  deriving DecidableEq
+
+def assignedProtectionFunction (department : Department) (task : ProtectionTask) : Bool :=
+  match department, task with
+  | .municipalCultureTourism, .surveyAndIdentification
+  | .municipalCultureTourism, .protectionUsePlanning
+  | .municipalCultureTourism, .researchOrganization
+  | .municipalCultureTourism, .publicOutreach => true
+  | .other, _ => false
+
+theorem researchIsProtectionFunction :
+    assignedProtectionFunction .municipalCultureTourism .researchOrganization = true := rfl
+
+example : assignedProtectionFunction .municipalCultureTourism .publicOutreach = true := rfl
+example : assignedProtectionFunction .other .publicOutreach = false := rfl
+
+/- 原文
+第八条　本溪湖工业遗产群所有权人、使用人为本溪湖工业遗产群的保护责任主体，承担日常维护和管理职责，接受和配合本溪湖工业遗产群保护管理机构的协调、指导和监督。
+-/
+
+/- 全条。所有权人、使用人均承担日常维护管理并配合保护管理机构。 -/
+structure HeritageDuties where
+  routineMaintenanceAndManagement : Bool
+  acceptAndCooperateWithCoordinationGuidanceSupervision : Bool
+  deriving DecidableEq
+
+def heritageDuties (owner user : Bool) : HeritageDuties :=
+  if owner || user then ⟨true, true⟩ else ⟨false, false⟩
+
+theorem userHasProtectionDuties (owner : Bool) :
+    heritageDuties owner true = ⟨true, true⟩ := by cases owner <;> rfl
+
+example : heritageDuties true false = ⟨true, true⟩ := rfl
+example : heritageDuties false false = ⟨false, false⟩ := rfl
+
+end LocalLaw.«辽宁省».«本溪市».«本溪湖工业遗产群保护条例».Extra5

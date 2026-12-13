@@ -46,3 +46,66 @@ example : ¬ excessDogConfiscation true true true true := by
   decide
 
 end LocalLaw.«吉林省».«辽源市».«辽源市养犬条例»
+
+
+/- 《辽源市养犬条例》
+辽源市人民代表大会常务委员会 · 索引公布日 2019-08-12，施行日 2019-11-01
+https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f45a20e0d2772
+-/
+
+namespace LocalLaw.«吉林省».«辽源市».«辽源市养犬条例».Extra11
+
+/- 原文
+第十一条　犬只定期接受疫病免疫，养犬人应当领取犬只免疫证明。
+-/
+
+/- 第二分句，免疫证明领取。养犬人应领取犬只免疫证明。 -/
+inductive CertificateActor where
+  | dogKeeper | otherPerson
+
+def mustCollectDogCertificate : CertificateActor → Bool
+  | .dogKeeper => true
+  | .otherPerson => false
+
+theorem dogKeeperMustCollectCertificate :
+    mustCollectDogCertificate .dogKeeper = true := rfl
+
+example : mustCollectDogCertificate .dogKeeper = true := rfl
+example : mustCollectDogCertificate .otherPerson = false := rfl
+
+/- 原文
+第四十条　逾期未领回的走失犬只和被扣押的犬只，由犬只留检场所按照无主犬处理。
+走失犬只和被扣押犬只在犬只留检场所期间产生的必需费用由走失犬只和被扣押犬只的养犬人承担。
+-/
+
+/- 逾期未领回犬只的处理与留检必需费用。逾期未领回的走失或扣押犬只，由犬只留检场所按无主犬处理。留检期间产生的必需费用由该犬的养犬人承担。 -/
+inductive DogHoldingStatus where
+  | lost | impounded | other
+
+inductive DogHandlingActor where
+  | holdingFacility
+
+def coveredHeldDog : DogHoldingStatus → Bool
+  | .lost | .impounded => true
+  | .other => false
+
+def ownerlessDogHandler (status : DogHoldingStatus) (unclaimedPastDeadline : Bool) :
+    Option DogHandlingActor :=
+  if coveredHeldDog status && unclaimedPastDeadline then some .holdingFacility else none
+
+def keeperBearsHoldingCost (status : DogHoldingStatus)
+    (incurredDuringHolding necessary : Bool) : Bool :=
+  coveredHeldDog status && incurredDuringHolding && necessary
+
+theorem unclaimedEligibleDogHandledByHoldingFacility (status : DogHoldingStatus)
+    (h : coveredHeldDog status = true) :
+    ownerlessDogHandler status true = some .holdingFacility := by
+  simp [ownerlessDogHandler, h]
+
+example : ownerlessDogHandler .impounded true = some .holdingFacility := rfl
+example : ownerlessDogHandler .lost false = none := rfl
+example : keeperBearsHoldingCost .lost true true = true := rfl
+example : keeperBearsHoldingCost .impounded true false = false := rfl
+example : keeperBearsHoldingCost .lost false true = false := rfl
+
+end LocalLaw.«吉林省».«辽源市».«辽源市养犬条例».Extra11

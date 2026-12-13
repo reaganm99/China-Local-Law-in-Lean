@@ -724,6 +724,16 @@ def generate(file, city, inv, ids, names, out, imports, module):
         intro = meeting_terms.LIMIT_INTRO
     if model is local_referrals and all(r[2] in local_referrals.SOURCE_KINDS for r in records):
         intro = local_referrals.SOURCE_INTRO
+    if model is office_remits and all(r[2] in office_remits.CONTACT_KINDS for r in records):
+        intro = office_remits.CONTACT_INTRO
+    if model is office_remits and all(r[2] in office_remits.UNDERTAKING_KINDS for r in records):
+        intro = office_remits.UNDERTAKING_INTRO
+    if model is office_remits and all(r[2] in office_remits.CLASS_KINDS for r in records):
+        intro = office_remits.CLASS_INTRO
+    if model is office_remits and all(r[2] in office_remits.LOCAL_TIER_KINDS for r in records):
+        intro = office_remits.LOCAL_TIER_INTRO
+    if model is local_referrals and all(r[2] in local_referrals.EXTERNAL_KINDS for r in records):
+        intro = local_referrals.EXTERNAL_INTRO
     code = [intro]
     line = intro.count('\n')+1
     if not records:
@@ -889,6 +899,16 @@ def generate(file, city, inv, ids, names, out, imports, module):
             found = meeting_terms.local_limit_select(text)
         elif model is local_referrals and kind in local_referrals.SOURCE_KINDS:
             found = local_referrals.source_select(text)
+        elif model is office_remits and kind in office_remits.CONTACT_KINDS:
+            found = office_remits.contact_select(text)
+        elif model is office_remits and kind in office_remits.UNDERTAKING_KINDS:
+            found = office_remits.undertaking_select(text)
+        elif model is office_remits and kind in office_remits.CLASS_KINDS:
+            found = office_remits.class_select(text)
+        elif model is office_remits and kind in office_remits.LOCAL_TIER_KINDS:
+            found = office_remits.local_tier_select(text)
+        elif model is local_referrals and kind in local_referrals.EXTERNAL_KINDS:
+            found = local_referrals.external_select(text)
         elif model is criteria:
             found = criteria.select(text,prov,city)
         else:

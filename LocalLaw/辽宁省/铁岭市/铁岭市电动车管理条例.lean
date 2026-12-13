@@ -60,3 +60,38 @@ example : barredByTransitionRule true false false = false := by decide
 example : barredByTransitionRule false true false = false := by decide
 
 end LocalLaw.«辽宁省».«铁岭市».«铁岭市电动车管理条例»
+
+
+/- 《铁岭市电动车管理条例》
+铁岭市人民代表大会常务委员会 · 索引公布日 2020-05-18，施行日 2020-08-01
+https://flk.npc.gov.cn/detail?id=ff808081729c65d80172a1291db00683
+-/
+
+namespace LocalLaw.«辽宁省».«铁岭市».«铁岭市电动车管理条例».Extra11
+
+/- 原文
+第十一条　电动车应当在规定位置悬挂公安机关交通管理部门核发的号牌、临时号牌后，方可上道路行驶。
+-/
+
+/- 第十一条全文。电动车上道路行驶前，须在规定位置悬挂公安机关交通管理部门核发的号牌或临时号牌。 -/
+inductive Plate where
+  | regular
+  | temporary
+  | absent
+
+def satisfiesRoadUsePlateRequirement (plate : Plate)
+    (issuedByTrafficPolice displayedAtRequiredPosition : Bool) : Bool :=
+  match plate with
+  | .regular | .temporary => issuedByTrafficPolice && displayedAtRequiredPosition
+  | .absent => false
+
+theorem temporaryPlateHasSameConditions (issued positioned : Bool) :
+    satisfiesRoadUsePlateRequirement .temporary issued positioned =
+      satisfiesRoadUsePlateRequirement .regular issued positioned := rfl
+
+example : satisfiesRoadUsePlateRequirement .temporary true true = true := by decide
+example : satisfiesRoadUsePlateRequirement .regular false true = false := by decide
+example : satisfiesRoadUsePlateRequirement .temporary true false = false := by decide
+example : satisfiesRoadUsePlateRequirement .absent true true = false := by decide
+
+end LocalLaw.«辽宁省».«铁岭市».«铁岭市电动车管理条例».Extra11

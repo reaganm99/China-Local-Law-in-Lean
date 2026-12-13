@@ -12,6 +12,14 @@
       "claim": "积雪含有本条所指的化学产品时，本条禁止适用于在城市绿化带内堆放的情形。",
       "theorem": "LocalLaw.«吉林省».«四平市».«四平市城市绿化条例».affectedSnowProhibitionDependsOnLocation",
       "text": "第二十三条　 禁止在城市绿化带内堆放含有影响植物生长的融雪剂等化学产品的积雪，避免对植物造成损害。"
+    },
+    {
+      "number": 22,
+      "part": "以异地苗木进行城市绿化",
+      "rule": "未经检疫或检疫不合格的异地苗木不得用于城市绿化",
+      "claim": "两种不符合检疫条件的异地苗木均触发城市绿化用途禁令",
+      "theorem": "LocalLaw.«吉林省».«四平市».«四平市城市绿化条例».Extra22.article22_offsiteQuarantineFailuresProhibited",
+      "text": "第二十二条　禁止使用未经检疫或者检疫不合格的异地苗木进行城市绿化。"
     }
   ]
 }

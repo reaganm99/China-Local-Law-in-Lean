@@ -39,3 +39,67 @@ example : article4Responsible false true true = true := by decide
 example : article4Responsible false true false = false := by decide
 
 end LocalLaw.«黑龙江省».«伊春市».«伊春市红松保护条例»
+
+
+/- 《伊春市红松保护条例》
+伊春市人民代表大会常务委员会 · 索引公布日 2022-11-07，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181844232f70184ac98399741f3
+-/
+
+namespace LocalLaw.«黑龙江省».«伊春市».«伊春市红松保护条例».Extra1
+
+/- 原文
+第一条　为了加强对红松的保护，恢复和培育红松资源，突出"红松故乡"特色，根据《中华人民共和国森林法》《中华人民共和国野生植物保护条例》等有关法律、法规的规定，结合我市实际，制定本条例。
+-/
+
+/- 条例的立法目的。加强红松保护，恢复和培育红松资源，突出“红松故乡”特色。 -/
+inductive Article1Purpose where
+  | strengthenProtection
+  | restoreResources
+  | cultivateResources
+  | highlightHometownIdentity
+  | expandCommercialHarvest
+  deriving DecidableEq
+
+def article1StatesPurpose : Article1Purpose → Bool
+  | .strengthenProtection | .restoreResources | .cultivateResources
+  | .highlightHometownIdentity => true
+  | .expandCommercialHarvest => false
+
+theorem article1_purpose_iff (purpose : Article1Purpose) :
+    article1StatesPurpose purpose = true ↔
+      purpose = .strengthenProtection ∨ purpose = .restoreResources ∨
+      purpose = .cultivateResources ∨ purpose = .highlightHometownIdentity := by
+  cases purpose <;> decide
+
+example : article1StatesPurpose .highlightHometownIdentity = true := by decide
+example : article1StatesPurpose .expandCommercialHarvest = false := by decide
+
+/- 原文
+第九条　停止天然红松商业性采伐。
+-/
+
+/- 红松的采伐活动。停止天然红松商业性采伐。 -/
+inductive Article9Origin where
+  | natural
+  | planted
+  deriving DecidableEq
+
+inductive Article9Character where
+  | commercial
+  | noncommercial
+  deriving DecidableEq
+
+def article9RequiresStop (origin : Article9Origin) (character : Article9Character) : Bool :=
+  decide (origin = .natural ∧ character = .commercial)
+
+theorem article9_stop_iff (origin : Article9Origin) (character : Article9Character) :
+    article9RequiresStop origin character = true ↔
+      origin = .natural ∧ character = .commercial := by
+  simp [article9RequiresStop]
+
+example : article9RequiresStop .natural .commercial = true := by decide
+example : article9RequiresStop .planted .commercial = false := by decide
+example : article9RequiresStop .natural .noncommercial = false := by decide
+
+end LocalLaw.«黑龙江省».«伊春市».«伊春市红松保护条例».Extra1

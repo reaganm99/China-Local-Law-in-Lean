@@ -2,7 +2,7 @@
 
 [返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **18 件**。其中 18 件合计 **777 条**，0 件条数待核。已开始 18 件，含 748 条规则和 18 条施行日。
+候选 **18 件**。其中 18 件合计 **777 条**，0 件条数待核。已开始 18 件，含 757 条规则和 18 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -85,6 +85,127 @@ example : demonstrationZoneWork true .other = false := by decide
 
 索引公布日 2020-11-05，施行日 2021-01-01。
 
+> 第二十条　市、县（市、区)人民政府应当依托中华优秀传统文化、革命文化、社会主义先进文化，挖掘、保护和利用本地文化旅游资源，打造文化旅游品牌。
+
+[第 20 条 · 全条 · 查看 Lean 形式化](焦作市全域旅游促进条例.lean#L51)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。市、县（市、区）人民政府应依托中华优秀传统文化、革命文化、社会主义先进文化，挖掘、保护和利用本地文化旅游资源，打造品牌。 -/
+def localCultureBrand (municipalOrCountyLevelGovernment : Bool) ( drawOnTraditionalCulture : Bool) ( drawOnRevolutionaryCulture : Bool) ( drawOnAdvancedSocialistCulture : Bool) ( discover : Bool) ( protect : Bool) ( useResources : Bool) ( buildBrand : Bool) : Bool :=
+  !municipalOrCountyLevelGovernment || (drawOnTraditionalCulture && drawOnRevolutionaryCulture && drawOnAdvancedSocialistCulture && discover && protect && useResources && buildBrand)
+
+theorem localCultureBrand_when_applicable ( drawOnTraditionalCulture : Bool) ( drawOnRevolutionaryCulture : Bool) ( drawOnAdvancedSocialistCulture : Bool) ( discover : Bool) ( protect : Bool) ( useResources : Bool) ( buildBrand : Bool) :
+    localCultureBrand true drawOnTraditionalCulture drawOnRevolutionaryCulture drawOnAdvancedSocialistCulture discover protect useResources buildBrand = true ↔ drawOnTraditionalCulture = true ∧ drawOnRevolutionaryCulture = true ∧ drawOnAdvancedSocialistCulture = true ∧ discover = true ∧ protect = true ∧ useResources = true ∧ buildBrand = true := by
+  simp [localCultureBrand, Bool.and_eq_true, and_assoc]
+
+example : localCultureBrand true true true true true true true true = true := by decide
+example : localCultureBrand true true true true true true true false = false := by decide
+example : localCultureBrand false true true true true true true false = true := by decide
+```
+
+</details>
+
+> 第二十一条　市、县（市、区)人民政府应当加强对下列中华优秀传统文化资源的挖掘、保护和利用：
+> （一）黄河、大运河（永济渠）文化；
+> （二）温、苏、邢、卜等姓氏根亲文化；
+> （三）卜子夏、司马懿、竹林七贤、韩愈、李商隐、郭熙、许衡、朱载堉等名人文化；
+> （四）府城遗址、山阳故城、妙乐寺塔、寨卜昌古建筑群、嘉应观等物质文化遗产；
+> （五）太极拳、"四大怀药"（怀山药、怀地黄、怀牛膝、怀菊花）种植与炮制技艺、董永传说、唢呐艺术、怀梆、当阳峪绞胎瓷烧制技艺等非物质文化遗产；
+> （六）其他中华优秀传统文化资源。
+
+[第 21 条 · 全条 · 查看 Lean 形式化](焦作市全域旅游促进条例.lean#L67)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。市、县（市、区）人民政府须强化挖掘、保护和利用黄河及大运河文化、姓氏根亲文化、名人文化、物质文化遗产、非物质文化遗产和其他中华优秀传统文化。每一布尔项表示相应类别的三项工作均得到加强。 -/
+def traditionalCultureResources (municipalOrCountyLevelGovernment : Bool) ( riverAndCanalCulture : Bool) ( surnameOrigins : Bool) ( historicalFigures : Bool) ( tangibleHeritage : Bool) ( intangibleHeritage : Bool) ( otherExcellentTraditionalCulture : Bool) : Bool :=
+  !municipalOrCountyLevelGovernment || (riverAndCanalCulture && surnameOrigins && historicalFigures && tangibleHeritage && intangibleHeritage && otherExcellentTraditionalCulture)
+
+theorem traditionalCultureResources_when_applicable ( riverAndCanalCulture : Bool) ( surnameOrigins : Bool) ( historicalFigures : Bool) ( tangibleHeritage : Bool) ( intangibleHeritage : Bool) ( otherExcellentTraditionalCulture : Bool) :
+    traditionalCultureResources true riverAndCanalCulture surnameOrigins historicalFigures tangibleHeritage intangibleHeritage otherExcellentTraditionalCulture = true ↔ riverAndCanalCulture = true ∧ surnameOrigins = true ∧ historicalFigures = true ∧ tangibleHeritage = true ∧ intangibleHeritage = true ∧ otherExcellentTraditionalCulture = true := by
+  simp [traditionalCultureResources, Bool.and_eq_true, and_assoc]
+
+example : traditionalCultureResources true true true true true true true = true := by decide
+example : traditionalCultureResources true true true true true true false = false := by decide
+example : traditionalCultureResources false true true true true true false = true := by decide
+```
+
+</details>
+
+> 第二十二条　市、县（市、区)人民政府应当推动沿黄博物馆、黄河文化园、黄河故道风情园、黄河休闲观光区建设，打造中国黄河文化之乡等文化旅游品牌，建设体现黄河文化精神的文化地标。
+
+[第 22 条 · 全条 · 查看 Lean 形式化](焦作市全域旅游促进条例.lean#L89)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。市、县（市、区）人民政府应推动沿黄博物馆、黄河文化园、黄河故道风情园、黄河休闲观光区建设，打造中国黄河文化之乡等文旅品牌并建设体现黄河文化精神的文化地标。 -/
+def yellowRiverCulture (municipalOrCountyLevelGovernment : Bool) ( promoteRiversideMuseums : Bool) ( promoteCultureParks : Bool) ( promoteFormerCourseParks : Bool) ( promoteSightseeingAreas : Bool) ( createBrands : Bool) ( establishCultureLandmarks : Bool) : Bool :=
+  !municipalOrCountyLevelGovernment || (promoteRiversideMuseums && promoteCultureParks && promoteFormerCourseParks && promoteSightseeingAreas && createBrands && establishCultureLandmarks)
+
+theorem yellowRiverCulture_when_applicable ( promoteRiversideMuseums : Bool) ( promoteCultureParks : Bool) ( promoteFormerCourseParks : Bool) ( promoteSightseeingAreas : Bool) ( createBrands : Bool) ( establishCultureLandmarks : Bool) :
+    yellowRiverCulture true promoteRiversideMuseums promoteCultureParks promoteFormerCourseParks promoteSightseeingAreas createBrands establishCultureLandmarks = true ↔ promoteRiversideMuseums = true ∧ promoteCultureParks = true ∧ promoteFormerCourseParks = true ∧ promoteSightseeingAreas = true ∧ createBrands = true ∧ establishCultureLandmarks = true := by
+  simp [yellowRiverCulture, Bool.and_eq_true, and_assoc]
+
+example : yellowRiverCulture true true true true true true true = true := by decide
+example : yellowRiverCulture true true true true true true false = false := by decide
+example : yellowRiverCulture false true true true true true false = true := by decide
+```
+
+</details>
+
+> 第二十六条　市、县（市、区)人民政府应当推进文物价值的挖掘阐释和传播利用，强化重点文物保护和开发，推动建设国家考古遗址公园。
+
+[第 26 条 · 全条 · 查看 Lean 形式化](焦作市全域旅游促进条例.lean#L105)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。市、县（市、区）人民政府应推进文物价值挖掘阐释与传播利用，强化重点文物保护和开发，并推动国家考古遗址公园建设。 -/
+def archaeologicalHeritage (municipalOrCountyLevelGovernment : Bool) ( investigateValue : Bool) ( interpretValue : Bool) ( communicateValue : Bool) ( useValue : Bool) ( protectKeyRelics : Bool) ( developKeyRelics : Bool) ( promoteNationalArchaeologicalParks : Bool) : Bool :=
+  !municipalOrCountyLevelGovernment || (investigateValue && interpretValue && communicateValue && useValue && protectKeyRelics && developKeyRelics && promoteNationalArchaeologicalParks)
+
+theorem archaeologicalHeritage_when_applicable ( investigateValue : Bool) ( interpretValue : Bool) ( communicateValue : Bool) ( useValue : Bool) ( protectKeyRelics : Bool) ( developKeyRelics : Bool) ( promoteNationalArchaeologicalParks : Bool) :
+    archaeologicalHeritage true investigateValue interpretValue communicateValue useValue protectKeyRelics developKeyRelics promoteNationalArchaeologicalParks = true ↔ investigateValue = true ∧ interpretValue = true ∧ communicateValue = true ∧ useValue = true ∧ protectKeyRelics = true ∧ developKeyRelics = true ∧ promoteNationalArchaeologicalParks = true := by
+  simp [archaeologicalHeritage, Bool.and_eq_true, and_assoc]
+
+example : archaeologicalHeritage true true true true true true true true = true := by decide
+example : archaeologicalHeritage true true true true true true true false = false := by decide
+example : archaeologicalHeritage false true true true true true true false = true := by decide
+```
+
+</details>
+
+> 第二十八条　市、县（市、区)人民政府应当加强对焦作煤矿工人大罢工旧址、"特别能战斗"精神、太行第四专区及焦作市党政军机关旧址、晋冀鲁豫野战军第九纵队司令部旧址、宋学义故居等革命文化资源，以及人民胜利渠渠首、叠彩洞、南水北调焦作精神等社会主义先进文化资源的挖掘、保护和利用，建设社会（红色）资源旅游访问点，打造爱国主义教育基地，推动爱国主义教育和红色基因传承。
+
+[第 28 条 · 全条 · 查看 Lean 形式化](焦作市全域旅游促进条例.lean#L121)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条。市、县（市、区）人民政府应加强所列革命文化资源和社会主义先进文化资源的挖掘、保护与利用，建设社会（红色）资源旅游访问点，打造爱国主义教育基地，推动爱国主义教育和红色基因传承。 -/
+def revolutionaryCultureTourism (municipalOrCountyLevelGovernment : Bool) ( strengthenRevolutionaryResourceWork : Bool) ( strengthenAdvancedSocialistResourceWork : Bool) ( buildVisitorSites : Bool) ( buildEducationBases : Bool) ( promotePatriotismEducation : Bool) ( promoteRedHeritage : Bool) : Bool :=
+  !municipalOrCountyLevelGovernment || (strengthenRevolutionaryResourceWork && strengthenAdvancedSocialistResourceWork && buildVisitorSites && buildEducationBases && promotePatriotismEducation && promoteRedHeritage)
+
+theorem revolutionaryCultureTourism_when_applicable ( strengthenRevolutionaryResourceWork : Bool) ( strengthenAdvancedSocialistResourceWork : Bool) ( buildVisitorSites : Bool) ( buildEducationBases : Bool) ( promotePatriotismEducation : Bool) ( promoteRedHeritage : Bool) :
+    revolutionaryCultureTourism true strengthenRevolutionaryResourceWork strengthenAdvancedSocialistResourceWork buildVisitorSites buildEducationBases promotePatriotismEducation promoteRedHeritage = true ↔ strengthenRevolutionaryResourceWork = true ∧ strengthenAdvancedSocialistResourceWork = true ∧ buildVisitorSites = true ∧ buildEducationBases = true ∧ promotePatriotismEducation = true ∧ promoteRedHeritage = true := by
+  simp [revolutionaryCultureTourism, Bool.and_eq_true, and_assoc]
+
+example : revolutionaryCultureTourism true true true true true true true = true := by decide
+example : revolutionaryCultureTourism true true true true true true false = false := by decide
+example : revolutionaryCultureTourism false true true true true true false = true := by decide
+```
+
+</details>
+
 > 第三十三条　市、县（市、区)文化和旅游主管部门应当引导旅游经营者发展观光农业、休闲农业、创意农业、户外运动基地、市民农场等乡村旅游业态，开展果蔬采摘、民俗文化、田园观光、科普教育、休闲健身、农事体验、避暑疗养等乡村旅游活动，设计、推广乡村旅游精品线路。
 
 [第 33 条 · 文旅主管部门的乡村旅游引导职责 · 查看 Lean 形式化](焦作市全域旅游促进条例.lean#L11)
@@ -129,6 +250,45 @@ example : listedRuralRoadProject false false false true false false = false := b
 
 </details>
 
+> 第四十条　鼓励和支持旅游经营者依托焦作山水、太极拳、"四大怀药"等医养资源，开发养生养老旅游产品，建设旅游度假区，促进康养旅游发展。
+
+[第 40 条 · 全条文旅活动范围 · 查看 Lean 形式化](焦作市全域旅游促进条例.lean#L137)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 全条文旅活动范围。鼓励和支持旅游经营者依托焦作山水、太极拳、四大怀药等医养资源，开发养生养老旅游产品、建设旅游度假区并促进康养旅游发展。 -/
+inductive wellnessTourismActor where
+  | tourismOperator
+  | other
+
+inductive wellnessTourismActivity where
+  | developWellnessAndRetirementProducts
+  | buildTourismResorts
+  | promoteWellnessTourism
+  | other
+
+def wellnessTourism (wellnesstourismActor : wellnessTourismActor) (activity : wellnessTourismActivity)
+    (drawOnLocalHealthAndRetirementResources : Bool) : Bool :=
+  match wellnesstourismActor, activity with
+  | .tourismOperator, .developWellnessAndRetirementProducts => drawOnLocalHealthAndRetirementResources
+  | .tourismOperator, .buildTourismResorts => drawOnLocalHealthAndRetirementResources
+  | .tourismOperator, .promoteWellnessTourism => drawOnLocalHealthAndRetirementResources
+  | _, _ => false
+
+theorem wellnessTourism_matching_actor_needed (activity : wellnessTourismActivity) (localResources : Bool) :
+    wellnessTourism .other activity localResources = false := by
+  cases activity <;> rfl
+
+example : wellnessTourism .tourismOperator .developWellnessAndRetirementProducts true = true := by decide
+example : wellnessTourism .tourismOperator .other true = false := by decide
+
+example : wellnessTourism .tourismOperator .buildTourismResorts false = false := by decide
+```
+
+</details>
+
 ### [焦作市养老服务促进条例](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184ec34c66e59fa)
 
 索引公布日 2022-11-03，施行日 2023-01-01。
@@ -152,6 +312,33 @@ theorem specialPlanCannotProceedUnapproved (economic spatial layout land standar
 
 example : specialPlanReady true true true true true true true = true := by decide
 example : specialPlanReady true false true true true true true = false := by decide
+```
+
+</details>
+
+> 第二十条　承担基本公共卫生服务项目的基层医疗卫生机构应当为老年人提供下列服务：
+> （一）加强老年人健康管理，建立个人健康档案，为老年人提供定期免费体检、健康评估、医疗咨询、疾病防治等服务；
+> （二）完善基层用药管理制度，保证基层医疗卫生机构药品配备，为老年人治疗用药提供方便；
+> （三）健全家庭医生签约制度，为患常见病、慢性病的老年人提供跟踪防治服务，为行动不便的老年人提供上门巡诊服务；
+> （四）法律、法规规定的其他公共卫生服务。
+
+[第 20 条 · 第一项个人健康档案部分 · 查看 Lean 形式化](焦作市养老服务促进条例.lean#L52)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一项个人健康档案部分。承担基本公共卫生服务项目的基层医疗卫生机构应为老年人建立个人健康档案。 -/
+def elderlyHealthRecord (primaryInstitutionWithBasicPublicHealthProject : Bool) ( olderPerson : Bool) ( createPersonalRecord : Bool) : Bool :=
+  !(primaryInstitutionWithBasicPublicHealthProject && olderPerson) || createPersonalRecord
+
+theorem elderlyHealthRecord_when_applicable (createPersonalRecord : Bool) :
+    elderlyHealthRecord true true createPersonalRecord = true ↔ createPersonalRecord = true := by
+  rfl
+
+example : elderlyHealthRecord true true true = true := by decide
+example : elderlyHealthRecord true true false = false := by decide
+example : elderlyHealthRecord true false false = true := by decide
 ```
 
 </details>
@@ -800,6 +987,105 @@ example : prohibitedSolicitation false true false false false false true = false
 
 </details>
 
+> 第十八条　遇自然灾害、事故灾难等突发事件，服从现场指挥，配合应急处置，有序疏散，不聚集、不围观；不得编造、传播有关突发事件事态发展或者应急处置工作的虚假信息。
+> 鼓励单位、个人开展应急救护、逃生避险知识和技能宣传教育活动，提高公民预防、避险、自救、互救和减灾能力。
+
+[第 18 条 · 两款 · 查看 Lean 形式化](焦作市文明行为促进条例.lean#L58)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 两款。突发事件时服从现场指挥、配合应急处置、有序疏散，不聚集、不围观，并不得编造或传播有关事态发展或应急处置工作的虚假信息。 鼓励单位和个人开展应急救护、逃生避险知识与技能的宣传教育，以提高公民预防、避险、自救、互救和减灾能力。 -/
+def emergencyConduct (emergency : Bool) ( obeyCommand : Bool) ( cooperate : Bool) ( evacuateOrderly : Bool) ( avoidGathering : Bool) ( avoidWatching : Bool) ( avoidFabrication : Bool) ( avoidDissemination : Bool) : Bool :=
+  !emergency || (obeyCommand && cooperate && evacuateOrderly && avoidGathering && avoidWatching && avoidFabrication && avoidDissemination)
+
+theorem emergencyConduct_when_applicable ( obeyCommand : Bool) ( cooperate : Bool) ( evacuateOrderly : Bool) ( avoidGathering : Bool) ( avoidWatching : Bool) ( avoidFabrication : Bool) ( avoidDissemination : Bool) :
+    emergencyConduct true obeyCommand cooperate evacuateOrderly avoidGathering avoidWatching avoidFabrication avoidDissemination = true ↔ obeyCommand = true ∧ cooperate = true ∧ evacuateOrderly = true ∧ avoidGathering = true ∧ avoidWatching = true ∧ avoidFabrication = true ∧ avoidDissemination = true := by
+  simp [emergencyConduct, Bool.and_eq_true, and_assoc]
+
+example : emergencyConduct true true true true true true true true = true := by decide
+example : emergencyConduct true true true true true true true false = false := by decide
+example : emergencyConduct false true true true true true true false = true := by decide
+
+inductive emergencyEducationActor where
+  | unit
+  | individual
+  | other
+
+inductive emergencyEducationActivity where
+  | firstAidEducation
+  | escapeAndRiskEducation
+  | other
+
+def emergencyEducation (emergencyeducationActor : emergencyEducationActor) (activity : emergencyEducationActivity) : Bool :=
+  match emergencyeducationActor, activity with
+  | .unit, .firstAidEducation => true
+  | .unit, .escapeAndRiskEducation => true
+  | .individual, .firstAidEducation => true
+  | .individual, .escapeAndRiskEducation => true
+  | _, _ => false
+
+theorem emergencyEducation_matching_actor_needed (activity : emergencyEducationActivity) :
+    emergencyEducation .other activity = false := by
+  cases activity <;> rfl
+
+example : emergencyEducation .unit .firstAidEducation = true := by decide
+example : emergencyEducation .unit .other = false := by decide
+```
+
+</details>
+
+> 第十九条　鼓励单位、个人开展爱国主义、革命传统教育和拥军优属等活动，营造爱护红色文化遗存、尊崇革命英雄人物、传承红色基因的社会氛围，弘扬"特别能战斗"精神。
+> 挖掘和利用农业农耕文化、治黄兴水文化、历史名人文化、太极功夫文化等特色资源，依托焦作山水，打造高能级文旅。
+
+[第 19 条 · 第一款及第二款的文旅发展方向 · 查看 Lean 形式化](焦作市文明行为促进条例.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 第一款及第二款的文旅发展方向。鼓励单位和个人开展爱国主义、革命传统教育和拥军优属等活动，营造爱护红色文化遗存、尊崇革命英雄、传承红色基因的社会氛围，弘扬特别能战斗精神。第二款列出特色资源挖掘利用、依托焦作山水及文旅发展方向。 -/
+inductive patrioticActivityActor where
+  | unit
+  | individual
+  | other
+
+inductive patrioticActivityActivity where
+  | patriotismEducation
+  | revolutionaryTraditionEducation
+  | supportMilitaryFamilies
+  | other
+
+def patrioticActivity (patrioticactivityActor : patrioticActivityActor) (activity : patrioticActivityActivity) : Bool :=
+  match patrioticactivityActor, activity with
+  | .unit, .patriotismEducation => true
+  | .unit, .revolutionaryTraditionEducation => true
+  | .unit, .supportMilitaryFamilies => true
+  | .individual, .patriotismEducation => true
+  | .individual, .revolutionaryTraditionEducation => true
+  | .individual, .supportMilitaryFamilies => true
+  | _, _ => false
+
+theorem patrioticActivity_matching_actor_needed (activity : patrioticActivityActivity) :
+    patrioticActivity .other activity = false := by
+  cases activity <;> rfl
+
+example : patrioticActivity .unit .patriotismEducation = true := by decide
+example : patrioticActivity .unit .other = false := by decide
+
+def culturalTourismDirection (developLocalResources useLocalLandscapes buildCulturalTourism : Bool) : Bool :=
+  developLocalResources && useLocalLandscapes && buildCulturalTourism
+
+theorem direction_requires_local_resources (landscapes tourism : Bool) :
+    culturalTourismDirection false landscapes tourism = false := rfl
+
+example : culturalTourismDirection true true true = true := by decide
+example : culturalTourismDirection true false true = false := by decide
+```
+
+</details>
+
 > 第二十三条　新闻媒体应当积极宣传文明行为规范，刊播公益广告，报道先进典型，曝光不文明行为，营造全社会自觉践行文明行为的氛围。
 > 公交站亭、公共汽车和建设工地围挡等载体应当按照规定发布公益广告，宣传促进文明行为。
 > 鼓励单位和个人创作、传播有益于文明行为促进的文学艺术、自然科学和社会科学等作品，普及文明行为规范。
@@ -950,8 +1236,8 @@ example : timelyComplaintHandling true false true = false := by decide
 |---|---|---:|---|
 | [焦作市中小学校幼儿园安全条例](原文/焦作市中小学校幼儿园安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818a22132f018a91f4333f3239) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 原则适用核对](条文补录3801.lean#L12) · [第 4 条 · 乡镇和街道职责](条文补录701.lean#L14) · [5](焦作市中小学校幼儿园安全条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L12) · [第 7 条 · 鼓励与支持事项](条文补录1501.lean#L12) · [第 8 条 · 分项义务](条文补录301.lean#L31) · [第 9 条 · 分项义务](条文补录301.lean#L53) · [第 10 条 · 分项义务](条文补录301.lean#L74) · [第 11 条 · 分项义务](条文补录301.lean#L93) · [第 13 条 · 义务](行为规范001.lean#L16) · [第 14 条 · 前件合读与履行义务](条文补录15301.lean#L11) · [第 15 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 16 条 · 组织职责核对](条文补录2801.lean#L13) · [第 17 条 · 并列两项任务](条文补录1101.lean#L13) · [第 18 条 · 义务](行为规范001.lean#L20) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L12) · [第 20 条 · 义务](行为规范001.lean#L24) · [第 21 条 · 适用语境与履行义务](条文补录13801.lean#L11) · [第 22 条 · 条件义务](条文补录401.lean#L15) · [第 23 条 · 义务](行为规范001.lean#L28) · [第 24 条 · 分句条件义务](条文补录601.lean#L14) · [第 25 条 · 义务](行为规范001.lean#L32) · [第 26 条 · 义务](行为规范001.lean#L36) · [第 27 条 · 义务](行为规范001.lean#L40) · [第 28 条 · 前件合读与履行义务](条文补录15301.lean#L29) · [第 29 条 · 义务](行为规范001.lean#L44) · [第 30 条 · 义务](行为规范001.lean#L48) · [第 31 条 · 分句条件义务](条文补录601.lean#L27) · [第 32 条 · 义务](行为规范001.lean#L52) · [第 33 条 · 及时办理](条文补录1201.lean#L13) · [第 34 条 · 义务](行为规范001.lean#L56) · [第 35 条 · 义务](行为规范001.lean#L60) · [第 36 条 · 可选办理方式](条文补录3101.lean#L12) · [第 37 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 38 条 · 普遍禁止](条文补录701.lean#L27) · [第 39 条 · 清单义务适用](条文补录2001.lean#L13) · [第 40 条 · 并列依据核对](条文补录2301.lean#L12) · [第 41 条 · 法律法规转致](条文补录1001.lean#L13) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L26) · [第 43 条 · 限期指令核对](条文补录2601.lean#L12) · [第 44 条 · 参照依据与可比性记录](条文补录13501.lean#L10) · [第 45 条 · 施行日](条文补录001.lean#L14) |
 | [焦作市中小学校幼儿园规划建设条例](原文/焦作市中小学校幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c761af377094f) | 39 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 地域和事项](条文补录301.lean#L111) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 并列义务](条文补录401.lean#L28) · [第 5 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 并列行为核对](条文补录2301.lean#L26) · [第 7 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 8 条 · 分项义务](条文补录301.lean#L128) · [第 9 条 · 并列行为核对](条文补录2301.lean#L40) · [第 10 条 · 禁止](行为规范001.lean#L67) · [第 11 条 · 义务](行为规范001.lean#L71) · [第 12 条 · 擅自行为禁止核对](条文补录6901.lean#L10) · [第 13 条 · 义务](行为规范001.lean#L75) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 15 条 · 条件下的两项义务](条文补录601.lean#L53) · [第 16 条 · 行动优先性核对](条文补录2501.lean#L13) · [第 17 条 · 事前禁令分支核对](条文补录3701.lean#L12) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 19 条 · 直接负责事项](条文补录801.lean#L26) · [第 20 条 · 普遍禁止](条文补录701.lean#L40) · [第 21 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L12) · [第 23 条 · 禁止行为](条文补录001.lean#L27) · [第 24 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L12) · [第 25 条 · 按明文援引核对办理](条文补录9401.lean#L12) · [第 26 条 · 分句条件义务](条文补录601.lean#L66) · [第 27 条 · 书面方式](条文补录1201.lean#L26) · [第 28 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 29 条 · 义务](行为规范001.lean#L79) · [第 30 条 · 义务](行为规范001.lean#L83) · [第 31 条 · 期限余量](数值规则.lean#L11) · [第 32 条 · 法律法规转致](条文补录1001.lean#L39) · [第 33 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 34 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 35 条 · 分句明示条件·完整前件与指定办理分支](条文补录16101.lean#L11) · [第 36 条 · 限期指令核对](条文补录2601.lean#L26) · [第 37 条 · 同版引条前件](条文补录10201.lean#L12) · [38](焦作市中小学校幼儿园规划建设条例.lean#L11) · [第 39 条 · 施行日](条文补录001.lean#L45) |
-| [焦作市全域旅游促进条例](原文/焦作市全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017670d7a6dd0484) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L149) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 4 条 · 义务](行为规范001.lean#L90) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 义务](行为规范001.lean#L94) · [第 7 条 · 会同办理](条文补录1201.lean#L39) · [第 8 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 9 条 · 层级履行核对](条文补录4701.lean#L13) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 11 条 · 支持事项](条文补录1501.lean#L26) · [第 12 条 · 统筹职责核对](条文补录2801.lean#L26) · [第 13 条 · 并列四项任务](条文补录1101.lean#L26) · [第 14 条 · 规划方案核对](条文补录1401.lean#L26) · [第 15 条 · 层级履行核对](条文补录4701.lean#L28) · [第 16 条 · 并列三项任务](条文补录1101.lean#L39) · [第 17 条 · 加强工作](条文补录1701.lean#L12) · [第 18 条 · 并列两项任务](条文补录1101.lean#L52) · [第 19 条 · 及时办理](条文补录1201.lean#L52) · [第 23 条 · 加强工作](条文补录1701.lean#L25) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L27) · [第 29 条 · 并列两项任务](条文补录1101.lean#L65) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 31 条 · 层级履行核对](条文补录4701.lean#L43) · [第 32 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [33](焦作市全域旅游促进条例.lean#L11) · [34](焦作市全域旅游促进条例.lean#L26) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 36 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 39 条 · 并列四项任务](条文补录1101.lean#L78) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 42 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 45 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 46 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 47 条 · 并列三项任务](条文补录1101.lean#L91) · [第 48 条 · 并列三项任务](条文补录1101.lean#L104) · [第 49 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 50 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 51 条 · 会同办理](条文补录1201.lean#L65) · [第 52 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 54 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 55 条 · 并列三项任务](条文补录1101.lean#L117) · [第 56 条 · 加强工作](条文补录1701.lean#L38) · [第 57 条 · 组织实施事项](条文补录1701.lean#L51) · [第 58 条 · 义务](行为规范001.lean#L98) · [第 59 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 60 条 · 并列两项任务](条文补录1101.lean#L130) · [第 61 条 · 禁止行为](条文补录001.lean#L58) · [第 62 条 · 法律法规转致](条文补录1001.lean#L52) · [第 63 条 · 罚款区间](数值规则.lean#L24) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 65 条 · 施行日](条文补录001.lean#L75) |
-| [焦作市养老服务促进条例](原文/焦作市养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184ec34c66e59fa) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域边界与适用事项比对](条文补录14804.lean#L11) · [第 3 条 · 机构身份与应办事项记录](条文补录14802.lean#L10) · [第 4 条 · 机构身份与职责记录](条文补录14802.lean#L28) · [第 5 条 · 鼓励事项](条文补录1501.lean#L138) · [6](焦作市养老服务促进条例.lean#L11) · [第 7 条 · 分句条件义务](条文补录601.lean#L131) · [第 8 条 · 层级履行核对](条文补录4701.lean#L58) · [第 9 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 10 条 · 机构身份与应办事项记录](条文补录14802.lean#L46) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 12 条 · 支持事项](条文补录1501.lean#L152) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 16 条 · 鼓励事项](条文补录1501.lean#L166) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L180) · [第 19 条 · 义务](行为规范001.lean#L112) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 22 条 · 义务](行为规范001.lean#L116) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 24 条 · 会同办理](条文补录1201.lean#L91) · [第 25 条 · 工作措施与目标分列核对](条文补录14803.lean#L12) · [第 26 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [27](焦作市养老服务促进条例.lean#L27) · [第 28 条 · 义务](行为规范001.lean#L120) · [第 29 条 · 并列五项任务](条文补录1101.lean#L143) · [第 30 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 33 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 34 条 · 法律法规转致](条文补录1001.lean#L91) · [第 35 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 36 条 · 施行日](条文补录001.lean#L140) |
+| [焦作市全域旅游促进条例](原文/焦作市全域旅游促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808081752b7d43017670d7a6dd0484) | 65 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L149) · [第 3 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 4 条 · 义务](行为规范001.lean#L90) · [第 5 条 · 直接负责事项](条文补录801.lean#L41) · [第 6 条 · 义务](行为规范001.lean#L94) · [第 7 条 · 会同办理](条文补录1201.lean#L39) · [第 8 条 · 两项政策用词核对](条文补录6401.lean#L10) · [第 9 条 · 层级履行核对](条文补录4701.lean#L13) · [第 10 条 · 条件下的两项义务](条文补录601.lean#L79) · [第 11 条 · 支持事项](条文补录1501.lean#L26) · [第 12 条 · 统筹职责核对](条文补录2801.lean#L26) · [第 13 条 · 并列四项任务](条文补录1101.lean#L26) · [第 14 条 · 规划方案核对](条文补录1401.lean#L26) · [第 15 条 · 层级履行核对](条文补录4701.lean#L28) · [第 16 条 · 并列三项任务](条文补录1101.lean#L39) · [第 17 条 · 加强工作](条文补录1701.lean#L12) · [第 18 条 · 并列两项任务](条文补录1101.lean#L52) · [第 19 条 · 及时办理](条文补录1201.lean#L52) · [20](焦作市全域旅游促进条例.lean#L51) · [21](焦作市全域旅游促进条例.lean#L67) · [22](焦作市全域旅游促进条例.lean#L89) · [第 23 条 · 加强工作](条文补录1701.lean#L25) · [第 24 条 · 鼓励与支持事项](条文补录1501.lean#L40) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L13) · [26](焦作市全域旅游促进条例.lean#L105) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L27) · [28](焦作市全域旅游促进条例.lean#L121) · [第 29 条 · 并列两项任务](条文补录1101.lean#L65) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L41) · [第 31 条 · 层级履行核对](条文补录4701.lean#L43) · [第 32 条 · 鼓励与支持事项](条文补录1501.lean#L54) · [33](焦作市全域旅游促进条例.lean#L11) · [34](焦作市全域旅游促进条例.lean#L26) · [第 35 条 · 政策表述与事项](条文补录1901.lean#L55) · [第 36 条 · 鼓励与支持事项](条文补录1501.lean#L68) · [第 37 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L69) · [第 39 条 · 并列四项任务](条文补录1101.lean#L78) · [40](焦作市全域旅游促进条例.lean#L137) · [第 41 条 · 政策表述与事项](条文补录1901.lean#L83) · [第 42 条 · 鼓励与支持事项](条文补录1501.lean#L82) · [第 43 条 · 政策表述与事项](条文补录1901.lean#L97) · [第 44 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 45 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 46 条 · 两项措施逐项核对](条文补录10401.lean#L12) · [第 47 条 · 并列三项任务](条文补录1101.lean#L91) · [第 48 条 · 并列三项任务](条文补录1101.lean#L104) · [第 49 条 · 鼓励与支持事项](条文补录1501.lean#L96) · [第 50 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 51 条 · 会同办理](条文补录1201.lean#L65) · [第 52 条 · 依指定依据办理](条文补录1201.lean#L78) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 54 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 55 条 · 并列三项任务](条文补录1101.lean#L117) · [第 56 条 · 加强工作](条文补录1701.lean#L38) · [第 57 条 · 组织实施事项](条文补录1701.lean#L51) · [第 58 条 · 义务](行为规范001.lean#L98) · [第 59 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 60 条 · 并列两项任务](条文补录1101.lean#L130) · [第 61 条 · 禁止行为](条文补录001.lean#L58) · [第 62 条 · 法律法规转致](条文补录1001.lean#L52) · [第 63 条 · 罚款区间](数值规则.lean#L24) · [第 64 条 · 刑事责任分支](条文补录1001.lean#L65) · [第 65 条 · 施行日](条文补录001.lean#L75) |
+| [焦作市养老服务促进条例](原文/焦作市养老服务促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181842c261c0184ec34c66e59fa) | 36 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域边界与适用事项比对](条文补录14804.lean#L11) · [第 3 条 · 机构身份与应办事项记录](条文补录14802.lean#L10) · [第 4 条 · 机构身份与职责记录](条文补录14802.lean#L28) · [第 5 条 · 鼓励事项](条文补录1501.lean#L138) · [6](焦作市养老服务促进条例.lean#L11) · [第 7 条 · 分句条件义务](条文补录601.lean#L131) · [第 8 条 · 层级履行核对](条文补录4701.lean#L58) · [第 9 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 10 条 · 机构身份与应办事项记录](条文补录14802.lean#L46) · [第 11 条 · 乡镇和街道职责](条文补录701.lean#L53) · [第 12 条 · 支持事项](条文补录1501.lean#L152) · [第 13 条 · 按明文援引核对办理](条文补录9401.lean#L31) · [第 14 条 · 遵照依据核对](条文补录2701.lean#L25) · [第 15 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 16 条 · 鼓励事项](条文补录1501.lean#L166) · [第 17 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 18 条 · 鼓励与支持事项](条文补录1501.lean#L180) · [第 19 条 · 义务](行为规范001.lean#L112) · [20](焦作市养老服务促进条例.lean#L52) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 22 条 · 义务](行为规范001.lean#L116) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 24 条 · 会同办理](条文补录1201.lean#L91) · [第 25 条 · 工作措施与目标分列核对](条文补录14803.lean#L12) · [第 26 条 · 首项明确行为的履行义务](条文补录18401.lean#L28) · [27](焦作市养老服务促进条例.lean#L27) · [第 28 条 · 义务](行为规范001.lean#L120) · [第 29 条 · 并列五项任务](条文补录1101.lean#L143) · [第 30 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 31 条 · 建立与健全事项](条文补录1601.lean#L64) · [第 32 条 · 建立或设立事项](条文补录1601.lean#L77) · [第 33 条 · 列举行为处分核对](条文补录3401.lean#L12) · [第 34 条 · 法律法规转致](条文补录1001.lean#L91) · [第 35 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 36 条 · 施行日](条文补录001.lean#L140) |
 | [焦作市农村公路交通安全设施管理条例](原文/焦作市农村公路交通安全设施管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72aa4019a6b5fbd376455) | 20 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L167) · [第 3 条 · 并列原则核对](条文补录1401.lean#L91) · [第 4 条 · 义务](行为规范001.lean#L127) · [5](焦作市农村公路交通安全设施管理条例.lean#L11) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L39) · [第 7 条 · 规定要求核对](条文补录1401.lean#L104) · [第 8 条 · 提前量](条文补录101.lean#L13) · [第 9 条 · 建立与健全事项](条文补录1601.lean#L90) · [第 10 条 · 同一主体整组行为的履行义务](条文补录17001.lean#L11) · [第 11 条 · 周期办理](条文补录1201.lean#L104) · [第 12 条 · 条件义务](条文补录401.lean#L41) · [第 13 条 · 禁止行为](条文补录001.lean#L153) · [14](焦作市农村公路交通安全设施管理条例.lean#L35) · [第 15 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 16 条 · 列举行为择一核对](条文补录4201.lean#L25) · [第 17 条 · 罚款区间](条文补录001.lean#L171) · [第 18 条 · 明确要求的主语或事项与履行记录](条文补录17201.lean#L30) · [第 19 条 · 法律法规转致](条文补录1001.lean#L104) · [20](施行日期.lean#L1) |
 | [焦作市北山生态环境保护条例](原文/焦作市北山生态环境保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f31ab9d54d7) | 46 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L101) · [2](焦作市北山生态环境保护条例.lean#L11) · [3](焦作市北山生态环境保护条例.lean#L25) · [第 4 条 · 义务](行为规范001.lean#L134) · [第 5 条 · 直接负责事项](条文补录801.lean#L71) · [第 6 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 7 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 8 条 · 明示途径核对](条文补录2701.lean#L51) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L26) · [第 10 条 · 逐年活动日期核对](条文补录11301.lean#L11) · [第 11 条 · 义务](行为规范001.lean#L138) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 13 条 · 衔接关系核对](条文补录2701.lean#L64) · [第 14 条 · 义务](行为规范001.lean#L142) · [第 15 条 · 另有规定例外核对](条文补录8001.lean#L11) · [第 16 条 · 义务](行为规范001.lean#L146) · [第 17 条 · 规划方案核对](条文补录1401.lean#L117) · [第 18 条 · 并列两项任务](条文补录1101.lean#L156) · [第 19 条 · 并列两项任务](条文补录1101.lean#L169) · [20](焦作市北山生态环境保护条例.lean#L40) · [第 21 条 · 并列三项任务](条文补录1101.lean#L182) · [第 22 条 · 并列义务](条文补录401.lean#L54) · [第 23 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 24 条 · 规划方案核对](条文补录1401.lean#L130) · [第 25 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 26 条 · 禁止行为](条文补录001.lean#L184) · [27](焦作市北山生态环境保护条例.lean#L52) · [第 28 条 · 分项义务](条文补录301.lean#L185) · [第 29 条 · 行动合法性核对](条文补录2501.lean#L26) · [第 30 条 · 按项核对办理要求](条文补录9301.lean#L12) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 32 条 · 加强工作](条文补录1701.lean#L64) · [第 33 条 · 加强工作力度核对](条文补录2801.lean#L52) · [第 34 条 · 规定要求核对](条文补录1401.lean#L143) · [第 35 条 · 对字限定与同案行为核对](条文补录8101.lean#L41) · [第 36 条 · 直接禁止行为](条文补录1301.lean#L39) · [第 37 条 · 公示公开要求](条文补录2401.lean#L11) · [第 38 条 · 周期办理](条文补录1201.lean#L117) · [第 39 条 · 法律法规转致](条文补录1001.lean#L117) · [第 40 条 · 罚款区间](条文补录001.lean#L206) · [第 41 条 · 罚款区间](数值规则.lean#L52) · [第 42 条 · 罚款区间](条文补录001.lean#L219) · [第 43 条 · 罚款区间](条文补录001.lean#L234) · [44](焦作市北山生态环境保护条例.lean#L66) · [第 45 条 · 列举行为择一核对](条文补录4201.lean#L39) · [第 46 条 · 施行日](条文补录14201.lean#L14) |
 | [焦作市四大怀药保护和发展条例](原文/焦作市四大怀药保护和发展条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198f3592804646c) | 30 | [1](焦作市四大怀药保护和发展条例.lean#L11) · [2](焦作市四大怀药保护和发展条例.lean#L25) · [第 3 条 · 原则适用核对](条文补录3801.lean#L26) · [第 4 条 · 加强工作](条文补录1701.lean#L77) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 义务](行为规范001.lean#L153) · [第 7 条 · 加强工作](条文补录1701.lean#L90) · [第 8 条 · 义务](行为规范001.lean#L157) · [9](焦作市四大怀药保护和发展条例.lean#L39) · [第 10 条 · 并列四项任务](条文补录1101.lean#L195) · [第 11 条 · 条件下的义务与禁止](条文补录601.lean#L144) · [第 12 条 · 义务](行为规范001.lean#L161) · [第 13 条 · 义务](行为规范001.lean#L165) · [第 14 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 15 条 · 鼓励事项](条文补录1501.lean#L194) · [第 16 条 · 并列义务](条文补录401.lean#L67) · [第 17 条 · 普遍禁止](条文补录701.lean#L66) · [第 18 条 · 禁止行为](条文补录001.lean#L248) · [第 19 条 · 加强工作](条文补录1701.lean#L103) · [20](焦作市四大怀药保护和发展条例.lean#L52) · [第 21 条 · 并列四项任务](条文补录1101.lean#L208) · [22](焦作市四大怀药保护和发展条例.lean#L65) · [第 23 条 · 加强工作](条文补录1701.lean#L116) · [第 24 条 · 义务](行为规范001.lean#L169) · [第 25 条 · 加强工作](条文补录1701.lean#L129) · [第 26 条 · 主体权利行使](条文补录901.lean#L25) · [第 27 条 · 并列三项任务](条文补录1101.lean#L221) · [第 28 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 29 条 · 法律法规转致](条文补录1001.lean#L143) · [第 30 条 · 施行日](条文补录001.lean#L264) |
@@ -961,7 +1247,7 @@ example : timelyComplaintHandling true false true = false := by decide
 | [焦作市城市市容和环境卫生管理条例](原文/焦作市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06f346edf2361) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L161) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [3](焦作市城市市容和环境卫生管理条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L207) · [第 5 条 · 直接负责事项](条文补录801.lean#L161) · [第 6 条 · 加强工作](条文补录1701.lean#L220) · [第 7 条 · 层级履行核对](条文补录4701.lean#L103) · [第 8 条 · 加强工作力度核对](条文补录2801.lean#L169) · [第 9 条 · 直接负责事项](条文补录801.lean#L176) · [第 10 条 · 办理管理主体](条文补录2201.lean#L51) · [11](焦作市城市市容和环境卫生管理条例.lean#L25) · [第 12 条 · 标准规范核对](条文补录1401.lean#L195) · [第 13 条 · 经准许或通过后的事项时序](条文补录11201.lean#L30) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 15 条 · 及时办理](条文补录1201.lean#L169) · [第 16 条 · 禁止行为](条文补录001.lean#L332) · [第 17 条 · 立即办理](条文补录1201.lean#L182) · [第 18 条 · 条件履责分支核对](条文补录3701.lean#L54) · [19](焦作市城市市容和环境卫生管理条例.lean#L41) · [第 20 条 · 政策表述与事项](条文补录1901.lean#L237) · [第 21 条 · 擅自行为限制](条文补录1301.lean#L78) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 23 条 · 禁止行为](条文补录001.lean#L348) · [第 24 条 · 条件义务](条文补录401.lean#L171) · [第 25 条 · 条件义务](条文补录401.lean#L184) · [第 26 条 · 擅自行为限制](条文补录1301.lean#L91) · [第 27 条 · 编制文件](条文补录1601.lean#L181) · [第 28 条 · 编制文件](条文补录1601.lean#L194) · [第 29 条 · 阶段义务](条文补录501.lean#L54) · [第 30 条 · 禁止行为与对象同案核对](条文补录7601.lean#L172) · [第 31 条 · 制定编制主体](条文补录2201.lean#L64) · [第 32 条 · 并列两项任务](条文补录1101.lean#L312) · [第 33 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 34 条 · 制定编制主体](条文补录2201.lean#L77) · [第 35 条 · 明示途径核对](条文补录2701.lean#L90) · [第 36 条 · 履行时间限定核对](条文补录6201.lean#L26) · [37](焦作市城市市容和环境卫生管理条例.lean#L53) · [第 38 条 · 批准或同意等前提](条文补录501.lean#L67) · [第 39 条 · 并列行为核对](条文补录2301.lean#L82) · [第 40 条 · 禁止行为](条文补录001.lean#L364) · [第 41 条 · 禁止事项明示除外核对](条文补录8601.lean#L29) · [第 42 条 · 刑事责任分支](条文补录1001.lean#L195) · [第 43 条 · 罚款区间](条文补录001.lean#L383) · [第 44 条 · 罚款区间](条文补录001.lean#L399) · [第 45 条 · 罚款区间](条文补录001.lean#L418) · [第 46 条 · 罚款区间](条文补录001.lean#L431) · [第 47 条 · 罚款区间](条文补录001.lean#L445) · [第 48 条 · 罚款区间](条文补录001.lean#L458) · [第 49 条 · 罚款区间](数值规则.lean#L78) · [第 50 条 · 罚款区间](条文补录001.lean#L471) · [第 51 条 · 任一情形](条文补录001.lean#L484) · [第 52 条 · 施行日](条文补录14201.lean#L56) |
 | [焦作市大气污染防治条例](原文/焦作市大气污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06f2d986d45f1) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L176) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [第 3 条 · 应为事项正反记录核对](条文补录9701.lean#L92) · [第 4 条 · 义务](行为规范001.lean#L210) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L233) · [第 6 条 · 指定主体实际经办的核对](条文补录14402.lean#L10) · [第 7 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L27) · [第 8 条 · 并列四项任务](条文补录1101.lean#L325) · [第 9 条 · 义务](行为规范001.lean#L214) · [第 10 条 · 并列三项任务](条文补录1101.lean#L338) · [第 11 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 12 条 · 层级履行核对](条文补录4701.lean#L148) · [第 13 条 · 遵照依据核对](条文补录2701.lean#L103) · [第 14 条 · 应为事项正反记录核对](条文补录9701.lean#L112) · [第 15 条 · 单类引用要求核对](条文补录5201.lean#L12) · [第 16 条 · 条件义务](条文补录401.lean#L210) · [第 17 条 · 明示途径核对](条文补录2701.lean#L116) · [第 18 条 · 并列四项任务](条文补录1101.lean#L351) · [19](焦作市大气污染防治条例.lean#L11) · [第 20 条 · 鼓励事项](条文补录1501.lean#L250) · [第 21 条 · 条件义务](条文补录401.lean#L223) · [22](焦作市大气污染防治条例.lean#L27) · [第 23 条 · 加强工作力度核对](条文补录2801.lean#L182) · [第 24 条 · 按明文援引核对办理](条文补录9401.lean#L50) · [第 25 条 · 分项义务](条文补录301.lean#L239) · [第 26 条 · 分项义务](条文补录301.lean#L257) · [第 27 条 · 条件义务](条文补录401.lean#L236) · [第 28 条 · 加强工作](条文补录1701.lean#L246) · [第 29 条 · 鼓励支持职责核对](条文补录2801.lean#L195) · [第 30 条 · 直接禁止行为](条文补录1301.lean#L104) · [第 31 条 · 并列主体禁令核对](条文补录5401.lean#L11) · [第 32 条 · 适用语境与履行义务](条文补录14403.lean#L11) · [第 33 条 · 行动优先性核对](条文补录2501.lean#L91) · [第 34 条 · 按属地及机关层级核对义务主体](条文补录25301.lean#L10) · [第 35 条 · 义务](行为规范001.lean#L218) · [第 36 条 · 法律法规转致](条文补录1001.lean#L221) · [第 37 条 · 罚款区间](数值规则.lean#L105) · [第 38 条 · 罚款区间](条文补录001.lean#L607) · [第 39 条 · 罚款区间](条文补录001.lean#L620) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L234) · [第 41 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L28) · [第 42 条 · 施行日](条文补录14401.lean#L14) |
 | [焦作市大沙河保护条例](原文/焦作市大沙河保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f394ec95522) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L191) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L39) · [第 3 条 · 并列原则核对](条文补录1401.lean#L208) · [第 4 条 · 义务](行为规范001.lean#L225) · [第 5 条 · 直接负责事项](条文补录801.lean#L206) · [第 6 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 7 条 · 鼓励事项](条文补录1501.lean#L264) · [第 8 条 · 鼓励与支持事项](条文补录1501.lean#L278) · [第 9 条 · 主体权利行使](条文补录901.lean#L64) · [第 10 条 · 组织实施主体](条文补录2201.lean#L90) · [第 11 条 · 分项义务](条文补录301.lean#L274) · [第 12 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 13 条 · 并列四项任务](条文补录1101.lean#L364) · [第 14 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 15 条 · 分项义务](条文补录301.lean#L294) · [第 16 条 · 条件禁止](条文补录401.lean#L249) · [第 17 条 · 明示途径核对](条文补录2701.lean#L129) · [第 18 条 · 分句条件义务](条文补录601.lean#L170) · [第 19 条 · 义务](行为规范001.lean#L229) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L96) · [第 21 条 · 根据实际情况办理](条文补录1801.lean#L64) · [第 22 条 · 义务](行为规范001.lean#L233) · [第 23 条 · 并列四项任务](条文补录1101.lean#L377) · [第 24 条 · 加强工作](条文补录1701.lean#L259) · [第 25 条 · 前件合读与禁止行为](条文补录15301.lean#L137) · [第 26 条 · 义务](行为规范001.lean#L237) · [第 27 条 · 条件义务](条文补录401.lean#L262) · [28](焦作市大沙河保护条例.lean#L11) · [第 29 条 · 义务](行为规范001.lean#L241) · [第 30 条 · 禁止行为](条文补录001.lean#L633) · [第 31 条 · 禁止行为](条文补录001.lean#L654) · [第 32 条 · 公示公开要求](条文补录2401.lean#L50) · [第 33 条 · 分项义务](条文补录301.lean#L315) · [第 34 条 · 分项义务](条文补录301.lean#L334) · [第 35 条 · 义务](行为规范001.lean#L245) · [第 36 条 · 加强工作](条文补录1701.lean#L272) · [第 37 条 · 正向行为及其限定核对](条文补录7601.lean#L236) · [第 38 条 · 登记备案要求](条文补录2401.lean#L63) · [第 39 条 · 制定文件](条文补录1601.lean#L246) · [第 40 条 · 责任转致核对](条文补录3301.lean#L40) · [第 41 条 · 罚款区间](数值规则.lean#L118) · [第 42 条 · 罚款区间](条文补录001.lean#L671) · [第 43 条 · 罚款区间](条文补录001.lean#L684) · [第 44 条 · 列举行为择一核对](条文补录4201.lean#L81) · [第 45 条 · 明示办理依据和办理记录](条文补录10901.lean#L29) · [第 46 条 · 参照执行与事项核对](条文补录8501.lean#L53) · [第 47 条 · 施行日](条文补录14201.lean#L70) |
-| [焦作市文明行为促进条例](原文/焦作市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d90301838318c6b45623) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录14804.lean#L26) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 机构身份与职责记录](条文补录14802.lean#L64) · [第 5 条 · 机构身份与应办事项记录](条文补录14802.lean#L82) · [第 6 条 · 适用语境与履行义务](条文补录14805.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L263) · [第 8 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 9 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L11) · [第 10 条 · 列举首项与共同条件之按项核对办理要求](条文补录18701.lean#L12) · [第 11 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 12 条 · 并列两项任务](条文补录1101.lean#L429) · [13](焦作市文明行为促进条例.lean#L11) · [第 14 条 · 首项明确行为的履行义务](条文补录18401.lean#L62) · [第 15 条 · 首项明确行为的履行义务](条文补录18401.lean#L79) · [第 16 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 17 条 · 首项明确行为的履行义务](条文补录18401.lean#L96) · [第 20 条 · 机构身份与应办事项记录](条文补录14802.lean#L100) · [第 21 条 · 加强工作](条文补录1701.lean#L311) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L259) · [23](焦作市文明行为促进条例.lean#L31) · [第 24 条 · 并列两项任务](条文补录1101.lean#L442) · [第 25 条 · 机构身份与应办事项记录](条文补录14802.lean#L118) · [第 26 条 · 处分对象及认定核对](条文补录14801.lean#L11) · [第 27 条 · 责任转致核对](条文补录3301.lean#L54) · [第 28 条 · 施行日](条文补录001.lean#L730) |
+| [焦作市文明行为促进条例](原文/焦作市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d90301838318c6b45623) | 28 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L12) · [第 2 条 · 地域边界与适用事项比对](条文补录14804.lean#L26) · [第 3 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 4 条 · 机构身份与职责记录](条文补录14802.lean#L64) · [第 5 条 · 机构身份与应办事项记录](条文补录14802.lean#L82) · [第 6 条 · 适用语境与履行义务](条文补录14805.lean#L11) · [第 7 条 · 义务](行为规范001.lean#L263) · [第 8 条 · 首项明确行为的履行义务](条文补录18401.lean#L45) · [第 9 条 · 完整引文语境下的禁止行为](条文补录17801.lean#L11) · [第 10 条 · 列举首项与共同条件之按项核对办理要求](条文补录18701.lean#L12) · [第 11 条 · 同一事项的主体范围与履行义务](条文补录23501.lean#L11) · [第 12 条 · 并列两项任务](条文补录1101.lean#L429) · [13](焦作市文明行为促进条例.lean#L11) · [第 14 条 · 首项明确行为的履行义务](条文补录18401.lean#L62) · [第 15 条 · 首项明确行为的履行义务](条文补录18401.lean#L79) · [第 16 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [第 17 条 · 首项明确行为的履行义务](条文补录18401.lean#L96) · [18](焦作市文明行为促进条例.lean#L58) · [19](焦作市文明行为促进条例.lean#L100) · [第 20 条 · 机构身份与应办事项记录](条文补录14802.lean#L100) · [第 21 条 · 加强工作](条文补录1701.lean#L311) · [第 22 条 · 纳入或列入事项](条文补录1601.lean#L259) · [23](焦作市文明行为促进条例.lean#L31) · [第 24 条 · 并列两项任务](条文补录1101.lean#L442) · [第 25 条 · 机构身份与应办事项记录](条文补录14802.lean#L118) · [第 26 条 · 处分对象及认定核对](条文补录14801.lean#L11) · [第 27 条 · 责任转致核对](条文补录3301.lean#L54) · [第 28 条 · 施行日](条文补录001.lean#L730) |
 | [焦作市生活垃圾分类管理条例](原文/焦作市生活垃圾分类管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06f374eff5505) | 58 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L221) · [第 2 条 · 决定审批主体](条文补录2201.lean#L103) · [3](焦作市生活垃圾分类管理条例.lean#L11) · [4](焦作市生活垃圾分类管理条例.lean#L24) · [第 5 条 · 义务](行为规范001.lean#L270) · [第 6 条 · 直接负责事项](条文补录801.lean#L236) · [第 7 条 · 义务](行为规范001.lean#L274) · [第 8 条 · 鼓励事项](条文补录1501.lean#L320) · [第 9 条 · 明确事项核对](条文补录3001.lean#L25) · [第 10 条 · 依明示要求办理](条文补录1801.lean#L90) · [第 11 条 · 普遍禁止](条文补录701.lean#L183) · [第 12 条 · 条件义务](条文补录401.lean#L275) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L183) · [第 14 条 · 并列三项任务](条文补录1101.lean#L455) · [第 15 条 · 办理程度核对](条文补录2501.lean#L104) · [第 16 条 · 鼓励事项](条文补录1501.lean#L334) · [第 17 条 · 义务与禁止](条文补录601.lean#L196) · [第 18 条 · 依明示要求办理](条文补录1801.lean#L103) · [19](焦作市生活垃圾分类管理条例.lean#L38) · [第 20 条 · 义务](行为规范001.lean#L278) · [第 21 条 · 分项义务](条文补录301.lean#L398) · [第 22 条 · 按项核对办理规定](条文补录9301.lean#L97) · [第 23 条 · 分项义务](条文补录301.lean#L418) · [第 24 条 · 许可条件与依据](条文补录2101.lean#L77) · [第 25 条 · 条件授权分支核对](条文补录3701.lean#L68) · [第 26 条 · 正向行为及其限定核对](条文补录7601.lean#L252) · [第 27 条 · 义务](行为规范001.lean#L282) · [第 28 条 · 周期办理](条文补录1201.lean#L208) · [第 29 条 · 分项义务](条文补录301.lean#L439) · [第 30 条 · 条件授权分支核对](条文补录3701.lean#L82) · [第 31 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [32](焦作市生活垃圾分类管理条例.lean#L62) · [第 33 条 · 清单义务适用](条文补录2001.lean#L27) · [第 34 条 · 义务](行为规范001.lean#L286) · [第 35 条 · 条件授权分支核对](条文补录3701.lean#L96) · [第 36 条 · 鼓励事项](条文补录1501.lean#L348) · [第 37 条 · 加强工作](条文补录1701.lean#L324) · [第 38 条 · 纳入或列入事项](条文补录1601.lean#L272) · [第 39 条 · 义务](行为规范001.lean#L290) · [第 40 条 · 并列三项任务](条文补录1101.lean#L468) · [第 41 条 · 鼓励事项](条文补录1501.lean#L362) · [第 42 条 · 许可条件与方式](条文补录2101.lean#L90) · [第 43 条 · 层级履行核对](条文补录4701.lean#L223) · [第 44 条 · 公示公开要求](条文补录2401.lean#L76) · [第 45 条 · 建立或设立事项](条文补录1601.lean#L285) · [第 46 条 · 义务](行为规范001.lean#L294) · [第 47 条 · 立即办理](条文补录1201.lean#L221) · [第 48 条 · 社会公开](条文补录1201.lean#L234) · [49](焦作市生活垃圾分类管理条例.lean#L78) · [第 50 条 · 法律法规转致](条文补录1001.lean#L260) · [第 51 条 · 同版引款前件](条文补录10201.lean#L30) · [第 52 条 · 罚款区间](条文补录001.lean#L743) · [第 53 条 · 罚款区间](条文补录001.lean#L756) · [第 54 条 · 任一情形](条文补录001.lean#L771) · [第 55 条 · 罚款区间](数值规则.lean#L131) · [第 56 条 · 任一情形](条文补录001.lean#L788) · [第 57 条 · 刑事责任分支](条文补录1001.lean#L273) · [第 58 条 · 施行日](条文补录14201.lean#L84) |
 | [焦作市公园管理条例](原文/焦作市公园管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817bf35874017c178d804a3cfa) | 40 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L12) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L25) · [第 5 条 · 直接负责事项](条文补录801.lean#L56) · [第 6 条 · 办理管理主体](条文补录2201.lean#L12) · [第 7 条 · 制度运行与推行核对](条文补录7201.lean#L11) · [第 8 条 · 鼓励事项](条文补录1501.lean#L110) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L11) · [第 10 条 · 分句条件义务](条文补录601.lean#L92) · [第 11 条 · 鼓励事项](条文补录1501.lean#L124) · [第 12 条 · 协调关系核对](条文补录2701.lean#L12) · [第 13 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 14 条 · 规划方案核对](条文补录1401.lean#L39) · [第 15 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 16 条 · 规定要求核对](条文补录1401.lean#L52) · [第 17 条 · 标准规范核对](条文补录1401.lean#L65) · [第 18 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 19 条 · 建立或设立事项](条文补录1601.lean#L38) · [第 20 条 · 职责主体与前置条件](条文补录19601.lean#L7) · [第 21 条 · 建立或设立事项](条文补录1601.lean#L51) · [第 22 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [第 23 条 · 义务事项明示除外核对](条文补录8601.lean#L11) · [第 24 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 25 条 · 并列行为核对](条文补录2301.lean#L54) · [第 26 条 · 义务](行为规范001.lean#L105) · [第 27 条 · 条件下的两项义务](条文补录601.lean#L105) · [第 28 条 · 规定要求核对](条文补录1401.lean#L78) · [第 29 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 30 条 · 分句条件义务](条文补录601.lean#L118) · [第 31 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 32 条 · 按引导语核对前两项禁止事项](条文补录16301.lean#L28) · [第 33 条 · 责任转致核对](条文补录3301.lean#L26) · [第 34 条 · 主体许可行为](条文补录901.lean#L12) · [第 35 条 · 罚款区间](数值规则.lean#L39) · [第 36 条 · 罚款区间](条文补录001.lean#L88) · [第 37 条 · 罚款区间](条文补录001.lean#L101) · [第 38 条 · 罚款区间](条文补录001.lean#L114) · [第 39 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 40 条 · 施行日](条文补录001.lean#L127) |
 | [焦作市城市绿化条例](原文/焦作市城市绿化条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70167f93eb7fe6bd0) | 42 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L11) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L25) · [第 3 条 · 纳入或列入事项](条文补录1601.lean#L207) · [第 4 条 · 直接负责事项](条文补录801.lean#L191) · [第 5 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 6 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L52) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 8 条 · 组织开展活动](条文补录1701.lean#L233) · [第 9 条 · 单位及个人监督权核对](条文补录4001.lean#L41) · [第 10 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L12) · [第 11 条 · 条件义务](条文补录401.lean#L197) · [第 12 条 · 办理程度核对](条文补录2501.lean#L65) · [第 13 条 · 比例下限](条文补录101.lean#L65) · [第 14 条 · 比例下限](条文补录101.lean#L81) · [第 15 条 · 数量下限](条文补录101.lean#L99) · [第 16 条 · 阶段禁止](条文补录501.lean#L80) · [第 17 条 · 层级履行核对](条文补录4701.lean#L118) · [第 18 条 · 层级履行核对](条文补录4701.lean#L133) · [第 19 条 · 明示前提的承办核对](条文补录10601.lean#L46) · [第 20 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 21 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 22 条 · 连续编号分项核对·列举事项的分项归属](条文补录15401.lean#L29) · [第 23 条 · 应为事项正反记录核对](条文补录9701.lean#L72) · [第 24 条 · 禁止](行为规范001.lean#L191) · [第 25 条 · 禁止](行为规范001.lean#L195) · [第 26 条 · 禁止行为](条文补录001.lean#L501) · [第 27 条 · 日数余量](条文补录001.lean#L528) · [第 28 条 · 禁止](行为规范001.lean#L199) · [第 29 条 · 会同办理](条文补录1201.lean#L195) · [第 30 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 31 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 32 条 · 义务](行为规范001.lean#L203) · [第 33 条 · 法律法规转致](条文补录1001.lean#L208) · [第 34 条 · 倍数罚款](条文补录101.lean#L119) · [第 35 条 · 罚款区间](数值规则.lean#L91) · [第 36 条 · 罚款区间](条文补录001.lean#L547) · [第 37 条 · 罚款区间](条文补录001.lean#L561) · [第 38 条 · 罚款区间](条文补录001.lean#L574) · [第 39 条 · 列举行为择一核对](条文补录4201.lean#L67) · [第 40 条 · 分项释义同一对象核对](条文补录9201.lean#L11) · [第 41 条 · 参照依据与可比性记录](条文补录13501.lean#L26) · [第 42 条 · 施行日](条文补录001.lean#L594) |

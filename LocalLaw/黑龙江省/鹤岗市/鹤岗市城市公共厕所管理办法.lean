@@ -54,3 +54,56 @@ example : urbanManagementPenaltyTriggered true false true = true := by decide
 example : urbanManagementPenaltyTriggered true true true = false := by decide
 
 end LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市城市公共厕所管理办法»
+
+
+/- 《鹤岗市城市公共厕所管理办法》
+鹤岗市人民代表大会常务委员会 · 索引公布日 2022-08-26，施行日 2022-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9030183d403630a3aa6
+-/
+
+namespace LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市城市公共厕所管理办法».Extra25
+
+/- 原文
+第二十五条　城市公厕使用者禁止下列行为：
+1.  在墙壁和设施上涂抹、刻画、张贴；
+2.  随地吐痰、乱涂乱画；
+3.  向便器、便池内倾倒废弃物;
+4.  在便池外便溺;
+5.  损坏、盗窃设施设备及物资；
+6.  将城市公厕设施、水电等资源移作他用；
+7.  阻挠保洁人员作业，或者侮辱、殴打保洁人员；
+（八）其他不文明的使用行为。
+-/
+
+/- 全条。城市公厕使用者不得实施列举行为或其他不文明的使用行为。其他行为是否属于不文明使用作为独立事实输入。 -/
+inductive ToiletConduct where
+  | markCarveOrPostOnWallsOrFacilities
+  | spitOrScribbleIndiscriminately
+  | discardWasteIntoToilet
+  | relieveOutsideToilet
+  | damageOrStealFacilitiesEquipmentOrSupplies
+  | divertFacilitiesWaterElectricityOrOtherResources
+  | obstructInsultOrBeatCleaners
+  | other (uncivilUse : Bool)
+
+def listedConduct : ToiletConduct → Bool
+  | .other _ => false
+  | _ => true
+
+def prohibitedForToiletUser (isUrbanPublicToiletUser : Bool) (conduct : ToiletConduct) : Bool :=
+  isUrbanPublicToiletUser && (listedConduct conduct ||
+    match conduct with
+    | .other uncivilUse => uncivilUse
+    | _ => false)
+
+theorem listedConductProhibitedForUser (conduct : ToiletConduct)
+    (listed : listedConduct conduct = true) :
+    prohibitedForToiletUser true conduct = true := by
+  simp [prohibitedForToiletUser, listed]
+
+example : prohibitedForToiletUser true .discardWasteIntoToilet = true := by decide
+example : prohibitedForToiletUser true (.other true) = true := by decide
+example : prohibitedForToiletUser true (.other false) = false := by decide
+example : prohibitedForToiletUser false .divertFacilitiesWaterElectricityOrOtherResources = false := by decide
+
+end LocalLaw.«黑龙江省».«鹤岗市».«鹤岗市城市公共厕所管理办法».Extra25

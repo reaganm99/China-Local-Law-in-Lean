@@ -42,3 +42,38 @@ example : art42NoticeCompliant true true true true = true := rfl
 example : art42NoticeCompliant true true true false = false := rfl
 
 end LocalLaw.«安徽省».«宣城市».«宣城市住宅小区物业管理条例»
+
+
+/- 《宣城市住宅小区物业管理条例》
+宣城市人民代表大会常务委员会 · 索引公布日 2019-06-10，施行日 2019-10-01
+https://flk.npc.gov.cn/detail?id=2c90e5bb6a291f86016b554aad692151
+-/
+
+namespace LocalLaw.«安徽省».«宣城市».«宣城市住宅小区物业管理条例».Extra10
+
+/- 原文
+第十条　房屋所有权人为业主。
+业主身份的确认，以不动产登记簿或者法律、行政法规规定的其他有效证明为依据。
+-/
+
+/- 全条。以所有权确定业主资格，以不动产登记簿或法律、行政法规规定的其他有效证明作为确认依据 -/
+def hasOwnerIdentificationBasis (landRegisterProof otherStatutoryProof : Bool) : Bool :=
+  landRegisterProof || otherStatutoryProof
+
+def canConfirmOwner (holdsOwnership landRegisterProof otherStatutoryProof : Bool) : Bool :=
+  holdsOwnership &&
+    hasOwnerIdentificationBasis landRegisterProof otherStatutoryProof
+
+theorem propertyConfirmationCriterion (owner register alternative : Bool) :
+    canConfirmOwner owner register alternative = true ↔
+    owner = true ∧ (register = true ∨ alternative = true) := by
+  simp [canConfirmOwner, hasOwnerIdentificationBasis]
+
+theorem ownerCanBeIdentifiedByOtherStatutoryProof :
+    canConfirmOwner true false true = true := by decide
+
+example : canConfirmOwner true true false = true := by decide
+example : canConfirmOwner true false false = false := by decide
+example : canConfirmOwner false false true = false := by decide
+
+end LocalLaw.«安徽省».«宣城市».«宣城市住宅小区物业管理条例».Extra10

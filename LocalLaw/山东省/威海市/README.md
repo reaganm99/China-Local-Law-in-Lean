@@ -2,7 +2,7 @@
 
 [返回山东省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **23 件**。其中 23 件合计 **1,033 条**，0 件条数待核。已开始 23 件，含 1002 条规则和 23 条施行日。
+候选 **23 件**。其中 23 件合计 **1,033 条**，0 件条数待核。已开始 23 件，含 1010 条规则和 23 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -629,6 +629,32 @@ example : routesSecondaryWaterMaintenanceViolationRule true false = false := by 
 
 索引公布日 2021-08-03，施行日 2021-08-03。
 
+> 第三条　本市城市国际化的战略目标是通过建设开放之城、海洋之城、创新之城、生态之城、宜居之城，打造具有国际要素集聚能力、全球目光吸引能力、国家对外战略承接能力、创新驱动发展能力，具备专精特色的蓝色活力之都。
+
+[第 3 条 · 战略目标的建设方向与能力要求 · 查看 Lean 形式化](威海市城市国际化促进条例.lean#L68)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 战略目标的建设方向与能力要求。五个建设方向和四项能力共同构成条文列举的目标要素，专精特色和蓝色活力一并保留。 -/
+def hasStrategicGoals (openCity marineCity innovativeCity ecologicalCity livableCity
+    attractsFactors attractsAttention servesNationalStrategy innovationDriven
+    specialized blueVitality : Bool) : Bool :=
+  openCity && marineCity && innovativeCity && ecologicalCity && livableCity &&
+    attractsFactors && attractsAttention && servesNationalStrategy && innovationDriven &&
+    specialized && blueVitality
+
+theorem capabilitiesRequired (a b c d e f : Bool) :
+    hasStrategicGoals true true true true true a b c d e f =
+      (a && b && c && d && e && f) := by rfl
+
+example : hasStrategicGoals true true true true true true true true true true true = true := by decide
+example : hasStrategicGoals true true true true true true true false true true true = false := by decide
+```
+
+</details>
+
 > 第十四条　市、区（县级市）人民政府应当规划建设或者改造一批国际街区和社区，完善教育、文化、医疗、休闲等配套设施，提供符合国际标准的原生态生活服务环境。
 
 [第 14 条 · 市、区（县级市）政府建设或改造国际街区和社区及完善配套设施的要求 · 查看 Lean 形式化](威海市城市国际化促进条例.lean#L11)
@@ -651,6 +677,95 @@ theorem internationalCommunityRequiresMedicalSupport
 
 example : internationalCommunityRequirementsMet false true true true true true = true := by decide
 example : internationalCommunityRequirementsMet true false true true false true = false := by decide
+```
+
+</details>
+
+> 第二十条　积极参加国际组织发起的儿童友好型城市、老年友好型城市等创建活动。
+
+[第 20 条 · 国际组织发起的友好型城市创建活动 · 查看 Lean 形式化](威海市城市国际化促进条例.lean#L87)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国际组织发起的友好型城市创建活动。积极参加国际组织发起的儿童友好型、老年友好型等城市创建活动。 -/
+inductive Campaign where
+  | childFriendly | seniorFriendly | other (comparableCreationActivity : Bool)
+
+def callsForActiveParticipation (internationalOrganizationInitiated : Bool)
+    (campaign : Campaign) : Bool :=
+  internationalOrganizationInitiated && (match campaign with
+    | .childFriendly | .seniorFriendly => true
+    | .other comparable => comparable)
+
+theorem namedCampaignsCovered :
+    callsForActiveParticipation true .childFriendly = true ∧
+    callsForActiveParticipation true .seniorFriendly = true := by decide
+
+example : callsForActiveParticipation true (.other true) = true := by decide
+example : callsForActiveParticipation false .childFriendly = false := by decide
+```
+
+</details>
+
+> 第三十条　市、区（县级市）人民政府制定产业发展规划和政策，应当结合区位、经济、文化等特色优势，立足日韩、面向全球，深度融入"一带一路"建设，全方位对接国家开放发展战略，拓展开放发展空间，实现产业国际化融合。
+
+[第 30 条 · 市、区和县级市人民政府制定产业发展规划和政策 · 查看 Lean 形式化](威海市城市国际化促进条例.lean#L108)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 市、区和县级市人民政府制定产业发展规划和政策。制定时结合特色优势、立足日韩并面向全球、融入一带一路、对接国家开放战略，并以拓展开放空间和产业国际化融合为方向。 -/
+inductive Government where
+  | city | district | countyLevelCity | other
+
+def coveredIndustryPlanning (government : Government) (industrialPlanOrPolicy : Bool) : Bool :=
+  industrialPlanOrPolicy && (match government with
+    | .city | .district | .countyLevelCity => true
+    | .other => false)
+
+def fulfillsIndustryPlanningRule (government : Government) (industrialPlanOrPolicy
+    usesLocalStrengths basedOnJapanAndKorea globalOrientation beltAndRoad alignedWithNationalStrategy
+    expandsOpening pursuesInternationalIntegration : Bool) : Bool :=
+  if coveredIndustryPlanning government industrialPlanOrPolicy then
+    usesLocalStrengths && basedOnJapanAndKorea && globalOrientation && beltAndRoad &&
+      alignedWithNationalStrategy && expandsOpening && pursuesInternationalIntegration
+  else true
+
+theorem globalOrientationRequired (government : Government)
+    (covered : coveredIndustryPlanning government true = true) :
+    fulfillsIndustryPlanningRule government true true true false true true true true = false := by
+  simp [fulfillsIndustryPlanningRule, covered]
+
+example : fulfillsIndustryPlanningRule .district true true true true true true true true = true := by decide
+example : fulfillsIndustryPlanningRule .countyLevelCity true true true true false true true true = false := by decide
+```
+
+</details>
+
+> 第三十四条　对标国际生态与经济可持续良性互动城市，建设国际水准的生态治理运行体系，全面提升低碳经济发展水平，打造蓝碳产业发展领先城市。
+
+[第 34 条 · 国际对标和生态经济发展目标 · 查看 Lean 形式化](威海市城市国际化促进条例.lean#L137)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 国际对标和生态经济发展目标。落实对标、生态治理体系、低碳经济提升及蓝碳产业领先城市四个建设要求。 -/
+def achievesEcologicalDevelopmentGoals (internationalBenchmark internationalGovernance
+    raisesLowCarbonDevelopment buildsBlueCarbonLeader : Bool) : Bool :=
+  internationalBenchmark && internationalGovernance && raisesLowCarbonDevelopment &&
+    buildsBlueCarbonLeader
+
+theorem governanceAloneInsufficient (benchmark lowCarbon blueCarbon : Bool) :
+    achievesEcologicalDevelopmentGoals benchmark true lowCarbon blueCarbon =
+      (benchmark && lowCarbon && blueCarbon) := by
+  cases benchmark <;> rfl
+
+example : achievesEcologicalDevelopmentGoals true true true true = true := by decide
+example : achievesEcologicalDevelopmentGoals true true true false = false := by decide
 ```
 
 </details>
@@ -937,6 +1052,97 @@ theorem blockedFireLaneViolatesCommunityRule
 example : communityConductViolation false false false false true true = true := by decide
 example : communityConductViolation false false false false true false = false := by decide
 example : communityConductViolation false true false false false false = true := by decide
+```
+
+</details>
+
+> 第二十四条　移风易俗，文明办理婚丧事宜，文明祭扫。
+
+[第 24 条 · 婚丧事宜、祭扫及移风易俗 · 查看 Lean 形式化](威海市文明行为促进条例.lean#L64)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 婚丧事宜、祭扫及移风易俗。婚丧事宜和祭扫分别适用文明办理及文明祭扫要求，移风易俗同时保留。 -/
+def meetsCustomsNorm (reformsCustoms hasWeddingOrFuneral civilWeddingOrFuneral
+    hasMemorialVisit civilMemorialVisit : Bool) : Bool :=
+  reformsCustoms && (!hasWeddingOrFuneral || civilWeddingOrFuneral) &&
+    (!hasMemorialVisit || civilMemorialVisit)
+
+theorem civilMemorialRequired (civilMemorialVisit : Bool) :
+    meetsCustomsNorm true true true true civilMemorialVisit = civilMemorialVisit := by rfl
+
+example : meetsCustomsNorm true false false true true = true := by decide
+example : meetsCustomsNorm true true false true true = false := by decide
+```
+
+</details>
+
+> 第二十五条　热情真诚对待外来人员，并提供力所能及的帮助。
+
+[第 25 条 · 文明对待外来人员 · 查看 Lean 形式化](威海市文明行为促进条例.lean#L80)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 文明对待外来人员。对外来人员热情真诚，并在力所能及时提供帮助。 -/
+def meetsVisitorNorm (outsider warm sincere canHelp helps : Bool) : Bool :=
+  !outsider || (warm && sincere && (!canHelp || helps))
+
+theorem availableHelpRequired (helps : Bool) :
+    meetsVisitorNorm true true true true helps = helps := by rfl
+
+example : meetsVisitorNorm true true true false false = true := by decide
+example : meetsVisitorNorm true true true true false = false := by decide
+```
+
+</details>
+
+> 第三十三条　鼓励、支持和保护公民为需要紧急救助的人员实施紧急救助或者提供必要帮助。
+
+[第 33 条 · 对公民紧急救助和必要帮助的政策性保障 · 查看 Lean 形式化](威海市文明行为促进条例.lean#L94)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 对公民紧急救助和必要帮助的政策性保障。公民为需要紧急救助的人员实施紧急救助或者提供必要帮助，落入鼓励、支持和保护的范围。 -/
+def eligibleForRescueEncouragementSupportAndProtection
+    (citizen recipientNeedsUrgentRescue providesUrgentRescue providesNecessaryHelp : Bool) : Bool :=
+  citizen && recipientNeedsUrgentRescue && (providesUrgentRescue || providesNecessaryHelp)
+
+theorem necessaryHelpQualifies (providesUrgentRescue : Bool) :
+    eligibleForRescueEncouragementSupportAndProtection true true providesUrgentRescue true = true := by
+  cases providesUrgentRescue <;> rfl
+
+example : eligibleForRescueEncouragementSupportAndProtection true true true false = true := by decide
+example : eligibleForRescueEncouragementSupportAndProtection true false true true = false := by decide
+```
+
+</details>
+
+> 第四十六条　公安机关应当依法制止和查处违反社会治安管理、网络安全、扰乱公共秩序的不文明行为和违法行为。
+
+[第 46 条 · 节选建模，公安机关对扰乱公共秩序的不文明行为和违法行为依法制止和查处 · 查看 Lean 形式化](威海市文明行为促进条例.lean#L110)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 节选建模，公安机关对扰乱公共秩序的不文明行为和违法行为依法制止和查处。按扰乱公共秩序分支建模，公安机关依法制止和查处。 -/
+def fulfillsPublicOrderDuties (disruptsPublicOrder uncivil unlawful lawfullyStops
+    lawfullyInvestigatesAndHandles : Bool) : Bool :=
+  if disruptsPublicOrder && (uncivil || unlawful) then
+    lawfullyStops && lawfullyInvestigatesAndHandles
+  else true
+
+theorem bothPublicOrderDutiesApply (stops handles : Bool) :
+    fulfillsPublicOrderDuties true true false stops handles = (stops && handles) := by rfl
+
+example : fulfillsPublicOrderDuties true false true true true = true := by decide
+example : fulfillsPublicOrderDuties true false true true false = false := by decide
 ```
 
 </details>
@@ -1532,11 +1738,11 @@ example : coastalLifesavingRequirements true false true = false := rfl
 | [威海市制定地方性法规条例](原文/威海市制定地方性法规条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193f7aa011b6077) | 78 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L12) · [第 2 条 · 机关边界与适用事项比对](条文补录12901.lean#L11) · [第 3 条 · 适用语境与履行义务](条文补录13801.lean#L28) · [第 4 条 · 义务限定核对·原则要求](条文补录10001.lean#L33) · [第 5 条 · 遵照依据核对](条文补录2701.lean#L38) · [第 6 条 · 正向行为及其限定核对](条文补录7601.lean#L44) · [第 7 条 · 前件合读与履行义务](条文补录15301.lean#L47) · [第 8 条 · 主语或事项与履行记录](条文补录10701.lean#L48) · [第 9 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 10 条 · 义务](行为规范001.lean#L150) · [第 11 条 · 主语或事项与履行记录](条文补录14802.lean#L30) · [第 12 条 · 办理程度核对](条文补录2501.lean#L26) · [第 13 条 · 分工和事项分别核对](条文补录6801.lean#L10) · [第 14 条 · 明示记载内容核对](条文补录3001.lean#L12) · [第 15 条 · 决定审批主体](条文补录2201.lean#L12) · [第 16 条 · 可选程序对象核对](条文补录2901.lean#L12) · [第 17 条 · 可选委托、授权及邀请](条文补录3101.lean#L26) · [第 18 条 · 可选委托、授权及邀请](条文补录3101.lean#L40) · [第 19 条 · 月数提前量核对](条文补录3201.lean#L12) · [第 20 条 · 派员职责核对](条文补录2801.lean#L13) · [第 21 条 · 会议议程入口核对](条文补录5101.lean#L12) · [第 22 条 · 会议议程入口核对](条文补录5101.lean#L26) · [第 23 条 · 可选议事与提交程序](条文补录3101.lean#L54) · [第 24 条 · 表决前撤回程序核对](条文补录3901.lean#L12) · [第 25 条 · 可选委托、授权及邀请](条文补录3101.lean#L68) · [第 26 条 · 过半数](条文补录101.lean#L26) · [第 27 条 · 可选程序对象核对](条文补录2901.lean#L26) · [第 28 条 · 条件义务](条文补录401.lean#L54) · [第 29 条 · 日数提前量核对](条文补录3201.lean#L26) · [第 30 条 · 会议议程入口核对](条文补录5101.lean#L40) · [第 31 条 · 条件授权分支核对](条文补录3701.lean#L12) · [第 32 条 · 可选议事与提交程序](条文补录3101.lean#L82) · [第 33 条 · 派员职责核对](条文补录2801.lean#L26) · [第 34 条 · 许可条件与完整事项](条文补录2101.lean#L38) · [第 35 条 · 条件义务](条文补录401.lean#L67) · [第 36 条 · 同一记录办理事项核对](条文补录6701.lean#L11) · [第 37 条 · 阶段义务](条文补录501.lean#L28) · [第 38 条 · 报告报送要求](条文补录2401.lean#L11) · [39](威海市制定地方性法规条例.lean#L13) · [第 40 条 · 会议议程入口核对](条文补录5101.lean#L54) · [第 41 条 · 表决前撤回程序核对](条文补录3901.lean#L27) · [第 42 条 · 过半数](条文补录101.lean#L39) · [第 43 条 · 可选决策程序](条文补录3101.lean#L96) · [第 44 条 · 可选办理方式](条文补录3101.lean#L110) · [第 45 条 · 并列措施记录核对](条文补录11101.lean#L12) · [第 46 条 · 义务](行为规范001.lean#L154) · [第 47 条 · 指定主体实际经办的核对](条文补录13901.lean#L10) · [第 48 条 · 所据情况和办理记录](条文补录10901.lean#L12) · [第 49 条 · 前件合读与选择办理](条文补录15301.lean#L65) · [第 50 条 · 明列依据与可选行为核对](条文补录7401.lean#L11) · [第 51 条 · 可选申请及提议](条文补录3101.lean#L124) · [第 52 条 · 前件合读与履行义务](条文补录15301.lean#L83) · [第 53 条 · 正向行为及其限定核对](条文补录7601.lean#L76) · [第 54 条 · 行动时效性核对](条文补录2501.lean#L39) · [第 55 条 · 并列行为核对](条文补录2301.lean#L12) · [第 56 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 57 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 58 条 · 议程前撤回权核对](条文补录3901.lean#L42) · [第 59 条 · 未通过议案重新提出](条文补录18601.lean#L9) · [第 60 条 · 正向行为及其限定核对](条文补录7601.lean#L92) · [第 61 条 · 直接适用与事项核对](条文补录8501.lean#L67) · [第 62 条 · 工作措施与目标分列核对](条文补录10401.lean#L31) · [第 63 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 64 条 · 同一记录办理事项核对](条文补录6701.lean#L27) · [第 65 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 66 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 67 条 · 及时办理](条文补录1201.lean#L13) · [第 68 条 · 应为事项正反记录核对](条文补录9701.lean#L12) · [第 69 条 · 明示记载内容核对](条文补录3001.lean#L25) · [第 70 条 · 择一事由和适用性核对](条文补录7901.lean#L12) · [第 71 条 · 许可条件与完整事项](条文补录2101.lean#L51) · [第 72 条 · 决定审批主体](条文补录2201.lean#L25) · [第 73 条 · 所据情况和办理记录](条文补录10901.lean#L29) · [第 74 条 · 过半数](条文补录101.lean#L54) · [第 75 条 · 指定主体实际经办的核对](条文补录13901.lean#L27) · [第 76 条 · 对字限定与同案行为核对](条文补录8101.lean#L11) · [第 77 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [第 78 条 · 施行日](条文补录14201.lean#L28) |
 | [威海市危险废物管理办法](原文/威海市危险废物管理办法.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a02406928c68ed) | 32 | [1](威海市危险废物管理办法.lean#L11) · [2](威海市危险废物管理办法.lean#L24) · [3](威海市危险废物管理办法.lean#L38) · [4](威海市危险废物管理办法.lean#L51) · [第 5 条 · 纳入或列入事项](条文补录1601.lean#L51) · [6](威海市危险废物管理办法.lean#L64) · [7](威海市危险废物管理办法.lean#L78) · [8](威海市危险废物管理办法.lean#L91) · [第 9 条 · 并列两项任务](条文补录1101.lean#L39) · [第 10 条 · 义务](行为规范001.lean#L161) · [第 11 条 · 并列两项任务](条文补录1101.lean#L52) · [第 12 条 · 罚款区间](数值规则.lean#L49) · [第 13 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 14 条 · 直接禁止行为](条文补录1301.lean#L78) · [15](威海市危险废物管理办法.lean#L105) · [16](威海市危险废物管理办法.lean#L119) · [17](威海市危险废物管理办法.lean#L132) · [第 18 条 · 条件义务](条文补录401.lean#L80) · [19](威海市危险废物管理办法.lean#L145) · [第 20 条 · 鼓励事项](条文补录1501.lean#L96) · [第 21 条 · 条件义务](条文补录401.lean#L93) · [22](威海市危险废物管理办法.lean#L159) · [第 23 条 · 义务](行为规范001.lean#L165) · [24](威海市危险废物管理办法.lean#L174) · [第 25 条 · 义务](行为规范001.lean#L169) · [26](威海市危险废物管理办法.lean#L188) · [第 27 条 · 义务](行为规范001.lean#L173) · [第 28 条 · 建立与健全事项](条文补录1601.lean#L64) · [29](威海市危险废物管理办法.lean#L201) · [30](威海市危险废物管理办法.lean#L214) · [第 31 条 · 义务](行为规范001.lean#L177) · [32](威海市危险废物管理办法.lean#L227) |
 | [威海市城乡供水安全条例](原文/威海市城乡供水安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cafb2f26b3153) | 45 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域和管理活动扩展核对](条文补录5001.lean#L12) · [3](威海市城乡供水安全条例.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 6 条 · 并列两项任务](条文补录1101.lean#L65) · [第 7 条 · 义务](行为规范001.lean#L184) · [第 8 条 · 政策表述与事项](条文补录1901.lean#L111) · [第 9 条 · 并列两项任务](条文补录1101.lean#L78) · [第 10 条 · 义务](行为规范001.lean#L188) · [第 11 条 · 主语或事项与履行记录](条文补录10701.lean#L84) · [第 12 条 · 依明示要求办理](条文补录1801.lean#L25) · [第 13 条 · 规划方案核对](条文补录1401.lean#L52) · [第 14 条 · 并列行为核对](条文补录2301.lean#L26) · [第 15 条 · 分句条件禁止](条文补录601.lean#L53) · [16](威海市城乡供水安全条例.lean#L24) · [第 17 条 · 分句条件义务](条文补录601.lean#L66) · [第 18 条 · 行动与明示依据核对](条文补录2501.lean#L52) · [第 19 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 20 条 · 同一记录办理事项核对](条文补录6701.lean#L43) · [21](威海市城乡供水安全条例.lean#L37) · [第 22 条 · 条件义务](条文补录401.lean#L106) · [第 23 条 · 条件义务](条文补录401.lean#L119) · [第 24 条 · 明示承办与办理环节](条文补录6501.lean#L58) · [第 25 条 · 条件义务](条文补录401.lean#L132) · [第 26 条 · 禁止行为](条文补录001.lean#L177) · [第 27 条 · 规定要求核对](条文补录1401.lean#L65) · [第 28 条 · 并列义务](条文补录401.lean#L145) · [第 29 条 · 阶段义务](条文补录501.lean#L41) · [第 30 条 · 义务](行为规范001.lean#L192) · [第 31 条 · 义务](行为规范001.lean#L196) · [第 32 条 · 分期最低次数核对](条文补录5701.lean#L11) · [第 33 条 · 并列公开核对](条文补录2301.lean#L40) · [第 34 条 · 行动合法性核对](条文补录2501.lean#L65) · [35](威海市城乡供水安全条例.lean#L55) · [第 36 条 · 正向行为及其限定核对](条文补录7601.lean#L108) · [第 37 条 · 禁止](行为规范001.lean#L200) · [第 38 条 · 禁止行为](条文补录001.lean#L197) · [第 39 条 · 行动与明示依据核对](条文补录2501.lean#L78) · [第 40 条 · 刑事责任分支](条文补录1001.lean#L52) · [第 41 条 · 履职行为处分核对](条文补录3401.lean#L12) · [第 42 条 · 罚款区间](数值规则.lean#L64) · [43](威海市城乡供水安全条例.lean#L68) · [44](威海市城乡供水安全条例.lean#L81) · [第 45 条 · 施行日](条文补录001.lean#L216) |
-| [威海市城市国际化促进条例](原文/威海市城市国际化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c71c017c2a0a6d0f1175) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L54) · [第 4 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 7 条 · 并列三项任务](条文补录1101.lean#L91) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 12 条 · 并列两项任务](条文补录1101.lean#L104) · [第 13 条 · 加强工作](条文补录1701.lean#L25) · [14](威海市城市国际化促进条例.lean#L11) · [第 15 条 · 并列三项任务](条文补录1101.lean#L117) · [第 16 条 · 可选办理方式](条文补录3101.lean#L138) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 18 条 · 加强工作](条文补录1701.lean#L38) · [第 19 条 · 邀请职责核对](条文补录2801.lean#L39) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 22 条 · 义务](行为规范001.lean#L16) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 26 条 · 并列两项任务](条文补录1101.lean#L130) · [第 27 条 · 并列四项任务](条文补录1101.lean#L143) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [第 31 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 33 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [第 35 条 · 鼓励支持职责核对](条文补录2801.lean#L52) · [第 36 条 · 并列两项任务](条文补录1101.lean#L156) · [第 37 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 40 条 · 并列三项任务](条文补录1101.lean#L169) · [第 41 条 · 并列三项任务](条文补录1101.lean#L182) · [第 42 条 · 制定文件](条文补录1601.lean#L90) · [第 43 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 45 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 46 条 · 组织职责核对](条文补录2801.lean#L65) · [第 47 条 · 义务](行为规范001.lean#L20) · [第 48 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 49 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [50](威海市城市国际化促进条例.lean#L30) · [第 51 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 52 条 · 施行日](条文补录14201.lean#L45) |
+| [威海市城市国际化促进条例](原文/威海市城市国际化促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081817c26c71c017c2a0a6d0f1175) | 52 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 另有规定转致核对](条文补录3301.lean#L54) · [3](威海市城市国际化促进条例.lean#L68) · [第 4 条 · 并列行动分别核对](条文补录6001.lean#L25) · [第 5 条 · 职责分工事项](条文补录801.lean#L41) · [第 6 条 · 主语或事项与履行记录](条文补录10701.lean#L102) · [第 7 条 · 并列三项任务](条文补录1101.lean#L91) · [第 8 条 · 义务](行为规范001.lean#L12) · [第 9 条 · 同一记录办理事项核对](条文补录6701.lean#L59) · [第 10 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L12) · [第 11 条 · 政策表述与事项](条文补录1901.lean#L125) · [第 12 条 · 并列两项任务](条文补录1101.lean#L104) · [第 13 条 · 加强工作](条文补录1701.lean#L25) · [14](威海市城市国际化促进条例.lean#L11) · [第 15 条 · 并列三项任务](条文补录1101.lean#L117) · [第 16 条 · 可选办理方式](条文补录3101.lean#L138) · [第 17 条 · 主语或事项与履行记录](条文补录10701.lean#L120) · [第 18 条 · 加强工作](条文补录1701.lean#L38) · [第 19 条 · 邀请职责核对](条文补录2801.lean#L39) · [20](威海市城市国际化促进条例.lean#L87) · [第 21 条 · 政策表述与事项](条文补录1901.lean#L139) · [第 22 条 · 义务](行为规范001.lean#L16) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L153) · [第 24 条 · 主语或事项与履行记录](条文补录10701.lean#L138) · [第 25 条 · 政策表述与事项](条文补录1901.lean#L167) · [第 26 条 · 并列两项任务](条文补录1101.lean#L130) · [第 27 条 · 并列四项任务](条文补录1101.lean#L143) · [第 28 条 · 政策表述与事项](条文补录1901.lean#L181) · [第 29 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L31) · [30](威海市城市国际化促进条例.lean#L108) · [第 31 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L12) · [第 32 条 · 前件合读与履行义务](条文补录15301.lean#L101) · [第 33 条 · 地方治理明确措施的记录](条文补录21101.lean#L12) · [34](威海市城市国际化促进条例.lean#L137) · [第 35 条 · 鼓励支持职责核对](条文补录2801.lean#L52) · [第 36 条 · 并列两项任务](条文补录1101.lean#L156) · [第 37 条 · 地方治理明确措施的记录](条文补录21101.lean#L31) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L195) · [第 39 条 · 政策表述与事项](条文补录1901.lean#L209) · [第 40 条 · 并列三项任务](条文补录1101.lean#L169) · [第 41 条 · 并列三项任务](条文补录1101.lean#L182) · [第 42 条 · 制定文件](条文补录1601.lean#L90) · [第 43 条 · 多项原则分项复核](条文补录5901.lean#L11) · [第 44 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L50) · [第 45 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 46 条 · 组织职责核对](条文补录2801.lean#L65) · [第 47 条 · 义务](行为规范001.lean#L20) · [第 48 条 · 鼓励与支持事项](条文补录1501.lean#L110) · [第 49 条 · 表彰、奖励适用对象核对](条文补录4801.lean#L27) · [50](威海市城市国际化促进条例.lean#L30) · [第 51 条 · 履职行为处分核对](条文补录3401.lean#L26) · [第 52 条 · 施行日](条文补录14201.lean#L45) |
 | [威海市客运出租汽车管理若干规定](原文/威海市客运出租汽车管理若干规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189b5beeb0189fca79ed3435e) | 9 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L48) · [2](威海市客运出租汽车管理若干规定.lean#L11) · [第 3 条 · 鼓励事项](条文补录1501.lean#L124) · [第 4 条 · 清单义务适用](条文补录2001.lean#L27) · [5](威海市客运出租汽车管理若干规定.lean#L24) · [第 6 条 · 罚款区间](数值规则.lean#L92) · [第 7 条 · 义务限定核对·依据或标准](条文补录10001.lean#L54) · [8](威海市客运出租汽车管理若干规定.lean#L38) · [第 9 条 · 施行日](条文补录14201.lean#L76) |
 | [威海市居民养老服务保障条例](原文/威海市居民养老服务保障条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8080816fbc57c10170763fd345023a) | 64 | [第 1 条 · 制定目的与混合依据核对](条文补录8301.lean#L66) · [第 2 条 · 地域和事项](条文补录301.lean#L78) · [3](威海市居民养老服务保障条例.lean#L11) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L103) · [第 5 条 · 分工和事项分别核对](条文补录6801.lean#L25) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L116) · [第 7 条 · 鼓励事项](条文补录1501.lean#L138) · [第 8 条 · 明示主体的整句履行义务](条文补录14901.lean#L11) · [第 9 条 · 政策表述与事项](条文补录1901.lean#L251) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L129) · [第 11 条 · 纳入或列入事项](条文补录1601.lean#L142) · [第 12 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 13 条 · 义务履行逐份记录核对](条文补录9101.lean#L12) · [第 14 条 · 分句条件义务](条文补录601.lean#L79) · [第 15 条 · 标准规范核对](条文补录1401.lean#L91) · [第 16 条 · 并列行为核对](条文补录2301.lean#L54) · [第 17 条 · 直接禁止行为](条文补录1301.lean#L117) · [第 18 条 · 同一记录办理事项核对](条文补录6701.lean#L107) · [第 19 条 · 应为事项正反记录核对](条文补录9701.lean#L32) · [第 20 条 · 适用语境与履行义务](条文补录13801.lean#L45) · [第 21 条 · 办理程度核对](条文补录2501.lean#L91) · [第 22 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L69) · [第 23 条 · 政策表述与事项](条文补录1901.lean#L265) · [第 24 条 · 条件义务](条文补录401.lean#L184) · [第 25 条 · 列明手段与对应事项核对](条文补录9001.lean#L11) · [第 26 条 · 村居委员会职责](条文补录701.lean#L14) · [第 27 条 · 政策表述与事项](条文补录1901.lean#L279) · [第 28 条 · 义务](行为规范001.lean#L262) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L293) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L307) · [第 31 条 · 义务](行为规范001.lean#L266) · [第 32 条 · 并列义务](条文补录401.lean#L197) · [第 33 条 · 明示途径核对](条文补录2701.lean#L77) · [第 34 条 · 政策表述与事项](条文补录1901.lean#L321) · [第 35 条 · 鼓励事项](条文补录1501.lean#L152) · [第 36 条 · 符合要求核对](条文补录3801.lean#L26) · [第 37 条 · 义务](行为规范001.lean#L270) · [第 38 条 · 义务](行为规范001.lean#L274) · [第 39 条 · 义务](行为规范001.lean#L278) · [第 40 条 · 义务](行为规范001.lean#L282) · [第 41 条 · 义务](行为规范001.lean#L286) · [第 42 条 · 义务](行为规范001.lean#L290) · [第 43 条 · 周期办理](条文补录1201.lean#L39) · [第 44 条 · 分句条件义务](条文补录601.lean#L92) · [第 45 条 · 建立或设立事项](条文补录1601.lean#L155) · [第 46 条 · 支持事项](条文补录1501.lean#L166) · [第 47 条 · 并列两项任务](条文补录1101.lean#L208) · [第 48 条 · 义务](行为规范001.lean#L294) · [第 49 条 · 鼓励事项](条文补录1501.lean#L180) · [第 50 条 · 直接负责事项](条文补录801.lean#L71) · [51](威海市居民养老服务保障条例.lean#L26) · [第 52 条 · 义务](行为规范001.lean#L298) · [第 53 条 · 政策表述与事项](条文补录1901.lean#L335) · [54](威海市居民养老服务保障条例.lean#L42) · [第 55 条 · 同一记录办理事项核对](条文补录6701.lean#L123) · [第 56 条 · 及时办理](条文补录1201.lean#L52) · [第 57 条 · 明示主体的整句履行义务](条文补录14901.lean#L28) · [第 58 条 · 罚款上限](条文补录101.lean#L105) · [第 59 条 · 罚款区间](数值规则.lean#L107) · [第 60 条 · 责令改正主体](条文补录2201.lean#L51) · [第 61 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 62 条 · 按引导语核对前两项的归属](条文补录16301.lean#L45) · [第 63 条 · 年满周岁](条文补录101.lean#L119) · [第 64 条 · 施行日](条文补录14401.lean#L14) |
 | [威海市山体保护条例](原文/威海市山体保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80808175265dd40176b7ef611f3bea) | 33 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L94) · [第 3 条 · 并列原则核对](条文补录1401.lean#L104) · [第 4 条 · 加强工作](条文补录1701.lean#L51) · [第 5 条 · 直接负责事项](条文补录801.lean#L86) · [第 6 条 · 主体权利行使](条文补录901.lean#L38) · [第 7 条 · 依指定依据办理](条文补录1201.lean#L65) · [第 8 条 · 组织开展活动](条文补录1701.lean#L64) · [第 9 条 · 义务](行为规范001.lean#L305) · [10](威海市山体保护条例.lean#L11) · [第 11 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 12 条 · 前件合读与履行义务](条文补录15301.lean#L119) · [第 13 条 · 数量下限](条文补录101.lean#L134) · [第 14 条 · 必经手续要求](条文补录3501.lean#L13) · [第 15 条 · 明示承办与办理环节](条文补录6501.lean#L74) · [第 16 条 · 依明示要求办理](条文补录1801.lean#L38) · [第 17 条 · 义务](行为规范001.lean#L309) · [18](威海市山体保护条例.lean#L25) · [第 19 条 · 建立与健全事项](条文补录1601.lean#L168) · [第 20 条 · 分句明示条件·完整前件与排除分支](条文补录16101.lean#L11) · [第 21 条 · 禁止行为](条文补录001.lean#L243) · [第 22 条 · 条件或办理时点对应的完整前件与适用依据分支](条文补录17401.lean#L11) · [第 23 条 · 并列原则核对](条文补录1401.lean#L117) · [第 24 条 · 及时办理](条文补录1201.lean#L78) · [第 25 条 · 义务](行为规范001.lean#L313) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L130) · [第 27 条 · 并列行为核对](条文补录2301.lean#L68) · [第 28 条 · 责任转致核对](条文补录3301.lean#L68) · [第 29 条 · 列举行为处分核对](条文补录3401.lean#L40) · [第 30 条 · 罚款区间](条文补录001.lean#L263) · [第 31 条 · 罚款区间](数值规则.lean#L120) · [第 32 条 · 明示承办与办理环节](条文补录6501.lean#L90) · [第 33 条 · 施行日](条文补录001.lean#L276) |
-| [威海市文明行为促进条例](原文/威海市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166c7dc6cc50bed) | 60 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 5 条 · 分项义务](条文补录301.lean#L110) · [第 6 条 · 村居委员会职责](条文补录701.lean#L27) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 8 条 · 并列行为核对](条文补录2301.lean#L82) · [第 9 条 · 义务](行为规范001.lean#L320) · [第 10 条 · 义务](行为规范001.lean#L324) · [第 11 条 · 罚款区间](数值规则.lean#L133) · [第 12 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L28) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 14 条 · 适用语境与履行义务](条文补录14202.lean#L11) · [第 15 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [16](威海市文明行为促进条例.lean#L11) · [第 17 条 · 两项义务分句核对](条文补录4901.lean#L12) · [18](威海市文明行为促进条例.lean#L27) · [第 19 条 · 并列行为核对](条文补录2301.lean#L96) · [第 20 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 21 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L9) · [第 22 条 · 义务与禁止](条文补录601.lean#L105) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L143) · [第 26 条 · 并列三项任务](条文补录1101.lean#L221) · [第 27 条 · 鼓励事项](条文补录1501.lean#L194) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 31 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 32 条 · 条件义务](条文补录401.lean#L210) · [第 34 条 · 鼓励事项](条文补录1501.lean#L208) · [第 35 条 · 加强工作](条文补录1701.lean#L77) · [第 36 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 37 条 · 鼓励事项](条文补录1501.lean#L236) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 40 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 41 条 · 并列两项任务](条文补录1101.lean#L234) · [第 42 条 · 开展活动](条文补录1701.lean#L90) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 44 条 · 义务](行为规范001.lean#L328) · [第 45 条 · 义务](行为规范001.lean#L332) · [第 47 条 · 并列四项任务](条文补录1101.lean#L247) · [第 48 条 · 义务](行为规范001.lean#L336) · [第 49 条 · 义务](行为规范001.lean#L340) · [第 50 条 · 并列两项任务](条文补录1101.lean#L260) · [第 51 条 · 并列五项任务](条文补录1101.lean#L273) · [第 52 条 · 义务](行为规范001.lean#L344) · [第 53 条 · 加强工作](条文补录1701.lean#L103) · [第 54 条 · 指导职责核对](条文补录2801.lean#L91) · [第 55 条 · 分句条件义务](条文补录601.lean#L118) · [第 56 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 57 条 · 条件权利行使](条文补录901.lean#L51) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 59 条 · 责任转致核对](条文补录3301.lean#L82) · [第 60 条 · 施行日](条文补录001.lean#L289) |
+| [威海市文明行为促进条例](原文/威海市文明行为促进条例.md) | [法源](https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166c7dc6cc50bed) | 60 | [第 1 条 · 制定目的与概括依据核对](条文补录8301.lean#L84) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 定义的属类与限定语核对](条文补录7301.lean#L11) · [第 4 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L32) · [第 5 条 · 分项义务](条文补录301.lean#L110) · [第 6 条 · 村居委员会职责](条文补录701.lean#L27) · [第 7 条 · 正向行为及其限定核对](条文补录7601.lean#L156) · [第 8 条 · 并列行为核对](条文补录2301.lean#L82) · [第 9 条 · 义务](行为规范001.lean#L320) · [第 10 条 · 义务](行为规范001.lean#L324) · [第 11 条 · 罚款区间](数值规则.lean#L133) · [第 12 条 · 分句明示条件·完整前件与应办分支](条文补录16101.lean#L28) · [第 13 条 · 制度和政策行动的记录与成效分核](条文补录17901.lean#L31) · [第 14 条 · 适用语境与履行义务](条文补录14202.lean#L11) · [第 15 条 · 逐项履行和适用性核对](条文补录7901.lean#L28) · [16](威海市文明行为促进条例.lean#L11) · [第 17 条 · 两项义务分句核对](条文补录4901.lean#L12) · [18](威海市文明行为促进条例.lean#L27) · [第 19 条 · 并列行为核对](条文补录2301.lean#L96) · [第 20 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 21 条 · 局部规范明示行为与前置范围](条文补录21701.lean#L9) · [第 22 条 · 义务与禁止](条文补录601.lean#L105) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L143) · [24](威海市文明行为促进条例.lean#L64) · [25](威海市文明行为促进条例.lean#L80) · [第 26 条 · 并列三项任务](条文补录1101.lean#L221) · [第 27 条 · 鼓励事项](条文补录1501.lean#L194) · [第 28 条 · 同一记录办理事项核对](条文补录6701.lean#L139) · [第 29 条 · 政策表述与事项](条文补录1901.lean#L349) · [第 30 条 · 政策表述与事项](条文补录1901.lean#L363) · [第 31 条 · 单独分句中的履行义务](条文补录16401.lean#L29) · [第 32 条 · 条件义务](条文补录401.lean#L210) · [33](威海市文明行为促进条例.lean#L94) · [第 34 条 · 鼓励事项](条文补录1501.lean#L208) · [第 35 条 · 加强工作](条文补录1701.lean#L77) · [第 36 条 · 鼓励与支持事项](条文补录1501.lean#L222) · [第 37 条 · 鼓励事项](条文补录1501.lean#L236) · [第 38 条 · 政策表述与事项](条文补录1901.lean#L377) · [第 39 条 · 正向行为及其限定核对](条文补录7601.lean#L172) · [第 40 条 · 明示办理依据核对](条文补录6301.lean#L10) · [第 41 条 · 并列两项任务](条文补录1101.lean#L234) · [第 42 条 · 开展活动](条文补录1701.lean#L90) · [第 43 条 · 同一记录办理事项核对](条文补录6701.lean#L155) · [第 44 条 · 义务](行为规范001.lean#L328) · [第 45 条 · 义务](行为规范001.lean#L332) · [46](威海市文明行为促进条例.lean#L110) · [第 47 条 · 并列四项任务](条文补录1101.lean#L247) · [第 48 条 · 义务](行为规范001.lean#L336) · [第 49 条 · 义务](行为规范001.lean#L340) · [第 50 条 · 并列两项任务](条文补录1101.lean#L260) · [第 51 条 · 并列五项任务](条文补录1101.lean#L273) · [第 52 条 · 义务](行为规范001.lean#L344) · [第 53 条 · 加强工作](条文补录1701.lean#L103) · [第 54 条 · 指导职责核对](条文补录2801.lean#L91) · [第 55 条 · 分句条件义务](条文补录601.lean#L118) · [第 56 条 · 许可条件与完整事项](条文补录2101.lean#L64) · [第 57 条 · 条件权利行使](条文补录901.lean#L51) · [第 58 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 59 条 · 责任转致核对](条文补录3301.lean#L82) · [第 60 条 · 施行日](条文补录001.lean#L289) |
 | [威海市森林防火规定](原文/威海市森林防火规定.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181927f12760193f7a69306605b) | 32 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L116) · [第 2 条 · 已有规定转致核对](条文补录3301.lean#L110) · [3](威海市森林防火规定.lean#L11) · [第 4 条 · 依明示要求办理](条文补录1801.lean#L51) · [第 5 条 · 义务](行为规范001.lean#L390) · [第 6 条 · 并列三项任务](条文补录1101.lean#L377) · [第 7 条 · 义务](行为规范001.lean#L394) · [8](威海市森林防火规定.lean#L26) · [9](威海市森林防火规定.lean#L41) · [第 10 条 · 前件合读与履行义务](条文补录15301.lean#L155) · [第 11 条 · 义务](行为规范001.lean#L398) · [第 12 条 · 义务](行为规范001.lean#L402) · [第 13 条 · 许可条件与依据](条文补录2101.lean#L77) · [14](威海市森林防火规定.lean#L56) · [第 15 条 · 两项禁止](条文补录601.lean#L131) · [16](威海市森林防火规定.lean#L76) · [第 17 条 · 逐年办理](条文补录1201.lean#L104) · [第 18 条 · 行动合法性核对](条文补录2501.lean#L104) · [第 19 条 · 两项禁止](条文补录601.lean#L144) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L156) · [第 21 条 · 地方行动与政策成效分开记录](条文补录15601.lean#L88) · [第 22 条 · 条件许可行为](条文补录901.lean#L64) · [第 23 条 · 普遍禁止](条文补录701.lean#L53) · [24](威海市森林防火规定.lean#L91) · [第 25 条 · 及时办理](条文补录1201.lean#L117) · [第 26 条 · 罚款区间](条文补录001.lean#L315) · [第 27 条 · 罚款区间](条文补录001.lean#L328) · [第 28 条 · 罚款区间](数值规则.lean#L172) · [第 29 条 · 明示条件分句·处罚条件及认定核对](条文补录15501.lean#L29) · [第 30 条 · 主体许可行为](条文补录901.lean#L77) · [第 31 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 32 条 · 施行日](条文补录001.lean#L341) |
 | [威海市气瓶安全管理条例](原文/威海市气瓶安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff808181862ee2eb018635325f8b26d3) | 41 | [1](威海市气瓶安全管理条例.lean#L11) · [2](威海市气瓶安全管理条例.lean#L24) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L41) · [第 4 条 · 建立或设立事项](条文补录1601.lean#L181) · [第 5 条 · 义务](行为规范001.lean#L409) · [第 6 条 · 义务](行为规范001.lean#L413) · [7](威海市气瓶安全管理条例.lean#L38) · [第 8 条 · 建立与健全事项](条文补录1601.lean#L194) · [第 9 条 · 主体权利行使](条文补录901.lean#L90) · [第 10 条 · 义务](行为规范001.lean#L417) · [第 11 条 · 义务](行为规范001.lean#L421) · [第 12 条 · 义务](行为规范001.lean#L425) · [第 13 条 · 任一情形](条文补录001.lean#L354) · [第 14 条 · 义务](行为规范001.lean#L429) · [第 15 条 · 义务](行为规范001.lean#L433) · [第 16 条 · 义务](行为规范001.lean#L437) · [第 17 条 · 义务履行逐份记录核对](条文补录9101.lean#L48) · [第 18 条 · 义务](行为规范001.lean#L441) · [第 19 条 · 标准规范核对](条文补录1401.lean#L130) · [第 20 条 · 直接禁止行为](条文补录1301.lean#L169) · [第 21 条 · 条件禁止](条文补录401.lean#L223) · [第 22 条 · 正向行为及其限定核对](条文补录7601.lean#L188) · [第 23 条 · 禁止](行为规范001.lean#L445) · [第 24 条 · 逐项履行核对](条文补录4301.lean#L12) · [第 25 条 · 分项义务](条文补录301.lean#L153) · [第 26 条 · 分项义务](条文补录301.lean#L171) · [第 27 条 · 禁止行为](条文补录001.lean#L377) · [28](威海市气瓶安全管理条例.lean#L52) · [第 29 条 · 建立与健全事项](条文补录1601.lean#L207) · [第 30 条 · 直接负责事项](条文补录801.lean#L116) · [第 31 条 · 义务](行为规范001.lean#L449) · [第 32 条 · 义务](行为规范001.lean#L453) · [第 33 条 · 义务](行为规范001.lean#L457) · [第 34 条 · 阶段义务](条文补录501.lean#L54) · [第 35 条 · 刑事责任分支](条文补录1001.lean#L130) · [第 36 条 · 履职行为处分核对](条文补录3401.lean#L54) · [37](威海市气瓶安全管理条例.lean#L72) · [第 38 条 · 罚款区间](数值规则.lean#L185) · [第 39 条 · 责令事项核对](条文补录2601.lean#L26) · [第 40 条 · 分项释义同一对象核对](条文补录9201.lean#L26) · [第 41 条 · 施行日](条文补录001.lean#L396) |
 | [威海市海上交通安全条例](原文/威海市海上交通安全条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818b6b8423018b6f63be180de0) | 62 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L131) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L95) · [第 3 条 · 多项原则分项复核](条文补录5901.lean#L56) · [第 4 条 · 纳入或列入事项](条文补录1601.lean#L220) · [第 5 条 · 建立或设立事项](条文补录1601.lean#L233) · [第 6 条 · 直接负责事项](条文补录801.lean#L131) · [第 7 条 · 办理程度核对](条文补录2501.lean#L117) · [第 8 条 · 同一记录办理事项核对](条文补录6701.lean#L171) · [第 9 条 · 义务](行为规范001.lean#L464) · [第 10 条 · 主体权利行使](条文补录901.lean#L103) · [第 11 条 · 阶段义务](条文补录501.lean#L67) · [第 12 条 · 正向行为及其限定核对](条文补录7601.lean#L204) · [第 13 条 · 依指定依据办理](条文补录1201.lean#L130) · [第 14 条 · 列举情形之一](条文补录301.lean#L191) · [第 15 条 · 办理程度核对](条文补录2501.lean#L130) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L157) · [第 17 条 · 任一情形](条文补录001.lean#L409) · [第 18 条 · 任一情形](条文补录001.lean#L428) · [第 19 条 · 直接禁止行为](条文补录1301.lean#L182) · [第 20 条 · 全部条件](条文补录001.lean#L448) · [21](威海市海上交通安全条例.lean#L11) · [第 22 条 · 直接禁止行为](条文补录1301.lean#L195) · [第 23 条 · 直接禁止行为](条文补录1301.lean#L208) · [第 24 条 · 直接禁止行为](条文补录1301.lean#L221) · [第 25 条 · 同案履行及禁止核对](条文补录6001.lean#L70) · [第 26 条 · 指定主体实际经办的核对](条文补录13901.lean#L44) · [第 27 条 · 义务](行为规范001.lean#L468) · [第 28 条 · 事项与原文指定办理方](条文补录18801.lean#L11) · [第 29 条 · 并列义务](条文补录401.lean#L236) · [第 30 条 · 条件义务](条文补录401.lean#L249) · [第 31 条 · 正向行为及其限定核对](条文补录7601.lean#L220) · [第 32 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 33 条 · 主语或事项与履行记录](条文补录10701.lean#L156) · [第 34 条 · 分项义务](条文补录301.lean#L211) · [第 35 条 · 分项义务](条文补录301.lean#L233) · [第 36 条 · 阶段义务](条文补录501.lean#L80) · [第 37 条 · 列举情形之一](条文补录301.lean#L254) · [第 38 条 · 义务](行为规范001.lean#L472) · [第 39 条 · 并列两项任务](条文补录1101.lean#L390) · [第 40 条 · 表彰和奖励适用对象核对](条文补录4801.lean#L57) · [第 41 条 · 阶段义务](条文补录501.lean#L93) · [第 42 条 · 条件下的两项义务](条文补录601.lean#L170) · [第 43 条 · 及时办理](条文补录1201.lean#L143) · [第 44 条 · 任一情形](条文补录001.lean#L466) · [第 45 条 · 依指定依据办理](条文补录1201.lean#L156) · [第 46 条 · 普遍禁止](条文补录701.lean#L66) · [第 47 条 · 鼓励事项](条文补录1501.lean#L292) · [第 48 条 · 责任转致核对](条文补录3301.lean#L124) · [第 49 条 · 刑事责任分支](条文补录1001.lean#L143) · [第 50 条 · 罚款区间](条文补录001.lean#L485) · [第 51 条 · 罚款区间](条文补录001.lean#L498) · [第 52 条 · 罚款区间](条文补录001.lean#L511) · [第 53 条 · 罚款上限](条文补录101.lean#L157) · [第 54 条 · 罚款区间](条文补录001.lean#L524) · [第 55 条 · 同版引条前件](条文补录10201.lean#L48) · [第 56 条 · 明示条件分句·处理依据转引核对](条文补录15501.lean#L47) · [第 57 条 · 罚款区间](数值规则.lean#L198) · [第 58 条 · 罚款区间](条文补录001.lean#L539) · [59](威海市海上交通安全条例.lean#L25) · [第 60 条 · 按引导语核对前两项的归属](条文补录16301.lean#L79) · [61](威海市海上交通安全条例.lean#L41) · [第 62 条 · 施行日](条文补录14201.lean#L93) |

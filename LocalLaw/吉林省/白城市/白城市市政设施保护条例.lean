@@ -35,3 +35,52 @@ example : ¬ EmergencyProcedure True True 2 := fun h => (by decide : ¬ 2 ≤ 1)
 example : ¬ EmergencyProcedure True False 0 := fun h => h.2.1
 
 end LocalLaw.«吉林省».«白城市».«白城市市政设施保护条例»
+
+
+/- 《白城市市政设施保护条例》
+白城市人民代表大会常务委员会 · 索引公布日 2019-04-25，施行日 2019-04-25
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c6b1c48d4059b
+-/
+
+namespace LocalLaw.«吉林省».«白城市».«白城市市政设施保护条例».Extra20
+
+/- 原文
+第二十条　在城市桥涵及其设施管理范围内，禁止下列行为：
+（一）从事本条例第十条第（二）项至第（九）项所列的行为；
+（二）擅自占用桥涵或者改变桥涵结构；
+（三）利用桥涵从事牵拉、吊装等作业；
+（四）堆放、储存腐蚀性物品、易燃易爆物品或者其它危险物品；
+（五）其他损害、侵占城市桥涵及其设施的行为。
+-/
+
+/- 第一至三项及第五项。城市桥涵及其设施管理范围内禁止第十条第二至九项所列行为、擅自占用桥涵或改变结构、利用桥涵作业及其他损害或侵占行为 -/
+inductive BridgeConduct where
+  | unauthorizedAccessOrRamp
+  | unauthorizedStructureOrFacility
+  | unauthorizedRoadOccupationForProductionOrBusiness
+  | brakeTestOnUndesignatedRoad
+  | cargoScrapesOrPollutesRoadOrHeavyObjectStrikesRoad
+  | mixConstructionMaterialsOnRoad
+  | dumpBurnSpillPileOrDryItems
+  | dischargeWastewaterExtractSoilOrSetRoadblock
+  | washRepairOrMaintainVehiclesOnLanesOrSidewalk
+  | unauthorizedBridgeOccupationOrAlteration
+  | useBridgeForPullingLiftingOrSimilarWork
+  | otherDamageOrEncroachment
+  | outsideListedConduct
+
+def bridgeConductProhibited (withinArea : Bool) (conduct : BridgeConduct) : Bool :=
+  withinArea && match conduct with
+  | .outsideListedConduct => false
+  | _ => true
+
+theorem bridgeConductNeedsArea (conduct : BridgeConduct) :
+    bridgeConductProhibited false conduct = false := by
+  simp [bridgeConductProhibited]
+
+example : bridgeConductProhibited true .unauthorizedAccessOrRamp = true := by decide
+example : bridgeConductProhibited true .useBridgeForPullingLiftingOrSimilarWork = true := by decide
+example : bridgeConductProhibited false .unauthorizedAccessOrRamp = false := by decide
+example : bridgeConductProhibited true .outsideListedConduct = false := by decide
+
+end LocalLaw.«吉林省».«白城市».«白城市市政设施保护条例».Extra20

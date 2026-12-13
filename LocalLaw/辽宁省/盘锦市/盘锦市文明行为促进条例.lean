@@ -44,3 +44,44 @@ example : exposureEligible true true false false false false false false = false
 example : exposureEligible true true true true false false false false = false := by decide
 
 end LocalLaw.«辽宁省».«盘锦市».«盘锦市文明行为促进条例»
+
+
+/- 《盘锦市文明行为促进条例》
+盘锦市人民代表大会常务委员会 · 索引公布日 2020-04-07，施行日 2020-05-01
+https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171c9d4923f0efa
+-/
+
+namespace LocalLaw.«辽宁省».«盘锦市».«盘锦市文明行为促进条例».Extra25
+
+/- 原文
+第二十五条　无偿献血，捐献造血干细胞、人体器官（组织）、遗体的，本人及其配偶、直系亲属可以在临床用血、人体器官（组织）移植等方面，依法获得优先或者优惠待遇。
+-/
+
+/- 全文。对法定捐献情形，本人、配偶或直系亲属可在临床用血、人体器官（组织）移植等方面依法获得优先或优惠待遇；须满足相应法定条件。 -/
+inductive Donation where
+  | unpaidBlood | hematopoieticStemCells | organOrTissue | remains | other
+  deriving DecidableEq
+
+inductive Beneficiary where
+  | donor | spouse | linealRelative | other
+  deriving DecidableEq
+
+inductive BenefitArea where
+  | clinicalBlood | organOrTissueTransplant | other (coveredByLaw : Bool)
+
+def coveredBenefitArea : BenefitArea → Bool
+  | .clinicalBlood | .organOrTissueTransplant => true
+  | .other coveredByLaw => coveredByLaw
+
+def eligibleForPriorityOrPreference (donation : Donation) (person : Beneficiary)
+    (area : BenefitArea) (legalConditionsMet : Bool) : Bool :=
+  legalConditionsMet && donation != .other && person != .other && coveredBenefitArea area
+
+theorem spouseRequiresLegalConditions (donation : Donation) (area : BenefitArea) :
+    eligibleForPriorityOrPreference donation .spouse area false = false := rfl
+
+example : eligibleForPriorityOrPreference .unpaidBlood .spouse .clinicalBlood true = true := by decide
+example : eligibleForPriorityOrPreference .remains .other .organOrTissueTransplant true = false := by decide
+example : eligibleForPriorityOrPreference .organOrTissue .linealRelative (.other false) true = false := by decide
+
+end LocalLaw.«辽宁省».«盘锦市».«盘锦市文明行为促进条例».Extra25

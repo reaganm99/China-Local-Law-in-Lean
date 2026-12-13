@@ -65,3 +65,31 @@ example : meetsBusinessReportDuties true true true true = true := by decide
 example : meetsBusinessReportDuties true true true false = false := by decide
 
 end LocalLaw.«安徽省».«阜阳市».«阜阳市优化营商环境条例»
+
+
+/- 《阜阳市优化营商环境条例》
+阜阳市人民代表大会常务委员会 · 索引公布日 2023-08-04，施行日 2023-09-01
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb3c3018a203f471c07a9
+-/
+
+namespace LocalLaw.«安徽省».«阜阳市».«阜阳市优化营商环境条例».Extra33
+
+/- 原文
+第三十三条　执行统一的测绘测量技术标准和成果形式，分阶段整合规划、土地、房产、绿化、人防、消防等测绘测量事项，实现同一阶段一次委托、成果共享，避免对同一标的物重复测绘测量。
+-/
+
+/- 分阶段整合测绘测量事项。统一技术标准和成果形式，分阶段整合有关事项；每个阶段委托一次并共享成果，且避免同一标的物重复测绘测量。对有测绘测量任务的单一阶段检验委托次数，另检验方案是否安排重复测量。 -/
+def integratedSurveyStage (uniformTechnicalStandards uniformDeliverableFormat
+    integratedByStage : Bool) (commissions : Nat)
+    (resultsShared repeatsSurveyOfSameObject : Bool) : Bool :=
+  uniformTechnicalStandards && uniformDeliverableFormat && integratedByStage &&
+    (commissions == 1) && resultsShared && !repeatsSurveyOfSameObject
+
+theorem twoCommissionsInStageFail (standards format integrated shared repeated : Bool) :
+    integratedSurveyStage standards format integrated 2 shared repeated = false := by
+  cases standards <;> cases format <;> cases integrated <;> rfl
+
+example : integratedSurveyStage true true true 1 true false = true := by decide
+example : integratedSurveyStage true true true 1 true true = false := by decide
+
+end LocalLaw.«安徽省».«阜阳市».«阜阳市优化营商环境条例».Extra33

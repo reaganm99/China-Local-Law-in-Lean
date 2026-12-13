@@ -44,3 +44,52 @@ example : hotlineSubmissionMeetsDuties true true true false false false false = 
 example : hotlineSubmissionMeetsDuties true true true false true false false = false := by decide
 
 end LocalLaw.«山东省».«日照市».«日照市12345政务服务便民热线条例»
+
+
+/- 《日照市12345政务服务便民热线条例》
+日照市人民代表大会常务委员会 · 索引公布日 2022-12-22，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181862eda2a0186352cad5a2610
+-/
+
+namespace LocalLaw.«山东省».«日照市».«日照市12345政务服务便民热线条例».Extra4
+
+/- 原文
+第四条　热线工作坚持以人民为中心，遵循党委领导、政府负责、部门协同、社会参与、问题导向、主动治理、高效便民的原则。
+-/
+
+/- 热线工作的指导方针和原则。热线工作坚持以人民为中心，同时遵循党委领导、政府负责、部门协同、社会参与、问题导向、主动治理和高效便民七项原则。 -/
+structure HotlineWorkPrinciples where
+  peopleCentered : Bool
+  partyCommitteeLeadership : Bool
+  governmentResponsibility : Bool
+  interdepartmentalCoordination : Bool
+  publicParticipation : Bool
+  problemOrientation : Bool
+  proactiveGovernance : Bool
+  efficientAndConvenientService : Bool
+
+def satisfiesArticle4 (work : HotlineWorkPrinciples) : Prop :=
+  work.peopleCentered = true ∧
+  work.partyCommitteeLeadership = true ∧
+  work.governmentResponsibility = true ∧
+  work.interdepartmentalCoordination = true ∧
+  work.publicParticipation = true ∧
+  work.problemOrientation = true ∧
+  work.proactiveGovernance = true ∧
+  work.efficientAndConvenientService = true
+
+theorem hotlineWorkRequiresPeopleCenterednessAndConvenience
+    (work : HotlineWorkPrinciples) (h : satisfiesArticle4 work) :
+    work.peopleCentered = true ∧ work.efficientAndConvenientService = true := by
+  rcases h with ⟨peopleCentered, _, _, _, _, _, _, efficientAndConvenient⟩
+  exact ⟨peopleCentered, efficientAndConvenient⟩
+
+example : satisfiesArticle4 ⟨true, true, true, true, true, true, true, true⟩ := by
+  unfold satisfiesArticle4
+  decide
+
+example : ¬ satisfiesArticle4 ⟨true, true, true, true, false, true, true, true⟩ := by
+  unfold satisfiesArticle4
+  decide
+
+end LocalLaw.«山东省».«日照市».«日照市12345政务服务便民热线条例».Extra4

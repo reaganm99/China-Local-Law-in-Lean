@@ -87,3 +87,40 @@ example : mayResubmitRejectedBill false false true = false := by decide
 example : mayResubmitRejectedBill true false false = false := by decide
 
 end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州立法规定»
+
+
+/- 《延边朝鲜族自治州立法规定》
+延边朝鲜族自治州人民代表大会 · 索引公布日 2024-06-11，施行日 2024-06-11
+https://flk.npc.gov.cn/detail?id=ff80818190734f1d0190c90166c31267
+-/
+
+namespace LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州立法规定».Extra6
+
+/- 原文
+第六条　法规的规定应当明确、具体，结构严谨，条理清楚，语言文字符合规范，具有针对性和可行性，一般不作重复性规定，并与自治州制定的有关法规相衔接。
+-/
+
+/- 法规规定的起草要求。明确具体、结构严谨、条理清楚、语言文字符合规范、具有针对性和可行性并与州内有关法规衔接；重复性规定通常不作，单列通常情形。 -/
+structure DraftQualities where
+  clearAndSpecific : Bool
+  rigorousStructure : Bool
+  orderly : Bool
+  standardLanguage : Bool
+  targeted : Bool
+  feasible : Bool
+  coordinatedWithPrefectureLaw : Bool
+
+def meetsDraftingRequirements (q : DraftQualities)
+    (ordinaryCase duplicatesRules : Bool) : Bool :=
+  q.clearAndSpecific && q.rigorousStructure && q.orderly &&
+  q.standardLanguage && q.targeted && q.feasible &&
+  q.coordinatedWithPrefectureLaw && (!ordinaryCase || !duplicatesRules)
+
+theorem ordinaryDraftExcludesDuplication (q : DraftQualities) :
+    meetsDraftingRequirements q true true = false := by
+  simp [meetsDraftingRequirements]
+
+example : meetsDraftingRequirements ⟨true, true, true, true, true, true, true⟩ true false = true := by decide
+example : meetsDraftingRequirements ⟨true, true, true, true, true, true, false⟩ true false = false := by decide
+
+end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州立法规定».Extra6

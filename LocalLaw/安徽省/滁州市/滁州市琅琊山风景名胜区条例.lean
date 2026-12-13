@@ -79,3 +79,42 @@ example : ¬ admissionProhibitedByCapacity 10 1 11 := by
   decide
 
 end LocalLaw.«安徽省».«滁州市».«滁州市琅琊山风景名胜区条例»
+
+
+/- 《滁州市琅琊山风景名胜区条例》
+滁州市人民代表大会常务委员会 · 索引公布日 2018-07-02，施行日 2018-07-02
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010164cf25506c6f65
+-/
+
+namespace LocalLaw.«安徽省».«滁州市».«滁州市琅琊山风景名胜区条例».Extra4
+
+/- 原文
+第四条　风景名胜区范围以国务院批准的总体规划确定的范围为准。风景名胜区包括东部醉翁亭片区、西部普贤庵片区、北部清流关片区，总面积115平方公里。
+东部醉翁亭片区范围：东至西涧路，北至滁定公路（Ｓ311省道），南至琅琊山林场边界，西至大英洼水库。
+西部普贤庵片区范围：北起长洼水库，向西经施集镇板先李转向南至花山脚，东沿花山、菱角山脚至三板桥。
+北部清流关片区范围：南起棺材山脚，西至珠龙镇小店，向北抵滁定公路及沙河集水库南岸，东沿大峰山脉向南至关山店。
+-/
+
+/- 风景名胜区范围和三个片区。国务院批准的总体规划确定范围。三个片区总面积为115平方公里，分别记录条文所列界址。 -/
+inductive PlanningSource where
+  | stateCouncilApprovedGeneralPlan | otherPlan
+  deriving DecidableEq
+inductive ScenicSection where
+  | zuiwengting | puxianan | qingliuguan
+def governsScenicExtent (source : PlanningSource) : Bool :=
+  decide (source = .stateCouncilApprovedGeneralPlan)
+def scenicAreaSquareKilometers : Nat := 115
+def statutoryBoundaryDescription : ScenicSection → List String
+  | .zuiwengting =>
+      ["东至西涧路", "北至滁定公路（Ｓ311省道）", "南至琅琊山林场边界", "西至大英洼水库"]
+  | .puxianan => ["北起长洼水库，向西经施集镇板先李转向南至花山脚", "东沿花山、菱角山脚至三板桥"]
+  | .qingliuguan =>
+      ["南起棺材山脚", "西至珠龙镇小店", "向北抵滁定公路及沙河集水库南岸", "东沿大峰山脉向南至关山店"]
+theorem approved_plan_and_western_edge :
+    governsScenicExtent .stateCouncilApprovedGeneralPlan = true ∧
+    "东沿花山、菱角山脚至三板桥" ∈ statutoryBoundaryDescription .puxianan := by decide
+example : governsScenicExtent .otherPlan = false := by decide
+example : "西至珠龙镇小店" ∈ statutoryBoundaryDescription .qingliuguan := by decide
+example : "西至大英洼水库" ∉ statutoryBoundaryDescription .puxianan := by decide
+
+end LocalLaw.«安徽省».«滁州市».«滁州市琅琊山风景名胜区条例».Extra4

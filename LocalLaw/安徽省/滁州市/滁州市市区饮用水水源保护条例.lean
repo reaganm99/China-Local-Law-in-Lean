@@ -53,3 +53,45 @@ example : requiredStandard .primary = .classII := rfl
 example : requiredStandard .secondary ≠ .classII := by decide
 
 end LocalLaw.«安徽省».«滁州市».«滁州市市区饮用水水源保护条例»
+
+
+/- 《滁州市市区饮用水水源保护条例》
+滁州市人民代表大会常务委员会 · 施行日 2017-01-01
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eaf7552a81
+-/
+
+namespace LocalLaw.«安徽省».«滁州市».«滁州市市区饮用水水源保护条例».Extra11
+
+/- 原文
+第十一条　市、县、区人民政府环境保护、水行政、交通运输部门按照职责权限在饮用水水源保护区的边界设立明确的地理界标和明显的警示标志，并在饮用水水源一级保护区周边生活生产活动频繁区域设置防护隔离设施。
+禁止任何单位和个人破坏、擅自改变饮用水水源保护区地理界标、警示标志和防护隔离设施。
+-/
+
+/- 饮用水水源保护区边界的地理界标和警示标志。市、县、区人民政府的环境保护、水行政和交通运输部门按职责权限在保护区边界设立明确地理界标和明显警示标志。单位和个人不得破坏或擅自改变这两类标志。 -/
+inductive GovernmentLevel where
+  | city | county | district | other
+  deriving DecidableEq
+inductive Department where
+  | environment | water | transport | other
+  deriving DecidableEq
+inductive BoundaryMarker where
+  | geographic | warning | other
+  deriving DecidableEq
+def requiredMarker (marker : BoundaryMarker) : Bool :=
+  decide (marker = .geographic ∨ marker = .warning)
+def mustInstallMarker (level : GovernmentLevel) (department : Department)
+    (withinAuthority atReserveBoundary : Bool) (marker : BoundaryMarker) : Bool :=
+  decide (level ≠ .other ∧ department ≠ .other) &&
+    withinAuthority && atReserveBoundary && requiredMarker marker
+def markerInterferenceProhibited (marker : BoundaryMarker)
+    (damaged changedWithoutAuthorization : Bool) : Bool :=
+  requiredMarker marker && (damaged || changedWithoutAuthorization)
+theorem county_water_department_duty_depends_on_authority (authority : Bool) :
+    mustInstallMarker .county .water authority true .warning = authority := by
+  cases authority <;> decide
+example : mustInstallMarker .district .environment true true .geographic = true := by decide
+example : mustInstallMarker .district .environment true false .geographic = false := by decide
+example : markerInterferenceProhibited .warning false true = true := by decide
+example : markerInterferenceProhibited .warning false false = false := by decide
+
+end LocalLaw.«安徽省».«滁州市».«滁州市市区饮用水水源保护条例».Extra11

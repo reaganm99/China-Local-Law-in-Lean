@@ -39,3 +39,41 @@ example : encouragesJointDesignAndConstruction true false true false true = true
 example : encouragesJointDesignAndConstruction true true false false false = false := by decide
 
 end LocalLaw.«福建省».«南平市».«南平市户外广告设施和招牌设置管理办法»
+
+
+/- 《南平市户外广告设施和招牌设置管理办法》
+南平市人民代表大会常务委员会 · 索引公布日 2021-04-07，施行日 2021-06-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880178fd3c8d6a4da1
+-/
+
+namespace LocalLaw.«福建省».«南平市».«南平市户外广告设施和招牌设置管理办法».Extra23
+
+/- 原文
+第二十三条　户外广告设施和招牌的设置人是维护管理责任主体，应当加强日常维护管理和安全检查，保持户外广告设施和招牌的安全、整洁、完好、美观。
+-/
+
+/- 全文。户外广告设施和招牌的设置人承担维护管理责任，应加强日常维护管理和安全检查，并保持设施或招牌安全、整洁、完好、美观。 -/
+inductive InstallationKind where
+  | outdoorAdvertisement | signboard | other
+
+def HasRoutineMaintenanceDuty (kind : InstallationKind) (installer : Bool) : Bool :=
+  match kind with
+  | .outdoorAdvertisement | .signboard => installer
+  | .other => false
+
+def RoutineMaintenanceRequirements
+    (strengthened safetyChecks safe clean intact attractive : Bool) : Bool :=
+  strengthened && safetyChecks && safe && clean && intact && attractive
+
+theorem routineMaintenanceDuty_iff (kind : InstallationKind) (installer : Bool) :
+    HasRoutineMaintenanceDuty kind installer = true ↔
+      (kind = .outdoorAdvertisement ∨ kind = .signboard) ∧ installer = true := by
+  cases kind <;> cases installer <;> simp [HasRoutineMaintenanceDuty]
+
+example : HasRoutineMaintenanceDuty .signboard true = true := by decide
+example : HasRoutineMaintenanceDuty .outdoorAdvertisement false = false := by decide
+example : HasRoutineMaintenanceDuty .other true = false := by decide
+example : RoutineMaintenanceRequirements true true true true true true = true := by decide
+example : RoutineMaintenanceRequirements true false true true true true = false := by decide
+
+end LocalLaw.«福建省».«南平市».«南平市户外广告设施和招牌设置管理办法».Extra23

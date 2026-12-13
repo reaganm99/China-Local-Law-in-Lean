@@ -36,3 +36,33 @@ example : ¬ sourceProtectionPatrolCompliant true true true true true false := b
   decide
 
 end LocalLaw.«安徽省».«六安市».«六安市饮用水水源环境保护条例»
+
+
+/- 《六安市饮用水水源环境保护条例》
+六安市人民代表大会常务委员会 · 索引公布日 2026-08-03，施行日 2026-08-03
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a08a1ea4b659b6
+-/
+
+namespace LocalLaw.«安徽省».«六安市».«六安市饮用水水源环境保护条例».Extra25
+
+/- 原文
+第二十五条　供水单位应当在饮用水水源一级保护区内设立监控设施，进行实时监控，并在取水口开展日常巡查，发现异常情况，应当采取有效措施并按照有关规定立即向环境保护、水行政、公安等部门报告。
+-/
+
+/- 节选：供水单位发现异常后的处置与报告。供水单位发现异常情况，应当采取有效措施，并按照有关规定立即向环境保护、水行政、公安等部门报告。 -/
+def article25ResponseDuties
+    (isWaterSupplier abnormalityDiscovered : Bool) : Bool × Bool :=
+  let triggered := isWaterSupplier && abnormalityDiscovered
+  (triggered, triggered)
+
+def article25ListedReportRecipients : List String :=
+  ["环境保护部门", "水行政部门", "公安部门"]
+
+theorem supplierFindingAbnormalityOwesBothDuties :
+    article25ResponseDuties true true = (true, true) := rfl
+
+example : (article25ResponseDuties true true).2 = true := rfl
+example : article25ResponseDuties true false = (false, false) := rfl
+example : article25ResponseDuties false true = (false, false) := rfl
+
+end LocalLaw.«安徽省».«六安市».«六安市饮用水水源环境保护条例».Extra25

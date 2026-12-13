@@ -49,3 +49,32 @@ example : supervisorIdentificationMet true true false = true := rfl
 example : supervisorIdentificationMet true false false = false := rfl
 
 end LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州爱国卫生工作条例»
+
+
+/- 《恩施土家族苗族自治州爱国卫生工作条例》
+恩施土家族苗族自治州人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a08e006dec4953
+-/
+
+namespace LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州爱国卫生工作条例».Extra8
+
+/- 原文
+第八条　在发生传染病疫情、突发公共卫生事件和自然灾害时，州、县（市）爱卫会应当组织动员有关单位和群众参加爱国卫生活动。
+-/
+
+/- 突发情形下爱卫会的组织动员职责。发生任一列明情形时，州、县（市）爱卫会须组织动员有关单位和群众参加爱国卫生活动。 -/
+inductive CommitteeLevel where
+  | prefecture | countyOrCity | other
+
+def mobilizationDuty (level : CommitteeLevel) (epidemic publicHealthEmergency disaster : Bool) : Bool :=
+  match level with
+  | .prefecture | .countyOrCity => epidemic || publicHealthEmergency || disaster
+  | .other => false
+
+theorem disaster_triggers_county_mobilization :
+    mobilizationDuty .countyOrCity false false true = true := rfl
+
+example : mobilizationDuty .prefecture false true false = true := rfl
+example : mobilizationDuty .prefecture false false false = false := rfl
+
+end LocalLaw.«湖北省».«恩施土家族苗族自治州».«恩施土家族苗族自治州爱国卫生工作条例».Extra8

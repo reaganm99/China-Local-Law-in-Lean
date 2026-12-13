@@ -40,3 +40,33 @@ example : harvestApplicationDocumentsComplete .individual false true false false
 example : harvestApplicationDocumentsComplete .otherEntity false false false false false true false = false := by decide
 
 end LocalLaw.«辽宁省».«本溪市».«本溪市森林采伐更新管理条例»
+
+
+/- 《本溪市森林采伐更新管理条例》
+本溪市人民代表大会常务委员会 · 索引公布日 2026-03-01，施行日 2026-05-01
+https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d763892b84d6a
+-/
+
+namespace LocalLaw.«辽宁省».«本溪市».«本溪市森林采伐更新管理条例».Extra17
+
+/- 原文
+第十七条　采伐林木的单位和个人，应当按照优先发展人工更新，人工更新、人工促进天然更新、天然更新相结合原则，在采伐后的当年或者次年内必须完成更新造林任务。
+-/
+
+/- 更新原则和期限。采伐单位和个人须于采伐当年或次年完成更新，更新遵循人工优先与三种方式相结合的原则。 -/
+def withinRegenerationWindow (harvestYear completionYear : Nat) : Bool :=
+  completionYear == harvestYear || completionYear == harvestYear + 1
+
+def meetsRegenerationRequirement
+    (harvestYear completionYear : Nat) (artificialPriority combinedMethods : Bool) : Bool :=
+  withinRegenerationWindow harvestYear completionYear && artificialPriority && combinedMethods
+
+theorem followingYearMeetsDeadline (harvestYear : Nat) :
+    withinRegenerationWindow harvestYear (harvestYear + 1) = true := by
+  simp [withinRegenerationWindow]
+
+example : meetsRegenerationRequirement 2026 2026 true true = true := rfl
+example : meetsRegenerationRequirement 2026 2028 true true = false := rfl
+example : meetsRegenerationRequirement 2026 2027 false true = false := rfl
+
+end LocalLaw.«辽宁省».«本溪市».«本溪市森林采伐更新管理条例».Extra17

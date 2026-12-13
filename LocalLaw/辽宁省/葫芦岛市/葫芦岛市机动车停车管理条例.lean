@@ -73,3 +73,45 @@ example : parkingForbiddenNearFacility 31 false = false := by decide
 example : parkingForbiddenNearFacility 30 true = false := by decide
 
 end LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市机动车停车管理条例»
+
+
+/- 《葫芦岛市机动车停车管理条例》
+葫芦岛市人民代表大会常务委员会 · 索引公布日 2024-06-12，施行日 2024-07-01
+https://flk.npc.gov.cn/detail?id=ff8081819150415e0191a7b7c9ba0cc0
+-/
+
+namespace LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市机动车停车管理条例».Extra31
+
+/- 原文
+第三十一条　机动车驾驶人驾驶机动车在非禁止停车的道路路边临时停车时，应当紧靠道路右侧，不得妨碍其他车辆、行人通行，且机动车驾驶人不得离车，上下人员或者装卸物品后，立即驶离。
+-/
+
+/- 非禁止停车道路路边的临时停车。驾驶人临时停车须紧靠道路右侧，不妨碍其他车辆及行人通行，不离车，并在上下人员或装卸物品后立即驶离。 -/
+structure TemporaryRoadsideStop where
+  isTemporaryMotorVehicleRoadsideStop : Bool
+  parkingProhibitedOnRoad : Bool
+  closeToRightEdge : Bool
+  obstructsVehicles : Bool
+  obstructsPedestrians : Bool
+  driverLeavesVehicle : Bool
+  loadingOrPassengerTransferFinished : Bool
+  departsImmediatelyAfterward : Bool
+
+def violatesTemporaryStopRule (stop : TemporaryRoadsideStop) : Bool :=
+  stop.isTemporaryMotorVehicleRoadsideStop && !stop.parkingProhibitedOnRoad &&
+    (!stop.closeToRightEdge || stop.obstructsVehicles || stop.obstructsPedestrians ||
+      stop.driverLeavesVehicle ||
+      (stop.loadingOrPassengerTransferFinished && !stop.departsImmediatelyAfterward))
+
+theorem late_departure_violates_rule (stop : TemporaryRoadsideStop)
+    (temporary : stop.isTemporaryMotorVehicleRoadsideStop = true)
+    (parkingAllowed : stop.parkingProhibitedOnRoad = false)
+    (finished : stop.loadingOrPassengerTransferFinished = true)
+    (late : stop.departsImmediatelyAfterward = false) :
+    violatesTemporaryStopRule stop = true := by
+  simp [violatesTemporaryStopRule, temporary, parkingAllowed, finished, late]
+
+example : violatesTemporaryStopRule ⟨true, false, true, false, false, true, false, false⟩ = true := rfl
+example : violatesTemporaryStopRule ⟨true, false, true, false, false, false, true, true⟩ = false := rfl
+
+end LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市机动车停车管理条例».Extra31

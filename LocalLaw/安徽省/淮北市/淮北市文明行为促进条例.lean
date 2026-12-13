@@ -28,3 +28,48 @@ example : honorRecordSatisfied false true false true false false = false := by d
 example : honorRecordSatisfied true false true false false false = true := by decide
 
 end LocalLaw.«安徽省».«淮北市».«淮北市文明行为促进条例»
+
+
+/- 《淮北市文明行为促进条例》
+淮北市人民代表大会常务委员会 · 索引公布日 2026-08-13，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a085012e84107d
+-/
+
+namespace LocalLaw.«安徽省».«淮北市».«淮北市文明行为促进条例».Extra13
+
+/- 原文
+第十三条　拥军优属，现役军人、残疾军人、军队离退休人员、军烈属凭有效证件免费乘坐市内公交车，免费游览市内各景点。
+-/
+
+/- 全条中的有效证件与市内公交、景点免费待遇。现役军人、残疾军人、军队离退休人员和军烈属，凭有效证件可以免费乘坐市内公交车，并免费游览市内各景点。 -/
+inductive BeneficiaryStatus where
+  | activeDuty | disabledServiceMember | retiredMilitaryPersonnel | martyrFamily | other
+  deriving DecidableEq
+
+inductive CityService where
+  | bus | scenicSpot | other
+
+def receivesFreeCityService (person : BeneficiaryStatus) (service : CityService)
+    (validDocument withinCity : Bool) : Bool :=
+  let eligible := match person with
+    | .activeDuty | .disabledServiceMember | .retiredMilitaryPersonnel | .martyrFamily => true
+    | .other => false
+  let covered := match service with
+    | .bus | .scenicSpot => true
+    | .other => false
+  eligible && validDocument && withinCity && covered
+
+theorem validDocumentGrantsBothCityBenefits (person : BeneficiaryStatus)
+    (validDocument withinCity : Bool) :
+    (receivesFreeCityService person .bus validDocument withinCity = true ∧
+      receivesFreeCityService person .scenicSpot validDocument withinCity = true) ↔
+    person ≠ .other ∧ validDocument = true ∧ withinCity = true := by
+  cases person <;> cases validDocument <;> cases withinCity <;> decide
+
+example : receivesFreeCityService .activeDuty .bus true true = true := rfl
+example : receivesFreeCityService .martyrFamily .scenicSpot true true = true := rfl
+example : receivesFreeCityService .disabledServiceMember .bus false true = false := rfl
+example : receivesFreeCityService .retiredMilitaryPersonnel .scenicSpot true false = false := rfl
+example : receivesFreeCityService .other .bus true true = false := rfl
+
+end LocalLaw.«安徽省».«淮北市».«淮北市文明行为促进条例».Extra13

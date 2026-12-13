@@ -63,3 +63,80 @@ example : ¬ dogPermitApplicationBarred true false := by
   decide
 
 end LocalLaw.«山东省».«东营市».«东营市养犬管理条例»
+
+
+/- 《东营市养犬管理条例》
+东营市人民代表大会常务委员会 · 索引公布日 2017-10-11，施行日 2018-05-01
+https://flk.npc.gov.cn/detail?id=4028abcc612777930161282ceeab7016
+-/
+
+namespace LocalLaw.«山东省».«东营市».«东营市养犬管理条例».Extra16
+
+/- 原文
+第十六条　养犬登记证每年签注一次。养犬人继续养犬的，应当在养犬登记证注明的登记有效期届满前十五日内，携带犬只及其有效的免疫证明，到公安机关或者其委托的其他行政机关办理签注手续。
+-/
+
+/- 全条，涵盖年度签注频次及续养签注的适用对象、办理期间、携带事项和办理机关。养犬登记证每年签注一次。继续养犬的养犬人须在登记有效期届满前十五日内，携带犬只及有效免疫证明，到公安机关或其委托的其他行政机关办理签注。以距证载届满日的整日差表示办理日期。 -/
+def annualEndorsementCompliant (endorsementsInYear : Nat) : Prop :=
+  endorsementsInYear = 1
+
+theorem one_endorsement_satisfies_annual_frequency :
+    annualEndorsementCompliant 1 := rfl
+
+example : annualEndorsementCompliant 1 := rfl
+
+example : ¬ annualEndorsementCompliant 0 := by
+  unfold annualEndorsementCompliant
+  decide
+
+example : ¬ annualEndorsementCompliant 2 := by
+  unfold annualEndorsementCompliant
+  decide
+
+inductive EndorsementOffice where
+  | publicSecurity
+  | entrustedAdministrative
+  | other
+  deriving DecidableEq
+
+def endorsementRequirements (continuesKeepingDog : Bool)
+    (daysUntilExpiry : Int) (bringsDog bringsValidImmunizationProof : Bool)
+    (office : EndorsementOffice) : Prop :=
+  continuesKeepingDog = true ∧ 1 ≤ daysUntilExpiry ∧ daysUntilExpiry ≤ 15 ∧
+    bringsDog = true ∧ bringsValidImmunizationProof = true ∧
+    (office = .publicSecurity ∨ office = .entrustedAdministrative)
+
+theorem endorsementRequirements_iff
+    (daysUntilExpiry : Int) (bringsDog bringsValidImmunizationProof : Bool)
+    (office : EndorsementOffice) :
+    endorsementRequirements true daysUntilExpiry bringsDog bringsValidImmunizationProof office ↔
+      1 ≤ daysUntilExpiry ∧ daysUntilExpiry ≤ 15 ∧
+        bringsDog = true ∧ bringsValidImmunizationProof = true ∧
+        (office = .publicSecurity ∨ office = .entrustedAdministrative) := by
+  simp [endorsementRequirements]
+
+example : endorsementRequirements true 15 true true .entrustedAdministrative := by
+  unfold endorsementRequirements
+  decide
+
+example : endorsementRequirements true 1 true true .publicSecurity := by
+  unfold endorsementRequirements
+  decide
+
+example : ¬ endorsementRequirements true 16 true true .publicSecurity := by
+  unfold endorsementRequirements
+  decide
+
+example : ¬ endorsementRequirements true 0 true true .publicSecurity := by
+  unfold endorsementRequirements
+  decide
+
+example : ¬ endorsementRequirements true 15 true false .publicSecurity := by
+  unfold endorsementRequirements
+  decide
+
+example : ¬ endorsementRequirements true 15 true true .other := by
+  unfold endorsementRequirements
+  decide
+
+end LocalLaw.«山东省».«东营市».«东营市养犬管理条例».Extra16

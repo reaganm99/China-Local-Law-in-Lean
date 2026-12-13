@@ -53,3 +53,37 @@ example : ¬ listedIntakeGround false false false := by
   decide
 
 end LocalLaw.«黑龙江省».«鸡西市».«鸡西市养犬管理条例»
+
+
+/- 《鸡西市养犬管理条例》
+鸡西市人民代表大会常务委员会 · 索引公布日 2024-08-28，施行日 2024-10-01
+https://flk.npc.gov.cn/detail?id=ff80818191d6169401920e29cb39191d
+-/
+
+namespace LocalLaw.«黑龙江省».«鸡西市».«鸡西市养犬管理条例».Extra31
+
+/- 原文
+第三十一条　违反下列规定，由农业农村部门依据有关法律、法规规定予以处罚：
+（一）违反本条例第二十三条第一项，未取得动物诊疗许可证从事犬只诊疗活动的；
+（二）违反本条例第二十五条第一款规定，发现犬只感染或者疑似感染狂犬病等疫病未报告的；擅自转移、出售犬只的。
+-/
+
+/- 第三十一条第一项动物诊疗许可及处罚机关。从事犬只诊疗活动且未取得动物诊疗许可证的，由农业农村部门依据有关法律、法规规定予以处罚。 -/
+inductive Art31Authority where
+  | agricultureAndRuralAffairs
+  deriving DecidableEq
+
+def art31FirstGroundAuthority (treatsDogs holdsAnimalTreatmentLicense : Bool) :
+    Option Art31Authority :=
+  if treatsDogs && !holdsAnimalTreatmentLicense then
+    some .agricultureAndRuralAffairs
+  else none
+
+theorem art31_license_excludes_first_ground (treatsDogs : Bool) :
+    art31FirstGroundAuthority treatsDogs true = none := by
+  simp [art31FirstGroundAuthority]
+
+example : art31FirstGroundAuthority true false = some .agricultureAndRuralAffairs := rfl
+example : art31FirstGroundAuthority false false = none := rfl
+
+end LocalLaw.«黑龙江省».«鸡西市».«鸡西市养犬管理条例».Extra31

@@ -44,3 +44,34 @@ example : DigitalResourceDutiesMet true true true false = true := by decide
 example : DigitalResourceDutiesMet true true false false = false := by decide
 
 end LocalLaw.«辽宁省».«抚顺市».«抚顺市红色资源保护利用条例»
+
+
+/- 《抚顺市红色资源保护利用条例》
+抚顺市人民代表大会常务委员会 · 索引公布日 2023-11-24，施行日 2024-03-01
+https://flk.npc.gov.cn/detail?id=ff8081818c24e05b018cae709f7226e1
+-/
+
+namespace LocalLaw.«辽宁省».«抚顺市».«抚顺市红色资源保护利用条例».Extra3
+
+/- 原文
+第三条　本条例所称红色资源，是指中国共产党领导各族人民在新民主主义革命时期、社会主义革命和建设时期、改革开放和社会主义现代化建设新时期、中国特色社会主义新时代所形成的具有历史价值、纪念意义和教育意义的下列物质资源和精神资源：
+（一）重要机构、重要会议、重要事件、重要战斗的旧址、遗址、遗迹，重大工程及其设施等；
+（二）重要人物和具有重要影响力的英雄烈士的出生地、故居、旧居、活动地、殉难地等；
+（三）按照国家有关规定为纪念缅怀英烈专门修建的烈士陵园、烈士墓、烈士骨灰堂、烈士英名墙、纪念堂馆、纪念碑亭、纪念塔祠、纪念塑像、纪念广场等设施；
+（四）与前三项红色资源相关的代表性实物；
+（五）重要文件、报刊、著作、手（文）稿、标语、口述历史、回忆录等资料档案；
+（六）在不同历史时期形成的具有激发爱党爱国热情、坚定理想信念、激励斗争奋斗、促进创新创造的代表性精神资源；
+（七）其他具有代表性的红色资源。
+-/
+
+/- 红色资源定义。形成时代须属四个规定时期之一，由中国共产党领导各族人民形成，兼具历史价值、纪念与教育意义并属列举的物质或精神资源类型。 -/
+def qualifiesAsRedResource (listedEra : Bool) (partyLedAllEthnicGroups : Bool) (historicalValue : Bool) (commemorative : Bool) (educational : Bool) (listedType : Bool) : Bool := listedEra && partyLedAllEthnicGroups && historicalValue && commemorative && educational && listedType
+
+theorem qualifiesAsRedResource_criterion (listedEra : Bool) (partyLedAllEthnicGroups : Bool) (historicalValue : Bool) (commemorative : Bool) (educational : Bool) (listedType : Bool) :
+    qualifiesAsRedResource listedEra partyLedAllEthnicGroups historicalValue commemorative educational listedType = true ↔ (listedEra && partyLedAllEthnicGroups && historicalValue && commemorative && educational && listedType) = true := by
+  simp [qualifiesAsRedResource]
+
+example : qualifiesAsRedResource true true true true true true = true := by decide
+example : qualifiesAsRedResource true true true false true true = false := by decide
+
+end LocalLaw.«辽宁省».«抚顺市».«抚顺市红色资源保护利用条例».Extra3

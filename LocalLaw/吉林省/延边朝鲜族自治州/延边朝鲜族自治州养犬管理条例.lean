@@ -40,3 +40,33 @@ example : dogBanSignRequired true false = false := by decide
 example : dogBanSignRequired false true = false := by decide
 
 end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州养犬管理条例»
+
+
+/- 《延边朝鲜族自治州养犬管理条例》
+延边朝鲜族自治州人民代表大会常务委员会 · 索引公布日 2020-12-18，施行日 2021-03-01
+https://flk.npc.gov.cn/detail?id=ff808081773f35b501773f4cdd680054
+-/
+
+namespace LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州养犬管理条例».Extra9
+
+/- 原文
+第九条　养犬人应当对其饲养的犬只做好狂犬病免疫等防疫工作。养犬人应当在犬只出生满三个月或者犬只狂犬病免疫有效期届满前到犬只免疫机构为犬只接种兽用狂犬病疫苗，并领取农业农村部门制发的犬只免疫证明。
+-/
+
+/- 第二句犬只免疫证明子句。养犬人应领取农业农村部门制发的犬只免疫证明；单独检查证明的制发机关。 -/
+inductive CertificateIssuer where
+  | agricultureAndRuralAffairs
+  | other
+  deriving DecidableEq
+
+def satisfiesCertificateRequirement (received : Bool) (issuer : CertificateIssuer) : Bool :=
+  received && decide (issuer = .agricultureAndRuralAffairs)
+
+theorem otherIssuerDoesNotSatisfy (received : Bool) :
+    satisfiesCertificateRequirement received .other = false := by
+  cases received <;> decide
+
+example : satisfiesCertificateRequirement true .agricultureAndRuralAffairs = true := by decide
+example : satisfiesCertificateRequirement false .agricultureAndRuralAffairs = false := by decide
+
+end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州养犬管理条例».Extra9

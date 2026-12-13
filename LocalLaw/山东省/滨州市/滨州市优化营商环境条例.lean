@@ -38,3 +38,63 @@ example : directPolicyAccess true false = false := by decide
 example : directPolicyAccess false true = false := by decide
 
 end LocalLaw.«山东省».«滨州市».«滨州市优化营商环境条例»
+
+
+/- 《滨州市优化营商环境条例》
+滨州市人民代表大会常务委员会 · 索引公布日 2023-01-03，施行日 2023-01-03
+https://flk.npc.gov.cn/detail?id=ff808181862eda2a01863507c8a31eea
+-/
+
+namespace LocalLaw.«山东省».«滨州市».«滨州市优化营商环境条例».Extra16
+
+/- 原文
+第十六条　政务服务场所实行前台综合受理、后台分类审批、统一窗口出件的审批服务模式；建立健全一次性告知、首问负责、限时办结等制度，为市场主体提供错时延时、个性化定制等服务。
+-/
+
+/- 政务服务场所审批服务。覆盖审批服务模式、列举的办理制度及面向市场主体列举的服务。 -/
+structure ServiceCenterPractice where
+  comprehensiveFrontDeskIntake : Bool
+  classifiedBackOfficeApproval : Bool
+  unifiedWindowIssuance : Bool
+  oneTimeNotification : Bool
+  firstContactResponsibility : Bool
+  completionWithinTimeLimit : Bool
+  staggeredAndExtendedHoursForBusinesses : Bool
+  personalizedServicesForBusinesses : Bool
+
+def listedServiceCenterRequirements (p : ServiceCenterPractice) : Bool :=
+  p.comprehensiveFrontDeskIntake && p.classifiedBackOfficeApproval &&
+  p.unifiedWindowIssuance && p.oneTimeNotification && p.firstContactResponsibility &&
+  p.completionWithinTimeLimit && p.staggeredAndExtendedHoursForBusinesses &&
+  p.personalizedServicesForBusinesses
+
+theorem missingUnifiedIssuanceFails (p : ServiceCenterPractice)
+    (h : p.unifiedWindowIssuance = false) :
+    listedServiceCenterRequirements p = false := by
+  simp [listedServiceCenterRequirements, h]
+
+example : listedServiceCenterRequirements ⟨true, true, true, true, true, true, true, true⟩ =
+    true := rfl
+example : listedServiceCenterRequirements ⟨true, true, true, false, true, true, true, true⟩ =
+    false := rfl
+
+/- 原文
+第二十七条　在政务服务、惠民惠农补贴发放、就医购药、待遇领取、金融服务、智慧城市等公共服务领域推广社保卡"一卡通"应用，便利群众办事，提高服务效能。
+-/
+
+/- 公共服务领域社保卡应用。在明确列举和其他公共服务领域推广社保卡一卡通。 -/
+inductive CardServiceArea where
+  | governmentService | residentSubsidy | agricultureSubsidy | medicalVisit | medicinePurchase
+  | benefitReceipt | financialService | smartCity | otherPublicService | privateNonPublicService
+
+def promotesSocialSecurityCard (area : CardServiceArea) : Bool :=
+  match area with
+  | .privateNonPublicService => false
+  | _ => true
+
+theorem agricultureSubsidyIsIncluded : promotesSocialSecurityCard .agricultureSubsidy = true := rfl
+
+example : promotesSocialSecurityCard .otherPublicService = true := rfl
+example : promotesSocialSecurityCard .privateNonPublicService = false := rfl
+
+end LocalLaw.«山东省».«滨州市».«滨州市优化营商环境条例».Extra16

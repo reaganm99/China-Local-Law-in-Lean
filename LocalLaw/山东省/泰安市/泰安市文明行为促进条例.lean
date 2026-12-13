@@ -79,3 +79,76 @@ example : penaltyStage true false false true = true := by decide
 example : penaltyStage true false false false = false := by decide
 
 end LocalLaw.«山东省».«泰安市».«泰安市文明行为促进条例»
+
+
+/- 《泰安市文明行为促进条例》
+泰安市人民代表大会常务委员会 · 索引公布日 2026-07-27，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a023fa1be77d4b
+-/
+
+namespace LocalLaw.«山东省».«泰安市».«泰安市文明行为促进条例».Extra14
+
+/- 原文
+第十四条　不得在林区和能够引起森林火灾的区域、场所内燃放烟花爆竹、吸烟、野炊、祭祀用火，以及从事其他易引发森林火灾的活动。
+-/
+
+/- 林区及能够引起森林火灾的区域、场所内的行为禁令。在上述任一地点，禁止所列行为及其他易引发森林火灾的活动。 -/
+inductive FireRiskActivity where
+  | fireworks | smoking | outdoorCooking | ritualFire | other (easilyCausesForestFire : Bool)
+
+def coveredFireRiskActivity : FireRiskActivity → Bool
+  | .other easilyCausesForestFire => easilyCausesForestFire
+  | _ => true
+
+def prohibitedForestActivity (inForestArea inFirePronePlace : Bool)
+    (activity : FireRiskActivity) : Bool :=
+  (inForestArea || inFirePronePlace) && coveredFireRiskActivity activity
+
+theorem forest_prohibition_iff_covered_activity
+    (inFirePronePlace : Bool) (activity : FireRiskActivity) :
+    prohibitedForestActivity true inFirePronePlace activity = true ↔
+      coveredFireRiskActivity activity = true := by
+  simp [prohibitedForestActivity]
+
+example : prohibitedForestActivity false true .ritualFire = true := by decide
+example : prohibitedForestActivity false false .smoking = false := by decide
+example : prohibitedForestActivity true false (.other false) = false := by decide
+
+/- 原文
+第十九条　倡导文明上网，不得在网上从事编造、传播、散布低俗淫秽信息、暴力信息、虚假信息，侮辱或者诽谤他人，播发、转发灾害现场血腥画面或者伤害公民情感的照片、视频，以及其他违背公序良俗、损害他人合法权益的活动。
+-/
+
+/- 文明上网倡导及网上行为禁令。倡导文明上网。网上实施列举的行为，或者实施同时违背公序良俗并损害他人合法权益的其他行为，属于禁令范围。 -/
+inductive OnlineContentKind where
+  | vulgarOrObscene | violent | falseInformation | other
+  deriving DecidableEq
+
+inductive OnlineActivity where
+  | fabricate (kind : OnlineContentKind)
+  | transmit (kind : OnlineContentKind)
+  | disseminate (kind : OnlineContentKind)
+  | insult | defame
+  | broadcastMedia (bloodyDisasterScene hurtsCitizensFeelingsPhotoOrVideo : Bool)
+  | forwardMedia (bloodyDisasterScene hurtsCitizensFeelingsPhotoOrVideo : Bool)
+  | other (violatesPublicOrderAndGoodMorals harmsLegitimateRights : Bool)
+
+def coveredOnlineActivity : OnlineActivity → Bool
+  | .fabricate kind | .transmit kind | .disseminate kind => kind != .other
+  | .insult | .defame => true
+  | .broadcastMedia bloody hurtful | .forwardMedia bloody hurtful => bloody || hurtful
+  | .other violates harms => violates && harms
+
+def prohibitedOnlineActivity (online : Bool) (activity : OnlineActivity) : Bool :=
+  online && coveredOnlineActivity activity
+
+theorem other_online_activity_prohibited_iff_both_conditions (violates harms : Bool) :
+    prohibitedOnlineActivity true (.other violates harms) = true ↔
+      violates = true ∧ harms = true := by
+  simp [prohibitedOnlineActivity, coveredOnlineActivity]
+
+example : prohibitedOnlineActivity true (.disseminate .falseInformation) = true := by decide
+example : prohibitedOnlineActivity false .defame = false := by decide
+example : prohibitedOnlineActivity true (.other true false) = false := by decide
+example : prohibitedOnlineActivity true (.forwardMedia false true) = true := by decide
+
+end LocalLaw.«山东省».«泰安市».«泰安市文明行为促进条例».Extra14

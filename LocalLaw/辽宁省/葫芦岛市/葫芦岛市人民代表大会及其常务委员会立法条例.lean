@@ -67,3 +67,59 @@ example : ¬mustReferResubmissionToAssembly .standingCommittee true true true tr
   decide
 
 end LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市人民代表大会及其常务委员会立法条例»
+
+
+/- 《葫芦岛市人民代表大会及其常务委员会立法条例》
+葫芦岛市人民代表大会 · 索引公布日 2026-07-03，施行日 2026-07-03
+https://flk.npc.gov.cn/detail?id=ff8081819f691a91019fa6817a8a428b
+-/
+
+namespace LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市人民代表大会及其常务委员会立法条例».Extra67
+
+/- 原文
+第六十七条　列入常务委员会会议议程的地方性法规解释草案，由法制委员会在全体会议上作法规解释说明，由分组会议对法规解释草案进行审议。
+-/
+
+/- 列入常委会会议议程的地方性法规解释草案。由法制委员会在全体会议上作法规解释说明，分组会议审议草案。 -/
+inductive ExplanationArrangement where
+  | legalCommitteeAtPlenary | otherArrangement
+  deriving DecidableEq
+
+def breachesDraftProcedure
+    (onStandingCommitteeAgenda : Bool) (explanation : ExplanationArrangement)
+    (reviewedInGroups : Bool) : Bool :=
+  onStandingCommitteeAgenda &&
+    (decide (explanation ≠ .legalCommitteeAtPlenary) || !reviewedInGroups)
+
+theorem draft_procedure_requires_both_steps (explanation : ExplanationArrangement)
+    (groupReview : Bool) :
+    breachesDraftProcedure true explanation groupReview = false ↔
+      explanation = .legalCommitteeAtPlenary ∧ groupReview = true := by
+  cases explanation <;> cases groupReview <;> decide
+
+example : breachesDraftProcedure true .legalCommitteeAtPlenary false = true := rfl
+example : breachesDraftProcedure true .legalCommitteeAtPlenary true = false := rfl
+example : breachesDraftProcedure false .otherArrangement false = false := rfl
+
+/- 原文
+第七十五条　地方性法规的效力高于本级地方政府规章。
+-/
+
+/- 地方性法规与本级地方政府规章的效力比较。地方性法规的效力高于本级地方政府规章。 -/
+inductive LocalInstrument where
+  | localRegulation | localGovernmentRule
+  deriving DecidableEq
+
+def prevailsUnderArticle75 (sameLevel : Bool) (higher lower : LocalInstrument) : Bool :=
+  sameLevel && decide (higher = .localRegulation) && decide (lower = .localGovernmentRule)
+
+theorem local_regulation_outranks_same_level_rule (higher lower : LocalInstrument) :
+    prevailsUnderArticle75 true higher lower = true ↔
+      higher = .localRegulation ∧ lower = .localGovernmentRule := by
+  cases higher <;> cases lower <;> decide
+
+example : prevailsUnderArticle75 true .localRegulation .localGovernmentRule = true := rfl
+example : prevailsUnderArticle75 true .localGovernmentRule .localRegulation = false := rfl
+example : prevailsUnderArticle75 false .localRegulation .localGovernmentRule = false := rfl
+
+end LocalLaw.«辽宁省».«葫芦岛市».«葫芦岛市人民代表大会及其常务委员会立法条例».Extra67

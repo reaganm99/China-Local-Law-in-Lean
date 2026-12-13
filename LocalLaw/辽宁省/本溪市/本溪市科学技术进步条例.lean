@@ -83,3 +83,104 @@ example : ¬ seriousViolationFine true true true 31 30 := by
   decide
 
 end LocalLaw.«辽宁省».«本溪市».«本溪市科学技术进步条例»
+
+
+/- 《本溪市科学技术进步条例》
+本溪市人民代表大会常务委员会 · 索引公布日 2017-10-20，施行日 2017-10-20
+https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0682c757b55
+-/
+
+namespace LocalLaw.«辽宁省».«本溪市».«本溪市科学技术进步条例».Extra6
+
+/- 原文
+第六条　全市科学技术进步工作，在市人民政府的领导下，实行各级人民政府分级负责制。
+-/
+
+/- 全条。分级负责制以市政府领导并由各级政府分级负责为条件。 -/
+def tieredSystem (cityLeads : Bool) (responsibilityByLevel : List Bool) : Bool :=
+  cityLeads && responsibilityByLevel.all id
+
+theorem missingLevelDefeatsSystem (cityLeads : Bool) (remaining : List Bool) :
+    tieredSystem cityLeads (false :: remaining) = false := by cases cityLeads <;> rfl
+
+example : tieredSystem true [true, true] = true := rfl
+example : tieredSystem false [true, true] = false := rfl
+
+/- 原文
+第七条　各级人民政府科学技术行政部门，是主管科学技术工作的职能部门，对本行政区域内科学技术进步工作实施协调、指导和综合管理。
+政府其他行政部门，按政府规定的职责范围，负责有关的科学技术进步工作。
+-/
+
+/- 全条。区分科技部门的属地综合管理与其他部门按规定职责处理有关工作。 -/
+inductive ScienceAssignment where
+  | coordinationGuidanceAndGeneralManagement | relatedWork
+  deriving DecidableEq
+
+def scienceAssignment (scienceDepartment ownTerritory inAssignedScope : Bool) :
+    Option ScienceAssignment :=
+  if scienceDepartment then
+    if ownTerritory then some .coordinationGuidanceAndGeneralManagement else none
+  else if inAssignedScope then some .relatedWork else none
+
+theorem otherDepartmentOutsideAssignedScope (ownTerritory : Bool) :
+    scienceAssignment false ownTerritory false = none := rfl
+
+example : scienceAssignment true true false = some .coordinationGuidanceAndGeneralManagement := rfl
+example : scienceAssignment false true true = some .relatedWork := rfl
+example : scienceAssignment true false true = none := rfl
+
+/- 原文
+第十八条　市人民政府应选择采用高新技术改造传统产业的重大项目，对我市传统产业的关键工艺、关键设备进行改造，不断提高产品技术含量和质量，形成生产规模，增强市场竞争能力。
+-/
+
+/- 全条。市政府选择采用高新技术改造传统产业的重大项目，安排关键工艺和关键设备改造，并以条文列举的方向为目标。 -/
+def projectSelection (major highTechTransformsTraditionalIndustry : Bool) : Bool :=
+  major && highTechTransformsTraditionalIndustry
+
+def coversKeyTargets (process equipment : Bool) : Bool :=
+  process && equipment
+
+inductive ModernizationGoal where
+  | improvedProductTechnology | improvedProductQuality | productionScale | marketCompetitiveness
+  deriving DecidableEq
+
+def assignedModernizationGoals (cityGovernment major highTechTransformsTraditionalIndustry : Bool) :
+    List ModernizationGoal :=
+  if cityGovernment && projectSelection major highTechTransformsTraditionalIndustry then
+    [.improvedProductTechnology, .improvedProductQuality, .productionScale, .marketCompetitiveness]
+  else []
+
+theorem keyEquipmentRequired (process : Bool) :
+    coversKeyTargets process false = false := by cases process <;> rfl
+
+example : (projectSelection true true && coversKeyTargets true true) = true := rfl
+example : (projectSelection false true && coversKeyTargets true true) = false := rfl
+
+example : ModernizationGoal.productionScale ∈ assignedModernizationGoals true true true := by decide
+example : ModernizationGoal.productionScale ∉ assignedModernizationGoals false true true := by decide
+
+/- 原文
+第三十四条　各级人民政府和企事业单位应创造条件，提高科学技术工作者的社会地位，改善其工作、学习和生活条件，发挥其业务专长，保障其合法权益不受侵犯。
+-/
+
+/- 全条。各级政府、企业和事业单位应为科技工作者创造条文列举的条件并保障权益。 -/
+inductive ResponsibleEntity where
+  | governmentAtAnyLevel | enterprise | publicInstitution | other
+  deriving DecidableEq
+
+inductive WorkerSupport where
+  | socialStatus | workStudyAndLifeConditions | useExpertise | protectLawfulRights
+  deriving DecidableEq
+
+def requiredSupport (entity : ResponsibleEntity) (scienceWorker : Bool) : List WorkerSupport :=
+  match entity, scienceWorker with
+  | .other, _ | _, false => []
+  | _, true => [.socialStatus, .workStudyAndLifeConditions, .useExpertise, .protectLawfulRights]
+
+theorem institutionMustProtectRights :
+    WorkerSupport.protectLawfulRights ∈ requiredSupport .publicInstitution true := by decide
+
+example : WorkerSupport.useExpertise ∈ requiredSupport .enterprise true := by decide
+example : WorkerSupport.protectLawfulRights ∉ requiredSupport .governmentAtAnyLevel false := by decide
+
+end LocalLaw.«辽宁省».«本溪市».«本溪市科学技术进步条例».Extra6

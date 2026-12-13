@@ -28,3 +28,37 @@ example : baseAndEducationCompleted true true true false = false := by decide
 example : baseAndEducationCompleted true false true true = false := by decide
 
 end LocalLaw.«吉林省».«四平市».«四平市物质文化遗产保护条例»
+
+
+/- 《四平市物质文化遗产保护条例》
+四平市人民代表大会常务委员会 · 索引公布日 2021-11-30，施行日 2022-01-01
+https://flk.npc.gov.cn/detail?id=ff8081817e581772017e7b712ead29a1
+-/
+
+namespace LocalLaw.«吉林省».«四平市».«四平市物质文化遗产保护条例».Extra18
+
+/- 原文
+第十八条　采取组织修缮、合作利用、资产置换等方式，建设军地协作、共保共用的管理机制，推动军队营区红色文化遗产的开发和利用。
+-/
+
+/- 军队营区红色文化遗产管理机制。组织修缮、合作利用、资产置换是列举方式。机制须体现军地协作、共保共用，并推动有关遗产开发利用 -/
+inductive HeritageMethod where
+  | organizedRepair | cooperativeUse | assetExchange | otherQualifyingMethod
+  deriving DecidableEq
+
+def article18_mechanismMeetsRequirements (methods : List HeritageMethod)
+    (militaryLocalCooperation jointProtection jointUse promotesDevelopment promotesUtilization : Bool) :
+    Bool :=
+  !methods.isEmpty && militaryLocalCooperation && jointProtection && jointUse &&
+    promotesDevelopment && promotesUtilization
+
+theorem article18_jointUseNeeded (methods : List HeritageMethod)
+    (cooperation protection development utilization : Bool) :
+    article18_mechanismMeetsRequirements methods cooperation protection false development utilization =
+      false := by simp [article18_mechanismMeetsRequirements]
+
+example : article18_mechanismMeetsRequirements [.organizedRepair] true true true true true =
+    true := by decide
+example : article18_mechanismMeetsRequirements [] true true true true true = false := by decide
+
+end LocalLaw.«吉林省».«四平市».«四平市物质文化遗产保护条例».Extra18

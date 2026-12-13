@@ -45,3 +45,35 @@ example : ¬ DogEntryProhibited True True False False :=
 example : ¬ DogEntryProhibited True False True False := fun h => h.2.2.1 trivial
 
 end LocalLaw.«吉林省».«白城市».«白城市城区养犬管理条例»
+
+
+/- 《白城市城区养犬管理条例》
+白城市人民代表大会常务委员会 · 索引公布日 2025-04-01，施行日 2025-08-01
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01966a84616c652a
+-/
+
+namespace LocalLaw.«吉林省».«白城市».«白城市城区养犬管理条例».Extra31
+
+/- 原文
+第三十一条　违反本条例第十四条第二款规定，伪造、变造或者使用伪造、变造的犬只狂犬病免疫证明、养犬登记证、智能犬只识别牌的，由公安机关依法查处。
+-/
+
+/- 全条。伪造、变造或使用伪造、变造的三类指定凭证，由公安机关依法查处 -/
+inductive DogDocument where
+  | rabiesCertificate | registration | smartTag | other
+
+inductive DocumentConduct where
+  | forge | alter | useForged | useAltered | other
+
+def policeHandlesDogDocument (document : DogDocument) (conduct : DocumentConduct) : Bool :=
+  match document, conduct with
+  | .other, _ | _, .other => false
+  | _, _ => true
+
+theorem alteredDogTagUseTriggersPoliceHandling :
+    policeHandlesDogDocument .smartTag .useAltered = true := by decide
+
+example : policeHandlesDogDocument .registration .forge = true := by decide
+example : policeHandlesDogDocument .rabiesCertificate .other = false := by decide
+
+end LocalLaw.«吉林省».«白城市».«白城市城区养犬管理条例».Extra31

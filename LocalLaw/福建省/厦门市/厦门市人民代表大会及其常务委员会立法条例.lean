@@ -30,3 +30,33 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«福建省».«厦门市».«草案征求意见»
+
+
+/- 《厦门市人民代表大会及其常务委员会立法条例》
+厦门市人民代表大会 · 索引公布日 2025-06-03，施行日 2025-06-03
+https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197a04614555b40
+-/
+
+namespace LocalLaw.«福建省».«厦门市».«厦门市人民代表大会及其常务委员会立法条例».Extra15
+
+/- 原文
+第十五条　对于上位法已经明确规定的内容，法规草案中一般不作重复性规定。
+-/
+
+/- 本市法规草案。上位法已有明确规定的内容，一般避免在法规草案中重复规定 -/
+inductive DraftingDefault where
+  | generallyAvoidRepetition
+  | noDefaultUnderThisArticle
+  deriving DecidableEq
+
+def draftingDefault (superiorLawAlreadyExpresslyProvides : Bool) : DraftingDefault :=
+  if superiorLawAlreadyExpresslyProvides then .generallyAvoidRepetition
+  else .noDefaultUnderThisArticle
+
+theorem clear_superior_rule_defaults_to_omission :
+    draftingDefault true = .generallyAvoidRepetition := by decide
+
+example : draftingDefault false = .noDefaultUnderThisArticle := by decide
+example : draftingDefault false ≠ .generallyAvoidRepetition := by decide
+
+end LocalLaw.«福建省».«厦门市».«厦门市人民代表大会及其常务委员会立法条例».Extra15

@@ -33,3 +33,36 @@ example : covenantCoversRequiredMatters true true true true true true true = tru
 example : covenantCoversRequiredMatters true false true true true true true = false := by decide
 
 end LocalLaw.«黑龙江省».«大庆市».«大庆市物业服务和管理条例»
+
+
+/- 《大庆市物业服务和管理条例》
+大庆市人民代表大会常务委员会 · 索引公布日 2025-08-11，施行日 2025-11-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7eafa0198dfe8468c0477
+-/
+
+namespace LocalLaw.«黑龙江省».«大庆市».«大庆市物业服务和管理条例».Extra22
+
+/- 原文
+第二十二条　业主大会自首次业主大会会议表决通过管理规约、业主大会议事规则之日起成立。
+-/
+
+/- 首次业主大会会议表决通过管理规约和业主大会议事规则后的成立起点。同一首次会议须表决通过两项文件，业主大会从该会议日期起成立。以自然数表示有序日期。 -/
+def ownersAssemblyEstablished (meetingDay day : Nat)
+    (approvedCovenant approvedProcedure : Bool) : Prop :=
+  approvedCovenant = true ∧ approvedProcedure = true ∧ meetingDay ≤ day
+
+theorem established_from_first_meeting_day (meetingDay day : Nat) :
+    ownersAssemblyEstablished meetingDay day true true ↔ meetingDay ≤ day := by
+  simp [ownersAssemblyEstablished]
+
+example : ownersAssemblyEstablished 5 5 true true := by
+  unfold ownersAssemblyEstablished
+  decide
+example : ¬ ownersAssemblyEstablished 5 4 true true := by
+  unfold ownersAssemblyEstablished
+  decide
+example : ¬ ownersAssemblyEstablished 5 5 true false := by
+  unfold ownersAssemblyEstablished
+  decide
+
+end LocalLaw.«黑龙江省».«大庆市».«大庆市物业服务和管理条例».Extra22

@@ -61,3 +61,37 @@ example : fineMeetsRule true true 20001 = false := by decide
 example : fineMeetsRule true false 12000 = false := by decide
 
 end LocalLaw.«河南省».«新乡市».«新乡市户外广告设置管理条例»
+
+
+/- 《新乡市户外广告设置管理条例》
+新乡市人民代表大会常务委员会 · 索引公布日 2021-02-19，施行日 2021-05-01
+https://flk.npc.gov.cn/detail?id=ff80808177e75f880177f639510e0d7e
+-/
+
+namespace LocalLaw.«河南省».«新乡市».«新乡市户外广告设置管理条例».Extra26
+
+/- 原文
+第二十六条　户外广告设施的维护、管理由设置人负责，并承担安全检测和检查责任。
+-/
+
+/- 户外广告设施设置人的责任。设置人负责维护、管理，并承担安全检测和检查责任 -/
+inductive FacilityDuty where
+  | maintenance | management | safetyTesting | safetyInspection
+  deriving DecidableEq
+
+def facilityDutyAssigned (installer actor : Nat) (duty : FacilityDuty) : Bool :=
+  match duty with
+  | .maintenance | .management | .safetyTesting | .safetyInspection =>
+      decide (actor = installer)
+
+theorem installer_bears_facility_duties (installer : Nat) (duty : FacilityDuty) :
+    facilityDutyAssigned installer installer duty = true := by
+  cases duty <;> simp [facilityDutyAssigned]
+
+example : facilityDutyAssigned 7 7 .maintenance = true := by decide
+example : facilityDutyAssigned 7 7 .management = true := by decide
+example : facilityDutyAssigned 7 7 .safetyTesting = true := by decide
+example : facilityDutyAssigned 7 7 .safetyInspection = true := by decide
+example : facilityDutyAssigned 7 8 .management = false := by decide
+
+end LocalLaw.«河南省».«新乡市».«新乡市户外广告设置管理条例».Extra26

@@ -47,3 +47,33 @@ example : repairArrangement True True True := ⟨trivial, trivial, trivial⟩
 example : ¬ repairArrangement True True False := repairArrangementRequiresSiteConfirmation id
 
 end LocalLaw.«辽宁省».«营口市».«营口市物业管理条例»
+
+
+/- 《营口市物业管理条例》
+营口市人民代表大会常务委员会 · 索引公布日 2021-08-04，施行日 2021-08-04
+https://flk.npc.gov.cn/detail?id=ff8081817c26c8b2017c5906adf841bc
+-/
+
+namespace LocalLaw.«辽宁省».«营口市».«营口市物业管理条例».Extra20
+
+/- 原文
+第二十条　鼓励住宅小区智能化系统建设，推进物业管理、安全防范、信息通讯和设备监控智能化，提高物业管理品质和服务质量。
+-/
+
+/- 住宅小区智能化建设的鼓励性规定。建模住宅小区智能化系统建设及物业管理、信息通讯的智能化方向，以提高管理品质和服务质量为目的。 -/
+inductive SmartProject where
+  | systemConstruction | propertyManagement | communications | equipmentMonitoring | unrelated
+
+def encouragedProject (residentialCommunity : Bool) (project : SmartProject) : Bool :=
+  residentialCommunity && match project with
+  | .systemConstruction | .propertyManagement | .communications | .equipmentMonitoring => true
+  | .unrelated => false
+
+theorem residentialCommunicationsAreEncouraged :
+    encouragedProject true .communications = true := by decide
+
+example : encouragedProject true .systemConstruction = true := by decide
+example : encouragedProject false .propertyManagement = false := by decide
+example : encouragedProject true .unrelated = false := by decide
+
+end LocalLaw.«辽宁省».«营口市».«营口市物业管理条例».Extra20

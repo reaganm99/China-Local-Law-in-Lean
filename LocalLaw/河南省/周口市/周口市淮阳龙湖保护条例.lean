@@ -66,3 +66,36 @@ example : higherFineAmount 50 80 = 80 := by decide
 example : higherFineAmount 80 50 ≠ 50 := by decide
 
 end LocalLaw.«河南省».«周口市».«周口市淮阳龙湖保护条例»
+
+
+/- 《周口市淮阳龙湖保护条例》
+周口市人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06f745b7747b7
+-/
+
+namespace LocalLaw.«河南省».«周口市».«周口市淮阳龙湖保护条例».Extra10
+
+/- 原文
+第十条　《淮阳龙湖保护总体规划》《河南省淮阳龙湖国家湿地公园总体规划》是淮阳龙湖保护、管理和利用的依据。
+-/
+
+/- 淮阳龙湖保护、管理和利用的规划依据。两部列名总体规划作为保护、管理和利用三类活动的依据。 -/
+inductive Plan where
+  | lakeProtection | nationalWetlandPark | other
+  deriving DecidableEq
+inductive Activity where
+  | protect | manage | use
+
+def isBasis : Plan → Activity → Bool
+  | .lakeProtection, _ => true
+  | .nationalWetlandPark, _ => true
+  | .other, _ => false
+
+theorem namedPlansCoverAllUses (activity : Activity) :
+    isBasis .lakeProtection activity = true ∧
+    isBasis .nationalWetlandPark activity = true := ⟨rfl, rfl⟩
+
+example : isBasis .nationalWetlandPark .manage = true := rfl
+example : isBasis .other .use = false := rfl
+
+end LocalLaw.«河南省».«周口市».«周口市淮阳龙湖保护条例».Extra10

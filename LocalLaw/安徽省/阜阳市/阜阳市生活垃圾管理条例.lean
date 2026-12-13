@@ -41,3 +41,34 @@ example : wasteManagerWithFallback none = .townshipOrSubdistrict := rfl
 example : wasteManagerWithFallback (some (districtWasteManager false)) ≠ .townshipOrSubdistrict := by decide
 
 end LocalLaw.«安徽省».«阜阳市».«阜阳市生活垃圾管理条例»
+
+
+/- 《阜阳市生活垃圾管理条例》
+阜阳市人民代表大会常务委员会 · 索引公布日 2026-08-03，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a085517bf33b38
+-/
+
+namespace LocalLaw.«安徽省».«阜阳市».«阜阳市生活垃圾管理条例».Extra24
+
+/- 原文
+第二十四条　物业服务企业以及业主可就生活垃圾分类投放的要求以及不按要求投放的责任等内容进行约定。
+-/
+
+/- 物业服务企业与业主之间的生活垃圾分类投放约定。双方可以约定分类投放的要求，也可以约定不按要求投放的责任。这里检验本条所列主体和约定事项。 -/
+inductive WasteAgreementTopic where
+  | sortingRequirements
+  | responsibilityForNoncompliance
+  | other
+  deriving DecidableEq
+
+def wasteAgreementCovered (hasPropertyServiceEnterprise hasOwners : Bool)
+    (topic : WasteAgreementTopic) : Bool :=
+  hasPropertyServiceEnterprise && hasOwners && (topic != .other)
+
+theorem ownersMayAgreeOnMisplacementResponsibility :
+    wasteAgreementCovered true true .responsibilityForNoncompliance = true := by decide
+
+example : wasteAgreementCovered true true .sortingRequirements = true := by decide
+example : wasteAgreementCovered true false .responsibilityForNoncompliance = false := by decide
+
+end LocalLaw.«安徽省».«阜阳市».«阜阳市生活垃圾管理条例».Extra24

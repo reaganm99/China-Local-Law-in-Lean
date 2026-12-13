@@ -51,3 +51,41 @@ example : mustReportWaterHarm .owner true true = false := by decide
 example : mustReportWaterHarm .other true false = false := by decide
 
 end LocalLaw.«江西省».«吉安市».«吉安市水库水质保护条例»
+
+
+/- 《吉安市水库水质保护条例》
+吉安市人民代表大会常务委员会 · 索引公布日 2020-12-22，施行日 2020-12-22
+https://flk.npc.gov.cn/detail?id=ff808081777d07c50177dd6190a867fa
+-/
+
+namespace LocalLaw.«江西省».«吉安市».«吉安市水库水质保护条例».Extra3
+
+/- 原文
+第三条　水库水质保护实行政府主导、社会参与、属地管理、分级负责、保护优先、综合治理的原则。
+-/
+
+/- 水库水质保护原则。水库水质保护同时实行所列六项原则。 -/
+structure ReservoirProtectionPlan where
+  governmentLed : Bool
+  publicParticipation : Bool
+  territorialManagement : Bool
+  tieredResponsibility : Bool
+  protectionFirst : Bool
+  integratedGovernance : Bool
+
+def followsReservoirPrinciples (p : ReservoirProtectionPlan) : Prop :=
+  ((((p.governmentLed = true ∧ p.publicParticipation = true) ∧
+    p.territorialManagement = true) ∧ p.tieredResponsibility = true) ∧
+    p.integratedGovernance = true) ∧ p.protectionFirst = true
+
+theorem reservoirPrinciplesPrioritizeProtection (p : ReservoirProtectionPlan)
+    (h : followsReservoirPrinciples p) : p.protectionFirst = true := h.2
+
+example : followsReservoirPrinciples ⟨true, true, true, true, true, true⟩ := by
+  unfold followsReservoirPrinciples
+  decide
+example : ¬ followsReservoirPrinciples ⟨true, true, true, true, false, true⟩ := by
+  unfold followsReservoirPrinciples
+  decide
+
+end LocalLaw.«江西省».«吉安市».«吉安市水库水质保护条例».Extra3

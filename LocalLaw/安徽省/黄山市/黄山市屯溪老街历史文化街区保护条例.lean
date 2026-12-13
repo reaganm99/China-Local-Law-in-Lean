@@ -54,3 +54,55 @@ example : prohibitedStreetConduct true false true false false false false false 
 example : prohibitedStreetConduct true false false false false false false false false = false := by decide
 
 end LocalLaw.«安徽省».«黄山市».«黄山市屯溪老街历史文化街区保护条例»
+
+
+/- 《黄山市屯溪老街历史文化街区保护条例》
+黄山市人民代表大会常务委员会 · 索引公布日 2025-05-28，施行日 2025-09-01
+https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197522b9e103b68
+-/
+
+namespace LocalLaw.«安徽省».«黄山市».«黄山市屯溪老街历史文化街区保护条例».Extra15
+
+/- 原文
+第十五条　积极探索应用物联网、视联网、人工智能、大数据等先进技术，提升屯溪老街消防技防水平。
+区人民政府应当组建屯溪老街专职消防队伍，开展日常消防宣传、安全检查，定期开展消防演练。
+屯溪老街保护范围内建筑物、构筑物所有权人、使用权人应当确保建筑物、构筑物内的电气线路和设备符合消防安全标准，配备必要的消防设施，并开展定期检查和维护，保障消防安全。
+-/
+
+/- 第十五条第二款组建队伍与日常宣传部分及第三款一般责任。区人民政府应组建专职消防队伍开展日常消防宣传；保护范围内建筑物或构筑物的所有权人、使用权人承担消防设施配置、定期检查维护及电气线路和设备标准方面的责任 -/
+structure DistrictFireAdministration where
+  hasDedicatedTeam : Prop
+  conductsRoutineEducation : Prop
+
+def meetsTeamAndEducationDuties (a : DistrictFireAdministration) : Prop :=
+  a.hasDedicatedTeam ∧ a.conductsRoutineEducation
+
+structure ProtectedPremises where
+  inProtectionArea : Bool
+  buildingOrStructure : Bool
+  owner : Bool
+  holderOfUseRight : Bool
+
+def fireSafetyDutiesApply (p : ProtectedPremises) : Prop :=
+  (p.inProtectionArea && p.buildingOrStructure &&
+    (p.owner || p.holderOfUseRight)) = true
+
+structure PremisesFireSafety where
+  wiringAndEquipmentMeetStandards : Prop
+  necessaryFacilitiesProvided : Prop
+  regularInspectionsAndMaintenance : Prop
+
+def fulfillsPremisesDuties (s : PremisesFireSafety) : Prop :=
+  s.wiringAndEquipmentMeetStandards ∧ s.necessaryFacilitiesProvided ∧
+    s.regularInspectionsAndMaintenance
+
+theorem useRightTriggersDuties : fireSafetyDutiesApply ⟨true, true, false, true⟩ :=
+  rfl
+
+example : fireSafetyDutiesApply ⟨true, true, true, false⟩ := by unfold fireSafetyDutiesApply; decide
+example : ¬ fireSafetyDutiesApply ⟨false, true, true, true⟩ := by unfold fireSafetyDutiesApply; decide
+example : ¬ fireSafetyDutiesApply ⟨true, true, false, false⟩ := by unfold fireSafetyDutiesApply; decide
+example : meetsTeamAndEducationDuties ⟨True, True⟩ := ⟨trivial, trivial⟩
+example : ¬ meetsTeamAndEducationDuties ⟨True, False⟩ := fun h => h.2
+
+end LocalLaw.«安徽省».«黄山市».«黄山市屯溪老街历史文化街区保护条例».Extra15

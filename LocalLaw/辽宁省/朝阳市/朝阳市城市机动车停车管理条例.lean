@@ -40,3 +40,45 @@ example : annualParkingPlanReady true true true true = true := by decide
 example : annualParkingPlanReady true true true false = false := by decide
 
 end LocalLaw.«辽宁省».«朝阳市».«朝阳市城市机动车停车管理条例»
+
+
+/- 《朝阳市城市机动车停车管理条例》
+朝阳市人民代表大会常务委员会 · 索引公布日 2022-05-13，施行日 2022-06-15
+https://flk.npc.gov.cn/detail?id=ff808181813cac0801814b8df7fa4972
+-/
+
+namespace LocalLaw.«辽宁省».«朝阳市».«朝阳市城市机动车停车管理条例».Extra12
+
+/- 原文
+第十二条　建设停车设施应当根据需要配套建设符合国家和省有关技术标准的照明、监控、通讯、排水、消防、安全技术防范等设施，并依法设置符合国家相关标准规范的标志、标线等交通安全设施，保障车辆安全出入。
+-/
+
+/- 停车设施建设中照明、通讯、排水的按需配套义务。需要配套的设施须建设并符合国家和省有关技术标准，分别判断三类设施。 -/
+structure FacilityStatus where
+  needed : Bool
+  built : Bool
+  meetsNationalStandard : Bool
+  meetsProvincialStandard : Bool
+
+def FacilityStatus.complies (facility : FacilityStatus) : Bool :=
+  !facility.needed ||
+    (facility.built && facility.meetsNationalStandard && facility.meetsProvincialStandard)
+
+def parkingUtilitiesComply (lighting communication drainage : FacilityStatus) : Bool :=
+  lighting.complies && communication.complies && drainage.complies
+
+theorem neededDrainageAlsoRequiresProvincialStandard
+    (lighting communication : FacilityStatus) :
+    parkingUtilitiesComply lighting communication ⟨true, true, true, false⟩ = false := by
+  unfold parkingUtilitiesComply FacilityStatus.complies
+  simp
+
+example : parkingUtilitiesComply
+    ⟨true, true, true, true⟩ ⟨false, false, false, false⟩ ⟨true, true, true, true⟩ =
+    true := by decide
+
+example : parkingUtilitiesComply
+    ⟨true, true, true, true⟩ ⟨true, false, true, true⟩ ⟨false, false, false, false⟩ =
+    false := by decide
+
+end LocalLaw.«辽宁省».«朝阳市».«朝阳市城市机动车停车管理条例».Extra12

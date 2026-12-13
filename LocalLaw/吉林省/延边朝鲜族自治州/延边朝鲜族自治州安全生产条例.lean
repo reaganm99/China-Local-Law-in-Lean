@@ -72,3 +72,58 @@ example : institutionalFineRange 0 = (100000, 200000) := by decide
 example : institutionalFineRange 99999 ≠ (199998, 499995) := by decide
 
 end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州安全生产条例»
+
+
+/- 《延边朝鲜族自治州安全生产条例》
+延边朝鲜族自治州人民代表大会常务委员会 · 索引公布日 2023-04-20，施行日 2023-04-20
+https://flk.npc.gov.cn/detail?id=ff80818187c2962001882831b6c471f9
+-/
+
+namespace LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州安全生产条例».Extra11
+
+/- 原文
+第十一条　州、县（市）人民政府及其有关部门对在改善安全生产条件、防止或者减少生产安全事故、参加抢险救护、应急处置等安全生产工作中取得显著成绩的单位和个人，按照有关规定给予表彰或者奖励。
+-/
+
+/- 安全生产工作的表彰奖励。由州、县（市）人民政府及其有关部门，对在安全生产工作中取得显著成绩的单位和个人，按照有关规定给予表彰或奖励。 -/
+inductive AwardAuthority where
+  | prefectureGovernment
+  | countyOrCityGovernment
+  | relevantDepartmentAtEitherLevel
+  | other
+
+inductive Candidate where
+  | organization
+  | individual
+  | other
+
+def triggersRecognition (authority : AwardAuthority) (candidate : Candidate)
+    (safetyProductionWork distinguished : Bool) : Bool :=
+  match authority, candidate with
+  | .other, _ | _, .other => false
+  | _, _ => safetyProductionWork && distinguished
+
+theorem noRecognitionTriggerWithoutDistinction (authority : AwardAuthority)
+    (candidate : Candidate) (safetyProductionWork : Bool) :
+    triggersRecognition authority candidate safetyProductionWork false = false := by
+  cases authority <;> cases candidate <;> cases safetyProductionWork <;> decide
+
+example : triggersRecognition .countyOrCityGovernment .individual true true = true := by decide
+example : triggersRecognition .other .organization true true = false := by decide
+
+/- 原文
+第二十三条　危险化学品应当储存在专用仓库、专用场地或者专用储存室内，并由专人负责管理；剧毒化学品以及储存数量构成重大危险源的其他危险化学品，应当在专用仓库内单独存放，并实行双人收发、双人保管制度。
+危险化学品商店内只能存放民用小包装的危险化学品。
+-/
+
+/- 第一款专人管理子句。危险化学品应由专人负责管理；单独检查是否指定负责管理的人员。 -/
+def meetsAssignedManagerRequirement (hazardousChemical assignedManager : Bool) : Bool :=
+  !hazardousChemical || assignedManager
+
+theorem hazardousChemicalsWithoutManagerFail :
+    meetsAssignedManagerRequirement true false = false := by decide
+
+example : meetsAssignedManagerRequirement true true = true := by decide
+example : meetsAssignedManagerRequirement true false = false := by decide
+
+end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州安全生产条例».Extra11

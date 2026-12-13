@@ -44,3 +44,44 @@ example : article30PromptRemovalRequired true true false false = true := by deci
 example : article30PromptRemovalRequired true false false false = false := by decide
 
 end LocalLaw.«河南省».«三门峡市».«三门峡市文明行为促进条例»
+
+
+/- 《三门峡市文明行为促进条例》
+三门峡市人民代表大会常务委员会 · 索引公布日 2026-08-13，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0804181b21a1a
+-/
+
+namespace LocalLaw.«河南省».«三门峡市».«三门峡市文明行为促进条例».Extra25
+
+/- 原文
+第二十五条　鼓励无偿献血，自愿捐献造血干细胞、人体器官（组织）的行为，依法保障捐献者的合法权益。
+-/
+
+/- 捐献行为的鼓励及捐献者合法权益保障。本条鼓励无偿献血和自愿捐献造血干细胞、人体器官（组织）的行为，并规定依法保障捐献者的合法权益。 -/
+inductive DonationKind where
+  | blood
+  | hematopoieticStemCells
+  | humanOrgansOrTissue
+
+def donationEncouraged : DonationKind → Bool → Bool → Bool
+  | .blood, unpaid, _ => unpaid
+  | .hematopoieticStemCells, _, voluntary => voluntary
+  | .humanOrgansOrTissue, _, voluntary => voluntary
+
+def donationRightProtected (isDonor rightLawful : Bool) : Bool :=
+  isDonor && rightLawful
+
+theorem article25_bloodEncouragement (unpaid voluntary : Bool) :
+    donationEncouraged .blood unpaid voluntary = unpaid := rfl
+
+theorem article25_voluntaryOrganEncouragement (unpaid voluntary : Bool) :
+    donationEncouraged .humanOrgansOrTissue unpaid voluntary = voluntary := rfl
+
+example : donationEncouraged .blood true true = true := rfl
+example : donationEncouraged .blood false true = false := rfl
+example : donationEncouraged .hematopoieticStemCells true true = true := rfl
+example : donationEncouraged .hematopoieticStemCells true false = false := rfl
+example : donationRightProtected true true = true := rfl
+example : donationRightProtected true false = false := rfl
+
+end LocalLaw.«河南省».«三门峡市».«三门峡市文明行为促进条例».Extra25

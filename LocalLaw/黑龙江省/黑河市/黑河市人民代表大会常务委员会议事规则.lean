@@ -26,3 +26,58 @@ example : reportDeliveryTimingSatisfied false 6 = false := by decide
 example : reportDeliveryTimingSatisfied true 6 = true := by decide
 
 end LocalLaw.«黑龙江省».«黑河市».«黑河市人民代表大会常务委员会议事规则»
+
+
+/- 《黑河市人民代表大会常务委员会议事规则》
+黑河市人民代表大会常务委员会 · 索引公布日 2025-08-01，施行日 2025-08-01
+https://flk.npc.gov.cn/detail?id=ff80818198a7ecd40198dff96bcd2043
+-/
+
+namespace LocalLaw.«黑龙江省».«黑河市».«黑河市人民代表大会常务委员会议事规则».Extra44
+
+/- 原文
+第四十四条　质询案由主任会议决定交由有关的专门委员会审议或者提请常务委员会会议审议。
+-/
+
+/- 质询案审议的决定主体与审议途径。主任会议决定将质询案交由有关的专门委员会审议，或者提请常务委员会会议审议。 -/
+inductive InterpellationReviewRoute where
+  | relevantSpecialCommittee
+  | standingCommitteeSession
+  | other
+  deriving DecidableEq
+
+def ValidInterpellationReview (decidedByDirectorsMeeting : Prop)
+    (route : InterpellationReviewRoute) : Prop :=
+  decidedByDirectorsMeeting ∧
+    (route = .relevantSpecialCommittee ∨ route = .standingCommitteeSession)
+
+theorem review_arrangement_iff (decidedByDirectorsMeeting : Prop)
+    (route : InterpellationReviewRoute) :
+    ValidInterpellationReview decidedByDirectorsMeeting route ↔
+      (decidedByDirectorsMeeting ∧ route = .relevantSpecialCommittee) ∨
+      (decidedByDirectorsMeeting ∧ route = .standingCommitteeSession) := by
+  constructor
+  · rintro ⟨decision, related | session⟩
+    · exact Or.inl ⟨decision, related⟩
+    · exact Or.inr ⟨decision, session⟩
+  · rintro (⟨decision, related⟩ | ⟨decision, session⟩)
+    · exact ⟨decision, Or.inl related⟩
+    · exact ⟨decision, Or.inr session⟩
+
+example : ValidInterpellationReview True .relevantSpecialCommittee := by
+  unfold ValidInterpellationReview
+  decide
+
+example : ValidInterpellationReview True .standingCommitteeSession := by
+  unfold ValidInterpellationReview
+  decide
+
+example : ¬ ValidInterpellationReview False .standingCommitteeSession := by
+  unfold ValidInterpellationReview
+  decide
+
+example : ¬ ValidInterpellationReview True .other := by
+  unfold ValidInterpellationReview
+  decide
+
+end LocalLaw.«黑龙江省».«黑河市».«黑河市人民代表大会常务委员会议事规则».Extra44

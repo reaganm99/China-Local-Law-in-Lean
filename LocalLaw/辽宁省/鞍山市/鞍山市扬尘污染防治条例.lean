@@ -33,3 +33,30 @@ example : meetsDemolitionWasteRequirements true false false true false = false :
 example : meetsDemolitionWasteRequirements true true false false false = false := by rfl
 
 end LocalLaw.«辽宁省».«鞍山市».«鞍山市扬尘污染防治条例»
+
+
+/- 《鞍山市扬尘污染防治条例》
+鞍山市人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a0c2bb0fbc1759
+-/
+
+namespace LocalLaw.«辽宁省».«鞍山市».«鞍山市扬尘污染防治条例».Extra4
+
+/- 原文
+第四条　扬尘污染防治遵循政府主导、污染者负责、部门监管、属地管理、防治结合、协同控制、公众参与的原则。
+-/
+
+/- 扬尘污染防治原则。防治工作遵循政府主导、污染者负责、部门监管、属地管理、防治结合、协同控制和公众参与。 -/
+def dustControlPrinciples (governmentLead polluterResponsible agencyOversight territorialManagement
+    preventionAndControl coordinatedControl publicParticipation : Bool) : Bool :=
+  governmentLead && polluterResponsible && agencyOversight && territorialManagement &&
+    preventionAndControl && coordinatedControl && publicParticipation
+
+theorem polluterResponsibilityIsRequired (polluter : Bool) :
+    dustControlPrinciples true polluter true true true true true = polluter := by
+  cases polluter <;> rfl
+
+example : dustControlPrinciples true true true true true true true = true := by decide
+example : dustControlPrinciples true true true true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«鞍山市».«鞍山市扬尘污染防治条例».Extra4

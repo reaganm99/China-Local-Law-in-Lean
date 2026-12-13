@@ -41,3 +41,70 @@ example : enforcementNoticeRequired true 4 true false = false := by decide
 example : enforcementNoticeRequired true 5 false false = false := by decide
 
 end LocalLaw.«福建省».«龙岩市».«龙岩市文明行为促进条例»
+
+
+/- 《龙岩市文明行为促进条例》
+龙岩市人民代表大会常务委员会 · 索引公布日 2026-10-08，施行日 2026-10-08
+https://flk.npc.gov.cn/detail?id=ff808181a144173201a19b7785174df1
+-/
+
+namespace LocalLaw.«福建省».«龙岩市».«龙岩市文明行为促进条例».Extra20
+
+/- 原文
+第二十条　鼓励公民无偿献血和自愿捐献造血干细胞、人体器官、骨髓、遗体，依法保护其合法权益。
+-/
+
+/- 合法权益保护分句。本条所指参与活动的公民，其合法权益依法受到保护。以是否为本条所指参与活动的公民和是否为该公民的合法权益来界定分句范围。 -/
+def article20ProtectionApplies (participatingCitizen lawfulInterest : Bool) : Bool :=
+  participatingCitizen && lawfulInterest
+
+theorem article20_protection_scope (participatingCitizen lawfulInterest : Bool) :
+    article20ProtectionApplies participatingCitizen lawfulInterest = true ↔
+    participatingCitizen = true ∧ lawfulInterest = true := by
+  simp [article20ProtectionApplies]
+
+example : article20ProtectionApplies true true = true := by decide
+example : article20ProtectionApplies false true = false := by decide
+example : article20ProtectionApplies true false = false := by decide
+
+/- 原文
+第四十七条　单位或者个人在人民政府划定的禁止燃放烟花爆竹的区域和时限内，有燃放烟花爆竹等禁止性行为的，依照《龙岩市烟花爆竹燃放管理条例》处罚。
+-/
+
+/- 全条。单位或者个人在人民政府划定的禁放区域和时限内实施燃放烟花爆竹等禁止性行为的，处罚依据是《龙岩市烟花爆竹燃放管理条例》。 -/
+inductive Article47Actor where
+  | organization | individual
+
+inductive Article47Conduct where
+  | dischargedFireworks | otherProhibitedConduct | outsideProhibitedConduct
+
+inductive Article47PenaltyBasis where
+  | fireworksDischargeRegulation
+  deriving DecidableEq
+
+def article47ProhibitedConduct : Article47Conduct → Bool
+  | .dischargedFireworks | .otherProhibitedConduct => true
+  | .outsideProhibitedConduct => false
+
+def article47PenaltyBasis (_actor : Article47Actor) (conduct : Article47Conduct)
+    (inGovernmentDesignatedArea inGovernmentDesignatedPeriod : Bool) :
+    Option Article47PenaltyBasis :=
+  if article47ProhibitedConduct conduct && inGovernmentDesignatedArea &&
+      inGovernmentDesignatedPeriod then
+    some .fireworksDischargeRegulation
+  else
+    none
+
+theorem article47_cited_penalty_requires_place_and_time
+    (actor : Article47Actor) (conduct : Article47Conduct) (area period : Bool)
+    (prohibited : article47ProhibitedConduct conduct = true) :
+    article47PenaltyBasis actor conduct area period = some .fireworksDischargeRegulation ↔
+    area = true ∧ period = true := by
+  cases area <;> cases period <;> simp [article47PenaltyBasis, prohibited]
+
+example : article47PenaltyBasis .organization .dischargedFireworks true true =
+    some .fireworksDischargeRegulation := by decide
+example : article47PenaltyBasis .individual .otherProhibitedConduct true false = none := by decide
+example : article47PenaltyBasis .individual .outsideProhibitedConduct true true = none := by decide
+
+end LocalLaw.«福建省».«龙岩市».«龙岩市文明行为促进条例».Extra20

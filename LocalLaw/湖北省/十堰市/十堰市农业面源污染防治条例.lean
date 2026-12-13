@@ -48,3 +48,27 @@ example : householdScale 49 = true := by decide
 example : professionalScale 500 = false := by decide
 
 end LocalLaw.«湖北省».«十堰市».«十堰市农业面源污染防治条例»
+
+
+/- 《十堰市农业面源污染防治条例》
+十堰市人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a08e35181d6591
+-/
+
+namespace LocalLaw.«湖北省».«十堰市».«十堰市农业面源污染防治条例».Extra16
+
+/- 原文
+第十六条　对染疫畜禽以及染疫畜禽排泄物、染疫畜禽产品、病死或者死因不明的畜禽尸体等病害畜禽养殖废弃物，应当按照有关法律法规和农业农村部的规定，进行无害化处理，不得随意处置。
+-/
+
+/- 病害畜禽养殖废弃物不得随意处置。对已判定属于条文所列病害畜禽养殖废弃物的对象，禁止随意处置 -/
+def forbiddenWasteDisposal (coveredWaste arbitraryDisposal : Bool) : Bool :=
+  coveredWaste && arbitraryDisposal
+
+theorem coveredWasteArbitraryDisposalForbidden :
+    forbiddenWasteDisposal true true = true := by decide
+
+example : forbiddenWasteDisposal true true = true := by decide
+example : forbiddenWasteDisposal true false = false := by decide
+
+end LocalLaw.«湖北省».«十堰市».«十堰市农业面源污染防治条例».Extra16

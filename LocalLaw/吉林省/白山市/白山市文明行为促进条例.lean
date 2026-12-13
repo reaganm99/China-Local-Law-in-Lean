@@ -30,3 +30,34 @@ example : meetsVillageYardStandard true true false = true := by decide
 example : meetsVillageYardStandard true true true = false := by decide
 
 end LocalLaw.«吉林省».«白山市».«白山市文明行为促进条例»
+
+
+/- 《白山市文明行为促进条例》
+白山市人民代表大会常务委员会 · 索引公布日 2023-04-13，施行日 2023-05-01
+https://flk.npc.gov.cn/detail?id=ff80818187c29b5001882498f9f40461
+-/
+
+namespace LocalLaw.«吉林省».«白山市».«白山市文明行为促进条例».Extra20
+
+/- 原文
+第二十条　鼓励无偿献血和自愿捐献造血干细胞、遗体、人体器官（组织），尊重和保护捐献人的捐献意愿、捐献行为和人格尊严。
+-/
+
+/- 第二十条节选：捐献人的意愿、行为和人格尊严。分别对捐献意愿、捐献行为和人格尊严建模，三者均须受到尊重和保护 -/
+structure Treatment where
+  respected : Bool
+  safeguarded : Bool
+
+def donorTreatmentCompliant (intention conduct dignity : Treatment) : Bool :=
+  intention.respected && intention.safeguarded &&
+    conduct.respected && conduct.safeguarded &&
+    dignity.respected && dignity.safeguarded
+
+theorem dignityMustAlsoBeRespected (intention conduct : Treatment) :
+    donorTreatmentCompliant intention conduct ⟨false, true⟩ = false := by
+  simp [donorTreatmentCompliant]
+
+example : donorTreatmentCompliant ⟨true, true⟩ ⟨true, true⟩ ⟨true, true⟩ = true := by decide
+example : donorTreatmentCompliant ⟨true, false⟩ ⟨true, true⟩ ⟨true, true⟩ = false := by decide
+
+end LocalLaw.«吉林省».«白山市».«白山市文明行为促进条例».Extra20

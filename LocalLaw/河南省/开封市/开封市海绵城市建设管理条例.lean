@@ -43,3 +43,46 @@ example : detailedPlanMeetsSpongeRequirements true true = true := by decide
 example : detailedPlanMeetsSpongeRequirements true false = false := by decide
 
 end LocalLaw.«河南省».«开封市».«开封市海绵城市建设管理条例»
+
+
+/- 《开封市海绵城市建设管理条例》
+开封市人民代表大会常务委员会 · 索引公布日 2023-07-01，施行日 2023-08-01
+https://flk.npc.gov.cn/detail?id=ff80818189611b81018996c043b76780
+-/
+
+namespace LocalLaw.«河南省».«开封市».«开封市海绵城市建设管理条例».Extra6
+
+/- 原文
+第六条　市人民政府设立的海绵城市建设管理专家委员会，负责对海绵城市建设管理中的重大事项实施论证，提供技术支撑和咨询意见。
+海绵城市建设管理专家委员会由国土空间规划、工程设计、工程建设、生态环境、交通运输、水文水利、文物保护、人防、地质、气象和应急等领域专家组成。
+-/
+
+/- 第一款，市人民政府设立的专家委员会及其对重大事项的职责。市人民政府设立的专家委员会对海绵城市建设管理中的重大事项实施论证，并提供技术支撑和咨询意见。 -/
+structure CommitteeMatter where
+  municipalExpertCommittee : Bool
+  spongeCityConstructionManagement : Bool
+  majorMatter : Bool
+
+inductive CommitteeService where
+  | review | technicalSupport | advice
+  deriving DecidableEq
+
+def requiredCommitteeServices (matter : CommitteeMatter) : List CommitteeService :=
+  if matter.municipalExpertCommittee && matter.spongeCityConstructionManagement &&
+      matter.majorMatter then
+    [.review, .technicalSupport, .advice]
+  else []
+
+theorem majorSpongeCityMatterRequiresCommitteeServices (matter : CommitteeMatter)
+    (committee : matter.municipalExpertCommittee = true)
+    (subject : matter.spongeCityConstructionManagement = true)
+    (major : matter.majorMatter = true) :
+    requiredCommitteeServices matter = [.review, .technicalSupport, .advice] := by
+  simp [requiredCommitteeServices, committee, subject, major]
+
+example : requiredCommitteeServices ⟨true, true, true⟩ =
+    [.review, .technicalSupport, .advice] := by decide
+example : requiredCommitteeServices ⟨true, true, false⟩ = [] := by decide
+example : requiredCommitteeServices ⟨false, true, true⟩ = [] := by decide
+
+end LocalLaw.«河南省».«开封市».«开封市海绵城市建设管理条例».Extra6

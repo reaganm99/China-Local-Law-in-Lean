@@ -37,3 +37,28 @@ example : fiveYearRegistrationBar 1 true true = true := by decide
 example : fiveYearRegistrationBar 1 true false = false := by decide
 
 end LocalLaw.«湖北省».«荆州市».«荆州市养犬管理条例»
+
+
+/- 《荆州市养犬管理条例》
+荆州市人民代表大会常务委员会 · 索引公布日 2026-08-15，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0475974670378
+-/
+
+namespace LocalLaw.«湖北省».«荆州市».«荆州市养犬管理条例».Extra21
+
+/- 原文
+第二十一条　一般管理区内饲养的犬只，因免疫、诊疗等原因确需进入重点管理区的，养犬人应当为犬只束犬链（绳）、戴嘴套或者将其装入犬袋（笼），并遵守重点管理区内的养犬行为规范。
+-/
+
+/- 一般管理区内饲养且确需进入重点管理区的犬只。在原文规定的必要进入情形中，养犬人须采取条文规定的控犬措施并遵守重点管理区的养犬行为规范。 -/
+def entryRequirementsMet (keptInGeneralArea needsEntry leash muzzle carrier followsLocalRules : Bool) : Bool :=
+  !(keptInGeneralArea && needsEntry) || (((leash && muzzle) || carrier) && followsLocalRules)
+
+theorem localRulesRequired (leash muzzle carrier : Bool) :
+    entryRequirementsMet true true leash muzzle carrier false = false := by
+  cases leash <;> cases muzzle <;> cases carrier <;> decide
+
+example : entryRequirementsMet true true false false true true = true := by decide
+example : entryRequirementsMet true true true false false true = false := by decide
+
+end LocalLaw.«湖北省».«荆州市».«荆州市养犬管理条例».Extra21

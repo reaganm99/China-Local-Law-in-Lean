@@ -92,3 +92,117 @@ example : publicityCondition true true false false false false false = true := b
 example : publicityCondition true true false false false true false = false := by decide
 
 end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州文明行为促进条例»
+
+
+/- 《延边朝鲜族自治州文明行为促进条例》
+延边朝鲜族自治州人民代表大会常务委员会 · 索引公布日 2021-12-10，施行日 2021-12-10
+https://flk.npc.gov.cn/detail?id=ff8081817e9b2546017ea39c9886342d
+-/
+
+namespace LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州文明行为促进条例».Extra25
+
+/- 原文
+第二十五条　鼓励无偿献血，自愿捐献造血干细胞、人体器官（组织），依法保障捐献者的合法权益。
+-/
+
+/- 捐献倡导及捐献者权益保障。区分无偿献血、造血干细胞自愿捐献和人体器官（组织）自愿捐献，另登记依法保障捐献者合法权益。 -/
+inductive DonationKind where
+  | blood
+  | hematopoieticStemCells
+  | organOrTissue
+
+def encouragesDonation (kind : DonationKind) (unpaid voluntary : Bool) : Bool :=
+  match kind with
+  | .blood => unpaid
+  | .hematopoieticStemCells | .organOrTissue => voluntary
+
+def triggersLawfulDonorRightsProtection (donor rightRecognizedByLaw : Bool) : Bool :=
+  donor && rightRecognizedByLaw
+
+theorem involuntaryOrganDonationNotEncouraged (unpaid : Bool) :
+    encouragesDonation .organOrTissue unpaid false = false := by
+  cases unpaid <;> decide
+
+example : encouragesDonation .blood true true = true := by decide
+example : encouragesDonation .organOrTissue true false = false := by decide
+example : triggersLawfulDonorRightsProtection true true = true := by decide
+example : triggersLawfulDonorRightsProtection true false = false := by decide
+
+/- 原文
+第二十七条　倡导为他人提供必要的帮助或者救助，鼓励具备急救技能的公民，对需要急救的人员实施紧急现场救护。
+-/
+
+/- 为他人提供必要帮助或者救助的倡导。为他人提供必要的帮助或者救助受倡导；单独区分必要性、行为类别和受助对象。 -/
+inductive AssistanceKind where
+  | help
+  | rescue
+  | other
+
+def advocatesAssistance (kind : AssistanceKind) (forOthers necessary : Bool) : Bool :=
+  match kind with
+  | .help | .rescue => forOthers && necessary
+  | .other => false
+
+theorem necessityRequiredForAssistance (kind : AssistanceKind) (forOthers : Bool) :
+    advocatesAssistance kind forOthers false = false := by
+  cases kind <;> cases forOthers <;> decide
+
+example : advocatesAssistance .rescue true true = true := by decide
+example : advocatesAssistance .help false true = false := by decide
+
+/- 原文
+第二十八条　积极参加志愿服务活动，支持和发展各类志愿服务组织，倡导公民、法人和其他组织为开展志愿服务提供场所和其他便利条件。
+-/
+
+/- 志愿服务的参与、组织发展与便利条件。积极参加志愿服务活动，支持和发展志愿服务组织，倡导公民、法人和其他组织为开展志愿服务提供场所或者其他便利。 -/
+inductive VolunteerAction where
+  | participate
+  | supportOrganization
+  | developOrganization
+  | provideVenue
+  | provideOtherConvenience
+  | other
+
+inductive Provider where
+  | citizen
+  | legalPerson
+  | otherOrganization
+  | other
+
+def coveredVolunteerAction (action : VolunteerAction) (relatesToVolunteerService : Bool) : Bool :=
+  match action with
+  | .participate | .supportOrganization | .developOrganization => relatesToVolunteerService
+  | _ => false
+
+def advocatesVolunteerConvenience (provider : Provider) (action : VolunteerAction)
+    (facilitatesVolunteerService : Bool) : Bool :=
+  match provider, action with
+  | .other, _ => false
+  | _, .provideVenue | _, .provideOtherConvenience => facilitatesVolunteerService
+  | _, _ => false
+
+theorem organizationVenueAdvocated :
+    advocatesVolunteerConvenience .otherOrganization .provideVenue true = true := by decide
+
+example : advocatesVolunteerConvenience .legalPerson .provideOtherConvenience true = true := by decide
+example : advocatesVolunteerConvenience .citizen .provideVenue false = false := by decide
+example : coveredVolunteerAction .developOrganization true = true := by decide
+example : coveredVolunteerAction .participate false = false := by decide
+
+/- 原文
+第三十七条　公安机关应当在依法打击违法犯罪、开展治安防范、处置矛盾纠纷的过程中，加强法治教育，制止和纠正不文明行为。
+交通管理部门应当会同有关部门建设完善道路监控系统，保持道路交通信号灯、交通标志、交通标线等交通安全设施清晰、醒目、准确、完好，加强文明出行宣传，及时制止不文明行为。
+-/
+
+/- 第二款交通安全设施及文明出行宣传子句。交通管理部门应会同有关部门保持交通安全设施清晰、醒目、准确、完好，加强文明出行宣传；此处核对设施四项状态。 -/
+def meetsTrafficFacilityRequirements (clear noticeable accurate intact : Bool) : Bool :=
+  clear && noticeable && accurate && intact
+
+theorem inaccurateFacilityFails (clear noticeable intact : Bool) :
+    meetsTrafficFacilityRequirements clear noticeable false intact = false := by
+  simp [meetsTrafficFacilityRequirements]
+
+example : meetsTrafficFacilityRequirements true true true true = true := by decide
+example : meetsTrafficFacilityRequirements true false true true = false := by decide
+
+end LocalLaw.«吉林省».«延边朝鲜族自治州».«延边朝鲜族自治州文明行为促进条例».Extra25

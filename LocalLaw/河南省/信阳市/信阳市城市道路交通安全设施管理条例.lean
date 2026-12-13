@@ -39,3 +39,35 @@ example : roadAdjustmentProcedureComplies true true true true = true := by decid
 example : roadAdjustmentProcedureComplies true true true false = false := by decide
 
 end LocalLaw.«河南省».«信阳市».«信阳市城市道路交通安全设施管理条例»
+
+
+/- 《信阳市城市道路交通安全设施管理条例》
+信阳市人民代表大会常务委员会 · 索引公布日 2018-10-31，施行日 2019-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5b967fb05d301680bf7698b003b
+-/
+
+namespace LocalLaw.«河南省».«信阳市».«信阳市城市道路交通安全设施管理条例».Extra3
+
+/- 原文
+第三条　本条例所称城市道路交通安全设施，包括交通标志、标线、信号灯、隔离护栏、指挥岗亭、道路交通技术监控、交通通信系统、交通宣传设施、道路安全防护设施以及其他与城市道路交通安全相配套的设施。
+-/
+
+/- 第三条全条，城市道路交通安全设施的列举及兜底范围。明确列举的设施属于条文定义，其他设施须与城市道路交通安全相配套 -/
+inductive RoadFacility where
+  | sign | marking | signal | barrier | directionBooth | technicalMonitoring
+  | communications | publicEducation | roadProtection
+  | other (supportsUrbanRoadTrafficSafety : Bool)
+
+def isUrbanRoadTrafficSafetyFacility : RoadFacility → Bool
+  | .other supportsUrbanRoadTrafficSafety => supportsUrbanRoadTrafficSafety
+  | _ => true
+
+theorem markingAndOtherFacilityScope (supports : Bool) :
+    isUrbanRoadTrafficSafetyFacility .marking = true ∧
+      isUrbanRoadTrafficSafetyFacility (.other supports) = supports :=
+  ⟨rfl, rfl⟩
+
+example : isUrbanRoadTrafficSafetyFacility (.other true) = true := rfl
+example : isUrbanRoadTrafficSafetyFacility (.other false) = false := rfl
+
+end LocalLaw.«河南省».«信阳市».«信阳市城市道路交通安全设施管理条例».Extra3

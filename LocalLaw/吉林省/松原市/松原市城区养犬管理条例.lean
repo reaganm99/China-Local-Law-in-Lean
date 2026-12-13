@@ -48,3 +48,63 @@ example : publicDogAreaComplies true true true true true = true := by decide
 example : publicDogAreaComplies true true true false true = false := by decide
 
 end LocalLaw.«吉林省».«松原市».«松原市城区养犬管理条例»
+
+
+/- 《松原市城区养犬管理条例》
+松原市人民代表大会常务委员会 · 索引公布日 2023-08-04，施行日 2024-01-01
+https://flk.npc.gov.cn/detail?id=ff8081818a1cb546018a2bc8b7623ae9
+-/
+
+namespace LocalLaw.«吉林省».«松原市».«松原市城区养犬管理条例».Extra9
+
+/- 原文
+第九条　对犬只实行强制免疫和养犬登记制度。养犬人应当定期携带犬只到动物诊疗机构为犬只注射狂犬疫苗，狂犬病免疫的费用由养犬人承担。未经免疫和登记不得交易、饲养。
+-/
+
+/- 免疫及登记门槛和费用归属。交易、饲养均须经免疫和登记，狂犬病免疫费用由养犬人承担。此处登记资格门槛及费用归属 -/
+def passesArticle9Gate (immunized registered : Bool) : Bool :=
+  immunized && registered
+
+inductive ImmunizationCostBearer where
+  | dogKeeper | government | clinic
+  deriving DecidableEq
+
+def bearsImmunizationCost (actor : ImmunizationCostBearer) : Bool :=
+  decide (actor = .dogKeeper)
+
+theorem registrationAloneInsufficient :
+    passesArticle9Gate false true = false := by decide
+
+example : passesArticle9Gate true true = true := by decide
+example : passesArticle9Gate true false = false := by decide
+example : bearsImmunizationCost .dogKeeper = true := by decide
+example : bearsImmunizationCost .clinic = false := by decide
+
+/- 原文
+第四十四条　本条例中的禁养犬名录为：藏獒、獒犬、罗威那犬、意大利扭玻利顿犬、法国波尔多獒犬、斗牛獒犬、西班牙獒犬、高加索犬、比利牛斯獒犬、巴西菲勒犬、阿根廷杜高獒犬、丹麦布罗荷马獒、法国狼犬、昆明狼犬、英国斗牛犬、英国老式斗牛犬、美国斗牛犬、土佐犬、牛头梗、德国杜宾犬，上述血统的杂交犬，以及经市公安机关和市畜牧业管理部门联合认定并向社会公布的其它犬种。
+-/
+
+/- 禁养犬名录。名录涵盖列举犬种、上述血统的杂交犬，以及两部门联合认定并向社会公布的其他犬种 -/
+def listedBreeds : List String :=
+  ["藏獒", "獒犬", "罗威那犬", "意大利扭玻利顿犬", "法国波尔多獒犬",
+   "斗牛獒犬", "西班牙獒犬", "高加索犬", "比利牛斯獒犬", "巴西菲勒犬",
+   "阿根廷杜高獒犬", "丹麦布罗荷马獒", "法国狼犬", "昆明狼犬",
+   "英国斗牛犬", "英国老式斗牛犬", "美国斗牛犬", "土佐犬", "牛头梗", "德国杜宾犬"]
+
+def inProhibitedBreedList (breed : String) (crossOfListedBreed jointlyRecognized publiclyAnnounced : Bool) :
+    Bool :=
+  listedBreeds.contains breed || crossOfListedBreed || (jointlyRecognized && publiclyAnnounced)
+
+theorem additionalBreedRequiresPublication (breed : String)
+    (unlisted : listedBreeds.contains breed = false) :
+    inProhibitedBreedList breed false true false = false := by
+  unfold inProhibitedBreedList
+  rw [unlisted]
+  rfl
+
+example : inProhibitedBreedList "德国杜宾犬" false false false = true := by decide
+example : inProhibitedBreedList "其他犬种" true false false = true := by decide
+example : inProhibitedBreedList "其他犬种" false true true = true := by decide
+example : inProhibitedBreedList "其他犬种" false false true = false := by decide
+
+end LocalLaw.«吉林省».«松原市».«松原市城区养犬管理条例».Extra9

@@ -43,3 +43,71 @@ example : mustRecordCreditInformation true true true true = true := by decide
 example : mustRecordCreditInformation true true false true = false := by decide
 
 end LocalLaw.«山东省».«滨州市».«滨州市文明行为促进条例»
+
+
+/- 《滨州市文明行为促进条例》
+滨州市人民代表大会常务委员会 · 索引公布日 2017-07-31，施行日 2017-10-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96214c5010163fbe775925987
+-/
+
+namespace LocalLaw.«山东省».«滨州市».«滨州市文明行为促进条例».Extra12
+
+/- 原文
+第十二条　文明上网，不以发帖、评论的方式侮辱或诽谤他人，不利用网络散布虚假信息和淫秽暴力信息，不通过网络煽动民族仇恨、宣扬邪教迷信思想。
+-/
+
+/- 网络文明。规范发帖、评论中的侮辱、诽谤及条文所列其他网络活动。 -/
+inductive OnlineMedium where | post | comment | other
+inductive OnlineAct where
+  | insult | defame | spreadFalse | spreadObscene | spreadViolent
+  | inciteEthnicHatred | promoteCult | promoteSuperstition | ordinary
+
+def prohibitedOnline (medium : OnlineMedium) (act : OnlineAct) : Bool :=
+  match medium, act with
+  | .post, .insult | .post, .defame | .comment, .insult | .comment, .defame => true
+  | _, .spreadFalse | _, .spreadObscene | _, .spreadViolent
+  | _, .inciteEthnicHatred | _, .promoteCult | _, .promoteSuperstition => true
+  | _, _ => false
+
+theorem defamationInCommentIsProhibited : prohibitedOnline .comment .defame = true := rfl
+
+example : prohibitedOnline .other .spreadFalse = true := rfl
+example : prohibitedOnline .post .ordinary = false := rfl
+
+/- 原文
+第十五条　邻里之间和睦相处、团结互助，不干扰他人正常生活。不私拉乱扯电线，不在家中存放易燃易爆危险化学品。爱护公共设施设备，不在楼道、过道堆放个人物品和垃圾。
+-/
+
+/- 邻里文明及公用空间（节选）。覆盖邻里和睦互助、正常生活、公共设施设备以及楼道、过道堆物；暂缓用电与危险化学品条款。 -/
+inductive CommonLocation where | corridor | passage | other
+inductive StoredMatter where | personalItems | rubbish | none
+
+def neighborConduct (harmonious united helpful interferes protectsPublic : Bool)
+    (place : CommonLocation) (matter : StoredMatter) : Bool :=
+  let obstruction := match place, matter with
+    | .corridor, .personalItems | .corridor, .rubbish
+    | .passage, .personalItems | .passage, .rubbish => true
+    | _, _ => false
+  harmonious && united && helpful && !interferes && protectsPublic && !obstruction
+
+theorem personalItemsInPassageFail :
+    neighborConduct true true true false true .passage .personalItems = false := rfl
+
+example : neighborConduct true true true false true .corridor .none = true := rfl
+example : neighborConduct true true true true true .other .none = false := rfl
+
+/- 原文
+第十八条　军民应当积极参加"双拥"和军（警）民共建活动，公民应当自觉履行保护军事设施的义务，尊重并保护驻地部队军事利益，共同营造拥军优属、拥政爱民的社会氛围。
+-/
+
+/- 双拥和军（警）民共建活动（节选）。覆盖军民积极参加双拥和共建活动的要求。 -/
+def meetsListedParticipation (activeInMutualSupport activeInJointActivities : Bool) : Bool :=
+  activeInMutualSupport && activeInJointActivities
+
+theorem supportAloneDoesNotMeetParticipationRequirement :
+    meetsListedParticipation true false = false := rfl
+
+example : meetsListedParticipation true true = true := rfl
+example : meetsListedParticipation false true = false := rfl
+
+end LocalLaw.«山东省».«滨州市».«滨州市文明行为促进条例».Extra12

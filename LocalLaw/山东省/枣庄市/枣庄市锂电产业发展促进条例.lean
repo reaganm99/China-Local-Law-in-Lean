@@ -41,3 +41,43 @@ example : landSupport true true = true := by decide
 example : landSupport true false = false := by decide
 
 end LocalLaw.«山东省».«枣庄市».«枣庄市锂电产业发展促进条例»
+
+
+/- 《枣庄市锂电产业发展促进条例》
+枣庄市人民代表大会常务委员会 · 索引公布日 2023-07-27，施行日 2023-10-01
+https://flk.npc.gov.cn/detail?id=ff80818189b5c3300189fcabbc7e2786
+-/
+
+namespace LocalLaw.«山东省».«枣庄市».«枣庄市锂电产业发展促进条例».Extra18
+
+/- 原文
+第十八条　依托山东省锂电产业创新创业共同体平台开展产业共性技术攻关，系统推进成果转化、企业孵化、上市培育、公共平台搭建、人才引进培养等核心任务。
+-/
+
+/- 共性技术攻关的平台依托及条文明列的核心任务。依托山东省锂电产业创新创业共同体平台开展产业共性技术攻关，并系统推进条文明列的六类核心任务。 -/
+structure IndustryProgram where
+  sharedTechnologyResearchOnConsortiumPlatform : Bool
+  resultsCommercialization : Bool
+  enterpriseIncubation : Bool
+  listingPreparation : Bool
+  publicPlatformDevelopment : Bool
+  talentRecruitmentAndTraining : Bool
+
+def coreTasksAdvanced (program : IndustryProgram) : Bool :=
+  program.resultsCommercialization && program.enterpriseIncubation &&
+    program.listingPreparation && program.publicPlatformDevelopment &&
+    program.talentRecruitmentAndTraining
+
+def implementsArticle18 (program : IndustryProgram) : Bool :=
+  program.sharedTechnologyResearchOnConsortiumPlatform && coreTasksAdvanced program
+
+theorem sharedTechnologyWorkAndCoreTasks (program : IndustryProgram) :
+    implementsArticle18 program = true ↔
+      program.sharedTechnologyResearchOnConsortiumPlatform = true ∧ coreTasksAdvanced program = true := by
+  simp [implementsArticle18]
+
+example : implementsArticle18 ⟨true, true, true, true, true, true⟩ = true := by decide
+example : implementsArticle18 ⟨false, true, true, true, true, true⟩ = false := by decide
+example : implementsArticle18 ⟨true, true, true, true, false, true⟩ = false := by decide
+
+end LocalLaw.«山东省».«枣庄市».«枣庄市锂电产业发展促进条例».Extra18

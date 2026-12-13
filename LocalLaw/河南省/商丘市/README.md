@@ -2,7 +2,7 @@
 
 [返回河南省](../) · [中国大陆地区总表](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)
 
-候选 **16 件**。其中 16 件合计 **550 条**，0 件条数待核。已开始 16 件，含 529 条规则和 16 条施行日。
+候选 **16 件**。其中 16 件合计 **550 条**，0 件条数待核。已开始 16 件，含 534 条规则和 16 条施行日。
 
 ## 原文与 Lean 形式化
 
@@ -15,6 +15,72 @@
 ### [商丘古城保护条例](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0807f20c372e5)
 
 索引公布日 2026-08-15，施行日 2026-08-15。
+
+> 第五条　鼓励单位和个人以捐赠、资助、提供技术服务或者提出建议等方式参与商丘古城的保护工作，并支持开展与商丘古城保护相关的科学研究、技术创新和专业人才的培养。
+
+[第 5 条 · 列明的参与方式和支持事项 · 查看 Lean 形式化](商丘古城保护条例.lean#L55)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 列明的参与方式和支持事项。单位和个人通过捐赠、资助、提供技术服务或提出建议参与保护，相关科研、技术创新和专业人才培养受到支持。 -/
+inductive HeritageParticipation where
+  | donation | funding | technicalService | advice | other
+
+def listedParticipationEncouraged (organization individual protection : Bool)
+    (method : HeritageParticipation) : Bool :=
+  (organization || individual) && protection &&
+    match method with
+    | .donation | .funding | .technicalService | .advice => true
+    | .other => false
+
+inductive HeritageSupport where
+  | research | innovation | professionalTraining | other
+
+def listedHeritageSupport (related : Bool) (activity : HeritageSupport) : Bool :=
+  related && match activity with
+    | .research | .innovation | .professionalTraining => true
+    | .other => false
+
+theorem heritageAdviceEncouraged : listedParticipationEncouraged false true true .advice = true := rfl
+
+example : listedParticipationEncouraged true false true .funding = true := rfl
+example : listedParticipationEncouraged false true false .advice = false := rfl
+example : listedHeritageSupport true .professionalTraining = true := rfl
+example : listedHeritageSupport false .research = false := rfl
+```
+
+</details>
+
+> 第二十四条　商丘古城保护范围内现有不符合商丘古城保护详细规划的建筑物、构筑物和其他设施，由睢阳区人民政府逐步改造、迁移或者拆除。
+
+[第 24 条 · 现有不符合保护详细规划的设施 · 查看 Lean 形式化](商丘古城保护条例.lean#L85)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 现有不符合保护详细规划的设施。保护范围内现有的建筑物、构筑物和其他设施不符合保护详细规划，由睢阳区人民政府逐步改造、迁移或者拆除。 -/
+inductive HeritageAdjustment where
+  | alteration | relocation | removal
+  deriving DecidableEq
+
+def suiyangGradualAdjustments (inArea existing facility compliant : Bool) :
+    List HeritageAdjustment :=
+  if inArea && existing && facility && !compliant then
+    [.alteration, .relocation, .removal]
+  else []
+
+theorem compliantFacilityOutsideAdjustment (inArea existing facility : Bool) :
+    suiyangGradualAdjustments inArea existing facility true = [] := by
+  simp [suiyangGradualAdjustments]
+
+example : HeritageAdjustment.relocation ∈ suiyangGradualAdjustments true true true false := by decide
+example : HeritageAdjustment.removal ∉ suiyangGradualAdjustments false true true false := by decide
+```
+
+</details>
 
 > 第二十八条　归德府古城内的消防设施、消防通道，应当按照消防技术标准和规范设置。确因古城保护需要，无法按照标准和规范设置的，由消防救援机构会同自然资源和规划主管部门制定相应的防火安全保护方案。
 > 归德府古城内的单位和个人应当做好消防工作，按照有关法律法规和技术规范配备相应的消防器材。
@@ -37,6 +103,28 @@ theorem listedGoodsBusinessProhibited (storing : Bool) :
 example : prohibitedGoodsActivity true true false true = true := by decide
 example : prohibitedGoodsActivity false true true true = false := by decide
 example : prohibitedGoodsActivity true false true true = false := by decide
+```
+
+</details>
+
+> 第三十一条　归德府古城内除执行工作任务的救护、消防、公安、环卫等特种车辆外，严格控制其他机动车辆通行。
+
+[第 31 条 · 古城内机动车通行及特种车辆例外 · 查看 Lean 形式化](商丘古城保护条例.lean#L107)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 古城内机动车通行及特种车辆例外。归德府古城内严格控制机动车辆通行，执行工作任务的特种车辆除外。 -/
+def strictlyControlVehiclePassage (inside motorVehicle specialVehicle onDuty : Bool) : Bool :=
+  inside && motorVehicle && !(specialVehicle && onDuty)
+
+theorem offDutySpecialVehicleControlled :
+    strictlyControlVehiclePassage true true true false = true := rfl
+
+example : strictlyControlVehiclePassage true true false true = true := rfl
+example : strictlyControlVehiclePassage true true true true = false := rfl
+example : strictlyControlVehiclePassage false true false false = false := rfl
 ```
 
 </details>
@@ -246,6 +334,34 @@ example : meetsConnectionRequirements true false true = false := by decide
 
 </details>
 
+> 第十二条　经验收合格的新建、改建、扩建的城市供水设施，建设单位应当进行清洗、消毒，并经具有相应资质的水质检测机构对水质进行检测，检测合格后，方可投入使用。
+
+[第 12 条 · 经验收合格的新建、改建、扩建城市供水设施 · 查看 Lean 形式化](商丘市城市供水条例.lean#L79)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 经验收合格的新建、改建、扩建城市供水设施。建设单位履行清洗和消毒义务，经相应资质机构检测水质且检测合格后方可投入使用。 -/
+inductive WaterFacilityProject where
+  | newBuild | reconstruction | expansion | other
+
+def waterFacilityUseGate (project : WaterFacilityProject)
+    (accepted cleaned disinfected qualifiedAgency waterPassed : Bool) : Bool :=
+  match project with
+  | .newBuild | .reconstruction | .expansion =>
+      accepted && cleaned && disinfected && qualifiedAgency && waterPassed
+  | .other => false
+
+theorem qualifiedTestingAgencyRequired :
+    waterFacilityUseGate .newBuild true true true false true = false := rfl
+
+example : waterFacilityUseGate .expansion true true true true true = true := rfl
+example : waterFacilityUseGate .reconstruction true true false true true = false := rfl
+```
+
+</details>
+
 > 第二十五条　城市公共供水企业应当与用户依法签订供用水合同，主要内容包括：水质水压标准、收费标准、结算方式、服务范围、供水设施维护责任、违约责任以及约定的其他事项。
 
 [第 25 条 · 公共供水企业与用户的供用水合同 · 查看 Lean 形式化](商丘市城市供水条例.lean#L28)
@@ -267,6 +383,56 @@ theorem missingBreachTermsFailsContractRequirements (otherTerms : Bool) :
 
 example : meetsWaterContractRequirements true true true true true true true true = true := by decide
 example : meetsWaterContractRequirements true true true false true true true true = false := by decide
+```
+
+</details>
+
+> 第二十六条　城市公共供水企业应当根据供用水合同约定，按照规范、安全、便民的原则，提供供水服务，履行下列义务：
+> （一）使用符合国家、省有关饮用水卫生安全标准的净水剂、消毒剂等产品，并按照卫生规范要求定期对城市公共供水设施进行清洗、消毒及维护；
+> （二）公开业务受理范围、办事程序、受理时限、服务承诺、投诉电话以及收费标准等服务内容，设立用户服务中心和二十四小时服务热线，向用户提供“一站式”服务，接受用户咨询、求助及投诉，并在规定时间内给予解决或者答复，不予受理的应当明确告知理由；
+> （三）及时办理开户、更名、增加用水容量、改变用水性质、改变水表安装位置、非居民用户中止用水或者恢复用水等用户申请事项；
+> （四）法律、法规规定以及合同约定的其他义务。
+
+[第 26 条 · 公共供水企业服务及用户事项处理义务 · 查看 Lean 形式化](商丘市城市供水条例.lean#L100)
+
+<details>
+<summary>展开本条 Lean 代码</summary>
+
+```lean
+/- 公共供水企业服务及用户事项处理义务。按合同及规范、安全、便民原则服务；使用符合标准的产品并按卫生规范定期清洗、消毒及维护；公开列明信息，设中心和二十四小时热线，提供一站式服务，接受用户咨询、求助和投诉，在规定时间内解决或答复，不予受理时说明理由；及时办理列明申请并履行其他法定及合同义务。 -/
+def waterUserHandling (accepted timelyResolved timelyAnswered rejectionReason : Bool) : Bool :=
+  if accepted then timelyResolved || timelyAnswered else rejectionReason
+
+structure WaterServiceChecks where
+  contractService : Bool
+  standardSafeConvenient : Bool
+  compliantProducts : Bool
+  periodicSanitaryCare : Bool
+  disclosedServiceContents : Bool
+  userServiceCenter : Bool
+  hotlineHours : Nat
+  oneStopService : Bool
+  takesInquiriesHelpComplaints : Bool
+  timelyApplications : Bool
+  otherLegalContractDuties : Bool
+
+def satisfiesWaterServiceDuties (checks : WaterServiceChecks)
+    (allUserMattersHandled : Bool) : Bool :=
+  checks.contractService && checks.standardSafeConvenient && checks.compliantProducts &&
+  checks.periodicSanitaryCare && checks.disclosedServiceContents &&
+  checks.userServiceCenter && decide (checks.hotlineHours = 24) &&
+  checks.oneStopService && checks.takesInquiriesHelpComplaints && allUserMattersHandled &&
+  checks.timelyApplications && checks.otherLegalContractDuties
+
+theorem rejectionRequiresReason (resolved answered : Bool) :
+    waterUserHandling false resolved answered false = false := rfl
+
+example : waterUserHandling true false true false = true := rfl
+example : waterUserHandling false true true false = false := rfl
+example : satisfiesWaterServiceDuties
+    ⟨true, true, true, true, true, true, 24, true, true, true, true⟩ true = true := rfl
+example : satisfiesWaterServiceDuties
+    ⟨true, true, true, true, true, true, 23, true, true, true, true⟩ true = false := rfl
 ```
 
 </details>
@@ -981,11 +1147,11 @@ example (a b : Nat) (ha : started a) (hab : a ≤ b) : started b :=
 
 | 地方性法规 | 来源 | 可计条数 | 已形式化条号 |
 |---|---|---:|---|
-| [商丘古城保护条例](原文/商丘古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0807f20c372e5) | 45 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14403.lean#L11) · [第 2 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [第 6 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 7 条 · 制定编制主体](条文补录2201.lean#L12) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 9 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 10 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 11 条 · 数量上限](条文补录101.lean#L13) · [第 12 条 · 义务限定核对·实施方](条文补录10001.lean#L12) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 15 条 · 义务](行为规范001.lean#L12) · [第 16 条 · 义务](行为规范001.lean#L16) · [第 17 条 · 条件义务](条文补录401.lean#L15) · [第 18 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 19 条 · 义务](行为规范001.lean#L20) · [第 20 条 · 义务](行为规范001.lean#L24) · [第 21 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L28) · [第 23 条 · 分句条件禁止](条文补录601.lean#L27) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 27 条 · 两类引用要求核对](条文补录5201.lean#L12) · [28](商丘古城保护条例.lean#L11) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L32) · [32](商丘古城保护条例.lean#L29) · [第 33 条 · 禁止行为](条文补录001.lean#L14) · [第 34 条 · 禁止行为](条文补录001.lean#L32) · [第 35 条 · 禁止行为](条文补录001.lean#L50) · [第 36 条 · 两处明示条件及对应事项核对](条文补录14401.lean#L12) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 38 条 · 罚款区间](条文补录001.lean#L69) · [第 39 条 · 罚款区间](条文补录001.lean#L84) · [第 40 条 · 罚款区间](数值规则.lean#L11) · [第 41 条 · 罚款区间](条文补录001.lean#L101) · [第 42 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 43 条 · 罚款区间](条文补录001.lean#L115) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 45 条 · 施行日](条文补录14402.lean#L14) |
+| [商丘古城保护条例](原文/商丘古城保护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0807f20c372e5) | 45 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录14403.lean#L11) · [第 2 条 · 分句明示条件·完整前件与适用依据分支](条文补录16101.lean#L11) · [第 3 条 · 并列原则核对](条文补录1401.lean#L13) · [第 4 条 · 职责分工事项](条文补录801.lean#L11) · [5](商丘古城保护条例.lean#L55) · [第 6 条 · 事后履责分支核对](条文补录3701.lean#L12) · [第 7 条 · 制定编制主体](条文补录2201.lean#L12) · [第 8 条 · 列举前两项归类核对](条文补录6101.lean#L11) · [第 9 条 · 列举前两项归类核对](条文补录6101.lean#L28) · [第 10 条 · 同案履行及禁止核对](条文补录6001.lean#L10) · [第 11 条 · 数量上限](条文补录101.lean#L13) · [第 12 条 · 义务限定核对·实施方](条文补录10001.lean#L12) · [第 13 条 · 条件下的两项义务](条文补录601.lean#L14) · [第 14 条 · 主语或事项与履行记录](条文补录10701.lean#L12) · [第 15 条 · 义务](行为规范001.lean#L12) · [第 16 条 · 义务](行为规范001.lean#L16) · [第 17 条 · 条件义务](条文补录401.lean#L15) · [第 18 条 · 与字限定与同案行为核对](条文补录8101.lean#L11) · [第 19 条 · 义务](行为规范001.lean#L20) · [第 20 条 · 义务](行为规范001.lean#L24) · [第 21 条 · 工作措施与目标分列核对](条文补录10401.lean#L12) · [第 22 条 · 义务](行为规范001.lean#L28) · [第 23 条 · 分句条件禁止](条文补录601.lean#L27) · [24](商丘古城保护条例.lean#L85) · [第 25 条 · 直接禁止行为](条文补录1301.lean#L13) · [第 26 条 · 直接禁止行为](条文补录1301.lean#L26) · [第 27 条 · 两类引用要求核对](条文补录5201.lean#L12) · [28](商丘古城保护条例.lean#L11) · [第 29 条 · 正向行为及其限定核对](条文补录7601.lean#L12) · [第 30 条 · 义务](行为规范001.lean#L32) · [31](商丘古城保护条例.lean#L107) · [32](商丘古城保护条例.lean#L29) · [第 33 条 · 禁止行为](条文补录001.lean#L14) · [第 34 条 · 禁止行为](条文补录001.lean#L32) · [第 35 条 · 禁止行为](条文补录001.lean#L50) · [第 36 条 · 两处明示条件及对应事项核对](条文补录14401.lean#L12) · [第 37 条 · 明示承办与办理环节](条文补录6501.lean#L10) · [第 38 条 · 罚款区间](条文补录001.lean#L69) · [第 39 条 · 罚款区间](条文补录001.lean#L84) · [第 40 条 · 罚款区间](数值规则.lean#L11) · [第 41 条 · 罚款区间](条文补录001.lean#L101) · [第 42 条 · 两类引用要求核对](条文补录5201.lean#L27) · [第 43 条 · 罚款区间](条文补录001.lean#L115) · [第 44 条 · 刑事责任分支](条文补录1001.lean#L13) · [第 45 条 · 施行日](条文补录14402.lean#L14) |
 | [商丘市中小学校幼儿园规划建设条例](原文/商丘市中小学校幼儿园规划建设条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818d0c9751018d1697e0d22706) | 42 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L11) · [第 2 条 · 地域和事项](条文补录301.lean#L14) · [第 3 条 · 正向行为及其限定核对](条文补录7601.lean#L28) · [第 4 条 · 协助职责核对](条文补录2801.lean#L13) · [第 5 条 · 职责分工事项](条文补录801.lean#L26) · [第 6 条 · 纳入或列入事项](条文补录1601.lean#L12) · [第 7 条 · 会同办理](条文补录1201.lean#L13) · [第 8 条 · 组织活动](条文补录1701.lean#L12) · [第 9 条 · 规定要求核对](条文补录1401.lean#L26) · [第 10 条 · 主语或事项与履行记录](条文补录10701.lean#L30) · [第 11 条 · 数量上限](条文补录101.lean#L24) · [第 12 条 · 履行方式限定核对](条文补录6201.lean#L10) · [第 13 条 · 分项义务](条文补录301.lean#L32) · [第 14 条 · 日数余量](条文补录001.lean#L131) · [第 15 条 · 加强工作力度核对](条文补录2801.lean#L26) · [第 16 条 · 条件下的两项义务](条文补录601.lean#L40) · [第 17 条 · 依明示要求办理](条文补录1801.lean#L12) · [第 18 条 · 会同分工核对](条文补录4401.lean#L12) · [第 19 条 · 遵照依据核对](条文补录2701.lean#L12) · [第 20 条 · 并列义务](条文补录401.lean#L28) · [第 21 条 · 逐项履行和适用性核对](条文补录7901.lean#L12) · [第 22 条 · 许可条件与完整事项](条文补录2101.lean#L12) · [第 23 条 · 按条内指引核对完整前件与可选分支](条文补录18501.lean#L11) · [第 24 条 · 禁止](行为规范001.lean#L39) · [第 25 条 · 前件合读与禁止行为](条文补录15301.lean#L11) · [第 26 条 · 明示并列义务同案核对](条文补录8801.lean#L11) · [第 27 条 · 可选组织及规划](条文补录3101.lean#L12) · [第 28 条 · 对字限定与同案行为核对](条文补录8101.lean#L26) · [第 29 条 · 条件义务](条文补录401.lean#L41) · [第 30 条 · 配套多阶段核对](条文补录5601.lean#L11) · [第 31 条 · 义务](行为规范001.lean#L43) · [第 32 条 · 义务](行为规范001.lean#L47) · [第 33 条 · 义务](行为规范001.lean#L51) · [第 34 条 · 办理管理主体](条文补录2201.lean#L25) · [第 35 条 · 法律法规转致](条文补录1001.lean#L26) · [第 36 条 · 列举情形择一核对](条文补录4201.lean#L11) · [第 37 条 · 明示条件分句·责令事项及前提核对](条文补录15501.lean#L11) · [第 38 条 · 限期指令核对](条文补录2601.lean#L12) · [第 39 条 · 罚款区间](数值规则.lean#L24) · [第 40 条 · 条件许可行为](条文补录901.lean#L12) · [41](商丘市中小学校幼儿园规划建设条例.lean#L11) · [第 42 条 · 施行日](条文补录001.lean#L146) |
 | [商丘市中心城区河道保护管理条例](原文/商丘市中心城区河道保护管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818189611b81018991bbaac43df3) | 23 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L26) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L11) · [第 3 条 · 乡镇和街道职责](条文补录701.lean#L14) · [第 4 条 · 职责分工事项](条文补录801.lean#L41) · [5](商丘市中心城区河道保护管理条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L58) · [第 7 条 · 规划方案核对](条文补录1401.lean#L39) · [第 8 条 · 规定要求核对](条文补录1401.lean#L52) · [第 9 条 · 明确事项核对](条文补录3001.lean#L12) · [第 10 条 · 条件义务](条文补录401.lean#L54) · [第 11 条 · 数量上限](条文补录101.lean#L42) · [第 12 条 · 条件义务](条文补录401.lean#L67) · [第 13 条 · 加强工作](条文补录1701.lean#L25) · [第 14 条 · 层级履行核对](条文补录4701.lean#L13) · [第 15 条 · 并列四项任务](条文补录1101.lean#L13) · [第 16 条 · 会同办理](条文补录1201.lean#L26) · [第 17 条 · 禁止行为](条文补录001.lean#L159) · [第 18 条 · 罚款区间](数值规则.lean#L37) · [第 19 条 · 责令事项核对](条文补录2601.lean#L26) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L39) · [第 21 条 · 法律法规转致](条文补录1001.lean#L52) · [第 22 条 · 授权范围和办理记录](条文补录10901.lean#L12) · [第 23 条 · 施行日](条文补录001.lean#L180) |
 | [商丘市农田机井沟渠管护条例](原文/商丘市农田机井沟渠管护条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff80818199e72d6e019a76f4bf5a2049) | 22 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L41) · [第 2 条 · 地域和事项](条文补录301.lean#L87) · [第 3 条 · 核对同一事项的多项行动记录](条文补录9601.lean#L12) · [第 4 条 · 直接负责事项](条文补录801.lean#L71) · [第 5 条 · 公示公开要求](条文补录2401.lean#L11) · [第 6 条 · 按引导语核对前两项义务](条文补录16301.lean#L11) · [7](商丘市农田机井沟渠管护条例.lean#L11) · [第 8 条 · 直接负责事项](条文补录801.lean#L86) · [第 9 条 · 两项义务分句核对](条文补录4901.lean#L12) · [10](商丘市农田机井沟渠管护条例.lean#L32) · [第 11 条 · 清单义务适用](条文补录2001.lean#L27) · [第 12 条 · 指定主体实际经办的核对](条文补录14405.lean#L10) · [13](商丘市农田机井沟渠管护条例.lean#L49) · [第 14 条 · 分工和明示地域核对](条文补录6801.lean#L10) · [第 15 条 · 建立与健全事项](条文补录1601.lean#L51) · [第 16 条 · 遵照依据核对](条文补录2701.lean#L51) · [第 17 条 · 任一情形](条文补录001.lean#L219) · [第 18 条 · 首项核对明列禁止](条文补录17501.lean#L12) · [第 19 条 · 禁止](行为规范001.lean#L65) · [第 20 条 · 刑事责任分支](条文补录1001.lean#L78) · [第 21 条 · 责任转致核对](条文补录3301.lean#L12) · [第 22 条 · 施行日](条文补录001.lean#L236) |
-| [商丘市城市供水条例](原文/商丘市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0807ea65172db) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14404.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L91) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 并列时效核对](条文补录2301.lean#L26) · [第 7 条 · 会同办理](条文补录1201.lean#L65) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 10 条 · 阶段义务](条文补录501.lean#L28) · [11](商丘市城市供水条例.lean#L11) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 办理管理主体](条文补录2201.lean#L51) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 16 条 · 阶段义务](条文补录501.lean#L41) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 18 条 · 义务](行为规范001.lean#L72) · [第 19 条 · 禁止行为](条文补录001.lean#L249) · [第 20 条 · 义务](行为规范001.lean#L76) · [第 21 条 · 分句条件义务](条文补录601.lean#L131) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 23 条 · 并列义务](条文补录401.lean#L106) · [第 24 条 · 义务](行为规范001.lean#L80) · [25](商丘市城市供水条例.lean#L28) · [第 27 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 28 条 · 并列行为核对](条文补录2301.lean#L40) · [第 29 条 · 条件许可行为](条文补录901.lean#L25) · [第 30 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 31 条 · 两处明示条件及对应事项核对](条文补录14401.lean#L30) · [第 32 条 · 并列公开核对](条文补录2301.lean#L54) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 34 条 · 条件义务](条文补录401.lean#L119) · [第 35 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [37](商丘市城市供水条例.lean#L46) · [第 38 条 · 立即办理](条文补录1201.lean#L78) · [第 39 条 · 义务](行为规范001.lean#L84) · [第 40 条 · 分句条件义务](条文补录601.lean#L157) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 42 条 · 任一情形](条文补录001.lean#L273) · [第 43 条 · 罚款区间](条文补录001.lean#L290) · [第 44 条 · 罚款区间](数值规则.lean#L50) · [第 45 条 · 任一情形](条文补录001.lean#L306) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 47 条 · 施行日](条文补录14402.lean#L28) |
+| [商丘市城市供水条例](原文/商丘市城市供水条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0807ea65172db) | 47 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L56) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L12) · [第 3 条 · 本法规术语与完整定义的双向比对](条文补录14404.lean#L12) · [第 4 条 · 并列原则核对](条文补录1401.lean#L91) · [第 5 条 · 直接负责事项](条文补录801.lean#L101) · [第 6 条 · 并列时效核对](条文补录2301.lean#L26) · [第 7 条 · 会同办理](条文补录1201.lean#L65) · [第 8 条 · 鼓励事项](条文补录1501.lean#L12) · [第 9 条 · 直接禁止行为](条文补录1301.lean#L65) · [第 10 条 · 阶段义务](条文补录501.lean#L28) · [11](商丘市城市供水条例.lean#L11) · [12](商丘市城市供水条例.lean#L79) · [第 13 条 · 条件义务](条文补录401.lean#L93) · [第 14 条 · 办理管理主体](条文补录2201.lean#L51) · [第 15 条 · 遵照依据核对](条文补录2701.lean#L64) · [第 16 条 · 阶段义务](条文补录501.lean#L41) · [第 17 条 · 明示承办与办理环节](条文补录6501.lean#L26) · [第 18 条 · 义务](行为规范001.lean#L72) · [第 19 条 · 禁止行为](条文补录001.lean#L249) · [第 20 条 · 义务](行为规范001.lean#L76) · [第 21 条 · 分句条件义务](条文补录601.lean#L131) · [第 22 条 · 条件下的两项义务](条文补录601.lean#L144) · [第 23 条 · 并列义务](条文补录401.lean#L106) · [第 24 条 · 义务](行为规范001.lean#L80) · [25](商丘市城市供水条例.lean#L28) · [26](商丘市城市供水条例.lean#L100) · [第 27 条 · 履行方式限定核对](条文补录6201.lean#L26) · [第 28 条 · 并列行为核对](条文补录2301.lean#L40) · [第 29 条 · 条件许可行为](条文补录901.lean#L25) · [第 30 条 · 逐项禁令核对](条文补录4301.lean#L12) · [第 31 条 · 两处明示条件及对应事项核对](条文补录14401.lean#L30) · [第 32 条 · 并列公开核对](条文补录2301.lean#L54) · [第 33 条 · 建立或设立事项](条文补录1601.lean#L64) · [第 34 条 · 条件义务](条文补录401.lean#L119) · [第 35 条 · 单独分句中的履行义务](条文补录16401.lean#L11) · [第 36 条 · 明示承办与办理环节](条文补录6501.lean#L42) · [37](商丘市城市供水条例.lean#L46) · [第 38 条 · 立即办理](条文补录1201.lean#L78) · [第 39 条 · 义务](行为规范001.lean#L84) · [第 40 条 · 分句条件义务](条文补录601.lean#L157) · [第 41 条 · 刑事责任分支](条文补录1001.lean#L91) · [第 42 条 · 任一情形](条文补录001.lean#L273) · [第 43 条 · 罚款区间](条文补录001.lean#L290) · [第 44 条 · 罚款区间](数值规则.lean#L50) · [第 45 条 · 任一情形](条文补录001.lean#L306) · [第 46 条 · 刑事责任分支](条文补录1001.lean#L104) · [第 47 条 · 施行日](条文补录14402.lean#L28) |
 | [商丘市城市市容和环境卫生管理条例](原文/商丘市城市市容和环境卫生管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0807e3a611090) | 50 | [第 1 条 · 制定目的与依据及本地背景核对](条文补录12201.lean#L29) · [第 2 条 · 直接适用与事项核对](条文补录8501.lean#L53) · [3](商丘市城市市容和环境卫生管理条例.lean#L11) · [第 4 条 · 加强工作](条文补录1701.lean#L64) · [第 5 条 · 直接负责事项](条文补录801.lean#L116) · [第 6 条 · 加强工作力度核对](条文补录2801.lean#L78) · [第 7 条 · 政策表述与事项](条文补录1901.lean#L13) · [第 8 条 · 办理管理主体](条文补录2201.lean#L64) · [9](商丘市城市市容和环境卫生管理条例.lean#L24) · [第 10 条 · 纳入或列入事项](条文补录1601.lean#L77) · [第 11 条 · 义务](行为规范001.lean#L91) · [第 12 条 · 周期办理](条文补录1201.lean#L91) · [第 13 条 · 禁止](行为规范001.lean#L95) · [第 14 条 · 分项义务](条文补录301.lean#L104) · [第 15 条 · 禁止](行为规范001.lean#L99) · [第 16 条 · 主语或事项与履行记录](条文补录10701.lean#L66) · [第 17 条 · 分句条件义务](条文补录601.lean#L170) · [第 18 条 · 普遍禁止](条文补录701.lean#L40) · [第 19 条 · 加强工作](条文补录1701.lean#L77) · [第 20 条 · 规定要求核对](条文补录1401.lean#L104) · [第 21 条 · 普遍禁止](条文补录701.lean#L53) · [第 22 条 · 条件履责分支核对](条文补录3701.lean#L26) · [第 23 条 · 义务分支的明文例外](条文补录11501.lean#L12) · [第 24 条 · 周期办理](条文补录1201.lean#L104) · [第 25 条 · 依法办理主体核对](条文补录5501.lean#L12) · [第 26 条 · 必经手续要求](条文补录3501.lean#L13) · [第 27 条 · 任一情形](条文补录001.lean#L324) · [第 28 条 · 条件义务](条文补录401.lean#L132) · [第 29 条 · 阶段义务](条文补录501.lean#L54) · [第 30 条 · 正向行为及其限定核对](条文补录7601.lean#L60) · [第 31 条 · 两项禁止](条文补录601.lean#L183) · [第 32 条 · 免费办理](条文补录1201.lean#L117) · [33](商丘市城市市容和环境卫生管理条例.lean#L41) · [第 34 条 · 先义务后禁止分句核对](条文补录4901.lean#L29) · [第 35 条 · 普遍义务](条文补录701.lean#L66) · [第 36 条 · 分项义务](条文补录301.lean#L124) · [第 37 条 · 分项义务](条文补录301.lean#L144) · [第 38 条 · 禁止行为](条文补录001.lean#L343) · [第 39 条 · 禁止行为与对象同案核对](条文补录7601.lean#L76) · [第 40 条 · 义务](行为规范001.lean#L103) · [第 41 条 · 两处明示条件及对应事项核对](条文补录12501.lean#L12) · [第 42 条 · 罚款区间](条文补录001.lean#L366) · [第 43 条 · 罚款区间](条文补录001.lean#L386) · [第 44 条 · 罚款区间](条文补录001.lean#L405) · [第 45 条 · 罚款区间](条文补录001.lean#L418) · [第 46 条 · 罚款区间](条文补录001.lean#L431) · [第 47 条 · 罚款区间](条文补录001.lean#L444) · [第 48 条 · 罚款区间](数值规则.lean#L68) · [第 49 条 · 处分对象与直接责任核对](条文补录8701.lean#L11) · [第 50 条 · 施行日](条文补录14201.lean#L14) |
 | [商丘市城市扬尘污染防治条例](原文/商丘市城市扬尘污染防治条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0807c52af1d28) | 28 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L71) · [第 2 条 · 地域与主事项核对](条文补录5001.lean#L27) · [第 3 条 · 术语与末尾属类同一对象核对](条文补录9201.lean#L11) · [第 4 条 · 直接负责事项](条文补录801.lean#L131) · [第 5 条 · 按分工核对各方职责与具体任务](条文补录12601.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L110) · [第 7 条 · 义务](行为规范001.lean#L114) · [第 8 条 · 义务](行为规范001.lean#L118) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L28) · [第 10 条 · 相邻行为分别核对义务与义务](条文补录17701.lean#L12) · [第 11 条 · 分项义务](条文补录301.lean#L165) · [第 12 条 · 分句条件义务](条文补录601.lean#L196) · [第 13 条 · 分项义务](条文补录301.lean#L183) · [第 14 条 · 分项义务](条文补录301.lean#L201) · [第 15 条 · 同案两步履行核对](条文补录6001.lean#L40) · [第 16 条 · 首项明确行为的履行义务](条文补录18401.lean#L11) · [第 17 条 · 分句条件义务](条文补录601.lean#L209) · [第 18 条 · 罚款区间](条文补录001.lean#L457) · [第 19 条 · 责令限期改正事项核对](条文补录8901.lean#L11) · [第 20 条 · 罚款区间](条文补录001.lean#L470) · [第 21 条 · 罚款区间](条文补录001.lean#L483) · [第 22 条 · 罚款区间](数值规则.lean#L81) · [第 23 条 · 罚款区间](条文补录001.lean#L496) · [第 24 条 · 罚款区间](条文补录001.lean#L509) · [第 25 条 · 刑事责任分支](条文补录1001.lean#L117) · [第 26 条 · 责任转致核对](条文补录3301.lean#L26) · [27](商丘市城市扬尘污染防治条例.lean#L11) · [第 28 条 · 施行日](条文补录14201.lean#L28) |
 | [商丘市居民住宅区消防安全管理条例](原文/商丘市居民住宅区消防安全管理条例.md) | [法源](https://flk.npc.gov.cn/detail?id=ff8081818364d9030183833e0faa5943) | 31 | [第 1 条 · 并列立法目的与制定依据](条文补录7101.lean#L86) · [第 2 条 · 地域和事项](条文补录301.lean#L220) · [第 3 条 · 分句明示机构与承办事项](条文补录16201.lean#L10) · [第 4 条 · 建立与健全事项](条文补录1601.lean#L90) · [5](商丘市居民住宅区消防安全管理条例.lean#L11) · [第 6 条 · 义务](行为规范001.lean#L125) · [第 7 条 · 分项义务](条文补录301.lean#L238) · [第 8 条 · 分项义务](条文补录301.lean#L257) · [第 9 条 · 按引导语核对前两项义务](条文补录16301.lean#L45) · [第 10 条 · 分项义务](条文补录301.lean#L278) · [11](商丘市居民住宅区消防安全管理条例.lean#L31) · [第 12 条 · 义务](行为规范001.lean#L129) · [第 13 条 · 分句条件义务](条文补录601.lean#L222) · [14](商丘市居民住宅区消防安全管理条例.lean#L51) · [第 15 条 · 清单义务适用](条文补录2001.lean#L41) · [第 16 条 · 制定文件](条文补录1601.lean#L103) · [第 17 条 · 并列两项任务](条文补录1101.lean#L26) · [第 18 条 · 分句条件义务](条文补录601.lean#L235) · [第 19 条 · 阶段义务](条文补录501.lean#L67) · [第 20 条 · 前件合读与履行义务](条文补录15301.lean#L65) · [第 21 条 · 鼓励事项](条文补录1501.lean#L26) · [第 22 条 · 规定要求核对](条文补录1401.lean#L117) · [第 23 条 · 条件义务](条文补录401.lean#L145) · [第 24 条 · 数量下限](条文补录101.lean#L94) · [第 25 条 · 条件禁止](条文补录401.lean#L158) · [26](商丘市居民住宅区消防安全管理条例.lean#L69) · [第 27 条 · 法律法规转致](条文补录1001.lean#L130) · [第 28 条 · 罚款区间](数值规则.lean#L94) · [第 29 条 · 按引导语核对前两项的归属](条文补录16301.lean#L62) · [第 30 条 · 明示公共机构与工作事项核对](条文补录14941.lean#L10) · [第 31 条 · 施行日](条文补录001.lean#L522) |

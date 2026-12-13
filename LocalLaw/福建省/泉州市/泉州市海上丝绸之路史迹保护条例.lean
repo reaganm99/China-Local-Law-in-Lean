@@ -23,3 +23,34 @@ example : mayHireConservationStaff false false = true := by decide
 example : mayHireConservationStaff false true = false := by decide
 
 end LocalLaw.«福建省».«泉州市».«泉州市海上丝绸之路史迹保护条例»
+
+
+/- 《泉州市海上丝绸之路史迹保护条例》
+泉州市人民代表大会常务委员会 · 国家库快照版本 4028abcc61277793016127fb0fe63bf8
+https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fb0fe63bf8
+-/
+
+namespace LocalLaw.«福建省».«泉州市».«泉州市海上丝绸之路史迹保护条例».Extra1
+
+/- 原文
+第一条　为了加强对泉州市海上丝绸之路史迹（以下简称"海丝史迹"）的保护，促进海丝史迹的合理利用，继承优秀的历史文化遗产，根据《中华人民共和国文物保护法》、《福建省文物保护管理条例》等有关法律法规，结合本市实际，制定本条例。
+-/
+
+/- 立法目的。本条列明加强海丝史迹保护、促进合理利用和继承优秀历史文化遗产三项目的，并另述制定依据及本市实际 -/
+inductive LegislativeConsideration
+  | protectMaritimeSilkRoadSites | promoteReasonableUse | inheritCulturalHeritage
+  | nationalCulturalRelicsLaw | fujianCulturalRelicsRegulation | localCircumstances
+  deriving DecidableEq, Repr
+
+def isStatedPurpose : LegislativeConsideration → Bool
+  | .protectMaritimeSilkRoadSites | .promoteReasonableUse | .inheritCulturalHeritage => true
+  | _ => false
+
+theorem protectionAndReasonableUseArePurposes :
+    isStatedPurpose .protectMaritimeSilkRoadSites = true ∧
+    isStatedPurpose .promoteReasonableUse = true := by decide
+
+example : isStatedPurpose .inheritCulturalHeritage = true := by decide
+example : isStatedPurpose .nationalCulturalRelicsLaw = false := by decide
+
+end LocalLaw.«福建省».«泉州市».«泉州市海上丝绸之路史迹保护条例».Extra1

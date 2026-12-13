@@ -32,3 +32,33 @@ example : mustWaiveFee 1800 false false false = false := by decide
 example : mustWaiveFee 1800 true false false = true := by decide
 
 end LocalLaw.«湖北省».«荆州市».«机动车停车»
+
+
+/- 《荆州市中心城区机动车停车条例》
+荆州市人民代表大会常务委员会 · 索引公布日 2022-01-01，施行日 2022-03-01
+https://flk.npc.gov.cn/detail?id=ff8081817e581772017e66c77b286614
+-/
+
+namespace LocalLaw.«湖北省».«荆州市».«荆州市中心城区机动车停车条例».Extra40
+
+/- 原文
+第四十条　本条例所称中心城区由市人民政府根据荆州市国土空间规划等确定具体区域。
+-/
+
+/- 本条例所称中心城区具体区域的确定。由荆州市人民政府根据荆州市国土空间规划等确定具体区域。 -/
+inductive DefiningAuthority where
+  | municipalPeopleGovernment
+  | other
+  deriving DecidableEq
+
+def validAreaDetermination (authority : DefiningAuthority) (basedOnSpatialPlanningAndRelatedGrounds : Bool) : Bool :=
+  decide (authority = .municipalPeopleGovernment) && basedOnSpatialPlanningAndRelatedGrounds
+
+theorem otherAuthorityInsufficient (grounds : Bool) :
+    validAreaDetermination .other grounds = false := by
+  cases grounds <;> decide
+
+example : validAreaDetermination .municipalPeopleGovernment true = true := by decide
+example : validAreaDetermination .municipalPeopleGovernment false = false := by decide
+
+end LocalLaw.«湖北省».«荆州市».«荆州市中心城区机动车停车条例».Extra40

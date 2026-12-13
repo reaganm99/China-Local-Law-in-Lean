@@ -58,3 +58,31 @@ example : visitorConductProhibited true false true false = true := by decide
 example : visitorConductProhibited true false false false = false := by decide
 
 end LocalLaw.«辽宁省».«铁岭市».«铁岭莲花湖国家湿地公园保护管理条例»
+
+
+/- 《铁岭莲花湖国家湿地公园保护管理条例》
+铁岭市人民代表大会常务委员会 · 索引公布日 2019-04-04，施行日 2019-04-04
+https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a8c6c975708f9
+-/
+
+namespace LocalLaw.«辽宁省».«铁岭市».«铁岭莲花湖国家湿地公园保护管理条例».Extra1
+
+/- 原文
+第一条　为加强对铁岭莲花湖国家湿地公园(以下简称湿地公园）的保护和管理，根据有关法律、法规，结合本市实际，制定本条例。
+-/
+
+/- 第一条全文。以加强铁岭莲花湖国家湿地公园的保护和管理为制定目的，根据有关法律、法规并结合本市实际。 -/
+def reflectsStatedEnactmentRationale
+    (protectsLianhuaLake managesLianhuaLake basedOnRelevantLaw accountsForTieling : Bool) :
+    Bool :=
+  protectsLianhuaLake && managesLianhuaLake && basedOnRelevantLaw && accountsForTieling
+
+theorem protectionAloneIsIncomplete (legalBasis localCircumstances : Bool) :
+    reflectsStatedEnactmentRationale true false legalBasis localCircumstances = false := by
+  cases legalBasis <;> cases localCircumstances <;> decide
+
+example : reflectsStatedEnactmentRationale true true true true = true := by decide
+example : reflectsStatedEnactmentRationale true false true true = false := by decide
+example : reflectsStatedEnactmentRationale true true true false = false := by decide
+
+end LocalLaw.«辽宁省».«铁岭市».«铁岭莲花湖国家湿地公园保护管理条例».Extra1

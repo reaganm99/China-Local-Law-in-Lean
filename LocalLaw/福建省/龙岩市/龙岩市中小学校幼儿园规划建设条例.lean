@@ -54,3 +54,49 @@ example : listedDevelopmentViolationRequiresHandling true false false true = tru
 example : listedDevelopmentViolationRequiresHandling true false false false = false := by decide
 
 end LocalLaw.«福建省».«龙岩市».«龙岩市中小学校幼儿园规划建设条例»
+
+
+/- 《龙岩市中小学校幼儿园规划建设条例》
+龙岩市人民代表大会常务委员会 · 索引公布日 2019-09-27，施行日 2020-01-01
+https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016dfb2a190f4f9c
+-/
+
+namespace LocalLaw.«福建省».«龙岩市».«龙岩市中小学校幼儿园规划建设条例».Extra16
+
+/- 原文
+第十六条　中小学校、幼儿园校门口规划应当满足学生治安安全、交通安全、接送便捷和应急疏散需要，门前及周围道路应当施划人行横道线，设置强制减速带和提示标志、标线以及防冲撞设施，并按有关规定合理设置家长接送区和临时停车区。
+-/
+
+/- 校门口规划的交通与接送部分。中小学校和幼儿园校门规划应满足学生交通安全和接送便捷需要，门前及周围道路应设置人行横道线、强制减速带和提示标志、标线，并按有关规定合理设置家长接送区和临时停车区。 -/
+structure Article16TrafficPlan where
+  meetsStudentTrafficSafetyNeeds : Bool
+  meetsConvenientPickupNeeds : Bool
+  crosswalksOnEntranceAndSurroundingRoads : Bool
+  speedBumpsOnEntranceAndSurroundingRoads : Bool
+  warningSignsOnEntranceAndSurroundingRoads : Bool
+  warningMarkingsOnEntranceAndSurroundingRoads : Bool
+  parentPickupZoneReasonableUnderApplicableRules : Bool
+  temporaryParkingZoneReasonableUnderApplicableRules : Bool
+
+def article16TrafficRequirements (plan : Article16TrafficPlan) : Bool :=
+  plan.meetsStudentTrafficSafetyNeeds && plan.meetsConvenientPickupNeeds &&
+  plan.crosswalksOnEntranceAndSurroundingRoads &&
+  plan.speedBumpsOnEntranceAndSurroundingRoads &&
+  plan.warningSignsOnEntranceAndSurroundingRoads &&
+  plan.warningMarkingsOnEntranceAndSurroundingRoads &&
+  plan.parentPickupZoneReasonableUnderApplicableRules &&
+  plan.temporaryParkingZoneReasonableUnderApplicableRules
+
+theorem article16_both_zones_required (plan : Article16TrafficPlan)
+    (adequate : article16TrafficRequirements plan = true) :
+    plan.parentPickupZoneReasonableUnderApplicableRules = true ∧
+    plan.temporaryParkingZoneReasonableUnderApplicableRules = true := by
+  simp only [article16TrafficRequirements, Bool.and_eq_true] at adequate
+  exact ⟨adequate.1.2, adequate.2⟩
+
+example : article16TrafficRequirements ⟨true, true, true, true, true, true, true, true⟩ =
+    true := by decide
+example : article16TrafficRequirements ⟨true, true, true, true, true, true, true, false⟩ =
+    false := by decide
+
+end LocalLaw.«福建省».«龙岩市».«龙岩市中小学校幼儿园规划建设条例».Extra16

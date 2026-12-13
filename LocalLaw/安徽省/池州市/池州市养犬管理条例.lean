@@ -72,3 +72,73 @@ example : ¬ dogKeepingFineWithinRange (dogKeepingFineTrigger false false false 
   decide
 
 end LocalLaw.«安徽省».«池州市».«池州市养犬管理条例»
+
+
+/- 《池州市养犬管理条例》
+池州市人民代表大会常务委员会 · 索引公布日 2022-10-14，施行日 2022-10-14
+https://flk.npc.gov.cn/detail?id=ff808181842c261c01844fc3af1f70c1
+-/
+
+namespace LocalLaw.«安徽省».«池州市».«池州市养犬管理条例».Extra9
+
+/- 原文
+第九条　养犬依法实行狂犬病免疫制度。犬龄满三个月或者免疫间隔期满前，养犬人应当携带犬只到动物诊疗机构接种狂犬病疫苗，取得狂犬病免疫证。
+犬只经营机构、养犬人发现犬只感染或者疑似感染狂犬病等疫病的，应当按照动物防疫有关规定立即报告农业农村等部门处理，并采取隔离等控制措施，不得瞒报、谎报、迟报、漏报，不得擅自转移、出售。
+狂犬病疫苗和免疫接种费用由养犬人承担。
+-/
+
+/- 仅第三款费用承担。狂犬病疫苗费用和免疫接种费用均由养犬人承担 -/
+inductive Payer where
+  | keeper
+  | other
+  deriving DecidableEq
+
+def costAllocation (vaccinePayer administrationPayer : Payer) : Prop :=
+  vaccinePayer = .keeper ∧ administrationPayer = .keeper
+
+theorem costAllocation_iff_keeperPaysBoth (vaccinePayer administrationPayer : Payer) :
+    costAllocation vaccinePayer administrationPayer ↔
+      (vaccinePayer, administrationPayer) = (Payer.keeper, Payer.keeper) := by
+  simp [costAllocation]
+
+example : costAllocation .keeper .keeper := by
+  unfold costAllocation
+  decide
+
+example : ¬ costAllocation .keeper .other := by
+  unfold costAllocation
+  decide
+
+example : ¬ costAllocation .other .keeper := by
+  unfold costAllocation
+  decide
+
+/- 原文
+第十八条　农业农村和公安部门应当为犬只狂犬病免疫、养犬登记提供便民服务，犬只狂犬病免疫和养犬登记应当在同一场所办理。
+-/
+
+/- 全条行政便民服务与同场办理。农业农村和公安部门应当为狂犬病免疫和养犬登记提供便民服务，两项业务应在同一场所办理 -/
+def serviceArrangement {Venue : Type} (agricultureService policeService : Bool)
+    (immunizationVenue registrationVenue : Venue) : Prop :=
+  agricultureService = true ∧ policeService = true ∧
+    immunizationVenue = registrationVenue
+
+theorem serviceArrangement_iff_sameVenue {Venue : Type}
+    (immunizationVenue registrationVenue : Venue) :
+    serviceArrangement true true immunizationVenue registrationVenue ↔
+      immunizationVenue = registrationVenue := by
+  simp [serviceArrangement]
+
+example : serviceArrangement true true 1 1 := by
+  unfold serviceArrangement
+  decide
+
+example : ¬ serviceArrangement true true 1 2 := by
+  unfold serviceArrangement
+  decide
+
+example : ¬ serviceArrangement true false 1 1 := by
+  unfold serviceArrangement
+  decide
+
+end LocalLaw.«安徽省».«池州市».«池州市养犬管理条例».Extra9

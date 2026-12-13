@@ -65,3 +65,37 @@ example : hotlineAction true false = .promptReferral := by decide
 example : hotlineAction false true ≠ .directAnswerOrHandling := by decide
 
 end LocalLaw.«河南省».«安阳市».«安阳市政务服务条例»
+
+
+/- 《安阳市政务服务条例》
+安阳市人民代表大会常务委员会 · 索引公布日 2021-10-25，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817d4c44ae017d508f53830c27
+-/
+
+namespace LocalLaw.«河南省».«安阳市».«安阳市政务服务条例».Extra7
+
+/- 原文
+第七条　发展改革、工业和信息化、公安、民政、自然资源和规划、生态环境、交通运输、市场监督管理、卫生健康、商务、教育、农业农村、司法行政、住房城乡建设、人力资源社会保障等部门和公用企事业单位（以下统称政务服务有关部门），按照各自职责做好政务服务工作。
+-/
+
+/- 政务服务有关部门及其职责范围。列举部门、同类其他部门和公用企事业单位在各自职责内负有做好政务服务工作的义务。 -/
+inductive ServiceEntity where
+  | developmentReform | industryInformation | publicSecurity | civilAffairs
+  | naturalResourcesPlanning | ecologyEnvironment | transport | marketRegulation
+  | health | commerce | education | agricultureRural | judicialAdministration
+  | housingUrbanRural | humanResourcesSocialSecurity | otherRelevantDepartment
+  | publicUtility | other
+
+def owesServicePerformance (entity : ServiceEntity) (withinOwnMandate : Bool) : Bool :=
+  match entity with
+  | .other => false
+  | _ => withinOwnMandate
+
+theorem publicUtilityWithinMandate :
+    owesServicePerformance .publicUtility true = true := by rfl
+
+example : owesServicePerformance .education true = true := by rfl
+example : owesServicePerformance .education false = false := by rfl
+example : owesServicePerformance .other true = false := by rfl
+
+end LocalLaw.«河南省».«安阳市».«安阳市政务服务条例».Extra7

@@ -57,3 +57,31 @@ example : ¬ correctableConstructionFine false true false 750 := by
   decide
 
 end LocalLaw.«河南省».«许昌市».«许昌市城乡规划条例»
+
+
+/- 《许昌市城乡规划条例》
+许昌市人民代表大会常务委员会 · 索引公布日 2025-12-23，施行日 2025-12-23
+https://flk.npc.gov.cn/detail?id=ff8081819b697220019b9cc971603837
+-/
+
+namespace LocalLaw.«河南省».«许昌市».«许昌市城乡规划条例».Extra9
+
+/- 原文
+第九条　城乡规划中交通、绿化、水利、电力、热力、燃气、通信、教育、文物、消防、给排水、广播电视、医疗卫生、环境卫生、环境保护、地下空间及人民防空、防灾减灾等专项规划，由行业主管部门会同城乡规划等相关主管部门共同组织编制，报本级人民政府审批。
+-/
+
+/- 城乡规划专项规划的共同组织编制和报批程序。以交通、绿化等城乡专项规划的共通程序为范围。行业主管部门应会同城乡规划等相关主管部门共同组织编制，并报本级人民政府审批。 -/
+def specialPlanProcedure
+    (jointlyOrganizedWithRelevantAuthorities submittedToSameLevelGovernment : Bool) : Bool :=
+  jointlyOrganizedWithRelevantAuthorities && submittedToSameLevelGovernment
+
+theorem specialPlanProcedureIff (jointlyOrganized submitted : Bool) :
+    specialPlanProcedure jointlyOrganized submitted = true ↔
+      jointlyOrganized = true ∧ submitted = true := by
+  cases jointlyOrganized <;> cases submitted <;> decide
+
+example : specialPlanProcedure true true = true := by decide
+example : specialPlanProcedure true false = false := by decide
+example : specialPlanProcedure false true = false := by decide
+
+end LocalLaw.«河南省».«许昌市».«许昌市城乡规划条例».Extra9

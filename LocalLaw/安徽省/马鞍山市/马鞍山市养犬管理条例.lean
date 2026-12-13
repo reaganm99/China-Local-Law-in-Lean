@@ -62,3 +62,39 @@ example : dogBreedingProhibitedBySecondParagraph false true true = false := by d
 example : dogBreedingProhibitedBySecondParagraph true true false = false := by decide
 
 end LocalLaw.«安徽省».«马鞍山市».«马鞍山市养犬管理条例»
+
+
+/- 《马鞍山市养犬管理条例》
+马鞍山市人民代表大会常务委员会 · 索引公布日 2022-10-08，施行日 2022-10-08
+https://flk.npc.gov.cn/detail?id=ff808181844230ec01844fb4bb4b31f6
+-/
+
+namespace LocalLaw.«安徽省».«马鞍山市».«马鞍山市养犬管理条例».Extra9
+
+/- 原文
+第九条　本市行政区域内，对犬只依法实行狂犬病免疫制度。犬只犬龄满三个月或者免疫间隔期满前，养犬人应当携带犬只到犬只免疫点进行狂犬病疫苗免疫接种，取得犬只狂犬病免疫证明。
+-/
+
+/- 本市行政区域内犬只的养犬人。犬龄满三个月或免疫间隔即将届满时，养犬人须取得犬只狂犬病免疫证明。仅建模证明义务。 -/
+def «犬只免疫证明应取得» («在本市» : Bool) («犬龄月数» : Nat)
+    («免疫间隔即将届满» : Bool) : Prop :=
+  «在本市» = true ∧ (3 ≤ «犬龄月数» ∨ «免疫间隔即将届满» = true)
+
+theorem certificate_due_at_three_months :
+    «犬只免疫证明应取得» true 3 false := by
+  unfold «犬只免疫证明应取得»
+  decide
+
+example : «犬只免疫证明应取得» true 2 true := by
+  unfold «犬只免疫证明应取得»
+  decide
+
+example : ¬ «犬只免疫证明应取得» true 2 false := by
+  unfold «犬只免疫证明应取得»
+  decide
+
+example : ¬ «犬只免疫证明应取得» false 3 true := by
+  unfold «犬只免疫证明应取得»
+  decide
+
+end LocalLaw.«安徽省».«马鞍山市».«马鞍山市养犬管理条例».Extra9

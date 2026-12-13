@@ -65,3 +65,40 @@ example : farmHouseholdKind 49 50 = .smallholder := by
   decide
 
 end LocalLaw.«辽宁省».«锦州市».«锦州市畜禽养殖污染防治条例»
+
+
+/- 《锦州市畜禽养殖污染防治条例》
+锦州市人民代表大会常务委员会 · 索引公布日 2026-08-04，施行日 2026-08-15
+https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a0bd9f08dd79dc
+-/
+
+namespace LocalLaw.«辽宁省».«锦州市».«锦州市畜禽养殖污染防治条例».Extra16
+
+/- 原文
+第十六条　染疫畜禽以及染疫畜禽排泄物、染疫畜禽产品、病死或者死因不明的畜禽尸体等病害畜禽养殖废弃物，应当依法进行处理，不得随意处置。
+-/
+
+/- 病害畜禽养殖废弃物处置义务。所列病害畜禽养殖废弃物以及属于同类的其他废弃物，应当依法处理，不得随意处置。 -/
+inductive LivestockWaste where
+  | infectedAnimal | infectedAnimalExcreta | infectedAnimalProduct
+  | carcassDeadFromDisease | carcassUnknownCause | otherDiseasedWaste | other
+
+def coveredWaste : LivestockWaste → Bool
+  | .other => false
+  | _ => true
+
+def article16Satisfied (waste : LivestockWaste)
+    (handledAccordingToLaw arbitrarilyDisposed : Bool) : Bool :=
+  !coveredWaste waste || (handledAccordingToLaw && !arbitrarilyDisposed)
+
+theorem arbitraryDisposalFails (waste : LivestockWaste)
+    (covered : coveredWaste waste = true) :
+    article16Satisfied waste true true = false := by
+  simp [article16Satisfied, covered]
+
+example : article16Satisfied .carcassUnknownCause true false = true := by decide
+example : article16Satisfied .infectedAnimalProduct true true = false := by decide
+example : article16Satisfied .otherDiseasedWaste false false = false := by decide
+example : article16Satisfied .other false false = true := by decide
+
+end LocalLaw.«辽宁省».«锦州市».«锦州市畜禽养殖污染防治条例».Extra16

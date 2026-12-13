@@ -33,3 +33,28 @@ example : ¬ municipalWorksCompliant true true false true true true := by
   decide
 
 end LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市市容和环境卫生管理条例»
+
+
+/- 《齐齐哈尔市市容和环境卫生管理条例》
+齐齐哈尔市人民代表大会常务委员会 · 索引公布日 2022-08-30，施行日 2022-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9f60183d3f7adea37c9
+-/
+
+namespace LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市市容和环境卫生管理条例».Extra3
+
+/- 原文
+第三条　本市市容和环境卫生工作，实行统一领导、分级负责、公众参与、社会监督、绿色安全的原则。
+-/
+
+/- 市容和环境卫生工作原则。实行统一领导、分级负责、公众参与、社会监督、绿色安全。 -/
+def sanitationPrinciples (unifiedLeadership tieredResponsibility publicParticipation socialOversight greenSafety : Bool) : Bool :=
+  unifiedLeadership && tieredResponsibility && publicParticipation && socialOversight && greenSafety
+
+theorem sanitationPrinciplesTogether (unifiedLeadership tieredResponsibility publicParticipation socialOversight greenSafety : Bool) :
+    sanitationPrinciples unifiedLeadership tieredResponsibility publicParticipation socialOversight greenSafety = true ↔ unifiedLeadership = true ∧ tieredResponsibility = true ∧ publicParticipation = true ∧ socialOversight = true ∧ greenSafety = true := by
+  simp [sanitationPrinciples, Bool.and_eq_true, and_assoc]
+
+example : sanitationPrinciples true true true true true = true := by decide
+example : sanitationPrinciples true true true true false = false := by decide
+
+end LocalLaw.«黑龙江省».«齐齐哈尔市».«齐齐哈尔市市容和环境卫生管理条例».Extra3

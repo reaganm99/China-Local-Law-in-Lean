@@ -30,3 +30,28 @@ example : remaining true true true 30 = none := by decide
 example : remaining true false false 29 = none := by decide
 
 end LocalLaw.«山东省».«聊城市».«草案征求意见»
+
+
+/- 《聊城市制定地方性法规条例》
+聊城市人民代表大会 · 索引公布日 2017-03-30，施行日 2017-03-30
+https://flk.npc.gov.cn/detail?id=4028abcc6127779301612824e3e06735
+-/
+
+namespace LocalLaw.«山东省».«聊城市».«聊城市制定地方性法规条例».Extra9
+
+/- 原文
+第九条　制定地方性法规，对上位法已经明确规定的内容，一般不作重复性规定。
+-/
+
+/- 制定地方性法规时，上位法已明确规定的内容。对已有明确上位法规定的拟订内容，一般不作重复性规定。以通常情形为前提。 -/
+def ordinaryDuplicationIssue (superiorLawClear repeatsContent : Bool) : Bool :=
+  superiorLawClear && repeatsContent
+
+theorem ordinaryDraftAvoidsDuplication (repeatsContent : Bool) :
+    ordinaryDuplicationIssue true repeatsContent = repeatsContent := rfl
+
+example : ordinaryDuplicationIssue true true = true := by decide
+example : ordinaryDuplicationIssue true false = false := by decide
+example : ordinaryDuplicationIssue false true = false := by decide
+
+end LocalLaw.«山东省».«聊城市».«聊城市制定地方性法规条例».Extra9

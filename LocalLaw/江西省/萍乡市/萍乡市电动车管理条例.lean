@@ -81,3 +81,32 @@ example : ¬ parkingCondition True False False True := by
   decide
 
 end LocalLaw.«江西省».«萍乡市».«萍乡市电动车管理条例»
+
+
+/- 《萍乡市电动车管理条例》
+萍乡市人民代表大会常务委员会 · 索引公布日 2022-10-13，施行日 2023-01-01
+https://flk.npc.gov.cn/detail?id=ff808181864a5e45018653ff6cd6450b
+-/
+
+namespace LocalLaw.«江西省».«萍乡市».«萍乡市电动车管理条例».Extra14
+
+/- 原文
+第十四条　取得临时通行标志的电动车上道路行驶，除遵守本条例第十三条规定外，还应当遵守相关法律、法规、规章的规定。
+-/
+
+/- 持临时通行标志的电动车上道路行驶。本条同时要求遵守本条例第十三条和相关法律、法规、规章；适用性与已确认的遵守情况分别输入。 -/
+def satisfiesArticle14
+    (hasTemporarySign onRoad compliesWithArticle13 compliesWithOtherRules : Bool) : Bool :=
+  !(hasTemporarySign && onRoad) || (compliesWithArticle13 && compliesWithOtherRules)
+
+theorem temporarySignRoadUseRequiresBoth (article13 otherRules : Bool) :
+    satisfiesArticle14 true true article13 otherRules = (article13 && otherRules) := by
+  rfl
+
+example : satisfiesArticle14 true true true true = true := by decide
+example : satisfiesArticle14 true true true false = false := by decide
+example : satisfiesArticle14 true true false true = false := by decide
+example : satisfiesArticle14 false true false false = true := by decide
+example : satisfiesArticle14 true false false false = true := by decide
+
+end LocalLaw.«江西省».«萍乡市».«萍乡市电动车管理条例».Extra14

@@ -39,3 +39,39 @@ example : commercialConversionRequirements true false true = false := rfl
 example : commercialConversionRequirements false true true = false := rfl
 
 end LocalLaw.«山东省».«潍坊市».«潍坊市物业管理条例»
+
+
+/- 《潍坊市物业管理条例》
+潍坊市人民代表大会常务委员会 · 索引公布日 2022-01-21，施行日 2022-03-01
+https://flk.npc.gov.cn/detail?id=ff8081817f214a63017f24dadc0e1fc2
+-/
+
+namespace LocalLaw.«山东省».«潍坊市».«潍坊市物业管理条例».Extra78
+
+/- 原文
+第七十八条　村民委员会的物业管理职责参照本条例规定的居民委员会职责执行。
+-/
+
+/- 村民委员会的物业管理职责参照。对村民委员会处理的物业管理职责，采用本条例居民委员会职责作为参照依据。 -/
+inductive Committee where
+  | villagers | residents
+
+inductive DutyReference where
+  | residentsCommitteeProvisions
+  deriving DecidableEq
+
+def dutyReferenceUnderArticle78 (committee : Committee)
+    (propertyManagement : Bool) : Option DutyReference :=
+  match committee, propertyManagement with
+  | .villagers, true => some .residentsCommitteeProvisions
+  | _, _ => none
+
+theorem villagePropertyDutyUsesResidentsRules :
+    dutyReferenceUnderArticle78 .villagers true = some .residentsCommitteeProvisions :=
+  rfl
+
+example : dutyReferenceUnderArticle78 .villagers false = none := rfl
+example : dutyReferenceUnderArticle78 .residents true = none := rfl
+example : (dutyReferenceUnderArticle78 .villagers true).isSome = true := rfl
+
+end LocalLaw.«山东省».«潍坊市».«潍坊市物业管理条例».Extra78

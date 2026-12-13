@@ -60,3 +60,67 @@ example : usesListedMinorCorrectionMethod false true false = true := rfl
 example : usesListedMinorCorrectionMethod false false false = false := rfl
 
 end LocalLaw.«河南省».«南阳市».«南阳市优化营商环境条例»
+
+
+/- 《南阳市优化营商环境条例》
+南阳市人民代表大会常务委员会 · 索引公布日 2022-09-08，施行日 2022-10-01
+https://flk.npc.gov.cn/detail?id=ff8081818364d9030183836ac8f859d9
+-/
+
+namespace LocalLaw.«河南省».«南阳市».«南阳市优化营商环境条例».Extra6
+
+/- 原文
+第六条　市、县(市）、区人民政府应当建立健全优化营商环境考核和激励机制，将优化营商环境工作纳入绩效考核体系，对做出显著成绩的单位和个人按照有关规定给予表彰奖励。
+-/
+
+/- 市、县（市）、区人民政府。建立健全营商环境考核和激励机制，将工作纳入绩效考核，对成绩显著的单位和个人按有关规定给予表彰奖励。 -/
+def assessmentImplemented (mechanism performanceReview significantAchievement
+    eligibleUnderRules recognition : Bool) : Bool :=
+  mechanism && performanceReview &&
+    (!(significantAchievement && eligibleUnderRules) || recognition)
+
+theorem assessmentRequiresRecognition :
+    assessmentImplemented true true true true false = false := by decide
+
+example : assessmentImplemented true true true true true = true := by decide
+example : assessmentImplemented true false false false false = false := by decide
+example : assessmentImplemented true true false true false = true := by decide
+
+/- 原文
+第十一条　市、县(市）、区人民政府应当发挥政府引导作用，加强产业生态链建设，完善产业体系布局，降低市场主体采购、运输、生产、流通和交易成本，增强本地区产业发展的便利化水平。
+-/
+
+/- 市、县（市）、区人民政府。政府发挥引导作用，加强产业生态链、完善产业布局，降低采购、运输、生产、流通和交易成本，提高本地区产业发展便利化水平。 -/
+def industrialDevelopmentImplemented (governmentGuidance ecosystem layout procurement
+    transport production circulation transactions convenience : Bool) : Bool :=
+  governmentGuidance && ecosystem && layout && procurement && transport &&
+    production && circulation && transactions && convenience
+
+theorem circulationCostIsIncluded :
+    industrialDevelopmentImplemented true true true true true true false true true =
+      false := by decide
+
+example : industrialDevelopmentImplemented true true true true true true true true true =
+    true := by decide
+example : industrialDevelopmentImplemented true true true true true true true true false =
+    false := by decide
+
+/- 原文
+第十九条　市、县(市）、区人民政府可以设立创业投资引导基金，引导社会各类资本投资经济社会发展的重点领域和薄弱环节，支持外部性强、基础性、带动性、战略性特征明显的产业领域及中小企业创业成长，落实财政金融支持返乡创业政策。
+-/
+
+/- 市、县（市）、区人民政府设立创业投资引导基金。概括基金设立的可选择性及其引导资本、支持产业和中小企业、落实财政金融支持返乡创业政策的方向。 -/
+def fundDirectionsMet (established priorityFields weakLinks spillovers foundational
+    catalytic strategic smallBusinessGrowth returneePolicy : Bool) : Bool :=
+  !established || (priorityFields && weakLinks && spillovers && foundational &&
+    catalytic && strategic && smallBusinessGrowth && returneePolicy)
+
+theorem fundIncludesReturneePolicy :
+    fundDirectionsMet true true true true true true true true false = false := by decide
+
+example : fundDirectionsMet true true true true true true true true true = true := by decide
+example : fundDirectionsMet false false false false false false false false false =
+    true := by decide
+example : fundDirectionsMet true true true true true true true false true = false := by decide
+
+end LocalLaw.«河南省».«南阳市».«南阳市优化营商环境条例».Extra6

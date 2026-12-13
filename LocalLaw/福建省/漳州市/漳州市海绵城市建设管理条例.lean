@@ -42,3 +42,44 @@ example : article20_prohibitedFacilityAct .moveWarningSign true = false := by de
 example : article20_prohibitedFacilityAct .damage true = true := by decide
 
 end LocalLaw.«福建省».«漳州市».«漳州市海绵城市建设管理条例»
+
+
+/- 《漳州市海绵城市建设管理条例》
+漳州市人民代表大会常务委员会 · 索引公布日 2024-09-29，施行日 2025-01-01
+https://flk.npc.gov.cn/detail?id=ff808181927f12760192b7157e942754
+-/
+
+namespace LocalLaw.«福建省».«漳州市».«漳州市海绵城市建设管理条例».Extra29
+
+/- 原文
+第二十九条　本条例关于县（区）人民政府的职责，适用于各市属开发区（投资区）管理委员会。
+-/
+
+/- 海绵城市建设管理条例所规定的县（区）人民政府职责。将上述职责适用于各市属开发区和投资区管理委员会。 -/
+inductive Body where
+  | countyOrDistrictGovernment
+  | developmentZoneCommittee (municipal : Bool)
+  | investmentZoneCommittee (municipal : Bool)
+  | other
+
+def countyDutyApplies (isDutyUnderThisOrdinance : Bool) (body : Body) : Bool :=
+  isDutyUnderThisOrdinance &&
+    match body with
+    | .countyOrDistrictGovernment => true
+    | .developmentZoneCommittee municipal => municipal
+    | .investmentZoneCommittee municipal => municipal
+    | .other => false
+
+theorem city_zone_committees_share_county_duties (isDutyUnderThisOrdinance : Bool) :
+    countyDutyApplies isDutyUnderThisOrdinance (.developmentZoneCommittee true) =
+      countyDutyApplies isDutyUnderThisOrdinance .countyOrDistrictGovernment ∧
+    countyDutyApplies isDutyUnderThisOrdinance (.investmentZoneCommittee true) =
+      countyDutyApplies isDutyUnderThisOrdinance .countyOrDistrictGovernment := by
+  exact ⟨rfl, rfl⟩
+
+example : countyDutyApplies true (.developmentZoneCommittee true) = true := by decide
+example : countyDutyApplies true (.investmentZoneCommittee true) = true := by decide
+example : countyDutyApplies true (.developmentZoneCommittee false) = false := by decide
+example : countyDutyApplies false (.investmentZoneCommittee true) = false := by decide
+
+end LocalLaw.«福建省».«漳州市».«漳州市海绵城市建设管理条例».Extra29

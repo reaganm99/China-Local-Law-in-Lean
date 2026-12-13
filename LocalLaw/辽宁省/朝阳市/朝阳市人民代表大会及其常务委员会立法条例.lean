@@ -37,3 +37,37 @@ example : draftPublicationDue true true false = true := by decide
 example : draftPublicationDue true false false = false := by decide
 
 end LocalLaw.«辽宁省».«朝阳市».«朝阳市人民代表大会及其常务委员会立法条例»
+
+
+/- 《朝阳市人民代表大会及其常务委员会立法条例》
+朝阳市人民代表大会常务委员会 · 索引公布日 2019-03-30，施行日 2019-03-30
+https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016a8c4331f308bd
+-/
+
+namespace LocalLaw.«辽宁省».«朝阳市».«朝阳市人民代表大会及其常务委员会立法条例».Extra68
+
+/- 原文
+第六十八条　地方性法规的解释权属于市人民代表大会常务委员会。
+-/
+
+/- 朝阳市地方性法规的解释权归属。根据机关身份判断是否享有朝阳市地方性法规的解释权。 -/
+inductive CityBody where
+  | peoplesCongress
+  | standingCommittee
+  | peoplesGovernment
+  | other
+  deriving DecidableEq
+
+def hasLocalRegulationInterpretationPower : CityBody → Bool
+  | .standingCommittee => true
+  | _ => false
+
+theorem interpretationPowerIffStandingCommittee (body : CityBody) :
+    hasLocalRegulationInterpretationPower body = true ↔ body = .standingCommittee := by
+  cases body <;> simp [hasLocalRegulationInterpretationPower]
+
+example : hasLocalRegulationInterpretationPower .standingCommittee = true := by decide
+
+example : hasLocalRegulationInterpretationPower .peoplesCongress = false := by decide
+
+end LocalLaw.«辽宁省».«朝阳市».«朝阳市人民代表大会及其常务委员会立法条例».Extra68

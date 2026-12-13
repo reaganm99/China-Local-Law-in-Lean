@@ -40,3 +40,48 @@ example : followsListedHandling true true false = true := by decide
 example : followsListedHandling true false false = false := by decide
 
 end LocalLaw.«江西省».«抚州市».«抚州市养犬管理条例»
+
+
+/- 《抚州市养犬管理条例》
+抚州市人民代表大会常务委员会 · 索引公布日 2022-04-18，施行日 2022-05-01
+https://flk.npc.gov.cn/detail?id=ff808181864a5d91018653ecc0654ede
+-/
+
+namespace LocalLaw.«江西省».«抚州市».«抚州市养犬管理条例».Extra14
+
+/- 原文
+第十四条　本市实行犬只定期免疫接种狂犬病疫苗制度。
+犬只出生满三个月的，养犬人应当定期为犬只免疫接种狂犬病疫苗。免疫有效期届满前三十日内，养犬人应当重新对犬只免疫接种狂犬病疫苗。免疫接种费用由养犬人承担。
+-/
+
+/- 仅第二款末句。免疫接种费用由养犬人承担。 -/
+inductive CostBearer where
+  | keeper | serviceProvider
+  deriving DecidableEq
+
+def costAllocatedAsRequired (bearer : CostBearer) : Bool :=
+  match bearer with
+  | .keeper => true
+  | .serviceProvider => false
+
+theorem keeper_bears_cost (bearer : CostBearer) :
+    costAllocatedAsRequired bearer = true ↔ bearer = .keeper := by
+  cases bearer <;> decide
+
+example : costAllocatedAsRequired .keeper = true := rfl
+example : costAllocatedAsRequired .serviceProvider = false := rfl
+
+/- 原文
+第二十六条　犬只收留救助机构或者场所应当建立犬只健康检查、防疫、绝育、领养以及病死犬只无害化处理等管理制度，对收留的犬只采取必要的免疫、绝育、治疗等措施，及时将相关信息录入养犬管理服务信息系统。
+-/
+
+/- 仅相关信息录入义务。犬只收留救助机构或者场所须及时将相关信息录入养犬管理服务信息系统。 -/
+def informationDutyMet (entered timely : Bool) : Bool := entered && timely
+
+theorem late_entry_insufficient (entered : Bool) :
+    informationDutyMet entered false = false := by cases entered <;> rfl
+
+example : informationDutyMet true true = true := rfl
+example : informationDutyMet true false = false := rfl
+
+end LocalLaw.«江西省».«抚州市».«抚州市养犬管理条例».Extra14

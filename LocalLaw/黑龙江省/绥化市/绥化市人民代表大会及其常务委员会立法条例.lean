@@ -41,3 +41,61 @@ example : article76ProcedureTriggered true true true = true := rfl
 example : article76ProcedureTriggered true true false = false := rfl
 
 end LocalLaw.«黑龙江省».«绥化市».«绥化市人民代表大会及其常务委员会立法条例»
+
+
+/- 《绥化市人民代表大会及其常务委员会立法条例》
+绥化市人民代表大会 · 索引公布日 2025-04-03，施行日 2025-04-03
+https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0196a36d45192a79
+-/
+
+namespace LocalLaw.«黑龙江省».«绥化市».«绥化市人民代表大会及其常务委员会立法条例».Extra43
+
+/- 原文
+第四十三条　经市人民代表大会全体会议表决未获得通过的地方性法规案，如果提案人认为必须制定该地方性法规，可以依照本章规定的程序重新提出。
+-/
+
+/- 未通过的地方性法规案重新提出。经市人民代表大会全体会议表决未获通过的地方性法规案，提案人认为必须制定的，可以依本章规定程序重新提出。 -/
+inductive PlenaryVoteResult where
+  | notHeld | passed | failed
+
+def municipalBillResubmissionAllowed (localRegulationBill : Bool) (vote : PlenaryVoteResult)
+    (proposerConsidersNecessary followsChapterProcedure : Bool) : Bool :=
+  match vote with
+  | .failed => localRegulationBill && proposerConsidersNecessary && followsChapterProcedure
+  | .notHeld | .passed => false
+
+theorem failedBillMayBeResubmitted :
+    municipalBillResubmissionAllowed true .failed true true = true := by rfl
+
+example : municipalBillResubmissionAllowed true .failed true true = true := by decide
+example : municipalBillResubmissionAllowed true .failed true false = false := by decide
+example : municipalBillResubmissionAllowed true .notHeld true true = false := by decide
+
+/- 原文
+第七十三条　地方性法规在本市行政区域内具有法律效力，其效力高于本市人民政府规章。
+-/
+
+/- 地方性法规效力地域和层级。地方性法规在本市行政区域内具有法律效力，且高于本市人民政府规章。 -/
+inductive MunicipalNorm where
+  | localRegulation | governmentRule
+
+def municipalNormRank (norm : MunicipalNorm) : Nat :=
+  match norm with
+  | .localRegulation => 2
+  | .governmentRule => 1
+
+def localRegulationEffective (inCityAdministrativeArea : Bool) : Prop :=
+  inCityAdministrativeArea = true
+
+theorem municipalRegulationHasHigherForce :
+    localRegulationEffective true ∧
+      municipalNormRank .governmentRule < municipalNormRank .localRegulation := by
+  exact ⟨rfl, by decide⟩
+
+example : municipalNormRank .governmentRule < municipalNormRank .localRegulation := by decide
+example : ¬ municipalNormRank .localRegulation < municipalNormRank .governmentRule := by decide
+example : ¬ localRegulationEffective false := by
+  unfold localRegulationEffective
+  decide
+
+end LocalLaw.«黑龙江省».«绥化市».«绥化市人民代表大会及其常务委员会立法条例».Extra43

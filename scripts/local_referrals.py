@@ -167,6 +167,80 @@ example : ready_{tag} true true false (fun l _ _ => some (l != "{groups[0]}")) =
 example : ready_{tag} true true true (fun _ _ _ => some true) = false := by decide
 example : ready_{tag} false true false (fun _ _ _ => some true) = false := by decide'''
 
+EXTERNAL_FORMS={
+ '法律、行政法规、地方性法规':['法律','行政法规','地方性法规'],
+ '法律、行政法规和地方性法规':['法律','行政法规','地方性法规'],
+ '法律、行政法规、规章':['法律','行政法规','规章'],
+ '法律、行政法规和规章':['法律','行政法规','规章'],
+ '法律、法规、规章':['法律','法规','规章'],'法律、法规和规章':['法律','法规','规章'],
+ '法律法规规章':['法律','法规','规章'],'法律法规和规章':['法律','法规','规章'],
+ '法律、行政法规':['法律','行政法规'],'法律和行政法规':['法律','行政法规'],
+ '法律和法规':['法律','法规'],'法律、法规':['法律','法规'],'法律法规':['法律','法规'],
+ '法规、规章':['法规','规章']}
+EXTERNAL_HEAD='('+'|'.join(sorted(EXTERNAL_FORMS,key=len,reverse=True))+')'
+EXTERNAL_ITEM=re.compile(EXTERNAL_HEAD+r'(规定|禁止)的其他([一-龥]{1,18})')
+EXTERNAL_CONDITION=re.compile(EXTERNAL_HEAD+r'(?:对[一-龥]{1,20})?另有规定')
+EXTERNAL_ACTION=re.compile(r'(依照|按照|遵守|符合|适用|执行|依据|依照有关|按照有关|依照相关|按照相关|根据有关|按照国家有关|按有关|依照国家有关|按相关|依照国家|按照国家|根据相关|遵守有关|符合有关|执行有关)'+EXTERNAL_HEAD+r'(的?(?:有关|相关)?规定)?(执行|处理|办理|处罚|予以处罚|追究|实施|进行处理|给予处罚|予以处理|追究法律责任|承担|办理手续|予以惩处|处理的)?')
+EXTERNAL_KINDS={'兜底项列明的依据及事项类型','另有规定分支的适用入口','地方分句所引依据的类别与衔接方式'}
+KINDS.update(EXTERNAL_KINDS)
+EXTERNAL_INTRO='''import Std
+
+/- 只核对地方条款引用外部规范的一个环节。每次输入一项候选依据，类别按原文口径识别，同一事项及适用版本须事先核对。
+   兜底项另核其余列举范围，另有规定须有同一事项的特别规定。依据记录符合只表示可以进入本条的相应核对环节。
+   不推断一项依据足以代替全部适用依据，不判断优先顺序、后续行为、实际处罚或引用规范本身的效力。 -/
+namespace LocalLaw.Supplement
+
+'''
+def external_parts(q):
+    from consequence_checks import SKIP,FILTER,EXTRA
+    if any(p.search(q) for p in (SKIP,FILTER,EXTRA)):return
+    m=EXTERNAL_ITEM.fullmatch(q)
+    if m:
+        if re.search('军事|武装|生物|危险|安全防|监控|技术|袭击|恐怖|检验|保护区|具体|另有|禁止的|事项的|及其|以及|可以|应当|不得|违法的|或者|以外|^的|的规定|废物|毒|化学|危险|以|涉及|规定的|按照',m[3]):return
+        return ('兜底项列明的依据及事项类型',m[1],m[2]+'的其他'+m[3])
+    m=EXTERNAL_CONDITION.fullmatch(q)
+    if m and q==m[1]+'另有规定':return ('另有规定分支的适用入口',m[1],'同一事项另有规定')
+    m=EXTERNAL_ACTION.fullmatch(q)
+    if m and m[4]!='处理的':return ('地方分句所引依据的类别与衔接方式',m[2],m[1]+(m[3] or '')+(m[4] or ''))
+def external_select(text):
+    body=re.sub(r'[\s\u200b\ufeff]','',text.split('　',1)[1])
+    for seg in re.split('[。；;]',body):
+        for rx in (EXTERNAL_ITEM,EXTERNAL_CONDITION,EXTERNAL_ACTION):
+            for m in rx.finditer(seg):
+                q=m[0]
+                lead,tail=seg[:m.start()],seg[m.end():]
+                if body.count(q)!=1:continue
+                if re.search('是否|不得|违反|不再|不应|不予|无须|违反|不符合|未按|未依|不得|不能|可不|不受|免于|无需|不按照|未执行|未遵守|不遵守|不适用|未履行|不依照|不执行|不应当|相关法律|不予以|没有|[未非无不]$',lead):continue
+                if rx is EXTERNAL_ITEM and (tail and not tail.startswith(('，',',',']','。'))):continue
+                if rx is EXTERNAL_ACTION and tail and not tail.startswith(('，',',',']','。')):continue
+                if rx is EXTERNAL_CONDITION and not tail.startswith(('的','外','，','除外')):continue
+                if re.search('(?:或者|及|和|、|依据|适用|违反|有关的|相关的|法律|其他|另有|没有)$',lead) and rx is not EXTERNAL_ACTION:continue
+                info=external_parts(q)
+                if info:
+                    kind,src,role=info
+                    return [kind,q,[len(EXTERNAL_FORMS[src]),len(src),len(role)]]
+def external_render(tag,kind,quote):
+    label,src,role=external_parts(quote)
+    assert label==kind
+    levels=EXTERNAL_FORMS[src]
+    xs='['+', '.join('"'+t+'"' for t in levels)+']'
+    check={'兜底项列明的依据及事项类型':'outsideEnumeration','另有规定分支的适用入口':'specialRuleFound','地方分句所引依据的类别与衔接方式':'referenceApplies'}[label]
+    return f'''def sourceTypes_{tag} : List String := {xs}
+def sourceMatch_{tag} (sameMatter versionChecked {check} : Bool)
+    (category relation : String) : Bool :=
+  decide (sameMatter = true ∧ versionChecked = true ∧ {check} = true ∧
+    category ∈ sourceTypes_{tag} ∧ relation = "{role}")
+theorem rule_{tag} (m v p : Bool) (c r : String) :
+    sourceMatch_{tag} m v p c r = true ↔
+    m = true ∧ v = true ∧ p = true ∧ c ∈ sourceTypes_{tag} ∧ r = "{role}" := by
+  simp [sourceMatch_{tag}]
+example : sourceMatch_{tag} true true true "{levels[0]}" "{role}" = true := by decide
+example : sourceMatch_{tag} true true true "{levels[-1]}" "{role}" = true := by decide
+example : sourceMatch_{tag} true true true "内部工作报告" "{role}" = false := by decide
+example : sourceMatch_{tag} true true false "{levels[0]}" "{role}" = false := by decide
+example : sourceMatch_{tag} true false true "{levels[-1]}" "{role}" = false := by decide
+example : sourceMatch_{tag} true true true "{levels[0]}" "其他衔接事项" = false := by decide'''
+
 INTRO='''import LocalLaw.LocalReferrals
 
 /- 只核对本地转引事项的办理记录。事项的条件、主体、例外和程序均应按原文另核。
@@ -178,6 +252,7 @@ open LocalLaw.LocalReferrals
 
 '''
 def render_clause(tag,kind,quote):
+    if kind in EXTERNAL_KINDS:return external_render(tag,kind,quote)
     if kind in SOURCE_KINDS:return source_render(tag,kind,quote)
     typ,mode,who,link,basis,act=basis_parse(quote) if kind in BASIS_KINDS else cite_parse(quote) if kind in CITE_KINDS else parse(quote)
     assert typ==kind

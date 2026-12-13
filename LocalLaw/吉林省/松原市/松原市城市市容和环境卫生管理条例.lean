@@ -34,3 +34,35 @@ example : prohibitedVehicleWasteDisposal true true true false true = true := by 
 example : prohibitedVehicleWasteDisposal true true true false false = false := by decide
 
 end LocalLaw.«吉林省».«松原市».«松原市城市市容和环境卫生管理条例»
+
+
+/- 《松原市城市市容和环境卫生管理条例》
+松原市人民代表大会常务委员会 · 索引公布日 2021-12-01，施行日 2021-12-01
+https://flk.npc.gov.cn/detail?id=ff8081817e9b236f017e9e9a64860c2b
+-/
+
+namespace LocalLaw.«吉林省».«松原市».«松原市城市市容和环境卫生管理条例».Extra5
+
+/- 原文
+第五条　市、县（市、区)人民政府及其市容和环境卫生行政主管部门应当加强市容和环境卫生知识及其相关法律法规宣传，增强公民市容和环境卫生意识，提高公民的公共道德水平。
+-/
+
+/- 宣传义务。市、县（市、区）人民政府及其市容和环境卫生行政主管部门应当宣传市容环境卫生知识与相关法律法规，以增强意识并提高公共道德水平 -/
+inductive PublicityActor where
+  | municipalGovernment | countyLevelGovernment
+  | municipalSanitationDepartment | countyLevelSanitationDepartment | other
+  deriving DecidableEq
+
+def requiredPublicityMet (actor : PublicityActor) (knowledge regulations : Bool) : Bool :=
+  match actor with
+  | .other => true
+  | _ => knowledge && regulations
+
+theorem departmentKnowledgeAloneInsufficient :
+    requiredPublicityMet .municipalSanitationDepartment true false = false ∧
+    requiredPublicityMet .countyLevelSanitationDepartment true false = false := by decide
+
+example : requiredPublicityMet .countyLevelGovernment true true = true := by decide
+example : requiredPublicityMet .municipalGovernment false true = false := by decide
+
+end LocalLaw.«吉林省».«松原市».«松原市城市市容和环境卫生管理条例».Extra5

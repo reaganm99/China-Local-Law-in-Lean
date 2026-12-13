@@ -58,3 +58,37 @@ example : tenderInTime .completedSale 3 2 4 1 := by unfold tenderInTime; decide
 example : ¬ tenderInTime .notForSale 4 9 9 4 := by unfold tenderInTime; decide
 
 end LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市住宅物业管理条例»
+
+
+/- 《双鸭山市住宅物业管理条例》
+双鸭山市人民代表大会常务委员会 · 索引公布日 2021-06-25，施行日 2021-10-01
+https://flk.npc.gov.cn/detail?id=ff8081817bdd7fb7017be2cf84613831
+-/
+
+namespace LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市住宅物业管理条例».Extra12
+
+/- 原文
+第十二条　业主大会通过的管理规约和作出的决定，对全体业主、物业使用人具有约束力。
+-/
+
+/- 管理规约和决定的约束力。业主大会通过的管理规约和作出的决定，对全体业主及物业使用人有约束力。 -/
+inductive AssociationInstrument where
+  | rulesAdoptedByAssembly
+  | decisionMadeByAssembly
+  | other
+
+def assemblyInstrumentBinds
+    (instrument : AssociationInstrument) (owner propertyUser : Bool) : Bool :=
+  match instrument with
+  | .rulesAdoptedByAssembly | .decisionMadeByAssembly => owner || propertyUser
+  | .other => false
+
+theorem assembly_decision_binds_owners_and_users :
+    assemblyInstrumentBinds .decisionMadeByAssembly true false = true ∧
+    assemblyInstrumentBinds .decisionMadeByAssembly false true = true := by decide
+
+example : assemblyInstrumentBinds .rulesAdoptedByAssembly false true = true := by decide
+example : assemblyInstrumentBinds .decisionMadeByAssembly false false = false := by decide
+example : assemblyInstrumentBinds .other true true = false := by decide
+
+end LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市住宅物业管理条例».Extra12
