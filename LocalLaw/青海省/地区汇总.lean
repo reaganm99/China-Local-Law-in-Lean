@@ -1,4 +1,5 @@
 import LocalLaw.«青海省».«本级».«数值规则»
+import LocalLaw.«青海省».«本级».«条文节选»
 import LocalLaw.«青海省».«本级».«条文补录001»
 import LocalLaw.«青海省».«本级».«条文补录002»
 import LocalLaw.«青海省».«本级».«条文补录10001»
@@ -932,6 +933,7 @@ import LocalLaw.«青海省».«玉树藏族自治州».«玉树藏族自治州�
 import LocalLaw.«青海省».«玉树藏族自治州».«行为规范001»
 import LocalLaw.«青海省».«西宁市».«数值规则»
 import LocalLaw.«青海省».«西宁市».«施行日期»
+import LocalLaw.«青海省».«西宁市».«条文节选»
 import LocalLaw.«青海省».«西宁市».«条文补录001»
 import LocalLaw.«青海省».«西宁市».«条文补录10001»
 import LocalLaw.«青海省».«西宁市».«条文补录1001»

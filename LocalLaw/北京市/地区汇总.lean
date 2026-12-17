@@ -165,6 +165,7 @@ import LocalLaw.«北京市».«本级».«北京市集体合同条例»
 import LocalLaw.«北京市».«本级».«北京市非机动车管理条例»
 import LocalLaw.«北京市».«本级».«北京市非物质文化遗产条例»
 import LocalLaw.«北京市».«本级».«北京经济技术开发区条例»
+import LocalLaw.«北京市».«本级».«条文节选»
 import LocalLaw.«北京市».«本级».«条文补录001»
 import LocalLaw.«北京市».«本级».«条文补录002»
 import LocalLaw.«北京市».«本级».«条文补录10001»

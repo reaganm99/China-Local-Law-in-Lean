@@ -1,5 +1,6 @@
 import LocalLaw.«重庆市».«本级».«中国（重庆）自由贸易试验区条例»
 import LocalLaw.«重庆市».«本级».«数值规则»
+import LocalLaw.«重庆市».«本级».«条文节选»
 import LocalLaw.«重庆市».«本级».«条文补录001»
 import LocalLaw.«重庆市».«本级».«条文补录002»
 import LocalLaw.«重庆市».«本级».«条文补录003»

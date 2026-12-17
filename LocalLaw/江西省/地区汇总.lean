@@ -10,6 +10,7 @@ import LocalLaw.«江西省».«上饶市».«上饶市立法条例»
 import LocalLaw.«江西省».«上饶市».«上饶市道路交通安全条例»
 import LocalLaw.«江西省».«上饶市».«数值规则»
 import LocalLaw.«江西省».«上饶市».«施行日期»
+import LocalLaw.«江西省».«上饶市».«条文节选»
 import LocalLaw.«江西省».«上饶市».«条文补录001»
 import LocalLaw.«江西省».«上饶市».«条文补录1001»
 import LocalLaw.«江西省».«上饶市».«条文补录101»
@@ -274,6 +275,7 @@ import LocalLaw.«江西省».«南昌市».«南昌经济技术开发区条例�
 import LocalLaw.«江西省».«南昌市».«南昌高新技术产业开发区条例»
 import LocalLaw.«江西省».«南昌市».«数值规则»
 import LocalLaw.«江西省».«南昌市».«施行日期»
+import LocalLaw.«江西省».«南昌市».«条文节选»
 import LocalLaw.«江西省».«南昌市».«条文补录001»
 import LocalLaw.«江西省».«南昌市».«条文补录002»
 import LocalLaw.«江西省».«南昌市».«条文补录10001»
@@ -537,6 +539,7 @@ import LocalLaw.«江西省».«吉安市».«吉安市烟花爆竹燃放管理�
 import LocalLaw.«江西省».«吉安市».«吉安市立法条例»
 import LocalLaw.«江西省».«吉安市».«数值规则»
 import LocalLaw.«江西省».«吉安市».«施行日期»
+import LocalLaw.«江西省».«吉安市».«条文节选»
 import LocalLaw.«江西省».«吉安市».«条文补录001»
 import LocalLaw.«江西省».«吉安市».«条文补录10001»
 import LocalLaw.«江西省».«吉安市».«条文补录1001»
@@ -945,6 +948,7 @@ import LocalLaw.«江西省».«景德镇市».«景德镇市立法条例»
 import LocalLaw.«江西省».«景德镇市».«景德镇市道路交通安全管理条例»
 import LocalLaw.«江西省».«景德镇市».«景德镇市陶瓷文化传承创新条例»
 import LocalLaw.«江西省».«景德镇市».«景德镇市高岭-瑶里风景名胜区条例»
+import LocalLaw.«江西省».«景德镇市».«条文节选»
 import LocalLaw.«江西省».«景德镇市».«条文补录001»
 import LocalLaw.«江西省».«景德镇市».«条文补录1001»
 import LocalLaw.«江西省».«景德镇市».«条文补录101»
@@ -1048,6 +1052,7 @@ import LocalLaw.«江西省».«景德镇市».«条文补录9701»
 import LocalLaw.«江西省».«景德镇市».«条文补录9801»
 import LocalLaw.«江西省».«景德镇市».«行为规范001»
 import LocalLaw.«江西省».«本级».«数值规则»
+import LocalLaw.«江西省».«本级».«条文节选»
 import LocalLaw.«江西省».«本级».«条文补录001»
 import LocalLaw.«江西省».«本级».«条文补录002»
 import LocalLaw.«江西省».«本级».«条文补录003»
@@ -1430,6 +1435,7 @@ import LocalLaw.«江西省».«本级».«行为规范006»
 import LocalLaw.«江西省».«本级».«行为规范007»
 import LocalLaw.«江西省».«萍乡市».«数值规则»
 import LocalLaw.«江西省».«萍乡市».«施行日期»
+import LocalLaw.«江西省».«萍乡市».«条文节选»
 import LocalLaw.«江西省».«萍乡市».«条文补录001»
 import LocalLaw.«江西省».«萍乡市».«条文补录1001»
 import LocalLaw.«江西省».«萍乡市».«条文补录101»

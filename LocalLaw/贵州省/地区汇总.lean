@@ -9,6 +9,7 @@ import LocalLaw.«贵州省».«六盘水市».«六盘水市海绵城市建设�
 import LocalLaw.«贵州省».«六盘水市».«六盘水市集中式饮用水水源保护条例»
 import LocalLaw.«贵州省».«六盘水市».«数值规则»
 import LocalLaw.«贵州省».«六盘水市».«施行日期»
+import LocalLaw.«贵州省».«六盘水市».«条文节选»
 import LocalLaw.«贵州省».«六盘水市».«条文补录001»
 import LocalLaw.«贵州省».«六盘水市».«条文补录10001»
 import LocalLaw.«贵州省».«六盘水市».«条文补录1001»
@@ -202,6 +203,7 @@ import LocalLaw.«贵州省».«安顺市».«条文补录9701»
 import LocalLaw.«贵州省».«安顺市».«条文补录9901»
 import LocalLaw.«贵州省».«安顺市».«行为规范001»
 import LocalLaw.«贵州省».«本级».«数值规则»
+import LocalLaw.«贵州省».«本级».«条文节选»
 import LocalLaw.«贵州省».«本级».«条文补录001»
 import LocalLaw.«贵州省».«本级».«条文补录002»
 import LocalLaw.«贵州省».«本级».«条文补录003»
@@ -571,6 +573,7 @@ import LocalLaw.«贵州省».«本级».«贵州省人口与计划生育条例�
 import LocalLaw.«贵州省».«本级».«贵州省组织实施宪法宣誓制度办法»
 import LocalLaw.«贵州省».«毕节市».«数值规则»
 import LocalLaw.«贵州省».«毕节市».«施行日期»
+import LocalLaw.«贵州省».«毕节市».«条文节选»
 import LocalLaw.«贵州省».«毕节市».«条文补录001»
 import LocalLaw.«贵州省».«毕节市».«条文补录10001»
 import LocalLaw.«贵州省».«毕节市».«条文补录1001»
@@ -692,6 +695,7 @@ import LocalLaw.«贵州省».«毕节市».«毕节市餐厨垃圾管理条例�
 import LocalLaw.«贵州省».«毕节市».«行为规范001»
 import LocalLaw.«贵州省».«贵阳市».«数值规则»
 import LocalLaw.«贵州省».«贵阳市».«施行日期»
+import LocalLaw.«贵州省».«贵阳市».«条文节选»
 import LocalLaw.«贵州省».«贵阳市».«条文补录001»
 import LocalLaw.«贵州省».«贵阳市».«条文补录002»
 import LocalLaw.«贵州省».«贵阳市».«条文补录10001»
@@ -1212,6 +1216,7 @@ import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗�
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州立法条例»
 import LocalLaw.«贵州省».«黔东南苗族侗族自治州».«黔东南苗族侗族自治州隆里古城保护条例»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«施行日期»
+import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文节选»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录001»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录101»
 import LocalLaw.«贵州省».«黔南布依族苗族自治州».«条文补录10301»

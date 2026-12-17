@@ -391,6 +391,7 @@ import LocalLaw.«山西省».«大同市».«大同火山群保护条例»
 import LocalLaw.«山西省».«大同市».«恒山风景名胜区保护条例»
 import LocalLaw.«山西省».«大同市».«数值规则»
 import LocalLaw.«山西省».«大同市».«施行日期»
+import LocalLaw.«山西省».«大同市».«条文节选»
 import LocalLaw.«山西省».«大同市».«条文补录001»
 import LocalLaw.«山西省».«大同市».«条文补录10001»
 import LocalLaw.«山西省».«大同市».«条文补录1001»
@@ -666,6 +667,7 @@ import LocalLaw.«山西省».«太原市».«太原市道路交通安全管理�
 import LocalLaw.«山西省».«太原市».«太原市雷电灾害防御条例»
 import LocalLaw.«山西省».«太原市».«数值规则»
 import LocalLaw.«山西省».«太原市».«施行日期»
+import LocalLaw.«山西省».«太原市».«条文节选»
 import LocalLaw.«山西省».«太原市».«条文补录001»
 import LocalLaw.«山西省».«太原市».«条文补录002»
 import LocalLaw.«山西省».«太原市».«条文补录10001»
@@ -893,6 +895,7 @@ import LocalLaw.«山西省».«忻州市».«忻州市食品小作坊小经营�
 import LocalLaw.«山西省».«忻州市».«忻州市黄酒产业发展促进条例»
 import LocalLaw.«山西省».«忻州市».«数值规则»
 import LocalLaw.«山西省».«忻州市».«施行日期»
+import LocalLaw.«山西省».«忻州市».«条文节选»
 import LocalLaw.«山西省».«忻州市».«条文补录001»
 import LocalLaw.«山西省».«忻州市».«条文补录10001»
 import LocalLaw.«山西省».«忻州市».«条文补录1001»
@@ -1048,6 +1051,7 @@ import LocalLaw.«山西省».«晋中市».«晋中市电梯安全条例»
 import LocalLaw.«山西省».«晋中市».«晋中市禁止燃放烟花爆竹规定»
 import LocalLaw.«山西省».«晋中市».«晋中市集中式饮用水水源地保护条例»
 import LocalLaw.«山西省».«晋中市».«晋中市餐厨废弃物管理条例»
+import LocalLaw.«山西省».«晋中市».«条文节选»
 import LocalLaw.«山西省».«晋中市».«条文补录001»
 import LocalLaw.«山西省».«晋中市».«条文补录10001»
 import LocalLaw.«山西省».«晋中市».«条文补录1001»
@@ -1691,6 +1695,7 @@ import LocalLaw.«山西省».«本级».«山西省食品小作坊小经营店�
 import LocalLaw.«山西省».«本级».«山西省高速公路管理条例»
 import LocalLaw.«山西省».«本级».«山西省黄河流域生态保护和高质量发展条例»
 import LocalLaw.«山西省».«本级».«数值规则»
+import LocalLaw.«山西省».«本级».«条文节选»
 import LocalLaw.«山西省».«本级».«条文补录001»
 import LocalLaw.«山西省».«本级».«条文补录002»
 import LocalLaw.«山西省».«本级».«条文补录003»
@@ -2042,6 +2047,7 @@ import LocalLaw.«山西省».«本级».«行为规范007»
 import LocalLaw.«山西省».«本级».«行为规范008»
 import LocalLaw.«山西省».«运城市».«数值规则»
 import LocalLaw.«山西省».«运城市».«施行日期»
+import LocalLaw.«山西省».«运城市».«条文节选»
 import LocalLaw.«山西省».«运城市».«条文补录001»
 import LocalLaw.«山西省».«运城市».«条文补录10001»
 import LocalLaw.«山西省».«运城市».«条文补录1001»
@@ -2163,6 +2169,7 @@ import LocalLaw.«山西省».«运城市».«运城市盐湖保护条例»
 import LocalLaw.«山西省».«运城市».«运城市蒲津渡与蒲州故城遗址保护条例»
 import LocalLaw.«山西省».«长治市».«数值规则»
 import LocalLaw.«山西省».«长治市».«施行日期»
+import LocalLaw.«山西省».«长治市».«条文节选»
 import LocalLaw.«山西省».«长治市».«条文补录001»
 import LocalLaw.«山西省».«长治市».«条文补录10001»
 import LocalLaw.«山西省».«长治市».«条文补录1001»
@@ -2308,6 +2315,7 @@ import LocalLaw.«山西省».«长治市».«长治市见义勇为人员奖励�
 import LocalLaw.«山西省».«长治市».«长治市辛安泉饮用水水源地保护条例»
 import LocalLaw.«山西省».«阳泉市».«数值规则»
 import LocalLaw.«山西省».«阳泉市».«施行日期»
+import LocalLaw.«山西省».«阳泉市».«条文节选»
 import LocalLaw.«山西省».«阳泉市».«条文补录001»
 import LocalLaw.«山西省».«阳泉市».«条文补录10001»
 import LocalLaw.«山西省».«阳泉市».«条文补录1001»

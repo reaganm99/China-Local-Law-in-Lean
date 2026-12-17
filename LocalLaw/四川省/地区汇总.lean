@@ -340,6 +340,7 @@ import LocalLaw.«四川省».«南充市».«南充市生活垃圾管理条例�
 import LocalLaw.«四川省».«南充市».«南充市红色资源保护传承条例»
 import LocalLaw.«四川省».«南充市».«数值规则»
 import LocalLaw.«四川省».«南充市».«施行日期»
+import LocalLaw.«四川省».«南充市».«条文节选»
 import LocalLaw.«四川省».«南充市».«条文补录001»
 import LocalLaw.«四川省».«南充市».«条文补录10001»
 import LocalLaw.«四川省».«南充市».«条文补录1001»
@@ -1054,6 +1055,7 @@ import LocalLaw.«四川省».«成都市».«成都市行政执法责任制条�
 import LocalLaw.«四川省».«成都市».«成都市食用农产品质量安全条例»
 import LocalLaw.«四川省».«成都市».«数值规则»
 import LocalLaw.«四川省».«成都市».«施行日期»
+import LocalLaw.«四川省».«成都市».«条文节选»
 import LocalLaw.«四川省».«成都市».«条文补录001»
 import LocalLaw.«四川省».«成都市».«条文补录002»
 import LocalLaw.«四川省».«成都市».«条文补录10001»
@@ -1384,6 +1386,7 @@ import LocalLaw.«四川省».«本级».«四川省人民代表大会常务委�
 import LocalLaw.«四川省».«本级».«四川省宪法宣誓制度实施办法»
 import LocalLaw.«四川省».«本级».«四川省群众义务消防条例»
 import LocalLaw.«四川省».«本级».«数值规则»
+import LocalLaw.«四川省».«本级».«条文节选»
 import LocalLaw.«四川省».«本级».«条文补录001»
 import LocalLaw.«四川省».«本级».«条文补录002»
 import LocalLaw.«四川省».«本级».«条文补录003»
@@ -2263,6 +2266,7 @@ import LocalLaw.«四川省».«绵阳市».«绵阳市物业管理条例»
 import LocalLaw.«四川省».«绵阳市».«行为规范001»
 import LocalLaw.«四川省».«自贡市».«数值规则»
 import LocalLaw.«四川省».«自贡市».«施行日期»
+import LocalLaw.«四川省».«自贡市».«条文节选»
 import LocalLaw.«四川省».«自贡市».«条文补录001»
 import LocalLaw.«四川省».«自贡市».«条文补录10001»
 import LocalLaw.«四川省».«自贡市».«条文补录1001»

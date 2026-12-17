@@ -509,6 +509,7 @@ import LocalLaw.«陕西省».«延安市».«延安市非物质文化遗产条�
 import LocalLaw.«陕西省».«延安市».«延安市魏长城保护条例»
 import LocalLaw.«陕西省».«延安市».«数值规则»
 import LocalLaw.«陕西省».«延安市».«施行日期»
+import LocalLaw.«陕西省».«延安市».«条文节选»
 import LocalLaw.«陕西省».«延安市».«条文补录001»
 import LocalLaw.«陕西省».«延安市».«条文补录1001»
 import LocalLaw.«陕西省».«延安市».«条文补录10101»
@@ -622,6 +623,7 @@ import LocalLaw.«陕西省».«延安市».«条文补录9801»
 import LocalLaw.«陕西省».«延安市».«条文补录9901»
 import LocalLaw.«陕西省».«延安市».«行为规范001»
 import LocalLaw.«陕西省».«本级».«数值规则»
+import LocalLaw.«陕西省».«本级».«条文节选»
 import LocalLaw.«陕西省».«本级».«条文补录001»
 import LocalLaw.«陕西省».«本级».«条文补录002»
 import LocalLaw.«陕西省».«本级».«条文补录003»

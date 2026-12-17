@@ -207,6 +207,7 @@ import LocalLaw.«河北省».«唐山市».«唐山市集中式饮用水水源�
 import LocalLaw.«河北省».«唐山市».«唐山市预防未成年人犯罪条例»
 import LocalLaw.«河北省».«唐山市».«数值规则»
 import LocalLaw.«河北省».«唐山市».«施行日期»
+import LocalLaw.«河北省».«唐山市».«条文节选»
 import LocalLaw.«河北省».«唐山市».«条文补录001»
 import LocalLaw.«河北省».«唐山市».«条文补录002»
 import LocalLaw.«河北省».«唐山市».«条文补录10001»
@@ -644,6 +645,7 @@ import LocalLaw.«河北省».«承德市».«承德市野外用火管理规定�
 import LocalLaw.«河北省».«承德市».«承德市非物质文化遗产保护与利用条例»
 import LocalLaw.«河北省».«承德市».«数值规则»
 import LocalLaw.«河北省».«承德市».«施行日期»
+import LocalLaw.«河北省».«承德市».«条文节选»
 import LocalLaw.«河北省».«承德市».«条文补录001»
 import LocalLaw.«河北省».«承德市».«条文补录10001»
 import LocalLaw.«河北省».«承德市».«条文补录1001»
@@ -767,6 +769,7 @@ import LocalLaw.«河北省».«本级».«中国（河北）自由贸易试验�
 import LocalLaw.«河北省».«本级».«塞罕坝森林草原防火条例»
 import LocalLaw.«河北省».«本级».«承德避暑山庄及周围寺庙保护管理条例»
 import LocalLaw.«河北省».«本级».«数值规则»
+import LocalLaw.«河北省».«本级».«条文节选»
 import LocalLaw.«河北省».«本级».«条文补录001»
 import LocalLaw.«河北省».«本级».«条文补录002»
 import LocalLaw.«河北省».«本级».«条文补录003»
@@ -1712,6 +1715,7 @@ import LocalLaw.«河北省».«石家庄市».«石家庄高新技术产业开�
 import LocalLaw.«河北省».«石家庄市».«行为规范001»
 import LocalLaw.«河北省».«秦皇岛市».«数值规则»
 import LocalLaw.«河北省».«秦皇岛市».«施行日期»
+import LocalLaw.«河北省».«秦皇岛市».«条文节选»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录001»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录10001»
 import LocalLaw.«河北省».«秦皇岛市».«条文补录1001»
@@ -1994,6 +1998,7 @@ import LocalLaw.«河北省».«衡水市».«衡水市非物质文化遗产保�
 import LocalLaw.«河北省».«衡水市».«衡水湖水质保护条例»
 import LocalLaw.«河北省».«邢台市».«数值规则»
 import LocalLaw.«河北省».«邢台市».«施行日期»
+import LocalLaw.«河北省».«邢台市».«条文节选»
 import LocalLaw.«河北省».«邢台市».«条文补录001»
 import LocalLaw.«河北省».«邢台市».«条文补录1001»
 import LocalLaw.«河北省».«邢台市».«条文补录101»

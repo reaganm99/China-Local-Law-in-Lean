@@ -1052,6 +1052,7 @@ import LocalLaw.«河南省».«新乡市».«条文补录9601»
 import LocalLaw.«河南省».«新乡市».«条文补录9701»
 import LocalLaw.«河南省».«新乡市».«行为规范001»
 import LocalLaw.«河南省».«本级».«数值规则»
+import LocalLaw.«河南省».«本级».«条文节选»
 import LocalLaw.«河南省».«本级».«条文补录001»
 import LocalLaw.«河南省».«本级».«条文补录002»
 import LocalLaw.«河南省».«本级».«条文补录003»

@@ -328,6 +328,7 @@ import LocalLaw.«湖南省».«张家界市».«张家界市爱国卫生条例�
 import LocalLaw.«湖南省».«张家界市».«张家界市野外用火管理规定»
 import LocalLaw.«湖南省».«张家界市».«数值规则»
 import LocalLaw.«湖南省».«张家界市».«施行日期»
+import LocalLaw.«湖南省».«张家界市».«条文节选»
 import LocalLaw.«湖南省».«张家界市».«条文补录001»
 import LocalLaw.«湖南省».«张家界市».«条文补录10001»
 import LocalLaw.«湖南省».«张家界市».«条文补录1001»
@@ -547,6 +548,7 @@ import LocalLaw.«湖南省».«怀化市».«条文补录9701»
 import LocalLaw.«湖南省».«怀化市».«条文补录9901»
 import LocalLaw.«湖南省».«怀化市».«行为规范001»
 import LocalLaw.«湖南省».«本级».«数值规则»
+import LocalLaw.«湖南省».«本级».«条文节选»
 import LocalLaw.«湖南省».«本级».«条文补录001»
 import LocalLaw.«湖南省».«本级».«条文补录002»
 import LocalLaw.«湖南省».«本级».«条文补录003»
@@ -1777,6 +1779,7 @@ import LocalLaw.«湖南省».«郴州市».«郴州市文明行为促进条例�
 import LocalLaw.«湖南省».«郴州市».«郴州市苏仙岭—万华岩风景名胜区保护条例»
 import LocalLaw.«湖南省».«长沙市».«数值规则»
 import LocalLaw.«湖南省».«长沙市».«施行日期»
+import LocalLaw.«湖南省».«长沙市».«条文节选»
 import LocalLaw.«湖南省».«长沙市».«条文补录001»
 import LocalLaw.«湖南省».«长沙市».«条文补录10001»
 import LocalLaw.«湖南省».«长沙市».«条文补录1001»

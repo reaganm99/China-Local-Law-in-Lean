@@ -146,6 +146,7 @@ import LocalLaw.«西藏自治区».«拉萨市».«拉萨市绿化条例»
 import LocalLaw.«西藏自治区».«拉萨市».«拉萨市网格化服务管理条例»
 import LocalLaw.«西藏自治区».«拉萨市».«数值规则»
 import LocalLaw.«西藏自治区».«拉萨市».«施行日期»
+import LocalLaw.«西藏自治区».«拉萨市».«条文节选»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录001»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录10001»
 import LocalLaw.«西藏自治区».«拉萨市».«条文补录1001»
@@ -443,6 +444,7 @@ import LocalLaw.«西藏自治区».«昌都市».«昌都市爱国卫生管理�
 import LocalLaw.«西藏自治区».«昌都市».«昌都市红色资源保护传承条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市芒康盐井古盐田保护条例»
 import LocalLaw.«西藏自治区».«昌都市».«昌都市饮用水水源地保护条例»
+import LocalLaw.«西藏自治区».«昌都市».«条文节选»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录001»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录10001»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录1001»
@@ -545,6 +547,7 @@ import LocalLaw.«西藏自治区».«昌都市».«条文补录9701»
 import LocalLaw.«西藏自治区».«昌都市».«条文补录9801»
 import LocalLaw.«西藏自治区».«昌都市».«行为规范001»
 import LocalLaw.«西藏自治区».«本级».«数值规则»
+import LocalLaw.«西藏自治区».«本级».«条文节选»
 import LocalLaw.«西藏自治区».«本级».«条文补录001»
 import LocalLaw.«西藏自治区».«本级».«条文补录002»
 import LocalLaw.«西藏自治区».«本级».«条文补录10001»

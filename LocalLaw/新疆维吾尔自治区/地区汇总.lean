@@ -25,6 +25,7 @@ import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«乌鲁木齐�
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«乌鲁木齐高新技术产业开发区管理条例»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«数值规则»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«施行日期»
+import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文节选»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录001»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录10001»
 import LocalLaw.«新疆维吾尔自治区».«乌鲁木齐市».«条文补录1001»
@@ -208,6 +209,7 @@ import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊�
 import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«伊犁河谷生态环境保护条例»
 import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«库鲁斯台草原生态保护条例»
 import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«施行日期»
+import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«条文节选»
 import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«条文补录001»
 import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«条文补录10001»
 import LocalLaw.«新疆维吾尔自治区».«伊犁哈萨克自治州».«条文补录101»
@@ -455,6 +457,7 @@ import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«克拉玛依�
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«克拉玛依市石油工业遗产保护条例»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«数值规则»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«施行日期»
+import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文节选»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录001»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录1001»
 import LocalLaw.«新疆维吾尔自治区».«克拉玛依市».«条文补录101»
@@ -1412,6 +1415,7 @@ import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治�
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区预防未成年人犯罪条例»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区食品小作坊、小餐饮店、小食杂店和食品摊贩管理条例»
 import LocalLaw.«新疆维吾尔自治区».«本级».«新疆维吾尔自治区高速公路条例»
+import LocalLaw.«新疆维吾尔自治区».«本级».«条文节选»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录001»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录10001»
 import LocalLaw.«新疆维吾尔自治区».«本级».«条文补录1001»

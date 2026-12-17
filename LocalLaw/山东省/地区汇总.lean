@@ -718,6 +718,7 @@ import LocalLaw.«山东省».«本级».«山东省关于执行《国务院关�
 import LocalLaw.«山东省».«本级».«山东省地方政府规章设定罚款限额规定»
 import LocalLaw.«山东省».«本级».«山东省基本农田保护条例»
 import LocalLaw.«山东省».«本级».«数值规则»
+import LocalLaw.«山东省».«本级».«条文节选»
 import LocalLaw.«山东省».«本级».«条文补录001»
 import LocalLaw.«山东省».«本级».«条文补录002»
 import LocalLaw.«山东省».«本级».«条文补录003»
@@ -1387,6 +1388,7 @@ import LocalLaw.«山东省».«泰安市».«泰山风景名胜区生态保护�
 import LocalLaw.«山东省».«泰安市».«行为规范001»
 import LocalLaw.«山东省».«济南市».«数值规则»
 import LocalLaw.«山东省».«济南市».«施行日期»
+import LocalLaw.«山东省».«济南市».«条文节选»
 import LocalLaw.«山东省».«济南市».«条文补录001»
 import LocalLaw.«山东省».«济南市».«条文补录002»
 import LocalLaw.«山东省».«济南市».«条文补录10001»
@@ -1799,6 +1801,7 @@ import LocalLaw.«山东省».«济宁市».«济宁市鱼台大米保护管理�
 import LocalLaw.«山东省».«济宁市».«行为规范001»
 import LocalLaw.«山东省».«淄博市».«数值规则»
 import LocalLaw.«山东省».«淄博市».«施行日期»
+import LocalLaw.«山东省».«淄博市».«条文节选»
 import LocalLaw.«山东省».«淄博市».«条文补录001»
 import LocalLaw.«山东省».«淄博市».«条文补录002»
 import LocalLaw.«山东省».«淄博市».«条文补录10001»
@@ -2003,6 +2006,7 @@ import LocalLaw.«山东省».«淄博市».«淄博市院前医疗急救管理�
 import LocalLaw.«山东省».«淄博市».«行为规范001»
 import LocalLaw.«山东省».«滨州市».«数值规则»
 import LocalLaw.«山东省».«滨州市».«施行日期»
+import LocalLaw.«山东省».«滨州市».«条文节选»
 import LocalLaw.«山东省».«滨州市».«条文补录001»
 import LocalLaw.«山东省».«滨州市».«条文补录10001»
 import LocalLaw.«山东省».«滨州市».«条文补录1001»
@@ -2304,6 +2308,7 @@ import LocalLaw.«山东省».«潍坊市».«潍坊市青州古城保护条例�
 import LocalLaw.«山东省».«潍坊市».«行为规范001»
 import LocalLaw.«山东省».«烟台市».«数值规则»
 import LocalLaw.«山东省».«烟台市».«施行日期»
+import LocalLaw.«山东省».«烟台市».«条文节选»
 import LocalLaw.«山东省».«烟台市».«条文补录001»
 import LocalLaw.«山东省».«烟台市».«条文补录10001»
 import LocalLaw.«山东省».«烟台市».«条文补录1001»
@@ -2724,6 +2729,7 @@ import LocalLaw.«山东省».«菏泽市».«菏泽市餐厨废弃物管理条�
 import LocalLaw.«山东省».«菏泽市».«行为规范001»
 import LocalLaw.«山东省».«青岛市».«数值规则»
 import LocalLaw.«山东省».«青岛市».«施行日期»
+import LocalLaw.«山东省».«青岛市».«条文节选»
 import LocalLaw.«山东省».«青岛市».«条文补录001»
 import LocalLaw.«山东省».«青岛市».«条文补录002»
 import LocalLaw.«山东省».«青岛市».«条文补录10001»

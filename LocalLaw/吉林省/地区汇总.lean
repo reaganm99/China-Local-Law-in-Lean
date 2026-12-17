@@ -247,6 +247,7 @@ import LocalLaw.«吉林省».«四平市».«四平市黑土地保护条例»
 import LocalLaw.«吉林省».«四平市».«四平玉米主食化产业促进条例»
 import LocalLaw.«吉林省».«四平市».«数值规则»
 import LocalLaw.«吉林省».«四平市».«施行日期»
+import LocalLaw.«吉林省».«四平市».«条文节选»
 import LocalLaw.«吉林省».«四平市».«条文补录001»
 import LocalLaw.«吉林省».«四平市».«条文补录10001»
 import LocalLaw.«吉林省».«四平市».«条文补录1001»
@@ -447,6 +448,7 @@ import LocalLaw.«吉林省».«本级».«吉林省少数民族教育条例»
 import LocalLaw.«吉林省».«本级».«吉林省流动人口计划生育工作若干规定»
 import LocalLaw.«吉林省».«本级».«吉林省组织实施宪法宣誓制度办法»
 import LocalLaw.«吉林省».«本级».«数值规则»
+import LocalLaw.«吉林省».«本级».«条文节选»
 import LocalLaw.«吉林省».«本级».«条文补录001»
 import LocalLaw.«吉林省».«本级».«条文补录002»
 import LocalLaw.«吉林省».«本级».«条文补录003»
@@ -832,6 +834,7 @@ import LocalLaw.«吉林省».«本级».«行为规范008»
 import LocalLaw.«吉林省».«本级».«长春经济技术开发区管理条例»
 import LocalLaw.«吉林省».«松原市».«数值规则»
 import LocalLaw.«吉林省».«松原市».«施行日期»
+import LocalLaw.«吉林省».«松原市».«条文节选»
 import LocalLaw.«吉林省».«松原市».«条文补录001»
 import LocalLaw.«吉林省».«松原市».«条文补录1001»
 import LocalLaw.«吉林省».«松原市».«条文补录101»
@@ -1491,6 +1494,7 @@ import LocalLaw.«吉林省».«通化市».«通化市燃放烟花爆竹安全�
 import LocalLaw.«吉林省».«通化市».«通化市社区治理促进条例»
 import LocalLaw.«吉林省».«长春市».«数值规则»
 import LocalLaw.«吉林省».«长春市».«施行日期»
+import LocalLaw.«吉林省».«长春市».«条文节选»
 import LocalLaw.«吉林省».«长春市».«条文补录001»
 import LocalLaw.«吉林省».«长春市».«条文补录002»
 import LocalLaw.«吉林省».«长春市».«条文补录10001»

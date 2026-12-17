@@ -1163,3 +1163,196 @@ def generate(file, city, inv, ids, names, out, imports, module):
         code.extend(supplements)
     out[path] = ''.join(code)+'end LocalLaw.Duty\n'
     imports.add(module(path))
+
+
+# 没有可靠连续条号的归档文本。按原文字符位置登记，一个版本只选一项。
+EXCERPT = '条文节选'
+LAYOUT = re.compile(r'[\s\ufeff\u200b\ue000-\uf8ff#*>_\\]|(?:\]\{\.[a-z]+\})|\[')
+
+
+def excerpt_model(kind, quote, args):
+    """返回目录标签、判定内容、带类型的参数、计算式和边界实例。"""
+    from datetime import date, timedelta
+
+    def check(ok):
+        if not ok:
+            raise ValueError((kind, quote, args))
+
+    def conjunction(label, note, fields, disjunction=False):
+        check(2 <= len(fields) <= 6 and len(set(fields)) == len(fields))
+        join = ' || ' if disjunction else ' && '
+        base = ['false' if disjunction else 'true'] * len(fields)
+        opposite = 'true' if disjunction else 'false'
+        cases = [(' '.join(base), base[0])]
+        for n in range(len(fields)):
+            other = base.copy()
+            other[n] = opposite
+            cases.append((' '.join(other), opposite))
+        return label, note, [(x, 'Bool') for x in fields], join.join('«'+x+'»' for x in fields), cases
+
+    def numeric(label, note, params, expr, tests):
+        expr = re.sub(r'[一-龥]+', lambda m: '«'+m[0]+'»', expr)
+        return label, note, [(x, 'Bool' if x.startswith('是否') else 'Nat') for x in params.split()], 'decide ('+expr+')', tests
+
+    if kind == '范围':
+        area, subject = args
+        check(area in quote and subject in quote and ('适用本' in quote or '适用于' in quote))
+        return conjunction('适用范围', '只判断节选中的地域和事项或对象是否同时符合。',
+                           ['属于'+area+'所指地域', '属于所列对象或事项_'+subject])
+    if kind in ('并列', '任选'):
+        any_of = kind == '任选'
+        return conjunction(args[0], '所列输入至少一项成立。' if any_of else '只核对下列要素是否同时具备。', args[1:], any_of)
+    if kind == '交接':
+        check('尚未修改' in quote or '修改之前' in quote)
+        check('调整到位' in quote and '继续承担' in quote)
+        return conjunction('原机关继续承担职责', '只判断机构改革过渡期间原机关继续承担职责的分支。',
+                           ['属于方案调整的职责', '相关法规尚未修改', '职责尚未调整到位'])
+    if kind == '行为':
+        who, mode, action = args
+        check(quote[:-1] == who+mode+action and mode in ('应当','要','必须','不得','应'))
+        banned = mode == '不得'
+        label = '禁止' if banned else ('工作要求' if mode == '要' else '行为要求')
+        note = f'主体为{who}。仅核对“{mode}”的方向。行为按整段输入。主体不符、适用性不明或缺少事实时返回 none。'
+        fields = [('主体为'+who, 'Bool'), ('已确认适用', 'Bool'), ('行为_'+action, 'Option Bool')]
+        fact = '«行为_'+action+'»'
+        expr = 'if «主体为'+who+'» && «已确认适用» then\n    '+fact+('.map Bool.not' if banned else '')+'\n  else none'
+        tests = [('true true (some true)', 'some false' if banned else 'some true'),
+                 ('true true (some false)', 'some true' if banned else 'some false'),
+                 ('true true none','none'), ('false true (some true)','none'), ('true false (some false)','none')]
+        return label, note, fields, expr, tests
+    if kind == '数值':
+        label, unit, sign, value = args
+        check(sign in ('=', '≥', '≤', '<') and type(value) is int and value > 0)
+        tests = []
+        for x in (value-1, value, value+1):
+            valid = {'=':x == value,'≥':x >= value,'≤':x <= value,'<':x < value}[sign]
+            tests.append((str(x),str(valid).lower()))
+        return numeric(label, '仅核对此处的数值和单位，适用情形另核。', unit, f'{unit} {sign} {value}', tests)
+    if kind == '日期':
+        day, label = args
+        d = date.fromisoformat(day)
+        check(f'自{d.year}年{d.month}月{d.day}日起' in quote)
+        value = day.replace('-', '')
+        before = (d-timedelta(days=1)).strftime('%Y%m%d')
+        return numeric(label, '仅比较原文所列日期。输入为有效公历日期 YYYYMMDD。', '查询日期',
+                       '查询日期 ≥ '+value, [(before,'false'),(value,'true'),((d+timedelta(days=1)).strftime('%Y%m%d'),'true')])
+    if kind == '事件':
+        event, = args
+        check(event in ('公布之日','发布之日','通过之日') and '自'+event+'起' in quote)
+        return numeric('自'+event+'起算', '以原文指定事件的实际日期为输入，只判断是否已到起始日期。',
+                       event+' 查询日期',event+' ≤ 查询日期',
+                       [('20200102 20200101','false'),('20200102 20200102','true'),('20200102 20200103','true')])
+    if kind == '期间':
+        end, = args
+        d = date.fromisoformat(f'{end//10000:04}-{end//100%100:02}-{end%100:02}')
+        check('自公布之日起' in quote and f'至{d.year}年{d.month}月{d.day}日' in quote)
+        a,b = str(end-1),str(end)
+        after = (d+timedelta(days=1)).strftime('%Y%m%d')
+        return numeric('公布日至规定期限', '只核对所列起止日，含首尾两日。', '公布日期 查询日期',
+                       f'公布日期 ≤ 查询日期 ∧ 查询日期 ≤ {b}',
+                       [(b+' '+a,'false'),(a+' '+a,'true'),(a+' '+b,'true'),(a+' '+after,'false')])
+    if kind == '纪念日':
+        year,month,day = args
+        check(f'{month}月{day}日' in quote and (not year or f'{year}年起' in quote))
+        params = '年份 月份 日' if year else '月份 日'
+        prefix = f'年份 ≥ {year} ∧ ' if year else ''
+        t = f'{month} {day}'
+        tests = [(t,'true'),(f'{month} {day-1}','false'),(f'{month-1} {day}','false')]
+        if year:
+            tests = [(f'{year-1} '+t,'false')]+[(f'{year} '+a,b) for a,b in tests]
+        return numeric('节日或纪念日','核对节选中指定的日期。',params,prefix+f'月份 = {month} ∧ 日 = {day}',tests)
+    if kind == '座椅':
+        return numeric('儿童安全座椅使用义务','判断后排规范使用义务是否触发。身体原因包含疾病。','是否所列成人携带 是否小型或微型载客汽车 周岁 是否因身体原因无法使用',
+                       '是否所列成人携带 = true ∧ 是否小型或微型载客汽车 = true ∧ 周岁 < 4 ∧ 是否因身体原因无法使用 = false',
+                       [('true true 3 false','true'),('true true 4 false','false'),('true true 3 true','false'),
+                        ('false true 3 false','false'),('true false 3 false','false')])
+    if kind == '植树':
+        return numeric('年度义务植树','只判断进入所列义务范围且年度棵数符合区间，范围外也返回 false。性别按原文两档输入。','是否当地条件具备 是否有劳动能力 是否男性 周岁 年植树棵数',
+                       '是否当地条件具备 = true ∧ 是否有劳动能力 = true ∧ 18 ≤ 周岁 ∧ 周岁 ≤ (if 是否男性 then 60 else 55) ∧ 3 ≤ 年植树棵数 ∧ 年植树棵数 ≤ 5',
+                       [('true true true 60 3','true'),('true true false 55 5','true'),('true true false 56 4','false'),
+                        ('true true true 61 4','false'),('true true false 17 3','false'),('true false true 40 3','false'),
+                        ('true true false 18 2','false'),('true true true 18 6','false')])
+    if kind == '旧规':
+        return numeric('日照间距旧规可选条件','只判断办理后续规划许可时，原文所列的三种既有事实是否有一项在界日前发生。','是否后续规划许可 是否界日前按核准条件拆迁或征收 是否界日前取得出让手续 是否界日前取得用地规划许可证',
+                       '是否后续规划许可 = true ∧ (是否界日前按核准条件拆迁或征收 = true ∨ 是否界日前取得出让手续 = true ∨ 是否界日前取得用地规划许可证 = true)',
+                       [('true true false false','true'),('true false true false','true'),('true false false true','true'),
+                        ('true false false false','false'),('false true true true','false')])
+    if kind == '议案':
+        return numeric('代表提出议案','只判断会议期间代表提出议案的两种途径。','是否在会议期间 附议人数 是否以代表团名义',
+                       '是否在会议期间 = true ∧ (附议人数 ≥ 3 ∨ 是否以代表团名义 = true)',
+                       [('true 3 false','true'),('true 2 false','false'),('true 0 true','true'),('false 3 true','false')])
+    if kind == '两档上限':
+        return numeric('设定罚款的两档上限','仅判断普通情形及原文四类特别情形的金额上限。','是否所列特别情形 拟设罚款元',
+                       '拟设罚款元 ≤ (if 是否所列特别情形 then 100000 else 50000)',
+                       [('false 50000','true'),('false 50001','false'),('true 100000','true'),('true 100001','false')])
+    if kind == '退休费':
+        return numeric('退休费上限','以同一期间、同一单位的金额作比较。','原工资分 提高后退休费分',
+                       '提高后退休费分 ≤ 原工资分',[('100 99','true'),('100 100','true'),('100 101','false')])
+    if kind == '罚款幅度':
+        return numeric('可处罚款的幅度','选择罚款时，仅检查金额区间。','罚款元',
+                       '1000 ≤ 罚款元 ∧ 罚款元 ≤ 30000',[('999','false'),('1000','true'),('30000','true'),('30001','false')])
+    raise ValueError(kind)
+
+
+def generate_excerpts(file, city, inv, ids, names, out, imports, module):
+    from texts import dest, id_of
+
+    path = file.with_suffix('.lean')
+    chunks = ['''import Std
+
+/- 本文件按归档版本和原文位置选译。每段只检验注明的条件，未列要素须另核。
+原文省略空白和排版标记。布尔输入均由调用者按原文核实，日期输入为有效公历日期。
+检查结果不判断整部法规的效力或个案法律后果。
+-/
+''']
+    items = json.loads(file.read_text())
+    if not items:
+        raise ValueError(file)
+    for entry in items:
+        uid, title = entry['id'], entry['title']
+        key = city, title
+        law = inv[key]
+        if ids[uid] != key or law['n'] or law['model'] or 'excerpt' in law:
+            raise ValueError((file, key, uid))
+        data = dest(file.parts[1], law['archive_city'], title).read_bytes()
+        if id_of(data) != uid or hashlib.sha256(data).hexdigest() != entry['sha256']:
+            raise ValueError(('版本校验失败', key))
+        raw = data.decode('utf-8')
+        start, end, quote = entry['start'],entry['end'],entry['text']
+        if not (raw.index('\n---\n')+5 <= start < end <= len(raw)) or LAYOUT.sub('', raw[start:end]).replace('||','') != quote:
+            raise ValueError(('原文位置不符', key))
+        line = raw.count('\n',0,start)+1
+        label, note, fields, expr, cases = excerpt_model(entry['kind'],quote,entry['args'])
+        if any(bad in s for s in [title, quote, label, note]+[f for f,_ in fields]
+               for bad in ('/-','-/','«','»','\n','\r')):
+            raise ValueError(('节选含特殊字符',key))
+        ns = 'LocalLaw.Excerpts.V'+uid
+        name = ns+'.checks'
+        if name in names or len({b for _,b in cases}) < 2:
+            raise ValueError(name)
+        names.add(name)
+        lean_line = sum(s.count('\n') for s in chunks)+2
+        law['excerpt'] = path, line, lean_line, label
+        params = '\n    '.join(f'(«{f}» : {t})' for f,t in fields)
+        result = 'Option Bool' if entry['kind']=='行为' else 'Bool'
+        tests = ' ∧\n    '.join(f'checkRule {a} = {b}' for a,b in cases)
+        chunks.append(f'''
+/- 《{title}》 · 原文第 {line} 行起
+{law["source"]}
+{quote}
+
+{label}。{note}
+-/
+namespace {ns}
+
+def checkRule
+    {params} : {result} :=
+  {expr}
+
+theorem checks :
+    {tests} := by decide
+
+end {ns}
+''')
+    imports.add(module(path))
+    out[path] = ''.join(chunks)

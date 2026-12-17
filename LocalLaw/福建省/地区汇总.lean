@@ -13,6 +13,7 @@ import LocalLaw.«福建省».«三明市».«三明市泰宁历史文化名城�
 import LocalLaw.«福建省».«三明市».«三明市海绵城市规划建设管理条例»
 import LocalLaw.«福建省».«三明市».«数值规则»
 import LocalLaw.«福建省».«三明市».«施行日期»
+import LocalLaw.«福建省».«三明市».«条文节选»
 import LocalLaw.«福建省».«三明市».«条文补录001»
 import LocalLaw.«福建省».«三明市».«条文补录10001»
 import LocalLaw.«福建省».«三明市».«条文补录1001»
@@ -128,6 +129,7 @@ import LocalLaw.«福建省».«南平市».«南平市革命旧址保护利用�
 import LocalLaw.«福建省».«南平市».«南平市饮用水水源保护办法»
 import LocalLaw.«福建省».«南平市».«数值规则»
 import LocalLaw.«福建省».«南平市».«施行日期»
+import LocalLaw.«福建省».«南平市».«条文节选»
 import LocalLaw.«福建省».«南平市».«条文补录001»
 import LocalLaw.«福建省».«南平市».«条文补录10001»
 import LocalLaw.«福建省».«南平市».«条文补录1001»
@@ -413,6 +415,7 @@ import LocalLaw.«福建省».«宁德市».«宁德市霍童溪流域保护条�
 import LocalLaw.«福建省».«宁德市».«宁德市饮用水水源地保护条例»
 import LocalLaw.«福建省».«宁德市».«数值规则»
 import LocalLaw.«福建省».«宁德市».«施行日期»
+import LocalLaw.«福建省».«宁德市».«条文节选»
 import LocalLaw.«福建省».«宁德市».«条文补录001»
 import LocalLaw.«福建省».«宁德市».«条文补录10001»
 import LocalLaw.«福建省».«宁德市».«条文补录1001»
@@ -522,6 +525,7 @@ import LocalLaw.«福建省».«宁德市».«条文补录9601»
 import LocalLaw.«福建省».«宁德市».«条文补录9701»
 import LocalLaw.«福建省».«宁德市».«行为规范001»
 import LocalLaw.«福建省».«本级».«数值规则»
+import LocalLaw.«福建省».«本级».«条文节选»
 import LocalLaw.«福建省».«本级».«条文补录001»
 import LocalLaw.«福建省».«本级».«条文补录002»
 import LocalLaw.«福建省».«本级».«条文补录003»
@@ -901,6 +905,7 @@ import LocalLaw.«福建省».«本级».«行为规范007»
 import LocalLaw.«福建省».«泉州市».«“泉州：宋元中国的世界海洋商贸中心”世界遗产保护管理条例»
 import LocalLaw.«福建省».«泉州市».«数值规则»
 import LocalLaw.«福建省».«泉州市».«施行日期»
+import LocalLaw.«福建省».«泉州市».«条文节选»
 import LocalLaw.«福建省».«泉州市».«条文补录001»
 import LocalLaw.«福建省».«泉州市».«条文补录10001»
 import LocalLaw.«福建省».«泉州市».«条文补录1001»
@@ -1148,6 +1153,7 @@ import LocalLaw.«福建省».«漳州市».«漳州水仙花保护管理办法�
 import LocalLaw.«福建省».«漳州市».«行为规范001»
 import LocalLaw.«福建省».«福州市».«数值规则»
 import LocalLaw.«福建省».«福州市».«施行日期»
+import LocalLaw.«福建省».«福州市».«条文节选»
 import LocalLaw.«福建省».«福州市».«条文补录001»
 import LocalLaw.«福建省».«福州市».«条文补录10001»
 import LocalLaw.«福建省».«福州市».«条文补录1001»
@@ -1387,6 +1393,7 @@ import LocalLaw.«福建省».«福州市».«福清融侨经济技术开发区�
 import LocalLaw.«福建省».«福州市».«行为规范001»
 import LocalLaw.«福建省».«莆田市».«数值规则»
 import LocalLaw.«福建省».«莆田市».«施行日期»
+import LocalLaw.«福建省».«莆田市».«条文节选»
 import LocalLaw.«福建省».«莆田市».«条文补录001»
 import LocalLaw.«福建省».«莆田市».«条文补录10001»
 import LocalLaw.«福建省».«莆田市».«条文补录1001»
@@ -1504,6 +1511,7 @@ import LocalLaw.«福建省».«莆田市».«莆田市莆仙戏保护传承条�
 import LocalLaw.«福建省».«莆田市».«行为规范001»
 import LocalLaw.«福建省».«龙岩市».«数值规则»
 import LocalLaw.«福建省».«龙岩市».«施行日期»
+import LocalLaw.«福建省».«龙岩市».«条文节选»
 import LocalLaw.«福建省».«龙岩市».«条文补录001»
 import LocalLaw.«福建省».«龙岩市».«条文补录10001»
 import LocalLaw.«福建省».«龙岩市».«条文补录1001»

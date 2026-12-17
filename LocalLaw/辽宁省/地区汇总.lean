@@ -13,6 +13,7 @@ import LocalLaw.«辽宁省».«丹东市».«丹东市草莓产业发展促进�
 import LocalLaw.«辽宁省».«丹东市».«丹东鸭绿江口湿地国家级自然保护区管理条例»
 import LocalLaw.«辽宁省».«丹东市».«数值规则»
 import LocalLaw.«辽宁省».«丹东市».«施行日期»
+import LocalLaw.«辽宁省».«丹东市».«条文节选»
 import LocalLaw.«辽宁省».«丹东市».«条文补录001»
 import LocalLaw.«辽宁省».«丹东市».«条文补录10001»
 import LocalLaw.«辽宁省».«丹东市».«条文补录1001»
@@ -193,6 +194,7 @@ import LocalLaw.«辽宁省».«大连市».«大连金石滩国家旅游度假�
 import LocalLaw.«辽宁省».«大连市».«大连高新技术产业园区条例»
 import LocalLaw.«辽宁省».«大连市».«数值规则»
 import LocalLaw.«辽宁省».«大连市».«施行日期»
+import LocalLaw.«辽宁省».«大连市».«条文节选»
 import LocalLaw.«辽宁省».«大连市».«条文补录001»
 import LocalLaw.«辽宁省».«大连市».«条文补录10001»
 import LocalLaw.«辽宁省».«大连市».«条文补录1001»
@@ -429,6 +431,7 @@ import LocalLaw.«辽宁省».«抚顺市».«抚顺市节约能源条例»
 import LocalLaw.«辽宁省».«抚顺市».«抚顺市非税收入管理条例»
 import LocalLaw.«辽宁省».«抚顺市».«数值规则»
 import LocalLaw.«辽宁省».«抚顺市».«施行日期»
+import LocalLaw.«辽宁省».«抚顺市».«条文节选»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录001»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录10001»
 import LocalLaw.«辽宁省».«抚顺市».«条文补录1001»
@@ -729,6 +732,7 @@ import LocalLaw.«辽宁省».«本溪市».«本溪市观音阁水库饮用水�
 import LocalLaw.«辽宁省».«本溪市».«本溪市野生鱼类保护条例»
 import LocalLaw.«辽宁省».«本溪市».«本溪市非税收入管理条例»
 import LocalLaw.«辽宁省».«本溪市».«本溪湖工业遗产群保护条例»
+import LocalLaw.«辽宁省».«本溪市».«条文节选»
 import LocalLaw.«辽宁省».«本溪市».«条文补录001»
 import LocalLaw.«辽宁省».«本溪市».«条文补录10001»
 import LocalLaw.«辽宁省».«本溪市».«条文补录1001»
@@ -892,6 +896,7 @@ import LocalLaw.«辽宁省».«本溪市».«条文补录9901»
 import LocalLaw.«辽宁省».«本溪市».«行为规范001»
 import LocalLaw.«辽宁省».«本级».«中国（辽宁）自由贸易试验区条例»
 import LocalLaw.«辽宁省».«本级».«数值规则»
+import LocalLaw.«辽宁省».«本级».«条文节选»
 import LocalLaw.«辽宁省».«本级».«条文补录001»
 import LocalLaw.«辽宁省».«本级».«条文补录002»
 import LocalLaw.«辽宁省».«本级».«条文补录003»
@@ -1630,6 +1635,7 @@ import LocalLaw.«辽宁省».«沈阳市».«沈阳市邮政管理条例»
 import LocalLaw.«辽宁省».«沈阳市».«行为规范001»
 import LocalLaw.«辽宁省».«盘锦市».«数值规则»
 import LocalLaw.«辽宁省».«盘锦市».«施行日期»
+import LocalLaw.«辽宁省».«盘锦市».«条文节选»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录001»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录1001»
 import LocalLaw.«辽宁省».«盘锦市».«条文补录101»
@@ -1749,6 +1755,7 @@ import LocalLaw.«辽宁省».«盘锦市».«盘锦市节约用水条例»
 import LocalLaw.«辽宁省».«盘锦市».«行为规范001»
 import LocalLaw.«辽宁省».«营口市».«数值规则»
 import LocalLaw.«辽宁省».«营口市».«施行日期»
+import LocalLaw.«辽宁省».«营口市».«条文节选»
 import LocalLaw.«辽宁省».«营口市».«条文补录001»
 import LocalLaw.«辽宁省».«营口市».«条文补录10001»
 import LocalLaw.«辽宁省».«营口市».«条文补录1001»
@@ -2126,6 +2133,7 @@ import LocalLaw.«辽宁省».«辽阳市».«辽阳市汤河水库饮用水水�
 import LocalLaw.«辽宁省».«辽阳市».«辽阳市生活垃圾分类管理条例»
 import LocalLaw.«辽宁省».«铁岭市».«数值规则»
 import LocalLaw.«辽宁省».«铁岭市».«施行日期»
+import LocalLaw.«辽宁省».«铁岭市».«条文节选»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录001»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录10001»
 import LocalLaw.«辽宁省».«铁岭市».«条文补录1001»

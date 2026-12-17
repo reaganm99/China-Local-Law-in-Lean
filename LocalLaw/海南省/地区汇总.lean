@@ -13,6 +13,7 @@ import LocalLaw.«海南省».«三亚市».«三亚市餐饮业油烟污染防�
 import LocalLaw.«海南省».«三亚市».«三沙市人民代表大会常务委员会议事规则»
 import LocalLaw.«海南省».«三亚市».«数值规则»
 import LocalLaw.«海南省».«三亚市».«施行日期»
+import LocalLaw.«海南省».«三亚市».«条文节选»
 import LocalLaw.«海南省».«三亚市».«条文补录001»
 import LocalLaw.«海南省».«三亚市».«条文补录10001»
 import LocalLaw.«海南省».«三亚市».«条文补录1001»
@@ -255,6 +256,7 @@ import LocalLaw.«海南省».«儋州市».«条文补录9101»
 import LocalLaw.«海南省».«儋州市».«条文补录9701»
 import LocalLaw.«海南省».«儋州市».«行为规范001»
 import LocalLaw.«海南省».«本级».«数值规则»
+import LocalLaw.«海南省».«本级».«条文节选»
 import LocalLaw.«海南省».«本级».«条文补录001»
 import LocalLaw.«海南省».«本级».«条文补录002»
 import LocalLaw.«海南省».«本级».«条文补录003»
@@ -584,6 +586,7 @@ import LocalLaw.«海南省».«本级».«行为规范003»
 import LocalLaw.«海南省».«本级».«行为规范004»
 import LocalLaw.«海南省».«海口市».«数值规则»
 import LocalLaw.«海南省».«海口市».«施行日期»
+import LocalLaw.«海南省».«海口市».«条文节选»
 import LocalLaw.«海南省».«海口市».«条文补录001»
 import LocalLaw.«海南省».«海口市».«条文补录002»
 import LocalLaw.«海南省».«海口市».«条文补录10001»

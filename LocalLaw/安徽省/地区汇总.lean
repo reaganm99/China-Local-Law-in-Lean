@@ -451,6 +451,7 @@ import LocalLaw.«安徽省».«安庆市».«安庆市长江江豚保护条例�
 import LocalLaw.«安徽省».«安庆市».«安庆市黄梅戏保护传承条例»
 import LocalLaw.«安徽省».«安庆市».«数值规则»
 import LocalLaw.«安徽省».«安庆市».«施行日期»
+import LocalLaw.«安徽省».«安庆市».«条文节选»
 import LocalLaw.«安徽省».«安庆市».«条文补录001»
 import LocalLaw.«安徽省».«安庆市».«条文补录1001»
 import LocalLaw.«安徽省».«安庆市».«条文补录10101»
@@ -669,6 +670,7 @@ import LocalLaw.«安徽省».«宿州市».«宿州市非物质文化遗产保�
 import LocalLaw.«安徽省».«宿州市».«宿州市高标准农田建设和保护促进条例»
 import LocalLaw.«安徽省».«宿州市».«数值规则»
 import LocalLaw.«安徽省».«宿州市».«施行日期»
+import LocalLaw.«安徽省».«宿州市».«条文节选»
 import LocalLaw.«安徽省».«宿州市».«条文补录001»
 import LocalLaw.«安徽省».«宿州市».«条文补录10001»
 import LocalLaw.«安徽省».«宿州市».«条文补录1001»
@@ -782,6 +784,7 @@ import LocalLaw.«安徽省».«本级».«安徽省实施《中华人民共和�
 import LocalLaw.«安徽省».«本级».«安徽省实施《中华人民共和国城市居民委员会组织法》办法»
 import LocalLaw.«安徽省».«本级».«安徽省规章设定罚款限额规定»
 import LocalLaw.«安徽省».«本级».«数值规则»
+import LocalLaw.«安徽省».«本级».«条文节选»
 import LocalLaw.«安徽省».«本级».«条文补录001»
 import LocalLaw.«安徽省».«本级».«条文补录002»
 import LocalLaw.«安徽省».«本级».«条文补录003»
@@ -1394,6 +1397,7 @@ import LocalLaw.«安徽省».«淮北市».«淮北市绿化条例»
 import LocalLaw.«安徽省».«淮北市».«行为规范001»
 import LocalLaw.«安徽省».«淮南市».«数值规则»
 import LocalLaw.«安徽省».«淮南市».«施行日期»
+import LocalLaw.«安徽省».«淮南市».«条文节选»
 import LocalLaw.«安徽省».«淮南市».«条文补录001»
 import LocalLaw.«安徽省».«淮南市».«条文补录10001»
 import LocalLaw.«安徽省».«淮南市».«条文补录1001»
@@ -2064,6 +2068,7 @@ import LocalLaw.«安徽省».«铜陵市».«铜陵市燃放经营烟花爆竹�
 import LocalLaw.«安徽省».«铜陵市».«铜陵市生活垃圾分类管理条例»
 import LocalLaw.«安徽省».«阜阳市».«数值规则»
 import LocalLaw.«安徽省».«阜阳市».«施行日期»
+import LocalLaw.«安徽省».«阜阳市».«条文节选»
 import LocalLaw.«安徽省».«阜阳市».«条文补录001»
 import LocalLaw.«安徽省».«阜阳市».«条文补录1001»
 import LocalLaw.«安徽省».«阜阳市».«条文补录101»
@@ -2311,6 +2316,7 @@ import LocalLaw.«安徽省».«马鞍山市».«马鞍山市采石风景名胜�
 import LocalLaw.«安徽省».«马鞍山市».«马鞍山市院前医疗急救条例»
 import LocalLaw.«安徽省».«黄山市».«数值规则»
 import LocalLaw.«安徽省».«黄山市».«施行日期»
+import LocalLaw.«安徽省».«黄山市».«条文节选»
 import LocalLaw.«安徽省».«黄山市».«条文补录001»
 import LocalLaw.«安徽省».«黄山市».«条文补录1001»
 import LocalLaw.«安徽省».«黄山市».«条文补录101»

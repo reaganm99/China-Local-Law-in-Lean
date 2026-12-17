@@ -704,6 +704,7 @@ import LocalLaw.«甘肃省».«庆阳市».«庆阳市禁牧条例»
 import LocalLaw.«甘肃省».«庆阳市».«庆阳市董志塬保护条例»
 import LocalLaw.«甘肃省».«庆阳市».«数值规则»
 import LocalLaw.«甘肃省».«庆阳市».«施行日期»
+import LocalLaw.«甘肃省».«庆阳市».«条文节选»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录001»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录1001»
 import LocalLaw.«甘肃省».«庆阳市».«条文补录101»
@@ -896,6 +897,7 @@ import LocalLaw.«甘肃省».«张掖市».«条文补录9701»
 import LocalLaw.«甘肃省».«张掖市».«条文补录9901»
 import LocalLaw.«甘肃省».«张掖市».«行为规范001»
 import LocalLaw.«甘肃省».«本级».«数值规则»
+import LocalLaw.«甘肃省».«本级».«条文节选»
 import LocalLaw.«甘肃省».«本级».«条文补录001»
 import LocalLaw.«甘肃省».«本级».«条文补录002»
 import LocalLaw.«甘肃省».«本级».«条文补录003»

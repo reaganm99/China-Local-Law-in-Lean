@@ -287,6 +287,7 @@ import LocalLaw.«浙江省».«嘉兴市».«嘉兴市西塘古镇保护条例�
 import LocalLaw.«浙江省».«嘉兴市».«嘉兴市餐饮业油烟管理办法»
 import LocalLaw.«浙江省».«嘉兴市».«数值规则»
 import LocalLaw.«浙江省».«嘉兴市».«施行日期»
+import LocalLaw.«浙江省».«嘉兴市».«条文节选»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录001»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录1001»
 import LocalLaw.«浙江省».«嘉兴市».«条文补录101»
@@ -477,6 +478,7 @@ import LocalLaw.«浙江省».«宁波市».«宁波市预防和制止家庭暴�
 import LocalLaw.«浙江省».«宁波市».«宁波杭州湾新区条例»
 import LocalLaw.«浙江省».«宁波市».«数值规则»
 import LocalLaw.«浙江省».«宁波市».«施行日期»
+import LocalLaw.«浙江省».«宁波市».«条文节选»
 import LocalLaw.«浙江省».«宁波市».«条文补录001»
 import LocalLaw.«浙江省».«宁波市».«条文补录002»
 import LocalLaw.«浙江省».«宁波市».«条文补录10001»
@@ -693,6 +695,7 @@ import LocalLaw.«浙江省».«宁波市».«行为规范003»
 import LocalLaw.«浙江省».«本级».«中国（浙江）自由贸易试验区条例»
 import LocalLaw.«浙江省».«本级».«义乌国际贸易综合改革试验区条例»
 import LocalLaw.«浙江省».«本级».«数值规则»
+import LocalLaw.«浙江省».«本级».«条文节选»
 import LocalLaw.«浙江省».«本级».«条文补录001»
 import LocalLaw.«浙江省».«本级».«条文补录002»
 import LocalLaw.«浙江省».«本级».«条文补录003»
@@ -1253,6 +1256,7 @@ import LocalLaw.«浙江省».«本级».«行为规范007»
 import LocalLaw.«浙江省».«本级».«行为规范008»
 import LocalLaw.«浙江省».«杭州市».«数值规则»
 import LocalLaw.«浙江省».«杭州市».«施行日期»
+import LocalLaw.«浙江省».«杭州市».«条文节选»
 import LocalLaw.«浙江省».«杭州市».«条文补录001»
 import LocalLaw.«浙江省».«杭州市».«条文补录002»
 import LocalLaw.«浙江省».«杭州市».«条文补录10001»
@@ -1997,6 +2001,7 @@ import LocalLaw.«浙江省».«绍兴市».«绍兴黄酒保护和发展条例�
 import LocalLaw.«浙江省».«绍兴市».«行为规范001»
 import LocalLaw.«浙江省».«舟山市».«数值规则»
 import LocalLaw.«浙江省».«舟山市».«施行日期»
+import LocalLaw.«浙江省».«舟山市».«条文节选»
 import LocalLaw.«浙江省».«舟山市».«条文补录001»
 import LocalLaw.«浙江省».«舟山市».«条文补录10001»
 import LocalLaw.«浙江省».«舟山市».«条文补录1001»

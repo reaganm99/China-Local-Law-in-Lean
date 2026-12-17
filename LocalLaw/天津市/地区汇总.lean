@@ -141,6 +141,7 @@ import LocalLaw.«天津市».«本级».«天津市食品安全条例»
 import LocalLaw.«天津市».«本级».«天津新技术产业园区管理条例»
 import LocalLaw.«天津市».«本级».«天津滨海新区条例»
 import LocalLaw.«天津市».«本级».«数值规则»
+import LocalLaw.«天津市».«本级».«条文节选»
 import LocalLaw.«天津市».«本级».«条文补录001»
 import LocalLaw.«天津市».«本级».«条文补录002»
 import LocalLaw.«天津市».«本级».«条文补录003»

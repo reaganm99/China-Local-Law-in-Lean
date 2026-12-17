@@ -154,6 +154,7 @@ import LocalLaw.«上海市».«本级».«上海市鼓励引进技术的吸收�
 import LocalLaw.«上海市».«本级».«中国（上海）自由贸易试验区临港新片区条例»
 import LocalLaw.«上海市».«本级».«中国（上海）自由贸易试验区条例»
 import LocalLaw.«上海市».«本级».«数值规则»
+import LocalLaw.«上海市».«本级».«条文节选»
 import LocalLaw.«上海市».«本级».«条文补录001»
 import LocalLaw.«上海市».«本级».«条文补录002»
 import LocalLaw.«上海市».«本级».«条文补录003»

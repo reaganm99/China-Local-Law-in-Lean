@@ -103,6 +103,7 @@ import LocalLaw.«云南省».«丽江市».«丽江市旅游条例»
 import LocalLaw.«云南省».«丽江市».«丽江市漾弓江流域水生态环境保护条例»
 import LocalLaw.«云南省».«丽江市».«数值规则»
 import LocalLaw.«云南省».«丽江市».«施行日期»
+import LocalLaw.«云南省».«丽江市».«条文节选»
 import LocalLaw.«云南省».«丽江市».«条文补录001»
 import LocalLaw.«云南省».«丽江市».«条文补录1001»
 import LocalLaw.«云南省».«丽江市».«条文补录101»
@@ -639,6 +640,7 @@ import LocalLaw.«云南省».«昆明市».«昆明市社会医疗保险条例�
 import LocalLaw.«云南省».«昆明市».«昆明市科学技术进步与创新条例»
 import LocalLaw.«云南省».«昆明市».«昆明滇池国家旅游度假区条例»
 import LocalLaw.«云南省».«昆明市».«昆明经济技术开发区条例»
+import LocalLaw.«云南省».«昆明市».«条文节选»
 import LocalLaw.«云南省».«昆明市».«条文补录001»
 import LocalLaw.«云南省».«昆明市».«条文补录002»
 import LocalLaw.«云南省».«昆明市».«条文补录10001»
@@ -1128,6 +1130,7 @@ import LocalLaw.«云南省».«本级».«云南省乡镇人民代表大会主�
 import LocalLaw.«云南省».«本级».«云南省人口与计划生育条例»
 import LocalLaw.«云南省».«本级».«云南省人民代表大会常务委员会关于政府规章设定罚款限额的规定»
 import LocalLaw.«云南省».«本级».«数值规则»
+import LocalLaw.«云南省».«本级».«条文节选»
 import LocalLaw.«云南省».«本级».«条文补录001»
 import LocalLaw.«云南省».«本级».«条文补录002»
 import LocalLaw.«云南省».«本级».«条文补录003»

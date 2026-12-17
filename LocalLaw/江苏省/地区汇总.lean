@@ -92,6 +92,7 @@ import LocalLaw.«江苏省».«南京市».«南京市预防职务犯罪条例�
 import LocalLaw.«江苏省».«南京市».«南京市鼓励和保护台湾同胞投资条例»
 import LocalLaw.«江苏省».«南京市».«数值规则»
 import LocalLaw.«江苏省».«南京市».«施行日期»
+import LocalLaw.«江苏省».«南京市».«条文节选»
 import LocalLaw.«江苏省».«南京市».«条文补录001»
 import LocalLaw.«江苏省».«南京市».«条文补录002»
 import LocalLaw.«江苏省».«南京市».«条文补录10001»
@@ -1294,6 +1295,7 @@ import LocalLaw.«江苏省».«无锡市».«无锡市车联网发展促进条�
 import LocalLaw.«江苏省».«无锡市».«无锡市轨道交通条例»
 import LocalLaw.«江苏省».«无锡市».«无锡市锡剧保护传承条例»
 import LocalLaw.«江苏省».«无锡市».«无锡市预防职务犯罪条例»
+import LocalLaw.«江苏省».«无锡市».«条文节选»
 import LocalLaw.«江苏省».«无锡市».«条文补录001»
 import LocalLaw.«江苏省».«无锡市».«条文补录002»
 import LocalLaw.«江苏省».«无锡市».«条文补录10001»
@@ -1499,6 +1501,7 @@ import LocalLaw.«江苏省».«无锡市».«行为规范002»
 import LocalLaw.«江苏省».«本级».«中国（江苏）自由贸易试验区条例»
 import LocalLaw.«江苏省».«本级».«数值规则»
 import LocalLaw.«江苏省».«本级».«昆山深化两岸产业合作试验区条例»
+import LocalLaw.«江苏省».«本级».«条文节选»
 import LocalLaw.«江苏省».«本级».«条文补录001»
 import LocalLaw.«江苏省».«本级».«条文补录002»
 import LocalLaw.«江苏省».«本级».«条文补录003»
@@ -2575,6 +2578,7 @@ import LocalLaw.«江苏省».«盐城市».«盐城市黄海湿地保护条例�
 import LocalLaw.«江苏省».«盐城市».«行为规范001»
 import LocalLaw.«江苏省».«苏州市».«数值规则»
 import LocalLaw.«江苏省».«苏州市».«施行日期»
+import LocalLaw.«江苏省».«苏州市».«条文节选»
 import LocalLaw.«江苏省».«苏州市».«条文补录001»
 import LocalLaw.«江苏省».«苏州市».«条文补录10001»
 import LocalLaw.«江苏省».«苏州市».«条文补录1001»
@@ -2982,6 +2986,7 @@ import LocalLaw.«江苏省».«连云港市».«连云港市集中式饮用水�
 import LocalLaw.«江苏省».«连云港市».«连云港石化产业基地高质量发展条例»
 import LocalLaw.«江苏省».«镇江市».«数值规则»
 import LocalLaw.«江苏省».«镇江市».«施行日期»
+import LocalLaw.«江苏省».«镇江市».«条文节选»
 import LocalLaw.«江苏省».«镇江市».«条文补录001»
 import LocalLaw.«江苏省».«镇江市».«条文补录1001»
 import LocalLaw.«江苏省».«镇江市».«条文补录10101»

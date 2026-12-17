@@ -7,11 +7,11 @@ from index import ROOT, ORDER, cn
 from numeric import BUNDLE, generate as generate_numeric
 from articles import PREFIX, generate as generate_articles, registry_city
 from article_index import INDEX, build as build_index
-from duties import PREFIX as DUTY, generate as generate_duties
+from duties import PREFIX as DUTY, generate as generate_duties, EXCERPT, generate_excerpts
 from concurrent.futures import ThreadPoolExecutor
 
 def batch(path):
-    return path.stem == BUNDLE or path.stem.startswith((PREFIX,DUTY))
+    return path.stem in (BUNDLE, EXCERPT) or path.stem.startswith((PREFIX,DUTY))
 
 from texts import filename, verify as verify_texts
 from check_amounts import verify as verify_amounts
@@ -85,8 +85,8 @@ COVERAGE_HEADER = (
     '|---|---:|---:|---:|---:|---:|'
 )
 COVERAGE_NOTE = (
-    '一件法规只要有一个条号已部分或全部译成 Lean，就计入“已有形式化的法规”。'
-    '同一版本的同一条只计一次。条数待核的法规计入归档总数，暂不计入条号总数。'
+    '一件法规至少有一处条文或决定事项译成 Lean，就计入“已有形式化的法规”。'
+    '同一版本的同一条只计一次。条数待核的法规可按原文位置查阅节选，暂不计入条号总数。'
 )
 
 
@@ -97,10 +97,19 @@ def coverage_row(label, totals):
             f'{covered:,} / {articles:,} | {coverage_rate(covered, articles)} |')
 
 
-def regional_summary(totals):
+def excerpt_links(law, local_link):
+    path, line, lean_line, label = law['excerpt']
+    return (f'[原文第 {line} 行]({local_link}?plain=1#L{line}) · '
+            f'[节选 · {label}]({path.name}#L{lean_line})')
+
+
+def regional_summary(totals, selections=0):
     archived, countable, articles, formalized, rules, dates = totals
     covered = rules + dates
-    return (f'**已有形式化的法规 {formalized:,} 件**　共归档 {archived:,} 件，其中 {archived-countable:,} 件条数待核。\n\n'
+    selection_note = (f'其中 {selections:,} 件按原文位置查阅节选，条数待核。'
+                      if selections and selections == archived-countable else
+                      f'其中 {archived-countable:,} 件条数待核。')
+    return (f'**已有形式化的法规 {formalized:,} 件**　共归档 {archived:,} 件，{selection_note}\n\n'
             f'**条号覆盖率 {coverage_rate(covered, articles)}**　已覆盖 {covered:,} / {articles:,} 个可计条号，'
             f'其中 {rules:,} 条涉及具体规则，另有 {dates:,} 条只判断法规何时开始施行。\n\n'
             '部分翻译也计入覆盖率。法规的公布日期和开始施行的日期可能不同。请按条号查看具体翻译范围。')
@@ -112,7 +121,7 @@ def province_page(prov, rows):
             + COVERAGE_NOTE + '\n\n' + COVERAGE_HEADER + '\n' + '\n'.join(rows) + '\n')
 
 
-def render_home(totals, region_table, provinces, cities):
+def render_home(totals, region_table, provinces, cities, selections):
     """首页与地区明细共用同一份登记统计。"""
     archived, countable, articles, formalized, rules, dates = totals
     covered = rules + dates
@@ -130,6 +139,7 @@ def render_home(totals, region_table, provinces, cities):
         groups.append(f'**{label}**　' + ' · '.join(links))
     return Path('scripts/home.md').read_text().format(
         archived=archived, countable=countable, pending=archived-countable,
+        selections=selections, numbered=formalized-selections,
         formalized=formalized, articles=articles, covered=covered, rules=rules, dates=dates,
         article_progress=progress(covered, articles), law_progress=progress(formalized, archived),
         provinces=provinces, cities=cities,
@@ -160,6 +170,10 @@ def process():
     for file in sorted(Path('LocalLaw').rglob('*.json')):
         _,prov,level,title=file.with_suffix('').parts
         city=prov if level=='本级' else level
+        if title == EXCERPT:
+            require(prov == regions[city], file)
+            generate_excerpts(file, city, inv, ids, names, out, imports, module)
+            continue
         if title.startswith(DUTY):
             require(prov == regions[city], file)
             generate_duties(file, city, inv, ids, names, out, imports, module)
@@ -231,13 +245,15 @@ def process():
 
     grouped=defaultdict(list)
     for (city,title),row in inv.items():
+        if 'excerpt' in row:
+            require(not row['n'] and not row['model'], ('节选与条号登记重复',city,title))
         grouped[city].append((title,row))
     def stats(cities):
         laws=[r for c in cities for _,r in grouped[c]]
         all_n=sum(r['n'] for r in laws)
         done=sum(len(r['model']) for r in laws)
         dated=sum(v[2]=='施行日' for law in laws for v in law['model'].values())
-        return (len(laws),sum(r['n']>0 for r in laws),all_n,sum(bool(r['model']) for r in laws),done-dated,dated)
+        return (len(laws),sum(r['n']>0 for r in laws),all_n,sum(bool(r['model']) or 'excerpt' in r for r in laws),done-dated,dated)
     table=[COVERAGE_HEADER]
     for prov in ORDER:
         cities=[prov]+sorted(c for c,p in regions.items() if p==prov and c!=prov)
@@ -247,16 +263,18 @@ def process():
         for city in cities:
             folder='本级' if prov==city else city
             city_totals=stats([city])
+            selections=sum('excerpt' in row for _,row in grouped[city])
             sub.append(coverage_row(f'[{prov+"本级" if prov==city else city}]({folder}/)', city_totals))
             body=[f'# {city}地方性法规',f'[返回{prov}](../) · [项目首页](../../../README.md) · [全部原文](原文/) · [法规目录](#法规目录) · [统计口径](../../../SCOPE.md)',
-                  regional_summary(city_totals),'## 原文与 Lean 形式化']
+                  regional_summary(city_totals, selections),'## 原文与 Lean 形式化']
             if Path('LocalLaw',prov,folder,BUNDLE+'.lean') in out:
                 body.append('本地区另有[数值规则原文与 Lean 代码](数值规则.lean)。点击下方法规目录中的条号可跳到对应模型。')
             if Path('LocalLaw',prov,folder,PREFIX+'001.lean') in out:
                 body.append('补录条文的原文和模型可从[法规目录](#法规目录)逐条打开。“何时开始施行”只判断是否已到条文规定的起始日期。列举项按原文顺序输入。')
             if Path('LocalLaw',prov,folder,DUTY+'001.lean') in out:
                 body.append('“义务”和“禁止”链接对应条文首句。模型核对原文主体、行为与规范方向，适用条件和事实须另行核实。')
-            listing=['| 地方性法规 | 来源 | 可计条数 | 已形式化条号 |\n|---|---|---:|---|']
+            heading='已形式化条号或节选' if selections else '已形式化条号'
+            listing=[f'| 地方性法规 | 来源 | 可计条数 | {heading} |\n|---|---|---:|---|']
             laws=sorted(grouped[city],key=lambda item:(not bool(item[1]['model']),'ver' not in item[1],item[0]))
             for title,law in laws:
                 src=law['source']
@@ -278,6 +296,8 @@ def process():
                 if law['archive_city']!=city:
                     original='本级' if law['archive_city']==prov else law['archive_city']
                     local_link='../'+original+'/'+local_link
+                if 'excerpt' in law:
+                    links.append(excerpt_links(law, local_link))
                 listing.append(f'| [{title}]({local_link}) | [法源]({src}) | {count} | {" · ".join(links) or "—"} |')
             body.extend(['## 法规目录','点击法规名称阅读本地原文，点击法源访问外部资料。手工核对的版本与目录快照可能不同。原文按国家库 ID 匹配，未逐件核定效力。条数待核的文件仍可阅读。','\n'.join(listing)])
             out[Path('LocalLaw',prov,folder,'README.md')]='\n\n'.join(body)+'\n'
@@ -288,7 +308,7 @@ def process():
     table.append(coverage_row('**合计**', (a,b,c,d,e,f)))
     provinces=sum(bool(stats([p])[4]) for p in ORDER)
     cities=sum(bool(stats([city])[4]) for city in dates)
-    out[Path('README.md')]=render_home((a,b,c,d,e,f), table, provinces, cities)
+    out[Path('README.md')]=render_home((a,b,c,d,e,f), table, provinces, cities, sum('excerpt' in v for v in inv.values()))
     print(f'{len(regions)} 个地区，{a} 件归档法规，{c} 个可计条号，{d} 件已有形式化，{e} 条规则，{f} 条只判断何时开始施行')
     return out,names
 def main():

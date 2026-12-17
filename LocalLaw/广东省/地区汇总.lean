@@ -153,6 +153,7 @@ import LocalLaw.«广东省».«中山市».«中山市海绵城市建设管理�
 import LocalLaw.«广东省».«中山市».«中山市电力设施保护条例»
 import LocalLaw.«广东省».«中山市».«数值规则»
 import LocalLaw.«广东省».«中山市».«施行日期»
+import LocalLaw.«广东省».«中山市».«条文节选»
 import LocalLaw.«广东省».«中山市».«条文补录001»
 import LocalLaw.«广东省».«中山市».«条文补录10001»
 import LocalLaw.«广东省».«中山市».«条文补录1001»
@@ -275,6 +276,7 @@ import LocalLaw.«广东省».«云浮市».«云浮市磨刀山遗址保护条�
 import LocalLaw.«广东省».«云浮市».«云浮市郁南无核黄皮产业促进条例»
 import LocalLaw.«广东省».«云浮市».«数值规则»
 import LocalLaw.«广东省».«云浮市».«施行日期»
+import LocalLaw.«广东省».«云浮市».«条文节选»
 import LocalLaw.«广东省».«云浮市».«条文补录001»
 import LocalLaw.«广东省».«云浮市».«条文补录1001»
 import LocalLaw.«广东省».«云浮市».«条文补录101»
@@ -389,6 +391,7 @@ import LocalLaw.«广东省».«佛山市».«佛山市矛盾纠纷多元化解�
 import LocalLaw.«广东省».«佛山市».«佛山市非户籍人口居住登记条例»
 import LocalLaw.«广东省».«佛山市».«数值规则»
 import LocalLaw.«广东省».«佛山市».«施行日期»
+import LocalLaw.«广东省».«佛山市».«条文节选»
 import LocalLaw.«广东省».«佛山市».«条文补录001»
 import LocalLaw.«广东省».«佛山市».«条文补录1001»
 import LocalLaw.«广东省».«佛山市».«条文补录101»
@@ -556,6 +559,7 @@ import LocalLaw.«广东省».«广州市».«广州早茶传承保护规定»
 import LocalLaw.«广东省».«广州市».«广州经济技术开发区条例»
 import LocalLaw.«广东省».«广州市».«数值规则»
 import LocalLaw.«广东省».«广州市».«施行日期»
+import LocalLaw.«广东省».«广州市».«条文节选»
 import LocalLaw.«广东省».«广州市».«条文补录001»
 import LocalLaw.«广东省».«广州市».«条文补录002»
 import LocalLaw.«广东省».«广州市».«条文补录003»
@@ -998,6 +1002,7 @@ import LocalLaw.«广东省».«本级».«广东省人口与计划生育条例�
 import LocalLaw.«广东省».«本级».«广东省保税区管理条例»
 import LocalLaw.«广东省».«本级».«广东省商事登记条例»
 import LocalLaw.«广东省».«本级».«数值规则»
+import LocalLaw.«广东省».«本级».«条文节选»
 import LocalLaw.«广东省».«本级».«条文补录001»
 import LocalLaw.«广东省».«本级».«条文补录002»
 import LocalLaw.«广东省».«本级».«条文补录003»
@@ -1674,6 +1679,7 @@ import LocalLaw.«广东省».«汕头市».«汕头市预防和查处窃电行�
 import LocalLaw.«广东省».«汕头市».«行为规范001»
 import LocalLaw.«广东省».«汕尾市».«数值规则»
 import LocalLaw.«广东省».«汕尾市».«施行日期»
+import LocalLaw.«广东省».«汕尾市».«条文节选»
 import LocalLaw.«广东省».«汕尾市».«条文补录001»
 import LocalLaw.«广东省».«汕尾市».«条文补录10001»
 import LocalLaw.«广东省».«汕尾市».«条文补录1001»
@@ -2007,6 +2013,7 @@ import LocalLaw.«广东省».«河源市».«河源市革命旧址保护条例�
 import LocalLaw.«广东省».«河源市».«行为规范001»
 import LocalLaw.«广东省».«深圳市».«数值规则»
 import LocalLaw.«广东省».«深圳市».«施行日期»
+import LocalLaw.«广东省».«深圳市».«条文节选»
 import LocalLaw.«广东省».«深圳市».«条文补录001»
 import LocalLaw.«广东省».«深圳市».«条文补录10001»
 import LocalLaw.«广东省».«深圳市».«条文补录1001»
@@ -2532,6 +2539,7 @@ import LocalLaw.«广东省».«潮州市».«潮州市黄冈河流域水环境�
 import LocalLaw.«广东省».«潮州市».«行为规范001»
 import LocalLaw.«广东省».«珠海市».«数值规则»
 import LocalLaw.«广东省».«珠海市».«施行日期»
+import LocalLaw.«广东省».«珠海市».«条文节选»
 import LocalLaw.«广东省».«珠海市».«条文补录001»
 import LocalLaw.«广东省».«珠海市».«条文补录10001»
 import LocalLaw.«广东省».«珠海市».«条文补录1001»
@@ -2684,6 +2692,7 @@ import LocalLaw.«广东省».«珠海市».«珠海市防治船舶污染水域�
 import LocalLaw.«广东省».«珠海市».«行为规范001»
 import LocalLaw.«广东省».«肇庆市».«数值规则»
 import LocalLaw.«广东省».«肇庆市».«施行日期»
+import LocalLaw.«广东省».«肇庆市».«条文节选»
 import LocalLaw.«广东省».«肇庆市».«条文补录001»
 import LocalLaw.«广东省».«肇庆市».«条文补录1001»
 import LocalLaw.«广东省».«肇庆市».«条文补录101»

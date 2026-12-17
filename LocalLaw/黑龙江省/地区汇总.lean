@@ -10,6 +10,7 @@ import LocalLaw.«黑龙江省».«七台河市».«七台河市机动车停车�
 import LocalLaw.«黑龙江省».«七台河市».«七台河市美丽乡村建设条例»
 import LocalLaw.«黑龙江省».«七台河市».«数值规则»
 import LocalLaw.«黑龙江省».«七台河市».«施行日期»
+import LocalLaw.«黑龙江省».«七台河市».«条文节选»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录001»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录1001»
 import LocalLaw.«黑龙江省».«七台河市».«条文补录101»
@@ -321,6 +322,7 @@ import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市赫哲族鱼皮�
 import LocalLaw.«黑龙江省».«双鸭山市».«双鸭山市餐厨垃圾管理条例»
 import LocalLaw.«黑龙江省».«双鸭山市».«数值规则»
 import LocalLaw.«黑龙江省».«双鸭山市».«施行日期»
+import LocalLaw.«黑龙江省».«双鸭山市».«条文节选»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录001»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录10001»
 import LocalLaw.«黑龙江省».«双鸭山市».«条文补录101»
@@ -453,6 +455,7 @@ import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市雷电灾害防�
 import LocalLaw.«黑龙江省».«哈尔滨市».«哈尔滨市高水平开放促进条例»
 import LocalLaw.«黑龙江省».«哈尔滨市».«数值规则»
 import LocalLaw.«黑龙江省».«哈尔滨市».«施行日期»
+import LocalLaw.«黑龙江省».«哈尔滨市».«条文节选»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录001»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录002»
 import LocalLaw.«黑龙江省».«哈尔滨市».«条文补录10001»
@@ -644,6 +647,7 @@ import LocalLaw.«黑龙江省».«大庆市».«大庆市物业服务和管理�
 import LocalLaw.«黑龙江省».«大庆市».«大庆市露天市场管理条例»
 import LocalLaw.«黑龙江省».«大庆市».«数值规则»
 import LocalLaw.«黑龙江省».«大庆市».«施行日期»
+import LocalLaw.«黑龙江省».«大庆市».«条文节选»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录001»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录1001»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录10101»
@@ -754,6 +758,7 @@ import LocalLaw.«黑龙江省».«大庆市».«条文补录9701»
 import LocalLaw.«黑龙江省».«大庆市».«条文补录9801»
 import LocalLaw.«黑龙江省».«大庆市».«行为规范001»
 import LocalLaw.«黑龙江省».«本级».«数值规则»
+import LocalLaw.«黑龙江省».«本级».«条文节选»
 import LocalLaw.«黑龙江省».«本级».«条文补录001»
 import LocalLaw.«黑龙江省».«本级».«条文补录002»
 import LocalLaw.«黑龙江省».«本级».«条文补录003»
@@ -1734,6 +1739,7 @@ import LocalLaw.«黑龙江省».«黑河市».«黑河市网格化管理服务�
 import LocalLaw.«黑龙江省».«黑河市».«黑河市饮用水水源保护条例»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«数值规则»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«施行日期»
+import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文节选»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录001»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录10001»
 import LocalLaw.«黑龙江省».«齐齐哈尔市».«条文补录1001»

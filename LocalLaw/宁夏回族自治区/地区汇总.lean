@@ -449,6 +449,7 @@ import LocalLaw.«宁夏回族自治区».«本级».«宁夏回族自治区预�
 import LocalLaw.«宁夏回族自治区».«本级».«宁夏回族自治区预防接种管理条例»
 import LocalLaw.«宁夏回族自治区».«本级».«宁夏回族自治区预防未成年人犯罪条例»
 import LocalLaw.«宁夏回族自治区».«本级».«宁夏回族自治区食品生产加工小作坊小经营店和食品小摊点管理条例»
+import LocalLaw.«宁夏回族自治区».«本级».«条文节选»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录001»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录1001»
 import LocalLaw.«宁夏回族自治区».«本级».«条文补录101»
@@ -972,6 +973,7 @@ import LocalLaw.«宁夏回族自治区».«本级».«条文补录9901»
 import LocalLaw.«宁夏回族自治区».«本级».«行为规范001»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«数值规则»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«施行日期»
+import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文节选»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录001»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录1001»
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«条文补录101»
@@ -1075,6 +1077,7 @@ import LocalLaw.«宁夏回族自治区».«石嘴山市».«石嘴山市物业�
 import LocalLaw.«宁夏回族自治区».«石嘴山市».«行为规范001»
 import LocalLaw.«宁夏回族自治区».«银川市».«数值规则»
 import LocalLaw.«宁夏回族自治区».«银川市».«施行日期»
+import LocalLaw.«宁夏回族自治区».«银川市».«条文节选»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录001»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录002»
 import LocalLaw.«宁夏回族自治区».«银川市».«条文补录10001»

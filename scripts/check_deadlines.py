@@ -36,7 +36,7 @@ def check(path, article, code, raw):
 def verify():
     count = periods = 0
     for path in sorted((ROOT/'LocalLaw').glob('*/*/*.json')):
-        if path.stem == '数值规则' or path.stem.startswith(('条文补录','行为规范')):
+        if path.stem in ('数值规则','条文节选') or path.stem.startswith(('条文补录','行为规范')):
             continue  # 由相应的批量生成器单独核对
         data = json.loads(path.read_text())
         items = [a for a in data['articles'] if a['part'].startswith('原定期限余量（')]

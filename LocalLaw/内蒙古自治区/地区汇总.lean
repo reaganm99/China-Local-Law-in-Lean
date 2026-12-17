@@ -629,6 +629,7 @@ import LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特市院�
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«呼和浩特经济技术开发区条例»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«数值规则»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«施行日期»
+import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文节选»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录001»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录10001»
 import LocalLaw.«内蒙古自治区».«呼和浩特市».«条文补录1001»
@@ -1131,6 +1132,7 @@ import LocalLaw.«内蒙古自治区».«本级».«内蒙古自治区饮用水�
 import LocalLaw.«内蒙古自治区».«本级».«内蒙古自治区高速公路条例»
 import LocalLaw.«内蒙古自治区».«本级».«内蒙古自治区黑土地保护条例»
 import LocalLaw.«内蒙古自治区».«本级».«数值规则»
+import LocalLaw.«内蒙古自治区».«本级».«条文节选»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录001»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录002»
 import LocalLaw.«内蒙古自治区».«本级».«条文补录003»

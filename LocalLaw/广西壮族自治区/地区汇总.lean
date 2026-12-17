@@ -145,6 +145,7 @@ import LocalLaw.«广西壮族自治区».«南宁市».«南宁市饮用水水�
 import LocalLaw.«广西壮族自治区».«南宁市».«南宁经济技术开发区条例»
 import LocalLaw.«广西壮族自治区».«南宁市».«数值规则»
 import LocalLaw.«广西壮族自治区».«南宁市».«施行日期»
+import LocalLaw.«广西壮族自治区».«南宁市».«条文节选»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录001»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录002»
 import LocalLaw.«广西壮族自治区».«南宁市».«条文补录10001»
@@ -592,6 +593,7 @@ import LocalLaw.«广西壮族自治区».«本级».«广西壮族自治区食�
 import LocalLaw.«广西壮族自治区».«本级».«广西壮族自治区高新技术产业开发区条例»
 import LocalLaw.«广西壮族自治区».«本级».«广西壮族自治区高速公路条例»
 import LocalLaw.«广西壮族自治区».«本级».«数值规则»
+import LocalLaw.«广西壮族自治区».«本级».«条文节选»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录001»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录10001»
 import LocalLaw.«广西壮族自治区».«本级».«条文补录1001»
@@ -1733,6 +1735,7 @@ import LocalLaw.«广西壮族自治区».«玉林市».«玉林市销售燃放�
 import LocalLaw.«广西壮族自治区».«玉林市».«行为规范001»
 import LocalLaw.«广西壮族自治区».«百色市».«数值规则»
 import LocalLaw.«广西壮族自治区».«百色市».«施行日期»
+import LocalLaw.«广西壮族自治区».«百色市».«条文节选»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录001»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录10001»
 import LocalLaw.«广西壮族自治区».«百色市».«条文补录1001»
