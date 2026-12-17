@@ -368,7 +368,11 @@ python3 -B scripts/refresh.py --verify
 
 ## 全库核验记录
 
-2026 年 12 月 14 日完成对[版本 237b03d](https://github.com/reaganm99/China-Local-Law-in-Lean/commit/237b03d6365b6c0ba96bd84dc0be49d402ca74d0)的核验。下列结果对应这次检查，首页进度则随登记数据更新。
+**[版本 3c0b8a6](https://github.com/reaganm99/China-Local-Law-in-Lean/commit/3c0b8a6da5093ea14e4bd4c0c05c54e74a5e2791)已覆盖 13,796 件归档法规和 554,912 个可计条号。** 本次为 122 个地区的 616 件法规各补充一处节选。节选计入法规覆盖率，未计入条号总数。
+
+原文校验、条号索引及生成文件一致性检查均通过。新增的 122 个 Lean 文件、31 个省级汇总和项目总入口均编译通过。新增 616 个测试定理涵盖 2,333 个输入情形，定理依赖检查通过。覆盖率包含部分翻译，仍需逐项复核法律解释。
+
+以下为 2026 年 12 月 14 日对[版本 237b03d](https://github.com/reaganm99/China-Local-Law-in-Lean/commit/237b03d6365b6c0ba96bd84dc0be49d402ca74d0)的核验结果。
 
 | 核验项目 | 结果 |
 |---|---|

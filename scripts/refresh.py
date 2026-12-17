@@ -81,11 +81,11 @@ def coverage_rate(done, total):
 
 
 COVERAGE_HEADER = (
-    '| 地区 | 归档法规 | 已有形式化的法规 | 条数待核 | 已覆盖条号 / 可计条号 | 条号覆盖率 |\n'
+    '| 地区 | 已覆盖法规 / 归档法规 | 法规覆盖率 | 已覆盖条号 / 可计条号 | 条号覆盖率 | 条数待核 |\n'
     '|---|---:|---:|---:|---:|---:|'
 )
 COVERAGE_NOTE = (
-    '一件法规至少有一处条文或决定事项译成 Lean，就计入“已有形式化的法规”。'
+    '一件法规至少有一处条文或决定事项译成 Lean，就计入已覆盖法规。'
     '同一版本的同一条只计一次。条数待核的法规可按原文位置查阅节选，暂不计入条号总数。'
 )
 
@@ -93,8 +93,8 @@ COVERAGE_NOTE = (
 def coverage_row(label, totals):
     archived, countable, articles, formalized, rules, dates = totals
     covered = rules + dates
-    return (f'| {label} | {archived:,} 件 | {formalized:,} 件 | {archived-countable:,} 件 | '
-            f'{covered:,} / {articles:,} | {coverage_rate(covered, articles)} |')
+    return (f'| {label} | {formalized:,} / {archived:,} 件 | {coverage_rate(formalized, archived)} | '
+            f'{covered:,} / {articles:,} | {coverage_rate(covered, articles)} | {archived-countable:,} 件 |')
 
 
 def excerpt_links(law, local_link):
@@ -121,7 +121,7 @@ def province_page(prov, rows):
             + COVERAGE_NOTE + '\n\n' + COVERAGE_HEADER + '\n' + '\n'.join(rows) + '\n')
 
 
-def render_home(totals, region_table, provinces, cities, selections):
+def render_home(totals, region_table, provinces, cities, selections, city_total):
     """首页与地区明细共用同一份登记统计。"""
     archived, countable, articles, formalized, rules, dates = totals
     covered = rules + dates
@@ -133,6 +133,10 @@ def render_home(totals, region_table, provinces, cities, selections):
         cells = '█' * full + ' ▏▎▍▌▋▊▉'[part].strip()
         return f'`{cells.ljust(12, "░")}` **{coverage_rate(done, total)}**'
 
+    complete = (archived > 0 and formalized == archived and articles > 0 and covered == articles
+                and provinces == len(ORDER) and cities == city_total and city_total > 0)
+    status = ('**本阶段覆盖目标已达成。** 归档法规和可计条号的覆盖率均为 **100%**。'
+              if complete else '以下进度按当前归档和 Lean 形式化登记统计。')
     groups = []
     for suffix, label in [('市', '直辖市'), ('省', '省'), ('自治区', '自治区')]:
         links = [f'[{p}](LocalLaw/{p}/)' for p in ORDER if p.endswith(suffix)]
@@ -142,7 +146,9 @@ def render_home(totals, region_table, provinces, cities, selections):
         selections=selections, numbered=formalized-selections,
         formalized=formalized, articles=articles, covered=covered, rules=rules, dates=dates,
         article_progress=progress(covered, articles), law_progress=progress(formalized, archived),
-        provinces=provinces, cities=cities,
+        coverage_status=status, provinces=provinces, province_total=len(ORDER),
+        cities=cities, city_total=city_total, province_progress=progress(provinces, len(ORDER)),
+        city_progress=progress(cities, city_total),
         directory='\n\n'.join(groups), regions='\n'.join(region_table),
     )
 
@@ -306,9 +312,11 @@ def process():
         out[Path('LocalLaw',prov,'README.md')]=province_page(prov, sub)
     a,b,c,d,e,f=stats(regions)
     table.append(coverage_row('**合计**', (a,b,c,d,e,f)))
-    provinces=sum(bool(stats([p])[4]) for p in ORDER)
-    cities=sum(bool(stats([city])[4]) for city in dates)
-    out[Path('README.md')]=render_home((a,b,c,d,e,f), table, provinces, cities, sum('excerpt' in v for v in inv.values()))
+    municipalities=set(regions)-set(ORDER)
+    provinces=sum(bool(stats([p])[3]) for p in ORDER)
+    cities=sum(bool(stats([city])[3]) for city in municipalities)
+    out[Path('README.md')]=render_home((a,b,c,d,e,f), table, provinces, cities,
+                                       sum('excerpt' in v for v in inv.values()), len(municipalities))
     print(f'{len(regions)} 个地区，{a} 件归档法规，{c} 个可计条号，{d} 件已有形式化，{e} 条规则，{f} 条只判断何时开始施行')
     return out,names
 def main():
